@@ -201,7 +201,7 @@
     const eng=`<div class="ms-sec"><h3>What members do <small>everyone on the leaderboard (${P.length})</small></h3>
       <div class="ms-tiles five"><div class="ms-tile"><b>${xpT.toLocaleString()}</b><span>Total XP earned</span></div><div class="ms-tile"><b>${P.length?Math.round(xpT/P.length):0}</b><span>Avg XP per member</span></div><div class="ms-tile"><b>${lvT}</b><span>Levels cleared</span></div><div class="ms-tile"><b>${mockT}</b><span>Mock interview answers</span></div><div class="ms-tile"><b>${stk}</b><span>On a 3+ day streak</span></div></div>
       <div class="ms-grid2"><div class="ms-sec"><h3>Recruiting for</h3>${rows(tally(P,p=>(p.target||"").trim(),6))}</div><div class="ms-sec"><h3>Graduation year</h3>${rows(tally(P,p=>String(p.grad||"").trim(),6))}</div></div></div>`;
-    const PR={monthly:9,yearly:69/12,founding:49/12,season:29/4,trial:0};const mrr=(C.bill||[]).reduce((n,b)=>n+(PR[b.plan]??0),0);
+    const PR={monthly:9.99,yearly:69.99/12,max:19.99,maxyearly:129.99/12,founding:49/12,season:29/4,trial:0};const mrr=(C.bill||[]).reduce((n,b)=>n+(PR[b.plan]??0),0);
     const money=`<div class="ms-sec"><h3>Money</h3><div class="ms-tiles five"><div class="ms-tile"><b>${C.pro}</b><span>Active Pro</span></div><div class="ms-tile"><b>$${mrr.toFixed(0)}</b><span>Est. monthly revenue</span></div><div class="ms-tile"><b>$${(mrr*12).toFixed(0)}</b><span>Est. yearly run rate</span></div><div class="ms-tile"><b>${C.accts.length?(C.pro/C.accts.length*100).toFixed(1):0}%</b><span>Accounts that pay</span></div><div class="ms-tile"><b>${subsA}</b><span>Email subscribers</span></div><div class="ms-tile"><b>${C.trials||0}</b><span>On free trial now (${C.trialsEver||0} ever)</span></div></div>
       ${(C.bill||[]).length?`<div style="margin-top:10px">${rows(tally(C.bill,b=>b.plan||"other",6))}</div>`:""}</div>`;
     const rv=C.rev||[],ravg=rv.length?(rv.reduce((n,r)=>n+r.rating,0)/rv.length).toFixed(1):"–";
@@ -350,7 +350,7 @@
     const t5=(label,val,c,sp)=>`<div class="ms-tile"><b>${val}${c||""}</b><span>${label}</span>${sp||""}</div>`;
     const sp0=scroller(body),sc0=sp0?sp0.scrollTop:0;
     const H=holistic(cur,prev,N,cut),HM=heat(cur,N,cut);
-    const PRc={monthly:9,yearly:69/12,founding:49/12,season:29/4,trial:0},mrr=(CACHE.bill||[]).reduce((n,b)=>n+(PRc[b.plan]??0),0);
+    const PRc={monthly:9.99,yearly:69.99/12,max:19.99,maxyearly:129.99/12,founding:49/12,season:29/4,trial:0},mrr=(CACHE.bill||[]).reduce((n,b)=>n+(PRc[b.plan]??0),0);
     const kpi=(l,v,c,sp)=>`<div class="mx-kpi"><span>${l}</span><b>${v}</b>${c||""}${sp||""}</div>`;
     const range=N===1?"today":"last "+N+" days";
     body.innerHTML=`

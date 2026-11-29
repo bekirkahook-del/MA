@@ -186,6 +186,7 @@
   window.maCheckout=async function(plan,btn){if(S.pro&&S.pro.paid&&isPro()){maPortal();return}
     if(!(window.MA_AUTH&&MA_AUTH.session)){toast("Create a free account first so Pro is tied to you");window.maOpenAuth&&maOpenAuth("up");return}
     const t=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent="Opening checkout…"}
+    (n=>{try{window.maEv&&maEv(n)}catch(e){}})("checkout_start_"+String(plan||"x").replace(/[^a-z0-9_]/g,"").slice(0,20));
     try{const r=await authed("checkout",{plan});if(r.j&&r.j.url){location.href=r.j.url;return}
       toast(r.status===503?"Payments are almost live. Start the free trial for now.":(r.j&&r.j.error)||"Couldn't open checkout. Try again.")}
     catch(e){toast("Couldn't open checkout. Try again.")}
@@ -217,13 +218,13 @@
   document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("#proCancel");if(c&&S.pro&&S.pro.paid){e.preventDefault();e.stopImmediatePropagation();maPortal()}},true);
   (async()=>{const q=new URLSearchParams(location.search).get("checkout");
     if(q)history.replaceState(null,"",location.pathname+location.hash);
-    if(q==="success"){toast("Payment received. Unlocking Pro…");let ok=false;for(let i=0;i<8&&!ok;i++){ok=await syncBilling();if(!ok)await new Promise(r=>setTimeout(r,2000))}
+    if(q==="success"){(n=>{try{window.maEv&&maEv(n)}catch(e){}})("checkout_success");toast("Payment received. Unlocking Pro…");let ok=false;for(let i=0;i<8&&!ok;i++){ok=await syncBilling();if(!ok)await new Promise(r=>setTimeout(r,2000))}
       if(ok){confetti();toast("Welcome to Pro 🎉")}else toast("Payment went through. Pro will unlock in a minute. Refresh if it doesn't.")}
-    else{if(q==="cancel")toast("Checkout canceled. Nothing was charged.");syncBilling()}})();
+    else{if(q==="cancel"){(n=>{try{window.maEv&&maEv(n)}catch(e){}})("checkout_cancel");toast("Checkout canceled. Nothing was charged.")}syncBilling()}})();
 
   /* AI is Pro-only: hide the AI client from non-Pro users */
   /* AI works for every signed-in account; the server caps uses per day by tier (free 1, trial 20, season 40, pro 100, max 400) */
-  let REAL_AI=null;const AI_WRAP={async json(p,o){try{return await REAL_AI.json(p,o)}catch(e){if(e.code==="limit"){try{upgrade(MA_TIER==="free"?"You've used today's free AI uses. Pro gives you 100 a day":(S.pro&&S.pro.plan==="club"?"You've used today's 15 club AI uses. They reset tomorrow":(MA_TIER==="pro"?"You've hit today's 100 Pro AI uses. Max gives 400 a day":"You've hit today's AI limit for your plan")))}catch(x){}}throw e}}};
+  let REAL_AI=null;const AI_WRAP={async json(p,o){try{return await REAL_AI.json(p,o)}catch(e){if(e.code==="limit"){(n=>{try{window.maEv&&maEv(n)}catch(e){}})("ai_limit_hit");try{upgrade(MA_TIER==="free"?"You've used today's free AI uses. Pro gives you 100 a day":(S.pro&&S.pro.plan==="club"?"You've used today's 15 club AI uses. They reset tomorrow":(MA_TIER==="pro"?"You've hit today's 100 Pro AI uses. Max gives 400 a day":"You've hit today's AI limit for your plan")))}catch(x){}}throw e}}};
   function gateAI(){try{SAMPLE=REAL_AI&&window.MA_AUTH&&MA_AUTH.session?AI_WRAP:null}catch(e){}}
   samplePromise.then(s=>{REAL_AI=s;gateAI()});setInterval(gateAI,1500);
   /* paid plans always go through Stripe; the free trial works once per account */
@@ -354,3 +355,7 @@
   if(typeof window.applyProUI==="function"){const o=window.applyProUI;window.applyProUI=function(){const r=o.apply(this,arguments);try{refresh()}catch(e){}return r}}
   setTimeout(refresh,0);setTimeout(refresh,1500);
 }catch(e){console.warn("prolock",e)}})();
+
+/* Pro funnel events (Nov 29, 2026): Pro page views, so pro_view -> checkout_start -> checkout_success can be measured */
+(function(){const w=()=>{if(typeof showTab!=="function"||showTab.__pv){if(typeof showTab!=="function")setTimeout(w,300);return}
+  const o=showTab;showTab=function(n){try{if(n==="pro")window.maEv&&maEv("pro_view")}catch(e){}return o.apply(this,arguments)};showTab.__pv=1;window.showTab=showTab};setTimeout(w,1500)})();

@@ -58,7 +58,7 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 - **Quora is dropped.** Do not draft, post or chase Quora answers. The quora bots stay in the repo but are muted from the Today List.
 
 ## Never email (Bekir, Nov 29, 2026)
-- **Never email Hadi (tazetrick@gmail.com), Arthur Peron (arthurlouisperon@gmail.com), Nicolas Abdallah** (no account or email found yet; add him to `mailoff` and `outreach-suppressed.json` the moment an address turns up). Covers bots, discount emails, bumps, everything.
+- **Never email Hadi (tazetrick@gmail.com), Arthur Peron (arthurlouisperon@gmail.com), Nicolas Abdallah (nicea777@outlook.com)** (added to `mailoff` and `outreach-suppressed.json` on Nov 29, 2026). Covers bots, discount emails, bumps, everything.
 
 ## SEO index rule (Nov 29, 2026)
 - Only the 221 `*-investment-banking` school pages stay indexable. The 841 `*-private-equity`, `*-hedge-funds`, `*-consulting` and `*-sales-and-trading` school pages are `noindex, follow` and out of `sitemap.xml` (they were ~52-56% identical to each other and got no Google visits). Keep them that way after any guide regeneration. Next step: deepen the top IB school pages with sourced facts, never invented ones.

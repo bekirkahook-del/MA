@@ -370,7 +370,9 @@
      ${H.funnel}
      <div class="ms-grid2">
       <div class="ms-sec"><h3>Where they come from <small>${N} days · tap to filter</small></h3>${donut(srcsU,"visits")}${rows(srcsU,0,"src")}</div>
-      <div class="ms-sec"><h3>TikTok posts <small>visits by QR / link tag</small></h3>${rows(tally(cur.filter(v=>v.cmp),v=>v.cmp,8))}</div>
+      <div class="ms-sec"><h3>Sign-ups by post <small>${N} days · from utm_campaign link tags · most sign-ups first</small></h3>${(()=>{const m={};cur.filter(v=>v.cmp).forEach(v=>{const k=v.cmp+(v.src?" · "+v.src:"");const r=m[k]=m[k]||[0,0];r[0]++;if(v.ev&&v.ev.signup)r[1]++});
+      const L=Object.entries(m).sort((x,y)=>y[1][1]-x[1][1]||y[1][0]-x[1][0]).slice(0,12);
+      return L.length?`<table class="ms-tbl"><thead><tr><th>Post (topic · network)</th><th>Visits</th><th>Sign-ups</th><th>Rate</th></tr></thead><tbody>${L.map(([k,[vi,su]])=>`<tr><td>${esc(k)}</td><td>${vi}</td><td>${su}</td><td>${Math.round(100*su/vi)}%</td></tr>`).join("")}</tbody></table>`:`<p class="note">No tagged visits yet. Posts now link to mnaprep.com/?utm_source=tiktok&amp;utm_campaign=topic, so rows show up as tagged posts go live.</p>`})()}</div>
       <div class="ms-sec"><h3>First page they landed on</h3>${rows(tally(cur,v=>PAGE_NAME(v.p),8))}</div>
       <div class="ms-sec"><h3>Where they are</h3>${rows(tally(cur,v=>v.cc==="US"?(v.region||"United States"):(v.country||v.cc),8))}</div>
       <div class="ms-sec"><h3>Top cities</h3>${rows(tally(cur,v=>v.city?(v.city+(v.cc==="US"&&v.region?", "+v.region:"")):"",8))}</div>

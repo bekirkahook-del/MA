@@ -1736,7 +1736,7 @@ function renderMock(){if(!mockQ||!playable().includes(mockQ))pickMock();renderPr
 const keysHTML=()=>`<div class="keysbox"><div class="label">A strong answer covers</div><ul class="keys">${mockQ.k.map(k=>`<li>${esc(k)}</li>`).join("")}</ul></div>`;
 async function grade(){if(window.dictateStop)dictateStop();const ans=$("#mockAns").value.trim();const out=$("#mockOut");const q=mockQ;
   if(!ans){out.innerHTML=`<p class="note" style="color:var(--warn)">Type or say an answer first, even just a few words.</p>`;return}
-  if(!isPro()&&gradesToday()>=FREE_GRADES){out.innerHTML=`<div class="upsell"><b>You've used today's ${FREE_GRADES} free grades.</b><span>They reset tomorrow. Pro members get unlimited grading.</span><div class="actions" style="margin-top:8px"><button class="btn sm" id="upG">Start free trial</button><button class="ghost" id="upK">See key points instead</button></div></div>`;$("#upG").onclick=()=>startPlan("trial");$("#upK").onclick=()=>{out.innerHTML=keysHTML()};return}
+  if(!isPro()&&gradesToday()>=FREE_GRADES){out.innerHTML=`<div class="upsell"><b>You've used today's ${FREE_GRADES} free grades.</b><span>They reset tomorrow. Pro members get far more grading.</span><div class="actions" style="margin-top:8px"><button class="btn sm" id="upG">Start free trial</button><button class="ghost" id="upK">See key points instead</button></div></div>`;$("#upG").onclick=()=>startPlan("trial");$("#upK").onclick=()=>{out.innerHTML=keysHTML()};return}
   clearInterval(mockClock);const deliv=speakMode?deliveryStats(ans,mockT0?Math.round((Date.now()-mockT0)/1000):0):null;await samplePromise;
   if(!SAMPLE){out.innerHTML=`<p class="note">${aiLock("AI grading")} Meanwhile, compare your answer against the key points:</p>`+keysHTML();return}
   const btn=$("#gradeBtn");btn.disabled=true;btn.textContent="Grading…";
@@ -1755,7 +1755,7 @@ Return ONLY JSON: {"score": integer 1-10, "verdict": one short sentence, "streng
       <div class="label" style="margin-top:10px">What worked</div><ul>${(r.strengths||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
       <div class="label">Fix next time</div><ul>${(r.improve||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
       <div class="label" style="margin-bottom:6px">A stronger answer</div><div class="model">${esc(r.better_answer||"")}</div>
-      <div class="actions"><button class="btn sm" id="nextMock">Next question</button></div>${!isPro()&&gradesToday()>=FREE_GRADES?`<p class="note" style="margin-top:10px">That was your last free grade today. <button class="ghost gopro" onclick="showTab('pro')">Pro is unlimited →</button></p>`:!isPro()?`<p class="note" style="margin-top:10px">${FREE_GRADES-gradesToday()} free grade${FREE_GRADES-gradesToday()===1?"":"s"} left today.</p>`:""}</div></div>`;
+      <div class="actions"><button class="btn sm" id="nextMock">Next question</button></div>${!isPro()&&gradesToday()>=FREE_GRADES?`<p class="note" style="margin-top:10px">That was your last free grade today. <button class="ghost gopro" onclick="showTab('pro')">Go Pro for more →</button></p>`:!isPro()?`<p class="note" style="margin-top:10px">${FREE_GRADES-gradesToday()} free grade${FREE_GRADES-gradesToday()===1?"":"s"} left today.</p>`:""}</div></div>`;
     $("#mock").querySelectorAll(`[data-q="${q.id}"]`).forEach(b=>{let e=b.querySelector(".qb");if(!e){e=document.createElement("span");b.appendChild(e)}e.className="qb"+(S.mockBest[q.id]>=7?" ok":"");e.textContent=S.mockBest[q.id]});
     $("#mockCount").textContent=`${Object.keys(S.mockBest).length}/${MOCK_QS.length} answered`;
     $("#nextMock").onclick=()=>{pickMock();renderMock();$("#mockAns")&&$("#mockAns").focus()}}
@@ -2012,9 +2012,9 @@ $("#proBtn").onclick=()=>showTab("pro");
 $("#avBtn").onclick=()=>showPlayer({id:myId||"me",...myStats()});$("#setBtn").onclick=()=>showTab("settings");
 
 /* ---------- M&A Pro ---------- */
-let FREE_GRADES=3;
+let FREE_GRADES=1;
 function isPro(){const p=S.pro;if(!p||!p.plan)return false;if(p.plan==="trial")return p.until?Date.now()<p.until:(Date.now()-p.start)<7*864e5;return true}
-function proLabel(){const p=S.pro;if(!isPro())return p&&p.plan==="trial"?"Trial ended":"Free";return p.plan==="trial"?`Trial · ${Math.max(1,Math.ceil(((p.until||p.start+7*864e5)-Date.now())/864e5))} days left`:({monthly:"Pro · Monthly",yearly:"Pro · Yearly",founding:"Pro · Founding Member",season:"Pro · Season Pass"})[p.plan]||"Pro"}
+function proLabel(){const p=S.pro;if(!isPro())return p&&p.plan==="trial"?"Trial ended":"Free";return p.plan==="trial"?`Trial · ${Math.max(1,Math.ceil(((p.until||p.start+7*864e5)-Date.now())/864e5))} days left`:({monthly:"Pro · Monthly",yearly:"Pro · Yearly",max:"Max · Monthly",maxyearly:"Max · Yearly",founding:"Pro · Founding Member",season:"Pro · Season Pass"})[p.plan]||"Pro"}
 const gradesToday=()=>(S.grades||{})[today()]||0;
 function bumpGrades(){S.grades=S.grades||{};S.grades[today()]=gradesToday()+1;save()}
 const monthKey=()=>today().slice(0,7);
@@ -2025,12 +2025,12 @@ function applyProUI(){if(typeof renderResume==="function"&&$("#resume")&&!($("#r
 function upgrade(reason){openPanel(`<div class="label">M&A Pro</div><h2>${esc(reason)}</h2>
    <ul class="brief" style="margin-top:12px"><li>Unlimited AI-graded mock interviews, every Advanced question and firm-style packs</li><li>A weekly plan that adapts to your weak spots</li><li>The monthly Pro League and unlimited final-round grading</li><li>Pro badge and custom profile banners</li></ul>
    <div class="actions"><button class="btn" id="upTrial">Start 3-day free trial</button><button class="ghost" id="upSee">See what's included</button></div>
-   <p class="note" style="margin-top:12px">$9 a month or $69 a year. Cancel anytime.</p>`);
+   <p class="note" style="margin-top:12px">$9.99 a month or $69.99 a year. Cancel anytime.</p>`);
   $("#upTrial").onclick=()=>{closePanel();startPlan("trial")};$("#upSee").onclick=()=>{closePanel();showTab("pro")}}
 
 function renderPro(){const el=$("#proPage");if(!el)return;const pro=isPro();
-  const plans=[["monthly","Monthly","$9","per month","Full Pro, billed monthly."],["yearly","Yearly","$69","per year","Under $6 a month. Best for a full recruiting cycle.",true],["season","Season Pass","$29","4 months","Built around recruiting season. No renewal."]];
-  const rows=[["Every training track",1,1],["Daily question, Rapid Fire, weekly Gauntlet",1,1],["Profile, leaderboards, follows and endorsements",1,1],["LBO and DCF builders, firm pay ladders, The Wire",1,1],["AI uses per day (grading, resume review, debriefs, judging)","3","Unlimited (fair use)"],["AI-graded mock interviews",`${FREE_GRADES} a day`,"Unlimited"],["Interview bank","Basic and Intermediate","Every level"],["Pro League: monthly invite-only Gauntlet",0,1],["Unlimited final-round grading",0,1],["Interview stats by section",1,1],["Pro badge and custom profile banners",0,1],["Voice-style Speak it mode with pace and filler-word scoring",1,1],["Firm-style interview packs: elite boutique, PE, restructuring and markets",0,1],["Weekly focus plan that adapts to your weak spots",0,1],["Full modeling library (12 challenges and growing)","5","All"],["Who viewed your profile","Count","Names"],["Application tracker","5 apps","Unlimited"],["AI networking email drafts","1 a day","Unlimited"],["Get Seen: opt-in visibility to recruiting partners",0,1]];
+  const plans=[["monthly","Monthly","$9.99","per month","Full Pro, billed monthly."],["yearly","Yearly","$69.99","per year","About $5.83 a month. Best for a full recruiting cycle.",true],["season","Season Pass","$29","4 months","Built around recruiting season. No renewal."]];
+  const rows=[["Every training track",1,1],["Daily question, Rapid Fire, weekly Gauntlet",1,1],["Profile, leaderboards, follows and endorsements",1,1],["LBO and DCF builders, firm pay ladders, The Wire",1,1],["AI uses per day (grading, resume review, debriefs, judging)","1","100 (Max: 400)"],["AI-graded mock interviews",`${FREE_GRADES} a day`,"Unlimited"],["Interview bank","Basic and Intermediate","Every level"],["Pro League: monthly invite-only Gauntlet",0,1],["Unlimited final-round grading",0,1],["Interview stats by section",1,1],["Pro badge and custom profile banners",0,1],["Voice-style Speak it mode with pace and filler-word scoring",1,1],["Firm-style interview packs: elite boutique, PE, restructuring and markets",0,1],["Weekly focus plan that adapts to your weak spots",0,1],["Full modeling library (12 challenges and growing)","5","All"],["Who viewed your profile","Count","Names"],["Application tracker","5 apps","Unlimited"],["AI networking email drafts","1 a day","Unlimited"],["Get Seen: opt-in visibility to recruiting partners",0,1]];
   const cell=v=>v===1?'<span class="yes">✓</span>':v===0?'<span class="no">–</span>':esc(v);
   el.innerHTML=`<div class="pro-hero"><div class="label">M&A Pro</div><h1>Everything you need to learn is free.<br>Pro is for winning the seat.</h1>
      <p>Unlimited interview reps, a tougher league, and a profile that stands out when it counts.</p>
@@ -2043,7 +2043,7 @@ function renderPro(){const el=$("#proPage");if(!el)return;const pro=isPro();
    <div class="why4">${[["Prep without limits","Unlimited graded answers, every Advanced question, and unlimited final rounds."],["Compete at the top","A monthly Pro League with its own invite-only board."],["Look the part","Pro badge and custom profile banners."],["See who viewed you","Names of everyone who looked at your profile, not just the count."]].map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join("")}</div>
    <div class="club"><div><div class="label">For finance clubs</div><b>Club plan · priced by your member count</b><p>$6 per member per month. Everyone gets Pro, plus a private club leaderboard and an admin view for officers.</p></div><button class="ghost outline" id="clubBtn">Get a quote</button></div>
    <div id="reviews" class="reviews"></div>
-   <div class="faq">${[["Can I cancel anytime?","Yes. One click in Settings, no emails or calls."],["Will Pro ever charge extra for new content?","No. New tracks, packs and features are included as they launch."],["Does Pro help my leaderboard rank?","Never. Rankings are earned. Pro gets you access and status, not points."],["Is the free version limited?","Every track, the daily question, Rapid Fire, the Gauntlet and your profile stay free forever. AI features are capped at 3 uses a day on Free, 20 a day on the trial and 40 a day on the Season Pass."]].map(([q,a])=>`<details><summary>${q}<span class="chev"></span></summary><p>${a}</p></details>`).join("")}</div>`;
+   <div class="faq">${[["Can I cancel anytime?","Yes. One click in Settings, no emails or calls."],["Will Pro ever charge extra for new content?","No. New tracks, packs and features are included as they launch."],["Does Pro help my leaderboard rank?","Never. Rankings are earned. Pro gets you access and status, not points."],["Is the free version limited?","Every track, the daily question, Rapid Fire, the Gauntlet and your profile stay free forever. AI features are capped at 1 use a day on Free, 20 a day on the trial and 40 a day on the Season Pass."]].map(([q,a])=>`<details><summary>${q}<span class="chev"></span></summary><p>${a}</p></details>`).join("")}</div>`;
   if($("#proTrial"))$("#proTrial").onclick=()=>startPlan("trial");
   el.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>startPlan(b.dataset.plan));
   $("#clubBtn").onclick=()=>window.maClubQuote&&window.maClubQuote();renderReviews()}
@@ -2143,7 +2143,7 @@ function writeReview(mine){let rating=mine?mine.rating:0;
   panel.querySelectorAll("#revAbout [data-a]").forEach(b=>b.onclick=()=>{about=b.dataset.a;panel.querySelectorAll("#revAbout [data-a]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
   $("#revCancel").onclick=closePanel;
   $("#revForm").onsubmit=async e=>{e.preventDefault();const text=$("#revText").value.trim();if(!rating){toast("Pick a star rating");return}if(text.split(/\s+/).length<5){toast("Write at least a sentence");$("#revText").focus();return}
-    const plan=isPro()?({monthly:"Pro Monthly",yearly:"Pro Yearly",founding:"Founding Member",season:"Season Pass",trial:"Pro trial"})[S.pro.plan]||"Pro member":S.proEver?"Former Pro member":"Free member";
+    const plan=isPro()?({monthly:"Pro Monthly",yearly:"Pro Yearly",max:"Max Monthly",maxyearly:"Max Yearly",founding:"Founding Member",season:"Season Pass",trial:"Pro trial"})[S.pro.plan]||"Pro member":S.proEver?"Former Pro member":"Free member";
     const school=S.settings.noSchool?"":String(S.profile.school||"").slice(0,80);
     try{await DB.doc("reviews/"+myId).set({rating,title:$("#revTitle").value.trim(),text,plan,school,about,updated:Date.now()});closePanel();showTab("pro");toast(mine?"Review updated":"Thanks. Your review is posted.")}
     catch(e){toast(e&&e.code==="invalid_argument"?"Posting reviews needs contributor access to this page.":"Couldn't post. Try again.")}};
@@ -2342,7 +2342,7 @@ function renderSettings(keep){const st=S.settings;const el=$("#settings");const 
     ${row("Answer timer","The clock turns orange after this long.",seg("tgt",[["90","1:30"],["120","2:00"],["150","2:30"],["180","3:00"]],String(st.tgt||150)))}
     ${row("Default difficulty","Where the question list starts.",seg("idiff",[["0","All"],["1","Basic"],["2","Inter."],["3","Adv."]],String(st.idiff||0)))}`],
    ["membership","Membership",`
-    ${row(proLabel(),isPro()?"Manage or cancel anytime.":"Everything you need to learn is free. Pro adds unlimited grading, the Pro League and more.",isPro()?`<span style="display:flex;gap:8px"><button class="ghost outline" id="proRev">Review Pro</button><button class="ghost danger" id="proCancel">Cancel Pro</button></span>`:`<button class="btn sm" id="proGo">See Pro</button>`)}
+    ${row(proLabel(),isPro()?"Manage or cancel anytime.":"Everything you need to learn is free. Pro adds far more AI grading, the Pro League and more.",isPro()?`<span style="display:flex;gap:8px"><button class="ghost outline" id="proRev">Review Pro</button><button class="ghost danger" id="proCancel">Cancel Pro</button></span>`:`<button class="btn sm" id="proGo">See Pro</button>`)}
     `],
    ["email","Email updates",`<div data-search="email updates newsletter subscribe unsubscribe inbox"><div id="subBox"></div><div id="subOwner" hidden></div></div>`],
    ["privacy","Privacy",`
@@ -2871,7 +2871,7 @@ function renderResume(){const el=$("#resume");if(!el)return;const usedToday=(S.r
    <p class="note" id="resNote" aria-live="polite">${((S.profile||{}).resume||{}).text?"Saved: "+esc(S.profile.resume.name||"Resume"):""}</p>
    <div class="res-top"><label>Applying for<select id="resRole">${["Investment banking internship","Private equity","Hedge fund / equity research","Sales & trading","Restructuring","Consulting internship"].map(o=>`<option ${({ib:"Investment banking internship",pe:"Private equity",hf:"Hedge fund / equity research",rx:"Restructuring",mc:"Consulting internship"})[profKey()]===o?"selected":""}>${o}</option>`).join("")}</select></label></div>
    <details class="res-paste"${((S.profile||{}).resume||{}).text?"":""}><summary class="note" style="cursor:pointer">Can't upload the file? Paste the text instead</summary><textarea id="resTxt" style="min-height:200px;margin-top:8px" placeholder="Paste your resume here…" aria-label="Resume text"></textarea></details>
-   <div class="actions"><button class="btn" id="resGo">${((S.profile||{}).resume||{}).text?"Review my saved resume":"Review my resume"}</button><button class="ghost outline" id="resRemake" type="button">✦ Remake it for Wall Street ${typeof proBadge==="function"?proBadge():"(Pro)"}</button><span class="note">${isPro()?"Instant check + unlimited AI reviews.":usedToday?"Instant check is unlimited. Free AI review used today.":"Instant check is unlimited, plus 1 free AI review a day."}</span></div><div id="resOut" aria-live="polite">${S.resumeLast?resumeHTML(S.resumeLast,true):""}</div>`;
+   <div class="actions"><button class="btn" id="resGo">${((S.profile||{}).resume||{}).text?"Review my saved resume":"Review my resume"}</button><button class="ghost outline" id="resRemake" type="button">✦ Remake it for Wall Street ${typeof proBadge==="function"?proBadge():"(Pro)"}</button><span class="note">${isPro()?"Instant check + AI reviews.":usedToday?"Instant check is unlimited. Free AI review used today.":"Instant check is unlimited, plus 1 free AI review a day."}</span></div><div id="resOut" aria-live="polite">${S.resumeLast?resumeHTML(S.resumeLast,true):""}</div>`;
   const resLoad=async f=>{const note=$("#resNote");note.textContent="Reading your resume…";
     try{if(!window.maResume)throw new Error("The resume reader didn't load. Refresh and try again.");
       const x=await maResume.readFile(f),t=String(x.text||"").replace(/\u00a0/g," ").trim();
@@ -3294,9 +3294,9 @@ function draftEmail(c){const used=(S.drafts||{})[today()]||0;
   openPanel(`<div class="label">Email draft · ${esc(c.name)}${c.firm?" · "+esc(c.firm):""}</div><h2>Draft an email</h2>
    <div class="seg" role="group" aria-label="Email type" id="emType">${[["intro","Cold intro"],["follow","Follow-up"],["thanks","Thank-you"],["referral","Ask for referral"]].map(([k,l],i)=>`<button data-em="${k}" aria-pressed="${i===0}">${l}</button>`).join("")}</div>
    <label class="note" style="display:block;margin-top:12px">Anything to mention?<input id="emExtra" placeholder="e.g. we talked about their restructuring group"></label>
-   <div class="actions"><button class="btn" id="emGo">Write it</button><span class="note">${isPro()?"Unlimited with Pro.":used?"Free draft used today.":"1 free draft a day."}</span></div><div id="emOut"></div>`);
+   <div class="actions"><button class="btn" id="emGo">Write it</button><span class="note">${isPro()?"More with Pro.":used?"Free draft used today.":"1 free draft a day."}</span></div><div id="emOut"></div>`);
   let type="intro";panel.querySelectorAll("[data-em]").forEach(b=>b.onclick=()=>{type=b.dataset.em;panel.querySelectorAll("[data-em]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
-  $("#emGo").onclick=async()=>{if(!isPro()&&used>=1){upgrade("Unlimited email drafts are part of Pro");return}const b=$("#emGo");const pr=S.profile;
+  $("#emGo").onclick=async()=>{if(!isPro()&&used>=1){upgrade("More email drafts are part of Pro");return}const b=$("#emGo");const pr=S.profile;
     try{const r=MA_SF.email(type,{...c,extra:$("#emExtra").value},{name:myName,school:pr.school,grad:pr.grad,major:pr.major,target:pr.target});S.drafts=S.drafts||{};S.drafts[today()]=used+1;save();
       $("#emOut").innerHTML=`<label class="note" style="display:block;margin-top:14px">Subject<input id="emSub" value="${esc(r.subject||"")}"></label><label class="note" style="display:block;margin-top:8px">Body<textarea id="emBody" style="min-height:200px">${esc(r.body||"")}</textarea></label><div class="actions"><button class="btn sm" id="emCopy">Copy email</button><button class="ghost" id="emLog">Log as emailed</button></div>`;
       $("#emCopy").onclick=async()=>{try{await navigator.clipboard.writeText(`Subject: ${$("#emSub").value}\n\n${$("#emBody").value}`);toast("Email copied")}catch(e){$("#emBody").select()}};
@@ -3668,7 +3668,7 @@ function runWeak(tid){const picked=weakPool(tid,8);if(picked.length<3){toast("Cl
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("#wkAgain");if(a){runWeak();return}const d=e.target.closest&&e.target.closest("#wkDone");if(d)closePanel()});
 
 /* quiz: retry misses at the end, explain my mistake */
-const EXPLAIN_FREE=3;const explainsToday=()=>((S.explains||{})[today()]||0);const _expCache=new Map();
+const EXPLAIN_FREE=1;const explainsToday=()=>((S.explains||{})[today()]||0);const _expCache=new Map();
 {const _q2=quiz;quiz=function(opts){const missed=[];const oa=opts.onAnswer;const of=opts.finish;
   const o2={...opts,onAnswer:(n,ok)=>{if(oa)oa(n,ok);if(!ok)missed.push(opts.qs[n]);
       if(!ok&&!opts.isRetest)setTimeout(()=>addExplain(opts.qs[n]),0)},
@@ -3942,7 +3942,7 @@ const peToMonth=s=>{const m=String(s||"").match(/([A-Za-z]{3})[a-z]*\.?\s+(\d{4}
 const peFromMonth=v=>{const m=String(v||"").match(/^(\d{4})-(\d{2})$/);return m?`${PE_MON[+m[2]-1]} ${m[1]}`:""};
 const peHsOk=u=>!u||/^https?:\/\/([a-z0-9-]+\.)*joinhandshake\.com\/\S+$/i.test(u.trim());
 const peLinkOk=u=>!u||/^https?:\/\/(www\.)?linkedin\.com\/in\/[A-Za-z0-9\-_%]+\/?$/i.test(u.trim());
-const PE_AI_FREE=2;const peAiLeft=()=>isPro()?Infinity:Math.max(0,PE_AI_FREE-((S.aiEdits||{})[today()]||0));
+const PE_AI_FREE=1;const peAiLeft=()=>isPro()?Infinity:Math.max(0,PE_AI_FREE-((S.aiEdits||{})[today()]||0));
 function peStrength(p){const ex=(p.exp||[]).filter(e=>e.t||e.o);const items=[
   ["Headline",15,!!(p.headline||"").trim(),"head"],["School",10,!!(p.school||"").trim(),"school"],["Class year",5,/^\d{4}$/.test(p.grad||""),"grad"],["Major",5,!!(p.major||"").trim(),"major"],
   ["Location",5,!!(p.location||"").trim(),"loc"],["Target career",10,!!p.target,"target"],["About (80+ characters)",10,(p.about||"").trim().length>=80,"about"],["Profile photo",10,!!p.photo,"photo"],
@@ -4316,7 +4316,7 @@ const PATH_GOALS={
 };
 const PROF_TO_GOAL={ib:"ib",pe:"pe",hf:"hf",pm:"hf",rx:"pc",mc:"mc"};
 const PATH_STAT={hs9:"High school, 9th grade",hs10:"High school, 10th grade",hs11:"High school, 11th grade",hs12:"High school, 12th grade",c1:"College freshman",c2:"College sophomore",c3:"College junior",c4:"College senior",work:"Working already"};
-const PATH_PLAN_FREE=3;
+const PATH_PLAN_FREE=1;
 const pathAiLeft=()=>isPro()?Infinity:Math.max(0,PATH_PLAN_FREE-((S.pathAi||{})[today()]||0));
 
 function pathState(){

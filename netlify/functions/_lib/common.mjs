@@ -70,10 +70,11 @@ export async function setBilling(uid, data) {
 // ---------- pay tiers (decided on the server from the billing record) ----------
 // free → trial (7 days, once per account) → season ($29 / 4 months) → pro (monthly, yearly, founding)
 export const AI_LIMITS = {
-  free: Number(process.env.AI_LIMIT_FREE || 3),
+  free: Number(process.env.AI_LIMIT_FREE || 1),
   trial: Number(process.env.AI_LIMIT_TRIAL || 20),
   season: Number(process.env.AI_LIMIT_SEASON || 40),
   pro: Number(process.env.AI_LIMIT_PRO || 100),
+  max: Number(process.env.AI_LIMIT_MAX || 400), // Max ($19.99/mo): raise only after checking real cost per AI call
   club: Number(process.env.AI_LIMIT_CLUB || 15), // a seat on a club plan ($6/seat/month): Pro access, smaller daily AI allowance
   owner: 1e9,
 };
@@ -117,7 +118,7 @@ export const tooMany = () => json(429, { error: "Too many requests. Please slow 
 export function tierOf(b, now = Date.now()) {
   b = b || {};
   const paid = (b.paid || ["active", "trialing", "past_due"].includes(b.status)) && (b.until || 0) > now;
-  if (paid) return b.plan === "season" ? "season" : "pro";
+  if (paid) return b.plan === "season" ? "season" : (b.plan === "max" || b.plan === "maxyearly") ? "max" : "pro";
   if ((b.grantUntil || 0) > now) return "pro";            // free Pro you gave (requests, clubs)
   if ((b.trialUntil || 0) > now || (b.passUntil || 0) > now) return "trial"; // 3-day trial or Pro days earned by ranking up
   if ((b.clubUntil || 0) > now) return "club";            // seat on a paid club plan (set by club.mjs / stripe-webhook.mjs): Pro access, 15 AI uses/day

@@ -73,7 +73,7 @@ export const AI_LIMITS = {
   free: Number(process.env.AI_LIMIT_FREE || 3),
   trial: Number(process.env.AI_LIMIT_TRIAL || 20),
   season: Number(process.env.AI_LIMIT_SEASON || 40),
-  pro: Number(process.env.AI_LIMIT_PRO || 150),
+  pro: Number(process.env.AI_LIMIT_PRO || 100),
   max: Number(process.env.AI_LIMIT_MAX || 400), // Max ($19.99/mo): raise only after checking real cost per AI call
   club: Number(process.env.AI_LIMIT_CLUB || 15), // a seat on a club plan ($6/seat/month): Pro access, smaller daily AI allowance
   owner: 1e9,

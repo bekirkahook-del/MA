@@ -43,6 +43,7 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 - **Outreach only goes out Monday to Friday, 9am to 4pm Eastern.** Clubs, career centers, bumps, anyone. Never send, schedule or draft-for-now outside that window. `outreachWindow()` in `tools/bots/ops.mjs` is the one place that rule lives; the Guard Bot and the Outreach Bump Bot both read it.
 
 ## Deploy cap (Bekir, Nov 25, 2026)
+- **Deploy time (Bekir, Nov 29, 2026): the big batched deploy goes out together at 4:00am ET**, not the moment work is finished. Queue on `staging`, then ship once at 4am.
 - **Max 2 deploys per day (ET).** Bots never deploy. Every issue the bots find gets fixed and queued on `staging`, then waits for Bekir's "deploy" (one batch = one deploy). `tools/deploy.sh` logs each deploy to `tools/bots/state/deploys.log` and refuses a 3rd one that day. `deployCap()` in `tools/bots/ops.mjs` is the rule; the Guard Bot reads it.
 
 ## Auto-stage fixes (Bekir, Nov 25, 2026)

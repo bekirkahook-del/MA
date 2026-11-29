@@ -3,8 +3,8 @@
 //   day 7: "one week in" (mock interview question + Superday test)
 // Runs weekdays at 12:00pm ET (17:00 UTC). One email per person per step, never to anyone in docs col "mailoff",
 // never to unconfirmed or test (mailinator) addresses. Every email has a one-click opt-out and the mailing address.
-// SAFETY: nothing is sent unless the Netlify env var NURTURE_SEND is "on" (Bekir's "send"). Until then each run only
-// logs who WOULD get which email. Owner preview: POST with the owner's token -> counts + both HTMLs, sends nothing.
+// ON since Bekir said "send" (Nov 29, 2026). Kill switch: set the Netlify env var NURTURE_SEND=off and runs only
+// log who WOULD get which email. Owner preview: POST with the owner's token -> counts + both HTMLs, sends nothing.
 import { json, getUser, isOwnerUser, SB_URL, SITE } from "./_lib/common.mjs";
 import { svc, sendOne, plainMail, btn, ADDRESS } from "./_lib/mail.mjs";
 import { unsubUrl } from "./_lib/reviewmail.mjs";
@@ -69,10 +69,10 @@ export default async (req) => {
   if (req && req.method === "POST") {
     const u = await getUser(req); if (!u || !(await isOwnerUser(u))) return json(403, { error: "owner only" });
     const { jobs, skip } = await plan();
-    return json(200, { sendOn: process.env.NURTURE_SEND === "on", wouldSend: jobs.map(j => ({ step: j.step.key })).length, byStep: Object.fromEntries(STEPS.map(s => [s.key, jobs.filter(j => j.step.key === s.key).length])), skip, html: Object.fromEntries(STEPS.map(s => [s.key, s.html("preview")])) });
+    return json(200, { sendOn: process.env.NURTURE_SEND !== "off", wouldSend: jobs.map(j => ({ step: j.step.key })).length, byStep: Object.fromEntries(STEPS.map(s => [s.key, jobs.filter(j => j.step.key === s.key).length])), skip, html: Object.fromEntries(STEPS.map(s => [s.key, s.html("preview")])) });
   }
   const { jobs, skip } = await plan();
-  if (process.env.NURTURE_SEND !== "on") { console.log("nurture-mail dry run (NURTURE_SEND off):", jobs.length, "would send", JSON.stringify(skip)); return new Response("dry run"); }
+  if (process.env.NURTURE_SEND === "off") { console.log("nurture-mail dry run (NURTURE_SEND off):", jobs.length, "would send", JSON.stringify(skip)); return new Response("dry run"); }
   let n = 0;
   for (const j of jobs.slice(0, 50)) {
     if (!(await mark(`${j.uid}_${j.step.key}`))) continue;

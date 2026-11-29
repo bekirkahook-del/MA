@@ -18,14 +18,14 @@ const foot = uid => `You're getting this because you made an M&amp;A Prep accoun
 const STEPS = [
   { key: "d3", min: 3, max: 4, subject: "Your first win on M&A Prep (5 minutes)",
     html: uid => plainMail("Your first win takes 5 minutes",
-      `<p style="margin:0 0 12px">Most people who stick with finance prep start with one small win. Yours: <b>clear Level 1</b>, the three financial statements. Every technical interview builds on it.</p>
+      `<p style="margin:0 0 12px">The easiest way to start is one small win: <b>clear Level 1</b>, the three financial statements. Every technical interview builds on it.</p>
 <p style="margin:0 0 12px">While you're there, open your roadmap. It shows what to do this semester based on your year.</p>
 <p style="margin:0 0 18px">${btn(link("nurture-d3", "#learn"), "Clear Level 1 →")}</p>
 <p style="margin:0;font-size:14px;color:#4A5672">Want to know when your recruiting window opens? <a href="${SITE}/tools/recruiting-timeline-calculator/?utm_source=email&utm_campaign=nurture-d3">Check your timeline</a>.</p>`, foot(uid)) },
   { key: "d7", min: 7, max: 8, subject: "One week in: try a real interview question",
     html: uid => plainMail("One week in: try a real interview question",
       `<p style="margin:0 0 12px">Reading about interviews only goes so far. The fastest way to get better is to answer real questions out loud and see how you did.</p>
-<p style="margin:0 0 12px">Try one mock interview question today. Then take the 2-minute Superday readiness test to see where you stand.</p>
+<p style="margin:0 0 12px">Try one mock interview question today. Then take the Superday readiness test to see where you stand.</p>
 <p style="margin:0 0 18px">${btn(link("nurture-d7", "#interview"), "Answer one question →")}</p>
 <p style="margin:0;font-size:14px;color:#4A5672"><a href="${SITE}/tools/superday-readiness-test/?utm_source=email&utm_campaign=nurture-d7">Take the Superday readiness test</a></p>`, foot(uid)) },
 ];
@@ -81,3 +81,4 @@ export default async (req) => {
   console.log("nurture-mail sent", n, JSON.stringify(skip));
   return new Response("ok");
 };
+export { STEPS };

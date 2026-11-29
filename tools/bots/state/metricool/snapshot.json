@@ -1,6 +1,6 @@
 {
   "pulled": "2026-11-29",
-  "note": "Metricool brand 7259200. now = Nov 22-28 (sum), prev = Nov 15-21. Followers: IG now = Nov 27 (406; Nov 28 reading of 503 looks like a glitch, not used), prev = Nov 19 (Nov 20 reading unreliable); TikTok now = Nov 26, prev = Nov 20 (Nov 27-28 readings of 1528/1776 look like a Metricool glitch, not used). Aggregates only.",
+  "note": "Metricool brand 7259200. now = Nov 22-28 (sum), prev = Nov 15-21. Followers: IG now = Nov 27 (406; Nov 28 reading of 503 looks like a glitch, not used), prev = Nov 19 (Nov 20 reading unreliable); TikTok now = Nov 28 (1,776), prev = Nov 21 (290); Bekir confirmed the account is at about 1,700, so the jump on Nov 27 is real. Aggregates only.",
   "platforms": {
     "instagram": {
       "views": {
@@ -22,8 +22,8 @@
         "prev": 7594
       },
       "followers": {
-        "now": 299,
-        "prev": 288
+        "now": 1776,
+        "prev": 290
       }
     }
   },

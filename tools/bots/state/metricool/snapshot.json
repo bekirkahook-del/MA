@@ -1,15 +1,15 @@
 {
-  "pulled": "2026-11-28",
-  "note": "Metricool brand 7259200. now = Nov 21-27 (sum), prev = Nov 14-20. Followers: IG now = Nov 27, prev = Nov 19 (Nov 20 reading was unreliable); TikTok now = Nov 26, prev = Nov 20 (Nov 27 reading of 1528 looks like a Metricool glitch, not used). Aggregates only.",
+  "pulled": "2026-11-29",
+  "note": "Metricool brand 7259200. now = Nov 22-28 (sum), prev = Nov 15-21. Followers: IG now = Nov 27 (406; Nov 28 reading of 503 looks like a glitch, not used), prev = Nov 19 (Nov 20 reading unreliable); TikTok now = Nov 26, prev = Nov 20 (Nov 27-28 readings of 1528/1776 look like a Metricool glitch, not used). Aggregates only.",
   "platforms": {
     "instagram": {
       "views": {
-        "now": 14550,
-        "prev": 4582
+        "now": 16602,
+        "prev": 4691
       },
       "reach": {
-        "now": 11798,
-        "prev": 3478
+        "now": 13430,
+        "prev": 3597
       },
       "followers": {
         "now": 406,
@@ -18,8 +18,8 @@
     },
     "tiktok": {
       "views": {
-        "now": 8528,
-        "prev": 15863
+        "now": 9321,
+        "prev": 7594
       },
       "followers": {
         "now": 299,
@@ -30,7 +30,6 @@
   "daily": {
     "instagram": {
       "views": {
-        "11-14": 364,
         "11-15": 243,
         "11-16": 337,
         "11-17": 442,
@@ -42,26 +41,27 @@
         "11-23": 5253,
         "11-24": 1265,
         "11-25": 1463,
-        "11-26": 1202,
-        "11-27": 2138
+        "11-26": 1203,
+        "11-27": 2262,
+        "11-28": 2400
       }
     },
     "tiktok": {
       "views": {
-        "11-14": 9036,
         "11-15": 2081,
-        "11-16": 614,
-        "11-17": 2224,
-        "11-18": 129,
-        "11-19": 1232,
+        "11-16": 615,
+        "11-17": 2227,
+        "11-18": 131,
+        "11-19": 1233,
         "11-20": 547,
-        "11-21": 759,
+        "11-21": 760,
         "11-22": 2572,
-        "11-23": 909,
-        "11-24": 32,
-        "11-25": 2908,
-        "11-26": 152,
-        "11-27": 1196
+        "11-23": 911,
+        "11-24": 33,
+        "11-25": 3033,
+        "11-26": 166,
+        "11-27": 1233,
+        "11-28": 1373
       }
     }
   }

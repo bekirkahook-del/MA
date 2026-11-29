@@ -59,3 +59,7 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 
 ## Never email (Bekir, Nov 29, 2026)
 - **Never email Hadi (tazetrick@gmail.com), Arthur Peron (arthurlouisperon@gmail.com), Nicolas Abdallah** (no account or email found yet; add him to `mailoff` and `outreach-suppressed.json` the moment an address turns up). Covers bots, discount emails, bumps, everything.
+
+## SEO index rule (Nov 29, 2026)
+- Only the 221 `*-investment-banking` school pages stay indexable. The 841 `*-private-equity`, `*-hedge-funds`, `*-consulting` and `*-sales-and-trading` school pages are `noindex, follow` and out of `sitemap.xml` (they were ~52-56% identical to each other and got no Google visits). Keep them that way after any guide regeneration. Next step: deepen the top IB school pages with sourced facts, never invented ones.
+- Sign-up wall (`js/gate.js`): reads `utm_source` / `utm_campaign` and shows "From the video: <topic>"; app shows blurred behind the wall; new sign-ups get a one-time recruiting-timeline card (same dates as /tools/recruiting-timeline-calculator/).

@@ -2,6 +2,11 @@
 
 Goal: each day has **10 posts total, from 12:00pm to 11:00pm ET: 4 Blue Chip rankings + 3 "unexpected interview question" brain teasers + 3 quick quiz/tip posts** (Bekir set this on 2026-11-09; before that it was 3/day). Short and quick to digest. Only make what's missing.
 
+
+## PINTEREST DROPPED + LINK TAGS (Bekir, 2026-11-29; beats everything below)
+- **Pinterest is dropped completely.** Never post, schedule or un-draft anything on Pinterest. Ignore every Pinterest line in this file. TikTok stays.
+- **Every caption link carries tags** so sign-ups can be traced to posts: `mnaprep.com/?utm_source=tiktok|instagram|facebook&utm_campaign=<topic-slug>` (1-3 lowercase words joined by hyphens, e.g. `dcf`, `superday-mistakes`). The sign-up wall reads the topic and shows "From the video: <topic>". Full policy: Project doc `claude/policy-ps2-only-nov28.md`.
+
 ## POST COUNT: EXACTLY 6 A DAY PER PLATFORM (Bekir, 2026-11-28: "Cap is 6 and minimum is 6")
 Every day, each platform (TikTok, Instagram and the rest) gets exactly 6 posts: 6 is both the minimum and the maximum. This overrides every other count in this file, the daily run prompts ("max 4 TikToks", "3-4 posts"), QUALITY-NOTES.md and the socials playbook. Fill any day under 6; never schedule more than 6. The 100/100 gate still applies: if a post fails and can't be fixed, replace it with another 100/100 post rather than posting filler, and report any day that still ends under 6.
 

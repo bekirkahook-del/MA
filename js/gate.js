@@ -21,7 +21,7 @@
   const st=document.createElement("style");
   st.textContent=`html.gate-pre body>*:not(#mkPlan):not(.auth-ov){visibility:hidden}
 body.gate-on{overflow:hidden}
-#mkPlan{position:fixed;inset:0;z-index:9995;overflow:auto;background:var(--paper,#EEF1F5);color:var(--ink,#13203B);font-family:var(--body,system-ui,sans-serif);-webkit-overflow-scrolling:touch}
+#mkPlan{position:fixed;inset:0;z-index:9995;overflow:auto;background:var(--paper,#EEF1F5);background:color-mix(in srgb,var(--paper,#EEF1F5) 72%,transparent);-webkit-backdrop-filter:blur(9px) saturate(1.1);backdrop-filter:blur(9px) saturate(1.1);color:var(--ink,#13203B);font-family:var(--body,system-ui,sans-serif);-webkit-overflow-scrolling:touch}
 #mkPlan[hidden]{display:none}
 .mp-wrap{max-width:560px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top,0px)) 16px calc(40px + env(safe-area-inset-bottom,0px));box-sizing:border-box;min-height:100%;display:flex;flex-direction:column;justify-content:center}
 .mp-top{display:flex;align-items:center;justify-content:space-between;margin:0 0 22px}
@@ -53,6 +53,13 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
 .mp-next b{display:block;font-size:15px;color:var(--ink)}.mp-next small{display:block;font-size:13px;color:var(--ink-2);margin-top:2px}
 .mp-next button{font:inherit;font-size:13.5px;font-weight:700;white-space:nowrap;padding:8px 12px;border-radius:6px;border:1px solid var(--cobalt);background:var(--cobalt);color:#fff;cursor:pointer}
 .mp-wel .mp-edit{font:inherit;font-size:13px;background:none;border:0;color:var(--ink-2);text-decoration:underline;cursor:pointer;padding:0;margin-top:10px}
+.mp-tl{position:fixed;inset:0;z-index:9996;display:grid;place-items:center;padding:16px;background:rgba(19,32,59,.45)}
+.mp-tl .c{max-width:440px;width:100%;background:var(--sheet,#fff);color:var(--ink,#13203B);border-radius:10px;padding:22px 20px;box-shadow:0 20px 50px rgba(19,32,59,.25)}
+.mp-tl .k{font:700 11.5px/1 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--cobalt,#2448D8)}
+.mp-tl .big{font-size:44px;font-weight:900;letter-spacing:-.03em;margin:8px 0 0}.mp-tl .s{font-size:14.5px;color:var(--ink-2,#4A5672);margin:2px 0 14px}
+.mp-tl ol{margin:0 0 16px;padding-left:20px;font-size:14px}.mp-tl li{margin:0 0 8px}.mp-tl li b{display:block}
+.mp-tl .go{font:inherit;font-size:16px;font-weight:800;width:100%;padding:13px;border:0;border-radius:6px;background:var(--cobalt,#2448D8);color:#fff;cursor:pointer}
+.mp-tl a{display:block;text-align:center;font-size:13.5px;margin-top:10px;color:var(--ink-2,#4A5672)}
 @media(max-width:560px){.mp-next li{grid-template-columns:30px 1fr}.mp-next button{grid-column:1/-1;width:100%}}`;
   document.head.appendChild(st);
 
@@ -65,6 +72,19 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
   const metaName=()=>{try{const u=window.MA_AUTH&&MA_AUTH.session&&MA_AUTH.session.user,md=(u&&u.user_metadata)||{};return okName(LS.get("ma-pending-name"))||okName(md.full_name||md.name)}catch(e){return ""}};
   const pending=()=>{try{return JSON.parse(LS.get(PEND)||"null")}catch(e){return null}};
 
+  /* ---------- wall headline that matches the post they came from (Bekir, Nov 29, 2026) ----------
+     Posts link to mnaprep.com/?utm_source=tiktok&utm_campaign=<topic>. The topic is kept for this visit. */
+  const WT="ma-wall-topic";
+  (function(){try{const q=new URLSearchParams(location.search),c=(q.get("utm_campaign")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,40),s=(q.get("utm_source")||"").toLowerCase().replace(/[^a-z]/g,"").slice(0,20);
+    if(c||s)LS.set(WT,JSON.stringify({c,s,at:Date.now()}))}catch(e){}})();
+  const UP={dcf:"DCF",lbo:"LBO",ib:"IB",pe:"PE",ev:"EV",eps:"EPS",irr:"IRR",moic:"MOIC",ebitda:"EBITDA",wacc:"WACC",ma:"M&A",gpa:"GPA",ai:"AI",ipo:"IPO",jpm:"JPMorgan",gs:"Goldman Sachs"};
+  function wallHead(){try{const w=JSON.parse(LS.get(WT)||"null");if(!w||Date.now()-w.at>36e5*6)return null;
+      const social=/tiktok|instagram|ig|facebook|fb|youtube|yt/.test(w.s||"");
+      if(w.c){const topic=w.c.split("-").filter(Boolean).map(x=>UP[x]||x).join(" ");
+        return {k:`From the video: ${esc(topic)}`,h:"Unlock the full breakdown",p:"Make your free plan in 30 seconds to get the full lessons, plus real interview questions."}}
+      if(social)return {k:"From the video",h:"Pick up where the video left off",p:"Make your free plan in 30 seconds. The full lessons and real interview questions are inside."};
+    }catch(e){}return null}
+
   /* ---------- the Make my plan page ---------- */
   let root=null,signed=false,editing=false;
   function build(){if(root)return root;root=document.createElement("div");root.id="mkPlan";root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-labelledby","mpTitle");root.hidden=true;document.body.appendChild(root);return root}
@@ -76,7 +96,7 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
     const names=window.maSchoolNames||[];
     root.innerHTML=`<div class="mp-wrap">
       <div class="mp-top"><div class="mp-brand">M<span>&amp;</span>A Prep</div>${signed?(editing?`<button type="button" class="mp-in" id="mpBack">Back</button>`:""):`<button type="button" class="mp-in" id="mpIn">Sign in</button>`}</div>
-      <div class="mp-head"><span class="k">Free · 30 seconds</span><h1 id="mpTitle">${editing?"Edit my plan":"Make my plan"}</h1><p>Your step-by-step path to an offer, built around your school and your year.</p></div>
+      ${(()=>{const w=!signed&&!editing&&wallHead();if(w)ev("gate_matched_head");return w?`<div class="mp-head"><span class="k">${w.k} · free</span><h1 id="mpTitle">${w.h}</h1><p>${w.p}</p></div>`:`<div class="mp-head"><span class="k">Free · 30 seconds</span><h1 id="mpTitle">${editing?"Edit my plan":"Make my plan"}</h1><p>Your step-by-step path to an offer, built around your school and your year.</p></div>`})()}
       <form class="mp-card" id="mpForm" novalidate>
         <label class="mp-f"><span>Your name${signed||(window.maInApp&&maInApp())?"":" <small style=\"font-weight:500\">(or use Google)</small>"}</span><input id="mpNm" maxlength="40" placeholder="First and last name" autocomplete="name" value="${esc(name)}"></label>
         <label class="mp-f"><span>School <small style="font-weight:500">(optional)</small></span><input id="mpSch" list="mpSchL" maxlength="80" placeholder="e.g. Ohio State" autocomplete="organization" value="${esc(school)}"></label>
@@ -130,7 +150,18 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
     S.plan={...(S.plan||{}),year:p.year||(S.plan&&S.plan.year)||"",target:p.role,order,focus:order.length,perWeek:(S.plan&&S.plan.perWeek)||5,created:(S.plan&&S.plan.created)||new Date().toISOString().slice(0,10)};
     S.onb={done:true,at:Date.now()};S.onboardSkip=false;
     try{maRoadBust()}catch(e){}try{save()}catch(e){}try{syncSoon()}catch(e){}}
-  function finish(p){apply(p);LS.del(PEND);if(!editing)LS.set(WEL,"1");editing=false;ev("gate_onboarded");
+  function gradYear(p){const n=new Date(),A=n.getMonth()>=7?n.getFullYear():n.getFullYear()-1,i=["Freshman","Sophomore","Junior","Senior"].indexOf(p.year);
+    if(i>=0)return A+4-i;if(p.year==="High school"){const g=["12th","11th","10th","9th"].indexOf(p.grade);return g>=0?A+5+g:null}return null}
+  function timeline(p){try{const G=gradYear(p);if(!G)return;const F=G-4,d=(y,m)=>new Date(y,m,1),M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],lab=a=>M[a.getMonth()]+" "+a.getFullYear();
+      const key={"Investment banking":"ib","Restructuring":"ib","Private equity":"pe","Hedge funds & markets":"st","Consulting":"mc"}[p.role]||"ib";
+      const W={ib:[d(F+1,9),d(F+2,5),"main IB application window"],pe:[d(F+1,9),d(F+2,5),"IB recruiting window (the usual road into PE)"],st:[d(F+1,10),d(F+2,6),"markets application window"],mc:[d(F+2,5),d(F+2,7),"top consulting firms' application window"]}[key];
+      const now=new Date();if(now>W[1])return;const open=now>=W[0],mo=Math.max(1,Math.round((W[0]-now)/(30.44*864e5)));
+      const steps=[];try{const g=ROAD.find(x=>x.y===p.year)||ROAD[0];roadItems(g).slice(0,3).forEach(it=>steps.push(it.t))}catch(e){}
+      const o=document.createElement("div");o.className="mp-tl";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","mpTlH");
+      o.innerHTML=`<div class="c"><span class="k">Your recruiting timeline</span><div class="big" id="mpTlH">${open?"Open now":mo+" month"+(mo===1?"":"s")}</div><p class="s">${open?`Your ${W[2]} runs about ${lab(W[0])} to ${lab(W[1])}. Every week of prep counts right now.`:`Until your ${W[2]} opens, around ${lab(W[0])}. Recent cycles have opened this early.`}</p>${steps.length?`<ol>${steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`:""}<button type="button" class="go">Start my plan →</button><a href="/tools/recruiting-timeline-calculator/">See the full month-by-month timeline</a></div>`;
+      const close=()=>{o.remove();ev("gate_timeline_close")};o.querySelector(".go").onclick=close;o.addEventListener("click",e=>{if(e.target===o)close()});
+      document.body.appendChild(o);ev("gate_timeline_shown");o.querySelector(".go").focus()}catch(e){}}
+  function finish(p){const first=!editing;apply(p);LS.del(PEND);if(!editing)LS.set(WEL,"1");editing=false;ev("gate_onboarded");if(first){LS.del(WT);setTimeout(()=>timeline(p),400)}
     ["render","renderHome","renderRoad","renderPlan"].forEach(f=>{try{typeof window[f]==="function"&&window[f]()}catch(e){}});
     open_();try{origShowTab("home")}catch(e){}try{scrollTo(0,0)}catch(e){}}
 

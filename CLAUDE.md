@@ -58,4 +58,4 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 - **Quora is dropped.** Do not draft, post or chase Quora answers. The quora bots stay in the repo but are muted from the Today List.
 
 ## Never email (Bekir, Nov 29, 2026)
-- **Never email Hadi (tazetrick@gmail.com), Arthur Peron (arthurlouisperon@gmail.com), "Nick" or "Abdalah"** (no account or contact found for the last two yet; add them to `mailoff` and `outreach-suppressed.json` the moment an address turns up). Covers bots, discount emails, bumps, everything.
+- **Never email Hadi (tazetrick@gmail.com), Arthur Peron (arthurlouisperon@gmail.com), Nicolas Abdallah** (no account or email found yet; add him to `mailoff` and `outreach-suppressed.json` the moment an address turns up). Covers bots, discount emails, bumps, everything.

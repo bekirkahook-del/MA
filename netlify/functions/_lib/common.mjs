@@ -70,7 +70,7 @@ export async function setBilling(uid, data) {
 // ---------- pay tiers (decided on the server from the billing record) ----------
 // free → trial (7 days, once per account) → season ($29 / 4 months) → pro (monthly, yearly, founding)
 export const AI_LIMITS = {
-  free: Number(process.env.AI_LIMIT_FREE || 3),
+  free: Number(process.env.AI_LIMIT_FREE || 1),
   trial: Number(process.env.AI_LIMIT_TRIAL || 20),
   season: Number(process.env.AI_LIMIT_SEASON || 40),
   pro: Number(process.env.AI_LIMIT_PRO || 100),

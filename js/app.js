@@ -2012,7 +2012,7 @@ $("#proBtn").onclick=()=>showTab("pro");
 $("#avBtn").onclick=()=>showPlayer({id:myId||"me",...myStats()});$("#setBtn").onclick=()=>showTab("settings");
 
 /* ---------- M&A Pro ---------- */
-let FREE_GRADES=3;
+let FREE_GRADES=1;
 function isPro(){const p=S.pro;if(!p||!p.plan)return false;if(p.plan==="trial")return p.until?Date.now()<p.until:(Date.now()-p.start)<7*864e5;return true}
 function proLabel(){const p=S.pro;if(!isPro())return p&&p.plan==="trial"?"Trial ended":"Free";return p.plan==="trial"?`Trial · ${Math.max(1,Math.ceil(((p.until||p.start+7*864e5)-Date.now())/864e5))} days left`:({monthly:"Pro · Monthly",yearly:"Pro · Yearly",max:"Max · Monthly",maxyearly:"Max · Yearly",founding:"Pro · Founding Member",season:"Pro · Season Pass"})[p.plan]||"Pro"}
 const gradesToday=()=>(S.grades||{})[today()]||0;
@@ -2030,7 +2030,7 @@ function upgrade(reason){openPanel(`<div class="label">M&A Pro</div><h2>${esc(re
 
 function renderPro(){const el=$("#proPage");if(!el)return;const pro=isPro();
   const plans=[["monthly","Monthly","$9.99","per month","Full Pro, billed monthly."],["yearly","Yearly","$69.99","per year","About $5.83 a month. Best for a full recruiting cycle.",true],["season","Season Pass","$29","4 months","Built around recruiting season. No renewal."]];
-  const rows=[["Every training track",1,1],["Daily question, Rapid Fire, weekly Gauntlet",1,1],["Profile, leaderboards, follows and endorsements",1,1],["LBO and DCF builders, firm pay ladders, The Wire",1,1],["AI uses per day (grading, resume review, debriefs, judging)","3","100 (Max: 400)"],["AI-graded mock interviews",`${FREE_GRADES} a day`,"Unlimited"],["Interview bank","Basic and Intermediate","Every level"],["Pro League: monthly invite-only Gauntlet",0,1],["Unlimited final-round grading",0,1],["Interview stats by section",1,1],["Pro badge and custom profile banners",0,1],["Voice-style Speak it mode with pace and filler-word scoring",1,1],["Firm-style interview packs: elite boutique, PE, restructuring and markets",0,1],["Weekly focus plan that adapts to your weak spots",0,1],["Full modeling library (12 challenges and growing)","5","All"],["Who viewed your profile","Count","Names"],["Application tracker","5 apps","Unlimited"],["AI networking email drafts","1 a day","Unlimited"],["Get Seen: opt-in visibility to recruiting partners",0,1]];
+  const rows=[["Every training track",1,1],["Daily question, Rapid Fire, weekly Gauntlet",1,1],["Profile, leaderboards, follows and endorsements",1,1],["LBO and DCF builders, firm pay ladders, The Wire",1,1],["AI uses per day (grading, resume review, debriefs, judging)","1","100 (Max: 400)"],["AI-graded mock interviews",`${FREE_GRADES} a day`,"Unlimited"],["Interview bank","Basic and Intermediate","Every level"],["Pro League: monthly invite-only Gauntlet",0,1],["Unlimited final-round grading",0,1],["Interview stats by section",1,1],["Pro badge and custom profile banners",0,1],["Voice-style Speak it mode with pace and filler-word scoring",1,1],["Firm-style interview packs: elite boutique, PE, restructuring and markets",0,1],["Weekly focus plan that adapts to your weak spots",0,1],["Full modeling library (12 challenges and growing)","5","All"],["Who viewed your profile","Count","Names"],["Application tracker","5 apps","Unlimited"],["AI networking email drafts","1 a day","Unlimited"],["Get Seen: opt-in visibility to recruiting partners",0,1]];
   const cell=v=>v===1?'<span class="yes">✓</span>':v===0?'<span class="no">–</span>':esc(v);
   el.innerHTML=`<div class="pro-hero"><div class="label">M&A Pro</div><h1>Everything you need to learn is free.<br>Pro is for winning the seat.</h1>
      <p>Unlimited interview reps, a tougher league, and a profile that stands out when it counts.</p>
@@ -2043,7 +2043,7 @@ function renderPro(){const el=$("#proPage");if(!el)return;const pro=isPro();
    <div class="why4">${[["Prep without limits","Unlimited graded answers, every Advanced question, and unlimited final rounds."],["Compete at the top","A monthly Pro League with its own invite-only board."],["Look the part","Pro badge and custom profile banners."],["See who viewed you","Names of everyone who looked at your profile, not just the count."]].map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join("")}</div>
    <div class="club"><div><div class="label">For finance clubs</div><b>Club plan · priced by your member count</b><p>$6 per member per month. Everyone gets Pro, plus a private club leaderboard and an admin view for officers.</p></div><button class="ghost outline" id="clubBtn">Get a quote</button></div>
    <div id="reviews" class="reviews"></div>
-   <div class="faq">${[["Can I cancel anytime?","Yes. One click in Settings, no emails or calls."],["Will Pro ever charge extra for new content?","No. New tracks, packs and features are included as they launch."],["Does Pro help my leaderboard rank?","Never. Rankings are earned. Pro gets you access and status, not points."],["Is the free version limited?","Every track, the daily question, Rapid Fire, the Gauntlet and your profile stay free forever. AI features are capped at 3 uses a day on Free, 20 a day on the trial and 40 a day on the Season Pass."]].map(([q,a])=>`<details><summary>${q}<span class="chev"></span></summary><p>${a}</p></details>`).join("")}</div>`;
+   <div class="faq">${[["Can I cancel anytime?","Yes. One click in Settings, no emails or calls."],["Will Pro ever charge extra for new content?","No. New tracks, packs and features are included as they launch."],["Does Pro help my leaderboard rank?","Never. Rankings are earned. Pro gets you access and status, not points."],["Is the free version limited?","Every track, the daily question, Rapid Fire, the Gauntlet and your profile stay free forever. AI features are capped at 1 use a day on Free, 20 a day on the trial and 40 a day on the Season Pass."]].map(([q,a])=>`<details><summary>${q}<span class="chev"></span></summary><p>${a}</p></details>`).join("")}</div>`;
   if($("#proTrial"))$("#proTrial").onclick=()=>startPlan("trial");
   el.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>startPlan(b.dataset.plan));
   $("#clubBtn").onclick=()=>window.maClubQuote&&window.maClubQuote();renderReviews()}
@@ -3668,7 +3668,7 @@ function runWeak(tid){const picked=weakPool(tid,8);if(picked.length<3){toast("Cl
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("#wkAgain");if(a){runWeak();return}const d=e.target.closest&&e.target.closest("#wkDone");if(d)closePanel()});
 
 /* quiz: retry misses at the end, explain my mistake */
-const EXPLAIN_FREE=3;const explainsToday=()=>((S.explains||{})[today()]||0);const _expCache=new Map();
+const EXPLAIN_FREE=1;const explainsToday=()=>((S.explains||{})[today()]||0);const _expCache=new Map();
 {const _q2=quiz;quiz=function(opts){const missed=[];const oa=opts.onAnswer;const of=opts.finish;
   const o2={...opts,onAnswer:(n,ok)=>{if(oa)oa(n,ok);if(!ok)missed.push(opts.qs[n]);
       if(!ok&&!opts.isRetest)setTimeout(()=>addExplain(opts.qs[n]),0)},
@@ -3942,7 +3942,7 @@ const peToMonth=s=>{const m=String(s||"").match(/([A-Za-z]{3})[a-z]*\.?\s+(\d{4}
 const peFromMonth=v=>{const m=String(v||"").match(/^(\d{4})-(\d{2})$/);return m?`${PE_MON[+m[2]-1]} ${m[1]}`:""};
 const peHsOk=u=>!u||/^https?:\/\/([a-z0-9-]+\.)*joinhandshake\.com\/\S+$/i.test(u.trim());
 const peLinkOk=u=>!u||/^https?:\/\/(www\.)?linkedin\.com\/in\/[A-Za-z0-9\-_%]+\/?$/i.test(u.trim());
-const PE_AI_FREE=2;const peAiLeft=()=>isPro()?Infinity:Math.max(0,PE_AI_FREE-((S.aiEdits||{})[today()]||0));
+const PE_AI_FREE=1;const peAiLeft=()=>isPro()?Infinity:Math.max(0,PE_AI_FREE-((S.aiEdits||{})[today()]||0));
 function peStrength(p){const ex=(p.exp||[]).filter(e=>e.t||e.o);const items=[
   ["Headline",15,!!(p.headline||"").trim(),"head"],["School",10,!!(p.school||"").trim(),"school"],["Class year",5,/^\d{4}$/.test(p.grad||""),"grad"],["Major",5,!!(p.major||"").trim(),"major"],
   ["Location",5,!!(p.location||"").trim(),"loc"],["Target career",10,!!p.target,"target"],["About (80+ characters)",10,(p.about||"").trim().length>=80,"about"],["Profile photo",10,!!p.photo,"photo"],
@@ -4316,7 +4316,7 @@ const PATH_GOALS={
 };
 const PROF_TO_GOAL={ib:"ib",pe:"pe",hf:"hf",pm:"hf",rx:"pc",mc:"mc"};
 const PATH_STAT={hs9:"High school, 9th grade",hs10:"High school, 10th grade",hs11:"High school, 11th grade",hs12:"High school, 12th grade",c1:"College freshman",c2:"College sophomore",c3:"College junior",c4:"College senior",work:"Working already"};
-const PATH_PLAN_FREE=3;
+const PATH_PLAN_FREE=1;
 const pathAiLeft=()=>isPro()?Infinity:Math.max(0,PATH_PLAN_FREE-((S.pathAi||{})[today()]||0));
 
 function pathState(){

@@ -9,7 +9,7 @@ export default async (req) => {
   if (!(await hitLimit("trial", user.id, 10, 3600))) return tooMany();
   const b = (await getBilling(user.id)) || {};
   const tier = tierOf(b);
-  if (tier === "pro" || tier === "season") return json(409, { error: "You already have Pro", code: "paid" });
+  if (tier === "pro" || tier === "max" || tier === "season") return json(409, { error: "You already have Pro", code: "paid" });
   if (b.trialStart) return json(409, { error: "You've already used your free trial", code: "used", until: b.trialUntil || 0 });
   const now = Date.now();
   // Trials started before the switch to 3 days (Nov 12, 2026, 3pm ET) keep their original 7 days.

@@ -3,8 +3,10 @@ import { json, getUser, stripe, getBilling, SITE, foundingCount, FOUNDING_CAP, h
 import { clubQuote } from "./_lib/clubprice.mjs";
 
 const PLANS = {
-  monthly:  { name: "M&A Pro (Monthly)",  amount: 900,  interval: "month" },
-  yearly:   { name: "M&A Pro (Yearly)",   amount: 6900, interval: "year" },
+  monthly:  { name: "M&A Pro (Monthly)",  amount: 999,  interval: "month" },
+  max:      { name: "M&A Max (Monthly)",  amount: 1999, interval: "month" },
+  maxyearly:{ name: "M&A Max (Yearly)",   amount: 12999, interval: "year" },
+  yearly:   { name: "M&A Pro (Yearly)",   amount: 6999, interval: "year" },
   founding: { name: "M&A Pro (Founding Member)", amount: 4900, interval: "year" },
   season:   { name: "M&A Pro Season Pass (4 months)", amount: 2900 }, // one-time
 };
@@ -40,7 +42,7 @@ export default async (req) => {
 
   const bill = await getBilling(user.id);
   if (plan === "founding" && (!bill || bill.plan !== "founding") && (await foundingCount()) >= FOUNDING_CAP)
-    return json(409, { error: "Founding Member spots are sold out. The yearly plan is $69.", code: "sold_out" });
+    return json(409, { error: "Founding Member spots are sold out. The yearly plan is $69.99.", code: "sold_out" });
   const price_data = { currency: "usd", unit_amount: P.amount, product_data: { name: P.name } };
   if (P.interval) price_data.recurring = { interval: P.interval };
   const params = {

@@ -4,7 +4,7 @@ import { verifyStripeSignature } from "./_lib/security.mjs";
 import { confirmedEmail, sendOne } from "./_lib/mail.mjs";
 
 const secret = () => (process.env.STRIPE_WEBHOOK_SECRET || process.env.STRIPESECRETWEBHOOKMNA || "").trim();
-const PLANS = new Set(["monthly", "yearly", "founding", "season"]);
+const PLANS = new Set(["monthly", "yearly", "founding", "season", "max", "maxyearly"]);
 const plan = (v, fallback) => (PLANS.has(v) ? v : fallback);
 const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 

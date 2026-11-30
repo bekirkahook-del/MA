@@ -20,7 +20,6 @@
 
   const st=document.createElement("style");
   st.textContent=`html.gate-pre body>*:not(#mkPlan):not(.auth-ov){visibility:hidden}
-body.gate-on>*:not(#mkPlan):not(.auth-ov){filter:blur(8px);opacity:.32;pointer-events:none;user-select:none;transition:filter .25s ease,opacity .25s ease}
 body.gate-on{overflow:hidden}
 #mkPlan{position:fixed;inset:0;z-index:9995;overflow:auto;background:var(--paper,#EEF1F5);background:color-mix(in srgb,var(--paper,#EEF1F5) 72%,transparent);-webkit-backdrop-filter:blur(9px) saturate(1.1);backdrop-filter:blur(9px) saturate(1.1);color:var(--ink,#13203B);font-family:var(--body,system-ui,sans-serif);-webkit-overflow-scrolling:touch}
 #mkPlan[hidden]{display:none}

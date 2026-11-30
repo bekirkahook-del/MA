@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T16:51:23Z",
+ "updated": "2026-11-30T16:51:33Z",
  "TICKER_DATE": "Nov 20",
  "TICKER": [
   [
@@ -162,18 +162,10 @@
  "EARN": [
   [
    "2026-12-01",
-   "MRVL",
-   "Marvell Technology",
-   "AMC",
-   "$1.10",
-   ""
-  ],
-  [
-   "2026-12-01",
-   "OKTA",
-   "Okta",
-   "AMC",
-   "",
+   "CPRT",
+   "Copart",
+   "BMO",
+   "$0.39",
    ""
   ],
   [
@@ -185,11 +177,43 @@
    ""
   ],
   [
+   "2026-12-01",
+   "MRVL",
+   "Marvell Technology",
+   "AMC",
+   "$1.10",
+   ""
+  ],
+  [
+   "2026-12-01",
+   "NTAP",
+   "NetApp",
+   "AMC",
+   "$2.61",
+   ""
+  ],
+  [
+   "2026-12-01",
+   "OKTA",
+   "Okta",
+   "AMC",
+   "",
+   ""
+  ],
+  [
    "2026-12-02",
    "CRM",
    "Salesforce",
    "AMC",
    "$3.45",
+   ""
+  ],
+  [
+   "2026-12-02",
+   "M",
+   "Macy's",
+   "",
+   "",
    ""
   ],
   [
@@ -209,11 +233,19 @@
    ""
   ],
   [
-   "2026-12-02",
-   "M",
-   "Macy's",
-   "",
-   "",
+   "2026-12-03",
+   "DG",
+   "Dollar General",
+   "BMO",
+   "$1.41",
+   ""
+  ],
+  [
+   "2026-12-03",
+   "KR",
+   "Kroger",
+   "BMO",
+   "$1.16",
    ""
   ],
   [
@@ -230,6 +262,62 @@
    "Toronto-Dominion Bank",
    "",
    "",
+   ""
+  ],
+  [
+   "2026-12-03",
+   "ULTA",
+   "Ulta Beauty",
+   "AMC",
+   "$5.70",
+   ""
+  ],
+  [
+   "2026-12-03",
+   "VEEV",
+   "Veeva Systems",
+   "AMC",
+   "$2.34",
+   ""
+  ],
+  [
+   "2026-12-08",
+   "AZO",
+   "AutoZone",
+   "BMO",
+   "$35.43",
+   ""
+  ],
+  [
+   "2026-12-08",
+   "SNPS",
+   "Synopsys",
+   "AMC",
+   "$4.12",
+   ""
+  ],
+  [
+   "2026-12-09",
+   "ADBE",
+   "Adobe",
+   "AMC",
+   "$6.33",
+   ""
+  ],
+  [
+   "2026-12-09",
+   "AVGO",
+   "Broadcom",
+   "AMC",
+   "$3.83",
+   ""
+  ],
+  [
+   "2026-12-10",
+   "COST",
+   "Costco",
+   "AMC",
+   "$4.92",
    ""
   ]
  ],
@@ -249,10 +337,92 @@
   [
    "Screener Charts week ahead",
    "https://screenercharts.com/us/week-ahead"
+  ],
+  [
+   "TheStreet earnings calendar (week of Dec 7)",
+   "https://pro.thestreet.com/earnings/week/2026-12-07"
   ]
  ],
- "NEWS_DATE": "Nov 28, 2026",
+ "NEWS_DATE": "Nov 30, 2026",
  "NEWS": [
+  {
+   "k": "Markets",
+   "d": "Nov 30",
+   "h": "US stocks climb at the open as AI shares extend their recovery, but November is still set for steep monthly losses",
+   "w": "Per Reuters, at 9:35 a.m. ET on Monday the Dow rose 168.75 points, or 0.33%, to 50,943.69, the S&P 500 gained 45.24 points, or 0.62%, to 7,342.73 and the Nasdaq Composite gained 245.22 points, or 1.02%, to 24,374.72.",
+   "m": "Indexes were on course for steep monthly losses after a bruising AI-sector selloff that confirmed a correction earlier in November; Reuters said frequent bargain hunting clashed with worries over heavy AI spending (Reuters). These are early-session figures, not closing levels.",
+   "a": "Interview point: be ready to explain why heavy AI capital spending without clear returns can pull down valuations across a whole sector.",
+   "s": [
+    [
+     "Reuters via Investing.com (Nov 30)",
+     "https://www.investing.com/news/stock-market-news/wall-st-futures-rise-as-ai-trade-steadies-after-volatile-run-5055288"
+    ]
+   ]
+  },
+  {
+   "k": "M&A",
+   "d": "Nov 30",
+   "h": "Targa to buy Blackstone-backed Kinetik for about $13.3 billion in cash and stock",
+   "w": "Targa Resources agreed to acquire Kinetik Holdings in a cash-and-stock deal valued at about $13.3 billion including roughly $4.1 billion of net debt. Holders get $56.00 per share or unit based on Targa's Nov. 25 close: $26.25 in cash plus 0.1042 Targa shares.",
+   "m": "Reuters calculated the price is about 2.4% above Kinetik's Nov. 25 close but about 6.3% below Friday's close, after the stock rallied on takeover speculation. Blackstone is Kinetik's top shareholder; closing is expected in Q1 2027 (Targa; Reuters).",
+   "a": "Interview point: a deal priced off a pre-leak share price can look like a discount once the target trades up on rumors.",
+   "s": [
+    [
+     "Targa press release (Nov 30)",
+     "https://targaresources.gcs-web.com/news-releases/news-release-details/targa-resources-corp-acquire-kinetik-holdings-inc-immediately"
+    ],
+    [
+     "Reuters via CNBC (Nov 30)",
+     "https://www.cnbc.com/amp/2026/11/30/targa-to-buy-kinetik.html"
+    ]
+   ]
+  },
+  {
+   "k": "M&A",
+   "d": "Nov 30",
+   "h": "Clariant to buy Ashland for $4.7 billion with CD&R taking a 30% stake in Clariant to help fund it",
+   "w": "Clariant agreed to acquire Ashland for $74 per share in cash, an enterprise value of $4.7 billion, or 12.1x LTM Q3 2026 EBITDA before synergies and 8.4x with full run-rate synergies.",
+   "m": "CD&R will invest about CHF 1.4-1.5 billion for a 30% stake in Clariant, which is selling its Adsorbents unit to Minerals Technologies for $957 million; JPMorgan, Morgan Stanley and UBS committed the debt financing. Closing is expected toward the end of 2027 (Clariant).",
+   "a": "Interview point: know why buyers quote a post-synergy multiple and why sponsors sometimes fund a strategic deal with a minority equity stake.",
+   "s": [
+    [
+     "Clariant press release (Nov 30)",
+     "https://www.clariant.com/en/Corporate/News/2026/11/Clariant-to-become-a-global-Consumer-Solutions-leader-through-the-acquisition-of-Ashland-and-the-div"
+    ]
+   ]
+  },
+  {
+   "k": "M&A",
+   "d": "Nov 30",
+   "h": "Advance, the Condé Nast owner, agrees to buy Lindblad Expeditions at a $3.2 billion enterprise value",
+   "w": "Advance Publications will pay $41.00 per Lindblad share in cash, a 26% premium to the Nov. 27 close. Lindblad said the enterprise value is about $3.2 billion; Bloomberg put the equity value near $2.7 billion excluding debt.",
+   "m": "The deal has no financing contingency and is expected to close in Spring 2027, subject to Lindblad shareholder and regulatory approvals; Lindblad shares rose 24% premarket (Lindblad; Bloomberg).",
+   "a": "Interview point: be able to bridge equity value to enterprise value by adding net debt, as in $2.7 billion to $3.2 billion here.",
+   "s": [
+    [
+     "Lindblad press release (Nov 30)",
+     "https://investors.expeditions.com/press-releases/news-details/2026/Lindblad-Expeditions-Announces-Agreement-to-be-Acquired-by-Advance/default.aspx"
+    ],
+    [
+     "Bloomberg (Nov 30)",
+     "https://www.bloomberg.com/news/articles/2026-11-30/conde-nast-owner-to-buy-cruise-company-lindblad-for-2-7-billion"
+    ]
+   ]
+  },
+  {
+   "k": "Fed",
+   "d": "Nov 30",
+   "h": "Jobs report on Friday is the last big input before the Fed's Dec. 8-9 meeting; consensus is about 90,000 payrolls",
+   "w": "Per Proactive Investors, the November payrolls report on Dec. 4 is expected to show roughly 90,000 to 100,000 jobs versus 165,000 in October, with unemployment steady at 4.1%; Deutsche Bank forecasts 75,000.",
+   "m": "Fed officials are in their blackout period. Deutsche Bank expects a 25 basis point hike in December and two more in early 2027, and noted the roughly 5.5% equity decline since before the midterms equals almost 30 basis points of hikes if it lasts (Proactive Investors).",
+   "a": "Interview point: explain how a stock selloff tightens financial conditions in a way similar to a rate increase.",
+   "s": [
+    [
+     "Proactive Investors (Nov 30)",
+     "https://www.proactiveinvestors.com/companies/news/1102670/week-ahead-wall-street-faces-jobs-test-as-nvidia-returns-to-washington-1102670.html"
+    ]
+   ]
+  },
   {
    "k": "Markets",
    "d": "Nov 27",
@@ -412,135 +582,164 @@
      "https://www.investing.com/news/stock-market-news/deere-forecasts-fiscal-2027-net-income-below-estimates-5050370"
     ]
    ]
-  },
-  {
-   "k": "Markets",
-   "d": "Nov 25",
-   "h": "US futures fall sharply before the open as Asian stocks sell off",
-   "w": "Per TipRanks as of 5:44 a.m. EST, Nasdaq-100 futures were down 2.55%, S&P 500 futures down 1.54% and Dow futures down 0.82%. Japan's Nikkei 225 fell 2.78% and Shanghai fell 2.03%. Brent fell 0.54% to $90.90 and WTI was down 0.79% at $81.40.",
-   "m": "The article noted reports that the administration is preparing new tariffs on 16 major trading partners, and that US markets close Thursday for Thanksgiving.",
-   "a": "Interview point: explain what futures moves do and don't tell you about the regular session.",
-   "s": [
-    [
-     "TipRanks (Nov 25)",
-     "https://www.tipranks.com/news/stock-market-today-nov-25-wall-street-braces-for-inflation-data-after-tech-led-selloff"
-    ]
-   ]
-  },
-  {
-   "k": "Markets",
-   "d": "Nov 24",
-   "h": "Stocks slip as Nvidia falls 7.6% and Anthropic drops below its $83 IPO price; Dow gains 400+ points",
-   "w": "Per AP, the S&P 500 fell 0.5% Tuesday and the Nasdaq fell 1.5%, while the Dow added more than 400 points. Nvidia fell 7.6% after soaring 31.5% Monday, Anthropic fell 9.3% to below the $83 it first sold for in its IPO last week, CoreWeave sank 12.7% and GE Vernova dropped 5.5%. The 10-year Treasury yield eased to 4.90% from 4.92%, and Brent crude rose 2.4% to $88.78.",
-   "m": "AP noted Democratic midterm wins have raised concerns about more AI regulation, including possible halts to data center construction. Dollar Tree rose 10.5% and Kohl's 15.3% after earnings beats, and consumer confidence improved more than economists expected.",
-   "a": "Interview point: explain why a stock that doubles its recovery in a day can give back gains fast, and what an IPO trading below its offer price signals.",
-   "s": [
-    [
-     "AP Closing Bell via WPTF (Nov 24)",
-     "https://www.wptf.com/2026/11/24/19515/"
-    ],
-    [
-     "Boston Globe / AP (Nov 24)",
-     "https://www.bostonglobe.com/2026/11/24/business/tech-stocks-tuesday/"
-    ],
-    [
-     "Yahoo Finance (Nov 24)",
-     "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-mixed-nvidia-101442654.html"
-    ]
-   ]
-  },
-  {
-   "k": "M&A",
-   "d": "Nov 24",
-   "h": "Sanofi agrees to buy Insmed for $175 a share in cash, about $41 billion",
-   "w": "Sanofi said Tuesday it will pay $175 per share in cash for Insmed, a roughly $41.0 billion equity value and a premium of about 17.5% to Insmed's last close. It expects the deal to close in the first half of 2027, pending Insmed shareholder and regulatory approvals, and to be accretive to earnings per share by the end of 2028.",
-   "m": "Sanofi is paying with debt and cash on hand. PharmTech called it the largest pharma acquisition on a Reuters list since Pfizer's $43 billion purchase of Seagen in 2023.",
-   "a": "Interview point: this is an all-cash deal, so the buyer funds it with cash and new debt and Insmed holders get a fixed price per share, unlike an all-stock deal.",
-   "s": [
-    [
-     "Reuters via Yahoo Finance (Nov 24)",
-     "https://finance.yahoo.com/healthcare/articles/sanofi-strikes-41-billion-deal-064356197.html"
-    ],
-    [
-     "PharmTech (Nov 24)",
-     "https://www.pharmtech.com/view/inhaled-respiratory-drugs-drive-sanofis-41b-insmed-acquisition"
-    ]
-   ]
-  },
-  {
-   "k": "Fed",
-   "d": "Nov 24",
-   "h": "Investors expect another Fed rate hike in December as GDP and PCE inflation data land Wednesday",
-   "w": "Yahoo reported investors anticipate a further Fed increase in December after October's 25-basis-point rise, and that one governor has suggested 50 basis points could be appropriate. NY Fed President John Williams said inflation expectations remain well anchored and he expects price growth to slow to just above 2% in 2027. The Q3 GDP second estimate and October PCE both come out Wednesday at 8:30 a.m. ET.",
-   "m": "The Fed's December decision is due Wednesday Dec 9 at 2:00 p.m. ET. Forecasts for Wednesday's data vary by source.",
-   "a": "Interview point: walk through how a rate hike changes discount rates and why growth stocks and leveraged buyouts feel it first.",
-   "s": [
-    [
-     "Yahoo Finance (Nov 24)",
-     "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-mixed-nvidia-101442654.html"
-    ],
-    [
-     "Finance Calendar: FOMC meetings",
-     "https://www.financecalendar.com/fomc-meetings/"
-    ]
-   ]
-  },
-  {
-   "k": "Earnings",
-   "d": "Nov 24",
-   "h": "HPE falls more than 9% premarket after a 17% jump; Dick's Sporting Goods and Best Buy rise on results",
-   "w": "Per Yahoo, Hewlett Packard Enterprise fell more than 9% premarket Tuesday after gaining more than 17% Monday, following fiscal Q4 revenue of $14.55 billion and free cash flow of $1.92 billion, both above consensus, plus a $5 billion added buyback. AP reported Dick's Sporting Goods shares up 16% on better-than-expected net income and revenue, and Best Buy up more than 6% on its strongest quarterly comparable-store sales growth in years.",
-   "m": "Premarket moves can fade or reverse by the close. Analysts flagged uncertainty about AI infrastructure spending in 2027 to 2029.",
-   "a": "Interview point: explain why a stock can fall on a beat when guidance or the prior run-up already priced in good news.",
-   "s": [
-    [
-     "Yahoo Finance (Nov 24)",
-     "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-mixed-nvidia-101442654.html"
-    ],
-    [
-     "Boston Globe / AP (Nov 24)",
-     "https://www.bostonglobe.com/2026/11/24/business/tech-stocks-tuesday/"
-    ]
-   ]
   }
  ],
  "NEWS_QUIZ": [
   [
-   "The S&P 500 gained 5.6% in a holiday-shortened week. What does a move like that right after a sharp selloff most likely show?",
+   "Clariant's Ashland price is 12.1x EBITDA before synergies and 8.4x with full synergies. Why quote the second number?",
    [
-    "Volatility is elevated and sentiment can reverse quickly",
-    "Volatility has disappeared",
-    "Trading volume was zero",
-    "The Fed set index levels"
+    "It shows what the buyer effectively pays if cost savings are fully achieved",
+    "It is the price the Fed approves",
+    "It removes all debt from the deal",
+    "It is the multiple Ashland trades at today"
    ],
    0,
-   "Large swings in both directions within days are the signature of high volatility."
+   "Acquirers cite a post-synergy multiple to argue the price is lower once the expected cost savings are counted."
   ],
   [
-   "Puig is buying 75% of Artessence from Advent and the founder keeps 25%. What is the founder's stake called?",
+   "Kinetik's $56 offer is 2.4% above its Nov. 25 close but 6.3% below Friday's close. What most likely explains the gap?",
    [
-    "A rollover or retained minority stake",
+    "The stock rallied on takeover speculation after the leak",
+    "The Fed raised rates",
+    "The deal is all stock",
+    "Kinetik split its shares"
+   ],
+   0,
+   "Offers are set against the unaffected price; once a leak lifts the stock, the headline premium can turn into a discount to the current price."
+  ],
+  [
+   "Deutsche Bank says a 5.5% equity decline equals almost 30 bp of rate hikes. Which idea is that?",
+   [
+    "Tighter financial conditions",
     "A leveraged recap",
-    "A tender offer",
-    "A spin-off"
+    "A dividend recap",
+    "A go-shop"
    ],
    0,
-   "Sellers who keep part of the equity are rolling over, which keeps them aligned with the new owner."
-  ],
-  [
-   "Canaccord's take-private has a 45-day go-shop. What is its purpose?",
-   [
-    "To let the company solicit competing bids after signing",
-    "To ban other bidders",
-    "To set the Fed rate",
-    "To delist the shares early"
-   ],
-   0,
-   "A go-shop lets the board test the market for a better offer, which supports the fairness of the price."
+   "Falling stock prices raise the cost of capital and tighten financial conditions, similar to a rate increase."
   ]
  ],
- "DEALS_DATE": "Nov 28, 2026",
+ "DEALS_DATE": "Nov 30, 2026",
  "DEALS": [
+  {
+   "id": "d63",
+   "buyer": "Targa Resources",
+   "target": "Kinetik Holdings (Blackstone-backed)",
+   "value": "$13.3B (incl. $4.1B net debt)",
+   "usd": 13.3,
+   "date": "Nov 30, 2026",
+   "terms": [
+    "Cash-and-stock deal valued at about $13.3 billion",
+    "$56.00 per share or unit: $26.25 cash plus 0.1042 Targa shares",
+    "About 2.4% above Kinetik's Nov. 25 close, about 6.3% below Friday's close (Reuters)",
+    "Holders of more than 50% of voting power signed support agreements",
+    "Closing expected in Q1 2027"
+   ],
+   "what": "Targa Resources agreed on Monday, Nov. 30 to acquire Kinetik Holdings in a cash-and-stock transaction valued at about $13.3 billion, including roughly $4.1 billion of net debt.",
+   "why": "Kinetik brings about 4,000 miles of gas gathering pipeline and about 2.8 Bcf/d of Permian Delaware processing capacity, which Targa says extends its system and adds fee-based cash flows.",
+   "say": "\"Targa priced the offer off its Nov. 25 close, before the takeover leak, so it is a small premium to the unaffected price but below where Kinetik traded on Friday.\"",
+   "src": [
+    [
+     "Targa press release (Nov 30)",
+     "https://targaresources.gcs-web.com/news-releases/news-release-details/targa-resources-corp-acquire-kinetik-holdings-inc-immediately"
+    ],
+    [
+     "Reuters via CNBC (Nov 30)",
+     "https://www.cnbc.com/amp/2026/11/30/targa-to-buy-kinetik.html"
+    ]
+   ],
+   "q": [
+    [
+     "Kinetik's offer is 2.4% above its Nov. 25 close but 6.3% below Friday's close. Why?",
+     [
+      "Kinetik's stock rose on takeover speculation after the leak",
+      "Kinetik paid a special dividend",
+      "The deal is all cash",
+      "Targa's stock fell 6%"
+     ],
+     0,
+     "The offer is measured against the unaffected price, and the leak lifted the stock above it."
+    ]
+   ]
+  },
+  {
+   "id": "d62",
+   "buyer": "Clariant (with CD&R equity)",
+   "target": "Ashland",
+   "value": "$4.7B EV",
+   "usd": 4.7,
+   "date": "Nov 30, 2026",
+   "terms": [
+    "$74 per share in cash; enterprise value $4.7 billion",
+    "12.1x LTM Q3 2026 EBITDA before synergies, 8.4x fully synergized",
+    "About $170 million of run-rate synergies identified",
+    "CD&R invests about CHF 1.4-1.5 billion for a 30% stake in Clariant",
+    "Closing expected toward the end of 2027"
+   ],
+   "what": "Clariant agreed on Nov. 30 to buy 100% of Ashland for $74 per share in cash and to sell its Adsorbents business to Minerals Technologies for $957 million.",
+   "why": "The combination targets consumer-facing markets such as health and pharma, cosmetics and personal care, with pro forma LTM sales of about CHF 4.9 billion.",
+   "say": "\"Clariant is quoting 12.1x EBITDA, or 8.4x once the $170 million of synergies are counted, and a sponsor, CD&R, is funding part of it with a minority equity stake.\"",
+   "src": [
+    [
+     "Clariant press release (Nov 30)",
+     "https://www.clariant.com/en/Corporate/News/2026/11/Clariant-to-become-a-global-Consumer-Solutions-leader-through-the-acquisition-of-Ashland-and-the-div"
+    ]
+   ],
+   "q": [
+    [
+     "Why does Clariant quote 8.4x as well as 12.1x EBITDA?",
+     [
+      "The lower multiple assumes full run-rate synergies are achieved",
+      "It excludes Ashland's debt",
+      "It is the Fed-approved multiple",
+      "It is Ashland's own multiple"
+     ],
+     0,
+     "A fully synergized multiple shows the effective price if the expected cost savings are delivered."
+    ]
+   ]
+  },
+  {
+   "id": "d61",
+   "buyer": "Advance Publications",
+   "target": "Lindblad Expeditions",
+   "value": "$3.2B EV ($2.7B equity)",
+   "usd": 3.2,
+   "date": "Nov 30, 2026",
+   "terms": [
+    "$41.00 per share in cash, a 26% premium to the Nov. 27 close",
+    "Enterprise value about $3.2 billion; equity value about $2.7 billion excluding debt (Bloomberg)",
+    "No financing contingency",
+    "Closing expected in Spring 2027, subject to shareholder and regulatory approvals",
+    "Lindblad will delist from Nasdaq"
+   ],
+   "what": "Advance, the family-held owner of Condé Nast, agreed on Nov. 30 to take Lindblad Expeditions private for $41.00 per share in cash.",
+   "why": "Lindblad runs expedition travel brands, including National Geographic-Lindblad Expeditions, and the buyer is a private family-held investor rather than a sponsor fund.",
+   "say": "\"The gap between $2.7 billion of equity value and $3.2 billion of enterprise value is Lindblad's net debt, and the buyer is a family holding company with no financing contingency.\"",
+   "src": [
+    [
+     "Lindblad press release (Nov 30)",
+     "https://investors.expeditions.com/press-releases/news-details/2026/Lindblad-Expeditions-Announces-Agreement-to-be-Acquired-by-Advance/default.aspx"
+    ],
+    [
+     "Bloomberg (Nov 30)",
+     "https://www.bloomberg.com/news/articles/2026-11-30/conde-nast-owner-to-buy-cruise-company-lindblad-for-2-7-billion"
+    ]
+   ],
+   "q": [
+    [
+     "Lindblad's equity value is about $2.7B and its enterprise value $3.2B. What explains the $0.5B gap?",
+     [
+      "Net debt",
+      "A termination fee",
+      "Synergies",
+      "Taxes"
+     ],
+     0,
+     "Enterprise value equals equity value plus net debt (and other claims), so the difference is mainly net debt."
+    ]
+   ]
+  },
   {
    "id": "d60",
    "buyer": "Brookfield",
@@ -954,81 +1153,6 @@
    ]
   },
   {
-   "id": "d47",
-   "buyer": "TPG and Corpay",
-   "target": "BILL Holdings",
-   "value": "$6.0B ($63.25/share cash)",
-   "usd": 6,
-   "date": "Nov 19, 2026",
-   "terms": [
-    "$63.25 per share in cash",
-    "Values BILL at about $6.0 billion",
-    "31% premium to the 60-day VWAP ending Nov 16",
-    "TPG takes a majority stake; Corpay a minority stake",
-    "Largest holder Starboard Value and CEO René Lacerte agreed to vote for it",
-    "Expected to close in the first half of 2027"
-   ],
-   "what": "Accounts-payable software company BILL Holdings agreed to be taken private by TPG, partnering with payments company Corpay, for $63.25 a share in cash, valuing BILL at about $6.0 billion. The price is a 31% premium to BILL's 60-day volume-weighted average price before talks leaked. Founder René Lacerte stays CEO.",
-   "why": "BILL's stock had fallen far from its highs, so a private-equity buyer could pay a premium and still buy in cheaply. Corpay gets a strategic stake in a business-payments platform. TPG and Corpay used the same playbook to buy AvidXchange in 2025.",
-   "say": "\"It's a take-private: TPG pays a 31% premium in cash for a fallen software stock, with Corpay as a strategic partner, betting the business is worth more out of public markets.\"",
-   "src": [
-    [
-     "BILL Holdings 8-K (SEC)",
-     "https://www.sec.gov/Archives/edgar/data/0001786352/000119312526469396/d176726dex991.htm"
-    ]
-   ],
-   "q": [
-    [
-     "BILL's 31% premium is measured against its 60-day VWAP. Why use an average price instead of the last close?",
-     [
-      "It strips out the jump from leaked deal talks",
-      "It makes the premium look smaller",
-      "Regulators require it",
-      "It includes BILL's debt"
-     ],
-     0,
-     "Shares often jump once talks leak; an average from before the leak shows the real premium over the undisturbed price."
-    ]
-   ]
-  },
-  {
-   "id": "d46",
-   "buyer": "Bending Spoons",
-   "target": "Mailchimp (from Intuit)",
-   "value": "$3.68B (about $368M reinvested in Bending Spoons shares)",
-   "usd": 3.68,
-   "date": "Nov 19, 2026",
-   "terms": [
-    "$3.68B price, subject to cash, debt and working-capital adjustments",
-    "Intuit reinvests about $368M (about 10%) into new Bending Spoons shares",
-    "No financing condition; regulatory approvals required",
-    "Closing expected early 2027",
-    "Intuit agrees to a two-year non-compete after closing"
-   ],
-   "what": "Intuit agreed to sell Mailchimp to Bending Spoons for $3.68 billion, announced Nov 19. About $368 million of the proceeds goes back into newly issued Bending Spoons shares, so Intuit keeps a small stake in the buyer. Closing is expected in early 2027.",
-   "why": "Intuit sheds a non-core unit and keeps some upside; Bending Spoons adds another digital business. Source text is AI-generated, so check figures against the filings.",
-   "say": "\"Intuit gets cash now and keeps some upside by rolling about 10% of the price into the buyer's stock, while Bending Spoons gets a scaled product to run more efficiently.\"",
-   "src": [
-    [
-     "Panabee (Nov 19)",
-     "https://www.panabee.com/news/bending-spoons-agrees-to-buy-mailchimp-for-3-68-billion-with-368-million-intuit-reinvest"
-    ]
-   ],
-   "q": [
-    [
-     "Intuit takes about 10% of the Mailchimp price in the buyer's new shares. What is one effect?",
-     [
-      "Intuit keeps some upside in the buyer",
-      "Intuit pays Bending Spoons",
-      "No regulatory approval is needed",
-      "The price becomes all debt"
-     ],
-     0,
-     "Taking buyer stock means the seller shares in the buyer's future value."
-    ]
-   ]
-  },
-  {
    "id": "d38",
    "buyer": "Marvell Technology",
    "target": "Lumentum",
@@ -1075,56 +1199,6 @@
      ],
      0,
      "A reverse termination fee protects the target, which can lose years and business momentum if regulators block the merger."
-    ]
-   ]
-  },
-  {
-   "id": "d33",
-   "buyer": "DoorDash",
-   "target": "Instacart (Maplebear)",
-   "value": "~$17B",
-   "usd": 17,
-   "date": "Oct 29, 2026",
-   "terms": [
-    "$65.00 per share",
-    "At least 75% cash",
-    "26% premium"
-   ],
-   "what": "DoorDash agreed to buy Instacart's parent company, Maplebear, for $65 a share, about $17 billion of equity value. Instacart holders can choose cash, DoorDash stock or a mix, but stock is capped at 25% of the total, and the deal should close by late 2027 or the first half of 2028.",
-   "why": "DoorDash gets the leading U.S. grocery-delivery platform and its retailer software, plus a bigger ad business. Together they can offer local grocers one delivery network to compete with Walmart and Amazon.",
-   "say": "\"It's a mostly-cash strategic deal funded with a bridge loan, so the key risks are antitrust review and how much new debt DoorDash takes on while trying to keep its investment-grade rating.\"",
-   "src": [
-    [
-     "DoorDash press release",
-     "https://ir.doordash.com/news/news-details/2026/DoorDash-to-Acquire-Instacart-to-Help-Local-Stores-Win/default.aspx"
-    ],
-    [
-     "InsideArbitrage",
-     "https://www.insidearbitrage.com/2026/10/doordash-to-acquire-instacart-for-17-billion/"
-    ]
-   ],
-   "q": [
-    [
-     "DoorDash is paying for Instacart with at least 75% cash and at most 25% DoorDash stock. What is the main benefit of the stock portion for DoorDash?",
-     [
-      "It uses less new debt and protects the credit rating",
-      "It guarantees antitrust approval from regulators",
-      "It lets DoorDash skip the shareholder vote",
-      "It locks in a lower price per Instacart share"
-     ],
-     0,
-     "Paying part of the price in stock means borrowing less, which helps DoorDash keep its investment-grade rating."
-    ],
-    [
-     "JPMorgan gave DoorDash a 364-day bridge loan commitment for the Instacart deal. What is a bridge loan used for?",
-     [
-      "Paying Instacart's employee retention bonuses",
-      "Covering the breakup fee if the deal fails",
-      "Short-term funding until bonds are issued later",
-      "Buying back DoorDash shares after closing"
-     ],
-     2,
-     "A bridge loan guarantees the cash is there at signing; the buyer usually replaces it with longer-term bonds before or at closing."
     ]
    ]
   }

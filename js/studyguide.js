@@ -29,10 +29,10 @@
   function personalHTML(p){
     const year=p.year?(p.year+(p.year==="High school"&&p.grade?" · "+p.grade:"")):"Not set";
     const campus=p.schoolRow&&Array.isArray(p.schoolRow[2])?p.schoolRow[2].filter(Boolean):[];
-    const campusHTML=campus.length?("<p><b>Campus starting points:</b> "+campus.map(esc).join(" · ")+"</p><p class=\\"meta\\">Check each group’s current membership and recruiting dates.</p>"):"";
-    const missing=(!p.school||!p.year||!p.goal)?("<p class=\\"meta\\">Add your school, year, and goal to your plan for a more tailored next copy.</p>"):"";
-    return "<section class=\\"personal\\"><p class=\\"kick\\">Built around your plan</p><h2>"+(p.name?esc(p.name)+"’s":"Your")+" recruiting guide</h2>"+
-      "<div class=\\"plan-grid\\"><div><small>School</small><b>"+(p.school?esc(p.school):"Not set")+"</b></div><div><small>Year</small><b>"+esc(year)+"</b></div><div><small>Goal</small><b>"+(p.goal?esc(p.goal):"Not set")+"</b></div></div>"+
+    const campusHTML=campus.length?("<p><b>Campus starting points:</b> "+campus.map(esc).join(" · ")+"</p><p class=\"meta\">Check each group’s current membership and recruiting dates.</p>"):"";
+    const missing=(!p.school||!p.year||!p.goal)?("<p class=\"meta\">Add your school, year, and goal to your plan for a more tailored next copy.</p>"):"";
+    return "<section class=\"personal\"><p class=\"kick\">Built around your plan</p><h2>"+(p.name?esc(p.name)+"’s":"Your")+" recruiting guide</h2>"+
+      "<div class=\"plan-grid\"><div><small>School</small><b>"+(p.school?esc(p.school):"Not set")+"</b></div><div><small>Year</small><b>"+esc(year)+"</b></div><div><small>Goal</small><b>"+(p.goal?esc(p.goal):"Not set")+"</b></div></div>"+
       "<p><b>Your focus:</b> "+esc(YEAR_FOCUS[p.year]||"Build technical skills, learn your recruiting calendar, and practice for your target role.")+"</p>"+
       (p.goal?"<p><b>Goal path:</b> "+esc(p.goal)+". The track sequence below follows your saved plan when available.</p>":"")+campusHTML+missing+"</section>";
   }
@@ -86,7 +86,7 @@
     const ok=paid();
     return `<div class="sguide" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--brass,#b08a3e);border-radius:4px;padding:14px 18px;margin:16px 0">
       <div><b>${scope}</b><div style="font-size:13px;color:var(--ink-2,#5b6579)">Every level, key idea, worked example and practice question, arranged around your saved school, year and goal. It is generated only when you click.</div></div>
-      <button class="ghost outline" data-guide="${scope==="Complete study guide: every track"?"all":"track"}">${ok?"Generate my guide":"Unlock with Pro"}</button></div>`;
+      <button class="ghost outline" data-guide="${scope.includes("every track")?"all":"track"}">${ok?"Generate my guide":"Unlock with Pro or Max"}</button></div>`;
   }
 
   // track page

@@ -11,7 +11,9 @@
   if(!window.maInApp)window.maInApp=()=>/FBAN|FBAV|FB_IAB|FBIOS|Instagram|musical_ly|BytedanceWebview|TikTok|Snapchat|\bLine\/|Twitter|LinkedInApp/i.test(navigator.userAgent||"");
   const PEND="ma-pending-plan",WEL="ma-welcome",GUEST="ma-guest",TOK="sb-nbakxpnhcfzdosbzbupd-auth-token";
   const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
-  const ev=n=>{try{window.maEv&&maEv(n)}catch(e){}};
+  /* gate.js runs before grow.js defines maEv, so early events (gate_shown!) are queued and sent the moment it exists */
+  const evQ=[];let evT=0;
+  const ev=n=>{try{if(window.maEv){window.maEv(n);return}evQ.push(n);if(!evT)evT=setInterval(()=>{if(window.maEv){clearInterval(evT);evQ.splice(0).forEach(x=>{try{window.maEv(x)}catch(e){}})}},100);setTimeout(()=>clearInterval(evT),15000)}catch(e){}};
   const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   /* the plan now comes first: the old "profile setup first" popup for brand-new accounts is retired */
   LS.set("ma-prof-first","1");
@@ -64,6 +66,7 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
 @media(max-width:560px){.mp-next li{grid-template-columns:30px 1fr}.mp-next button{grid-column:1/-1;width:100%}}`;
   document.head.appendChild(st);
 
+  const shownOnce={};
   let state="checking";/* checking | gate | ok */
   const hasTok=()=>{try{const t=JSON.parse(LS.get(TOK)||"null");return !!(t&&(t.refresh_token||(t.currentSession&&t.currentSession.refresh_token)))}catch(e){return false}};
   const onboarded=()=>{try{return !!((S.onb&&S.onb.done)||(S.plan&&S.plan.order&&S.plan.year&&S.plan.target))&&complete()}catch(e){return false}};
@@ -97,7 +100,7 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
     const names=window.maSchoolNames||[];
     root.innerHTML=`<div class="mp-wrap">
       <div class="mp-top"><div class="mp-brand">M<span>&amp;</span>A Prep</div>${signed?(editing?`<button type="button" class="mp-in" id="mpBack">Back</button>`:""):`<button type="button" class="mp-in" id="mpIn">Sign in</button>`}</div>
-      ${(()=>{const w=!signed&&!editing&&wallHead();if(w)ev("gate_matched_head");return w?`<div class="mp-head"><span class="k">${w.k} · free</span><h1 id="mpTitle">${w.h}</h1><p>${w.p}</p></div>`:`<div class="mp-head"><span class="k">Free · 30 seconds</span><h1 id="mpTitle">${editing?"Edit my plan":"Make my plan"}</h1><p>Your step-by-step path to an offer, built around your school and your year.</p></div>`})()}
+      ${(()=>{const w=!signed&&!editing&&wallHead();if(w&&!shownOnce.mh){shownOnce.mh=1;ev("gate_matched_head")}return w?`<div class="mp-head"><span class="k">${w.k} · free</span><h1 id="mpTitle">${w.h}</h1><p>${w.p}</p></div>`:`<div class="mp-head"><span class="k">Free · 30 seconds</span><h1 id="mpTitle">${editing?"Edit my plan":"Make my plan"}</h1><p>Your step-by-step path to an offer, built around your school and your year.</p></div>`})()}
       <form class="mp-card" id="mpForm" novalidate>
         <label class="mp-f"><span>Your name${signed||(window.maInApp&&maInApp())?"":" <small style=\"font-weight:500\">(or use Google)</small>"}</span><input id="mpNm" maxlength="40" placeholder="First and last name" autocomplete="name" value="${esc(name)}"></label>
         <label class="mp-f"><span>School <small style="font-weight:500">(optional)</small></span><input id="mpSch" list="mpSchL" maxlength="80" placeholder="e.g. Ohio State" autocomplete="organization" value="${esc(school)}"></label>
@@ -177,10 +180,10 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
   function inert(on){[...document.body.children].forEach(el=>{if(el.id==="mkPlan"||el.classList.contains("auth-ov")||el.classList.contains("ma-cn")||el.tagName==="SCRIPT"||el.tagName==="STYLE")return;
     if(on){if(!el.hasAttribute("inert")){el.setAttribute("inert","");el.dataset.gateInert="1"}}else if(el.dataset.gateInert){el.removeAttribute("inert");delete el.dataset.gateInert}})}
   function show(mode){build();draw(mode);root.hidden=false;document.body.classList.add("gate-on");document.documentElement.classList.remove("gate-pre");inert(true);
-    if(mode!=="loading"){state=editing?"ok":"gate";if(!editing){try{const h=location.hash;if(h&&h!=="#plan")history.replaceState(null,"","/#plan");else if(!h)history.replaceState(null,"","/#plan")}catch(e){}}ev(editing?"gate_edit_open":"gate_shown")}}
+    if(mode!=="loading"){state=editing?"ok":"gate";if(!editing){try{const h=location.hash;if(h&&h!=="#plan")history.replaceState(null,"","/"+location.search+"#plan");else if(!h)history.replaceState(null,"","/"+location.search+"#plan")}catch(e){}}{const k=editing?"gate_edit_open":"gate_shown";if(!shownOnce[k]){shownOnce[k]=1;ev(k)}}}}
   document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="hidden"&&root&&!root.hidden&&!signed&&!editing&&state==="gate")ev("gate_leave")}catch(e){}});
   function hide(){if(root)root.hidden=true;document.body.classList.remove("gate-on");document.documentElement.classList.remove("gate-pre");inert(false)}
-  function open_(){state="ok";hide();try{if(/^#plan$/.test(location.hash))history.replaceState(null,"","/#home")}catch(e){}}
+  function open_(){state="ok";hide();try{if(/^#plan$/.test(location.hash))history.replaceState(null,"","/"+location.search+"#home")}catch(e){}}
   window.maEditPlan=()=>{editing=true;signed=true;show("form")};
 
   const origShowTab=window.showTab;

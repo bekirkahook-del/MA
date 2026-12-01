@@ -20,34 +20,6 @@ export default async (req, context) => {
   const now = new Date();
   const d = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(now); // YYYY-MM-DD
   const H = { apikey: key, "Content-Type": "application/json", ...(key.startsWith("eyJ") ? { Authorization: `Bearer ${key}` } : {}) };
-  if (b.ev && typeof b.ev === "object") { // funnel events: add counts to today's row (data.ev)
-    const add = {}; let n = 0;
-    for (const [k, c] of Object.entries(b.ev)) { const x = Math.round(+c || 0); if (/^[a-z0-9_]{2,40}$/.test(k) && x > 0 && x <= 50 && n < 20) { add[k] = x; n++; } }
-    if (!n) return json(200, { ok: true });
-    const id = `${d}_${v}`;
-    const g = await fetch(`${SB_URL}/rest/v1/docs?col=eq.visits&id=eq.${encodeURIComponent(id)}&select=data`, { headers: H });
-    const rows = g.ok ? await g.json() : [];
-    if (!rows[0]) return json(200, { ok: true, skipped: true });
-    const data = rows[0].data || {}; const evs = data.ev || {};
-    for (const [k, c] of Object.entries(add)) evs[k] = Math.min(500, (evs[k] || 0) + c);
-    data.ev = evs;
-    await fetch(`${SB_URL}/rest/v1/docs?col=eq.visits&id=eq.${encodeURIComponent(id)}`, { method: "PATCH", headers: { ...H, Prefer: "return=minimal" }, body: JSON.stringify({ data }) });
-    return json(200, { ok: true });
-  }
-  if (b.time && typeof b.time === "object") { // time-spent update: add seconds to today's row
-    const add = {}; let n = 0;
-    for (const [k, s] of Object.entries(b.time)) { const sec = Math.round(+s || 0); if (sec > 0 && sec <= 3600 && n < 30) { add[clip(k, 80)] = sec; n++; } }
-    if (!n) return json(200, { ok: true });
-    const id = `${d}_${v}`;
-    const g = await fetch(`${SB_URL}/rest/v1/docs?col=eq.visits&id=eq.${encodeURIComponent(id)}&select=data`, { headers: H });
-    const rows = g.ok ? await g.json() : [];
-    if (!rows[0]) return json(200, { ok: true, skipped: true });
-    const data = rows[0].data || {}; const tm = data.time || {};
-    for (const [k, s] of Object.entries(add)) tm[k] = Math.min(86400, (tm[k] || 0) + s);
-    data.time = tm;
-    await fetch(`${SB_URL}/rest/v1/docs?col=eq.visits&id=eq.${encodeURIComponent(id)}`, { method: "PATCH", headers: { ...H, Prefer: "return=minimal" }, body: JSON.stringify({ data }) });
-    return json(200, { ok: true });
-  }
   let ref = "";
   try { const h = new URL(String(b.r || "")).hostname.replace(/^www\./, ""); if (h && !/mnaprep\.com$/.test(h)) ref = h; } catch (e) {}
   const geo = (context && context.geo) || {};
@@ -59,11 +31,51 @@ export default async (req, context) => {
     region: clip(geo.subdivision && geo.subdivision.name, 40), city: clip(geo.city, 40),
     first: /^\d{4}-\d{2}-\d{2}$/.test(b.f || "") ? b.f : d, acct: !!b.a,
   };
-  const r = await fetch(`${SB_URL}/rest/v1/docs`, {
-    method: "POST",
-    headers: { apikey: key, "Content-Type": "application/json", Prefer: "resolution=ignore-duplicates,return=minimal", ...(key.startsWith("eyJ") ? { Authorization: `Bearer ${key}` } : {}) },
-    body: JSON.stringify({ col: "visits", id: `${d}_${v}`, uid: null, data, updated_at: data.t }),
+  const id = `${d}_${v}`, rowUrl = `${SB_URL}/rest/v1/docs`, q = `col=eq.visits&id=eq.${encodeURIComponent(id)}`;
+  // Merge into today's row without losing anything: create the row if the page-view hasn't landed yet, and only
+  // write if nobody else changed the row meanwhile (retry), so parallel event + time updates can't overwrite each other.
+  async function mutate(fn) {
+    for (let i = 0; i < 14; i++) {
+      if (i) await new Promise((r) => setTimeout(r, 15 + Math.random() * 45)); // back off so parallel writers take turns
+      const g = await fetch(`${rowUrl}?${q}&select=data,updated_at`, { headers: H });
+      const rows = g.ok ? await g.json() : [];
+      if (!rows[0]) {
+        const mk = await fetch(rowUrl, { method: "POST", headers: { ...H, Prefer: "resolution=ignore-duplicates,return=minimal" }, body: JSON.stringify({ col: "visits", id, uid: null, data, updated_at: data.t }) });
+        if (!mk.ok) return false;
+        continue;
+      }
+      const next = fn(rows[0].data || {});
+      if (next === null) return true; // nothing to change
+      const last = i === 13; // only after many collisions: write without the guard so a guard mismatch can never drop data
+      const url = `${rowUrl}?${q}${last || !rows[0].updated_at ? "" : "&updated_at=eq." + encodeURIComponent(rows[0].updated_at)}`;
+      const pr = await fetch(url, { method: "PATCH", headers: { ...H, Prefer: "return=representation" }, body: JSON.stringify({ data: next, updated_at: new Date().toISOString() }) });
+      if (pr.ok && (last || (await pr.json()).length)) return true;
+    }
+    return false;
+  }
+  if (b.ev && typeof b.ev === "object") { // funnel events: add counts to today's row (data.ev)
+    const add = {}; let n = 0;
+    for (const [k, c] of Object.entries(b.ev)) { const x = Math.round(+c || 0); if (/^[a-z0-9_]{2,40}$/.test(k) && x > 0 && x <= 50 && n < 40) { add[k] = x; n++; } }
+    if (!n) return json(200, { ok: true });
+    const ok = await mutate((cur) => { const evs = cur.ev || {}; for (const [k, c] of Object.entries(add)) evs[k] = Math.min(500, (evs[k] || 0) + c); cur.ev = evs; return cur; });
+    if (!ok) console.error("event write failed", id);
+    return json(ok ? 200 : 502, ok ? { ok: true } : { error: "failed" });
+  }
+  if (b.time && typeof b.time === "object") { // time-spent update: add seconds to today's row
+    const add = {}; let n = 0;
+    for (const [k, s] of Object.entries(b.time)) { const sec = Math.round(+s || 0); if (sec > 0 && sec <= 3600 && n < 30) { add[clip(k, 80)] = sec; n++; } }
+    if (!n) return json(200, { ok: true });
+    const ok = await mutate((cur) => { const tm = cur.time || {}; for (const [k, s] of Object.entries(add)) tm[k] = Math.min(86400, (tm[k] || 0) + s); cur.time = tm; return cur; });
+    if (!ok) console.error("time write failed", id);
+    return json(ok ? 200 : 502, ok ? { ok: true } : { error: "failed" });
+  }
+  // page-view: create today's row, or (if an event got there first) fill in whatever it was missing, e.g. the source
+  const ok = await mutate((cur) => {
+    let ch = false;
+    for (const k of ["p", "ref", "src", "cmp", "cc", "country", "region", "city"]) if (!cur[k] && data[k]) { cur[k] = data[k]; ch = true; }
+    if (data.acct && !cur.acct) { cur.acct = true; ch = true; }
+    return ch ? cur : null;
   });
-  if (!r.ok) { console.error("visit insert failed", r.status, await r.text()); return json(502, { error: "failed" }); }
+  if (!ok) { console.error("visit write failed", id); return json(502, { error: "failed" }); }
   return json(200, { ok: true });
 };

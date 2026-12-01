@@ -14,10 +14,14 @@
 
   /* ---------- funnel events ---------- */
   let evBuf={},evT=null;
-  function ev(name){if(notrack())return;const v=LS.get("ma-vid");if(!v)return;evBuf[name]=(evBuf[name]||0)+1;clearTimeout(evT);evT=setTimeout(flush,2500)}
-  function flush(){const v=LS.get("ma-vid");if(!v||!Object.keys(evBuf).length)return;const body=JSON.stringify({v,ev:evBuf});evBuf={};
+  const vid=()=>{let v=LS.get("ma-vid");if(!v){v=Math.random().toString(36).slice(2,10)+Date.now().toString(36);LS.set("ma-vid",v)}return v};
+  const ctx=()=>{try{const q=new URLSearchParams(location.search);let U={};try{U=JSON.parse(LS.get("ma-utm")||"{}")||{}}catch(e){}
+    return {f:LS.get("ma-vfirst")||"",a:!!LS.get("sb-nbakxpnhcfzdosbzbupd-auth-token"),p:location.pathname,r:document.referrer,src:q.get("utm_source")||U.s||"",cmp:q.get("utm_campaign")||U.c||""}}catch(e){return {}}};
+  function ev(name){if(notrack())return;const v=vid();if(!v)return;evBuf[name]=(evBuf[name]||0)+1;clearTimeout(evT);evT=setTimeout(flush,2500)}
+  function flush(){const v=LS.get("ma-vid");if(!v||!Object.keys(evBuf).length)return;const body=JSON.stringify({v,ev:evBuf,...ctx()});evBuf={};
     try{fetch("/.netlify/functions/hit",{method:"POST",headers:{"Content-Type":"application/json"},body,keepalive:true}).catch(()=>{})}catch(e){}}
   addEventListener("pagehide",flush);
+  addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});
   window.maEv=ev;
 
   const css=`.gw-ov{position:fixed;inset:0;z-index:9998;background:rgba(10,16,32,.55);display:grid;place-items:center;padding:16px;animation:gwIn .2s ease}

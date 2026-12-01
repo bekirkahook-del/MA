@@ -17,7 +17,11 @@
     if(localStorage.getItem("ma-vday")===day)return;
     const q=new URLSearchParams(location.search);
     const a=!!localStorage.getItem("sb-nbakxpnhcfzdosbzbupd-auth-token");
-    const body=JSON.stringify({v,f,a,p:location.pathname,r:document.referrer,src:q.get("utm_source")||"",cmp:q.get("utm_campaign")||""});
+    /* remember where they came from (the wall and in-app browsers can lose the URL later) */
+    try{const us=(q.get("utm_source")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20),uc=(q.get("utm_campaign")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,40);
+      if(us||uc)localStorage.setItem("ma-utm",JSON.stringify({s:us,c:uc,at:Date.now()}))}catch(e){}
+    let U={};try{U=JSON.parse(localStorage.getItem("ma-utm")||"{}")||{}}catch(e){}
+    const body=JSON.stringify({v,f,a,p:location.pathname,r:document.referrer,src:q.get("utm_source")||U.s||"",cmp:q.get("utm_campaign")||U.c||""});
     const go=()=>fetch("/.netlify/functions/hit",{method:"POST",headers:{"Content-Type":"application/json"},body,keepalive:true})
       .then(r=>{if(r.ok)localStorage.setItem("ma-vday",day)}).catch(()=>{});
     setTimeout(go,400);
@@ -39,7 +43,8 @@
         const t=(lb.split("·")[0]||h).replace(/[0-9]+/g,"").replace(/\s+/g," ").trim().slice(0,40);return vn+" › "+(t||"pop-up")}
       const pane=view&&[...view.querySelectorAll("[data-pane]")].find(x=>!x.hidden);return vn+(pane?" › "+pane.dataset.pane:"")}catch(e){return "page"}};
     setInterval(()=>{if(document.visibilityState!=="visible"||Date.now()-last>60000)return;const k=where();buf[k]=(buf[k]||0)+5;n+=5;if(n>=120)flush()},5000);
-    const flush=()=>{if(!n)return;const body=JSON.stringify({v,time:buf});buf={};n=0;
+    const flush=()=>{if(!n)return;let U={};try{U=JSON.parse(localStorage.getItem("ma-utm")||"{}")||{}}catch(e){}
+      const body=JSON.stringify({v,time:buf,f:localStorage.getItem("ma-vfirst")||"",a:!!localStorage.getItem("sb-nbakxpnhcfzdosbzbupd-auth-token"),p:location.pathname,r:document.referrer,src:U.s||"",cmp:U.c||""});buf={};n=0;
       try{fetch("/.netlify/functions/hit",{method:"POST",headers:{"Content-Type":"application/json"},body,keepalive:true}).catch(()=>{})}catch(e){}};
     addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});addEventListener("pagehide",flush);
   }catch(e){}

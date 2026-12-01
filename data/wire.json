@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T16:51:33Z",
+ "updated": "2026-12-01T17:05:00Z",
  "TICKER_DATE": "Nov 20",
  "TICKER": [
   [
@@ -109,19 +109,10 @@
   ]
  ],
  "RECAP": {
-  "d": "Nov 27",
-  "t": "Nov 27 close (CNBC/Reuters, half-day session ending 1 p.m. ET): the Dow rose 591.99 points, or 1.18%, to 50,774.94, the S&P 500 gained 1.60% to 7,297.49 and the Nasdaq Composite gained 2.31% to 24,129.50. For the week the S&P 500 rose 5.6%, the Nasdaq 6.68% and the Dow 5.46%, as investors returned to battered AI-linked shares after Thanksgiving."
+  "d": "Nov 30",
+  "t": "Nov 30 close (CNBC/AP/Fox Business): the Dow rose 48.79 points, or 0.1%, to 50,823.73, the S&P 500 gained 47.24 points, or 0.65%, to 7,344.73 and the Nasdaq Composite gained 349.71 points, or 1.45%, to 24,479.21. For November the Nasdaq lost 3.8%, the S&P 500 3.1% and the Dow 1.8%, as the AI trade struggled."
  },
  "CAL": [
-  [
-   "Tue Dec 1",
-   "ISM manufacturing PMI and JOLTS",
-   "ISM manufacturing PMI and JOLTS job openings at 10:00 a.m. ET. The prior ISM reading was 55.5 and the consensus is 55.0; JOLTS is forecast at 7.45 million vs 7.52 million.",
-   [
-    "TD Economics (Nov 27)",
-    "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-11-27/upcoming.htm"
-   ]
-  ],
   [
    "Wed Dec 2",
    "ADP employment",
@@ -152,27 +143,36 @@
   [
    "Wed Dec 9",
    "Fed rate decision",
-   "The Fed's Dec. 8-9 meeting decision; CME FedWatch gave a 99.2% chance of a quarter-point hike to 4.00%-4.25% as of Nov. 27.",
+   "The Fed's Dec. 8-9 meeting decision at 2:00 p.m. ET, with a press conference at 2:30 p.m. CME FedWatch gave a 99.2% chance of a quarter-point hike as of Nov. 27; TipRanks put it at 92% on Dec. 1, and Sharecast cited about a 5% chance of a half-point move.",
    [
     "Investing.com (Nov 27)",
     "https://www.investing.com/analysis/feds-december-rate-hike-is-priced-in-but-january-remains-uncertain-200692473"
+   ]
+  ],
+  [
+   "Thu Dec 10",
+   "November CPI",
+   "Consumer price index for November at 8:30 a.m. ET.",
+   [
+    "TiltRadar earnings and macro calendar",
+    "https://tiltradar.com/earnings"
    ]
   ]
  ],
  "EARN": [
   [
    "2026-12-01",
-   "CPRT",
-   "Copart",
-   "BMO",
-   "$0.39",
+   "CRDO",
+   "Credo Technology",
+   "AMC",
+   "",
    ""
   ],
   [
    "2026-12-01",
    "MDB",
    "MongoDB",
-   "",
+   "AMC",
    "",
    ""
   ],
@@ -202,6 +202,14 @@
   ],
   [
    "2026-12-02",
+   "AEO",
+   "American Eagle Outfitters",
+   "AMC",
+   "",
+   ""
+  ],
+  [
+   "2026-12-02",
    "CRM",
    "Salesforce",
    "AMC",
@@ -210,9 +218,17 @@
   ],
   [
    "2026-12-02",
+   "FIVE",
+   "Five Below",
+   "AMC",
+   "",
+   ""
+  ],
+  [
+   "2026-12-02",
    "M",
    "Macy's",
-   "",
+   "BMO",
    "",
    ""
   ],
@@ -220,7 +236,7 @@
    "2026-12-02",
    "SNOW",
    "Snowflake",
-   "",
+   "AMC",
    "",
    ""
   ],
@@ -242,10 +258,26 @@
   ],
   [
    "2026-12-03",
+   "DOCU",
+   "Docusign",
+   "AMC",
+   "",
+   ""
+  ],
+  [
+   "2026-12-03",
    "KR",
    "Kroger",
    "BMO",
    "$1.16",
+   ""
+  ],
+  [
+   "2026-12-03",
+   "PATH",
+   "UiPath",
+   "AMC",
+   "",
    ""
   ],
   [
@@ -290,6 +322,14 @@
   ],
   [
    "2026-12-08",
+   "LULU",
+   "lululemon",
+   "AMC",
+   "",
+   ""
+  ],
+  [
+   "2026-12-08",
    "SNPS",
    "Synopsys",
    "AMC",
@@ -313,6 +353,22 @@
    ""
   ],
   [
+   "2026-12-09",
+   "CHWY",
+   "Chewy",
+   "BMO",
+   "",
+   ""
+  ],
+  [
+   "2026-12-10",
+   "CIEN",
+   "Ciena",
+   "BMO",
+   "",
+   ""
+  ],
+  [
    "2026-12-10",
    "COST",
    "Costco",
@@ -323,39 +379,103 @@
  ],
  "EARN_SRC": [
   [
+   "TiltRadar earnings and macro calendar (Nov 30)",
+   "https://tiltradar.com/earnings"
+  ],
+  [
+   "FinancialMarkets.com, week's earnings (Nov 30)",
+   "https://www.financialmarkets.com/article/this-weeks-earnings-land-between-a-jobs-report-and-an-expected-fed-hike"
+  ],
+  [
    "TheStreet earnings calendar (week of Nov 30)",
    "https://pro.thestreet.com/earnings/week/2026-11-30"
-  ],
-  [
-   "FOREX.com weekly outlook (Nov 30-Dec 4)",
-   "https://www.forex.com/ie/news-and-analysis/weekly-market-outlook-30-november-4-december-2026/"
-  ],
-  [
-   "Morningstar, week ahead (Nov 27)",
-   "https://www.morningstar.com/markets/whats-happening-markets-this-week-34"
-  ],
-  [
-   "Screener Charts week ahead",
-   "https://screenercharts.com/us/week-ahead"
   ],
   [
    "TheStreet earnings calendar (week of Dec 7)",
    "https://pro.thestreet.com/earnings/week/2026-12-07"
   ]
  ],
- "NEWS_DATE": "Nov 30, 2026",
+ "NEWS_DATE": "Dec 1, 2026",
  "NEWS": [
+  {
+   "k": "Fed",
+   "d": "Dec 1",
+   "h": "Job openings beat at 7.739 million and ISM manufacturing holds at 55.4 as the 10-year yield tops 5%",
+   "w": "October JOLTS job openings were 7.739 million vs a 7.44 million forecast, and the November ISM manufacturing PMI was 55.4 vs 55.0 expected (55.5 in October). The ISM prices index eased to 70.2 from 75.2.",
+   "m": "The 10-year Treasury yield rose above 5% after the reports; FedWatch had a December quarter-point hike fully priced in before the data (FXEmpire).",
+   "a": "Interview point: explain why a hot jobs-openings number pushes yields up, and what higher rates do to LBO returns and M&A volume.",
+   "s": [
+    [
+     "FXEmpire (Dec 1)",
+     "https://www.fxempire.com/forecasts/article/reaction-manufacturing-pmi-and-jolts-1648866"
+    ],
+    [
+     "Sharecast (Dec 1)",
+     "https://www.sharecast.com/news/market-report-us/wall-street-nyse-dow-jones-nasdaq-stocks-equities-nvidia-jolts-pmi--24336594.html"
+    ]
+   ]
+  },
   {
    "k": "Markets",
    "d": "Nov 30",
-   "h": "US stocks climb at the open as AI shares extend their recovery, but November is still set for steep monthly losses",
-   "w": "Per Reuters, at 9:35 a.m. ET on Monday the Dow rose 168.75 points, or 0.33%, to 50,943.69, the S&P 500 gained 45.24 points, or 0.62%, to 7,342.73 and the Nasdaq Composite gained 245.22 points, or 1.02%, to 24,374.72.",
-   "m": "Indexes were on course for steep monthly losses after a bruising AI-sector selloff that confirmed a correction earlier in November; Reuters said frequent bargain hunting clashed with worries over heavy AI spending (Reuters). These are early-session figures, not closing levels.",
-   "a": "Interview point: be ready to explain why heavy AI capital spending without clear returns can pull down valuations across a whole sector.",
+   "h": "Tech lifts stocks on the last day of November, but all three indexes still lost for the month",
+   "w": "The Dow closed at 50,823.73 (+0.1%), the S&P 500 at 7,344.73 (+0.65%) and the Nasdaq at 24,479.21 (+1.45%). For November the Nasdaq fell 3.8%, the S&P 500 3.1% and the Dow 1.8%.",
+   "m": "CNBC said Nvidia fell 25% in November amid a suspected Chinese espionage scandal, and CEO Jensen Huang faces a public Senate Banking hearing on Thursday.",
+   "a": "Interview point: be ready to say why one stock falling 25% can drag a whole index when it is a large share of the S&P 500.",
    "s": [
     [
-     "Reuters via Investing.com (Nov 30)",
-     "https://www.investing.com/news/stock-market-news/wall-st-futures-rise-as-ai-trade-steadies-after-volatile-run-5055288"
+     "CNBC (Dec 1)",
+     "https://www.cnbc.com/2026/11/30/stock-market-today-live-updates.html"
+    ],
+    [
+     "AP (Nov 30)",
+     "https://apnews.com/article/wall-street-stocks-dow-nasdaq-01d37d1c7da807972b4c6e288369340b"
+    ],
+    [
+     "Fox Business (Nov 30)",
+     "https://www.foxbusiness.com/markets/stocks-11-30-2026"
+    ]
+   ]
+  },
+  {
+   "k": "M&A",
+   "d": "Dec 1",
+   "h": "KKR bids about $1.06 billion to take curry chain Ichibanya private in Japan",
+   "w": "KKR will launch a tender offer at 1,250 yen per share, a 3.6% premium to Monday's 1,206 yen close. Ichibanya would also buy out top shareholder House Foods at 873 yen per share after the tender, bringing the total to about 169 billion yen.",
+   "m": "Ichibanya's board endorsed the bid and KKR aims to start the tender around late January after clearances (Bloomberg via Japan Times).",
+   "a": "Interview point: explain why a buyer pays a thin premium when the stock already ran up on reports that it was the preferred bidder.",
+   "s": [
+    [
+     "Bloomberg via Japan Times (Dec 1)",
+     "https://www.japantimes.co.jp/business/2026/12/01/companies/kkr-japan-curry-chain-ichibanya/"
+    ]
+   ]
+  },
+  {
+   "k": "M&A",
+   "d": "Dec 1",
+   "h": "RoundTable Healthcare sells Everwell Health to Balchem for $810 million",
+   "w": "The price is $725 million in cash at closing plus up to $85 million of contingent payment tied to Everwell's 2027 performance. RoundTable built Everwell from its 2021 purchase of Nutrition21.",
+   "m": "The deal is expected to close by the end of 2026, subject to customary conditions including regulatory clearance (RoundTable press release).",
+   "a": "Interview point: be able to explain an earnout, the contingent part of the price, and why sellers and buyers use it.",
+   "s": [
+    [
+     "PR Newswire (Dec 1)",
+     "https://www.prnewswire.com/news-releases/roundtable-healthcare-partners-agrees-to-sell-everwell-health-to-balchem-corporation-for-810-million-302954031.html"
+    ]
+   ]
+  },
+  {
+   "k": "Markets",
+   "d": "Dec 1",
+   "h": "Jefferies trims big-bank earnings estimates by about 1%, saying an AI buildout slowdown is its base case",
+   "w": "Jefferies cut EPS estimates about 1% for Bank of America, Citigroup, JPMorgan and Wells Fargo. It estimates AI-linked investment banking fees reached $11.3 billion in 2026 so far, up 125% year over year and 43% of global fee-wallet growth.",
+   "m": "In its illustrative scenario with AI fees down 10%, IB revenue would land below consensus by 4.9% at Wells Fargo and 4.8% at Bank of America (Investing.com).",
+   "a": "Interview point: know why a bank's advisory fees depend on a few mega-deals, and what happens to fee pools if that wave slows.",
+   "s": [
+    [
+     "Investing.com (Dec 1)",
+     "https://www.investing.com/news/stock-market-news/ai-boom-losing-steam-jefferies-cuts-us-big-bank-earnings-forecasts-5058713"
     ]
    ]
   },
@@ -518,109 +638,152 @@
      "https://corporate.virbac.com/home/news-media/financial-public-releases/pagecontent/tous-les-communiques-financiers/virbac-to-acquire-axiota-animal-health-inc-creating-a-leading-gl.html"
     ]
    ]
-  },
-  {
-   "k": "Earnings",
-   "d": "Nov 26",
-   "h": "Marvell and Salesforce headline a light earnings week as the November jobs report lands Dec 4",
-   "w": "Per FOREX.com, Marvell reports Tuesday Dec 1 after the close against estimates of $1.10 per share on $3.15 billion of revenue, and Salesforce reports Wednesday Dec 2 after the close against $3.45 per share on $11.46 billion. Okta also reports Dec 1 after the close.",
-   "m": "Markets entered the break pricing a quarter-point Fed hike in December, so Friday's jobs report is the main data risk (FOREX.com).",
-   "a": "Interview point: explain why guidance and remaining performance obligations can matter more than the quarterly beat for a software stock.",
-   "s": [
-    [
-     "FOREX.com weekly outlook (Nov 26)",
-     "https://www.forex.com/ie/news-and-analysis/weekly-market-outlook-30-november-4-december-2026/"
-    ],
-    [
-     "TheStreet earnings calendar",
-     "https://pro.thestreet.com/earnings/week/2026-11-30"
-    ]
-   ]
-  },
-  {
-   "k": "Fed",
-   "d": "Nov 25",
-   "h": "October PCE inflation hits 3.8% and Q3 GDP is revised up to 4.3%, keeping a December Fed hike near-certain",
-   "w": "Particle reports core PCE rose to 3.3% and the Commerce Department revised third-quarter real GDP to a 4.3% annualized pace on stronger consumer spending and a surge in business investment in software and AI. Financial markets have priced in a near-certain quarter-point hike at the Fed's Dec. 8-9 meeting.",
-   "m": "ABC News (a pre-release preview) put the odds of a quarter-point hike at about 97% per CME FedWatch and said a December hike would be the central bank's second in four months.",
-   "a": "Interview point: explain why strong GDP plus sticky inflation pushes the Fed toward hikes, and what higher rates do to discount rates and deal valuations.",
-   "s": [
-    [
-     "Particle: PCE 3.8%, Q3 GDP 4.3% (Nov 25)",
-     "https://particle.news/story/pce-inflation-rises-to-38-as-q3-gdp-is-revised-up-to-43"
-    ],
-    [
-     "ABC News preview (Nov 25)",
-     "https://abcnews.com/Business/inflation-report-provide-feds-preferred-gauge-prices-ahead/story?id=138410424"
-    ]
-   ]
-  },
-  {
-   "k": "M&A",
-   "d": "Nov 25",
-   "h": "Todd Boehly's consortium signs a US-backed share swap to buy Lukoil's international assets",
-   "w": "Per Reuters, Boehly (CEO and owner of Eldridge) leads a consortium that includes the US International Development Finance Corp. It will swap Lukoil securities worth $10 billion for the international assets, which two people familiar valued at around $16 billion. The assets span 11 countries and produce around 350,000 barrels of oil a day. Closing could take up to a year and needs OFAC approval.",
-   "m": "The swapped shares go into a UAE escrow account so Lukoil gets no windfall, a structure meant to satisfy the US Treasury's sanctions on Lukoil. The DFC stake gives the US a share of future profits after private investors recover capital plus an agreed return.",
-   "a": "Interview point: explain how sanctions and regulatory approval shape deal structure, and why a share swap into escrow differs from a cash purchase.",
-   "s": [
-    [
-     "Reuters via Global Banking & Finance (Nov 25)",
-     "https://www.globalbankingandfinance.com/exclusive-boehly-signs-us-backed-share-swap-deal-buy-lukoil/"
-    ]
-   ]
-  },
-  {
-   "k": "Earnings",
-   "d": "Nov 25",
-   "h": "Deere forecasts fiscal 2027 net income of $4.50 billion to $5.25 billion, below the $5.91 billion analysts expected",
-   "w": "Per Reuters, Deere's fourth-quarter net income was $1.05 billion, or $3.89 a share, versus $4.05 expected, while net sales of $10.51 billion beat the $10.37 billion estimate. The forecast includes a one-time non-cash charge of $250 million to $400 million tied to a pension payout. Deere cited a subdued ag market and weak crop prices.",
-   "m": "Deere recorded $383 million in tariff recoveries in fiscal 2026, and expects construction and forestry sales to be flat to up 10%, helped by AI data center buildout.",
-   "a": "Interview point: explain why a company can beat on sales but still be marked down on guidance.",
-   "s": [
-    [
-     "Reuters via Investing.com (Nov 25)",
-     "https://www.investing.com/news/stock-market-news/deere-forecasts-fiscal-2027-net-income-below-estimates-5050370"
-    ]
-   ]
   }
  ],
  "NEWS_QUIZ": [
   [
-   "Clariant's Ashland price is 12.1x EBITDA before synergies and 8.4x with full synergies. Why quote the second number?",
+   "KKR's Ichibanya offer is only a 3.6% premium to Monday's close. What most likely explains the thin premium?",
    [
-    "It shows what the buyer effectively pays if cost savings are fully achieved",
-    "It is the price the Fed approves",
-    "It removes all debt from the deal",
-    "It is the multiple Ashland trades at today"
+    "The stock had already risen on reports KKR was the preferred bidder",
+    "KKR is paying in shares",
+    "The Fed cut rates",
+    "Ichibanya is private"
    ],
    0,
-   "Acquirers cite a post-synergy multiple to argue the price is lower once the expected cost savings are counted."
+   "The stock ran up two weeks ago on the bidder report, so the premium to the latest close is small."
   ],
   [
-   "Kinetik's $56 offer is 2.4% above its Nov. 25 close but 6.3% below Friday's close. What most likely explains the gap?",
+   "Balchem pays $725M at closing plus up to $85M tied to Everwell's 2027 performance. What is the second piece called?",
    [
-    "The stock rallied on takeover speculation after the leak",
-    "The Fed raised rates",
-    "The deal is all stock",
-    "Kinetik split its shares"
+    "Contingent consideration (an earnout)",
+    "A breakup fee",
+    "A dividend",
+    "A synergy"
    ],
    0,
-   "Offers are set against the unaffected price; once a leak lifts the stock, the headline premium can turn into a discount to the current price."
+   "A contingent payment depends on future results, which bridges a valuation gap between buyer and seller."
   ],
   [
-   "Deutsche Bank says a 5.5% equity decline equals almost 30 bp of rate hikes. Which idea is that?",
+   "Job openings beat forecasts and the 10-year yield rose above 5%. Why does a hot labor number push yields up?",
    [
-    "Tighter financial conditions",
-    "A leveraged recap",
-    "A dividend recap",
-    "A go-shop"
+    "It raises odds of tighter Fed policy",
+    "It lowers inflation",
+    "It cuts bond supply",
+    "It lifts the dollar only"
    ],
    0,
-   "Falling stock prices raise the cost of capital and tighten financial conditions, similar to a rate increase."
+   "Strong labor data supports more Fed hikes, so investors demand higher yields."
   ]
  ],
- "DEALS_DATE": "Nov 30, 2026",
+ "DEALS_DATE": "Dec 1, 2026",
  "DEALS": [
+  {
+   "id": "d66",
+   "buyer": "MidOcean Energy",
+   "target": "Santos (stake increase)",
+   "value": "A$3.4B (US$2.3B) proposal",
+   "usd": 2.3,
+   "date": "Dec 1, 2026",
+   "terms": [
+    "A$3.4 billion (about US$2.3 billion) offer to raise its stake in Santos",
+    "Set out in a letter of intent, not a signed deal",
+    "MidOcean is a Saudi- and US-backed LNG investor"
+   ],
+   "what": "MidOcean Energy made an offer worth A$3.4 billion to increase its holding in Australian gas producer Santos, according to a letter of intent reported by Reuters on Dec. 1.",
+   "why": "Reuters tied it to the Iran war lifting demand for LNG supply from outside the Middle East.",
+   "say": "\"This is a proposal in a letter of intent, so it is not a signed deal yet, and the price is for a bigger stake, not the whole company.\"",
+   "src": [
+    [
+     "Reuters via Boursorama (Dec 1)",
+     "https://www.boursorama.com/bourse/actualites/offres-du-jour-fusions-et-acquisitions-af9bd1f718dfd1419e54c9a02cb40843"
+    ]
+   ],
+   "q": [
+    [
+     "MidOcean's Santos offer is in a letter of intent. What does that mean?",
+     [
+      "It is a non-binding proposal, not a signed deal",
+      "The deal is closed",
+      "Regulators approved it",
+      "It is an all-stock merger"
+     ],
+     0,
+     "A letter of intent sets out a proposal, but it does not bind either side."
+    ]
+   ]
+  },
+  {
+   "id": "d65",
+   "buyer": "Balchem",
+   "target": "Everwell Health (RoundTable-backed)",
+   "value": "$810M",
+   "usd": 0.81,
+   "date": "Dec 1, 2026",
+   "terms": [
+    "$725 million cash at closing",
+    "Up to $85 million contingent on 2027 performance",
+    "RoundTable built Everwell from its 2021 purchase of Nutrition21",
+    "Expected to close by the end of 2026"
+   ],
+   "what": "RoundTable Healthcare Partners agreed to sell portfolio company Everwell Health to Balchem for $810 million.",
+   "why": "Everwell sells ten branded, patent-protected functional ingredients backed by more than 150 scientific publications, which fits Balchem's health and nutrition ingredient business.",
+   "say": "\"RoundTable bought Nutrition21 in 2021, added bolt-ons and is exiting to a strategic buyer, with $85 million of the price depending on 2027 results.\"",
+   "src": [
+    [
+     "RoundTable press release via PR Newswire (Dec 1)",
+     "https://www.prnewswire.com/news-releases/roundtable-healthcare-partners-agrees-to-sell-everwell-health-to-balchem-corporation-for-810-million-302954031.html"
+    ]
+   ],
+   "q": [
+    [
+     "Part of Balchem's price depends on Everwell's 2027 results. What is that called?",
+     [
+      "An earnout (contingent consideration)",
+      "A breakup fee",
+      "A dividend recap",
+      "A ticking fee"
+     ],
+     0,
+     "An earnout pays more only if the target hits agreed targets."
+    ]
+   ]
+  },
+  {
+   "id": "d64",
+   "buyer": "KKR",
+   "target": "Ichibanya",
+   "value": "~$1.06B (about 169B yen)",
+   "usd": 1.06,
+   "date": "Dec 1, 2026",
+   "terms": [
+    "Tender offer at 1,250 yen per share, a 3.6% premium to Monday's 1,206 yen close",
+    "After the tender, Ichibanya buys out House Foods at 873 yen per share",
+    "Total about 169 billion yen per Bloomberg calculations",
+    "Tender expected to start around late January"
+   ],
+   "what": "KKR plans a tender offer to take Japanese curry restaurant operator Ichibanya, owner of CoCo Ichibanya, private.",
+   "why": "Bloomberg said overseas private equity firms have been buying Japanese fast-food chains as governance reforms push listed companies to go private.",
+   "say": "\"The premium is only 3.6% because the stock already jumped two weeks ago on the report that KKR was preferred bidder, and the board endorsed the offer.\"",
+   "src": [
+    [
+     "Bloomberg via Japan Times (Dec 1)",
+     "https://www.japantimes.co.jp/business/2026/12/01/companies/kkr-japan-curry-chain-ichibanya/"
+    ]
+   ],
+   "q": [
+    [
+     "KKR's offer is a 3.6% premium. Why so thin?",
+     [
+      "The shares had already run up on bidder reports",
+      "KKR is paying with debt only",
+      "House Foods blocked a higher price",
+      "Japan caps premiums"
+     ],
+     0,
+     "The share price already reflected the expected bid."
+    ]
+   ]
+  },
   {
    "id": "d63",
    "buyer": "Targa Resources",
@@ -852,43 +1015,6 @@
    ]
   },
   {
-   "id": "d57",
-   "buyer": "Virbac",
-   "target": "Axiota Animal Health (from Paine Schwartz Partners)",
-   "value": "$315M (cash)",
-   "usd": 0.315,
-   "date": "Nov 25, 2026",
-   "terms": [
-    "All-cash deal valued at $315 million for 100% of Axiota",
-    "Axiota is a Paine Schwartz Partners portfolio company",
-    "Adds about $47 million of US revenue",
-    "Closing expected by end of January 2027",
-    "Subject to HSR antitrust clearance"
-   ],
-   "what": "Virbac, an animal health company, signed a definitive agreement on Nov 25 to buy Axiota Animal Health, a cattle-health company owned by private equity firm Paine Schwartz Partners, for $315 million in cash.",
-   "why": "Axiota brings Multimin and Lactipro and a US dairy, beef and feedlot sales team, expanding Virbac's North American footprint. Virbac expects about 30 basis points of adjusted EBIT margin improvement in 2027 and about 50 basis points by 2030.",
-   "say": "\"This is a sponsor exit to a strategic buyer: Paine Schwartz sells Axiota to a company that can fold it into an existing sales network.\"",
-   "src": [
-    [
-     "Virbac press release (Nov 25)",
-     "https://corporate.virbac.com/home/news-media/financial-public-releases/pagecontent/tous-les-communiques-financiers/virbac-to-acquire-axiota-animal-health-inc-creating-a-leading-gl.html"
-    ]
-   ],
-   "q": [
-    [
-     "Virbac is buying Axiota from Paine Schwartz Partners. What kind of transaction is this for Paine Schwartz?",
-     [
-      "A private equity exit",
-      "A leveraged recapitalization",
-      "A spin-off",
-      "A tender offer"
-     ],
-     0,
-     "A sponsor selling a portfolio company to a buyer is an exit."
-    ]
-   ]
-  },
-  {
    "id": "d56",
    "buyer": "Todd Boehly consortium (with US DFC)",
    "target": "Lukoil international assets",
@@ -1040,42 +1166,6 @@
    ]
   },
   {
-   "id": "d52",
-   "buyer": "ABB",
-   "target": "Ziehl-Abegg",
-   "value": "$2.65B EV ($2.22B equity)",
-   "usd": 2.65,
-   "date": "Nov 23, 2026",
-   "terms": [
-    "Enterprise value $2.65B; equity value $2.22B",
-    "1.9x EV/Sales and 18.6x EV/EBITDA on 2026 numbers",
-    "About $1.4B of 2026 revenue, mid-single-digit operational EBITA margin",
-    "Expected to close in the second half of 2027, subject to regulatory approvals"
-   ],
-   "what": "ABB signed an agreement to acquire Ziehl-Abegg, a maker of high-efficiency electronically commutated (EC) fans and integrated motors, at a $2.65 billion enterprise value, announced November 23.",
-   "why": "The fans add to ABB's Motion portfolio of motors and drives and broaden its offering for HVAC, industrial cooling and thermal management. ABB expects the EBITDA multiple to fall toward low double digits with synergies.",
-   "say": "\"The enterprise value is $2.65B but equity is $2.22B; the difference is net debt and similar claims the buyer takes on.\"",
-   "src": [
-    [
-     "ABB press release (Nov 23)",
-     "https://new.abb.com/news/detail/140614/abb-to-acquire-ziehl-abegg-expanding-offering-for-hvac-and-industrial-cooling-applications"
-    ]
-   ],
-   "q": [
-    [
-     "ABB's price is $2.65B enterprise value but $2.22B equity value. What explains the gap?",
-     [
-      "Net debt and other claims ahead of equity holders",
-      "ABB's expected synergies",
-      "The HSR filing fee",
-      "A control premium"
-     ],
-     0,
-     "Enterprise value is equity value plus net debt and similar claims, so it is higher when the target carries net debt."
-    ]
-   ]
-  },
-  {
    "id": "d51",
    "buyer": "CrowdStrike",
    "target": "Zscaler",
@@ -1114,41 +1204,6 @@
      ],
      0,
      "With a fixed exchange ratio the number of shares is set, so the dollar value moves with the buyer's share price."
-    ]
-   ]
-  },
-  {
-   "id": "d48",
-   "buyer": "MasTec",
-   "target": "Murphy Corporation",
-   "value": "~$1.25B cash (plus earnout)",
-   "usd": 1.25,
-   "date": "Nov 20, 2026",
-   "terms": [
-    "About $1.25B in cash, subject to customary purchase-price adjustments",
-    "Potential earnout based on Murphy's cumulative three-year performance after closing",
-    "Murphy is a mechanical contractor serving mission-critical end markets"
-   ],
-   "what": "Infrastructure contractor MasTec agreed to buy Murphy Corporation, a mechanical contractor serving mission-critical end markets, for about $1.25 billion in cash, announced November 20. Sellers can earn more through an earnout tied to Murphy's performance over the three years after closing.",
-   "why": "MasTec expands its U.S. mechanical contracting work into mission-critical projects. The earnout shares risk: part of the price is only paid if Murphy keeps performing.",
-   "say": "\"An earnout bridges a valuation gap: the seller thinks the business is worth more, the buyer isn't sure, so part of the price depends on future results.\"",
-   "src": [
-    [
-     "MasTec press release (Nov 20)",
-     "https://investors.mastec.com/news-releases/news-release-details/mastec-enters-definitive-agreement-acquire-murphy-corporation"
-    ]
-   ],
-   "q": [
-    [
-     "Part of MasTec's price for Murphy depends on Murphy's results after closing. What is that called?",
-     [
-      "An earnout",
-      "A breakup fee",
-      "A tender offer",
-      "A collar"
-     ],
-     0,
-     "An earnout pays the seller more later if the business hits agreed performance targets."
     ]
    ]
   },

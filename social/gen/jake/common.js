@@ -1,7 +1,7 @@
 // shared helpers for the Jake stories
 const A=window.API,{THREE,cam,person,pose,el,anchor,ease,back}=A;
 export {A,THREE,cam,person,pose,el,anchor,ease,back};
-export const JAKE={shirt:'#2e5bd8',pants:'#2a2f45',hair:'#4a2f1d'};
+export const JAKE={shirt:'#24272c',sleeve:'#24272c',tee:true,pants:'#2a2f45',hair:'#4a2f1d'}; // standing rule: Jake wears the FINANCE BRO tee in every video
 export const lerp=(a,b,k)=>a+(b-a)*k;
 export function camMove(p0,p1,l0,l1,k){k=ease(k);cam.position.set(lerp(p0[0],p1[0],k),lerp(p0[1],p1[1],k),lerp(p0[2],p1[2],k));cam.lookAt(lerp(l0[0],l1[0],k),lerp(l0[1],l1[1],k),lerp(l0[2],l1[2],k))}
 export const clampX=x=>Math.min(730,Math.max(350,x));
@@ -11,7 +11,7 @@ export function fadeIn(e,lt,at){e.style.opacity=ease((lt-at)/0.25)}
 export function desk(P0,screen,mode,{expr}={}){A.room();const d=A.deskWithScreen(0,0,screen);const P=person(Object.assign({},P0,expr?{expr}:{}));P.g.position.set(0,0,0.95);P.g.rotation.y=Math.PI;P.mode=mode;A.scene.add(P.g);return {d,P}}
 export const deskCam=(lt,D,side=1)=>camMove([1.5*side,2.7,4.6],[1.1*side,2.5,3.6],[0,1.8,-0.3],[0,1.9,-0.3],lt/D);
 export const screenCam=(lt,D)=>camMove([0,2.3,2.6],[0,2.15,1.3],[0,2.1,-0.3],[0,2.15,-0.3],Math.min(1,lt/(D*0.6)));
-export function endCard(s,names){A.skyline();s.J=person(Object.assign({},JAKE,{shirt:'#f4f4f4',suit:'#1d2433',sleeve:'#1d2433',tie:'#c9a227',prop:'briefcase',expr:'happy'}));A.scene.add(s.J.g);
+export function endCard(s,names){A.skyline();s.J=person(Object.assign({},JAKE,{prop:'briefcase',expr:'happy'}));A.scene.add(s.J.g);
   s.e=el('end',`<div class="t">PRACTICE FREE · LINK IN BIO</div><img src="qr.png"><div class="u">mnaprep.com</div><div class="s">${names} fictional. AI voice.</div>`);s.e.style.opacity=0}
 export function endFrame(s,lt,D){pose(s.J,lt);camMove([0,1.6,7],[0,1.5,6],[0,1.3,0],[0,1.3,0],lt/D);s.e.style.opacity=ease((lt-0.05)/0.25)}
 /* bus interior with scenery sliding past the windows */

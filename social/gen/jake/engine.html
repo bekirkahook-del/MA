@@ -55,8 +55,9 @@ function person(o){const P={};const g=new THREE.Group();const skin=o.skin||'#e0b
   const headMat=[M(skin),M(skin),M(skin),M(skin),new THREE.MeshLambertMaterial({map:fA}),M(skin)];
   const hip=new THREE.Group();hip.position.y=0.95;g.add(hip);
   const torso=box(0.62,0.72,0.34,o.shirt||'#2e5bd8',0,0.36,0,hip);
-  if(o.tie)box(0.1,0.5,0.02,o.tie,0,0.4,0.18,hip);
-  if(o.suit){box(0.2,0.62,0.02,o.suit,-0.2,0.38,0.175,hip);box(0.2,0.62,0.02,o.suit,0.2,0.38,0.175,hip)}
+  if(o.tee){const cv=document.createElement('canvas');cv.width=256;cv.height=256;const c=cv.getContext('2d');c.textAlign='center';c.font='900 70px Impact,Arial Black,DejaVu Sans,sans-serif';c.fillStyle='#f2f2ee';c.fillText('FINANCE',128,112);c.fillStyle='#17d572';c.fillText('BRO',128,184);const tx=new THREE.CanvasTexture(cv);const dm=new THREE.Mesh(new THREE.PlaneGeometry(0.56,0.56),new THREE.MeshBasicMaterial({map:tx,transparent:true}));dm.position.set(0,0.42,0.176);hip.add(dm)}
+  if(o.tie&&!o.tee)box(0.1,0.5,0.02,o.tie,0,0.4,0.18,hip);
+  if(o.suit&&!o.tee){box(0.2,0.62,0.02,o.suit,-0.2,0.38,0.175,hip);box(0.2,0.62,0.02,o.suit,0.2,0.38,0.175,hip)}
   const neck=new THREE.Group();neck.position.y=0.74;hip.add(neck);
   const head=box(0.5,0.5,0.5,headMat,0,0.27,0,neck);
   const hair=o.hair||'#4a2f1d';

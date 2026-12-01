@@ -1,6 +1,6 @@
 // Day in the life of a first-year IB analyst (Jake, fictional). PS2 style.
 import {A,THREE,cam,person,pose,el,anchor,ease,back,JAKE,camMove,bub,popIn,fadeIn,desk,endCard,endFrame} from './common.js';
-const AN=Object.assign({},JAKE,{shirt:'#f4f4f4',suit:'#1d2433',sleeve:'#f4f4f4',tie:'#2448D8'}); // analyst: white shirt, sleeves rolled, tie
+const AN=Object.assign({},JAKE); // analyst: Jake in the FINANCE BRO tee (standing rule)
 const VP={shirt:'#dfe8f5',suit:'#2b2f3a',sleeve:'#2b2f3a',pants:'#2b2f3a',tie:'#8a1c1c',hair:'#2a2a2a',skin:'#d9a882'};
 const MD={shirt:'#f4f4f4',suit:'#111827',sleeve:'#111827',pants:'#111827',tie:'#c9a227',hairStyle:'bald',hair:'#9a9a9a',skin:'#e8b996'};
 const tex=(draw)=>{const cv=document.createElement('canvas');cv.width=1024;cv.height=614;const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.cv=cv;t.draw=()=>{draw(cv.getContext('2d'),1024,614);t.needsUpdate=true};return t};
@@ -29,7 +29,7 @@ window.SHOTS=[
   frame(s,lt,D){pose(s.J,lt,'idle');s.cr.forEach((p,i)=>pose(p,lt+i,'walk'));camMove([0,1.8,6.5],[0,1.6,5.2],[0,1.3,0],[0,1.4,0],lt/D);const a=anchor(s.J,2.4);s.l.style.left=a.x+'px';s.l.style.top=a.y+'px';s.l.style.opacity=ease((lt-0.6)/0.3)}},
  /* 2 7:30 alarm, bed */
  {setup(s){A.room('#3a3f5a','#5a4a3a');A.box(2.2,0.5,1.2,'#e9e4d8',0,0.25,0.2);A.box(2.2,0.15,1.25,'#5b7bd6',0.1,0.55,0.2);A.box(0.5,0.18,0.9,'#fff',-0.85,0.62,0.2);
-   s.J=person(Object.assign({},AN,{shirt:'#7a8db8',sleeve:'#7a8db8',suit:null,tie:null,expr:'shock'}));s.J.g.position.set(0,0.0,0.95);A.scene.add(s.J.g);
+   s.J=person(Object.assign({},AN,{expr:'shock'}));s.J.g.position.set(0,0.0,0.95);A.scene.add(s.J.g);
    s.al=el('label','⏰ BEEP BEEP',{fontSize:'70px',color:'#ff4d5e'});s.c=el('chip','Slept: 5.5 hrs',{left:'330px',top:'1180px',background:'#c62828',fontSize:'52px'})},
   frame(s,lt,D){pose(s.J,lt,'sit');s.J.armL.rotation.z=2.4+Math.sin(lt*14)*0.3;s.J.armR.rotation.z=-2.4-Math.sin(lt*14)*0.3;camMove([0.3,2.0,4.6],[0.2,1.9,3.8],[0,1.2,0.6],[0,1.25,0.6],lt/D);clock(s,'7:30 AM',lt);s.al.style.left=(540+Math.sin(lt*40)*8)+'px';s.al.style.top='560px';s.al.style.opacity=lt<D*0.6?1:0;popIn(s.c,lt,D*0.55)}},
  /* 3 coffee + inbox */

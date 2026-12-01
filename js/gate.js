@@ -9,7 +9,7 @@
    While the gate is up, every tab / deep link / feature is blocked (showTab is wrapped, the page behind is inert). */
 (function(){
   if(!window.maInApp)window.maInApp=()=>/FBAN|FBAV|FB_IAB|FBIOS|Instagram|musical_ly|BytedanceWebview|TikTok|Snapchat|\bLine\/|Twitter|LinkedInApp/i.test(navigator.userAgent||"");
-  const PEND="ma-pending-plan",WEL="ma-welcome",TOK="sb-nbakxpnhcfzdosbzbupd-auth-token";
+  const PEND="ma-pending-plan",WEL="ma-welcome",GUEST="ma-guest",TOK="sb-nbakxpnhcfzdosbzbupd-auth-token";
   const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
   const ev=n=>{try{window.maEv&&maEv(n)}catch(e){}};
   const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -41,6 +41,7 @@ body.gate-on{overflow:hidden}
 .mp-g:disabled{opacity:.5;cursor:wait}
 .mp-msg{min-height:18px;text-align:center;font-size:13.5px;color:#b3261e;margin:-6px 0 -8px}
 .mp-foot{text-align:center;font-size:13px;color:var(--ink-2,#4A5672);margin:16px 0 0}
+.mp-skip{font:inherit;font-size:14px;font-weight:600;background:none;border:0;color:var(--ink-2,#4A5672);text-decoration:underline;cursor:pointer;padding:6px;align-self:center}
 .mp-load{text-align:center;color:var(--ink-2,#4A5672);font-size:15px}
 @media(max-width:560px){.mp-head h1{font-size:28px}.mp-g5{grid-template-columns:repeat(2,1fr)}.mp-g5 button:last-child{grid-column:1/-1}}
 /* nudges and prompts never sit on top of the plan page */
@@ -108,14 +109,21 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
         <button type="submit" class="mp-go" id="mpGo">${signed?"Save my plan →":"Save my plan →"}</button>
         ${signed||(window.maInApp&&maInApp())?"":'<button type="button" class="mp-g" id="mpGg"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.8 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> Continue with Google</button>'}
       </form>
+      ${signed||editing?"":'<button type="button" class="mp-skip" id="mpSkip">Skip for now, just look around</button>'}
       <p class="mp-foot">${signed?"Saved to your account. You can change it any time.":"Free account. No card. Your plan is saved when you sign up."}</p></div>`;
     const $=s=>root.querySelector(s),msg=$("#mpMsg");
     const pick=(sel,attr,val)=>root.querySelectorAll(sel).forEach(b=>b.setAttribute("aria-pressed",b.dataset[attr]===val));
     root.querySelectorAll("[data-y]").forEach(b=>b.onclick=()=>{year=b.dataset.y;pick("[data-y]","y",year);$("#mpGr").hidden=year!=="High school";if(year!=="High school")grade="";msg.textContent=""});
     root.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{grade=b.dataset.g;pick("[data-g]","g",grade);msg.textContent=""});
     root.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{role=b.dataset.r;pick("[data-r]","r",role);msg.textContent=""});
+    /* Dec 1, 2026: where people quit the wall. Each step counts once per visit; gate_leave = closed/left with the wall still up */
+    if(!signed&&!editing){const once={};const step=k=>{if(!once[k]){once[k]=1;ev("gate_step_"+k)}};
+      $("#mpNm").addEventListener("input",()=>step("name"));$("#mpSch").addEventListener("input",()=>step("school"));
+      root.querySelectorAll("[data-y]").forEach(b=>b.addEventListener("click",()=>step("year")));root.querySelectorAll("[data-r]").forEach(b=>b.addEventListener("click",()=>step("role")))}
     const ib=$("#mpIn");if(ib)ib.onclick=()=>{ev("gate_signin");(window.maOpenAuth||(()=>{}))("in")};
     const bk=$("#mpBack");if(bk)bk.onclick=()=>{editing=false;hide()};
+    /* Dec 1, 2026: guest door. Browse first; grow.js asks them to sign in to save their data after level 1 */
+    const sk=$("#mpSkip");if(sk)sk.onclick=()=>{LS.set(GUEST,"1");ev("gate_guest");open_();try{origShowTab("home")}catch(e){}try{scrollTo(0,0)}catch(e){}};
     /* one tap: same checks as "Save my plan", then straight to Google (the plan waits in localStorage and is saved after sign-in) */
     const gg=$("#mpGg");if(gg)gg.onclick=async()=>{
       const sc=$("#mpSch").value.trim().replace(/[<>]/g,"").slice(0,80),nm=okName($("#mpNm").value);
@@ -170,6 +178,7 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
     if(on){if(!el.hasAttribute("inert")){el.setAttribute("inert","");el.dataset.gateInert="1"}}else if(el.dataset.gateInert){el.removeAttribute("inert");delete el.dataset.gateInert}})}
   function show(mode){build();draw(mode);root.hidden=false;document.body.classList.add("gate-on");document.documentElement.classList.remove("gate-pre");inert(true);
     if(mode!=="loading"){state=editing?"ok":"gate";if(!editing){try{const h=location.hash;if(h&&h!=="#plan")history.replaceState(null,"","/#plan");else if(!h)history.replaceState(null,"","/#plan")}catch(e){}}ev(editing?"gate_edit_open":"gate_shown")}}
+  document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="hidden"&&root&&!root.hidden&&!signed&&!editing&&state==="gate")ev("gate_leave")}catch(e){}});
   function hide(){if(root)root.hidden=true;document.body.classList.remove("gate-on");document.documentElement.classList.remove("gate-pre");inert(false)}
   function open_(){state="ok";hide();try{if(/^#plan$/.test(location.hash))history.replaceState(null,"","/#home")}catch(e){}}
   window.maEditPlan=()=>{editing=true;signed=true;show("form")};
@@ -181,18 +190,20 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
   window.addEventListener("hashchange",()=>{if(state==="gate")show("form")});
 
   /* ---------- decide ---------- */
-  if(!hasTok()){document.documentElement.classList.add("gate-pre");signed=false;show("form")}else show("loading");
+  if(!hasTok()&&LS.get(GUEST)==="1"){signed=false;state="ok";document.documentElement.classList.remove("gate-pre")}
+  else if(!hasTok()){document.documentElement.classList.add("gate-pre");signed=false;show("form")}else show("loading");
   setTimeout(()=>document.documentElement.classList.remove("gate-pre"),6000);
   const A=window.MA_AUTH;
   (A&&A.ready?A.ready:Promise.resolve(null)).then(s=>{signed=!!s;
-    if(!s){show("form");return}
+    if(!s){if(LS.get(GUEST)==="1"){state="ok";return}show("form");return}
+    LS.del(GUEST);
     /* signed in: wait for the account's progress to come down from the cloud before judging onboarding (new device) */
     const t0=Date.now();(function wait(){let done=true;try{done=typeof cloudState==="undefined"||cloudOn||cloudState==="error"||cloudState==="toobig"}catch(e){}
       if(!done&&Date.now()-t0<7000){setTimeout(wait,150);return}
       const p=pending();
       if(p&&p.role&&(okName(p.name)||okName((S.profile||{}).name)||metaName())){if(!okName(p.name))p.name=okName((S.profile||{}).name)||metaName();finish(p);return}
       if(onboarded()){open_();return}
-      show("form")})()}).catch(()=>show("form"));
+      show("form")})()}).catch(()=>{if(LS.get(GUEST)!=="1")show("form")});
 
   /* ---------- Home: welcome + what's next (from the plan) ---------- */
   function trackFor(){try{const order=(S.plan&&S.plan.order)||["f"];for(const id of order){const tr=T(id);if(!tr)continue;let ok=true;try{ok=trackUnlocked(tr)}catch(e){}if(!ok)continue;

@@ -16,10 +16,22 @@
   let evBuf={},evT=null;
   const vid=()=>{let v=LS.get("ma-vid");if(!v){v=Math.random().toString(36).slice(2,10)+Date.now().toString(36);LS.set("ma-vid",v)}return v};
   const ctx=()=>{try{const q=new URLSearchParams(location.search);let U={};try{U=JSON.parse(LS.get("ma-utm")||"{}")||{}}catch(e){}
-    return {f:LS.get("ma-vfirst")||"",a:!!LS.get("sb-nbakxpnhcfzdosbzbupd-auth-token"),p:location.pathname,r:document.referrer,src:q.get("utm_source")||U.s||"",cmp:q.get("utm_campaign")||U.c||""}}catch(e){return {}}};
+    return {f:LS.get("ma-vfirst")||"",a:!!LS.get("sb-nbakxpnhcfzdosbzbupd-auth-token"),p:location.pathname,r:document.referrer,src:q.get("utm_source")||U.s||"",cmp:q.get("utm_campaign")||U.c||"",
+      w:place(),iab:!!(window.maInApp&&window.maInApp()),sw:innerWidth,lang:navigator.language||""}}catch(e){return {}}};
+  /* where they are right now (the last value we get is where they left): the wall, a tab, a guide page */
+  const place=()=>{try{const m=document.getElementById("mkPlan");if(m&&!m.hidden)return "wall";if(/^\/guides\//.test(location.pathname))return "guide";
+    const view=document.querySelector(".view:not([hidden])"),pane=view&&[...view.querySelectorAll("[data-pane]")].find(x=>!x.hidden);return view?(view.dataset.view+(pane?" > "+pane.dataset.pane:"")):"page"}catch(e){return "page"}};
+  /* JS errors and slow loads: the invisible reasons people leave */
+  const errs=[];let perfSent=false,lcp=0;
+  const onErr=m=>{try{if(errs.length<3){errs.push(String(m).slice(0,140));ev("js_error")}}catch(e){}};
+  addEventListener("error",e=>onErr((e.message||"error")+" @"+String(e.filename||"").split("/").pop()+":"+(e.lineno||0)));
+  addEventListener("unhandledrejection",e=>onErr("promise: "+((e.reason&&(e.reason.message||e.reason))||"rejected")));
+  try{new PerformanceObserver(l=>{const a=l.getEntries();if(a.length)lcp=Math.round(a[a.length-1].startTime)}).observe({type:"largest-contentful-paint",buffered:true})}catch(e){}
+  const perf=()=>{try{if(perfSent)return null;const n=performance.getEntriesByType("navigation")[0];if(!n||!n.loadEventEnd)return null;perfSent=true;return {ttfb:Math.round(n.responseStart),dcl:Math.round(n.domContentLoadedEventEnd),load:Math.round(n.loadEventEnd),lcp}}catch(e){return null}};
   function ev(name){if(notrack())return;const v=vid();if(!v)return;evBuf[name]=(evBuf[name]||0)+1;clearTimeout(evT);evT=setTimeout(flush,2500)}
-  function flush(){const v=LS.get("ma-vid");if(!v||!Object.keys(evBuf).length)return;const body=JSON.stringify({v,ev:evBuf,...ctx()});evBuf={};
-    try{fetch("/.netlify/functions/hit",{method:"POST",headers:{"Content-Type":"application/json"},body,keepalive:true}).catch(()=>{})}catch(e){}}
+  function flush(){const v=LS.get("ma-vid");if(!v||!Object.keys(evBuf).length)return;const o={v,ev:evBuf,...ctx()};evBuf={};if(errs.length){o.err=errs.splice(0)}const pf=perf();if(pf)o.perf=pf;
+    try{window.maSend?window.maSend(o):fetch("/.netlify/functions/hit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o),keepalive:true}).catch(()=>{})}catch(e){}}
+  (function wrapTabs(t){if(typeof window.showTab==="function"&&!window.showTab.__tr){const o=window.showTab;const w=function(tab){try{if(typeof tab==="string")ev("view_"+tab.toLowerCase().replace(/[^a-z0-9]/g,"_").slice(0,30))}catch(e){}return o.apply(this,arguments)};w.__tr=1;window.showTab=w;try{showTab=w}catch(e){}}else if(t<40)setTimeout(()=>wrapTabs(t+1),250)})(0);
   addEventListener("pagehide",flush);
   addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});
   window.maEv=ev;

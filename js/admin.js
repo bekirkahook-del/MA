@@ -193,7 +193,23 @@
     const wallTop=Math.max(1,wallSteps[0][1]);
     const wall=`<div class="ms-sec"><h3>Sign-up wall: where people quit <small>${N===1?"today":N+" days"} · people, not clicks · each step counts once per visit</small></h3>
       <div class="mx-fun">${wallSteps.map(([l,n,c])=>`<div class="mx-fs" data-tip="${l}: ${n} (${pct(n,wallTop)}% of visitors)"><div class="mx-fb" style="width:${Math.max(6,n/wallTop*100).toFixed(1)}%;background:${c}"><b>${n.toLocaleString()}</b></div><span>${l} · ${pct(n,wallTop)}%</span></div>`).join("")}</div></div>`;
-    const funnel=wall+`<div class="ms-sec"><h3>Growth funnel <small>${N===1?"today":N+" days"} · arrows = % who made it from the step before (accounts: % of all visitors, since people sign up without clicking a nudge)</small></h3>
+    /* Tracking health + why people leave (Dec 1, 2026). Health must stay near 100% or the numbers can't be trusted. */
+    const med=a=>{a=a.filter(x=>x>0).sort((x,y)=>x-y);return a.length?a[a.length>>1]:0};
+    const nV=ppl(cur),setOf=f=>new Set(cur.filter(f).map(v=>v.vid)).size;
+    const hv=[["Visitors with any event logged",setOf(v=>v.ev),nV],["Visitors with a traffic source",setOf(v=>v.src||v.ref),nV],["Visitors with a last place recorded",setOf(v=>v.last),nV],["Sign-ups tracked vs real accounts",evP(cur,"signup"),Math.max(newA,evP(cur,"signup"))]];
+    const badge=(n,t)=>{const x=pct(n,t);return x>=95?`<b style="color:#1e8e3e">OK</b>`:x>=80?`<b style="color:#c9a227">LOW</b>`:`<b style="color:#b3261e">BROKEN</b>`};
+    const lastMap={};cur.filter(v=>!(v.ev&&v.ev.signup)).forEach(v=>{if(v.last)lastMap[v.last]=(lastMap[v.last]||0)+1});
+    const topLast=Object.entries(lastMap).sort((a,b)=>b[1]-a[1]).slice(0,6);
+    const errMap={};cur.forEach(v=>(v.err||[]).forEach(m=>{errMap[m]=(errMap[m]||0)+1}));const topErr=Object.entries(errMap).sort((a,b)=>b[1]-a[1]).slice(0,4);
+    const lcpAll=med(cur.map(v=>v.perf&&v.perf.lcp)),lcpIab=med(cur.filter(v=>v.iab).map(v=>v.perf&&v.perf.lcp)),lcpBr=med(cur.filter(v=>!v.iab).map(v=>v.perf&&v.perf.lcp));
+    const iabN=setOf(v=>v.iab),sec=n=>n?(n/1000).toFixed(1)+"s":"n/a";
+    const health=`<div class="ms-sec"><h3>Tracking health <small>${N===1?"today":N+" days"} · if any line isn't OK, the numbers above are missing people</small></h3>
+      ${hv.map(([l,n,t])=>`<p style="margin:4px 0">${badge(n,t)} ${l}: ${n.toLocaleString()} of ${t.toLocaleString()} (${pct(n,t)}%)</p>`).join("")}</div>
+      <div class="ms-sec"><h3>Why people leave <small>last place seen before they left (people who didn't sign up)</small></h3>
+      ${topLast.length?topLast.map(([k,n])=>`<p style="margin:4px 0"><b>${n}</b> left from: ${esc(k)}</p>`).join(""):'<p style="margin:4px 0">Collecting. Fills in as new visits arrive.</p>'}
+      <p style="margin:10px 0 4px"><b>Speed</b> (median biggest-paint time): all ${sec(lcpAll)} · in-app browsers ${sec(lcpIab)} · normal browsers ${sec(lcpBr)} · ${iabN} in-app visitors</p>
+      <p style="margin:4px 0"><b>Site errors seen by visitors:</b> ${topErr.length?topErr.map(([m,n])=>`${n}× ${esc(m)}`).join(" · "):"none logged"}</p></div>`;
+    const funnel=wall+health+`<div class="ms-sec"><h3>Growth funnel <small>${N===1?"today":N+" days"} · arrows = % who made it from the step before (accounts: % of all visitors, since people sign up without clicking a nudge)</small></h3>
       <div class="mx-fun">${steps.map(([l,n,c],i)=>`${i?`<div class="mx-fa">↓ ${i===3?pct(n,top)+"% of all visitors":pct(n,steps[i-1][1])+"%"}</div>`:""}<div class="mx-fs" data-tip="${l}: ${n} (${pct(n,top)}% of visitors)"><div class="mx-fb" style="width:${Math.max(6,n/top*100).toFixed(1)}%;background:${c}"><b>${n.toLocaleString()}</b></div><span>${l}</span></div>`).join("")}</div></div>`;
     /* sign-up nudges: one sortable table instead of a wall of "0 → 0" tiles; only nudges that were shown */
     const NUD=[["prompt","Level pop-up"],["prompt0","Welcome-back pop-up"],["bar","\"Only on this device\" bar"],["guide_cta","Guide sign-up box"],["p_plan","Plan strip on Home"],["p_planpanel","Plan-ready screen"],["p_lb","Leaderboard row"],["p_school","School board strip"],["p_streak","Streak toast"],["p_score","Daily score toast"],["p_rapid","Rapid Fire toast"],["p_open","Deadline toast"],["p_deal","Save-deal button"],["p_fav","Favorite-stock toast"],["p_fav3","3-favorites toast"]]

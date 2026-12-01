@@ -209,7 +209,16 @@
       ${topLast.length?topLast.map(([k,n])=>`<p style="margin:4px 0"><b>${n}</b> left from: ${esc(k)}</p>`).join(""):'<p style="margin:4px 0">Collecting. Fills in as new visits arrive.</p>'}
       <p style="margin:10px 0 4px"><b>Speed</b> (median biggest-paint time): all ${sec(lcpAll)} · in-app browsers ${sec(lcpIab)} · normal browsers ${sec(lcpBr)} · ${iabN} in-app visitors</p>
       <p style="margin:4px 0"><b>Site errors seen by visitors:</b> ${topErr.length?topErr.map(([m,n])=>`${n}× ${esc(m)}`).join(" · "):"none logged"}</p></div>`;
-    const funnel=wall+health+`<div class="ms-sec"><h3>Growth funnel <small>${N===1?"today":N+" days"} · arrows = % who made it from the step before (accounts: % of all visitors, since people sign up without clicking a nudge)</small></h3>
+    /* Dec 1, 2026: split out visits that did nothing (no event, no time on page, no last place). Mostly link-preview/prefetch/bot hits, so they hide the real conversion rate. */
+    const idleV=v=>!v.acct&&!(v.ev&&Object.keys(v.ev).length)&&!(v.time>0)&&!v.last;
+    const idleSet=new Set(cur.filter(idleV).map(v=>v.vid));cur.forEach(v=>{if(!idleV(v))idleSet.delete(v.vid)});
+    const nAll=ppl(cur),nIdle=idleSet.size,nReal=nAll-nIdle,signAll=evP(cur,"signup");
+    const botRows={};cur.filter(v=>idleSet.has(v.vid)).forEach(v=>{const k=(v.ref||"direct").replace(/^https?:\/\//,"").split("/")[0]||"direct";botRows[k]=(botRows[k]||0)+1});
+    const botTop=Object.entries(botRows).sort((x,y)=>y[1]-x[1]).slice(0,5).map(([k,n])=>esc(k)+" "+n).join(" · ")||"none";
+    const real=`<div class="ms-sec"><h3>Real visitors vs likely bots <small>${N===1?"today":N+" days"} · "likely bot" = loaded the page, did nothing, no time on page</small></h3>
+      <p class="note">All visitors <b>${nAll.toLocaleString()}</b> · likely bots/previews <b>${nIdle.toLocaleString()}</b> (${pct(nIdle,Math.max(1,nAll))}%) · <b>real ${nReal.toLocaleString()}</b></p>
+      <p class="note">Sign-up rate: <b>${pct(signAll,Math.max(1,nAll))}%</b> of all visitors, but <b>${pct(signAll,Math.max(1,nReal))}%</b> of real visitors. Top sources of dead visits: ${botTop}</p></div>`;
+    const funnel=real+wall+health+`<div class="ms-sec"><h3>Growth funnel <small>${N===1?"today":N+" days"} · arrows = % who made it from the step before (accounts: % of all visitors, since people sign up without clicking a nudge)</small></h3>
       <div class="mx-fun">${steps.map(([l,n,c],i)=>`${i?`<div class="mx-fa">↓ ${i===3?pct(n,top)+"% of all visitors":pct(n,steps[i-1][1])+"%"}</div>`:""}<div class="mx-fs" data-tip="${l}: ${n} (${pct(n,top)}% of visitors)"><div class="mx-fb" style="width:${Math.max(6,n/top*100).toFixed(1)}%;background:${c}"><b>${n.toLocaleString()}</b></div><span>${l}</span></div>`).join("")}</div></div>`;
     /* sign-up nudges: one sortable table instead of a wall of "0 → 0" tiles; only nudges that were shown */
     const NUD=[["prompt","Level pop-up"],["prompt0","Welcome-back pop-up"],["bar","\"Only on this device\" bar"],["guide_cta","Guide sign-up box"],["p_plan","Plan strip on Home"],["p_planpanel","Plan-ready screen"],["p_lb","Leaderboard row"],["p_school","School board strip"],["p_streak","Streak toast"],["p_score","Daily score toast"],["p_rapid","Rapid Fire toast"],["p_open","Deadline toast"],["p_deal","Save-deal button"],["p_fav","Favorite-stock toast"],["p_fav3","3-favorites toast"]]

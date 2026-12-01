@@ -43,6 +43,7 @@ body.gate-on{overflow:hidden}
 .mp-g:disabled{opacity:.5;cursor:wait}
 .mp-msg{min-height:18px;text-align:center;font-size:13.5px;color:#b3261e;margin:-6px 0 -8px}
 .mp-foot{text-align:center;font-size:13px;color:var(--ink-2,#4A5672);margin:16px 0 0}
+.mp-skip.top{display:block;margin:10px auto 0;font-size:13.5px}
 .mp-skip{font:inherit;font-size:14px;font-weight:600;background:none;border:0;color:var(--ink-2,#4A5672);text-decoration:underline;cursor:pointer;padding:6px;align-self:center}
 .mp-load{text-align:center;color:var(--ink-2,#4A5672);font-size:15px}
 @media(max-width:560px){.mp-head h1{font-size:28px}.mp-g5{grid-template-columns:repeat(2,1fr)}.mp-g5 button:last-child{grid-column:1/-1}}
@@ -101,6 +102,7 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
     root.innerHTML=`<div class="mp-wrap">
       <div class="mp-top"><div class="mp-brand">M<span>&amp;</span>A Prep</div>${signed?(editing?`<button type="button" class="mp-in" id="mpBack">Back</button>`:""):`<button type="button" class="mp-in" id="mpIn">Sign in</button>`}</div>
       ${(()=>{const w=!signed&&!editing&&wallHead();if(w&&!shownOnce.mh){shownOnce.mh=1;ev("gate_matched_head")}return w?`<div class="mp-head"><span class="k">${w.k} · free</span><h1 id="mpTitle">${w.h}</h1><p>${w.p}</p></div>`:`<div class="mp-head"><span class="k">Free · 30 seconds</span><h1 id="mpTitle">${editing?"Edit my plan":"Make my plan"}</h1><p>Your step-by-step path to an offer, built around your school and your year.</p></div>`})()}
+      ${signed||editing?"":'<button type="button" class="mp-skip top" id="mpSkip2">Or just look around first</button>'}
       <form class="mp-card" id="mpForm" novalidate>
         <label class="mp-f"><span>Your name${signed||(window.maInApp&&maInApp())?"":" <small style=\"font-weight:500\">(or use Google)</small>"}</span><input id="mpNm" maxlength="40" placeholder="First and last name" autocomplete="name" value="${esc(name)}"></label>
         <label class="mp-f"><span>School <small style="font-weight:500">(optional)</small></span><input id="mpSch" list="mpSchL" maxlength="80" placeholder="e.g. Ohio State" autocomplete="organization" value="${esc(school)}"></label>
@@ -126,7 +128,7 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
     const ib=$("#mpIn");if(ib)ib.onclick=()=>{ev("gate_signin");(window.maOpenAuth||(()=>{}))("in")};
     const bk=$("#mpBack");if(bk)bk.onclick=()=>{editing=false;hide()};
     /* Dec 1, 2026: guest door. Browse first; grow.js asks them to sign in to save their data after level 1 */
-    const sk=$("#mpSkip");if(sk)sk.onclick=()=>{LS.set(GUEST,"1");ev("gate_guest");open_();try{origShowTab("home")}catch(e){}try{scrollTo(0,0)}catch(e){}};
+    const skGo=()=>{LS.set(GUEST,"1");ev("gate_guest");open_();try{origShowTab("home")}catch(e){}try{scrollTo(0,0)}catch(e){}};["#mpSkip","#mpSkip2"].forEach(q=>{const b=$(q);if(b)b.onclick=skGo});
     /* one tap: same checks as "Save my plan", then straight to Google (the plan waits in localStorage and is saved after sign-in) */
     const gg=$("#mpGg");if(gg)gg.onclick=async()=>{
       const sc=$("#mpSch").value.trim().replace(/[<>]/g,"").slice(0,80),nm=okName($("#mpNm").value);

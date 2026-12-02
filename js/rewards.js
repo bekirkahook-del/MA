@@ -206,7 +206,7 @@
       const tier=tierOf(b);window.MA_TIER=tier;const live=(tier==="pro"||tier==="max"||tier==="season")&&!(((b.grantUntil||0)>Date.now()||(b.clubUntil||0)>Date.now())&&!((b.until||0)>Date.now()));
       if(!live&&(b.clubUntil||0)>Date.now()&&(b.clubUntil||0)>=(b.grantUntil||0)){S.pro={plan:"club",start:b.start||Date.now(),paid:true,until:b.clubUntil};S.proEver=true}
       else if(!live&&(b.grantUntil||0)>Date.now()){S.pro={plan:"granted",start:b.grantStart||Date.now(),paid:true,until:b.grantUntil};S.proEver=true}
-      else if(live){S.pro={plan:b.plan,start:b.start||Date.now(),paid:true,until:b.until,cancelAtEnd:!!b.cancelAtEnd};S.proEver=true}
+      else if(live){S.pro={plan:b.plan,start:b.start||Date.now(),paid:true,until:b.until,cancelAtEnd:!!b.cancelAtEnd,founder:!!b.founder};S.proEver=true}
       else if((b.trialUntil||0)>Date.now()){S.pro={plan:"trial",start:b.trialStart,until:b.trialUntil,srv:true};S.trialUsed=b.trialStart;S.proEver=true}
       else if(S.pro&&S.pro.plan==="trial"&&!b.trialStart&&!again&&(Date.now()-(S.pro.start||0))<7*864e5){ // trial started before trials moved to the server: keeps its 7 days
         const r=await authed("trial",{legacyStart:S.pro.start});if(r.status===200)return syncBilling(true);S.pro={}}

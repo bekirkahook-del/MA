@@ -2037,6 +2037,29 @@ html body .founder-b::after{display:none}
 html body .cb-th,html body .fr-note{font-style:normal}
 /* simpler home: no plan card, no daily question / curveball block */
 html body .view[data-view="home"] #planCard,html body .view[data-view="home"] section.side-daily,html body .view[data-view="home"] #cbHome,html body .view[data-view="home"] .lw,html body .view[data-view="home"] .fold-lw,html body .view[data-view="home"] details.pn-fold:has(.lw){display:none!important}
+
+/* interview filters + picker polish */
+.mock-more,.qbrowse{border-radius:14px;background:var(--sheet);box-shadow:0 1px 2px rgba(19,32,59,.05),0 4px 14px rgba(19,32,59,.04)}
+.mock-more>summary,.qbrowse>summary{padding:14px 0;font-size:15px}
+.mock-more .mm-sum,.qbrowse .mm-sum{background:var(--paper);border-radius:99px;padding:3px 10px;font-size:12px}
+.mock-filters{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--rule);padding-top:14px!important}
+.frow{display:flex;flex-direction:column;gap:7px}
+.frow .flt{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.mock-filters .chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:500}
+.mock-filters .chip .ct{font-style:normal;font-size:11px;font-weight:600;background:var(--paper);color:var(--ink-2);border-radius:99px;padding:1px 7px}
+.mock-filters .chip[aria-pressed="true"] .ct{background:rgba(255,255,255,.2);color:var(--sheet)}
+.mock-filters .chip:not(.zero):not([aria-pressed="true"]):hover{border-color:var(--ink);transform:translateY(-1px)}
+.mock-filters .seg{border-radius:99px;padding:3px;gap:2px;background:var(--paper);border:0}
+.mock-filters .seg button{border:0;border-radius:99px;padding:6px 14px;font-weight:500}
+.mock-filters .seg button[aria-pressed="true"]{background:var(--ink);color:var(--sheet);box-shadow:0 1px 3px rgba(19,32,59,.2)}
+.chip.zero,.seg button.zero{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.qbrowse .qgroup{padding:14px 0 6px}
+.qbrowse .qbar{height:3px;border-radius:3px;background:var(--paper);margin:0 6px 6px;overflow:hidden}
+.qbrowse .qbar i{display:block;height:100%;background:var(--good);border-radius:3px;transition:width .3s}
+.qbrowse .qitem{border:1px solid transparent;border-radius:10px;padding:10px 10px;margin:2px 0}
+.qbrowse .qitem:hover{border-color:var(--rule);background:var(--paper)}
+.qbrowse .qitem.on{border-color:var(--ink)}
+.mock-empty{border-radius:14px;background:var(--paper)}
 </style>
 <div class="wrap">
   <header class="top">

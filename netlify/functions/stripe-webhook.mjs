@@ -84,7 +84,7 @@ export default async (req) => {
       if (club && club.sub === o.id) {
         const end = (o.current_period_end || (o.items && o.items.data[0] && o.items.data[0].current_period_end) || 0) * 1000;
         const gone = ev.type.endsWith("deleted");
-        club.status = gone ? "canceled" : o.status; club.until = end || club.until; club.cancelAtEnd = !!o.cancel_at_period_end;
+        club.status = gone ? "canceled" : o.status; club.until = end || club.until; club.cancelAtEnd = !!(o.cancel_at_period_end || o.cancel_at);
         await setClub(code, club);
         if (gone) await setMemberAccess(club.members || [], 0);
         else if (["active", "trialing", "past_due"].includes(o.status)) await setMemberAccess(club.members || [], club.until);
@@ -97,7 +97,7 @@ export default async (req) => {
         const prev = (await getBilling(uid)) || {};
         const end = o.current_period_end || (o.items && o.items.data[0] && o.items.data[0].current_period_end) || 0;
         await setBilling(uid, { ...prev, plan: plan(o.metadata && o.metadata.plan, prev.plan), status: ev.type.endsWith("deleted") ? "canceled" : o.status,
-          customer: o.customer, sub: o.id, until: end * 1000, cancelAtEnd: !!o.cancel_at_period_end });
+          customer: o.customer, sub: o.id, until: end * 1000, cancelAtEnd: !!(o.cancel_at_period_end || o.cancel_at) });
       }
     }
     await rebuildProList().catch((e) => console.error("pro list", e));

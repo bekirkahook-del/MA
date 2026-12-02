@@ -172,6 +172,15 @@ assert.equal((await j(await call(CHECKOUT, { plan: "club", members: 20, code: "a
 await hook({ type: "customer.subscription.deleted", data: { object: { id: "sub_1", status: "canceled", metadata: subMeta } } });
 assert.equal(tierOf(await getBilling(OFFICER)), "free");
 
+// ---- a solo Pro member who cancels with a cancel_at date (not cancel_at_period_end) is marked as ending ----
+{
+  const SOLO = "11111111-1111-4111-8111-111111111111", soon = Math.floor(Date.now() / 1000) + 30 * 86400;
+  await hook({ type: "customer.subscription.updated", data: { object: { id: "sub_solo", status: "active", customer: "cus_solo", cancel_at_period_end: false, cancel_at: soon, current_period_end: soon, metadata: { plan: "monthly", uid: SOLO } } } });
+  assert.equal((await getBilling(SOLO)).cancelAtEnd, true, "cancel_at date counts as cancelling at period end");
+  await hook({ type: "customer.subscription.updated", data: { object: { id: "sub_solo", status: "active", customer: "cus_solo", cancel_at_period_end: false, cancel_at: null, current_period_end: soon, metadata: { plan: "monthly", uid: SOLO } } } });
+  assert.equal((await getBilling(SOLO)).cancelAtEnd, false, "resuming clears the flag");
+}
+
 // ---- failed Stripe cancel is reported, never silent ----
 put("clubs", "fail01", { code: "fail01", name: "Fail Club", owner: OFFICER, co: [], ban: [], pending: [], members: { [OFFICER]: 1 }, t: 1, v: 1, gone: true }, null);
 put("clubbilling", "fail01", { officer: OFFICER, owner: OFFICER, seats: 10, members: [OFFICER], status: "active", sub: "sub_f", until: Date.now() + 1e9 }, OFFICER);

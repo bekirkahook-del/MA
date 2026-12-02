@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T17:05:00Z",
+ "updated": "2026-12-02T14:30:00Z",
  "TICKER_DATE": "Nov 20",
  "TICKER": [
   [
@@ -109,19 +109,10 @@
   ]
  ],
  "RECAP": {
-  "d": "Nov 30",
-  "t": "Nov 30 close (CNBC/AP/Fox Business): the Dow rose 48.79 points, or 0.1%, to 50,823.73, the S&P 500 gained 47.24 points, or 0.65%, to 7,344.73 and the Nasdaq Composite gained 349.71 points, or 1.45%, to 24,479.21. For November the Nasdaq lost 3.8%, the S&P 500 3.1% and the Dow 1.8%, as the AI trade struggled."
+  "d": "Dec 1",
+  "t": "Dec 1 close (Company Chronicle): the S&P 500 gained 0.81% to 7,404.20, the Nasdaq Composite rose 1.31% to 24,800.05 and the Dow added 0.22% to 50,935.33, a third straight gain, led by semiconductors. WTI crude rose 4.6% to $86.20 on Iranian threats against Gulf oil infrastructure."
  },
  "CAL": [
-  [
-   "Wed Dec 2",
-   "ADP employment",
-   "ADP November private payrolls at 8:15 a.m. ET; consensus is 80K vs 86K in October.",
-   [
-    "TD Economics (Nov 27)",
-    "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-11-27/upcoming.htm"
-   ]
-  ],
   [
    "Thu Dec 3",
    "ISM services PMI",
@@ -160,46 +151,6 @@
   ]
  ],
  "EARN": [
-  [
-   "2026-12-01",
-   "CRDO",
-   "Credo Technology",
-   "AMC",
-   "",
-   ""
-  ],
-  [
-   "2026-12-01",
-   "MDB",
-   "MongoDB",
-   "AMC",
-   "",
-   ""
-  ],
-  [
-   "2026-12-01",
-   "MRVL",
-   "Marvell Technology",
-   "AMC",
-   "$1.10",
-   ""
-  ],
-  [
-   "2026-12-01",
-   "NTAP",
-   "NetApp",
-   "AMC",
-   "$2.61",
-   ""
-  ],
-  [
-   "2026-12-01",
-   "OKTA",
-   "Okta",
-   "AMC",
-   "",
-   ""
-  ],
   [
    "2026-12-02",
    "AEO",
@@ -395,8 +346,40 @@
    "https://pro.thestreet.com/earnings/week/2026-12-07"
   ]
  ],
- "NEWS_DATE": "Dec 1, 2026",
+ "NEWS_DATE": "Dec 2, 2026",
  "NEWS": [
+  {
+   "k": "Jobs",
+   "d": "Dec 2",
+   "h": "ADP shows private employers added 76,000 jobs in November, but October is revised down to 67,000",
+   "w": "ADP's November private payrolls rose 76,000 vs the 75,000 forecast, and October was revised down from 86,000 to 67,000. Education and health services added 40,000; manufacturing and professional services each lost 5,000.",
+   "m": "Markets barely moved on the report; the 10-year yield was about 5.05% and a December quarter-point Fed hike was still fully priced (FXEmpire).",
+   "a": "Interview point: explain why a downward revision to the prior month matters as much as the new headline number.",
+   "s": [
+    [
+     "FXEmpire (Dec 2)",
+     "https://www.fxempire.com/forecasts/article/adp-jobs-report-private-payrolls-rise-76000-as-october-gain-revised-lower-1649197"
+    ]
+   ]
+  },
+  {
+   "k": "Markets",
+   "d": "Dec 1",
+   "h": "Stocks rise for a third straight day as chip stocks lead, even with oil up 4.6%",
+   "w": "The S&P 500 closed at 7,404.20 (+0.81%), the Nasdaq at 24,800.05 (+1.31%) and the Dow at 50,935.33 (+0.22%). Broadcom rose 5.41% and Nvidia 2.70%; Microsoft fell 2.41%.",
+   "m": "WTI crude jumped to $86.20 after Iranian officials threatened Gulf oil infrastructure; the article says these were threats, not attacks. The Nasdaq is still about 10.1% below its record.",
+   "a": "Interview point: be ready to explain why oil spikes on threats alone and how that feeds into inflation and rate expectations.",
+   "s": [
+    [
+     "Company Chronicle (Dec 1)",
+     "https://thecompanychronicle.com/story/stocks-close-sp500-up-0-8-percent-nasdaq-1-3-percent-10-year-yield-tops-5-percent-december-1-2026"
+    ],
+    [
+     "Motley Fool (Dec 1)",
+     "https://www.fool.com/coverage/stock-market-today/2026/12/01/stock-market-today-dec-1-stocks-roar-back-after-a-brutal-november-is-wall-street-setting-up-for-a-december-rally/"
+    ]
+   ]
+  },
   {
    "k": "Fed",
    "d": "Dec 1",
@@ -606,73 +589,41 @@
      "https://www.lexpert.ca/big-deals/canaccord-genuity-to-go-private-in-16b-deal/394823"
     ]
    ]
-  },
-  {
-   "k": "Markets",
-   "d": "Nov 25",
-   "h": "Dow recovers a 1,100-point drop to close up 0.33% as the AI selloff eases; S&P 500 ends down 0.25%",
-   "w": "Per CNBC, the Dow rose 164.25 points to 50,182.95 after falling more than 1,100 points at its low. The Nasdaq Composite fell 0.62% to 23,585.80 and the S&P 500 fell 0.25% to 7,182.78, after being down 3.2% at its low. Materials, energy and real estate rose.",
-   "m": "The Russell 2000 gained 0.71% to 2,704.06 (MarketWatch). Markets are closed Thursday for Thanksgiving.",
-   "a": "Interview point: explain why a big intraday drop that reverses can say more about positioning and sentiment than the closing change does.",
-   "s": [
-    [
-     "CNBC live updates (Nov 25)",
-     "https://www.cnbc.com/2026/11/24/stock-market-today-live-updates-.html"
-    ],
-    [
-     "MarketWatch DJIA (Nov 25)",
-     "https://www.marketwatch.com/investing/index/djia"
-    ]
-   ]
-  },
-  {
-   "k": "M&A",
-   "d": "Nov 25",
-   "h": "Virbac agrees to buy Paine Schwartz-backed Axiota Animal Health for $315 million in cash",
-   "w": "Virbac signed a definitive agreement to acquire 100% of Axiota, a Paine Schwartz Partners portfolio company, in an all-cash deal valued at $315 million. Axiota adds about $47 million of US revenue and a cattle-health portfolio led by Multimin and Lactipro. Closing is expected by the end of January 2027, subject to HSR antitrust clearance.",
-   "m": "Virbac says the deal should lift its adjusted EBIT margin by about 30 basis points in 2027 and about 50 basis points by 2030.",
-   "a": "Interview point: this is a private equity exit to a strategic buyer. Explain why a sponsor sells a portfolio company to a strategic buyer instead of an IPO.",
-   "s": [
-    [
-     "Virbac press release (Nov 25)",
-     "https://corporate.virbac.com/home/news-media/financial-public-releases/pagecontent/tous-les-communiques-financiers/virbac-to-acquire-axiota-animal-health-inc-creating-a-leading-gl.html"
-    ]
-   ]
   }
  ],
  "NEWS_QUIZ": [
   [
-   "KKR's Ichibanya offer is only a 3.6% premium to Monday's close. What most likely explains the thin premium?",
+   "ADP's October jobs gain was revised down from 86,000 to 67,000. Why do analysts watch revisions?",
    [
-    "The stock had already risen on reports KKR was the preferred bidder",
-    "KKR is paying in shares",
-    "The Fed cut rates",
-    "Ichibanya is private"
+    "They show whether the prior trend was weaker than first reported",
+    "They change the Fed's meeting date",
+    "They only affect bond coupons",
+    "They are only for auditors"
    ],
    0,
-   "The stock ran up two weeks ago on the bidder report, so the premium to the latest close is small."
+   "A revision changes the trend. A strong new number after a weaker prior month tells a different story than the headline alone."
   ],
   [
-   "Balchem pays $725M at closing plus up to $85M tied to Everwell's 2027 performance. What is the second piece called?",
+   "Oil rose 4.6% on threats that were not attacks. What is that an example of?",
    [
-    "Contingent consideration (an earnout)",
-    "A breakup fee",
-    "A dividend",
-    "A synergy"
+    "A risk premium priced into the commodity",
+    "A dividend increase",
+    "A stock split",
+    "A debt covenant"
    ],
    0,
-   "A contingent payment depends on future results, which bridges a valuation gap between buyer and seller."
+   "Traders add a premium for possible supply disruption even before any supply is actually lost."
   ],
   [
-   "Job openings beat forecasts and the 10-year yield rose above 5%. Why does a hot labor number push yields up?",
+   "Chip stocks led a third straight gain while the Nasdaq stayed about 10% below its record. What is a 10% drop from a peak called?",
    [
-    "It raises odds of tighter Fed policy",
-    "It lowers inflation",
-    "It cuts bond supply",
-    "It lifts the dollar only"
+    "A correction",
+    "A bull run",
+    "A split",
+    "A buyback"
    ],
    0,
-   "Strong labor data supports more Fed hikes, so investors demand higher yields."
+   "A fall of 10% or more from a recent high is called a correction."
   ]
  ],
  "DEALS_DATE": "Dec 1, 2026",

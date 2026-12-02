@@ -44,6 +44,20 @@ export async function getBilling(uid) {
   const rows = r.ok ? await r.json() : [];
   return (rows[0] && rows[0].data) || null;
 }
+// Solo billing doc(s) for a Stripe customer id (used by refund/dispute events, which carry the customer but not our uid).
+export async function billingByCustomer(customer) {
+  if (!customer || !/^cus_[A-Za-z0-9]+$/.test(String(customer))) return [];
+  const r = await fetch(`${SB_URL}/rest/v1/docs?col=eq.billing&data->>customer=eq.${customer}&select=id,data`, { headers: svcH(), signal: AbortSignal.timeout(6000) });
+  if (!r.ok) throw new Error("Supabase read failed: " + r.status);
+  return r.json();
+}
+// How many accounts already hold the Founding Member badge (first 50 paying members get it).
+export async function founderCount() {
+  const r = await fetch(`${SB_URL}/rest/v1/docs?col=eq.billing&data->>founder=eq.true&select=id&limit=200`, { headers: svcH(), signal: AbortSignal.timeout(6000) });
+  if (!r.ok) throw new Error("Supabase read failed: " + r.status);
+  return (await r.json()).length;
+}
+export const FOUNDER_CAP = 50;
 export async function getDoc(col, id) {
   const r = await fetch(`${SB_URL}/rest/v1/docs?col=eq.${encodeURIComponent(col)}&id=eq.${encodeURIComponent(id)}&select=data`, { headers: svcH(), signal: AbortSignal.timeout(6000) });
   const rows = r.ok ? await r.json() : [];

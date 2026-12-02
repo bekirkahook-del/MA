@@ -44,6 +44,8 @@ globalThis.fetch = async (url, opt = {}) => {
     if (q.get("id")) rows = rows.filter((r) => r.id === eq("id"));
     if (q.get("uid")) rows = rows.filter((r) => r.uid === eq("uid"));
     if (q.get("data->>club")) rows = rows.filter((r) => r.data.club === eq("data->>club"));
+    if (q.get("data->>customer")) rows = rows.filter((r) => r.data.customer === eq("data->>customer"));
+    if (q.get("data->>founder")) rows = rows.filter((r) => String(r.data.founder) === eq("data->>founder"));
     if (q.get("data->>owner")) rows = rows.filter((r) => r.data.owner === eq("data->>owner"));
     return R(rows.map((r) => ({ id: r.id, data: r.data })));
   }
@@ -181,6 +183,30 @@ assert.equal(tierOf(await getBilling(OFFICER)), "free");
   assert.equal((await getBilling(SOLO)).cancelAtEnd, false, "resuming clears the flag");
 }
 
+{
+  // refunds, disputes and the auto founder badge
+  const U1 = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", U2 = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", soon = Math.floor(Date.now() / 1000) + 30 * 86400;
+  const pay = (uid, cus, sub) => hook({ type: "checkout.session.completed", data: { object: { client_reference_id: uid, customer: cus, subscription: sub, mode: "subscription", metadata: { uid, plan: "monthly" } } } });
+  await pay(U1, "cus_r1", "sub_r1");
+  assert.equal((await getBilling(U1)).founder, true, "early paying member gets the founder badge");
+  assert.ok(tierOf(await getBilling(U1)) !== "free", "paid member has access");
+  await hook({ type: "charge.refunded", data: { object: { id: "ch_1", customer: "cus_r1", amount: 2900, amount_refunded: 1000, refunded: false } } });
+  assert.ok(tierOf(await getBilling(U1)) !== "free", "partial refund keeps access");
+  stripeCalls = [];
+  await hook({ type: "charge.refunded", data: { object: { id: "ch_1", customer: "cus_r1", amount: 2900, amount_refunded: 2900, refunded: true } } });
+  assert.equal(tierOf(await getBilling(U1)), "free", "full refund ends Pro");
+  assert.equal((await getBilling(U1)).status, "refunded");
+  assert.ok(stripeCalls.some((c) => c.method === "DELETE" && c.url.includes("subscriptions/sub_r1")), "refund cancels the subscription");
+  await pay(U2, "cus_r2", "sub_r2");
+  await hook({ type: "charge.dispute.created", data: { object: { id: "dp_1", charge: "ch_2", customer: "cus_r2" } } });
+  assert.equal(tierOf(await getBilling(U2)), "free", "dispute ends Pro");
+  await hook({ type: "charge.refunded", data: { object: { id: "ch_9", customer: "cus_nobody", amount: 100, amount_refunded: 100, refunded: true } } });
+  // founder cap: once 50 hold the badge, the next payer does not get it
+  for (let n = 0; n < 60; n++) put("billing", `cccccccc-cccc-4ccc-8ccc-${String(n).padStart(12, "0")}`, { plan: "monthly", founder: true, customer: "cus_f" + n });
+  const U3 = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
+  await pay(U3, "cus_r3", "sub_r3");
+  assert.ok(!(await getBilling(U3)).founder, "no badge after 50 founders");
+}
 // ---- failed Stripe cancel is reported, never silent ----
 put("clubs", "fail01", { code: "fail01", name: "Fail Club", owner: OFFICER, co: [], ban: [], pending: [], members: { [OFFICER]: 1 }, t: 1, v: 1, gone: true }, null);
 put("clubbilling", "fail01", { officer: OFFICER, owner: OFFICER, seats: 10, members: [OFFICER], status: "active", sub: "sub_f", until: Date.now() + 1e9 }, OFFICER);

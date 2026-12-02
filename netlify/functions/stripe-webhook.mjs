@@ -1,5 +1,5 @@
 // Stripe tells us when someone pays, renews or cancels. We record it in Supabase (col "billing", id = user id).
-import { json, stripe, setBilling, getBilling, rebuildProList, UUID, getClub, setClub, setMemberAccess, clubCodeOk, clubActive, getClubRec, clubMemberOk, SITE } from "./_lib/common.mjs";
+import { json, stripe, setBilling, getBilling, billingByCustomer, founderCount, FOUNDER_CAP, rebuildProList, UUID, getClub, setClub, setMemberAccess, clubCodeOk, clubActive, getClubRec, clubMemberOk, SITE } from "./_lib/common.mjs";
 import { verifyStripeSignature } from "./_lib/security.mjs";
 import { confirmedEmail, sendOne } from "./_lib/mail.mjs";
 
@@ -72,12 +72,26 @@ export default async (req) => {
       // A one-time payment only counts once it is actually paid (delayed methods report "unpaid" first).
       if (o.mode !== "subscription" && o.payment_status !== "paid") return json(200, { ok: true, pending: true });
       const prev = (await getBilling(uid)) || {};
+      // First 50 paying members get the Founding Member badge (badge only, no price perk). Sticky once set.
+      if (!prev.founder && (await founderCount()) < FOUNDER_CAP) prev.founder = true;
       if (o.mode === "subscription") {
         const sub = await stripe("GET", `subscriptions/${encodeURIComponent(o.subscription)}`);
         await setBilling(uid, { ...prev, plan: p, status: sub.status, customer: o.customer, sub: o.subscription,
           until: (sub.current_period_end || (sub.items && sub.items.data[0] && sub.items.data[0].current_period_end) || 0) * 1000, start: Date.now() });
       } else {
         await setBilling(uid, { ...prev, plan: p, status: "active", customer: o.customer || prev.customer, until: Date.now() + 122 * 864e5, start: Date.now() });
+      }
+    } else if (ev.type === "charge.refunded" || ev.type === "charge.dispute.created") {
+      // Money went back: a full refund or a dispute ends Pro now. Partial refunds keep access.
+      const full = ev.type === "charge.dispute.created" || (o.refunded === true && o.amount_refunded >= o.amount);
+      if (full) {
+        let cus = o.customer;
+        if (!cus && o.charge) cus = (await stripe("GET", `charges/${encodeURIComponent(o.charge)}`)).customer; // dispute events carry the charge id
+        for (const { id: uid, data } of await billingByCustomer(cus)) {
+          if (!UUID.test(uid)) continue;
+          await setBilling(uid, { ...data, status: ev.type === "charge.refunded" ? "refunded" : "disputed", until: 0, cancelAtEnd: false });
+          if (data.sub) await stripe("DELETE", `subscriptions/${encodeURIComponent(data.sub)}`).catch((e) => console.error("cancel after refund", String(e)));
+        }
       }
     } else if (ev.type.startsWith("customer.subscription.") && o.metadata && o.metadata.plan === "club") {
       const code = o.metadata.club, club = clubCodeOk(code) && (await getClub(code));

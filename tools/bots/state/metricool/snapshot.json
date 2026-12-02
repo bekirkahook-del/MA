@@ -1,28 +1,28 @@
 {
-  "pulled": "2026-12-01",
-  "note": "Metricool brand 7259200. now = Nov 24-30 (sum), prev = Nov 17-23. Followers: IG now = Nov 30 (430), prev = Nov 23 (344); IG daily follower readings are noisy (5, 158, 503 glitches), treat as approximate. TikTok now = Nov 30 (1,753), prev = Nov 23 (294). Aggregates only.",
+  "pulled": "2026-12-02",
+  "note": "Metricool brand 7259200. now = Nov 25-Dec 1 (sum), prev = Nov 18-24. Followers: IG now = Dec 1 (425), prev = Nov 24 (527); IG daily follower readings are noisy (5, 158, 503 glitches), treat as approximate. TikTok now = Dec 1 (1,745), prev = Nov 24 (294). Aggregates only.",
   "platforms": {
     "instagram": {
       "views": {
-        "now": 16477,
-        "prev": 12120
+        "now": 16580,
+        "prev": 12943
       },
       "reach": {
-        "now": 13065,
-        "prev": 9691
+        "now": 12996,
+        "prev": 10366
       },
       "followers": {
-        "now": 430,
-        "prev": 344
+        "now": 425,
+        "prev": 527
       }
     },
     "tiktok": {
       "views": {
-        "now": 8467,
-        "prev": 8404
+        "now": 9271,
+        "prev": 6222
       },
       "followers": {
-        "now": 1753,
+        "now": 1745,
         "prev": 294
       }
     }
@@ -30,8 +30,6 @@
   "daily": {
     "instagram": {
       "views": {
-        "11-16": 337,
-        "11-17": 442,
         "11-18": 70,
         "11-19": 1814,
         "11-20": 1312,
@@ -44,26 +42,26 @@
         "11-27": 2262,
         "11-28": 2503,
         "11-29": 4339,
-        "11-30": 3442
+        "11-30": 3637,
+        "12-01": 1173
       }
     },
     "tiktok": {
       "views": {
-        "11-16": 615,
-        "11-17": 2230,
-        "11-18": 132,
+        "11-18": 134,
         "11-19": 1235,
         "11-20": 547,
-        "11-21": 760,
+        "11-21": 764,
         "11-22": 2574,
-        "11-23": 926,
+        "11-23": 929,
         "11-24": 39,
-        "11-25": 3136,
-        "11-26": 168,
+        "11-25": 3175,
+        "11-26": 169,
         "11-27": 1237,
-        "11-28": 1412,
-        "11-29": 1286,
-        "11-30": 1189
+        "11-28": 1416,
+        "11-29": 1295,
+        "11-30": 1217,
+        "12-01": 762
       }
     }
   }

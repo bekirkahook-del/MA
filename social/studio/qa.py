@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated part of social/RUBRIC.md (the robot items: B1, C5, D2, E1, E2).
+"""Automated part of social/RUBRIC.md (the robot items: B1, C5, C6, D2, E1, E2).
 Usage:
   python3 qa.py video.mp4 [--kind story|punch] [--sheet out.jpg]
   python3 qa.py --slides tiktok|instagram|pinterest img1.jpg img2.jpg ...
@@ -9,6 +9,11 @@ import sys, json, subprocess, re
 
 def run(cmd):
     return subprocess.run(cmd, capture_output=True, text=True)
+
+def fps(f):
+    o = json.loads(run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=avg_frame_rate', '-of', 'json', f]).stdout)
+    n, d = (o['streams'][0]['avg_frame_rate'] + '/1').split('/')[:2]
+    return float(n) / float(d or 1) if float(d or 1) else 0.0
 
 def probe(f):
     o = json.loads(run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration:stream=width,height,codec_type', '-of', 'json', f]).stdout)
@@ -41,6 +46,8 @@ def video(f, kind='story', sheet=None):
     res = []
     dur, w, h, has_a = probe(f)
     res.append(('C5 size 1080x1920', (w, h) == (1080, 1920), f'{w}x{h}'))
+    r = fps(f)  # TikTok rejects < 23 fps (7 uploads failed Dec 2, 2026 at 15-20 fps); 15 fps also looks choppy
+    res.append(('C6 frame rate 29-60 fps', 29 <= r <= 60, f'{r:.2f} fps'))
     lo, hi = (25, 60) if kind == 'story' else (8, 30)
     res.append((f'E2 length {lo}-{hi}s', lo <= dur <= hi, f'{dur:.1f}s'))
     m, sd, mx = first_frame_brightness(f)

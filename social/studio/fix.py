@@ -51,6 +51,8 @@ def main(a):
     dur, w, h, has_a = qa.probe(f)
     notes, fixes = [], []
     if (w, h) != (1080, 1920): notes.append(f'FLAG C5 {w}x{h}: rebuild at 1080x1920 (no upscaling)')
+    r = qa.fps(f)
+    if r < 29: notes.append(f'FLAG C6 {r:.0f} fps: re-render at 30 fps (TikTok rejects < 23; low fps looks choppy)')
     lead = dark_lead(f)
     if lead > 0: fixes.append(f'B1 trim {lead:.1f}s dark lead-in')
     I, P = qa.loudness(f) if has_a else (None, None)
@@ -71,7 +73,7 @@ def main(a):
     print(f'OUT {out}')
     r = qa.video(out, kind)
     for name, ok, info in r: print(f"{'PASS' if ok else 'FAIL'}  {name:28} {info}")
-    bad = sum(1 for _, ok, _ in r if not ok) + sum(1 for x in notes if 'C5' in x)
+    bad = sum(1 for _, ok, _ in r if not ok) + sum(1 for x in notes if 'C5' in x or 'C6' in x)
     print('FIX BOT: ' + ('READY for human score' if not bad else f'{bad} FAIL -> not postable') + (f', {len(notes)} flag(s)' if notes else ''))
     return 1 if bad else 0
 

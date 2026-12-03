@@ -77,3 +77,19 @@ Lessons: punch/countdown videos need `loudnorm=I=-14:TP=-2,alimiter=limit=0.8` (
 - Superday's caption says "DCF" while the voice says "D C F model": fine, but keep captions and voice consistent in new videos.
 - Nov 26 gate: drafted Superday 2-slide TT carousel (83) and Apple bull-case presenter video, all 5 networks (78: old Chatterbox voice, no hook, no cover, no CTA). Apple needs an Echo re-voice + Whisper check before it can return; give it a 6 PM slot.
 - Nov 26 env: tts-env (Kokoro) fails to build on Python 3.13 (spacy/blis). Build it with python3.12 instead. huggingface.co and static.metricool.com are blocked by the network policy, so Whisper/Kokoro models can't download and posted media can't be fetched.
+
+## Dec 3, 2026: "make the videos look better" (data + fixes)
+**Data (Metricool, Nov 20 - Dec 1, IG Reels).** Skip rate in the first 3 s splits winners from losers cleanly:
+| Format | IG views | IG skip | Avg watch |
+|---|---|---|---|
+| Voiced character story / Brawl (Ivy Brawl, Superday, why-banking, Pitch a stock, IPO) | 1,085-2,423 | 40-51% | 8.6-19 s |
+| Voiced Jake explainer (rule of 72, P/E, EV, time value) | 143-368 | 49-54% | 7-9 s |
+| No-voice punch / slides / brainteaser (Black Friday, Big 12 RANKED punch, 2x2, Monty Hall) | 122-162 | 72-88% | 2-4 s |
+Rule: no-voice text videos lose 3 of 4 viewers in 3 s. Lead with a voiced character + conflict.
+
+**Dec 2 batch broke.** 7 TikTok uploads FAILED ("min 23 FPS"): those files were 540x960 at 15-20 fps, made outside the repo engine, and skipped the gate. They also look blurry/choppy on IG/FB, where they did post. Same day IG got ~14 posts (rule: 6, 2 h apart) with no first comments.
+
+**Fixes made:**
+- `studio/qa.py` + `studio/fix.py`: new C6 check, frame rate must be 29-60 fps (fails 15 fps files). C5 1080x1920 already existed. Only post files that print ALL PASS.
+- Engine (`gen/jake/engine.html`, synced to `studio/ps2/engine.html`): stamp guard now counts the -6 deg tilt + pop-in overshoot, so "NAILED IT"/"OFFER" never sit on the caption box; rim + warm back light + front fill and exposure 1.28 so Jake pops off dark sets; interview room less murky; render pixel ratio 2 (sharper edges); speech bubbles use the sans font at 46px, rounded, not typewriter mono.
+- Only render with this engine (1080x1920, 30 fps). Do not post 540x960 Jake/Chad files from other tools.

@@ -2,11 +2,11 @@
 <style>
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0b1020}
 #c{position:absolute;inset:0;width:1080px;height:1920px}
-#ui{position:absolute;inset:0;pointer-events:none;font-family:"DejaVu Sans Mono",monospace}
+#ui{position:absolute;inset:0;pointer-events:none;font-family:"DejaVu Sans",sans-serif}
 .cap{position:absolute;left:56px;bottom:470px;max-width:840px;background:rgba(10,12,18,.9);color:#fff;font-family:"DejaVu Sans",sans-serif;font-size:46px;line-height:1.28;padding:18px 26px;font-weight:800;white-space:pre-wrap;border-left:8px solid #f6c84c}
 .hookt{position:absolute;left:40px;right:40px;top:110px;background:#f6c84c;color:#0b0f18;font-family:"DejaVu Sans",sans-serif;font-weight:900;font-size:66px;line-height:1.12;padding:22px 30px;text-align:center;box-shadow:0 14px 0 rgba(0,0,0,.45);border:6px solid #0b0f18;z-index:50}
 .stamp{position:absolute;white-space:nowrap;font-family:"DejaVu Sans",sans-serif;font-weight:900;text-align:center;transform-origin:50% 50%}
-.bub{position:absolute;background:#fff;color:#111;border:5px solid #111;padding:16px 22px;font-size:38px;line-height:1.25;font-weight:700;max-width:640px;text-align:center;transform:translate(-50%,-100%)}
+.bub{position:absolute;background:#fff;color:#111;border:5px solid #111;border-radius:26px;padding:18px 28px;font-size:46px;line-height:1.2;font-weight:800;box-shadow:0 10px 0 rgba(0,0,0,.35);max-width:640px;text-align:center;transform:translate(-50%,-100%)}
 .bub:after{content:"";position:absolute;left:50%;bottom:-28px;margin-left:-14px;border:14px solid transparent;border-top-color:#111}
 .chip{position:absolute;font-family:"DejaVu Sans",sans-serif;font-weight:800;color:#fff;background:#2448D8;border-radius:14px;padding:14px 24px;font-size:40px}
 .stamp[style*="width"]{white-space:normal}
@@ -23,7 +23,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0b1020
 import * as THREE from 'three';
 const W=1080,H=1920;
 const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});
-renderer.setPixelRatio(1.6);renderer.setSize(W,H,false);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.setPixelRatio(2);renderer.setSize(W,H,false);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(55,W/H,0.1,200);
 const UI=document.getElementById('ui');
 const texLoader=new THREE.TextureLoader();const TEX={};
@@ -85,7 +85,7 @@ function pose(P,t,mode=P.mode){const s=P.seed;const hip=P.hip;hip.rotation.set(0
   if(mode==='sittalk'){pose(P,t,'sit');P.armR.rotation.x=-1.3+Math.sin(t*4+s)*0.2;P.neck.rotation.y=Math.sin(t*1.3+s)*0.15}}
 /* ---------- sets ---------- */
 function lights(o={}){const a=new THREE.HemisphereLight(o.sky||'#dfe8ff',o.ground||'#3a3a4a',o.hemi||1.1);scene.add(a);
-  const rim=new THREE.DirectionalLight(o.rim||'#9fc2ff',o.rimI||0.9);rim.position.set(-5,6,-6);scene.add(rim);
+  const rim=new THREE.DirectionalLight(o.rim||'#9fc2ff',o.rimI||1.7);rim.position.set(-5,6,-6);scene.add(rim);const rim2=new THREE.DirectionalLight('#ffd9a8',o.rim2I||0.9);rim2.position.set(6,5,-5);scene.add(rim2);const fill=new THREE.DirectionalLight('#ffffff',o.fillI||0.55);fill.position.set(0,2.5,9);scene.add(fill);
   if(o.fog!==false)scene.fog=new THREE.Fog(o.fogC||(scene.background&&scene.background.getHex?scene.background:'#1b2236'),o.fogN||10,o.fogF||34);
   const d=new THREE.DirectionalLight(o.sun||'#ffffff',o.sunI||1.6);d.position.set(4,9,6);d.castShadow=true;d.shadow.mapSize.set(1024,1024);d.shadow.camera.left=-10;d.shadow.camera.right=10;d.shadow.camera.top=10;d.shadow.camera.bottom=-10;scene.add(d)}
 function floor(c,w=30,d=30){const f=new THREE.Mesh(new THREE.PlaneGeometry(w,d),M(c));f.rotation.x=-Math.PI/2;f.receiveShadow=true;scene.add(f);return f}
@@ -104,7 +104,7 @@ function campus(){scene.background=new THREE.Color('#8ec5f2');lights({sunI:2});f
   const s=textPlane(['STATE UNIVERSITY'],{w:6,h:0.9,bg:'#1d3a7a',fg:'#fff',font:'bold 90px DejaVu Sans'});s.position.set(0,4.4,1.95);bld.add(s);
   const path=new THREE.Mesh(new THREE.PlaneGeometry(3,20),M('#d8cfb8'));path.rotation.x=-Math.PI/2;path.position.set(0,0.01,-1);scene.add(path);
   for(const [x,z] of [[-6,-3],[6,-4],[-7,2],[7,1]]){box(0.4,2,0.4,'#6b4429',x,1,z);box(2,2,2,'#3f8f3a',x,2.8,z)}}
-function interviewRoom(){scene.background=new THREE.Color('#141a2b');lights({hemi:0.7,sunI:1.2});floor('#3a4256');const w=new THREE.Mesh(new THREE.PlaneGeometry(30,12),M('#2a3350'));w.position.set(0,6,-4);scene.add(w);
+function interviewRoom(){scene.background=new THREE.Color('#1c2440');lights({hemi:0.95,sunI:1.35});floor('#4a5470');const w=new THREE.Mesh(new THREE.PlaneGeometry(30,12),M('#3a4870'));w.position.set(0,6,-4);scene.add(w);
   box(5,0.12,1.4,'#5b3a26',0,1.05,-2,);[-2.2,2.2].forEach(x=>box(0.12,1.05,1.2,'#4a2f1f',x,0.52,-2));
   const ivs=[person({shirt:'#e9ecf2',suit:'#2b2f3a',sleeve:'#2b2f3a',tie:'#8a1c1c',hairStyle:'bald',hair:'#888',skin:'#d9a882'}),person({shirt:'#e9ecf2',suit:'#1f2533',sleeve:'#1f2533',tie:'#1c3d8a',hair:'#222',skin:'#a8714a'}),person({shirt:'#f4f4f4',suit:'#3a3340',sleeve:'#3a3340',hairStyle:'bun',hair:'#2a1a12',girl:true,skin:'#e8c3a0'})];
   ivs.forEach((p,i)=>{p.g.position.set((i-1)*1.5,0,-2.8);scene.add(p.g);p.mode='sit'});return ivs}
@@ -135,7 +135,7 @@ window.render=function(t){const T=window.TL;let i=T.findIndex(s=>t>=s.a&&t<s.b);
   /* layout guard: stamps never wider than the frame; low chips/stamps/cards sit just above the caption box, never under it */
   for(const d of UI.children){if(d.className==='stamp'&&!d._w){d._w=1;const w=d.offsetWidth;if(w>1000&&!d.style.width)d.style.fontSize=(parseFloat(getComputedStyle(d).fontSize)*1000/w)+'px'}}
   if(state.cap){const ct=state.cap.offsetTop;for(const d of UI.children){if(d._fx||d===state.cap)continue;const c=d.className;if(c!=='chip'&&c!=='stamp'&&c!=='card')continue;const tp=parseFloat(d.style.top)||0;if(tp<1000){d._fx=1;continue}
-    if(c==='stamp'){d.style.top=Math.min(tp,ct-d.offsetHeight/2-30)+'px'}else{d.style.top=Math.min(tp,ct-d.offsetHeight-28)+'px'}d._fx=1}}
+    if(c==='stamp'){const hh=1.12*(d.offsetHeight+0.105*d.offsetWidth)/2;d.style.top=Math.min(tp,ct-hh-28)+'px'}else{d.style.top=Math.min(tp,ct-d.offsetHeight-28)+'px'}d._fx=1}}
   document.getElementById('fade').style.opacity=i===0?0:Math.max(0,0.7-(t-sh.a)/0.18);
   // crossfade-from-black at shot start
   renderer.render(scene,cam)};

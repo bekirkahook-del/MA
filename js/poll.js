@@ -16,6 +16,14 @@
   function post(ans){try{
     fetch("/.netlify/functions/feedback",{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({kind:"feedback",reason:"poll",question:"Biggest blocker right now?",answer:ans,text:"Poll after first level: "+ans,where:"poll1",page:location.pathname+location.hash})}).catch(()=>{})}catch(e){}}
+  /* "I don't know where to start" (the top answer, Dec 4 2026): hand them the exact next step, not a thank-you */
+  function startHere(d,box,close){try{
+    const nx=typeof nextPlanLevel==="function"&&nextPlanLevel();if(!nx||!nx.tr)return false;
+    d.querySelector(".h b").textContent="Start here. Just one level, about 5 minutes.";
+    const go=(txt,fn,e)=>{const b=document.createElement("button");b.type="button";b.textContent=txt;b.onclick=()=>{ev(e);close();try{fn()}catch(x){}};box.appendChild(b)};
+    go("Do next: "+nx.tr.levels[nx.i].n,()=>showBrief(nx.tr,nx.i),"poll1_start_level");
+    go("Build my personal plan (1 min)",()=>showSub("career","plan"),"poll1_start_plan");
+    return true}catch(e){return false}}
   function ask(){
     if(LS.get(K)||document.querySelector(".pl-card,.ra-card,.gw-tc,.ej-g"))return;
     LS.set(K,"1");ev("poll1_shown");
@@ -23,7 +31,9 @@
     d.innerHTML=`<div class="h"><b>Quick question: what's your biggest blocker right now?</b><button class="x" type="button" aria-label="Dismiss">×</button></div><div class="o"></div>`;
     const box=d.querySelector(".o"),close=()=>{clearTimeout(t);d.remove()};
     OPTS.forEach(o=>{const b=document.createElement("button");b.type="button";b.textContent=o;
-      b.onclick=()=>{post(o);ev("poll1_answered");box.innerHTML="";d.querySelector(".h b").textContent="Thanks, that helps us build the right thing.";setTimeout(close,1800)};box.appendChild(b)});
+      b.onclick=()=>{post(o);ev("poll1_answered");box.innerHTML="";
+        if(o===OPTS[0]&&startHere(d,box,close)){clearTimeout(t);setTimeout(close,45000);return}
+        d.querySelector(".h b").textContent="Thanks, that helps us build the right thing.";setTimeout(close,1800)};box.appendChild(b)});
     d.querySelector(".x").onclick=()=>{ev("poll1_dismiss");close()};
     document.body.appendChild(d);const t=setTimeout(close,20000)}
   /* questEvt("level") fires after a level cleared with 2+ stars; ask once, on the first one */

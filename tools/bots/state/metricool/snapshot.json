@@ -1,37 +1,31 @@
 {
-  "pulled": "2026-12-02",
-  "note": "Metricool brand 7259200. now = Nov 25-Dec 1 (sum), prev = Nov 18-24. Followers: IG now = Dec 1 (425), prev = Nov 24 (527); IG daily follower readings are noisy (5, 158, 503 glitches), treat as approximate. TikTok now = Dec 1 (1,745), prev = Nov 24 (294). Aggregates only.",
+  "pulled": "2026-12-04",
+  "note": "Metricool brand 7259200. now = Nov 27-Dec 3 (sum), prev = Nov 20-26. Followers: IG now = Dec 3 (421), prev = Nov 26 (407). TikTok now = Dec 3 (1,738), prev = Nov 26 (299). Dec 3 may be a partial day. Aggregates only.",
   "platforms": {
     "instagram": {
       "views": {
-        "now": 16580,
-        "prev": 12943
-      },
-      "reach": {
-        "now": 12996,
-        "prev": 10366
+        "now": 19373,
+        "prev": 13725
       },
       "followers": {
-        "now": 425,
-        "prev": 527
+        "now": 421,
+        "prev": 407
       }
     },
     "tiktok": {
       "views": {
-        "now": 9271,
-        "prev": 6222
+        "now": 8424,
+        "prev": 8259
       },
       "followers": {
-        "now": 1745,
-        "prev": 294
+        "now": 1738,
+        "prev": 299
       }
     }
   },
   "daily": {
     "instagram": {
       "views": {
-        "11-18": 70,
-        "11-19": 1814,
         "11-20": 1312,
         "11-21": 473,
         "11-22": 2756,
@@ -42,26 +36,28 @@
         "11-27": 2262,
         "11-28": 2503,
         "11-29": 4339,
-        "11-30": 3637,
-        "12-01": 1173
+        "11-30": 3638,
+        "12-01": 1211,
+        "12-02": 3624,
+        "12-03": 1796
       }
     },
     "tiktok": {
       "views": {
-        "11-18": 134,
-        "11-19": 1235,
         "11-20": 547,
-        "11-21": 764,
-        "11-22": 2574,
-        "11-23": 929,
+        "11-21": 765,
+        "11-22": 2575,
+        "11-23": 933,
         "11-24": 39,
-        "11-25": 3175,
-        "11-26": 169,
-        "11-27": 1237,
-        "11-28": 1416,
-        "11-29": 1295,
-        "11-30": 1217,
-        "12-01": 762
+        "11-25": 3230,
+        "11-26": 170,
+        "11-27": 1238,
+        "11-28": 1418,
+        "11-29": 1300,
+        "11-30": 1218,
+        "12-01": 1344,
+        "12-02": 467,
+        "12-03": 1439
       }
     }
   }

@@ -11,5 +11,31 @@
   "9": "/video/ib/ib_9.mp4",
   "10": "/video/ib/ib_10.mp4",
   "done": "/video/ib/ib_done.mp4"
+ },
+ "pe": {
+  "1": "/video/pe/pe_1.mp4",
+  "2": "/video/pe/pe_2.mp4",
+  "3": "/video/pe/pe_3.mp4",
+  "4": "/video/pe/pe_4.mp4",
+  "5": "/video/pe/pe_5.mp4",
+  "6": "/video/pe/pe_6.mp4",
+  "7": "/video/pe/pe_7.mp4",
+  "8": "/video/pe/pe_8.mp4",
+  "9": "/video/pe/pe_9.mp4",
+  "10": "/video/pe/pe_10.mp4",
+  "done": "/video/pe/pe_done.mp4"
+ },
+ "pm": {
+  "1": "/video/pm/pm_1.mp4",
+  "2": "/video/pm/pm_2.mp4",
+  "3": "/video/pm/pm_3.mp4",
+  "4": "/video/pm/pm_4.mp4",
+  "5": "/video/pm/pm_5.mp4",
+  "6": "/video/pm/pm_6.mp4",
+  "7": "/video/pm/pm_7.mp4",
+  "8": "/video/pm/pm_8.mp4",
+  "9": "/video/pm/pm_9.mp4",
+  "10": "/video/pm/pm_10.mp4",
+  "done": "/video/pm/pm_done.mp4"
  }
 }

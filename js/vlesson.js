@@ -1,10 +1,10 @@
-/* Video mini-lessons (Investment Banking only for now).
-   Before each IB level: optional "Watch the lesson" card (~1.5-2 min), then the normal lesson + questions.
-   After IB level 10: a short congrats video. Videos listed in data/lesson-videos.json; a level with no entry is unchanged.
+/* Video mini-lessons (Investment Banking, Private Equity, Public Markets).
+   Before each level: optional "Watch the lesson" card (~1.5-2 min), then the normal lesson + questions.
+   After the last level of the track: a short congrats video. Videos listed in data/lesson-videos.json; a level with no entry is unchanged.
    Wraps window.showBrief (outermost), never edits lessons.js. Watched state is per-browser (localStorage). */
 (function () {
   "use strict";
-  var MAN = null, TRACK = "ib", cur = null;
+  var MAN = null, TRACK = null, cur = null, LAST = -1, TRACKS = { ib: 1, pe: 1, pm: 1 };
   var KEY = "ma-vlesson";
   function seen() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
   function mark(k) { try { var s = seen(); s[k] = Date.now(); localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
@@ -39,11 +39,12 @@
   if (typeof prev !== "function") return;
   window.showBrief = function (tr, i) {
     var self = this, args = arguments;
-    cur = tr && tr.id === TRACK ? i : null;
-    if (!tr || tr.id !== TRACK) return prev.apply(self, args);
+    if (!tr || !TRACKS[tr.id]) { cur = null; TRACK = null; return prev.apply(self, args); }
+    TRACK = tr.id; cur = i; LAST = tr.levels ? tr.levels.length - 1 : -1;
     var k = TRACK + ":" + i;
+    var TR = TRACK;
     load(function (m) {
-      var url = m[TRACK] && m[TRACK][String(i + 1)];
+      var url = m[TR] && m[TR][String(i + 1)];
       if (!url || seen()[k]) return prev.apply(self, args);
       evt("vlesson_open");
       var lv = tr.levels && tr.levels[i];
@@ -57,12 +58,13 @@
   var pn = document.getElementById("panel");
   if (pn && window.MutationObserver) {
     new MutationObserver(function () {
-      if (cur !== 9 || !pn.querySelector(".result") || pn.querySelector(".vl-congrats")) return;
+      if (!TRACK || cur === null || cur !== LAST || !pn.querySelector(".result") || pn.querySelector(".vl-congrats")) return;
+      var TR = TRACK;
       load(function (m) {
-        var url = m[TRACK] && m[TRACK].done; if (!url || !pn.querySelector(".result") || pn.querySelector(".vl-congrats")) return;
+        var url = m[TR] && m[TR].done; if (!url || !pn.querySelector(".result") || pn.querySelector(".vl-congrats")) return;
         var box = document.createElement("div"); box.className = "vl-congrats";
         box.innerHTML = '<div class="vl-kind">Track complete</div><div class="vl-wrap"><video controls playsinline preload="metadata" src="' + esc(url) + '"></video></div>';
-        pn.querySelector(".result").appendChild(box); mark(TRACK + ":done"); evt("vlesson_congrats");
+        pn.querySelector(".result").appendChild(box); mark(TR + ":done"); evt("vlesson_congrats");
       });
     }).observe(pn, { childList: true });
   }

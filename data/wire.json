@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T16:51:00Z",
+ "updated": "2026-12-04T16:51:00Z",
  "TICKER_DATE": "Nov 20",
  "TICKER": [
   [
@@ -109,19 +109,10 @@
   ]
  ],
  "RECAP": {
-  "d": "Dec 1",
-  "t": "Dec 1 close (Company Chronicle): the S&P 500 gained 0.81% to 7,404.20, the Nasdaq Composite rose 1.31% to 24,800.05 and the Dow added 0.22% to 50,935.33, a third straight gain, led by semiconductors. WTI crude rose 4.6% to $86.20 on Iranian threats against Gulf oil infrastructure."
+  "d": "Dec 3",
+  "t": "Dec 3 close (Yahoo Finance/Zacks): the S&P 500 rose 0.1% to 7,405.98, the Nasdaq Composite gained 0.3% to 24,773.02 and the Dow fell 0.2% to 51,156.87. Cybersecurity stocks jumped (Palo Alto +14.2%, CrowdStrike +13.5%) after an NSA encryption warning; Nvidia slipped 0.8%. ISM services rose to 55.8."
  },
  "CAL": [
-  [
-   "Thu Dec 3",
-   "ISM services PMI",
-   "ISM services PMI at 10:00 a.m. ET; the prior reading was 54.5 and the consensus is 54.5.",
-   [
-    "TD Economics (Nov 27)",
-    "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-11-27/upcoming.htm"
-   ]
-  ],
   [
    "Fri Dec 4",
    "November jobs report",
@@ -134,10 +125,10 @@
   [
    "Wed Dec 9",
    "Fed rate decision",
-   "The Fed's Dec. 8-9 meeting decision at 2:00 p.m. ET, with a press conference at 2:30 p.m. CME FedWatch gave a 99.2% chance of a quarter-point hike as of Nov. 27; TipRanks put it at 92% on Dec. 1, and Sharecast cited about a 5% chance of a half-point move.",
+   "The Fed's Dec. 8-9 meeting decision at 2:00 p.m. ET, with a press conference at 2:30 p.m. CME FedWatch showed a 92.5% chance of a quarter-point hike as of Dec. 3 (Yahoo Finance/Zacks).",
    [
-    "Investing.com (Nov 27)",
-    "https://www.investing.com/analysis/feds-december-rate-hike-is-priced-in-but-january-remains-uncertain-200692473"
+    "Yahoo Finance, Stock Market News (Dec 4)",
+    "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-4-132300717.html"
    ]
   ],
   [
@@ -152,75 +143,11 @@
  ],
  "EARN": [
   [
-   "2026-12-03",
-   "DG",
-   "Dollar General",
-   "BMO",
-   "$1.41",
-   ""
-  ],
-  [
-   "2026-12-03",
-   "DOCU",
-   "Docusign",
-   "AMC",
-   "",
-   ""
-  ],
-  [
-   "2026-12-03",
-   "KR",
-   "Kroger",
-   "BMO",
-   "$1.16",
-   ""
-  ],
-  [
-   "2026-12-03",
-   "PATH",
-   "UiPath",
-   "AMC",
-   "",
-   ""
-  ],
-  [
-   "2026-12-03",
-   "RY",
-   "Royal Bank of Canada",
-   "",
-   "",
-   ""
-  ],
-  [
-   "2026-12-03",
-   "TD",
-   "Toronto-Dominion Bank",
-   "",
-   "",
-   ""
-  ],
-  [
-   "2026-12-03",
-   "ULTA",
-   "Ulta Beauty",
-   "AMC",
-   "$5.70",
-   ""
-  ],
-  [
-   "2026-12-03",
-   "VEEV",
-   "Veeva Systems",
-   "AMC",
-   "$2.34",
-   ""
-  ],
-  [
    "2026-12-08",
    "AZO",
    "AutoZone",
    "BMO",
-   "$35.43",
+   "$35.24",
    ""
   ],
   [
@@ -228,7 +155,7 @@
    "LULU",
    "lululemon",
    "AMC",
-   "",
+   "$1.01",
    ""
   ],
   [
@@ -268,7 +195,7 @@
    "CIEN",
    "Ciena",
    "BMO",
-   "",
+   "$2.08",
    ""
   ],
   [
@@ -276,7 +203,7 @@
    "COST",
    "Costco",
    "AMC",
-   "$4.92",
+   "$4.93",
    ""
   ]
  ],
@@ -294,12 +221,68 @@
    "https://pro.thestreet.com/earnings/week/2026-11-30"
   ],
   [
-   "TheStreet earnings calendar (week of Dec 7)",
+   "TheStreet earnings calendar (week of Dec 7, read Dec 4)",
    "https://pro.thestreet.com/earnings/week/2026-12-07"
   ]
  ],
- "NEWS_DATE": "Dec 2, 2026",
+ "NEWS_DATE": "Dec 4, 2026",
  "NEWS": [
+  {
+   "k": "Markets",
+   "d": "Dec 3",
+   "h": "Stocks edge higher as cybersecurity names surge, but the Dow slips",
+   "w": "The S&P 500 rose 0.1% to 7,405.98 and the Nasdaq gained 0.3% to 24,773.02, while the Dow fell 0.2% to 51,156.87. Palo Alto Networks rose 14.2% and CrowdStrike 13.5% after the NSA urged businesses to upgrade encryption; Nvidia fell 0.8% after CEO Jensen Huang testified before the Senate Banking Committee.",
+   "m": "Energy stocks fell 1.2% while materials rose 1.3%; the VIX closed at 18.46.",
+   "a": "Interview point: explain why one agency warning can re-rate a whole sector in a day.",
+   "s": [
+    [
+     "Yahoo Finance, Stock Market News (Dec 4)",
+     "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-4-132300717.html"
+    ]
+   ]
+  },
+  {
+   "k": "Jobs",
+   "d": "Dec 3",
+   "h": "ISM services index rises to 55.8 in November; jobless claims at 181,000",
+   "w": "The ISM Services Index rose to 55.8 from 54.5 in October, and initial jobless claims for the week ending Nov. 28 were 181,000. October factory orders rose 0.3%.",
+   "m": "CME FedWatch put the chance of a quarter-point Fed hike on Dec. 9 at 92.5% (Yahoo Finance/Zacks). November payrolls are due Dec. 4.",
+   "a": "Interview point: say why strong services data raises the odds of a hike, not a cut.",
+   "s": [
+    [
+     "Yahoo Finance, Stock Market News (Dec 4)",
+     "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-4-132300717.html"
+    ]
+   ]
+  },
+  {
+   "k": "M&A",
+   "d": "Dec 3",
+   "h": "Hershey to buy protein-bar maker BUILT Brands for $2.8B",
+   "w": "Hershey agreed to pay $2.8 billion in cash plus up to $400 million in contingent payments for BUILT Brands, about 5.6x projected sales. BUILT expects about $500 million of 2026 net sales, up roughly 17%, and Houlihan Lokey advised BUILT.",
+   "m": "Hershey expects the deal to add to adjusted EPS in year one and funds it with cash and short-term borrowing; close expected in Q1 2027.",
+   "a": "Interview point: net price after about $500 million of expected tax benefits is about $2.3 billion.",
+   "s": [
+    [
+     "Utah Business (Dec 3)",
+     "https://www.utahbusiness.com/industry/2026/12/03/hershey-to-buy-utahs-built-brands-in-28-billion-deal/"
+    ]
+   ]
+  },
+  {
+   "k": "M&A",
+   "d": "Dec 3",
+   "h": "Core & Main to buy Bain-backed Harrington for $2.05B",
+   "w": "Core & Main agreed to buy Harrington Process Solutions for $2.05 billion in cash from Bain Capital, which bought it from Nautic Partners in September 2023. Harrington expects about $1 billion of sales this year and Core & Main expects about $60 million of run-rate EBITDA synergies.",
+   "m": "Funding is cash on hand, about $1.25 billion of debt and a $750 million investment from CD&R; close expected in Q1 2027.",
+   "a": "Interview point: a sponsor-to-strategic exit; about 70% of Harrington demand is recurring MRO work.",
+   "s": [
+    [
+     "KFGO (Dec 3)",
+     "https://kfgo.com/2026/12/03/core-main-to-acquire-harrington-process-solutions-for-2-billion"
+    ]
+   ]
+  },
   {
    "k": "Jobs",
    "d": "Dec 2",
@@ -477,109 +460,119 @@
      "https://www.proactiveinvestors.com/companies/news/1102670/week-ahead-wall-street-faces-jobs-test-as-nvidia-returns-to-washington-1102670.html"
     ]
    ]
-  },
-  {
-   "k": "Markets",
-   "d": "Nov 27",
-   "h": "Dow rallies 592 points on a half-day to end its best week since 2022; Nasdaq jumps 2.31%",
-   "w": "Per CNBC and Reuters, the Dow rose 591.99 points to 50,774.94, the S&P 500 gained 1.60% to 7,297.49 and the Nasdaq Composite gained 2.31% to 24,129.50 in a session that closed at 1 p.m. ET after Thursday's Thanksgiving holiday.",
-   "m": "For the week the S&P 500 gained 5.6%, the Nasdaq 6.68% and the Dow 5.46%, driven by buyers returning to hard-hit AI-linked shares (Reuters).",
-   "a": "Interview point: a 5.6% weekly gain right after a 3.2% intraday S&P drop shows how fast sentiment can swing; be ready to explain what drives that kind of volatility.",
-   "s": [
-    [
-     "CNBC live updates (Nov 27)",
-     "https://www.cnbc.com/2026/11/26/stock-market-today-live-updates.html"
-    ],
-    [
-     "Reuters via Investing.com (Nov 27)",
-     "https://www.investing.com/news/stock-market-news/wall-st-futures-surge-as-investors-return-from-holiday-5053052"
-    ]
-   ]
-  },
-  {
-   "k": "Fed",
-   "d": "Nov 27",
-   "h": "Fed's December hike is priced in at 99.2% as the blackout period starts; the jobs report is the last big input",
-   "w": "Per Investing.com, CME FedWatch showed a 99.2% chance of a quarter-point hike on Dec. 9, which would lift the target range to 4.00%-4.25%. The Fed's blackout period began Saturday, Nov. 28.",
-   "m": "Futures gave a 60.1% chance of two hikes by the Jan. 27 meeting. Core PCE rose 3.3% in the year to October, above the 3.2% forecast (Investing.com; Yahoo Finance).",
-   "a": "Interview point: explain why a fully priced hike moves markets less than the guidance that comes with it.",
-   "s": [
-    [
-     "Investing.com (Nov 27)",
-     "https://www.investing.com/analysis/feds-december-rate-hike-is-priced-in-but-january-remains-uncertain-200692473"
-    ],
-    [
-     "Yahoo Finance (Nov 25)",
-     "https://finance.yahoo.com/economy/policy/article/pce-inflation-heats-up-solidifying-a-fed-rate-hike-in-december-with-more-likely-next-year-143016844.html"
-    ]
-   ]
-  },
-  {
-   "k": "M&A",
-   "d": "Nov 27",
-   "h": "Puig to buy 75% of Parfums de Marly owner Artessence from Advent for about EUR 1.2 billion",
-   "w": "Per Reuters, Spanish beauty company Puig agreed to buy a 75% stake in Artessence, owner of Parfums de Marly and Initio Parfums Prives, from private equity group Advent for about EUR 1.2 billion ($1.31 billion).",
-   "m": "The deal values the whole target at $1.9 billion. Advent acquired Parfums de Marly in 2023, and a holding controlled by founder Julien Sprecher keeps the other 25% (Reuters).",
-   "a": "Interview point: this is a sponsor exit with a founder rolling a minority stake, a common structure worth knowing.",
-   "s": [
-    [
-     "Reuters via AOL (Nov 27)",
-     "https://www.aol.com/articles/puig-agrees-buy-75-stake-192221000.html"
-    ]
-   ]
-  },
-  {
-   "k": "M&A",
-   "d": "Nov 26",
-   "h": "Canaccord Genuity agrees to a roughly $1.6 billion take-private by its CEO, alongside a GBP 1.17 billion UK wealth sale to Centerbridge and Mubadala",
-   "w": "Per Lexpert, chairperson and CEO Dan Daviau will take Canaccord private in an all-cash deal reported at about $1.6 billion, or about $15.27 per common share, conditional on the sale of its UK wealth business to a Centerbridge and Mubadala-backed consortium for GBP 1.17 billion.",
-   "m": "A 45-day go-shop runs to Dec. 30, 2026, with a $41.6 million termination fee; closing is expected in the first half of 2027 (Lexpert).",
-   "a": "Interview point: a management buyout with a go-shop is a good example of how boards test whether the price is fair.",
-   "s": [
-    [
-     "Lexpert (Nov 26)",
-     "https://www.lexpert.ca/big-deals/canaccord-genuity-to-go-private-in-16b-deal/394823"
-    ]
-   ]
   }
  ],
  "NEWS_QUIZ": [
   [
-   "ADP's October jobs gain was revised down from 86,000 to 67,000. Why do analysts watch revisions?",
+   "The ISM services index rose to 55.8. What does a reading above 50 signal?",
    [
-    "They show whether the prior trend was weaker than first reported",
-    "They change the Fed's meeting date",
-    "They only affect bond coupons",
-    "They are only for auditors"
+    "Expansion in the services sector",
+    "A contraction",
+    "A Fed rate cut",
+    "A stock split"
    ],
    0,
-   "A revision changes the trend. A strong new number after a weaker prior month tells a different story than the headline alone."
+   "ISM readings above 50 mean more respondents report growth than decline."
   ],
   [
-   "Oil rose 4.6% on threats that were not attacks. What is that an example of?",
+   "Hershey is paying $2.8B plus up to $400M in contingent payments for BUILT. What are contingent payments?",
    [
-    "A risk premium priced into the commodity",
-    "A dividend increase",
-    "A stock split",
-    "A debt covenant"
+    "Extra price paid only if agreed targets are met",
+    "A breakup fee",
+    "A dividend",
+    "A ticking fee"
    ],
    0,
-   "Traders add a premium for possible supply disruption even before any supply is actually lost."
+   "Contingent consideration, like an earnout, pays more only if the target hits agreed goals."
   ],
   [
-   "Chip stocks led a third straight gain while the Nasdaq stayed about 10% below its record. What is a 10% drop from a peak called?",
+   "Core & Main expects $60M of synergies after buying Harrington. What are synergies?",
    [
-    "A correction",
-    "A bull run",
-    "A split",
-    "A buyback"
+    "Cost savings or extra profit from combining the companies",
+    "The purchase price",
+    "A tax credit",
+    "Shareholder votes"
    ],
    0,
-   "A fall of 10% or more from a recent high is called a correction."
+   "Buyers justify price by savings or revenue that the combined company can capture."
   ]
  ],
- "DEALS_DATE": "Dec 1, 2026",
+ "DEALS_DATE": "Dec 4, 2026",
  "DEALS": [
+  {
+   "id": "d68",
+   "buyer": "Hershey",
+   "target": "BUILT Brands",
+   "value": "$2.8B + up to $400M",
+   "usd": 2.8,
+   "date": "Dec 3, 2026",
+   "terms": [
+    "$2.8 billion cash",
+    "Up to $400 million contingent",
+    "About 5.6x projected sales",
+    "Houlihan Lokey advised BUILT",
+    "Expected close Q1 2027"
+   ],
+   "what": "Hershey agreed to buy protein-bar maker BUILT Brands for $2.8 billion in cash plus up to $400 million in contingent payments.",
+   "why": "BUILT is the No. 2 U.S. protein bar brand by measured retail sales and expects about $500 million of 2026 net sales, up roughly 17%.",
+   "say": "\"Hershey is paying about 5.6 times projected sales, and the net price is about $2.3 billion after expected tax benefits.\"",
+   "src": [
+    [
+     "Utah Business (Dec 3)",
+     "https://www.utahbusiness.com/industry/2026/12/03/hershey-to-buy-utahs-built-brands-in-28-billion-deal/"
+    ]
+   ],
+   "q": [
+    [
+     "Part of Hershey's price is contingent. What does that mean?",
+     [
+      "It is paid only if agreed targets are met",
+      "It is a breakup fee",
+      "It is a dividend",
+      "It is already paid"
+     ],
+     0,
+     "Contingent payments are extra price tied to future performance."
+    ]
+   ]
+  },
+  {
+   "id": "d67",
+   "buyer": "Core & Main",
+   "target": "Harrington Process Solutions (Bain Capital-backed)",
+   "value": "$2.05B",
+   "usd": 2.05,
+   "date": "Dec 3, 2026",
+   "terms": [
+    "$2.05 billion cash",
+    "About $1.25 billion of new debt",
+    "$750 million investment from CD&R",
+    "About $60 million run-rate EBITDA synergies",
+    "Expected close Q1 2027"
+   ],
+   "what": "Core & Main agreed to buy Harrington Process Solutions for $2.05 billion in cash from Bain Capital.",
+   "why": "Harrington supplies industrial fluid-handling products from 90+ locations, and about 70% of demand is recurring maintenance, repair and operations work.",
+   "say": "\"Bain bought Harrington from Nautic in 2023 and is exiting to a strategic, with about $60 million of run-rate EBITDA synergies expected.\"",
+   "src": [
+    [
+     "KFGO (Dec 3)",
+     "https://kfgo.com/2026/12/03/core-main-to-acquire-harrington-process-solutions-for-2-billion"
+    ]
+   ],
+   "q": [
+    [
+     "Bain sold Harrington to a strategic buyer. What is that exit called?",
+     [
+      "A sale to a strategic buyer",
+      "An IPO",
+      "A dividend recap",
+      "A SPAC merger"
+     ],
+     0,
+     "A strategic buyer is an operating company, as opposed to a financial sponsor."
+    ]
+   ]
+  },
   {
    "id": "d66",
    "buyer": "MidOcean Energy",
@@ -994,77 +987,6 @@
      ],
      0,
      "In an all-cash deal the target's holders receive a set price per share, so the buyer's stock price does not change their payout."
-    ]
-   ]
-  },
-  {
-   "id": "d54",
-   "buyer": "AMD",
-   "target": "Taalas",
-   "value": "~$2.9B",
-   "usd": 2.9,
-   "date": "Nov 23, 2026",
-   "terms": [
-    "Valued at about $2.9B (Tech.eu)",
-    "Taalas raised about $220M from investors including Fidelity",
-    "AMD plans to add the technology to its Instinct accelerator roadmap"
-   ],
-   "what": "AMD acquired Taalas, a startup founded in Toronto in 2023 that builds chips with AI models integrated directly into silicon, in a deal Tech.eu valued at about $2.9 billion, reported November 23.",
-   "why": "Taalas designs chips around specific AI models instead of general-purpose GPUs. AMD plans to use the technology in its Instinct accelerator line.",
-   "say": "\"It's a tech tuck-in: AMD buys specialized chip design talent and IP rather than building it internally.\"",
-   "src": [
-    [
-     "Tech.eu (Nov 23)",
-     "https://tech.eu/2026/11/23/amd-acquires-ai-chip-startup-taalas-for-29b-to-advance-ai-inference-technology/"
-    ]
-   ],
-   "q": [
-    [
-     "AMD buying a startup's technology instead of developing it is an example of which decision?",
-     [
-      "Build vs buy",
-      "Leverage vs equity",
-      "Spin-off vs split-off",
-      "Dividend vs buyback"
-     ],
-     0,
-     "A strategic acquirer weighs building a capability itself against buying a company that already has it."
-    ]
-   ]
-  },
-  {
-   "id": "d53",
-   "buyer": "Texas Pacific Land",
-   "target": "EagleRock Land",
-   "value": "~$3.0B (all stock)",
-   "usd": 3,
-   "date": "Nov 23, 2026",
-   "terms": [
-    "0.0831 New TPL shares per EagleRock Class A share",
-    "About $23.56 per EagleRock share on TPL's five-day VWAP as of Nov 20",
-    "Needs an EagleRock shareholder vote and Hart-Scott-Rodino clearance",
-    "Expected to close in the first half of 2027"
-   ],
-   "what": "Texas Pacific Land and EagleRock Land (NYSE: EROK) announced a definitive agreement for TPL to acquire EagleRock in an all-stock deal with an implied equity value of about $3.0 billion, announced November 23.",
-   "why": "The companies said the deal combines complementary Permian land and water assets, adds New Mexico Delaware Basin and Midland Basin exposure, and gives TPL more water commercialization opportunities.",
-   "say": "\"It's a stock-for-stock merger at a fixed exchange ratio, so the headline value is quoted off TPL's five-day VWAP and will move with TPL's share price.\"",
-   "src": [
-    [
-     "Texas Pacific Land press release (Nov 23)",
-     "https://www.texaspacific.com/investors/news-events/press-releases/detail/191/texas-pacific-land-to-acquire-eaglerock-in-all-stock"
-    ]
-   ],
-   "q": [
-    [
-     "TPL quotes EagleRock's value using TPL's five-day VWAP. What does VWAP stand for?",
-     [
-      "Volume-weighted average price",
-      "Value-weighted adjusted premium",
-      "Variable warrant asset price",
-      "Verified wholesale acquisition price"
-     ],
-     0,
-     "VWAP weights each trade's price by its size, smoothing out one-day swings."
     ]
    ]
   },

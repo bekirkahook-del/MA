@@ -21,6 +21,8 @@
   "6": "/video/pe/pe_6.mp4",
   "7": "/video/pe/pe_7.mp4",
   "8": "/video/pe/pe_8.mp4",
+  "9": "/video/pe/pe_9.mp4",
+  "10": "/video/pe/pe_10.mp4",
   "done": "/video/pe/pe_done.mp4"
  },
  "pm": {
@@ -32,6 +34,8 @@
   "6": "/video/pm/pm_6.mp4",
   "7": "/video/pm/pm_7.mp4",
   "8": "/video/pm/pm_8.mp4",
+  "9": "/video/pm/pm_9.mp4",
+  "10": "/video/pm/pm_10.mp4",
   "done": "/video/pm/pm_done.mp4"
  }
 }

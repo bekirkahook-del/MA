@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T16:51:00Z",
+ "updated": "2026-12-05T16:55:00Z",
  "TICKER_DATE": "Nov 20",
  "TICKER": [
   [
@@ -109,26 +109,17 @@
   ]
  ],
  "RECAP": {
-  "d": "Dec 3",
-  "t": "Dec 3 close (Yahoo Finance/Zacks): the S&P 500 rose 0.1% to 7,405.98, the Nasdaq Composite gained 0.3% to 24,773.02 and the Dow fell 0.2% to 51,156.87. Cybersecurity stocks jumped (Palo Alto +14.2%, CrowdStrike +13.5%) after an NSA encryption warning; Nvidia slipped 0.8%. ISM services rose to 55.8."
+  "d": "Dec 4",
+  "t": "Dec 4 close (StockTitan, ETF moves at the 4 p.m. bell): SPY -1.49%, QQQ -2.64%, DIA -0.81%. Chip and AI stocks led the drop (Nvidia -7.81%, Broadcom -7.82%) after a report that OpenAI's revenue run rate is about 20% below target. November payrolls fell 6,000; unemployment 4.0%."
  },
  "CAL": [
   [
-   "Fri Dec 4",
-   "November jobs report",
-   "Nonfarm payrolls, unemployment and average hourly earnings at 8:30 a.m. ET. Consensus is about +90K payrolls (vs +165K in October), unemployment 4.1% and hourly earnings +0.3%.",
-   [
-    "The Globe and Mail (Nov 27)",
-    "https://www.theglobeandmail.com/investing/markets/inside-the-market/article-calendar-what-investors-need-to-know-for-the-week-ahead-168/"
-   ]
-  ],
-  [
    "Wed Dec 9",
    "Fed rate decision",
-   "The Fed's Dec. 8-9 meeting decision at 2:00 p.m. ET, with a press conference at 2:30 p.m. CME FedWatch showed a 92.5% chance of a quarter-point hike as of Dec. 3 (Yahoo Finance/Zacks).",
+   "The Fed's Dec. 8-9 meeting decision at 2:00 p.m. ET, with a press conference at 2:30 p.m. Futures treat a quarter-point hike as close to certain after Friday's jobs report (FinancialMarkets.com, Dec 5).",
    [
-    "Yahoo Finance, Stock Market News (Dec 4)",
-    "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-4-132300717.html"
+    "FinancialMarkets.com, Saturday Review (Dec 5)",
+    "https://www.financialmarkets.com/article/financial-market-news-saturday-review-761a"
    ]
   ],
   [
@@ -138,6 +129,15 @@
    [
     "TiltRadar earnings and macro calendar",
     "https://tiltradar.com/earnings"
+   ]
+  ],
+  [
+   "Wed Dec 9",
+   "Nvidia 10-Q deadline",
+   "Nvidia's SEC deadline if it files a late-filing notice (FinancialMarkets.com, Dec 5).",
+   [
+    "FinancialMarkets.com, Saturday Review (Dec 5)",
+    "https://www.financialmarkets.com/article/financial-market-news-saturday-review-761a"
    ]
   ]
  ],
@@ -164,6 +164,14 @@
    "Synopsys",
    "AMC",
    "$4.12",
+   ""
+  ],
+  [
+   "2026-12-08",
+   "CASY",
+   "Casey's General",
+   "AMC",
+   "$5.77",
    ""
   ],
   [
@@ -203,7 +211,7 @@
    "COST",
    "Costco",
    "AMC",
-   "$4.93",
+   "$4.94",
    ""
   ]
  ],
@@ -221,12 +229,76 @@
    "https://pro.thestreet.com/earnings/week/2026-11-30"
   ],
   [
-   "TheStreet earnings calendar (week of Dec 7, read Dec 4)",
+   "TheStreet earnings calendar (week of Dec 7, read Dec 5)",
    "https://pro.thestreet.com/earnings/week/2026-12-07"
   ]
  ],
- "NEWS_DATE": "Dec 4, 2026",
+ "NEWS_DATE": "Dec 5, 2026",
  "NEWS": [
+  {
+   "k": "Markets",
+   "d": "Dec 4",
+   "h": "Chip and AI stocks sink; S&P 500 ETF falls about 1.5%, Nasdaq-100 ETF 2.6%",
+   "w": "At the 4 p.m. bell the SPY fund was down 1.49%, QQQ down 2.64% and DIA down 0.81%. The iShares Semiconductor ETF fell 6.59%; Nvidia lost 7.81%, AMD 8.01% and Broadcom 7.82%. A WSJ report said OpenAI's revenue run rate is roughly flat and about 20% below its internal target (OpenAI did not confirm), and Nvidia's quarterly filing is reported late.",
+   "m": "SentinelOne rose 19.98% after raising its full-year outlook; Freedom Holding fell 25.40% after SEC fraud charges, which it says lack merit.",
+   "a": "Interview point: explain how one customer's weak revenue can hit a whole supplier chain.",
+   "s": [
+    [
+     "StockTitan, Stock Market Today (Dec 4)",
+     "https://stocktitan.net/articles/stock-market-today-live-december-4-2026"
+    ],
+    [
+     "FinancialMarkets.com, Saturday Review (Dec 5)",
+     "https://www.financialmarkets.com/article/financial-market-news-saturday-review-761a"
+    ]
+   ]
+  },
+  {
+   "k": "Jobs",
+   "d": "Dec 4",
+   "h": "November payrolls fall by 6,000; unemployment slips to 4.0%",
+   "w": "Nonfarm payrolls fell 6,000 versus a forecast gain of about 86,000-90,000. September and October were revised down by a combined 78,000 jobs. Unemployment was 4.0% (expected 4.1%) and average hourly earnings rose 0.2% (expected 0.3%).",
+   "m": "Yields dipped after the report, yet futures still treat a quarter-point Fed hike on Dec. 9 as close to certain (FinancialMarkets.com).",
+   "a": "Interview point: say why a weak jobs print and a Fed hike can both be on the table.",
+   "s": [
+    [
+     "StockTitan, Stock Market Today (Dec 4)",
+     "https://stocktitan.net/articles/stock-market-today-live-december-4-2026"
+    ],
+    [
+     "FinancialMarkets.com, Saturday Review (Dec 5)",
+     "https://www.financialmarkets.com/article/financial-market-news-saturday-review-761a"
+    ]
+   ]
+  },
+  {
+   "k": "Banks",
+   "d": "Dec 4",
+   "h": "Cliffwater's $30B private credit fund gets redemption requests for about 15% of shares",
+   "w": "Requests were about 15% of shares against a 5% cap. Overnight Treasury-backed loan rates hit 4.03% on Nov. 30, above the Fed's range, and dealers used the Fed's backstop.",
+   "m": "Alexandria Real Estate guided 2027 funds from operations about 26% lower.",
+   "a": "Interview point: explain why a redemption cap exists in a fund that holds illiquid loans.",
+   "s": [
+    [
+     "FinancialMarkets.com, Saturday Review (Dec 5)",
+     "https://www.financialmarkets.com/article/financial-market-news-saturday-review-761a"
+    ]
+   ]
+  },
+  {
+   "k": "PE",
+   "d": "Dec 4",
+   "h": "KKR-affiliated holder sells 21.5M BrightView shares at $9.10",
+   "w": "BrightView priced a secondary offering of 21,533,123 shares by a KKR-affiliated stockholder at $9.10 a share; the stock rose 9.28%.",
+   "m": "A secondary is a sponsor selling shares of a company it already owns, a common way PE firms exit.",
+   "a": "Interview point: name three ways a PE firm exits an investment.",
+   "s": [
+    [
+     "StockTitan, Stock Market Today (Dec 4)",
+     "https://stocktitan.net/articles/stock-market-today-live-december-4-2026"
+    ]
+   ]
+  },
   {
    "k": "Markets",
    "d": "Dec 3",
@@ -396,105 +468,41 @@
      "https://www.investing.com/news/stock-market-news/ai-boom-losing-steam-jefferies-cuts-us-big-bank-earnings-forecasts-5058713"
     ]
    ]
-  },
-  {
-   "k": "M&A",
-   "d": "Nov 30",
-   "h": "Targa to buy Blackstone-backed Kinetik for about $13.3 billion in cash and stock",
-   "w": "Targa Resources agreed to acquire Kinetik Holdings in a cash-and-stock deal valued at about $13.3 billion including roughly $4.1 billion of net debt. Holders get $56.00 per share or unit based on Targa's Nov. 25 close: $26.25 in cash plus 0.1042 Targa shares.",
-   "m": "Reuters calculated the price is about 2.4% above Kinetik's Nov. 25 close but about 6.3% below Friday's close, after the stock rallied on takeover speculation. Blackstone is Kinetik's top shareholder; closing is expected in Q1 2027 (Targa; Reuters).",
-   "a": "Interview point: a deal priced off a pre-leak share price can look like a discount once the target trades up on rumors.",
-   "s": [
-    [
-     "Targa press release (Nov 30)",
-     "https://targaresources.gcs-web.com/news-releases/news-release-details/targa-resources-corp-acquire-kinetik-holdings-inc-immediately"
-    ],
-    [
-     "Reuters via CNBC (Nov 30)",
-     "https://www.cnbc.com/amp/2026/11/30/targa-to-buy-kinetik.html"
-    ]
-   ]
-  },
-  {
-   "k": "M&A",
-   "d": "Nov 30",
-   "h": "Clariant to buy Ashland for $4.7 billion with CD&R taking a 30% stake in Clariant to help fund it",
-   "w": "Clariant agreed to acquire Ashland for $74 per share in cash, an enterprise value of $4.7 billion, or 12.1x LTM Q3 2026 EBITDA before synergies and 8.4x with full run-rate synergies.",
-   "m": "CD&R will invest about CHF 1.4-1.5 billion for a 30% stake in Clariant, which is selling its Adsorbents unit to Minerals Technologies for $957 million; JPMorgan, Morgan Stanley and UBS committed the debt financing. Closing is expected toward the end of 2027 (Clariant).",
-   "a": "Interview point: know why buyers quote a post-synergy multiple and why sponsors sometimes fund a strategic deal with a minority equity stake.",
-   "s": [
-    [
-     "Clariant press release (Nov 30)",
-     "https://www.clariant.com/en/Corporate/News/2026/11/Clariant-to-become-a-global-Consumer-Solutions-leader-through-the-acquisition-of-Ashland-and-the-div"
-    ]
-   ]
-  },
-  {
-   "k": "M&A",
-   "d": "Nov 30",
-   "h": "Advance, the Condé Nast owner, agrees to buy Lindblad Expeditions at a $3.2 billion enterprise value",
-   "w": "Advance Publications will pay $41.00 per Lindblad share in cash, a 26% premium to the Nov. 27 close. Lindblad said the enterprise value is about $3.2 billion; Bloomberg put the equity value near $2.7 billion excluding debt.",
-   "m": "The deal has no financing contingency and is expected to close in Spring 2027, subject to Lindblad shareholder and regulatory approvals; Lindblad shares rose 24% premarket (Lindblad; Bloomberg).",
-   "a": "Interview point: be able to bridge equity value to enterprise value by adding net debt, as in $2.7 billion to $3.2 billion here.",
-   "s": [
-    [
-     "Lindblad press release (Nov 30)",
-     "https://investors.expeditions.com/press-releases/news-details/2026/Lindblad-Expeditions-Announces-Agreement-to-be-Acquired-by-Advance/default.aspx"
-    ],
-    [
-     "Bloomberg (Nov 30)",
-     "https://www.bloomberg.com/news/articles/2026-11-30/conde-nast-owner-to-buy-cruise-company-lindblad-for-2-7-billion"
-    ]
-   ]
-  },
-  {
-   "k": "Fed",
-   "d": "Nov 30",
-   "h": "Jobs report on Friday is the last big input before the Fed's Dec. 8-9 meeting; consensus is about 90,000 payrolls",
-   "w": "Per Proactive Investors, the November payrolls report on Dec. 4 is expected to show roughly 90,000 to 100,000 jobs versus 165,000 in October, with unemployment steady at 4.1%; Deutsche Bank forecasts 75,000.",
-   "m": "Fed officials are in their blackout period. Deutsche Bank expects a 25 basis point hike in December and two more in early 2027, and noted the roughly 5.5% equity decline since before the midterms equals almost 30 basis points of hikes if it lasts (Proactive Investors).",
-   "a": "Interview point: explain how a stock selloff tightens financial conditions in a way similar to a rate increase.",
-   "s": [
-    [
-     "Proactive Investors (Nov 30)",
-     "https://www.proactiveinvestors.com/companies/news/1102670/week-ahead-wall-street-faces-jobs-test-as-nvidia-returns-to-washington-1102670.html"
-    ]
-   ]
   }
  ],
  "NEWS_QUIZ": [
   [
-   "The ISM services index rose to 55.8. What does a reading above 50 signal?",
+   "November payrolls fell 6,000 while the Fed is expected to hike. Why is that odd?",
    [
-    "Expansion in the services sector",
-    "A contraction",
-    "A Fed rate cut",
-    "A stock split"
+    "Hikes usually come when the labor market is strong",
+    "Hikes always follow weak jobs",
+    "The Fed doesn't watch jobs",
+    "Payrolls set the rate directly"
    ],
    0,
-   "ISM readings above 50 mean more respondents report growth than decline."
+   "Rate hikes usually fight inflation or overheating; a job loss normally argues for cuts, so the mix signals conflicting data."
   ],
   [
-   "Hershey is paying $2.8B plus up to $400M in contingent payments for BUILT. What are contingent payments?",
+   "Cliffwater's fund got redemption requests for about 15% of shares against a 5% cap. What does a cap do?",
    [
-    "Extra price paid only if agreed targets are met",
-    "A breakup fee",
-    "A dividend",
-    "A ticking fee"
+    "Limits how much investors can withdraw per period",
+    "Sets the share price",
+    "Caps manager fees",
+    "Guarantees returns"
    ],
    0,
-   "Contingent consideration, like an earnout, pays more only if the target hits agreed goals."
+   "Funds with illiquid loans limit withdrawals so they aren't forced to sell assets cheaply."
   ],
   [
-   "Core & Main expects $60M of synergies after buying Harrington. What are synergies?",
+   "A KKR-affiliated holder sold BrightView shares in a secondary offering. What is it?",
    [
-    "Cost savings or extra profit from combining the companies",
-    "The purchase price",
-    "A tax credit",
-    "Shareholder votes"
+    "A sponsor selling shares it already owns",
+    "The company issuing new shares",
+    "A stock split",
+    "A merger vote"
    ],
    0,
-   "Buyers justify price by savings or revenue that the combined company can capture."
+   "In a secondary the selling holder gets the proceeds, not the company."
   ]
  ],
  "DEALS_DATE": "Dec 4, 2026",

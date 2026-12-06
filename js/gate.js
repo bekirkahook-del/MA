@@ -195,12 +195,14 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
   window.addEventListener("hashchange",()=>{if(state==="gate")show("form")});
 
   /* ---------- decide ---------- */
-  if(!hasTok()&&LS.get(GUEST)==="1"){signed=false;state="ok";document.documentElement.classList.remove("gate-pre")}
-  else if(!hasTok()){document.documentElement.classList.add("gate-pre");signed=false;show("form")}else show("loading");
+  /* Dec 6, 2026 (Bekir): the wall was pushing people away. Signed-out visitors now go straight into the site as guests;
+     grow.js asks them to sign in to save their progress after level 1 and at other save moments. */
+  if(!hasTok()){signed=false;state="ok";if(LS.get(GUEST)!=="1"){LS.set(GUEST,"1");ev("gate_auto_guest")}document.documentElement.classList.remove("gate-pre")}
+  else show("loading");
   setTimeout(()=>document.documentElement.classList.remove("gate-pre"),6000);
   const A=window.MA_AUTH;
   (A&&A.ready?A.ready:Promise.resolve(null)).then(s=>{signed=!!s;
-    if(!s){if(LS.get(GUEST)==="1"){state="ok";return}show("form");return}
+    if(!s){LS.set(GUEST,"1");state="ok";hide();return}
     LS.del(GUEST);
     /* signed in: wait for the account's progress to come down from the cloud before judging onboarding (new device) */
     const t0=Date.now();(function wait(){let done=true;try{done=typeof cloudState==="undefined"||cloudOn||cloudState==="error"||cloudState==="toobig"}catch(e){}
@@ -209,7 +211,7 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
       /* Dec 6, 2026 (Bekir): anyone signed in (Google, LinkedIn, Microsoft, Apple, email) goes straight into the site, never stuck on the plan page */
       if(p&&p.role){const nm=okName(p.name)||okName((S.profile||{}).name)||metaName();if(nm)p.name=nm;else delete p.name;finish(p);return}
       if(!okName((S.profile||{}).name)){const nm=metaName();if(nm){S.profile=S.profile||{};S.profile.name=nm;try{myName=nm}catch(e){}try{save()}catch(e){}}}
-      ev("gate_signed_in_straight");open_()})()}).catch(()=>{if(hasTok()||LS.get(GUEST)==="1"){open_();return}show("form")});
+      ev("gate_signed_in_straight");open_()})()}).catch(()=>{LS.set(GUEST,"1");open_()});
   /* failsafe: a signed-in visitor never waits on the loading screen or the plan page */
   setTimeout(()=>{try{if(hasTok()&&state!=="ok"&&!editing)open_()}catch(e){}},9000);
 

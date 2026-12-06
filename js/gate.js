@@ -195,20 +195,25 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
   window.addEventListener("hashchange",()=>{if(state==="gate")show("form")});
 
   /* ---------- decide ---------- */
-  if(!hasTok()&&LS.get(GUEST)==="1"){signed=false;state="ok";document.documentElement.classList.remove("gate-pre")}
-  else if(!hasTok()){document.documentElement.classList.add("gate-pre");signed=false;show("form")}else show("loading");
+  /* Dec 6, 2026 (Bekir): the wall was pushing people away. Signed-out visitors now go straight into the site as guests;
+     grow.js asks them to sign in to save their progress after level 1 and at other save moments. */
+  if(!hasTok()){signed=false;state="ok";if(LS.get(GUEST)!=="1"){LS.set(GUEST,"1");ev("gate_auto_guest")}document.documentElement.classList.remove("gate-pre")}
+  else show("loading");
   setTimeout(()=>document.documentElement.classList.remove("gate-pre"),6000);
   const A=window.MA_AUTH;
   (A&&A.ready?A.ready:Promise.resolve(null)).then(s=>{signed=!!s;
-    if(!s){if(LS.get(GUEST)==="1"){state="ok";return}show("form");return}
+    if(!s){LS.set(GUEST,"1");state="ok";hide();return}
     LS.del(GUEST);
     /* signed in: wait for the account's progress to come down from the cloud before judging onboarding (new device) */
     const t0=Date.now();(function wait(){let done=true;try{done=typeof cloudState==="undefined"||cloudOn||cloudState==="error"||cloudState==="toobig"}catch(e){}
       if(!done&&Date.now()-t0<7000){setTimeout(wait,150);return}
       const p=pending();
-      if(p&&p.role&&(okName(p.name)||okName((S.profile||{}).name)||metaName())){if(!okName(p.name))p.name=okName((S.profile||{}).name)||metaName();finish(p);return}
-      if(onboarded()){open_();return}
-      show("form")})()}).catch(()=>{if(LS.get(GUEST)!=="1")show("form")});
+      /* Dec 6, 2026 (Bekir): anyone signed in (Google, LinkedIn, Microsoft, Apple, email) goes straight into the site, never stuck on the plan page */
+      if(p&&p.role){const nm=okName(p.name)||okName((S.profile||{}).name)||metaName();if(nm)p.name=nm;else delete p.name;finish(p);return}
+      if(!okName((S.profile||{}).name)){const nm=metaName();if(nm){S.profile=S.profile||{};S.profile.name=nm;try{myName=nm}catch(e){}try{save()}catch(e){}}}
+      ev("gate_signed_in_straight");open_()})()}).catch(()=>{LS.set(GUEST,"1");open_()});
+  /* failsafe: a signed-in visitor never waits on the loading screen or the plan page */
+  setTimeout(()=>{try{if(hasTok()&&state!=="ok"&&!editing)open_()}catch(e){}},9000);
 
   /* ---------- Home: welcome + what's next (from the plan) ---------- */
   function trackFor(){try{const order=(S.plan&&S.plan.order)||["f"];for(const id of order){const tr=T(id);if(!tr)continue;let ok=true;try{ok=trackUnlocked(tr)}catch(e){}if(!ok)continue;

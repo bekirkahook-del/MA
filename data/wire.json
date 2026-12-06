@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T16:55:00Z",
+ "updated": "2026-12-06T16:51:00Z",
  "TICKER_DATE": "Nov 20",
  "TICKER": [
   [
@@ -114,48 +114,48 @@
  },
  "CAL": [
   [
+   "Tue Dec 8",
+   "Trade balance + Q3 productivity",
+   "October trade in goods and services and revised Q3 productivity and costs, both at 8:30 a.m. ET.",
+   [
+    "StockTitan earnings and macro calendar (week of Dec 7)",
+    "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026"
+   ]
+  ],
+  [
    "Wed Dec 9",
    "Fed rate decision",
-   "The Fed's Dec. 8-9 meeting decision at 2:00 p.m. ET, with a press conference at 2:30 p.m. Futures treat a quarter-point hike as close to certain after Friday's jobs report (FinancialMarkets.com, Dec 5).",
+   "FOMC decision with new projections at 2:00 p.m. ET, press conference 2:30 p.m. A quarter-point hike to 4.00%-4.25% is the expected outcome (Kitco, Dec 4).",
    [
-    "FinancialMarkets.com, Saturday Review (Dec 5)",
-    "https://www.financialmarkets.com/article/financial-market-news-saturday-review-761a"
+    "Kitco (Dec 4)",
+    "https://www.kitco.com/news/off-the-wire/2026-12-04/fed-rate-hike-seen-next-week-two-tap-2027"
    ]
   ],
   [
    "Thu Dec 10",
    "November CPI",
-   "Consumer price index for November at 8:30 a.m. ET.",
+   "Consumer price index and real earnings for November at 8:30 a.m. ET, plus weekly jobless claims.",
    [
-    "TiltRadar earnings and macro calendar",
-    "https://tiltradar.com/earnings"
-   ]
-  ],
-  [
-   "Wed Dec 9",
-   "Nvidia 10-Q deadline",
-   "Nvidia's SEC deadline if it files a late-filing notice (FinancialMarkets.com, Dec 5).",
-   [
-    "FinancialMarkets.com, Saturday Review (Dec 5)",
-    "https://www.financialmarkets.com/article/financial-market-news-saturday-review-761a"
+    "StockTitan earnings and macro calendar (week of Dec 7)",
+    "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026"
    ]
   ]
  ],
  "EARN": [
   [
-   "2026-12-08",
-   "AZO",
-   "AutoZone",
-   "BMO",
-   "$35.24",
+   "2026-12-07",
+   "TOL",
+   "Toll Brothers",
+   "AMC",
+   "$4.88",
    ""
   ],
   [
    "2026-12-08",
-   "LULU",
-   "lululemon",
-   "AMC",
-   "$1.01",
+   "AZO",
+   "AutoZone",
+   "BMO",
+   "$36.06",
    ""
   ],
   [
@@ -163,7 +163,15 @@
    "SNPS",
    "Synopsys",
    "AMC",
-   "$4.12",
+   "$3.09",
+   ""
+  ],
+  [
+   "2026-12-08",
+   "LULU",
+   "lululemon",
+   "AMC",
+   "$0.98",
    ""
   ],
   [
@@ -171,23 +179,7 @@
    "CASY",
    "Casey's General",
    "AMC",
-   "$5.77",
-   ""
-  ],
-  [
-   "2026-12-09",
-   "ADBE",
-   "Adobe",
-   "AMC",
-   "$6.33",
-   ""
-  ],
-  [
-   "2026-12-09",
-   "AVGO",
-   "Broadcom",
-   "AMC",
-   "$3.83",
+   "$5.78",
    ""
   ],
   [
@@ -199,11 +191,27 @@
    ""
   ],
   [
+   "2026-12-09",
+   "AVGO",
+   "Broadcom",
+   "AMC",
+   "$3.45",
+   ""
+  ],
+  [
+   "2026-12-09",
+   "ADBE",
+   "Adobe",
+   "AMC",
+   "$5.11",
+   ""
+  ],
+  [
    "2026-12-10",
    "CIEN",
    "Ciena",
    "BMO",
-   "$2.08",
+   "$1.77",
    ""
   ],
   [
@@ -211,11 +219,15 @@
    "COST",
    "Costco",
    "AMC",
-   "$4.94",
+   "$4.89",
    ""
   ]
  ],
  "EARN_SRC": [
+  [
+   "StockTitan earnings calendar (week of Dec 7, read Dec 6)",
+   "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026"
+  ],
   [
    "TiltRadar earnings and macro calendar (Nov 30)",
    "https://tiltradar.com/earnings"
@@ -227,13 +239,9 @@
   [
    "TheStreet earnings calendar (week of Nov 30)",
    "https://pro.thestreet.com/earnings/week/2026-11-30"
-  ],
-  [
-   "TheStreet earnings calendar (week of Dec 7, read Dec 5)",
-   "https://pro.thestreet.com/earnings/week/2026-12-07"
   ]
  ],
- "NEWS_DATE": "Dec 5, 2026",
+ "NEWS_DATE": "Dec 6, 2026",
  "NEWS": [
   {
    "k": "Markets",
@@ -268,6 +276,20 @@
     [
      "FinancialMarkets.com, Saturday Review (Dec 5)",
      "https://www.financialmarkets.com/article/financial-market-news-saturday-review-761a"
+    ]
+   ]
+  },
+  {
+   "k": "Fed",
+   "d": "Dec 4",
+   "h": "Traders still expect a quarter-point Fed hike next week, with two more priced for 2027",
+   "w": "Futures kept betting on a 25 bp hike at the Dec. 8-9 meeting, which would lift the target range to 4.00%-4.25%; half-point hike bets were nearly erased. Markets now price two more quarter-point hikes in 2027, down from three before the jobs report. The Fed's preferred inflation measure was 3.8% in October (core 3.3%) and has not eased since the September hike.",
+   "m": "JPMorgan's Michael Feroli expects a unanimous 25 bp hike and says the jobs data will not change that (Kitco).",
+   "a": "Interview point: explain why a central bank can hike into a weak jobs report when inflation is far above target.",
+   "s": [
+    [
+     "Kitco, Fed rate hike seen next week, two on tap in 2027 (Dec 4)",
+     "https://www.kitco.com/news/off-the-wire/2026-12-04/fed-rate-hike-seen-next-week-two-tap-2027"
     ]
    ]
   },
@@ -452,20 +474,6 @@
     [
      "PR Newswire (Dec 1)",
      "https://www.prnewswire.com/news-releases/roundtable-healthcare-partners-agrees-to-sell-everwell-health-to-balchem-corporation-for-810-million-302954031.html"
-    ]
-   ]
-  },
-  {
-   "k": "Markets",
-   "d": "Dec 1",
-   "h": "Jefferies trims big-bank earnings estimates by about 1%, saying an AI buildout slowdown is its base case",
-   "w": "Jefferies cut EPS estimates about 1% for Bank of America, Citigroup, JPMorgan and Wells Fargo. It estimates AI-linked investment banking fees reached $11.3 billion in 2026 so far, up 125% year over year and 43% of global fee-wallet growth.",
-   "m": "In its illustrative scenario with AI fees down 10%, IB revenue would land below consensus by 4.9% at Wells Fargo and 4.8% at Bank of America (Investing.com).",
-   "a": "Interview point: know why a bank's advisory fees depend on a few mega-deals, and what happens to fee pools if that wave slows.",
-   "s": [
-    [
-     "Investing.com (Dec 1)",
-     "https://www.investing.com/news/stock-market-news/ai-boom-losing-steam-jefferies-cuts-us-big-bank-earnings-forecasts-5058713"
     ]
    ]
   }

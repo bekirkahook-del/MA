@@ -4,9 +4,9 @@ Goal: each day has **10 posts total, from 12:00pm to 11:00pm ET: 4 Blue Chip ran
 
 
 ## 2 VIDEOS A DAY, 5X QUALITY (Bekir, 2026-12-07: "lets do 2 vids from now on but double the video quality" / "or quintuple"; BEATS EVERY COUNT AND QUALITY RULE BELOW)
-- **Output = exactly 2 videos a day.** No carousels, quizzes, brain teasers, oddq slides or filler. This replaces the 6/day, 3-4/day, 10/day and 5/day rules below.
+- **Videos = exactly 2 a day, held to the 5x bar below.** (Bekir, 2026-12-07: "keep the slides and quizzes".) Slides and quizzes stay: they fill the other 4 slots so each platform still gets 6 posts a day (2:00, 4:00, 8:00, 10:00 PM ET), at the normal 100/100 RUBRIC bar. Route quizzes and tiered interview Qs mainly to TikTok, where they win; on IG/FB prefer RANKED/explainer carousels. Replaces the 3-4/day, 10/day and 5/day rules below; the 6/day count stays.
 - **Formats: winners only** (see `winners.md`): video 1 = Jake character story (a moment students live through), video 2 = RANKED schools or a big live market/deal story. Max 1 test format a week.
-- **Slots: 12:00 PM and 6:00 PM ET.** Routing from the platform scoreboard: Jake + RANKED -> TikTok, IG Reel, FB Reel; market news -> also YouTube Short.
+- **Video slots: 12:00 PM and 6:00 PM ET.** Routing from the platform scoreboard: Jake + RANKED -> TikTok, IG Reel, FB Reel; market news -> also YouTube Short.
 - **The 5x bar** (on top of RUBRIC.md 100/100; every item pass/fail):
   1. Hook: write 5 hooks, keep the best; copygate hook score 5/5 (was 4/5). Cold open with the payoff shot in under 1.5 s.
   2. Script: read aloud at length; cut every line that doesn't move the story. Target 25-40 s.

@@ -64,3 +64,6 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 ## SEO index rule (Nov 29, 2026)
 - Only the 221 `*-investment-banking` school pages stay indexable. The 840 school `*-private-equity`, `*-hedge-funds`, `*-consulting` and `*-sales-and-trading` school pages are `noindex, follow` and out of `sitemap.xml` (they were ~52-56% identical to each other and got no Google visits). Keep them that way after any guide regeneration. Next step: deepen the top IB school pages with sourced facts, never invented ones.
 - Sign-up wall (`js/gate.js`): reads `utm_source` / `utm_campaign` and shows "From the video: <topic>"; app shows blurred behind the wall; new sign-ups get a one-time recruiting-timeline card (same dates as /tools/recruiting-timeline-calculator/).
+
+## Gap Finder (Dec 7, 2026)
+- `node tools/gaps/run.mjs` crawls competitor public pages (robots.txt obeyed, cached 14 days) and writes `tools/bots/state/gaps/GAPS.md`: missing topics, pages to deepen, feature/page-type gaps. `--offline` re-analyzes without network. Bot view: `node tools/bots/run.mjs gaps`. Facts only; never copy their text.

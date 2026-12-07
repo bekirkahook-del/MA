@@ -131,6 +131,7 @@ def loudness(audio, n):
 
 # dominance per viseme: (strength, time constant s). Lips sealing for B/M/P and lip-teeth F/V dominate their
 # neighbours; tongue consonants barely pull the lips (Cohen & Massaro 1993 coarticulation model).
+AMP = {'open': 1.35, 'round': 1.2, 'wide': 1.05}   # vowel emphasis (talking-head models exaggerate vowels)
 DOM = {'closed': (5.0, 0.04), 'fv': (3.0, 0.045), 'round': (0.8, 0.08), 'sh': (0.75, 0.07), 'wide': (0.6, 0.07),
        'open': (0.65, 0.07), 'mid': (0.5, 0.07), 'th': (0.45, 0.05), 'cons': (0.2, 0.05), 'rest': (0.7, 0.09)}
 
@@ -148,7 +149,7 @@ def plan_lips(segs, n, lib, lvl, lead=0.04, sharp=1.0):
     if srt:
         ev.append((srt[0][0] - 0.2, 'rest', 0.3)); ev.append((srt[-1][1] + 0.2, 'rest', 0.3))
     tc = np.array([x[0] for x in ev]) - lead
-    T = np.stack([lib[x[1]] for x in ev])
+    T = np.stack([rest + (lib[x[1]] - rest) * AMP.get(x[1], 1.0) for x in ev])
     al = np.array([DOM[x[1]][0] for x in ev]); tau = np.array([DOM[x[1]][1] for x in ev])
     dur = np.array([x[2] for x in ev])
     out = np.zeros((n,) + rest.shape)
@@ -215,7 +216,8 @@ def cmd_learn(a):
     (talking-head models lead/lag the sound), geometry is exact."""
     eng = Engine()
     rows = []
-    for vid in a.video.split(','):
+    bank = {'exp': [], 'pyr': [], 't': [], 'scale': [], 'clip': []}
+    for ci_, vid in enumerate(a.video.split(',')):
         frames, fps = read_frames(vid)
         for f in frames:
             info, ci = eng.frame_info(f)
@@ -224,6 +226,10 @@ def cmd_learn(a):
             L = ci['lmk_crop']
             op = float(np.linalg.norm(L[90] - L[102])); wd = float(np.linalg.norm(L[48] - L[66]))
             rows.append((info['exp'][0, LIP].cpu().numpy(), op, wd))
+            bank['exp'].append(info['exp'][0].cpu().numpy())
+            bank['pyr'].append([float(info['pitch']), float(info['yaw']), float(info['roll'])])
+            bank['t'].append(info['t'][0].cpu().numpy()); bank['scale'].append(float(info['scale']))
+            bank['clip'].append(ci_)
     E = np.stack([r[0] for r in rows]); op = np.array([r[1] for r in rows]); wd = np.array([r[2] for r in rows])
     q = lambda x, p: np.percentile(x, p)
     sel = {'closed': op <= q(op, 15), 'open': op >= q(op, 80)}
@@ -242,10 +248,27 @@ def cmd_learn(a):
     corr = float(np.corrcoef(dist, op)[0, 1])
     meta = {'frames': len(rows), 'counts': {k: int(m.sum()) for k, m in sel.items()}, 'exp_vs_opening_corr': round(corr, 3),
             'opening_px': [round(float(q(op, 5)), 1), round(float(q(op, 95)), 1)]}
-    np.savez(a.out, **lib, _meta=json.dumps(meta))
+    np.savez(a.out, **lib, _meta=json.dumps(meta), **{'bank_' + k: np.array(v) for k, v in bank.items()})
     print('viseme library:', a.out, json.dumps(meta))
     for c in CLASSES:
         print(f'  {c:7} dist-from-rest {np.linalg.norm(lib[c] - lib["rest"]):.4f}')
+
+
+def bank_sequence(lib, n, seed=3):
+    """Frame indices into the motion bank: start at a random point of a random clip, play forward, bounce at
+    clip ends (ping-pong), never crossing between clips, so motion is continuous and every shot differs."""
+    clip = lib['bank_clip']
+    rng = np.random.default_rng(seed)
+    cid = int(rng.choice(np.unique(clip)))
+    idx = np.where(clip == cid)[0]
+    lo, hi = int(idx.min()), int(idx.max())
+    k, step, out = float(rng.integers(lo, hi)), 1.0, []
+    for _ in range(n):
+        out.append(k)
+        if not lo <= k + step <= hi:
+            step = -step
+        k += step
+    return out
 
 
 def cmd_render(a):
@@ -263,8 +286,15 @@ def cmd_render(a):
     x_s = W.transform_keypoint(s_info)
     mask = P.prepare_paste_back(W.inference_cfg.mask_crop, ci['M_c2o'], dsize=(rgb.shape[1], rgb.shape[0]))
 
-    mo = eng.joyvasa_motion(a.audio)          # head pose, eyes, brows from JoyVASA
-    n = mo['n_frames']
+    if a.motion == 'joyvasa' or 'bank_exp' not in lib:
+        mo = eng.joyvasa_motion(a.audio)          # head pose, eyes, brows from JoyVASA
+        n = mo['n_frames']
+    else:
+        mo = None
+        dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
+                                    a.audio], capture_output=True, text=True).stdout.strip())
+        n = int(math.ceil(dur * FPS))
+        seq = bank_sequence(lib, n, a.seed)
     t1 = time.time()
     words = load_words(a.words)
     lab, segs = viseme_track(words, n, a.offset)
@@ -288,19 +318,39 @@ def cmd_render(a):
         hard = np.array(lab) == 'closed'
         lips[hard] = 0.25 * lips[hard] + 0.75 * tgt[hard]
 
-    d0 = P.dct2device(mo['motion'][0], 'cpu')
-    R0 = (d0['R'] if 'R' in d0 else d0['R_d'])
+    if mo is not None:
+        d0 = P.dct2device(mo['motion'][0], 'cpu')
+        R0 = (d0['R'] if 'R' in d0 else d0['R_d'])
+    else:
+        E, PYR, Tt, SC = lib['bank_exp'], lib['bank_pyr'], lib['bank_t'], lib['bank_scale']
+        Em, PYRm, Tm, SCm = E.mean(0), PYR.mean(0), Tt.mean(0), SC.mean()
+    rest_abs = torch.from_numpy(lib['rest']).float()[None]
     out_frames = []
     for i in range(n):
-        d = P.dct2device(mo['motion'][i], 'cpu')
-        Rd = d['R'] if 'R' in d else d['R_d']
-        rel = (Rd @ R0.permute(0, 2, 1))[0].numpy()
-        rv = Rot.from_matrix(rel).as_rotvec() * a.pose
-        R_new = torch.from_numpy(Rot.from_rotvec(rv).as_matrix()).float()[None] @ R_s
-        delta = s_info['exp'] + a.brow * (d['exp'] - d0['exp'])
-        delta[:, LIP, :] = s_info['exp'][:, LIP, :] + a.lip * torch.from_numpy(lips[i] - rest).float()[None]
-        scale = s_info['scale'] * (d['scale'] / d0['scale'])
-        t_new = s_info['t'] + a.pose * (d['t'] - d0['t'])
+        if mo is not None:
+            d = P.dct2device(mo['motion'][i], 'cpu')
+            Rd = d['R'] if 'R' in d else d['R_d']
+            rel = (Rd @ R0.permute(0, 2, 1))[0].numpy()
+            rv = Rot.from_matrix(rel).as_rotvec() * a.pose
+            R_new = torch.from_numpy(Rot.from_rotvec(rv).as_matrix()).float()[None] @ R_s
+            delta = s_info['exp'] + a.brow * (d['exp'] - d0['exp'])
+            scale = s_info['scale'] * (d['scale'] / d0['scale'])
+            t_new = s_info['t'] + a.pose * (d['t'] - d0['t'])
+        else:
+            # copy HeyGen's own eyes/brows/head motion (recorded from Jake's footage), relative to its average
+            k = seq[i]
+            w = k - math.floor(k); k0 = int(math.floor(k)); k1 = min(k0 + 1, len(E) - 1)
+            lerp = lambda X: X[k0] * (1 - w) + X[k1] * w
+            dp = (lerp(PYR) - PYRm) * a.pose
+            R_new = P.get_rotation_matrix(s_info['pitch'] + float(dp[0]), s_info['yaw'] + float(dp[1]),
+                                          s_info['roll'] + float(dp[2]))
+            delta = s_info['exp'] + a.brow * torch.from_numpy(lerp(E) - Em).float()[None]
+            scale = s_info['scale'] * float(lerp(SC) / SCm)
+            t_new = s_info['t'] + a.pose * torch.from_numpy(lerp(Tt) - Tm).float()[None]
+        if a.lipmode == 'abs':   # HeyGen's measured mouth shapes as-is (not layered on top of the still's smile)
+            delta[:, LIP, :] = rest_abs + a.lip * torch.from_numpy(lips[i] - rest).float()[None]
+        else:
+            delta[:, LIP, :] = s_info['exp'][:, LIP, :] + a.lip * torch.from_numpy(lips[i] - rest).float()[None]
         t_new[..., 2] = 0
         x_d = scale * (x_c_s @ R_new + delta) + t_new
         x_d = W.stitching(x_s, x_d)
@@ -385,8 +435,9 @@ def main():
     r = sp.add_parser('render')
     for k in ('img', 'audio', 'words', 'lib', 'out'):
         r.add_argument('--' + k, required=True)
-    r.add_argument('--offset', type=float, default=0.0); r.add_argument('--pose', type=float, default=1.6)
-    r.add_argument('--brow', type=float, default=1.4); r.add_argument('--lip', type=float, default=1.8)
+    r.add_argument('--offset', type=float, default=0.0); r.add_argument('--pose', type=float, default=1.0)
+    r.add_argument('--brow', type=float, default=1.0); r.add_argument('--lip', type=float, default=1.5)
+    r.add_argument('--motion', default='bank'); r.add_argument('--lipmode', default='abs'); r.add_argument('--seed', type=int, default=3)
     r.add_argument('--bf16', type=int, default=1); r.add_argument('--planner', default='dominance')
     e = sp.add_parser('eval'); e.add_argument('--video', required=True); e.add_argument('--words', required=True)
     e.add_argument('--audio'); e.add_argument('--offset', type=float, default=0.0)

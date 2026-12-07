@@ -30,3 +30,16 @@ Side-by-side: `hook-compare.mp4`.
 - Ours matches HeyGen on sync (0 lag) and on following the voice, opens wider on vowels, and is free.
 - JoyVASA's mouth runs 120 ms late and barely opens (0.09).
 - Still behind HeyGen: jitter (0.069 vs 0.048) and no hand gestures. B/M/P numbers rest on 2-4 frames per test, so they are noisy.
+
+## v3 (Dec 7, late): copy HeyGen (Bekir: "the mouth and eyes are still off", "compare to heygen to copy")
+- Source still = a HeyGen frame of Jake with mouth closed and eyes open (`lib/puppet/b1/heygen_rest.png`), not the startled-smile still.
+- Mouth = HeyGen's measured shapes as-is (absolute), not layered on a smile; vowels emphasised (open x1.35, round x1.2).
+- Eyes, brows, head = motion bank recorded from HeyGen's footage (real glances, brow raises, blinks), not JoyVASA.
+| | Ours v3 | HeyGen |
+|---|---|---|
+| Follows voice | 0.55 | 0.55 |
+| Sync lag | 0 | 0 |
+| Vowel opening | 0.36 | 0.16 |
+| B/M/P sealed | 80% | 30% |
+| Smoothness (jitter) | 0.056 | 0.048 |
+Face-only side by side: `hook-compare-face.mp4`.

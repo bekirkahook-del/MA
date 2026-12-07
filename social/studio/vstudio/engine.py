@@ -155,6 +155,28 @@ def render_shot(job):
         puppet.render(rig, tmp, audio=sl, dur=dur, lead=0.0, push=job.get('push', 0.05),
                       punch_at=job.get('punch_rel'), seed=job.get('seed', 3), lipsync=job.get('lipsync', True))
         os.remove(sl)
+    elif typ == 'talk':
+        # free local talking face: JoyVASA (audio -> face motion) + LivePortrait (renders it on the still), CPU
+        home = os.environ.get('TALK_HOME', os.path.expanduser('~/.cache/talk'))
+        repo, py = os.path.join(home, 'JoyVASA'), os.path.expanduser('~/.venvs/jv/bin/python')
+        if not (os.path.isdir(repo) and os.path.exists(py)):
+            raise RuntimeError('talk engine missing: run  bash social/studio/talk/setup.sh')
+        wd = out + '.talk'
+        os.makedirs(wd, exist_ok=True)
+        sl = os.path.join(wd, 'vo.wav')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f"{job['t0']:.3f}", '-t', f'{dur:.3f}', '-i', job['vo'],
+                        '-ar', '16000', '-ac', '1', sl], check=True)
+        cmd = [py, 'inference.py', '-r', job['img'], '-a', sl, '-o', wd, '--animation_mode', 'human',
+               '--flag_force_cpu', '--flag_do_crop', '--flag_pasteback', '--flag_stitching', '--source_max_dim', '1920',
+               '--cfg_scale', str(job.get('cfg', 2.0))]
+        if job.get('relative', True):   # keep the still's own expression (smile) and add the speech motion on top
+            cmd += ['--flag_relative_motion', '--driving_multiplier', str(job.get('amp', 1.75))]
+        r = subprocess.run(cmd, cwd=repo, capture_output=True, text=True)
+        vids = [f for f in os.listdir(wd) if f.endswith('.mp4')]
+        if r.returncode or not vids:
+            raise RuntimeError('talk engine failed: ' + (r.stderr or r.stdout)[-800:])
+        os.replace(os.path.join(wd, vids[0]), tmp)
+        shutil.rmtree(wd, ignore_errors=True)
     elif typ == 'still':
         cmd = [sys.executable, os.path.join(STUDIO, 'still2motion.py'), job['img'], tmp, '--dur', f'{dur:.4f}',
                '--move', job.get('move', 'push')]
@@ -177,7 +199,7 @@ def render_shot(job):
     else:
         raise ValueError(f'unknown shot type {typ}')
     got = nframes(tmp)
-    if got != n or typ in ('clip',):
+    if got != n or typ in ('clip', 'talk'):
         _fix_frames(tmp, out, n)
         os.remove(tmp)
     else:
@@ -237,7 +259,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
         files = [s.get('img'), s.get('src')] + ([os.path.join(s['set'], f) for f in sorted(os.listdir(s['set']))]
                                                if s.get('type') == 'puppet' else [])
         key = _hash({k_: v for k_, v in job.items() if k_ not in ('id', 'vo')},
-                    files + ([vo] if s['type'] == 'puppet' else []))
+                    files + ([vo] if s['type'] in ('puppet', 'talk') else []))
         job['out'] = os.path.join(cache, 'shots', f"{k:02d}-{s['type']}-{key}.mp4")
         plan.append(job)
     log(f"timeline: {total:.2f}s, {len(plan)} shots, {len(words)} words")
@@ -272,7 +294,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
             puppet.prep_rig(pick('open.png', 'open.jpg'), pick('closed.png', 'closed.jpg'),
                             pick('blink.png', 'blink.jpg'), pup.get('face'), cache=os.path.expanduser('~/.cache/puppet'))
         # memory: a puppet worker peaks ~3 GB, a still (rembg) ~4 GB. Puppets fan out; stills run one at a time.
-        groups = [[j for j in todo if j['type'] == 'puppet'], [j for j in todo if j['type'] != 'puppet']]
+        groups = [[j for j in todo if j['type'] == 'puppet'], [j for j in todo if j['type'] != 'puppet']]  # talk+still: 1 at a time
         for grp, nw in ((groups[0], jobs), (groups[1], 1)):
             if not grp:
                 continue

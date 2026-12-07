@@ -35,12 +35,9 @@
    "move": "push"
   },
   {
-   "type": "still",
-   "img": "../stills/b4.png",
-   "at": "w:St.-0.05",
-   "move": "pull",
-   "cutout": false,
-   "punch": "w:129"
+   "type": "talk",
+   "img": "../../../lib/puppet/b1/closed_aligned.png",
+   "at": "w:St.-0.05"
   },
   {
    "type": "still",
@@ -51,12 +48,9 @@
    "shake": 0.35
   },
   {
-   "type": "still",
-   "img": "../stills/b4.png",
-   "at": "w:Seton-0.05",
-   "move": "pan-left",
-   "cutout": false,
-   "punch": "w:116"
+   "type": "talk",
+   "img": "../../../lib/puppet/b1/closed_aligned.png",
+   "at": "w:Seton-0.05"
   },
   {
    "type": "still",
@@ -67,12 +61,9 @@
    "punch": "w:101"
   },
   {
-   "type": "still",
-   "img": "../stills/b4.png",
-   "at": "w:Creighton-0.05",
-   "move": "pull",
-   "cutout": false,
-   "punch": "w:83"
+   "type": "talk",
+   "img": "../../../lib/puppet/b1/closed_aligned.png",
+   "at": "w:Creighton-0.05"
   },
   {
    "type": "still",
@@ -90,11 +81,9 @@
    "punch": "w:Twins"
   },
   {
-   "type": "still",
-   "img": "../stills/b4.png",
-   "at": "w:number-0.2",
-   "move": "pan-left",
-   "cutout": false
+   "type": "talk",
+   "img": "../../../lib/puppet/b1/closed_aligned.png",
+   "at": "w:number-0.2"
   },
   {
    "type": "still",
@@ -105,11 +94,9 @@
    "shake": 0.25
   },
   {
-   "type": "still",
-   "img": "../stills/b4.png",
-   "at": "w:Is#2-0.05",
-   "move": "push",
-   "cutout": false
+   "type": "talk",
+   "img": "../../../lib/puppet/b1/closed_aligned.png",
+   "at": "w:Is#2-0.05"
   }
  ],
  "cards": [
@@ -147,7 +134,7 @@
   },
   {
    "kind": "rank",
-   "from": "w:St.-0.05",
+   "from": "w:fell",
    "to": "w:Ouch-0.12",
    "rank": "#129",
    "name": "St. John’s",
@@ -159,7 +146,7 @@
    "change": "-20",
    "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
    "source": "via Poets&Quants, Sept 2026",
-   "zone": "center"
+   "zone": "lower"
   },
   {
    "kind": "rank",
@@ -174,7 +161,7 @@
    ],
    "change": "-7",
    "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
-   "zone": "center"
+   "zone": "lower"
   },
   {
    "kind": "rank",
@@ -204,7 +191,7 @@
    ],
    "change": "+5",
    "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
-   "zone": "center"
+   "zone": "lower"
   },
   {
    "kind": "rank",
@@ -227,7 +214,7 @@
    "to": "w:Georgetown-0.08",
    "l1": "#1 IN THE",
    "l2": "BIG EAST",
-   "zone": "center"
+   "zone": "lower"
   },
   {
    "kind": "rank",
@@ -266,7 +253,7 @@
      "grey"
     ]
    ],
-   "zone": "center"
+   "zone": "lower"
   },
   {
    "kind": "cta",

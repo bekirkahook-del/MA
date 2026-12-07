@@ -1,15 +1,26 @@
 #!/bin/sh
-# Ships everything on staging to the live site in ONE Netlify deploy (~15 credits). Only run when Bekir says "deploy".
+# Ships everything on staging to the live site in ONE Netlify deploy (~15 credits).
+# Cap (Bekir, Nov 25, 2026): max 2 deploys per ET day.
+# The count comes from main itself (Deploy: merge commits + tools/bots/state/deploys.log on main),
+# so it is right no matter which machine or branch runs this. The log line is committed inside the deploy.
 set -e
-# Cap (Bekir, Nov 25, 2026): max 2 deploys per ET day. Log lives in tools/bots/state/deploys.log (one ET date per line).
-LOG=tools/bots/state/deploys.log; TODAY=$(TZ=America/New_York date +%F); mkdir -p tools/bots/state
-N=$(grep -c "^$TODAY" "$LOG" 2>/dev/null || true)
-[ "${N:-0}" -ge 2 ] && { echo "Deploy cap hit: 2 today ($TODAY ET). Changes stay queued on staging."; exit 1; }
+LOG=tools/bots/state/deploys.log; TZE=America/New_York; TODAY=$(TZ=$TZE date +%F)
 git fetch -q origin main staging
-[ "$(git rev-list --count origin/main..origin/staging)" = 0 ] && { echo "Nothing queued."; exit 0; }
-git checkout -q -B deploy-tmp origin/main
-git merge -q --no-edit origin/staging -m "Deploy: $(git rev-list --count origin/main..origin/staging) queued change(s)"
-git push -q origin HEAD:main
-git push -q origin HEAD:staging   # keep staging level with main
-echo "$TODAY $(TZ=America/New_York date +%T)" >> "$LOG"
-echo "Deployed. Live in ~1 min."
+N_GIT=$(TZ=$TZE git log origin/main --merges --grep='^Deploy:' --date=format-local:%F --format=%ad | grep -c "^$TODAY" || true)
+N_LOG=$(git show "origin/main:$LOG" 2>/dev/null | grep -c "^$TODAY" || true)
+N=${N_GIT:-0}; [ "${N_LOG:-0}" -gt "$N" ] && N=$N_LOG
+[ "$N" -ge 2 ] && { echo "Deploy cap hit: $N today ($TODAY ET). Changes stay queued on staging."; exit 1; }
+Q=$(git rev-list --count origin/main..origin/staging)
+[ "$Q" = 0 ] && { echo "Nothing queued."; exit 0; }
+# Build the deploy in a throwaway worktree so the current checkout is never touched.
+W=$(mktemp -d); git worktree add -q --detach "$W" origin/main
+trap 'git worktree remove --force "$W" 2>/dev/null || true' EXIT
+STAMP="$TODAY $(TZ=$TZE date +%T)"
+( cd "$W"
+  git merge -q --no-ff --no-edit origin/staging -m "Deploy: $Q queued change(s)"
+  mkdir -p "$(dirname "$LOG")"; echo "$STAMP" >> "$LOG"
+  git add "$LOG"; git commit -q --amend --no-edit   # log line rides inside the deploy merge
+  git push -q origin HEAD:main
+  git push -q origin HEAD:staging )                 # keep staging level with main
+mkdir -p "$(dirname "$LOG")"; grep -qx "$STAMP" "$LOG" 2>/dev/null || echo "$STAMP" >> "$LOG"   # local copy for the Guard Bot
+echo "Deployed ($STAMP ET, deploy $((N+1)) of 2 today). Live in ~1 min."

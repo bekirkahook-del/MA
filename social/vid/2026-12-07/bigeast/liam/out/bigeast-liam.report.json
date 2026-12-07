@@ -2,14 +2,14 @@
  "out": "/home/user/MA/social/vid/2026-12-07/bigeast/liam/out/bigeast-liam.mp4",
  "duration": 33.93,
  "shots": 12,
- "rendered": 1,
- "cached": 11,
+ "rendered": 5,
+ "cached": 7,
  "timings_s": {
   "voice": 0.3,
-  "shots": 9.0,
-  "composite": 60.1,
-  "audio+mux": 3.4,
-  "total": 78.5
+  "shots": 1440.3,
+  "composite": 54.4,
+  "audio+mux": 3.5,
+  "total": 1503.6
  },
  "qa": {
   "resolution 1080x1920": {
@@ -54,7 +54,7 @@
   },
   "file < 287 MB (TikTok)": {
    "pass": true,
-   "value": "26.7 MB"
+   "value": "20.1 MB"
   },
   "_all_pass": true
  },

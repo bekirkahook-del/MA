@@ -1,7 +1,7 @@
 // Jake's first Superday (fictional). PS2 style.
 import {A,THREE,person,pose,el,anchor,ease,JAKE,camMove,bub,popIn,fadeIn,desk,endCard,endFrame} from './common.js';
 import {CO,tex,clock,stamp,boss,sign} from './dlcommon.js';
-const SUIT=Object.assign({},JAKE,{shirt:'#f4f4f4',suit:'#1d2433',sleeve:'#1d2433',pants:'#1d2433',tie:'#2448D8'});
+const SUIT=Object.assign({},JAKE);
 const GUARD={shirt:'#1b2a4a',sleeve:'#1b2a4a',pants:'#1b2a4a',hair:'#222',skin:'#a8714a'};
 const AN={shirt:'#cfe0ff',sleeve:'#cfe0ff',pants:'#2a2f45',hair:'#4a2f1d',skin:'#f0c09a'};
 const ASSOC={shirt:'#f4f4f4',suit:'#2b2f3a',sleeve:'#2b2f3a',pants:'#2b2f3a',tie:'#1c3d8a',hair:'#111',skin:'#c98b63',girl:true,hairStyle:'bun'};

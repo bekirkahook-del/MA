@@ -34,3 +34,9 @@ Goal: Pixar-level 3D characters, 2 videos a day, inside the ElevenLabs Creator p
 - Always: "No readable text anywhere; posters are abstract art; book spines blank." AI text comes out garbled (Dec 7 tests showed "MOPJ GPERE", "The Cradetiamn"). Real text goes on top as our own graphics.
 - Bright, colorful, one clear action, comedic acting. Subject fills 40-60% of frame.
 - Check every still at full size before animating: hands (5 fingers), no stray limbs, no text.
+
+## Talking puppet (Dec 7): `social/studio/puppet.py`
+- One shot = 3 stills: mouth open (base), mouth closed, eyes closed. Make the 2 variants as edits of the base ("identical image, only change X"), nano-banana-2 lite = 309 each. Reuse the set for every video at that location.
+- `python3 social/studio/puppet.py out.mp4 --open a.png --closed b.jpg --blink c.jpg --audio vo.mp3 [--dur 3] [--punch-at 1.4]`
+- Lip flap follows voice loudness, hard-cut blinks every 2-4.5 s, breathing + nod on speech, inpainted background parallax, camera push. Any length, 0 credits.
+- Edits can come back reframed (16:9, zoomed); the program re-aligns on the character's body, so that's fine. Sets live in `social/vid/lib/puppet/<name>/`.

@@ -8,3 +8,4 @@ Balance check = 242,266 limit minus account_get_usage character_count.
 | 2026-12-07 | Big East: 5 stills, Tyler voice (2 takes), 2 SFX | ~4,100 | |
 | 2026-12-07 | Voice samples (4) | ~690 | |
 | 2026-12-07 | Balance check | | 108,746 |
+| 2026-12-07 | Puppet test: 2 face edits (nano-banana-2 lite, mouth closed + blink) 618, Liam test line 44 | 662 | ~108,084 |

@@ -15,3 +15,16 @@ Voice: ElevenLabs Tyler (rPMkKgdwgIwqv4fXgR6N). Visuals: Pixar-style 3D clips (E
 
 Hook text on screen (frame 1): "11:58 PM Friday. 'Quick question.'"
 No invented numbers or quotes from real people.
+
+## Shot list (stills pipeline, see social/studio/VISUALS.md)
+Prefix every prompt: "Same character as the reference (same face, hair, navy hoodie, Pixar-style 3D). Vertical 9:16. No readable text anywhere; posters abstract art; book spines blank."
+| Shot | Still prompt | Motion | Status |
+|---|---|---|---|
+| 1 | dozing at dorm desk 11:58pm, laptop closed, phone glowing on desk, warm lamp | push, punch-at on buzz | todo |
+| 2 | extreme close-up, wide panicked eyes lit by phone screen | punch | have (from clip 1, re-gen in 9:16) |
+| 3 | one eye twitching, frozen smile, dark room | shake 0.4 | todo |
+| 4 | mountain of printed slides growing on the desk, he peeks over the top | pull | todo |
+| 5a/b/c | calendar page "SAT" torn off / dinner = energy drink can / loading-spinner over his head (spinner added as our graphic) | fast pans, 0.8 s each | todo |
+| 6 | sunrise, wrecked, slamming Enter key | push + punch | have (16:9, re-gen 9:16) |
+| 7 | melting off chair (money shot: image-to-video, 768p) | AI video | testing |
+| 8 | end card | our graphics | todo |

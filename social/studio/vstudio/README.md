@@ -31,7 +31,7 @@ Example spec: `social/vid/2026-12-07/bigeast/liam/spec.json` (34 s, 12 shots, 11
 ## Talking Jake, 3 ways
 | Shot | Quality | Credits | Speed |
 |---|---|---|---|
-| `talk` engine `lips` (default; `social/studio/talk/lips.py`) | Word-accurate visemes learned from Jake's own footage, 0 sync lag, head/brows from JoyVASA | **0** | ~44 s CPU per 1 s (bf16) |
+| `talk` engine `lips` (default; `social/studio/talk/lips.py`) | Word-accurate visemes learned from Jake's own footage, dominance coarticulation, 0 sync lag, head/brows from JoyVASA, + `body.py` (lean/sway/breath from the voice, desk stays still) | **0** | ~45 s CPU per 1 s (bf16) |
 | `talk` engine `joyvasa` | Sound-guessed mouth, 120 ms late, small openings | 0 | ~85 s CPU per 1 s |
 | `clip` from HeyGen avatar6-turbo | Best: lips, head, hands | ~300/s (5 s blocks) | ~2 min |
 | `puppet` | 2D warp, no real mouth shapes | 0 | ~6 s per 1 s |

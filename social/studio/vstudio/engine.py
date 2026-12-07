@@ -185,6 +185,10 @@ def render_shot(job):
         if r.returncode or not vids:
             raise RuntimeError('talk engine failed: ' + (r.stderr or r.stdout)[-800:])
         os.replace(os.path.join(wd, vids[0]), tmp)
+        if job.get('body', 1):   # body language layer (lean/sway/breath from the same voice), free
+            import body
+            body.apply(tmp, tmp + '.body.mp4', sl, strength=float(job.get('body', 1)))
+            os.replace(tmp + '.body.mp4', tmp)
         shutil.rmtree(wd, ignore_errors=True)
     elif typ == 'still':
         cmd = [sys.executable, os.path.join(STUDIO, 'still2motion.py'), job['img'], tmp, '--dur', f'{dur:.4f}',
@@ -266,6 +270,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
         if s.get('type') == 'talk':
             job['words'] = words
             job.setdefault('engine', 'lips')   # in the cache key, so switching engines re-renders
+            job['engine_rev'] = hashlib.sha1(open(os.path.join(STUDIO, 'talk', 'lips.py'), 'rb').read() + open(os.path.join(HERE, 'body.py'), 'rb').read()).hexdigest()[:8]
         if s.get('punch') is not None:
             job['punch_rel'] = clock(s['punch']) - job['t0']
         files = [s.get('img'), s.get('src')] + ([os.path.join(s['set'], f) for f in sorted(os.listdir(s['set']))]
@@ -364,6 +369,16 @@ def composite(plan, caps, cards, spec, out, total):
                 w2, h2 = int(W * sc), int(H * sc)
                 fr = fr.resize((w2, h2), Image.BILINEAR).crop(((w2 - W) // 2, (h2 - H) // 2,
                                                                 (w2 - W) // 2 + W, (h2 - H) // 2 + H))
+            # living camera on talking shots: slow push + tiny breathing drift (a locked-off frame reads as fake)
+            push = j.get('cam_push', 0.05 if j['type'] == 'talk' else 0)
+            if push:
+                e = (k / max(1, j['n'] - 1)); e = e * e * (3 - 2 * e)
+                sc = 1 + push * e + 0.004 * math.sin(2 * math.pi * k / (FPS * 3.1))
+                dy = 6 * math.sin(2 * math.pi * k / (FPS * 4.3))
+                w2, h2 = int(W * sc), int(H * sc)
+                big = fr.resize((w2, h2), Image.BICUBIC)
+                cx, cy = (w2 - W) // 2, int((h2 - H) * 0.42 + dy)
+                fr = big.crop((cx, max(0, min(h2 - H, cy)), cx + W, max(0, min(h2 - H, cy)) + H))
             fr = fr.convert('RGBA')
             fr.alpha_composite(overlay_at(sec, caps, cards))
             enc.stdin.write(fr.convert('RGB').tobytes())

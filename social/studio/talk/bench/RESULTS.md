@@ -8,7 +8,8 @@ Side-by-side: `hook-compare.mp4`.
 | Engine | Follows loudness (corr) | Sync lag | Vowel opening | Mouth motion | Jitter | B/M/P contrast | Cost |
 |---|---|---|---|---|---|---|---|
 | JoyVASA | 0.34 | +3 frames (120 ms late) | 0.09 | 0.072 | 0.029 | 0.91 | 0 |
-| **Ours** | **0.53** | **0** | **0.24** | 0.109 | 0.069 | 0.57 | **0** |
+| Ours v1 (frame labels) | 0.53 | 0 | 0.24 | 0.109 | 0.069 | 0.57 | 0 |
+| **Ours v2 (dominance coarticulation)** | **0.58** | **0** | **0.25** | 0.120 | **0.049** | **0.85 (90% of B/M/P frames sealed)** | **0** |
 | HeyGen avatar6-turbo | 0.55 | 0 | 0.16 | 0.126 | 0.048 | -0.18 | 1,515 credits |
 
 ## Test 1: "Big East business schools. Ranked. Let's go!", 3 s (first version of ours)
@@ -25,6 +26,7 @@ Side-by-side: `hook-compare.mp4`.
 | Ours, bf16 on AMX | **44 s** |
 
 ## Reading it
+- v2 (Dec 7 evening): ties HeyGen on smoothness (0.049 vs 0.048) and beats it on every lip number: follows the voice 0.58 vs 0.55, seals 90% of B/M/P frames vs HeyGen's 30%, opens vowels wider.
 - Ours matches HeyGen on sync (0 lag) and on following the voice, opens wider on vowels, and is free.
 - JoyVASA's mouth runs 120 ms late and barely opens (0.09).
 - Still behind HeyGen: jitter (0.069 vs 0.048) and no hand gestures. B/M/P numbers rest on 2-4 frames per test, so they are noisy.

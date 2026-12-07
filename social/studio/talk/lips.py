@@ -129,6 +129,43 @@ def loudness(audio, n):
     return np.clip((db - (top - 30)) / 30, 0, 1)
 
 
+# dominance per viseme: (strength, time constant s). Lips sealing for B/M/P and lip-teeth F/V dominate their
+# neighbours; tongue consonants barely pull the lips (Cohen & Massaro 1993 coarticulation model).
+DOM = {'closed': (5.0, 0.04), 'fv': (3.0, 0.045), 'round': (0.8, 0.08), 'sh': (0.75, 0.07), 'wide': (0.6, 0.07),
+       'open': (0.65, 0.07), 'mid': (0.5, 0.07), 'th': (0.45, 0.05), 'cons': (0.2, 0.05), 'rest': (0.7, 0.09)}
+
+
+def plan_lips(segs, n, lib, lvl, lead=0.04, sharp=1.0):
+    """Smooth, natural lip trajectory: every phoneme pulls the lips toward its viseme with a dominance that rises
+    and decays around its centre; the frame shape is the dominance-weighted mean. Pauses add a 'rest' pull."""
+    rest = lib['rest']
+    ev = [(0.5 * (s + e), v, e - s) for s, e, v, p in segs]
+    # pauses > 120 ms: mouth relaxes
+    srt = sorted(segs)
+    for (s0, e0, *_), (s1, e1, *_) in zip(srt, srt[1:]):
+        if s1 - e0 > 0.12:
+            ev.append((0.5 * (e0 + s1), 'rest', s1 - e0))
+    if srt:
+        ev.append((srt[0][0] - 0.2, 'rest', 0.3)); ev.append((srt[-1][1] + 0.2, 'rest', 0.3))
+    tc = np.array([x[0] for x in ev]) - lead
+    T = np.stack([lib[x[1]] for x in ev])
+    al = np.array([DOM[x[1]][0] for x in ev]); tau = np.array([DOM[x[1]][1] for x in ev])
+    dur = np.array([x[2] for x in ev])
+    out = np.zeros((n,) + rest.shape)
+    for i in range(n):
+        t = i / FPS
+        # plateau over the phoneme's own duration, exponential fall-off outside it
+        d = np.maximum(0, np.abs(t - tc) - 0.35 * dur)
+        D = al * np.exp(-(d / tau) ** sharp)
+        D[D < 1e-4] = 0
+        if D.sum() < 1e-6:
+            out[i] = rest
+        else:
+            out[i] = (D[:, None, None] * T).sum(0) / D.sum()
+    g = np.clip(0.7 + 0.55 * lvl, 0.65, 1.25)[:, None, None]
+    return rest + (out - rest) * g
+
+
 # ------------------------------------------------------------------ LivePortrait engine
 class Engine:
     def __init__(self):
@@ -230,30 +267,26 @@ def cmd_render(a):
     n = mo['n_frames']
     t1 = time.time()
     words = load_words(a.words)
-    lab, _ = viseme_track(words, n, a.offset)
+    lab, segs = viseme_track(words, n, a.offset)
     lvl = loudness(a.audio, n)
     rest = lib['rest']
-    gain = np.where(np.array(lab) == 'closed', 1.0, np.clip(0.65 + 0.6 * lvl, 0.6, 1.25))
-    # targets: tongue consonants (t d n k s l...) barely move the lips: they carry the previous vowel's shape
-    tgt = np.zeros((n,) + rest.shape)
-    prev = rest
-    for i, c in enumerate(lab):
-        if c == 'cons':
-            tgt[i] = 0.65 * prev + 0.35 * lib['cons']
-        else:
-            tgt[i] = lib[c]
-            if c not in ('rest', 'closed'):
-                prev = lib[c]
-            elif c == 'rest':
-                prev = rest
-    tgt = rest + (tgt - rest) * gain[:, None, None]
-    # coarticulation: 5-tap blend (mouth can't jump in 40 ms); B/M/P presses re-applied on top so they still seal
-    k5 = np.array([0.1, 0.2, 0.4, 0.2, 0.1])
-    pad = np.concatenate([tgt[:1], tgt[:1], tgt, tgt[-1:], tgt[-1:]])
-    sm = sum(k5[j] * pad[j:j + n] for j in range(5))
-    hard = np.array(lab) == 'closed'
-    sm[hard] = 0.25 * sm[hard] + 0.75 * tgt[hard]
-    lips = sm
+    if a.planner == 'dominance':
+        lips = plan_lips(segs, n, lib, lvl)
+    else:   # v1 frame-label planner (kept for A/B)
+        gain = np.where(np.array(lab) == 'closed', 1.0, np.clip(0.65 + 0.6 * lvl, 0.6, 1.25))
+        tgt = np.zeros((n,) + rest.shape); prev = rest
+        for i, c in enumerate(lab):
+            if c == 'cons':
+                tgt[i] = 0.65 * prev + 0.35 * lib['cons']
+            else:
+                tgt[i] = lib[c]
+                prev = lib[c] if c not in ('rest', 'closed') else (rest if c == 'rest' else prev)
+        tgt = rest + (tgt - rest) * gain[:, None, None]
+        k5 = np.array([0.1, 0.2, 0.4, 0.2, 0.1])
+        pad = np.concatenate([tgt[:1], tgt[:1], tgt, tgt[-1:], tgt[-1:]])
+        lips = sum(k5[j_] * pad[j_:j_ + n] for j_ in range(5))
+        hard = np.array(lab) == 'closed'
+        lips[hard] = 0.25 * lips[hard] + 0.75 * tgt[hard]
 
     d0 = P.dct2device(mo['motion'][0], 'cpu')
     R0 = (d0['R'] if 'R' in d0 else d0['R_d'])
@@ -353,8 +386,8 @@ def main():
     for k in ('img', 'audio', 'words', 'lib', 'out'):
         r.add_argument('--' + k, required=True)
     r.add_argument('--offset', type=float, default=0.0); r.add_argument('--pose', type=float, default=1.6)
-    r.add_argument('--brow', type=float, default=1.4); r.add_argument('--lip', type=float, default=1.6)
-    r.add_argument('--bf16', type=int, default=1)
+    r.add_argument('--brow', type=float, default=1.4); r.add_argument('--lip', type=float, default=1.8)
+    r.add_argument('--bf16', type=int, default=1); r.add_argument('--planner', default='dominance')
     e = sp.add_parser('eval'); e.add_argument('--video', required=True); e.add_argument('--words', required=True)
     e.add_argument('--audio'); e.add_argument('--offset', type=float, default=0.0)
     a = ap.parse_args()

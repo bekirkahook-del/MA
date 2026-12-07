@@ -2,14 +2,14 @@
  "out": "/home/user/MA/social/vid/2026-12-07/bigeast/liam/out/bigeast-liam.mp4",
  "duration": 33.93,
  "shots": 12,
- "rendered": 8,
- "cached": 4,
+ "rendered": 1,
+ "cached": 11,
  "timings_s": {
-  "voice": 0.3,
-  "shots": 93.5,
-  "composite": 56.9,
-  "audio+mux": 3.4,
-  "total": 159.0
+  "voice": 0.5,
+  "shots": 8.8,
+  "composite": 60.6,
+  "audio+mux": 3.3,
+  "total": 78.4
  },
  "qa": {
   "resolution 1080x1920": {
@@ -54,14 +54,15 @@
   },
   "file < 287 MB (TikTok)": {
    "pass": true,
-   "value": "19.2 MB"
+   "value": "21.0 MB"
   },
   "_all_pass": true
  },
  "credits": {
   "voice": 497,
   "puppet_set_b1": 618,
-  "stills_reused": 0
+  "stills_reused": 0,
+  "heygen_hook": 1515
  },
  "captions": [
   "The Big East",

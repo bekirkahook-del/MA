@@ -167,7 +167,8 @@ def render_shot(job):
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     elif typ == 'clip':
         ss = job.get('start', 0)
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-stream_loop', '-1', '-ss', str(ss), '-i', job['src'],
+        loop = ['-stream_loop', '-1'] if job.get('loop') else []   # default: hold the last frame, never restart
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', *loop, '-ss', str(ss), '-i', job['src'],
                         '-an', '-t', f'{dur + 0.2:.3f}', '-c:v', 'libx264', '-crf', '14', tmp], check=True)
     elif typ == 'color':
         c = job.get('color', '#0a143c')

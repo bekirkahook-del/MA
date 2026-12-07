@@ -36,7 +36,7 @@ Start: **108,746 credits left** (Creator plan, 242,266/month, resets Dec 30). Ta
 
 ## Talking Jake (Dec 7, Bekir: "HeyGen looks good")
 - HeyGen talking head goes on the **hook only** (first 3-5 s, where people decide to swipe). Keep the hook line under 5 s, ~1,500.
-- Everything after the hook: vstudio narrator mode (Jake reacts, Liam narrates), 0 credits.
+- Everything after the hook: vstudio `talk` shots (free local lip-sync, 0 credits) or voiceover over graphics. Never a silent on-camera Jake while his voice plays.
 - Full talking-head videos (~300/s) only if the plan is upgraded; that's Bekir's call.
 
 ## Safety rules (every build)

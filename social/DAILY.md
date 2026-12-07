@@ -3,6 +3,24 @@
 Goal: each day has **10 posts total, from 12:00pm to 11:00pm ET: 4 Blue Chip rankings + 3 "unexpected interview question" brain teasers + 3 quick quiz/tip posts** (Bekir set this on 2026-11-09; before that it was 3/day). Short and quick to digest. Only make what's missing.
 
 
+## 2 VIDEOS A DAY, 5X QUALITY (Bekir, 2026-12-07: "lets do 2 vids from now on but double the video quality" / "or quintuple"; BEATS EVERY COUNT AND QUALITY RULE BELOW)
+- **Output = exactly 2 videos a day.** No carousels, quizzes, brain teasers, oddq slides or filler. This replaces the 6/day, 3-4/day, 10/day and 5/day rules below.
+- **Formats: winners only** (see `winners.md`): video 1 = Jake character story (a moment students live through), video 2 = RANKED schools or a big live market/deal story. Max 1 test format a week.
+- **Slots: 12:00 PM and 6:00 PM ET.** Routing from the platform scoreboard: Jake + RANKED -> TikTok, IG Reel, FB Reel; market news -> also YouTube Short.
+- **The 5x bar** (on top of RUBRIC.md 100/100; every item pass/fail):
+  1. Hook: write 5 hooks, keep the best; copygate hook score 5/5 (was 4/5). Cold open with the payoff shot in under 1.5 s.
+  2. Script: read aloud at length; cut every line that doesn't move the story. Target 25-40 s.
+  3. Voice: 2 takes per line, keep the best; Whisper match >= 0.95 (was 0.85); no line chopped mid-phrase.
+  4. Visuals: something moves or changes at least every 1.5 s; a graphic on every number; no static frame > 1.5 s.
+  5. Captions: word-timed to the voice, safe zone, one highlight word, zero overlaps.
+  6. Sound: SFX on every cut and reveal; music ducked under voice; -14 LUFS, true peak <= -1 dBTP.
+  7. Check: frames every 0.5 s through the first 3 s, every 1 s after (was every 2 s). Fix and recheck until clean.
+  8. Blind second review: a fresh reviewer agent scores the final file on RUBRIC.md without seeing the build notes. Both scores must be 100.
+  9. Truth: every number sourced on screen, checked twice against the source.
+  10. Humor (Bekir, 2026-12-07: "we need to use humor too"): every video has at least 2 real joke beats (setup, then punchline on a cut or SFX). Jake: comedy of moments students live through (the 2am model crash, the "quick question" from the VP, the coffee chat that goes sideways). RANKED: one light roast line per school (rivalries, campus clichés), never about real people, race, religion, looks or money troubles. Jokes never change a number or invent a quote. Test: would a finance student send it to a friend?
+- Anything that misses one item gets fixed or doesn't post. A day with 1 great video beats a day with 2 okay ones: report the miss, never post filler.
+- Log both videos in `posted.md`, `qa-log.md` and `winners.md` (48 h views).
+
 ## PINTEREST DROPPED + LINK TAGS (Bekir, 2026-11-29; beats everything below)
 - **Pinterest is dropped completely.** Never post, schedule or un-draft anything on Pinterest. Ignore every Pinterest line in this file. TikTok stays.
 - **Every caption link carries tags** so sign-ups can be traced to posts: `mnaprep.com/?utm_source=tiktok|instagram|facebook&utm_campaign=<topic-slug>` (1-3 lowercase words joined by hyphens, e.g. `dcf`, `superday-mistakes`). The sign-up wall reads the topic and shows "From the video: <topic>". Full policy: Project doc `claude/policy-ps2-only-nov28.md`.

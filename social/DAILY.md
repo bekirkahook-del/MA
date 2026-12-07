@@ -26,6 +26,8 @@ Goal: each day has **10 posts total, from 12:00pm to 11:00pm ET: 4 Blue Chip ran
   - Numbers huge (hero number >= 140 px tall) and charts never sit empty: bars animate in on the word, not after a blank panel.
   - No stray props (the grey blocks at the edges of Ivy Brawl), no repeated sticker that sits in every shot doing nothing.
 - **Humor craft**: write 10 joke candidates per video, keep the best 2-3. Jokes land on a cut + SFX (record scratch, rimshot, crowd "ooh"), with a reaction close-up. Premise = a pain every finance student knows. Bad jokes get cut, not kept for count.
+  12. Tools (Bekir, 2026-12-07): **never use vidIQ** ("no fuck vid iq"). 3D characters (Bekir: "3 d characters"): Pixar-style 3D characters made with ElevenLabs video (minimax-h3, ~3.9K credits a 6 s clip) for the key shots (hook + punchline); our own graphics for numbers and captions. Check ElevenLabs credits (account_get_usage) before every build.
+  13. Play to the most viral posts (Bekir, 2026-12-07: "if we dont go viral soon we will be out of business"). Video 1 every day is a sequel or remix of a top-6 post: US News school list (TT 6,845), "Jake knew nothing about finance" (TT 1,494 / IG 1,316), IB day in the life (IG 1,302), Big Ten RANKED (IG 1,259), Anthropic IPO (IG 1,249), coffee chat (IG 1,216). Same premise, new angle, better execution.
 - Anything that misses one item gets fixed or doesn't post. A day with 1 great video beats a day with 2 okay ones: report the miss, never post filler.
 - Log both videos in `posted.md`, `qa-log.md` and `winners.md` (48 h views).
 

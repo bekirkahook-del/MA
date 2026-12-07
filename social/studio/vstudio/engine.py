@@ -166,11 +166,20 @@ def render_shot(job):
         sl = os.path.join(wd, 'vo.wav')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f"{job['t0']:.3f}", '-t', f'{dur:.3f}', '-i', job['vo'],
                         '-ar', '16000', '-ac', '1', sl], check=True)
-        cmd = [py, 'inference.py', '-r', job['img'], '-a', sl, '-o', wd, '--animation_mode', 'human',
-               '--flag_force_cpu', '--flag_do_crop', '--flag_pasteback', '--flag_stitching', '--source_max_dim', '1920',
-               '--cfg_scale', str(job.get('cfg', 2.0))]
-        if job.get('relative', True):   # keep the still's own expression (smile) and add the speech motion on top
-            cmd += ['--flag_relative_motion', '--driving_multiplier', str(job.get('amp', 1.75))]
+        if job.get('engine', 'lips') == 'lips':
+            # our word-accurate engine: visemes from the script timing, learned from the character's own footage
+            ws = [[w, round(s_ - job['t0'], 3), round(e_ - job['t0'], 3)] for w, s_, e_ in job['words']
+                  if e_ > job['t0'] and s_ < job['t0'] + dur]
+            wj = os.path.join(wd, 'words.json'); json.dump(ws, open(wj, 'w'))
+            lib = job.get('lib') or os.path.join(STUDIO, 'talk', 'train', 'jake-b1.visemes.npz')
+            cmd = [py, os.path.join(STUDIO, 'talk', 'lips.py'), 'render', '--img', job['img'], '--audio', sl,
+                   '--words', wj, '--lib', lib, '--out', os.path.join(wd, 'talk.mp4'),
+                   '--lip', str(job.get('lip', 1.6)), '--pose', str(job.get('pose', 1.6))]
+        else:   # plain JoyVASA
+            cmd = [py, 'inference.py', '-r', job['img'], '-a', sl, '-o', wd, '--animation_mode', 'human',
+                   '--flag_force_cpu', '--flag_do_crop', '--flag_pasteback', '--flag_stitching', '--source_max_dim',
+                   '1920', '--cfg_scale', str(job.get('cfg', 2.0)), '--flag_relative_motion', '--driving_multiplier',
+                   str(job.get('amp', 1.75))]
         r = subprocess.run(cmd, cwd=repo, capture_output=True, text=True)
         vids = [f for f in os.listdir(wd) if f.endswith('.mp4')]
         if r.returncode or not vids:
@@ -254,6 +263,9 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
             raise ValueError(f"shot {k} ({s.get('type')} at {s.get('at')}) is only {n} frames: check anchors")
         job = {k_: v for k_, v in s.items() if k_ not in ('at',)}
         job.update(id=k, n=n, t0=bounds[k] / FPS, t1=bounds[k + 1] / FPS, vo=vo)
+        if s.get('type') == 'talk':
+            job['words'] = words
+            job.setdefault('engine', 'lips')   # in the cache key, so switching engines re-renders
         if s.get('punch') is not None:
             job['punch_rel'] = clock(s['punch']) - job['t0']
         files = [s.get('img'), s.get('src')] + ([os.path.join(s['set'], f) for f in sorted(os.listdir(s['set']))]

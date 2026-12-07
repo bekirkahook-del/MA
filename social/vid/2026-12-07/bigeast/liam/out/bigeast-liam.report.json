@@ -5,11 +5,11 @@
  "rendered": 1,
  "cached": 11,
  "timings_s": {
-  "voice": 0.5,
-  "shots": 8.8,
-  "composite": 60.6,
-  "audio+mux": 3.3,
-  "total": 78.4
+  "voice": 0.3,
+  "shots": 9.0,
+  "composite": 60.1,
+  "audio+mux": 3.4,
+  "total": 78.5
  },
  "qa": {
   "resolution 1080x1920": {
@@ -54,7 +54,7 @@
   },
   "file < 287 MB (TikTok)": {
    "pass": true,
-   "value": "21.0 MB"
+   "value": "26.7 MB"
   },
   "_all_pass": true
  },

@@ -35,12 +35,12 @@
    "move": "push"
   },
   {
-   "type": "puppet",
-   "lipsync": false,
-   "set": "../../../lib/puppet/b1",
+   "type": "still",
+   "img": "../stills/b4.png",
    "at": "w:St.-0.05",
-   "punch": "w:129",
-   "seed": 5
+   "move": "pull",
+   "cutout": false,
+   "punch": "w:129"
   },
   {
    "type": "still",
@@ -51,38 +51,36 @@
    "shake": 0.35
   },
   {
-   "type": "puppet",
-   "lipsync": false,
-   "set": "../../../lib/puppet/b1",
+   "type": "still",
+   "img": "../stills/b4.png",
    "at": "w:Seton-0.05",
-   "punch": "w:116",
-   "seed": 7
+   "move": "pan-left",
+   "cutout": false,
+   "punch": "w:116"
   },
   {
-   "type": "puppet",
-   "lipsync": false,
-   "set": "../../../lib/puppet/b1",
+   "type": "still",
+   "img": "../stills/b4.png",
    "at": "w:Marquette-0.05",
-   "punch": "w:101",
-   "seed": 9,
-   "push": 0.03
+   "move": "pan-right",
+   "cutout": false,
+   "punch": "w:101"
   },
   {
-   "type": "puppet",
-   "lipsync": false,
-   "set": "../../../lib/puppet/b1",
+   "type": "still",
+   "img": "../stills/b4.png",
    "at": "w:Creighton-0.05",
-   "punch": "w:83",
-   "seed": 11
+   "move": "pull",
+   "cutout": false,
+   "punch": "w:83"
   },
   {
-   "type": "puppet",
-   "lipsync": false,
-   "set": "../../../lib/puppet/b1",
+   "type": "still",
+   "img": "../stills/b4.png",
    "at": "w:Villanova-0.05",
-   "punch": "w:58",
-   "seed": 13,
-   "push": 0.03
+   "move": "push",
+   "cutout": false,
+   "punch": "w:58"
   },
   {
    "type": "still",
@@ -92,12 +90,11 @@
    "punch": "w:Twins"
   },
   {
-   "type": "puppet",
-   "lipsync": false,
-   "set": "../../../lib/puppet/b1",
+   "type": "still",
+   "img": "../stills/b4.png",
    "at": "w:number-0.2",
-   "seed": 15,
-   "push": 0.1
+   "move": "pan-left",
+   "cutout": false
   },
   {
    "type": "still",
@@ -108,11 +105,11 @@
    "shake": 0.25
   },
   {
-   "type": "puppet",
-   "lipsync": false,
-   "set": "../../../lib/puppet/b1",
+   "type": "still",
+   "img": "../stills/b4.png",
    "at": "w:Is#2-0.05",
-   "seed": 17
+   "move": "push",
+   "cutout": false
   }
  ],
  "cards": [
@@ -150,7 +147,7 @@
   },
   {
    "kind": "rank",
-   "from": "w:fell",
+   "from": "w:St.-0.05",
    "to": "w:Ouch-0.12",
    "rank": "#129",
    "name": "St. John’s",
@@ -161,7 +158,8 @@
    ],
    "change": "-20",
    "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
-   "source": "via Poets&Quants, Sept 2026"
+   "source": "via Poets&Quants, Sept 2026",
+   "zone": "center"
   },
   {
    "kind": "rank",
@@ -175,7 +173,8 @@
     136
    ],
    "change": "-7",
-   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS"
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "zone": "center"
   },
   {
    "kind": "rank",
@@ -189,7 +188,8 @@
     102
    ],
    "sub": "Marquette ▲8 · DePaul ▼13",
-   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS"
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "zone": "center"
   },
   {
    "kind": "rank",
@@ -203,7 +203,8 @@
     169
    ],
    "change": "+5",
-   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS"
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "zone": "center"
   },
   {
    "kind": "rank",
@@ -217,14 +218,16 @@
     91
    ],
    "sub": "both ▼7",
-   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS"
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "zone": "center"
   },
   {
    "kind": "suspense",
    "from": "w:number-0.2",
    "to": "w:Georgetown-0.08",
    "l1": "#1 IN THE",
-   "l2": "BIG EAST"
+   "l2": "BIG EAST",
+   "zone": "center"
   },
   {
    "kind": "rank",
@@ -262,7 +265,8 @@
      44,
      "grey"
     ]
-   ]
+   ],
+   "zone": "center"
   },
   {
    "kind": "cta",

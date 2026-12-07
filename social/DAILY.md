@@ -18,6 +18,14 @@ Goal: each day has **10 posts total, from 12:00pm to 11:00pm ET: 4 Blue Chip ran
   8. Blind second review: a fresh reviewer agent scores the final file on RUBRIC.md without seeing the build notes. Both scores must be 100.
   9. Truth: every number sourced on screen, checked twice against the source.
   10. Humor (Bekir, 2026-12-07: "we need to use humor too"): every video has at least 2 real joke beats (setup, then punchline on a cut or SFX). Jake: comedy of moments students live through (the 2am model crash, the "quick question" from the VP, the coffee chat that goes sideways). RANKED: one light roast line per school (rivalries, campus clichés), never about real people, race, religion, looks or money troubles. Jokes never change a number or invent a quote. Test: would a finance student send it to a friend?
+  11. Voice: ElevenLabs only (Bekir, 2026-12-07: "we use eleven labs"). Default voice "Tyler – Clear US YouTube Creator Voice" (voice_id rPMkKgdwgIwqv4fXgR6N, in our workspace). Voice is NOT the problem; visuals and humor are.
+- **Visual fixes from the Dec 7 audit** (Ivy Brawl + Disney bull frames; Bekir: "visually and humor our content is not up to par"):
+  - Subject fills 40-60% of the frame. Ivy Brawl characters filled ~10-15% with dark empty stage above and below: never again.
+  - Real sets, not a black void: trading floor, dorm at 2am, bank lobby, interview room, campus quad. Bright key light; no dark area bigger than ~25% of the frame.
+  - Camera changes every shot: wide, medium, close-up, reaction close-up on the punchline. No locked-off camera for 40 s (Disney: same presenter framing in every frame).
+  - Numbers huge (hero number >= 140 px tall) and charts never sit empty: bars animate in on the word, not after a blank panel.
+  - No stray props (the grey blocks at the edges of Ivy Brawl), no repeated sticker that sits in every shot doing nothing.
+- **Humor craft**: write 10 joke candidates per video, keep the best 2-3. Jokes land on a cut + SFX (record scratch, rimshot, crowd "ooh"), with a reaction close-up. Premise = a pain every finance student knows. Bad jokes get cut, not kept for count.
 - Anything that misses one item gets fixed or doesn't post. A day with 1 great video beats a day with 2 okay ones: report the miss, never post filler.
 - Log both videos in `posted.md`, `qa-log.md` and `winners.md` (48 h views).
 

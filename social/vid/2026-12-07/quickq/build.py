@@ -112,7 +112,7 @@ def pop(age, dur=0.18):
 def card_notification(age):
     img = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(img)
-    x0, y0, x1, y1 = 70, 250, 1010, 470
+    x0, y0, x1, y1 = 70, 110, 1010, 330
     sh = Image.new('RGBA', (W, H)); ImageDraw.Draw(sh).rounded_rectangle((x0, y0 + 10, x1, y1 + 10), 44, fill=(0, 0, 0, 120))
     img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(18)))
     rounded(d, (x0, y0, x1, y1), 44, (248, 248, 250, 245))
@@ -218,7 +218,7 @@ EVENTS = [  # (start, end, fn)
 
 
 CAP_Y = 1250
-SPECIAL_Y = {'sh3': 1130, 'sh7': 1130, 'sh5b': 1060, 'sh5c': 300}
+SPECIAL_Y = {'sh2': 1335, 'sh3': 1335, 'sh7': 1130, 'sh5b': 1060, 'sh5c': 300}
 
 
 def cap_y(sec):

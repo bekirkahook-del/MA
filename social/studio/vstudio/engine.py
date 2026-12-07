@@ -1,0 +1,407 @@
+"""The build engine: spec -> timeline -> shots (parallel, cached) -> composite -> mix -> QA -> report."""
+import hashlib, json, math, os, re, shutil, subprocess, sys, time
+from concurrent.futures import ProcessPoolExecutor
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+STUDIO = os.path.dirname(HERE)
+sys.path.insert(0, HERE); sys.path.insert(0, STUDIO)
+import gfx, voice, vqa as qa  # noqa: E402
+
+W, H, FPS = 1080, 1920, 30
+
+
+# ---------------------------------------------------------------- time anchors
+def _norm(w):
+    return re.sub(r"[^a-z0-9]", '', w.lower().replace('’', "'"))
+
+
+class Clock:
+    """Resolves 'w:Georgetown', 'w:Georgetown#2.end+0.1', 'w:129', 'w:@12' (index), 'end-1.5', 3.2 to seconds."""
+
+    def __init__(self, words, total):
+        self.words, self.total = words, total
+
+    def __call__(self, v):
+        if v is None:
+            return None
+        if isinstance(v, (int, float)):
+            return float(v)
+        s = str(v).strip()
+        m = re.fullmatch(r"(.+?)([+-]\d*\.?\d+)?", s)
+        base, off = m.group(1), float(m.group(2) or 0)
+        if base == 'end':
+            return self.total + off
+        if base.startswith('w:'):
+            ref = base[2:]
+            edge = 1
+            if ref.endswith('.end'):
+                ref, edge = ref[:-4], 2
+            elif ref.endswith('.start'):
+                ref = ref[:-6]
+            occ = 1
+            if '#' in ref:
+                ref, occ = ref.split('#'); occ = int(occ)
+            if ref.startswith('@'):      # w:@12 = the 13th word, by index
+                return self.words[int(ref[1:])][edge] + off
+            hits = [w for w in self.words if _norm(w[0]) == _norm(ref)]
+            if len(hits) < occ:
+                raise ValueError(f'anchor {v!r}: word "{ref}" found {len(hits)}x in the voice track')
+            return hits[occ - 1][edge] + off
+        return float(base) + off
+
+
+# ---------------------------------------------------------------- captions
+STOP = {'the', 'a', 'an', 'in', 'on', 'at', 'to', 'of', 'and', 'or', 'for', 'is', 'are', 'its', 'it', 'your', 'my',
+        'but', 'how', 'heres', 'this', 'that', 'with', 'by', 'be', 'was', 'were', 'as', 'so', 'if', 'we', 'you'}
+def merge_phrases(words, phrases):
+    out, i = [], 0
+    pl = [([_norm(t) for t in p.split()], rep) for p, rep in phrases]
+    while i < len(words):
+        for toks, rep in pl:
+            seg = words[i:i + len(toks)]
+            if len(seg) == len(toks) and [_norm(w[0]) for w in seg] == toks:
+                tail = seg[-1][0][-1] if seg[-1][0][-1] in '.,!?' and not rep[-1] in '.,!?' else ''
+                out.append([rep + tail, seg[0][1], seg[-1][2]]); i += len(toks); break
+        else:
+            out.append(list(words[i])); i += 1
+    return out
+
+
+def chunk_captions(words, cfg, total):
+    rep = {_norm(k): v for k, v in cfg.get('replace', {}).items()}
+    ws = merge_phrases(words, cfg.get('phrases', []))
+    def _rep(w):
+        core = w.rstrip('.,!?:')
+        r = rep.get(_norm(core))
+        return r + w[len(core):] if r and not r[-1:] in '.,!?' else (r or w)
+    ws = [[_rep(w), s, e] for w, s, e in ws]
+    maxc = cfg.get('max_chars', 20)
+    prefer = {_norm(x) for x in cfg.get('highlight', [])}
+    abbrev = {'st', 'mr', 'mrs', 'dr', 'vs', 'us', 'jr', 'sr', 'inc', 'co'}
+    chunks, cur = [], []
+    for k, w in enumerate(ws):
+        cur.append(w)
+        text = ' '.join(x[0] for x in cur)
+        is_abbr = w[0].endswith('.') and (_norm(w[0]) in abbrev or w[0].count('.') > 1)
+        end_punct = (w[0][-1] in '.?!,:' and not is_abbr) or w[0].endswith('...')
+        nxt = ws[k + 1] if k + 1 < len(ws) else None
+        gap = (nxt[1] - w[2]) if nxt else 9
+        full = len(cur) >= 4 or len(text) > maxc or (len(cur) >= 3 and len(text) >= 14)
+        if end_punct or full or gap > 0.35 or nxt is None:
+            # never end a chunk on a small word ("the", "a", "in") unless the sentence ends there
+            if len(cur) > 1 and not end_punct and nxt is not None and (_norm(cur[-1][0]) in STOP or _norm(cur[-1][0]).isdigit()):
+                chunks.append(cur[:-1]); cur = [cur[-1]]; continue
+            chunks.append(cur); cur = []
+    out = []
+    for k, c in enumerate(chunks):
+        txt = ' '.join(x[0] for x in c)
+        toks = txt.split(' ')
+        pref = [t for t in toks if _norm(t) in prefer]
+        digit = [t for t in toks if any(ch.isdigit() for ch in t)]
+        cand = [t for t in toks if _norm(t) not in STOP] or toks
+        hl = pref[0] if pref else digit[0] if digit else max(cand, key=lambda t: len(_norm(t)))
+        s = c[0][1]
+        e = chunks[k + 1][0][1] if k + 1 < len(chunks) else total
+        e = min(e, c[-1][2] + 0.9)
+        out.append((s, e, txt, hl))
+    return out
+
+
+# ---------------------------------------------------------------- shots
+def _hash(obj, files=()):
+    h = hashlib.sha1(json.dumps(obj, sort_keys=True, default=str).encode())
+    for f in files:
+        if f and os.path.exists(f):
+            if f.endswith('.wav'):          # regenerated every build: hash the content, not the timestamp
+                h.update(hashlib.sha1(open(f, 'rb').read()).digest())
+            else:
+                h.update(f'{f}|{os.path.getmtime(f)}|{os.path.getsize(f)}'.encode())
+    return h.hexdigest()[:14]
+
+
+def nframes(p):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries',
+                        'stream=nb_read_frames', '-of', 'csv=p=0', p], capture_output=True, text=True)
+    return int(r.stdout.strip().split(',')[0])
+
+
+def _fix_frames(src, out, n):
+    """Force exactly n frames at 30 fps, 1080x1920 (pad by cloning the last frame, or cut)."""
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-an', '-vf',
+                    f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},'
+                    f'tpad=stop_mode=clone:stop_duration=2', '-frames:v', str(n), '-c:v', 'libx264',
+                    '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', out], check=True)
+
+
+def render_shot(job):
+    """Runs in a worker process. job: dict with type, n, out, vo, t0, t1, + type params."""
+    t = time.time()
+    n, out = job['n'], job['out']
+    dur = n / FPS
+    tmp = out + '.tmp.mp4'
+    typ = job['type']
+    if typ == 'puppet':
+        import puppet
+        d = job['set']
+        pick = lambda *names: next((os.path.join(d, x) for x in names if os.path.exists(os.path.join(d, x))), None)
+        rig = puppet.prep_rig(pick('open.png', 'open.jpg'), pick('closed.png', 'closed.jpg'),
+                              pick('blink.png', 'blink.jpg'), job.get('face'),
+                              cache=os.path.expanduser('~/.cache/puppet'))
+        sl = out + '.vo.wav'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f"{job['t0']:.3f}", '-t', f'{dur:.3f}', '-i', job['vo'],
+                        '-ac', '1', sl], check=True)
+        puppet.render(rig, tmp, audio=sl, dur=dur, lead=0.0, push=job.get('push', 0.05),
+                      punch_at=job.get('punch_rel'), seed=job.get('seed', 3), lipsync=job.get('lipsync', True))
+        os.remove(sl)
+    elif typ == 'still':
+        cmd = [sys.executable, os.path.join(STUDIO, 'still2motion.py'), job['img'], tmp, '--dur', f'{dur:.4f}',
+               '--move', job.get('move', 'push')]
+        if job.get('shake'):
+            cmd += ['--shake', str(job['shake'])]
+        if job.get('punch_rel') is not None:
+            cmd += ['--punch-at', f"{job['punch_rel']:.3f}"]
+        if not job.get('cutout', True):
+            cmd += ['--no-cutout']
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    elif typ == 'clip':
+        ss = job.get('start', 0)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-stream_loop', '-1', '-ss', str(ss), '-i', job['src'],
+                        '-an', '-t', f'{dur + 0.2:.3f}', '-c:v', 'libx264', '-crf', '14', tmp], check=True)
+    elif typ == 'color':
+        c = job.get('color', '#0a143c')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'color=c={c}:s={W}x{H}:r={FPS}',
+                        '-t', f'{dur:.3f}', '-c:v', 'libx264', '-crf', '14', tmp], check=True)
+    else:
+        raise ValueError(f'unknown shot type {typ}')
+    got = nframes(tmp)
+    if got != n or typ in ('clip',):
+        _fix_frames(tmp, out, n)
+        os.remove(tmp)
+    else:
+        os.replace(tmp, out)
+    return job['id'], round(time.time() - t, 1)
+
+
+# ---------------------------------------------------------------- build
+def load_spec(path):
+    spec = json.load(open(path))
+    base = os.path.dirname(os.path.abspath(path))
+    R = lambda p: p if (p is None or os.path.isabs(p)) else os.path.normpath(os.path.join(base, p))
+    spec['_base'] = base
+    v = spec['voice']; v['file'] = R(v['file']); v['words'] = R(v.get('words'))
+    for s in spec['shots']:
+        for k in ('set', 'img', 'src'):
+            if k in s:
+                s[k] = R(s[k])
+    for s in spec.get('sfx', []):
+        s['file'] = R(s['file'])
+    if spec.get('music'):
+        spec['music']['file'] = R(spec['music']['file'])
+    if spec.get('whoosh'):
+        spec['whoosh'] = R(spec['whoosh'])
+    spec['out'] = R(spec.get('out', 'out/video.mp4'))
+    return spec
+
+
+def build(spec_path, jobs=2, plan_only=False, log=print):
+    T = {}
+    t0 = time.time()
+    spec = load_spec(spec_path)
+    out = spec['out']
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    cache = os.path.join(spec['_base'], '.vstudio')
+    os.makedirs(os.path.join(cache, 'shots'), exist_ok=True)
+
+    vo, words, vo_dur = voice.prepare(spec['voice'], cache)
+    total = vo_dur + spec.get('tail', 0.5)
+    clock = Clock(words, total)
+    T['voice'] = round(time.time() - t0, 1)
+
+    # timeline: frame-exact shot boundaries
+    shots = spec['shots']
+    starts = [clock(s.get('at', 0)) for s in shots]
+    starts[0] = 0.0
+    bounds = [round(x * FPS) for x in starts] + [round(total * FPS)]
+    plan = []
+    for k, s in enumerate(shots):
+        n = bounds[k + 1] - bounds[k]
+        if n < 6:
+            raise ValueError(f"shot {k} ({s.get('type')} at {s.get('at')}) is only {n} frames: check anchors")
+        job = {k_: v for k_, v in s.items() if k_ not in ('at',)}
+        job.update(id=k, n=n, t0=bounds[k] / FPS, t1=bounds[k + 1] / FPS, vo=vo)
+        if s.get('punch') is not None:
+            job['punch_rel'] = clock(s['punch']) - job['t0']
+        files = [s.get('img'), s.get('src')] + ([os.path.join(s['set'], f) for f in sorted(os.listdir(s['set']))]
+                                               if s.get('type') == 'puppet' else [])
+        key = _hash({k_: v for k_, v in job.items() if k_ not in ('id', 'vo')},
+                    files + ([vo] if s['type'] == 'puppet' else []))
+        job['out'] = os.path.join(cache, 'shots', f"{k:02d}-{s['type']}-{key}.mp4")
+        plan.append(job)
+    log(f"timeline: {total:.2f}s, {len(plan)} shots, {len(words)} words")
+    for j in plan:
+        log(f"  {j['id']:>2} {j['type']:<7} {j['t0']:6.2f}-{j['t1']:6.2f}  {j['n']:>3}f  "
+            f"{os.path.basename(j.get('set') or j.get('img') or j.get('src') or '')}"
+            f"{'  (cached)' if os.path.exists(j['out']) else ''}")
+    caps = chunk_captions(words, spec.get('captions', {}), total)
+    cards = []
+    for c in spec.get('cards', []):
+        c = dict(c)
+        s_, e_ = clock(c.pop('from')), clock(c.pop('to'))
+        kind = c.pop('kind')
+        c.setdefault('zone', gfx.ZONE_DEFAULT[kind])
+        cards.append((s_, e_, kind, c))
+    if plan_only:
+        for s, e, txt, hl in caps:
+            log(f'  cap {s:6.2f}-{e:6.2f}  {txt}  [{hl}]')
+        return {'plan': plan, 'captions': caps}
+
+    # shots, in parallel, skipping cached ones
+    t1 = time.time()
+    todo = [j for j in plan if not os.path.exists(j['out'])]
+    times = {}
+    if todo:
+        # puppet shots first (slowest); puppet rig prep is cached on disk, so prep it once before fanning out
+        pup = next((j for j in todo if j['type'] == 'puppet'), None)
+        if pup:
+            import puppet
+            d = pup['set']
+            pick = lambda *names: next((os.path.join(d, x) for x in names if os.path.exists(os.path.join(d, x))), None)
+            puppet.prep_rig(pick('open.png', 'open.jpg'), pick('closed.png', 'closed.jpg'),
+                            pick('blink.png', 'blink.jpg'), pup.get('face'), cache=os.path.expanduser('~/.cache/puppet'))
+        # memory: a puppet worker peaks ~3 GB, a still (rembg) ~4 GB. Puppets fan out; stills run one at a time.
+        groups = [[j for j in todo if j['type'] == 'puppet'], [j for j in todo if j['type'] != 'puppet']]
+        for grp, nw in ((groups[0], jobs), (groups[1], 1)):
+            if not grp:
+                continue
+            grp.sort(key=lambda j: -j['n'])
+            with ProcessPoolExecutor(max_workers=min(nw, len(grp)), max_tasks_per_child=1) as ex:
+                for sid, secs in ex.map(render_shot, grp):
+                    times[sid] = secs
+                    log(f'  shot {sid} rendered in {secs}s')
+    T['shots'] = round(time.time() - t1, 1)
+
+    # composite
+    t2 = time.time()
+    silent = os.path.join(cache, 'video_noaudio.mp4')
+    composite(plan, caps, cards, spec, silent, total)
+    T['composite'] = round(time.time() - t2, 1)
+
+    # audio
+    t3 = time.time()
+    mix = os.path.join(cache, 'mix.wav')
+    cut_times = [j['t0'] for j in plan[1:]]
+    mix_audio(spec, vo, total, cut_times, clock, mix)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', silent, '-i', mix, '-c:v', 'copy', '-c:a', 'aac',
+                    '-b:a', '256k', '-shortest', '-movflags', '+faststart', out], check=True)
+    T['audio+mux'] = round(time.time() - t3, 1)
+
+    # QA
+    report = qa.check(out, expect_dur=total)
+    T['total'] = round(time.time() - t0, 1)
+    rep = {'out': out, 'duration': round(total, 2), 'shots': len(plan), 'rendered': len(todo),
+           'cached': len(plan) - len(todo), 'timings_s': T, 'qa': report,
+           'credits': spec.get('credits', {}), 'captions': [c[2] for c in caps]}
+    json.dump(rep, open(os.path.splitext(out)[0] + '.report.json', 'w'), indent=1)
+    shutil.copy(os.path.join(cache, 'words_final.json'), os.path.splitext(out)[0] + '.words.json')
+    return rep
+
+
+def composite(plan, caps, cards, spec, out, total):
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
+                            '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17',
+                            '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+    cut_punch = spec.get('cut_punch', 0.06)
+    i = 0
+    for j in plan:
+        dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', j['out'], '-an', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
+                                '-'], stdout=subprocess.PIPE)
+        for k in range(j['n']):
+            buf = dec.stdout.read(W * H * 3)
+            if len(buf) < W * H * 3:
+                raise RuntimeError(f"shot {j['id']} ended early at frame {k}/{j['n']}")
+            sec = i / FPS
+            fr = Image.frombuffer('RGB', (W, H), buf)
+            # cut punch: each new shot lands 6% zoomed and settles in 4 frames (energy on every cut)
+            if cut_punch and j['id'] > 0 and k < 4 and j.get('enter', 'punch') == 'punch':
+                sc = 1 + cut_punch * (1 - k / 4) ** 2
+                w2, h2 = int(W * sc), int(H * sc)
+                fr = fr.resize((w2, h2), Image.BILINEAR).crop(((w2 - W) // 2, (h2 - H) // 2,
+                                                                (w2 - W) // 2 + W, (h2 - H) // 2 + H))
+            fr = fr.convert('RGBA')
+            fr.alpha_composite(overlay_at(sec, caps, cards))
+            enc.stdin.write(fr.convert('RGB').tobytes())
+            i += 1
+        dec.stdout.close(); dec.wait()
+    enc.stdin.close()
+    if enc.wait():
+        raise RuntimeError('encode failed')
+
+
+_OV = {}
+
+
+def overlay_at(sec, caps, cards):
+    """Cards + captions for one frame. Layers are cached once their pop-in is over (most frames are static)."""
+    active, busy, hide = [], set(), False
+    for k, (s, e, kind, params) in enumerate(cards):
+        if s <= sec < e:
+            age = sec - s
+            state = int(age / 0.4) % 3 if kind == 'suspense' else (round(age * 30) if age < 0.25 else 'static')
+            active.append(('card', k, state, age))
+            busy.add(params['zone'])
+            hide |= bool(params.get('hide_captions')) or kind == 'cta'
+    zone = None
+    if not hide:
+        zone = 'lower' if 'lower' not in busy else 'top' if 'top' not in busy and 'center' not in busy else None
+        if zone:
+            for k, (s, e, txt, hl) in enumerate(caps):
+                if s <= sec < e:
+                    age = sec - s
+                    active.append(('cap', k, round(age * 30) if age < 0.1 else 'static', age))
+    key = (zone,) + tuple(a[:3] for a in active)
+    if key in _OV:
+        return _OV[key]
+    layer = Image.new('RGBA', (W, H))
+    for typ, k, state, age in active:
+        if typ == 'card':
+            s, e, kind, params = cards[k]
+            layer.alpha_composite(gfx.CARDS[kind](age, **params))
+        else:
+            s, e, txt, hl = caps[k]
+            layer.alpha_composite(gfx.caption(txt, hl, age, y=gfx.CAP_Y[zone]))
+    if len(_OV) > 200:
+        _OV.clear()
+    _OV[key] = layer
+    return layer
+
+
+def mix_audio(spec, vo, D, cut_times, clock, out):
+    sfx = []
+    if spec.get('whoosh'):
+        sfx += [(spec['whoosh'], c - 0.12, spec.get('whoosh_gain', 0.45)) for c in cut_times]
+    sfx += [(s['file'], clock(s['at']), s.get('gain', 0.8)) for s in spec.get('sfx', [])]
+    inputs = ['-i', vo]
+    filt = [f'[0:a]apad,atrim=0:{D:.3f},asplit=2[vo][sc]']
+    labels = ['[vo]']
+    n = 1
+    if spec.get('music'):
+        m = spec['music']
+        inputs += ['-stream_loop', '-1', '-i', m['file']]
+        filt += [f"[1:a]atrim=0:{D:.3f},volume={m.get('gain', 0.3)},afade=t=in:d=0.3,"
+                 f"afade=t=out:st={max(0, D - 1.2):.3f}:d=1.2[mus]",
+                 '[mus][sc]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=350[duck]']
+        labels.append('[duck]')
+        n = 2
+    else:
+        filt[0] = f'[0:a]apad,atrim=0:{D:.3f}[vo]'
+    for k, (f, at, g) in enumerate(sfx):
+        inputs += ['-i', f]
+        ms = int(max(0, at) * 1000)
+        filt.append(f'[{n + k}:a]volume={g},adelay={ms}|{ms},apad,atrim=0:{D:.3f}[s{k}]')
+        labels.append(f'[s{k}]')
+    filt.append(''.join(labels) + f'amix=inputs={len(labels)}:normalize=0:dropout_transition=0,'
+                f'loudnorm=I=-14:TP=-2.5:LRA=9,alimiter=limit=0.82,atrim=0:{D:.3f}[out]')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', ';'.join(filt), '-map', '[out]',
+                    '-ar', '48000', '-ac', '2', out], check=True)

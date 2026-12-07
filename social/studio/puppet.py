@@ -184,17 +184,21 @@ def spring_follow(target, k=0.06, c=0.38):
     return out
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('out')
-    ap.add_argument('--open', required=True); ap.add_argument('--closed', required=True)
-    ap.add_argument('--blink'); ap.add_argument('--audio')
-    ap.add_argument('--dur', type=float); ap.add_argument('--lead', type=float, default=0.15)
-    ap.add_argument('--punch-at', type=float); ap.add_argument('--push', type=float, default=0.06)
-    ap.add_argument('--face', help='x0,y0,x1,y1 fractions of the head box (auto if missing)')
-    ap.add_argument('--seed', type=int, default=3); ap.add_argument('--debug-masks')
-    a = ap.parse_args()
-
+def prep_rig(open_p, closed_p, blink_p=None, face=None, cache=None):
+    """Everything that depends only on the stills (alignment, masks, matte, flows). Cached to disk per set."""
+    import hashlib, pickle
+    key = None
+    if cache:
+        h = hashlib.sha1()
+        for p in (open_p, closed_p, blink_p):
+            if p:
+                h.update(p.encode()); h.update(str(os.path.getmtime(p)).encode())
+        h.update(str(face).encode()); h.update(b'v2')
+        key = os.path.join(cache, f'rig-{h.hexdigest()[:12]}.pkl')
+        if os.path.exists(key):
+            return pickle.load(open(key, 'rb'))
+    class A: pass
+    a = A(); a.open, a.closed, a.blink, a.face = open_p, closed_p, blink_p, face
     WW, HH = round(W * M), round(H * M)
     base = load(a.open, WW, HH)
     # body matte first (rembg): it tells us where the head is
@@ -233,16 +237,24 @@ def main():
     low[min(HH, hy.max() + int(0.15 * (hy.max() - hy.min()))):] = 0
     mouth_m = change_mask(base, closed, low, grow=0.45)  # big: open lip/chin must vanish fully
     closed = match_color(closed, base, mouth_m)  # tone-match inside the patch
-    if a.debug_masks:
-        os.makedirs(a.debug_masks, exist_ok=True)
-        cv2.imwrite(f'{a.debug_masks}/mouth.png', (mouth_m[..., 0] * 255).astype(np.uint8))
-        cv2.imwrite(f'{a.debug_masks}/head.png', head * 255)
-        for nm, im in (('closed', closed), ('blink', blink)):
-            if im is not None:
-                cv2.imwrite(f'{a.debug_masks}/{nm}_aligned.jpg', cv2.cvtColor(im.astype(np.uint8), cv2.COLOR_RGB2BGR))
-        if eyes_m is not None:
-            cv2.imwrite(f'{a.debug_masks}/eyes.png', (eyes_m[..., 0] * 255).astype(np.uint8))
+    rig = dict(base=base.astype(np.uint8), closed=closed.astype(np.uint8),
+               blink=None if blink is None else blink.astype(np.uint8), eyes_m=eyes_m, mouth_m=mouth_m,
+               head=head, alpha=alpha)
+    if key:
+        os.makedirs(cache, exist_ok=True)
+        pickle.dump(rig, open(key, 'wb'), protocol=4)
+    return rig
 
+
+def render(rig, out, audio=None, dur=None, lead=0.15, push=0.06, punch_at=None, seed=3, lipsync=True):
+    """Render one talking shot. audio = the voice for exactly this shot (slice it first)."""
+    class A: pass
+    a = A(); a.audio, a.dur, a.lead, a.push, a.punch_at, a.seed, a.out = audio, dur, lead, push, punch_at, seed, out
+    base = rig['base'].astype(np.float32); closed = rig['closed'].astype(np.float32)
+    blink = None if rig['blink'] is None else rig['blink'].astype(np.float32)
+    eyes_m, mouth_m, head, alpha = rig['eyes_m'], rig['mouth_m'], rig['head'], rig['alpha']
+    HH, WW = base.shape[:2]
+    hy = np.where(head.any(1))[0]
     # ---------- voice analysis: openness, mouth width, accents ----------
     if a.audio:
         feats = voice_features(a.audio, a.lead)
@@ -252,6 +264,9 @@ def main():
         dur = a.dur or 3.0
     n = round(dur * FPS)
     opn, wid, acc = rig_tracks(feats, n)
+    if not lipsync:   # narrator mode: mouth stays in the closed smile, the voice only drives nods/brows
+        acc = acc * 0.7
+        opn_drive = opn.copy(); opn = np.zeros(n); wid = np.zeros(n)
 
     # blinks: every 2-4.5 s, 3 frames, hard cut (cartoon); one extra blink right after a big accent
     rng = np.random.default_rng(a.seed)
@@ -319,7 +334,7 @@ def main():
     roll_t = np.zeros(n); side = 1
     for i0 in np.where(acc > 0)[0]:
         roll_t[i0:] = side * (1.2 + 0.8 * acc[i0]); side = -side   # tilt alternates sides each phrase beat
-    roll = spring_follow(roll_t * (opn.max() > 0), k=0.06, c=0.38)
+    roll = spring_follow(roll_t * (acc.max() > 0), k=0.06, c=0.38)
     idle_r = 0.5 * np.sin(2 * np.pi * np.arange(n) / FPS / 4.3) + 0.3 * np.sin(2 * np.pi * np.arange(n) / FPS / 2.1 + 1)
     idle_y = 2.0 * np.sin(2 * np.pi * np.arange(n) / FPS / 3.3)
     brow = spring(acc * 1.0, k=0.14, c=0.40)            # eyebrow pop on stresses
@@ -395,5 +410,20 @@ def main():
           f'blinks {int((eye == 1).sum()) // 3}')
 
 
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('out')
+    ap.add_argument('--open', required=True); ap.add_argument('--closed', required=True)
+    ap.add_argument('--blink'); ap.add_argument('--audio')
+    ap.add_argument('--dur', type=float); ap.add_argument('--lead', type=float, default=0.15)
+    ap.add_argument('--punch-at', type=float); ap.add_argument('--push', type=float, default=0.06)
+    ap.add_argument('--face', help='x0,y0,x1,y1 fractions of the head box (auto if missing)')
+    ap.add_argument('--seed', type=int, default=3); ap.add_argument('--debug-masks')
+    a = ap.parse_args()
+    rig = prep_rig(a.open, a.closed, a.blink, a.face, cache=os.path.expanduser('~/.cache/puppet'))
+    render(rig, a.out, a.audio, a.dur, a.lead, a.push, a.punch_at, a.seed)
+
+
 if __name__ == '__main__':
     main()
+

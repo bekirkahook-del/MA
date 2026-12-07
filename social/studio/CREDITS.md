@@ -7,6 +7,7 @@ Start: **108,746 credits left** (Creator plan, 242,266/month, resets Dec 30). Ta
 | Item | Credits |
 |---|---|
 | Animated clip, minimax-h3 768p 6 s, from a still | 2,181 |
+| Talking head, HeyGen avatar6-turbo (still + voice) | ~300/s, billed in ~5 s blocks: 3 s = 909, 4.1 s = 1,515 |
 | Still, nano-banana 9:16 2K, with Jake reference | 458 |
 | Voiceover, multilingual v2, ~550 characters, 1 take | ~530 |
 | Sound effect | 2–10 |
@@ -32,6 +33,11 @@ Start: **108,746 credits left** (Creator plan, 242,266/month, resets Dec 30). Ta
 
 - **Hero video (~6,500):** Jake story. 2–3 new animated clips (hook + punchline + 1) + reused library clips + 1 voice take + up to 2 new stills.
 - **Light video (~1,000–1,500):** RANKED / news / explainer. Our own graphics + reused animated clips + local motion on stills + 1 voice take. At most 1 new still. No new animated clips.
+
+## Talking Jake (Dec 7, Bekir: "HeyGen looks good")
+- HeyGen talking head goes on the **hook only** (first 3-5 s, where people decide to swipe). Keep the hook line under 5 s, ~1,500.
+- Everything after the hook: vstudio narrator mode (Jake reacts, Liam narrates), 0 credits.
+- Full talking-head videos (~300/s) only if the plan is upgraded; that's Bekir's call.
 
 ## Safety rules (every build)
 1. **Check the balance first** (`account_get_usage`). If the balance is below what's left in the plan for the rest of the month, switch that day's videos down a tier.

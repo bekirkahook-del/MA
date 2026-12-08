@@ -71,6 +71,7 @@ def main():
     ap.add_argument('inp'); ap.add_argument('out')
     ap.add_argument('--sr', default='anime'); ap.add_argument('--fps', type=int, default=30)
     ap.add_argument('--grain', type=float, default=2.5)
+    ap.add_argument('--max', type=int, default=0, help='only the first N frames (what the edit uses)')
     ap.add_argument('--pre', type=int, default=0, help='downscale input to this width before x4 SR (speed)')
     ap.add_argument('--ref', help='the still the clip started from: put its fine detail back (detail transfer)')
     a = ap.parse_args()
@@ -92,7 +93,7 @@ def main():
         refimg = np.ascontiguousarray(r[oy_:oy_ + 1920, ox_:ox_ + 1080])
     while True:
         ok, f = cap.read()
-        if not ok:
+        if not ok or (a.max and i >= a.max):
             break
         if m is not None and a.pre and f.shape[1] > a.pre:
             f = cv2.resize(f, (a.pre, round(f.shape[0] * a.pre / f.shape[1] / 2) * 2), interpolation=cv2.INTER_AREA)

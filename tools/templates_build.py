@@ -394,8 +394,41 @@ def three_statement():
     wb.save(OUT / "three-statement-model.xlsx")
 
 
+
+def comps():
+    wb = Workbook()
+    peers = [("Peer A", 800, 100, 500), ("Peer B", 1200, 110, 650), ("Peer C", 900, 90, 600),
+             ("Peer D", 1500, 125, 700), ("Peer E", 600, 75, 450)]
+    rows = [("head", "Peer (made-up)", "EV ($M)", "EBITDA ($M)", "Revenue ($M)", "EV/EBITDA", "EV/Revenue")]  # 4
+    for i, (n, ev, e, r) in enumerate(peers):
+        k = 5 + i
+        rows.append(("in", n, ev, e, r, f"=B{k}/C{k}", f"=B{k}/D{k}"))     # 5-9
+    rows += [
+        ("total", "25th percentile", "", "", "", "=QUARTILE(E5:E9,1)", "=QUARTILE(F5:F9,1)"),  # 10
+        ("total", "Median", "", "", "", "=MEDIAN(E5:E9)", "=MEDIAN(F5:F9)"),                    # 11
+        ("total", "75th percentile", "", "", "", "=QUARTILE(E5:E9,3)", "=QUARTILE(F5:F9,3)"),  # 12
+        None,
+        ("head", "Your company", "Value"),               # 14
+        ("in", "EBITDA ($M)", 50),                        # B15
+        ("in", "Net debt ($M)", 100),                     # B16
+        ("in", "Diluted shares (M)", 20),                 # B17
+        None,
+        ("head", "Implied value (EV/EBITDA)", "25th pct", "Median", "75th pct"),  # 19
+        ("", "Multiple", "=E10", "=E11", "=E12"),                                 # 20
+        ("", "Enterprise value ($M)", "=$B$15*B20", "=$B$15*C20", "=$B$15*D20"),  # 21
+        ("", "− Net debt", "=-$B$16", "=-$B$16", "=-$B$16"),                      # 22
+        ("total", "Equity value ($M)", "=B21+B22", "=C21+C22", "=D21+D22"),       # 23
+        ("total", "Value per share ($)", "=B23/$B$17", "=C23/$B$17", "=D23/$B$17"),  # 24
+    ]
+    ws = sheet(wb, "Trading comps", rows, widths=(30, 12, 13, 14, 12, 12))
+    fmt(ws, [f"{c}{r}" for c in "EF" for r in range(5, 13)] + ["B20", "C20", "D20"], '0.0"x"')
+    fmt(ws, ["B24", "C24", "D24"], "$0.00")
+    fmt(ws, [f"{c}{r}" for c in "BCD" for r in (21, 22, 23)], "#,##0")
+    wb.save(OUT / "comps-template.xlsx")
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for f in (terminal_value, irr_moic, wacc, buyback, pro_forma, dcf, lbo, accretion, three_statement):
+    for f in (terminal_value, irr_moic, wacc, buyback, pro_forma, dcf, lbo, accretion, three_statement, comps):
         f()
     print("templates built")

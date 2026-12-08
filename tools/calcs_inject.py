@@ -114,6 +114,32 @@ def walk_out(v):
     cash = ni + v["dep"]
     return {"pti": sg(pti), "ni": sg(ni), "cash": sg(cash), "ppe": sg(-v["dep"]), "assets": sg(cash - v["dep"]), "eq": sg(ni)}
 
+
+def ev_out(v):
+    eq = v["price"] * v["sh"]
+    return {"eq": usd(eq, 0) + "M", "ev": usd(eq + v["debt"] + v["pref"] + v["nci"] - v["cash"], 0) + "M",
+            "nd": usd(v["debt"] - v["cash"], 0) + "M"}
+
+
+def comps_out(v):
+    ps = lambda m: usd((v["ebitda"] * m - v["nd"]) / v["sh"])
+    return {"evm": usd(v["ebitda"] * v["mid"], 0) + "M", "eqm": usd(v["ebitda"] * v["mid"] - v["nd"], 0) + "M",
+            "lo": ps(v["lo"]), "mid": ps(v["mid"]), "hi": ps(v["hi"])}
+
+
+def fcf_out(v):
+    t = v["tax"] / 100
+    u = v["ebit"] * (1 - t) + v["da"] - v["capex"] - v["nwc"]
+    l = (v["ebit"] - v["int"]) * (1 - t) + v["da"] - v["capex"] - v["nwc"] - v["rep"]
+    return {"ufcf": usd(u, 0), "lfcf": usd(l, 0), "ati": usd(v["int"] * (1 - t), 0)}
+
+
+def nwc_out(v):
+    dso, dio, dpo = v["ar"] / v["rev"] * 365, v["inv"] / v["cogs"] * 365, v["ap"] / v["cogs"] * 365
+    d = lambda x: f"{int(x + 0.5)} days"
+    return {"nwc": usd(v["ar"] + v["inv"] - v["ap"], 0) + "M", "dso": d(dso), "dio": d(dio), "dpo": d(dpo),
+            "ccc": d(dso + dio - dpo)}
+
 # slug: (title, calc type, [(name, label, default, step)], [(out key, label)], out fn, template or None)
 CALCS = {
     "irr-moic-cheat-sheet": ("IRR and MOIC calculator", "irr",
@@ -168,6 +194,26 @@ CALCS = {
          ("dep", "Change in depreciation ($)", 10, 1), ("tax", "Tax rate (%)", 40, 1)],
         [("pti", "Pre-tax income"), ("ni", "Net income (IS)"), ("cash", "Cash (CFS)"), ("ppe", "PP&amp;E (BS)"),
          ("assets", "Total assets"), ("eq", "Equity (retained earnings)")], walk_out, "three-statement-model.xlsx"),
+    "enterprise-value-vs-equity-value": ("Enterprise value calculator", "ev",
+        [("price", "Share price ($)", 20, 0.5), ("sh", "Diluted shares (M)", 50, 1), ("debt", "Debt ($M)", 300, 10),
+         ("pref", "Preferred stock ($M)", 50, 5), ("nci", "Noncontrolling interest ($M)", 20, 5), ("cash", "Cash ($M)", 120, 10)],
+        [("eq", "Equity value"), ("nd", "Net debt"), ("ev", "Enterprise value")], ev_out, None,
+        '<h2 id="treasury-stock-method-worked">'),
+    "valuation-multiples": ("Comps to share price calculator", "comps",
+        [("ebitda", "Company EBITDA ($M)", 50, 1), ("lo", "Low peer EV/EBITDA (x)", 8, 0.5), ("mid", "Median EV/EBITDA (x)", 10, 0.5),
+         ("hi", "High peer EV/EBITDA (x)", 12, 0.5), ("nd", "Net debt ($M)", 100, 10), ("sh", "Diluted shares (M)", 20, 1)],
+        [("evm", "Implied EV (median)"), ("eqm", "Equity value (median)"), ("lo", "Per share, low"), ("mid", "Per share, median"),
+         ("hi", "Per share, high")], comps_out, "comps-template.xlsx", '<h2 id="trailing-vs-forward-multiples">'),
+    "free-cash-flow-explained": ("Free cash flow calculator", "fcf",
+        [("ebit", "EBIT", 200, 1), ("int", "Interest", 40, 1), ("tax", "Tax rate (%)", 25, 1), ("da", "D&amp;A", 50, 1),
+         ("capex", "Capex", 70, 1), ("nwc", "Increase in NWC", 10, 1), ("rep", "Required debt repayment", 20, 1)],
+        [("ufcf", "Unlevered FCF"), ("ati", "After-tax interest"), ("lfcf", "Levered FCF")], fcf_out, None,
+        '<h2 id="from-the-cash-flow-statement">'),
+    "net-working-capital-explained": ("Working capital days calculator", "nwc",
+        [("rev", "Revenue ($M)", 1000, 10), ("cogs", "COGS ($M)", 600, 10), ("ar", "Receivables ($M)", 120, 1),
+         ("inv", "Inventory ($M)", 80, 1), ("ap", "Payables ($M)", 90, 1)],
+        [("nwc", "Net working capital"), ("dso", "DSO"), ("dio", "DIO"), ("dpo", "DPO"), ("ccc", "Cash conversion cycle")],
+        nwc_out, None, '<h2 id="negative-working-capital">'),
 }
 # Download link only (no calculator), placed before the FAQ section.
 DOWNLOADS = {"pro-forma-balance-sheet": ("pro-forma-balance-sheet.xlsx", "the pro forma balance sheet template")}

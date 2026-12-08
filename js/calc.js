@@ -54,6 +54,25 @@
       var pti = v.rev - v.cexp - v.dep, ni = pti * (1 - v.tax / 100), cash = ni + v.dep;
       return { pti: sg(pti), ni: sg(ni), cash: sg(cash), ppe: sg(-v.dep), assets: sg(cash - v.dep), eq: sg(ni) };
     },
+    ev: function (v) {
+      var eq = v.price * v.sh, ev = eq + v.debt + v.pref + v.nci - v.cash;
+      return { eq: usd(eq, 0) + "M", ev: usd(ev, 0) + "M", nd: usd(v.debt - v.cash, 0) + "M" };
+    },
+    comps: function (v) {
+      var ps = function (m) { return usd((v.ebitda * m - v.nd) / v.sh); };
+      return { evm: usd(v.ebitda * v.mid, 0) + "M", eqm: usd(v.ebitda * v.mid - v.nd, 0) + "M",
+        lo: ps(v.lo), mid: ps(v.mid), hi: ps(v.hi) };
+    },
+    fcf: function (v) {
+      var t = v.tax / 100, u = v.ebit * (1 - t) + v.da - v.capex - v.nwc;
+      return { ufcf: usd(u, 0), lfcf: usd((v.ebit - v.int) * (1 - t) + v.da - v.capex - v.nwc - v.rep, 0),
+        ati: usd(v.int * (1 - t), 0) };
+    },
+    nwc: function (v) {
+      var dso = v.ar / v.rev * 365, dio = v.inv / v.cogs * 365, dpo = v.ap / v.cogs * 365;
+      var d = function (x) { return isFinite(x) ? Math.round(x) + " days" : "–"; };
+      return { nwc: usd(v.ar + v.inv - v.ap, 0) + "M", dso: d(dso), dio: d(dio), dpo: d(dpo), ccc: d(dso + dio - dpo) };
+    },
     ebitda: function (v) {
       var ebit = v.ni + v.int + v.tax, e = ebit + v.da;
       return { ebit: usd(ebit, 0) + "M", ebitda: usd(e, 0) + "M", margin: v.rev > 0 ? pct(e / v.rev) : "–" };

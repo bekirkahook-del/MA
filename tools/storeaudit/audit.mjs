@@ -59,6 +59,11 @@ async function audit(raw) {
       r.lastProductUpdate = newest || '';
     } catch { /* not JSON */ }
   }
+  // public contact email (homepage + contact page), skip platform/vendor addresses
+  const contact = await get(base + '/pages/contact');
+  const pool = h + ' ' + (contact.ok ? contact.body : '');
+  const bad = /shopify|sentry|example|wixpress|domain\.com|email\.com|\.(png|jpg|webp|gif|svg)$/i;
+  r.email = [...new Set((pool.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || []).map(e => e.toLowerCase()))].filter(e => !bad.test(e))[0] || '';
   r.issues = issues;
   r.score = issues.length; // more issues = better lead
   return r;
@@ -78,7 +83,7 @@ results.sort((a, b) => b.score - a.score);
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'audit.json'), JSON.stringify(results, null, 2));
 const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-const csv = ['store,score,load_ms,products,title,issue_1,issue_2,issue_3,all_issues',
-  ...results.map(r => [r.store, r.score, r.loadMs, r.products ?? '', r.title ?? '', r.issues?.[0], r.issues?.[1], r.issues?.[2], (r.issues || []).join(' | ')].map(esc).join(','))].join('\n');
+const csv = ['store,email,score,load_ms,products,title,issue_1,issue_2,issue_3,all_issues',
+  ...results.map(r => [r.store, r.email ?? '', r.score, r.loadMs, r.products ?? '', r.title ?? '', r.issues?.[0], r.issues?.[1], r.issues?.[2], (r.issues || []).join(' | ')].map(esc).join(','))].join('\n');
 fs.writeFileSync(path.join(OUT, 'audit.csv'), csv);
 console.log(`\nwrote ${results.length} stores -> ${OUT}/audit.csv`);

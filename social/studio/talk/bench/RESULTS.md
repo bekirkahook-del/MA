@@ -43,3 +43,18 @@ Side-by-side: `hook-compare.mp4`.
 | B/M/P sealed | 80% | 30% |
 | Smoothness (jitter) | 0.056 | 0.048 |
 Face-only side by side: `hook-compare-face.mp4`.
+
+## SyncNet verdict (Dec 8): the research-standard lip-sync judge (LSE-C higher = better, LSE-D lower = better)
+Same 4.1 s Big East hook, same voice. Measured with `sync_score.py` (SyncNet v2 + S3FD, as in the Wav2Lip/LatentSync papers).
+| Engine | LSE-C | LSE-D | offset | Cost | CPU time |
+|---|---|---|---|---|---|
+| **HeyGen avatar6-turbo** | **7.59** | **8.86** | -1 | 1,515 credits | n/a |
+| Ours v3 + LatentSync 1.5 (1 pass) | 5.98 | 9.50 | 0 after 3-frame fix | 0 | ~11 min |
+| Ours v3 + LatentSync 1.5, frozen-mouth base, guidance 2 | 5.37 | 10.30 | 3 | 0 | ~11 min |
+| Ours v3 + LatentSync 1.5, 2 passes | 5.23 | 10.12 | 2 | 0 | ~22 min |
+| JoyVASA | 5.14 | 10.37 | 2 | 0 | ~6 min |
+| Ours v3 (lips.py alone) | 2.18 | 14.32 | 1 | 0 | ~3 min |
+| LatentSync 1.6 (512 px) | not finished: ~20 min per 16 frames on this CPU, too slow to use |
+
+Reading it: the earlier homemade metrics (mouth opening vs loudness) were misleading. SyncNet judges whether the mouth SHAPE
+matches the sound: our viseme engine scores 2.18. Best free result is 5.98 (our engine + LatentSync), still 1.6 below HeyGen.

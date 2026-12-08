@@ -22,7 +22,11 @@ def main():
     ap.add_argument('--steps', type=int, default=20); ap.add_argument('--guidance', type=float, default=1.5)
     ap.add_argument('--seed', type=int, default=1247); ap.add_argument('--deepcache', type=int, default=1)
     ap.add_argument('--chunk_frames', type=int, default=48)
+    ap.add_argument('--config', default='configs/unet/stage2.yaml')          # 1.6: configs/unet/stage2_512.yaml
+    ap.add_argument('--ckpt', default='checkpoints/latentsync_unet.pt')      # 1.6: ~/.cache/latentsync/ckpt16/latentsync_unet.pt
+    ap.add_argument('--shift', type=int, default=3)   # LatentSync draws the mouth ~3 frames late (SyncNet): pull video earlier
     a = ap.parse_args()
+    a.ckpt = os.path.expanduser(a.ckpt)
     video, audio, out = (os.path.abspath(p) for p in (a.video, a.audio, a.out))
     os.chdir(REPO)                                   # the repo uses relative paths (configs/, checkpoints/)
     import torch
@@ -34,16 +38,17 @@ def main():
     from latentsync.whisper.audio2feature import Audio2Feature
     from accelerate.utils import set_seed
     t0 = time.time()
-    config = OmegaConf.load('configs/unet/stage2.yaml')
+    config = OmegaConf.load(a.config)
     scheduler = DDIMScheduler.from_pretrained('configs')
     audio_encoder = Audio2Feature(model_path='checkpoints/whisper/tiny.pt', device='cpu',
                                   num_frames=config.data.num_frames, audio_feat_length=config.data.audio_feat_length)
     vae = AutoencoderKL.from_pretrained(os.path.expanduser('~/.cache/latentsync/sd-vae-ft-mse'),
                                         torch_dtype=torch.float32)
+    vae.enable_slicing(); vae.enable_tiling()          # decode frame-by-frame, in tiles: bounded RAM at 512 px
     vae.config.scaling_factor = 0.18215
     vae.config.shift_factor = 0
     unet, _ = UNet3DConditionModel.from_pretrained(OmegaConf.to_container(config.model),
-                                                   'checkpoints/latentsync_unet.pt', device='cpu')
+                                                   a.ckpt, device='cpu')
     pipe = LipsyncPipeline(vae=vae, audio_encoder=audio_encoder, unet=unet, scheduler=scheduler).to('cpu')
     if a.deepcache:
         from DeepCache import DeepCacheSDHelper
@@ -95,7 +100,8 @@ def main():
         print(f'chunk {k} done ({time.time() - t1:.0f}s)', flush=True)
     lst = os.path.join(tmp, 'list.txt')
     open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-i', audio, '-map', '0:v',
+    vf = ['-vf', f'trim=start_frame={a.shift},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop={a.shift}'] if a.shift else []
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-i', audio, *vf, '-map', '0:v',
                     '-map', '1:a', '-c:v', 'libx264', '-crf', '15', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest',
                     out], check=True)
     print(f'latentsync done in {time.time() - t1:.0f}s -> {out}', flush=True)

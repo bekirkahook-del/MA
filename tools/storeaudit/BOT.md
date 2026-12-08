@@ -1,0 +1,60 @@
+# Store Fix Bot: daily playbook (Bekir, Dec 8, 2026: "I don't want to touch any of this")
+
+Runs Mon-Fri at 12:17pm ET as a scheduled task. Fully hands-off. Branch: `claude/new-session-lmhkjg`.
+
+## Fixed facts
+- Sender: the connected Gmail. Signature: Bekir Kahook / 80 W 11th Ave, Columbus, OH 43085.
+- Product: **Store Fix Pack, $30**. Pay link: https://buy.stripe.com/7sY9AV8ZQ6X15Zl5P80RG00
+  (Stripe product prod_Vm4onFxRlVPZGf, metadata line=storefix; the mnaprep webhook ignores it, no uid).
+- Fix Pack = a written, ready-to-paste pack the owner applies: homepage meta title + description,
+  alt text for their images, rewrites of their 5 weakest product descriptions, and plain steps for every
+  other audit issue (reviews app, share image, sold-out cleanup, speed). We never log into their store.
+- **Free lookover promo: the first 3 stores that reply interested get the full Fix Pack free.**
+  Count lives in `state/customers.json` (`free_lookovers_used`). After 3, everyone gets the $30 link.
+
+## Hard rules
+- Send only Mon-Fri 9am-4pm ET. Max **10 new emails/day**. One email + at most one bump (after 4 business
+  days, no reply) per store. Never email anyone in `state/suppressed.txt` or in CLAUDE.md "Never email".
+- Every email: real name, mailing address, opt-out line. Only issues the audit actually found. No fake titles,
+  no claims of past clients or results. Not "Shopify Expert", not "agency".
+- Never ask for a store password. Never invent numbers.
+
+## Each run, in order
+1. `git fetch origin claude/new-session-lmhkjg && git checkout claude/new-session-lmhkjg && git pull`.
+2. **Replies.** Gmail search `subject:"quick fixes I noticed" newer_than:14d -from:me`. For each new reply:
+   - "no thanks"/stop/unsubscribe/angry -> add email to `state/suppressed.txt`, reply nothing.
+   - Interested -> if `free_lookovers_used` < 3: build their Fix Pack (step 4) and send it free, increment count.
+     Else: reply with a short 1-page write-up of their issues + the $30 pay link.
+   - Question -> answer it honestly and briefly.
+3. **Payments.** Stripe: list checkout sessions for the payment link (paid, last 14 days). For each paid
+   session not in `customers.json` orders: take `customer_details.email` + custom field `store_url`.
+4. **Build Fix Pack** for each order/free pick: run `node audit.mjs` on their store, read their homepage and
+   products.json, write the pack (meta title <=60 chars, description <=155, alt text per image, 5 product
+   description rewrites using only facts on their page, step list). Email it. Log in `customers.json`.
+5. **Find new stores.** Exa search for ~120 small storefronts, rotating niches daily
+   (clothing boutique, streetwear, candles, jewelry, soap/skincare, pet, home decor, kids, fitness, Wix/Squarespace
+   local shops). Skip anything in `state/seen.txt`; append new URLs.
+6. **Audit** them: `node audit.mjs <file>`. Leads = score 3-98 with an email, not already in `sent.json`.
+7. **Send** up to 10 (minus bumps sent today) using the template below. Log to `state/sent.json`
+   ({store,email,date,score,bumped:false}). Due bumps: one short line, "Just bumping this: happy to send the
+   free write-up." Mark bumped.
+8. Commit `state/` + push. Append one line to `state/runs.log`: date, found, leads, sent, replies, paid.
+
+## Template
+Subject: {Store}: {N} quick fixes I noticed
+
+Hi {Store} team,
+
+I took a look at {domain} and noticed a few things that are probably costing you sales:
+
+- {issue 1}
+- {issue 2}
+- {issue 3}
+
+I put together fix packs for small online stores: exact, ready-to-paste fixes for every issue, done in 48 hours, $30.
+The first 3 stores that reply get theirs free. Want me to send yours?
+
+Bekir Kahook
+80 W 11th Ave, Columbus, OH 43085
+
+Reply "no thanks" and I won't email again.

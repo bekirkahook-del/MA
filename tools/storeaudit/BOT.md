@@ -4,13 +4,13 @@ Runs Mon-Fri at 12:17pm ET as a scheduled task. Fully hands-off. Branch: `claude
 
 ## Fixed facts
 - Sender: the connected Gmail. Signature: Bekir Kahook / 80 W 11th Ave, Columbus, OH 43085.
-- Product: **Store Fix Pack, $30**. Pay link: https://buy.stripe.com/7sY9AV8ZQ6X15Zl5P80RG00
+- Product: **Store Fix Pack, $49**. Pay link: https://buy.stripe.com/bJefZj0tk4OT87tfpI0RG01
   (Stripe product prod_Vm4onFxRlVPZGf, metadata line=storefix; the mnaprep webhook ignores it, no uid).
 - Fix Pack = a written, ready-to-paste pack the owner applies: homepage meta title + description,
   alt text for their images, rewrites of their 5 weakest product descriptions, and plain steps for every
   other audit issue (reviews app, share image, sold-out cleanup, speed). We never log into their store.
 - **Free lookover promo: the first 3 stores that reply interested get the full Fix Pack free.**
-  Count lives in `state/customers.json` (`free_lookovers_used`). After 3, everyone gets the $30 link.
+  Count lives in `state/customers.json` (`free_lookovers_used`). After 3, everyone gets the $49 link.
 
 ## Autonomy (Bekir, Dec 8, 2026: "do this all by yourself, never consult with me, problem solve to max extent")
 - Never ask Bekir anything about this bot. Decide, act, log the decision in `state/runs.log`.
@@ -23,6 +23,9 @@ Runs Mon-Fri at 12:17pm ET as a scheduled task. Fully hands-off. Branch: `claude
     otherwise politely say it's not included. Refund request -> refund it in Stripe, no argument.
   - Reply in a language other than English -> answer in that language.
 - Improve the bot when you see a better way (better niches, better subject line by reply rate), and log why.
+- Spam brake: if any day brings 2+ spam complaints, angry replies or "stop emailing me" replies, pause ALL cold
+  emails (replies to customers keep going), log `PAUSED` in `state/runs.log`, and report it in the daily summary.
+  Resume after 3 business days at half volume (5/day).
 - The only limits are the Hard rules below. Those never bend.
 
 ## Hard rules
@@ -37,7 +40,7 @@ Runs Mon-Fri at 12:17pm ET as a scheduled task. Fully hands-off. Branch: `claude
 2. **Replies.** Gmail search `subject:"quick fixes I noticed" newer_than:14d -from:me`. For each new reply:
    - "no thanks"/stop/unsubscribe/angry -> add email to `state/suppressed.txt`, reply nothing.
    - Interested -> if `free_lookovers_used` < 3: build their Fix Pack (step 4) and send it free, increment count.
-     Else: reply with a short 1-page write-up of their issues + the $30 pay link.
+     Else: reply with a short 1-page write-up of their issues + the $49 pay link.
    - Question -> answer it honestly and briefly.
 3. **Payments.** Stripe: list checkout sessions for the payment link (paid, last 14 days). For each paid
    session not in `customers.json` orders: take `customer_details.email` + custom field `store_url`.
@@ -73,7 +76,7 @@ I took a look at {domain} and noticed a few things that are probably costing you
 - {issue 2}
 - {issue 3}
 
-I put together fix packs for small online stores: exact, ready-to-paste fixes for every issue, done in 48 hours, $30.
+I put together fix packs for small online stores: exact, ready-to-paste fixes for every issue, done in 48 hours, $49.
 The first 3 stores that reply get theirs free. Want me to send yours?
 
 Bekir Kahook

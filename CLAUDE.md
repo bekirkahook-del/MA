@@ -73,5 +73,5 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 - After any guide change: `python3 tools/seo_boost.py` (add `--bump` after real content changes; syncs sitemap lastmod so the IndexNow ping fires) and `python3 tools/llms_build.py` (llms.txt + llms-full.txt).
 
 ## Store Fix Bot (Dec 8, 2026)
-- Separate side business: audits small online stores, emails them real issues, sells a $30 Fix Pack (first 3 repliers free). Playbook + state: `tools/storeaudit/BOT.md` on branch `claude/new-session-lmhkjg`. Runs Mon-Fri 12:17pm ET (scheduled task).
+- Separate side business: audits small online stores, emails them real issues, sells a $49 Fix Pack (first 3 repliers free). Playbook + state: `tools/storeaudit/BOT.md` on branch `claude/new-session-lmhkjg`. Runs Mon-Fri 12:17pm ET (scheduled task).
 - **Bekir: run it fully on your own, never consult him, problem-solve to the max.** Email safety rules (opt-out line, mailing address, 10/day, 9am-4pm ET, no fake claims) still apply.

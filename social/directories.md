@@ -40,3 +40,9 @@ Source of extra sites: idea from an Instagram reel (buildwithpt, Dec 1, 2026) li
 
 ## One-line PR text for GitHub lists
 `- [M&A Prep](https://mnaprep.com) - Free, game-style interview prep for investment banking and private equity (accounting, DCF, LBO, M&A).`
+
+## Status log
+| Date | Site | Status |
+|---|---|---|
+| 2026-12-08 | Launching Next (launchingnext.com) | Submitted by Claude, free tier, no account. Contact: hello@mnaprep.com. Queue ~4 months (submission #196104). Skipped the $99 fast-track. |
+| — | All other sites above | Need an account in Bekir's name, so Bekir signs up (Google sign-in is fastest), then Claude can fill the rest from this kit. |

@@ -185,10 +185,19 @@ def render_shot(job):
         if r.returncode or not vids:
             raise RuntimeError('talk engine failed: ' + (r.stderr or r.stdout)[-800:])
         os.replace(os.path.join(wd, vids[0]), tmp)
-        if job.get('body', 1):   # body language layer (lean/sway/breath from the same voice), free
+        if job.get('body', 0.4):   # body language layer (lean/sway/breath from the same voice), free
             import body
-            body.apply(tmp, tmp + '.body.mp4', sl, strength=float(job.get('body', 1)))
+            body.apply(tmp, tmp + '.body.mp4', sl, strength=float(job.get('body', 0.4)))
             os.replace(tmp + '.body.mp4', tmp)
+        if job.get('latentsync', 1):   # redraw the mouth with LatentSync (diffusion, CPU): SyncNet 2.2 -> ~6.0
+            vin = os.path.join(wd, 'ls_in.mp4')
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-an', '-c:v', 'libx264', '-crf', '12', vin], check=True)
+            r2 = subprocess.run([py, os.path.join(STUDIO, 'talk', 'latentsync_cpu.py'), '--video', vin, '--audio', sl,
+                                 '--out', tmp + '.ls.mp4', '--steps', str(job.get('ls_steps', 20))],
+                                capture_output=True, text=True)
+            if r2.returncode or not os.path.exists(tmp + '.ls.mp4'):
+                raise RuntimeError('latentsync failed: ' + (r2.stderr or r2.stdout)[-800:])
+            os.replace(tmp + '.ls.mp4', tmp)
         shutil.rmtree(wd, ignore_errors=True)
     elif typ == 'still':
         cmd = [sys.executable, os.path.join(STUDIO, 'still2motion.py'), job['img'], tmp, '--dur', f'{dur:.4f}',
@@ -270,7 +279,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
         if s.get('type') == 'talk':
             job['words'] = words
             job.setdefault('engine', 'lips')   # in the cache key, so switching engines re-renders
-            job['engine_rev'] = hashlib.sha1(open(os.path.join(STUDIO, 'talk', 'lips.py'), 'rb').read() + open(os.path.join(HERE, 'body.py'), 'rb').read()).hexdigest()[:8]
+            job['engine_rev'] = hashlib.sha1(open(os.path.join(STUDIO, 'talk', 'lips.py'), 'rb').read() + open(os.path.join(HERE, 'body.py'), 'rb').read() + open(os.path.join(STUDIO, 'talk', 'latentsync_cpu.py'), 'rb').read()).hexdigest()[:8]
         if s.get('punch') is not None:
             job['punch_rel'] = clock(s['punch']) - job['t0']
         files = [s.get('img'), s.get('src')] + ([os.path.join(s['set'], f) for f in sorted(os.listdir(s['set']))]
@@ -370,11 +379,11 @@ def composite(plan, caps, cards, spec, out, total):
                 fr = fr.resize((w2, h2), Image.BILINEAR).crop(((w2 - W) // 2, (h2 - H) // 2,
                                                                 (w2 - W) // 2 + W, (h2 - H) // 2 + H))
             # living camera on talking shots: slow push + tiny breathing drift (a locked-off frame reads as fake)
-            push = j.get('cam_push', 0.05 if j['type'] == 'talk' else 0)
+            push = j.get('cam_push', 0.03 if j['type'] == 'talk' else 0)
             if push:
                 e = (k / max(1, j['n'] - 1)); e = e * e * (3 - 2 * e)
-                sc = 1 + push * e + 0.004 * math.sin(2 * math.pi * k / (FPS * 3.1))
-                dy = 6 * math.sin(2 * math.pi * k / (FPS * 4.3))
+                sc = 1 + push * e + 0.0015 * math.sin(2 * math.pi * k / (FPS * 3.1))
+                dy = 2 * math.sin(2 * math.pi * k / (FPS * 4.3))
                 w2, h2 = int(W * sc), int(H * sc)
                 big = fr.resize((w2, h2), Image.BICUBIC)
                 cx, cy = (w2 - W) // 2, int((h2 - H) * 0.42 + dy)

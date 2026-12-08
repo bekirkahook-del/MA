@@ -435,7 +435,7 @@ def main():
     r = sp.add_parser('render')
     for k in ('img', 'audio', 'words', 'lib', 'out'):
         r.add_argument('--' + k, required=True)
-    r.add_argument('--offset', type=float, default=0.0); r.add_argument('--pose', type=float, default=1.0)
+    r.add_argument('--offset', type=float, default=0.0); r.add_argument('--pose', type=float, default=0.45)
     r.add_argument('--brow', type=float, default=1.0); r.add_argument('--lip', type=float, default=1.5)
     r.add_argument('--motion', default='bank'); r.add_argument('--lipmode', default='abs'); r.add_argument('--seed', type=int, default=3)
     r.add_argument('--bf16', type=int, default=1); r.add_argument('--planner', default='dominance')

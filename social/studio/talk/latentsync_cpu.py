@@ -24,7 +24,7 @@ def main():
     ap.add_argument('--chunk_frames', type=int, default=48)
     ap.add_argument('--config', default='configs/unet/stage2.yaml')          # 1.6: configs/unet/stage2_512.yaml
     ap.add_argument('--ckpt', default='checkpoints/latentsync_unet.pt')      # 1.6: ~/.cache/latentsync/ckpt16/latentsync_unet.pt
-    ap.add_argument('--shift', type=int, default=3)   # LatentSync draws the mouth ~3 frames late (SyncNet): pull video earlier
+    ap.add_argument('--shift', type=int, default=2)   # LatentSync draws the mouth ~3 frames late (SyncNet): pull video earlier
     a = ap.parse_args()
     a.ckpt = os.path.expanduser(a.ckpt)
     video, audio, out = (os.path.abspath(p) for p in (a.video, a.audio, a.out))

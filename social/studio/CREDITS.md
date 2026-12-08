@@ -36,7 +36,8 @@ Start: **108,746 credits left** (Creator plan, 242,266/month, resets Dec 30). Ta
 
 ## Talking Jake (Dec 7, Bekir: "HeyGen looks good")
 - HeyGen talking head goes on the **hook only** (first 3-5 s, where people decide to swipe). Keep the hook line under 5 s, ~1,500.
-- Everything after the hook: vstudio `talk` shots (free local lip-sync, 0 credits) or voiceover over graphics. Never a silent on-camera Jake while his voice plays.
+- Everything after the hook: vstudio `talk` shots = free engine (lips.py calm motion + body 0.4 + LatentSync mouth, SyncNet ~6.1 vs HeyGen 7.6, ~3 min CPU per talking second) or voiceover over graphics. Never a silent on-camera Jake while his voice plays.
+- Bekir Dec 8: "pick best and cheapest option" -> this hybrid, ~2,000 credits a video (voice ~500 + hook ~1,500).
 - Full talking-head videos (~300/s) only if the plan is upgraded; that's Bekir's call.
 
 ## Safety rules (every build)

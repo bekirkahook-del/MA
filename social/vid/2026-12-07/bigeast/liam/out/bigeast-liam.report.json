@@ -6,10 +6,10 @@
  "cached": 7,
  "timings_s": {
   "voice": 0.3,
-  "shots": 3566.7,
-  "composite": 58.7,
-  "audio+mux": 3.1,
-  "total": 3633.8
+  "shots": 3597.6,
+  "composite": 59.3,
+  "audio+mux": 3.3,
+  "total": 3665.6
  },
  "qa": {
   "resolution 1080x1920": {
@@ -54,7 +54,7 @@
   },
   "file < 287 MB (TikTok)": {
    "pass": true,
-   "value": "22.9 MB"
+   "value": "22.7 MB"
   },
   "_all_pass": true
  },

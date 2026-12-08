@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T17:05:00Z",
+  "updated": "2026-12-08T13:50:00Z",
   "TICKER_DATE": "Nov 20",
   "TICKER": [
     [
@@ -109,8 +109,8 @@
     ]
   ],
   "RECAP": {
-    "d": "Dec 4",
-    "t": "Dec 4 close (StockTitan, ETF moves at the 4 p.m. bell): SPY -1.49%, QQQ -2.64%, DIA -0.81%. Chip and AI stocks led the drop (Nvidia -7.81%, Broadcom -7.82%) after a report that OpenAI's revenue run rate is about 20% below target. November payrolls fell 6,000; unemployment 4.0%."
+    "d": "Dec 7",
+    "t": "Dec 7 close (Finance in Time): S&P 500 7,222.54, down 74.53 points (1.0%), its second straight loss; Nasdaq Composite 23,826.04, down 1.5%; Dow 50,420.61, down 0.7%. The 10-year Treasury yield ended at 5.01% and the 2-year at 4.79%, both unchanged from Dec 4. Headlines blamed Tesla (down 10.4%) and chipmakers (down about 4%) ahead of the Fed meeting."
   },
   "CAL": [
     [
@@ -151,14 +151,6 @@
     ]
   ],
   "EARN": [
-    [
-      "2026-12-07",
-      "TOL",
-      "Toll Brothers",
-      "AMC",
-      "$4.88",
-      ""
-    ],
     [
       "2026-12-08",
       "AZO",
@@ -250,8 +242,22 @@
       "https://pro.thestreet.com/earnings/week/2026-11-30"
     ]
   ],
-  "NEWS_DATE": "Dec 7, 2026",
+  "NEWS_DATE": "Dec 8, 2026",
   "NEWS": [
+    {
+      "k": "Markets",
+      "d": "Dec 7",
+      "h": "S&P 500 falls 1% to 7,222.54, Nasdaq 1.5%, on the eve of the Fed meeting",
+      "w": "The S&P 500 lost 74.53 points to 7,222.54, its second straight decline; the Nasdaq Composite fell 360.74 points to 23,826.04 and the Dow 340.18 points to 50,420.61. Treasury yields did not move (10-year 5.01%, 2-year 4.79%), so the selling came from stocks, not a rate repricing. Headlines from other outlets pointed to Tesla (down 10.4%) and chipmakers (down about 4%); no single cause was given in the page I read.",
+      "m": "The FOMC meets Dec 8-9; the decision and new projections come Wednesday at 2:00 p.m. ET.",
+      "a": "Interview point: when yields are flat but stocks fall, say what that tells you (equity-specific risk, not a rates move).",
+      "s": [
+        [
+          "Finance in Time, Dec 7 close",
+          "https://financeintime.com/news/2026/12/08/wall-street-s-tech-sell-off-meets-flat-treasury-yields-on-the-eve-of-the-fed"
+        ]
+      ]
+    },
     {
       "k": "Fed",
       "d": "Dec 7",
@@ -475,23 +481,20 @@
           "https://www.foxbusiness.com/markets/stocks-11-30-2026"
         ]
       ]
-    },
-    {
-      "k": "M&A",
-      "d": "Dec 1",
-      "h": "KKR bids about $1.06 billion to take curry chain Ichibanya private in Japan",
-      "w": "KKR will launch a tender offer at 1,250 yen per share, a 3.6% premium to Monday's 1,206 yen close. Ichibanya would also buy out top shareholder House Foods at 873 yen per share after the tender, bringing the total to about 169 billion yen.",
-      "m": "Ichibanya's board endorsed the bid and KKR aims to start the tender around late January after clearances (Bloomberg via Japan Times).",
-      "a": "Interview point: explain why a buyer pays a thin premium when the stock already ran up on reports that it was the preferred bidder.",
-      "s": [
-        [
-          "Bloomberg via Japan Times (Dec 1)",
-          "https://www.japantimes.co.jp/business/2026/12/01/companies/kkr-japan-curry-chain-ichibanya/"
-        ]
-      ]
     }
   ],
   "NEWS_QUIZ": [
+    [
+      "Yields were flat on Dec 7 but the S&P 500 fell 1%. What does that suggest?",
+      [
+        "The selling was equity-specific, not a rate repricing",
+        "The Fed already hiked",
+        "Bond prices crashed",
+        "Earnings season ended"
+      ],
+      0,
+      "If Treasury yields don't move while stocks drop, the weakness is coming from the stock market itself, not from changing rate expectations."
+    ],
     [
       "The Fed is expected to hike Wednesday even though payrolls fell. What does the dot plot show?",
       [
@@ -513,17 +516,6 @@
       ],
       0,
       "Funds with illiquid loans limit withdrawals so they aren't forced to sell assets cheaply."
-    ],
-    [
-      "A KKR-affiliated holder sold BrightView shares in a secondary offering. What is it?",
-      [
-        "A sponsor selling shares it already owns",
-        "The company issuing new shares",
-        "A stock split",
-        "A merger vote"
-      ],
-      0,
-      "In a secondary the selling holder gets the proceeds, not the company."
     ]
   ],
   "DEALS_DATE": "Dec 4, 2026",

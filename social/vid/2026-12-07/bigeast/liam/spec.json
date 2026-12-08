@@ -1,0 +1,307 @@
+{
+ "title": "Big East business schools, ranked (U.S. News 2027)",
+ "out": "out/bigeast-liam.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.3,
+   "keep": 0.18
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../music.mp3",
+  "gain": 0.28
+ },
+ "whoosh": "../sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "credits": {
+  "voice": 497,
+  "puppet_set_b1": 618,
+  "stills_reused": 0,
+  "heygen_hook": 1515
+ },
+ "shots": [
+  {
+   "type": "clip",
+   "src": "../../../lib/talk/bigeast-hook-heygen.mp4",
+   "at": 0
+  },
+  {
+   "type": "still",
+   "img": "../stills/b4.png",
+   "at": "w:Here's-0.05",
+   "move": "push"
+  },
+  {
+   "type": "talk",
+   "img": "../../../lib/puppet/b1/heygen_rest.png",
+   "at": "w:St.-0.05"
+  },
+  {
+   "type": "still",
+   "img": "../stills/b2.png",
+   "at": "w:Ouch-0.12",
+   "move": "punch",
+   "punch": "w:Ouch",
+   "shake": 0.35
+  },
+  {
+   "type": "talk",
+   "img": "../../../lib/puppet/b1/heygen_rest.png",
+   "at": "w:Seton-0.05"
+  },
+  {
+   "type": "still",
+   "img": "../stills/b4.png",
+   "at": "w:Marquette-0.05",
+   "move": "pan-right",
+   "cutout": false,
+   "punch": "w:101"
+  },
+  {
+   "type": "talk",
+   "img": "../../../lib/puppet/b1/heygen_rest.png",
+   "at": "w:Creighton-0.05"
+  },
+  {
+   "type": "still",
+   "img": "../stills/b4.png",
+   "at": "w:Villanova-0.05",
+   "move": "push",
+   "cutout": false,
+   "punch": "w:58"
+  },
+  {
+   "type": "still",
+   "img": "../stills/b3.png",
+   "at": "w:Rivals-0.05",
+   "move": "pan-right",
+   "punch": "w:Twins"
+  },
+  {
+   "type": "talk",
+   "img": "../../../lib/puppet/b1/heygen_rest.png",
+   "at": "w:number-0.2"
+  },
+  {
+   "type": "still",
+   "img": "../stills/b5.png",
+   "at": "w:Georgetown-0.08",
+   "move": "punch",
+   "punch": "w:Georgetown",
+   "shake": 0.25
+  },
+  {
+   "type": "talk",
+   "img": "../../../lib/puppet/b1/heygen_rest.png",
+   "at": "w:Is#2-0.05"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:Here's-0.05",
+   "lines": [
+    "Only 1 Big East school",
+    "is top 50 in business"
+   ]
+  },
+  {
+   "kind": "title",
+   "from": "w:Here's-0.05",
+   "to": "w:St.-0.05",
+   "lines": [
+    [
+     "BIG EAST",
+     150,
+     "yel"
+    ],
+    [
+     "BUSINESS SCHOOLS",
+     86,
+     "white"
+    ],
+    [
+     "RANKED",
+     120,
+     "white"
+    ]
+   ],
+   "source": "U.S. News 2027 via Poets&Quants, Sept 2026"
+  },
+  {
+   "kind": "rank",
+   "from": "w:fell",
+   "to": "w:Ouch-0.12",
+   "rank": "#129",
+   "name": "St. John’s",
+   "color": [
+    186,
+    12,
+    47
+   ],
+   "change": "-20",
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026",
+   "zone": "lower"
+  },
+  {
+   "kind": "rank",
+   "from": "w:Seton-0.05",
+   "to": "w:Marquette-0.05",
+   "rank": "#116",
+   "name": "Seton Hall",
+   "color": [
+    0,
+    68,
+    136
+   ],
+   "change": "-7",
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "zone": "lower"
+  },
+  {
+   "kind": "rank",
+   "from": "w:Marquette-0.05",
+   "to": "w:Creighton-0.05",
+   "rank": "T-101",
+   "name": "Marquette & DePaul",
+   "color": [
+    0,
+    51,
+    102
+   ],
+   "sub": "Marquette ▲8 · DePaul ▼13",
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "zone": "center"
+  },
+  {
+   "kind": "rank",
+   "from": "w:Creighton-0.05",
+   "to": "w:Villanova-0.05",
+   "rank": "#83",
+   "name": "Creighton",
+   "color": [
+    0,
+    92,
+    169
+   ],
+   "change": "+5",
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "zone": "lower"
+  },
+  {
+   "kind": "rank",
+   "from": "w:Villanova-0.05",
+   "to": "w:Rivals-0.05",
+   "rank": "T-58",
+   "name": "Villanova & UConn",
+   "color": [
+    0,
+    32,
+    91
+   ],
+   "sub": "both ▼7",
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "zone": "center"
+  },
+  {
+   "kind": "suspense",
+   "from": "w:number-0.2",
+   "to": "w:Georgetown-0.08",
+   "l1": "#1 IN THE",
+   "l2": "BIG EAST",
+   "zone": "lower"
+  },
+  {
+   "kind": "rank",
+   "zone": "center",
+   "from": "w:Georgetown",
+   "to": "w:Is#2-0.05",
+   "rank": "#15",
+   "name": "Georgetown",
+   "color": [
+    4,
+    30,
+    66
+   ],
+   "sub": "#15 in the whole U.S.",
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "source": "U.S. News 2027 via Poets&Quants, Sept 2026"
+  },
+  {
+   "kind": "text",
+   "from": "w:Is#2-0.05",
+   "to": "w:prep-0.1",
+   "lines": [
+    [
+     "Not in the top 129:",
+     54,
+     "white"
+    ],
+    [
+     "Butler · Providence · Xavier",
+     62,
+     "yel"
+    ],
+    [
+     "Your school? Comment below",
+     44,
+     "grey"
+    ]
+   ],
+   "zone": "lower"
+  },
+  {
+   "kind": "cta",
+   "from": "w:prep-0.1",
+   "to": "end+1"
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../sfx/scratch.mp3",
+   "at": "w:Ouch-0.35",
+   "gain": 0.8
+  },
+  {
+   "file": "../sfx/ooh.mp3",
+   "at": "w:Ouch.end",
+   "gain": 0.6
+  },
+  {
+   "file": "../sfx/rimshot.mp3",
+   "at": "w:rankings.end+0.05",
+   "gain": 0.85
+  },
+  {
+   "file": "../sfx/enter.mp3",
+   "at": "w:Georgetown-0.02",
+   "gain": 0.9
+  }
+ ],
+ "captions": {
+  "replace": {
+   "twenty": "20",
+   "five": "5",
+   "Fifteenth": "15th"
+  },
+  "phrases": [
+   [
+    "M and A Prep dot com",
+    "mnaprep.com"
+   ]
+  ],
+  "highlight": [
+   "Ouch",
+   "Georgetown",
+   "Twins",
+   "Rivals",
+   "basketball",
+   "business"
+  ]
+ }
+}

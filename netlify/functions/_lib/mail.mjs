@@ -63,7 +63,16 @@ export async function send(list) { // list of {to, subject, html, s}
       headers: { "List-Unsubscribe": `<${unsubUrl(m.s)}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
     }));
     const r = await fetch("https://api.resend.com/emails/batch", { method: "POST", headers: { Authorization: `Bearer ${k}`, "Content-Type": "application/json" }, body: JSON.stringify(batch) });
-    if (!r.ok) throw new Error("send failed " + r.status + " " + (await r.text()));
+    if (r.ok) continue;
+    // One bad address makes Resend reject the whole batch (Dec 6 2026: a non-ASCII address blocked every Sunday email).
+    // Fall back to one-by-one so the good ones still go out, and only throw if every single send failed.
+    console.error("batch send failed", r.status, (await r.text()).slice(0, 300), "- retrying one by one");
+    let okCount = 0;
+    for (const m of batch) {
+      const one = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${k}`, "Content-Type": "application/json" }, body: JSON.stringify(m) }).catch(() => null);
+      if (one && one.ok) okCount++; else console.error("send skipped", m.to[0], one ? one.status : "network");
+    }
+    if (!okCount) throw new Error("send failed: no message in the batch could be sent");
   }
 }
 

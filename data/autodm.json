@@ -1,0 +1,15 @@
+{
+  "_note": "Instagram comment auto-DM keywords. Comment one word, get one DM. Links must be real mnaprep.com pages. Bundled into netlify/functions/ig-autodm.mjs, so edits go live with the next deploy.",
+  "keywords": {
+    "IB":       { "text": "Here you go: the full list of investment banking interview questions, with answers.", "url": "https://mnaprep.com/guides/investment-banking-interview-questions/" },
+    "DCF":      { "text": "Here you go: every DCF question they ask, with answers.", "url": "https://mnaprep.com/guides/dcf-interview-questions/" },
+    "LBO":      { "text": "Here you go: LBO interview questions, plus a free LBO calculator.", "url": "https://mnaprep.com/guides/lbo-interview-questions/" },
+    "ACCOUNTING": { "text": "Here you go: the accounting questions every IB interview starts with.", "url": "https://mnaprep.com/guides/accounting-interview-questions/" },
+    "MERGER":   { "text": "Here you go: accretion/dilution explained, with practice questions.", "url": "https://mnaprep.com/guides/merger-model-accretion-dilution/" },
+    "BEHAVIORAL": { "text": "Here you go: behavioral questions for finance interviews, with how to answer.", "url": "https://mnaprep.com/guides/behavioral-interview-questions-finance/" },
+    "TIMELINE": { "text": "Here you go: put in your grad year and see every recruiting date.", "url": "https://mnaprep.com/tools/recruiting-timeline-calculator/" },
+    "SUPERDAY": { "text": "Here you go: the free Superday readiness test.", "url": "https://mnaprep.com/tools/superday-readiness-test/" },
+    "PAY":      { "text": "Here you go: IB pay by level, analyst to MD.", "url": "https://mnaprep.com/tools/investment-banking-pay/" },
+    "MATH":     { "text": "Here you go: the mental math test banks use.", "url": "https://mnaprep.com/tools/mental-math-test/" }
+  }
+}

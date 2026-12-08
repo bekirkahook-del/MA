@@ -7,3 +7,4 @@ tools/bots/STOP
 tools/bots/state/learn/tracks.json
 tools/gaps/cache/
 social/vid/lib/jake-nyc/ltx/*.log
+*.sr.mp4

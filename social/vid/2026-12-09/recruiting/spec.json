@@ -1,0 +1,43 @@
+{
+ "out": "out/recruiting-v1.mp4",
+ "fps": 24,
+ "bpm": 92,
+ "music": "../../2026-12-08/nyc/music.mp3",
+ "music_start": 0.0,
+ "type_s": 0.0,
+ "caption": "finance major in recruiting season:\n2 AM emails. Worth it?",
+ "clips": [
+  {
+   "src": "ltx/01-emails-pol.mp4",
+   "beats": 3,
+   "in": 0.0
+  },
+  {
+   "src": "ltx/02-coffeechat-pol.mp4",
+   "beats": 2,
+   "in": 0.0
+  },
+  {
+   "src": "ltx/03-library-pol.mp4",
+   "beats": 2,
+   "in": 0.0
+  },
+  {
+   "src": "ltx/04-elevator-pol.mp4",
+   "beats": 2,
+   "in": 0.0
+  },
+  {
+   "src": "ltx/05-offer-pol.mp4",
+   "beats": 2,
+   "in": 0.0
+  },
+  {
+   "src": "ltx/06-celebrate-pol.mp4",
+   "beats": 2,
+   "in": 0.0
+  }
+ ],
+ "loop": true,
+ "loop_tail": 0.5
+}

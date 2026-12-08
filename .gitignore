@@ -8,3 +8,5 @@ tools/bots/state/learn/tracks.json
 tools/gaps/cache/
 social/vid/lib/jake-nyc/ltx/*.log
 *.sr.mp4
+social/vid/**/run.log
+social/vid/**/*.log

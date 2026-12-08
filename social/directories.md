@@ -26,6 +26,17 @@ M&A Prep is a free way to get ready for investment banking, private equity, hedg
 | 6 | Hacker News "Show HN" | Title: "Show HN: Free game-style prep for investment banking interviews". Be around to answer comments. |
 | 7 | GitHub "awesome" lists | Open a PR adding one line under Finance/Education to lists like awesome-quant or awesome-finance-education (only where it fits the list's rules). |
 | 8 | Your school | Fisher career services resources page, Buckeye Capital Investors site/Linktree. |
+| 9 | Fazier (fazier.com) | Launch site. Free launch day slot; paid ones jump the line. Skip paid. |
+| 10 | Peerlist (peerlist.io) → Launchpad | Weekly launch board. Needs a maker profile first. |
+| 11 | MicroLaunch (microlaunch.net) | Month-long launch, slow but steady votes. |
+| 12 | SideProjectors (sideprojectors.com) | Fits the "built it as a student" story. |
+| 13 | There's An AI For That (theresanaiforthat.com) | Only if we pitch the AI interview coach. Check if listing is free first. |
+| 14 | Toolify (toolify.ai) | Same as #13: AI angle only, check fees. |
+| 15 | Crunchbase (crunchbase.com) | Free company profile. Helps people search "M&A Prep" and find us. |
+| 16 | Trustpilot (trustpilot.com) | Free business page. Ask happy users for real reviews only, never fake ones. |
+
+Skip for us: DevHunt, StackShare, Hashnode, Devpost (dev-tool sites, wrong crowd). G2 is B2B software, wrong crowd too.
+Source of extra sites: idea from an Instagram reel (buildwithpt, Dec 1, 2026) listing 45 launch spots. Site names only, no text copied. Read each site's rules before posting.
 
 ## One-line PR text for GitHub lists
 `- [M&A Prep](https://mnaprep.com) - Free, game-style interview prep for investment banking and private equity (accounting, DCF, LBO, M&A).`

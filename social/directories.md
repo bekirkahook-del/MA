@@ -41,8 +41,33 @@ Source of extra sites: idea from an Instagram reel (buildwithpt, Dec 1, 2026) li
 ## One-line PR text for GitHub lists
 `- [M&A Prep](https://mnaprep.com) - Free, game-style interview prep for investment banking and private equity (accounting, DCF, LBO, M&A).`
 
+## Per-site fill sheet (Dec 8, 2026)
+Everything below uses only the copy above. Free tier only. Contact email: hello@mnaprep.com. Sign in with "Continue with Google".
+
+| Site | Submit page | Fill | Skip |
+|---|---|---|---|
+| BetaList | betalist.com/submissions/new | Name, URL, tagline, short desc, logo, screenshot. Topic: Education. | "Expedite" paid option |
+| Product Hunt | producthunt.com/posts/new | Name, tagline, description, topics, first comment from growth-kit.md §2. Gallery: `social/producthunt/ph-gallery-1..5.jpg`, thumbnail `social/producthunt/thumbnail-240.png`. Schedule: **Tue Dec 15, 2026, 12:01am PT**. | Paid "Launch boost" |
+| AlternativeTo | alternativeto.net (Add app) | Name, URL, short desc, tags. License: Free (with Pro). Platform: Web. Alternative to: Wall Street Prep, Breaking Into Wall Street, Wall Street Oasis, 300 Hours. | — |
+| SaaSHub | saashub.com/submit | Same as AlternativeTo, same 4 alternatives. | "Verified/Featured" paid |
+| Indie Hackers | indiehackers.com/products/new | Name, URL, tagline, long desc. Revenue: leave blank / private. | — |
+| Fazier | fazier.com/submit | Name, URL, tagline, desc, logo, screenshot. Pick the **free** launch date. | Paid launch slot |
+| Peerlist Launchpad | peerlist.io (profile, then Launchpad) | Maker profile first, then project: name, URL, tagline, desc, screenshot. | — |
+| MicroLaunch | microlaunch.net/submit | Name, URL, tagline, desc, logo. Free month-long launch. | "Premium" |
+| SideProjectors | sideprojectors.com/project/new | Name, URL, long desc. Listing type: showcase (not for sale). | Paid promo |
+| Uneed | uneed.best/submit-a-tool | Name, URL, tagline, desc, logo. Free waiting line. | "Skip the line" |
+| Crunchbase | crunchbase.com (Add organization) | Org name M&A Prep, site, short desc, category Education/EdTech, founder Bekir Kahook, HQ Columbus OH. No funding/revenue numbers. | Crunchbase Pro trial |
+| Trustpilot | business.trustpilot.com signup | Domain mnaprep.com, email hello@mnaprep.com (verify via that inbox). Free plan. Never post or ask for fake reviews. | Paid plans |
+
+## Show HN draft (not posted, Bekir must be around)
+Title: `Show HN: Free game-style prep for investment banking interviews`
+URL: https://mnaprep.com
+Text: I'm a finance student at Ohio State. Banking interview prep is mostly long paid guides, so I built a free site that turns it into 5-minute levels (accounting, valuation, DCF, LBO, M&A, behavioral) with XP and streaks. It also tracks live M&A deals and internship deadlines. Static site + Netlify functions + Supabase. Feedback welcome, especially on the question quality.
+
 ## Status log
-| Date | Site | Status |
-|---|---|---|
-| 2026-12-08 | Launching Next (launchingnext.com) | Submitted by Claude, free tier, no account. Contact: hello@mnaprep.com. Queue ~4 months (submission #196104). Skipped the $99 fast-track. |
-| — | All other sites above | Need an account in Bekir's name, so Bekir signs up (Google sign-in is fastest), then Claude can fill the rest from this kit. |
+| Date | Site | Status | Free? |
+|---|---|---|---|
+| 2026-12-08 | Launching Next | Submitted (#196104), queue ~4 months. Skipped $99 fast-track. | Yes |
+| 2026-12-08 | BetaList, Product Hunt, AlternativeTo, SaaSHub, Indie Hackers, Fazier, Peerlist, MicroLaunch, SideProjectors, Uneed, Crunchbase, Trustpilot | **Not submitted.** Each needs a Google sign-in in Bekir's own browser; the Dec 8 cloud session had no link to his computer (Remote Control folder list empty). Fill sheet above is ready. | Yes (all free tiers) |
+| 2026-12-08 | Instagram auto-DM (Meta app) | **Not set up.** Needs Bekir's Meta login. Function `ig-autodm.mjs` is on `staging`, ships 4am ET. Env vars IG_* not added yet. | Yes |
+| 2026-12-08 | Show HN | Draft above, not posted. | Yes |

@@ -177,7 +177,8 @@ def render_shot(job):
             lib = job.get('lib') or os.path.join(STUDIO, 'talk', 'train', 'jake-b1.visemes.npz')
             cmd = [py, os.path.join(STUDIO, 'talk', 'lips.py'), 'render', '--img', job['img'], '--audio', sl,
                    '--words', wj, '--lib', lib, '--out', os.path.join(wd, 'talk.mp4'),
-                   '--lip', str(job.get('lip', 1.6)), '--pose', str(job.get('pose', 1.6))]
+                   ] + sum(([f'--{k}', str(job[k])] for k in ('lip', 'pose', 'brow') if k in job), [])
+            # (no overrides by default: lips.py's own calm defaults apply; a spec may set lip/pose/brow per shot)
         else:   # plain JoyVASA
             cmd = [py, 'inference.py', '-r', job['img'], '-a', sl, '-o', wd, '--animation_mode', 'human',
                    '--flag_force_cpu', '--flag_do_crop', '--flag_pasteback', '--flag_stitching', '--source_max_dim',
@@ -282,6 +283,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
         if s.get('type') == 'talk':
             job['words'] = words
             job.setdefault('engine', 'lips')   # in the cache key, so switching engines re-renders
+            job['talk_cmd_rev'] = 2   # bump when the talk command line changes (v2: no forced lip/pose overrides)
             job['engine_rev'] = hashlib.sha1(open(os.path.join(STUDIO, 'talk', 'lips.py'), 'rb').read() + open(os.path.join(HERE, 'body.py'), 'rb').read() + open(os.path.join(STUDIO, 'talk', 'latentsync_cpu.py'), 'rb').read()).hexdigest()[:8]
         if s.get('punch') is not None:
             job['punch_rel'] = clock(s['punch']) - job['t0']

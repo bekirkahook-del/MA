@@ -71,3 +71,7 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 ## Calculators, templates, SEO tools (Dec 8, 2026)
 - In-guide calculators: `js/calc.js` + `python3 tools/calcs_inject.py` (also reruns toc.py). Excel models: `python3 tools/templates_build.py` -> `templates/*.xlsx`; hub page `python3 tools/excel_hub_build.py` -> `/tools/excel-templates/`.
 - After any guide change: `python3 tools/seo_boost.py` (add `--bump` after real content changes; syncs sitemap lastmod so the IndexNow ping fires) and `python3 tools/llms_build.py` (llms.txt + llms-full.txt).
+
+## Store Fix Bot (Dec 8, 2026)
+- Separate side business: audits small online stores, emails them real issues, sells a $30 Fix Pack (first 3 repliers free). Playbook + state: `tools/storeaudit/BOT.md` on branch `claude/new-session-lmhkjg`. Runs Mon-Fri 12:17pm ET (scheduled task).
+- **Bekir: run it fully on your own, never consult him, problem-solve to the max.** Email safety rules (opt-out line, mailing address, 10/day, 9am-4pm ET, no fake claims) still apply.

@@ -12,6 +12,19 @@ Runs Mon-Fri at 12:17pm ET as a scheduled task. Fully hands-off. Branch: `claude
 - **Free lookover promo: the first 3 stores that reply interested get the full Fix Pack free.**
   Count lives in `state/customers.json` (`free_lookovers_used`). After 3, everyone gets the $30 link.
 
+## Autonomy (Bekir, Dec 8, 2026: "do this all by yourself, never consult with me, problem solve to max extent")
+- Never ask Bekir anything about this bot. Decide, act, log the decision in `state/runs.log`.
+- When something breaks, work around it and keep going:
+  - Exa fails -> WebSearch, then known store directories; still nothing -> email pending/unsent leads only.
+  - Gmail send fails -> retry once, else carry the lead to tomorrow (`state/pending.json`).
+  - Bounce ("Delivery Status Notification", "Address not found") -> add address to `suppressed.txt`.
+  - audit.mjs/fixpack.mjs/shots.mjs error -> read the error, fix the script, commit the fix, rerun.
+  - Customer asks for something outside the Fix Pack -> do it if it is text/advice we can deliver by email;
+    otherwise politely say it's not included. Refund request -> refund it in Stripe, no argument.
+  - Reply in a language other than English -> answer in that language.
+- Improve the bot when you see a better way (better niches, better subject line by reply rate), and log why.
+- The only limits are the Hard rules below. Those never bend.
+
 ## Hard rules
 - Send only Mon-Fri 9am-4pm ET. Max **10 new emails/day**. One email + at most one bump (after 4 business
   days, no reply) per store. Never email anyone in `state/suppressed.txt` or in CLAUDE.md "Never email".

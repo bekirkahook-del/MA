@@ -163,7 +163,7 @@ DOWNLOADS = {"pro-forma-balance-sheet": ("pro-forma-balance-sheet.xlsx", "the pr
 def dl(fname, what="this Excel template"):
     ev = fname.replace(".xlsx", "").replace("-", "_")
     return (f'<p class="calcdl">📥 <a href="/templates/{fname}" download onclick="window.maEv&&maEv(\'dl_{ev}\')">'
-            f'Download {what}</a> (free .xlsx, live formulas, no sign-up)</p>')
+            f'Download {what}</a> (free .xlsx, live formulas, no sign-up) · <a href="/tools/excel-templates/">All templates</a></p>')
 
 
 def calc_html(slug):

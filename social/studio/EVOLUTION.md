@@ -19,3 +19,8 @@ over time". One row per change. Measure before and after on the same test line (
 | Dec 8 | Big East v8.2 | eased head-motion turnarounds (no snap at bank bounce) | smoother turns | talk/lips.py |
 | Dec 8 | Big East v8.3 | bug: engine forced pose 1.6 over lips.py default | head speed 9.5 -> 2.4 px/frame (HeyGen 2.6) | vstudio/engine.py |
 | Dec 8 | Big East v8.3 | hook "Guess which?" | copygate hook 3/5 -> 5/5 | bigeast/liam/spec.json |
+| Dec 8 | NYC reel | vjudge.py: standard judges for any clip (MUSIQ, TOPIQ, own-motion, warp error) | can now prove "better" for animation like SyncNet does for lips | studio/vjudge.py |
+| Dec 8 | NYC reel | animate.py rig: all faces alive (LivePortrait + HeyGen bank), depth 3D camera, breathing, fx | still -> living shot, 0 cr; own-motion 0.46 (Veo 1.23) | studio/animate.py |
+| Dec 8 | NYC reel | ltx_i2v.py: free generative image-to-video on CPU (LTX 2B distilled + latent upscaler) | own-motion 1.29 vs Veo Lite 1.23, 0 vs 727 cr | studio/ltx_i2v.py |
+| Dec 8 | NYC reel | polish.py: Real-ESRGAN x4 + 24 fps | Veo raw TOPIQ 0.465 -> 0.571; ours 0.477 -> 0.571 | studio/polish.py |
+| Dec 8 | NYC reel | montage.py: voice-less beat-cut reels with typed caption + loop | new format, no voice clock needed | studio/vstudio/montage.py |

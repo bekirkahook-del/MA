@@ -77,3 +77,25 @@ After each video, before the next one:
 Next ideas, best first: (a) more HeyGen Jake footage -> richer viseme + motion bank; (b) LatentSync seams (overlap chunks
 by 8 frames + crossfade); (c) per-shot SyncNet gate: re-render a shot with another seed if LSE-C < 5.5;
 (d) Colab/Kaggle GPU notebook to fine-tune LatentSync on Jake (needs Bekir to press Run).
+
+## 6. Animation without lip-sync (built Dec 8: "figure out animation", "beat any other video producer")
+Same method as the mouth: take the paid tool as the benchmark, build free, judge both with standard metrics.
+
+| Tool | What | Cost |
+|---|---|---|
+| `studio/ltx_i2v.py` | Free generative image-to-video: LTX-Video 2B 0.9.8 distilled (open weights), 8 steps at 512x896, then the official latent x2 upscaler + 4 refine steps -> 1024x1792, 49 frames @24. Real action (sips coffee, crowd moves). T5 encodes alone then is freed (fits 15 GB). | 0 cr, ~10 min CPU per 2 s clip |
+| `studio/polish.py` | Any clip -> Real-ESRGAN animevideov3 x4 (own 30-line net + official weights), area-down to 1080x1920, optional 30 fps interpolation, optional detail transfer from the source still (`--ref`). | 0 cr, ~10-15 min per 49 frames at 1024 input |
+| `studio/animate.py` | Rig mode (no generative model): every face alive via LivePortrait + HeyGen motion bank, Depth-Anything 3D camera (push/pan/walk/rumble), breathing, light flicker/twinkle/steam/Zs. Use when a shot only needs life, not action. | 0 cr, ~2 min per face (cached) |
+| `studio/vjudge.py` | Judge: pyiqa MUSIQ + TOPIQ-NR (look), optical-flow own-motion + alive% (action), warp error (flicker/morphing). | free |
+| `studio/vstudio/montage.py` | Voice-less reels: beat-cut clips, typed caption top, music, loop back to shot 1. | free |
+
+Scoreboard (subway shot, Dec 8, all judged at 1080x1920):
+| Clip | MUSIQ | TOPIQ | own motion | alive% | warp err (lower better) | credits |
+|---|---|---|---|---|---|---|
+| Veo 3.1 Lite raw (what a paid producer hands you) | 72.4 | 0.465 | 1.23 | 64 | 2.17 | 727 |
+| Veo 3.1 Lite + our polish @24 | 75.8 | 0.571 | 1.25 | 65 | 2.32 | 727 |
+| Our rig (animate.py, faces + depth camera) | 73.0 | 0.476 | 0.46 | 44 | 1.81 | 0 |
+| **Ours: LTX free + refine + polish @24** | **75.4** | **0.571** | **1.29** | **72** | **1.90** | **0** |
+Rules learned: 24 fps end to end for these reels (30-fps interpolation cost -1.5 MUSIQ); no grain/vignette (grain -6 MUSIQ);
+SR must run on the full 1024 frames (pre-shrinking to 540 lost 0.09 TOPIQ); LivePortrait faces are soft (-0.06 TOPIQ), so the rig
+is for life, LTX for action.

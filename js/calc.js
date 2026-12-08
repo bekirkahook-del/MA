@@ -49,6 +49,11 @@
       return { newsh: fix(newsh, 1) + "M", eps0: usd(e0), eps1: usd(e1), chg: pct(e1 / e0 - 1, 1),
         be: usd(Math.max(0, (e0 * sh - base) / t), 0) + "M" };
     },
+    walk: function (v) {
+      var sg = function (x) { return (x > 0 ? "+" : "") + usd(x, 1); };
+      var pti = v.rev - v.cexp - v.dep, ni = pti * (1 - v.tax / 100), cash = ni + v.dep;
+      return { pti: sg(pti), ni: sg(ni), cash: sg(cash), ppe: sg(-v.dep), assets: sg(cash - v.dep), eq: sg(ni) };
+    },
     ebitda: function (v) {
       var ebit = v.ni + v.int + v.tax, e = ebit + v.da;
       return { ebit: usd(ebit, 0) + "M", ebitda: usd(e, 0) + "M", margin: v.rev > 0 ? pct(e / v.rev) : "–" };

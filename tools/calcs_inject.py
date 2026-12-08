@@ -106,6 +106,14 @@ def ad_out(v):
             "be": usd(max(0, (e0 * sh - base) / t), 0) + "M"}
 
 
+
+def walk_out(v):
+    sg = lambda x: ("+" if x > 0 else "") + (usd(x, 1) if x >= 0 else "−" + usd(-x, 1))
+    pti = v["rev"] - v["cexp"] - v["dep"]
+    ni = pti * (1 - v["tax"] / 100)
+    cash = ni + v["dep"]
+    return {"pti": sg(pti), "ni": sg(ni), "cash": sg(cash), "ppe": sg(-v["dep"]), "assets": sg(cash - v["dep"]), "eq": sg(ni)}
+
 # slug: (title, calc type, [(name, label, default, step)], [(out key, label)], out fn, template or None)
 CALCS = {
     "irr-moic-cheat-sheet": ("IRR and MOIC calculator", "irr",
@@ -155,6 +163,11 @@ CALCS = {
          ("syn", "Pre-tax synergies ($M)", 0, 1)],
         [("newsh", "New shares issued"), ("eps0", "Buyer EPS before"), ("eps1", "Pro forma EPS"),
          ("chg", "Accretion / (dilution)"), ("be", "Synergies to break even")], ad_out, "accretion-dilution-template.xlsx"),
+    "accounting-interview-questions": ("3-statement walk calculator", "walk",
+        [("rev", "Change in revenue ($)", 0, 1), ("cexp", "Change in cash expenses ($)", 0, 1),
+         ("dep", "Change in depreciation ($)", 10, 1), ("tax", "Tax rate (%)", 40, 1)],
+        [("pti", "Pre-tax income"), ("ni", "Net income (IS)"), ("cash", "Cash (CFS)"), ("ppe", "PP&amp;E (BS)"),
+         ("assets", "Total assets"), ("eq", "Equity (retained earnings)")], walk_out, "three-statement-model.xlsx"),
 }
 # Download link only (no calculator), placed before the FAQ section.
 DOWNLOADS = {"pro-forma-balance-sheet": ("pro-forma-balance-sheet.xlsx", "the pro forma balance sheet template")}

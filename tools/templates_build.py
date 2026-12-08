@@ -331,8 +331,71 @@ def accretion():
     wb.save(OUT / "accretion-dilution-template.xlsx")
 
 
+def three_statement():
+    wb = Workbook()
+    rows = [
+        ("head", "Inputs", "Value"),
+        ("in", "Revenue growth per year", 0.08),        # B5
+        ("in", "COGS (% of revenue)", 0.60),            # B6
+        ("in", "SG&A (% of revenue)", 0.20),            # B7
+        ("in", "D&A (% of revenue)", 0.04),             # B8
+        ("in", "Capex (% of revenue)", 0.05),           # B9
+        ("in", "Interest rate (on opening debt)", 0.06),  # B10
+        ("in", "Tax rate", 0.25),                       # B11
+        ("in", "Accounts receivable (% of revenue)", 0.10),  # B12
+        ("in", "Inventory (% of revenue)", 0.12),       # B13
+        ("in", "Accounts payable (% of revenue)", 0.08),  # B14
+        ("in", "Debt repaid per year ($M)", 20),        # B15
+        ("in", "Dividends per year ($M)", 10),          # B16
+        None,
+        ("head", "Income statement ($M)", "Year 0", "Year 1", "Year 2", "Year 3"),  # 18
+    ]
+    C = "BCDE"
+    def line(kind, label, y0, f):
+        rows.append((kind, label, y0, *[f(C[i], C[i - 1]) for i in range(1, 4)]))
+    line("in", "Revenue", 1000, lambda c, p: f"={p}19*(1+$B$5)")          # 19
+    line("", "− COGS", "", lambda c, p: f"=-{c}19*$B$6")                  # 20
+    line("", "Gross profit", "", lambda c, p: f"={c}19+{c}20")            # 21
+    line("", "− SG&A", "", lambda c, p: f"=-{c}19*$B$7")                  # 22
+    line("", "− D&A", "", lambda c, p: f"=-{c}19*$B$8")                   # 23
+    line("", "EBIT", "", lambda c, p: f"={c}21+{c}22+{c}23")              # 24
+    line("", "− Interest", "", lambda c, p: f"=-{p}37*$B$10")             # 25
+    line("", "Pre-tax income", "", lambda c, p: f"={c}24+{c}25")          # 26
+    line("", "− Taxes", "", lambda c, p: f"=-{c}26*$B$11")                # 27
+    line("total", "Net income", "", lambda c, p: f"={c}26+{c}27")         # 28
+    rows += [None, ("head", "Balance sheet ($M)", "Year 0", "Year 1", "Year 2", "Year 3")]  # 30
+    line("in", "Cash (from cash flow statement)", 100, lambda c, p: f"={c}55")     # 31
+    line("in", "Accounts receivable", 100, lambda c, p: f"={c}19*$B$12")           # 32
+    line("in", "Inventory", 120, lambda c, p: f"={c}19*$B$13")                     # 33
+    line("in", "PP&E (+ capex − D&A)", 500, lambda c, p: f"={p}34-{c}49+{c}23")    # 34
+    line("total", "Total assets", "=SUM(B31:B34)", lambda c, p: f"=SUM({c}31:{c}34)")  # 35
+    line("in", "Accounts payable", 80, lambda c, p: f"={c}19*$B$14")               # 36
+    line("in", "Debt", 300, lambda c, p: f"={p}37-$B$15")                          # 37
+    line("", "Shareholders' equity (+ NI − dividends)", "=B35-B36-B37", lambda c, p: f"={p}38+{c}28-$B$16")  # 38
+    line("total", "Total liabilities + equity", "=SUM(B36:B38)", lambda c, p: f"=SUM({c}36:{c}38)")  # 39
+    line("total", "Check (should be 0)", "=B35-B39", lambda c, p: f"=ROUND({c}35-{c}39,6)")  # 40
+    rows += [None, ("head", "Cash flow statement ($M)", "", "Year 1", "Year 2", "Year 3")]  # 42
+    line("", "Net income", "", lambda c, p: f"={c}28")                     # 43
+    line("", "+ D&A (non-cash)", "", lambda c, p: f"=-{c}23")              # 44
+    line("", "− Increase in receivables", "", lambda c, p: f"={p}32-{c}32")  # 45
+    line("", "− Increase in inventory", "", lambda c, p: f"={p}33-{c}33")  # 46
+    line("", "+ Increase in payables", "", lambda c, p: f"={c}36-{p}36")   # 47
+    line("total", "Cash from operations", "", lambda c, p: f"=SUM({c}43:{c}47)")  # 48
+    line("", "Capex", "", lambda c, p: f"=-{c}19*$B$9")                    # 49
+    line("total", "Cash from investing", "", lambda c, p: f"={c}49")       # 50
+    line("", "Debt repaid", "", lambda c, p: "=-$B$15")                    # 51
+    line("", "Dividends", "", lambda c, p: "=-$B$16")                      # 52
+    line("total", "Cash from financing", "", lambda c, p: f"={c}51+{c}52")  # 53
+    line("", "Net change in cash", "", lambda c, p: f"={c}48+{c}50+{c}53")  # 54
+    line("total", "Ending cash", "", lambda c, p: f"={p}31+{c}54")         # 55
+    ws = sheet(wb, "3-statement model", rows, widths=(40, 12, 12, 12, 12))
+    fmt(ws, [f"B{r}" for r in range(5, 15)], "0.0%")
+    fmt(ws, [f"{c}{r}" for c in C for r in range(19, 56) if r not in (30, 42)], "#,##0.0;(#,##0.0)")
+    wb.save(OUT / "three-statement-model.xlsx")
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for f in (terminal_value, irr_moic, wacc, buyback, pro_forma, dcf, lbo, accretion):
+    for f in (terminal_value, irr_moic, wacc, buyback, pro_forma, dcf, lbo, accretion, three_statement):
         f()
     print("templates built")

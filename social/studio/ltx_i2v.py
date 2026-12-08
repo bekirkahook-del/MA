@@ -35,11 +35,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('img'); ap.add_argument('out')
     ap.add_argument('--prompt', required=True)
-    ap.add_argument('--frames', type=int, default=49)
+    ap.add_argument('--frames', type=int, default=33)   # 1.4 s: the montage uses 1.3 s per shot (49 = 2 s for a hook shot)
     ap.add_argument('--w', type=int, default=512); ap.add_argument('--h', type=int, default=896)
     ap.add_argument('--seed', type=int, default=7)
     ap.add_argument('--refine', type=int, default=1, help='latent x2 upscaler + a few refine steps (official recipe)')
-    ap.add_argument('--strength', type=float, default=0.4)
+    ap.add_argument('--strength', type=float, default=0.3)   # 3 refine steps instead of 4
     a = ap.parse_args()
     torch.set_num_threads(os.cpu_count() or 4)
     t0 = time.time()

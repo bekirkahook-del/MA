@@ -1,11 +1,11 @@
 {
- "out": "out/recruiting-v1.mp4",
+ "out": "out/recruiting-v2.mp4",
  "fps": 24,
  "bpm": 92,
  "music": "../../2026-12-08/nyc/music.mp3",
  "music_start": 0.0,
  "type_s": 0.0,
- "caption": "finance major in recruiting season:\n2 AM emails. Worth it?",
+ "caption": "finance major at 2 AM,\nrecruiting season. Worth it?",
  "clips": [
   {
    "src": "ltx/01-emails-pol.mp4",

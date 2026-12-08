@@ -127,10 +127,13 @@ def nframes(p):
     return int(r.stdout.strip().split(',')[0])
 
 
-def _fix_frames(src, out, n):
-    """Force exactly n frames at 30 fps, 1080x1920 (pad by cloning the last frame, or cut)."""
+def _fix_frames(src, out, n, interp=False):
+    """Force exactly n frames at 30 fps, 1080x1920 (pad by cloning the last frame, or cut).
+    interp: build real in-between frames (motion-compensated) instead of repeating frames: 25 fps talking-head
+    renders otherwise stutter (every 5th frame shown twice)."""
+    rate = (f'minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1' if interp else f'fps={FPS}')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-an', '-vf',
-                    f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},'
+                    f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{rate},'
                     f'tpad=stop_mode=clone:stop_duration=2', '-frames:v', str(n), '-c:v', 'libx264',
                     '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', out], check=True)
 
@@ -222,7 +225,7 @@ def render_shot(job):
         raise ValueError(f'unknown shot type {typ}')
     got = nframes(tmp)
     if got != n or typ in ('clip', 'talk'):
-        _fix_frames(tmp, out, n)
+        _fix_frames(tmp, out, n, interp=(typ == 'talk'))
         os.remove(tmp)
     else:
         os.replace(tmp, out)

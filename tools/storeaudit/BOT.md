@@ -40,6 +40,15 @@ Runs Mon-Fri at 12:17pm ET as a scheduled task. Fully hands-off. Branch: `claude
    free write-up." Mark bumped.
 8. Commit `state/` + push. Append one line to `state/runs.log`: date, found, leads, sent, replies, paid.
 
+## Before/after screenshots (Bekir, Dec 8, 2026)
+- The moment a store accepts (free pick or paid): `node tools/storeaudit/shots.mjs <store> before` and
+  `node tools/storeaudit/audit.mjs` on it (save its score). Do this BEFORE sending the Fix Pack.
+- After: when they reply that they applied the fixes, or 7 days after delivery (whichever first), run
+  `shots.mjs <store> after` + re-audit. Log both scores in customers.json.
+- Email them a short "before vs after" with the issue count drop (real numbers only).
+- Shots stay private in `state/shots/`. Ask their permission before using any shot or their name as a
+  public example; record the yes/no in customers.json (`showcase_ok`).
+
 ## Template
 Subject: {Store}: {N} quick fixes I noticed
 

@@ -268,7 +268,13 @@ def bank_sequence(lib, n, seed=3):
         if not lo <= k + step <= hi:
             step = -step
         k += step
-    return out
+    # ease the turnarounds: a hard ping-pong reversal snaps the head; a 15-frame moving average slows into and
+    # out of each bounce (head decelerates, pauses, comes back) like a real person
+    o = np.array(out, float)
+    if len(o) > 15:
+        pad = np.concatenate([np.full(7, o[0]), o, np.full(7, o[-1])])
+        o = np.convolve(pad, np.ones(15) / 15, 'valid')
+    return list(np.clip(o, lo, hi))
 
 
 def cmd_render(a):

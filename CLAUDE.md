@@ -67,3 +67,7 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 
 ## Gap Finder (Dec 7, 2026)
 - `node tools/gaps/run.mjs` crawls competitor public pages (robots.txt obeyed, cached 14 days) and writes `tools/bots/state/gaps/GAPS.md`: missing topics, pages to deepen, feature/page-type gaps. `--offline` re-analyzes without network. Bot view: `node tools/bots/run.mjs gaps`. Facts only; never copy their text.
+
+## Calculators, templates, SEO tools (Dec 8, 2026)
+- In-guide calculators: `js/calc.js` + `python3 tools/calcs_inject.py` (also reruns toc.py). Excel models: `python3 tools/templates_build.py` -> `templates/*.xlsx`; hub page `python3 tools/excel_hub_build.py` -> `/tools/excel-templates/`.
+- After any guide change: `python3 tools/seo_boost.py` (add `--bump` after real content changes; syncs sitemap lastmod so the IndexNow ping fires) and `python3 tools/llms_build.py` (llms.txt + llms-full.txt).

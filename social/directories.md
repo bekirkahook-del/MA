@@ -68,6 +68,8 @@ Text: I'm a finance student at Ohio State. Banking interview prep is mostly long
 | Date | Site | Status | Free? |
 |---|---|---|---|
 | 2026-12-08 | Launching Next | Submitted (#196104), queue ~4 months. Skipped $99 fast-track. | Yes |
-| 2026-12-08 | BetaList, Product Hunt, AlternativeTo, SaaSHub, Indie Hackers, Fazier, Peerlist, MicroLaunch, SideProjectors, Uneed, Crunchbase, Trustpilot | **Not submitted.** Each needs a Google sign-in in Bekir's own browser; the Dec 8 cloud session had no link to his computer (Remote Control folder list empty). Fill sheet above is ready. | Yes (all free tiers) |
+| 2026-12-08 | BetaList | Draft made by Claude through BetaList's no-account agent API (claim link sent to Bekir in chat, expires Dec 15). **BetaList is now paid-only** (Lite/Standard/Premium, no free plan listed), so per the free-only rule: don't pay, let the draft expire. | No |
+| 2026-12-08 | Uneed | Form takes name + URL with no account, then asks to sign up to save. Blocked at sign-up. | Yes |
+| 2026-12-08 | Product Hunt, AlternativeTo, SaaSHub, Indie Hackers, Fazier, Peerlist, MicroLaunch, SideProjectors, Crunchbase, Trustpilot | **Not submitted.** Re-checked Dec 8 with a headless browser: all need sign-in (SaaSHub, AlternativeTo also show a bot check; MicroLaunch site down, Cloudflare 526). Each needs a Google sign-in in Bekir's own browser; the Dec 8 cloud session had no link to his computer (Remote Control folder list empty). Fill sheet above is ready. | Yes (all free tiers) |
 | 2026-12-08 | Instagram auto-DM (Meta app) | **Not set up.** Needs Bekir's Meta login. Function `ig-autodm.mjs` is on `staging`, ships 4am ET. Env vars IG_* not added yet. | Yes |
 | 2026-12-08 | Show HN | Draft above, not posted. | Yes |

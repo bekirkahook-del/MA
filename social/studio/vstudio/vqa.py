@@ -24,7 +24,7 @@ def check(p, expect_dur=None):
     res = {}
     ok = lambda name, cond, val: res.__setitem__(name, {'pass': bool(cond), 'value': val})
     ok('resolution 1080x1920', (v['width'], v['height']) == (1080, 1920), f"{v['width']}x{v['height']}")
-    ok('30 fps', abs(fps - 30) < 0.01, round(fps, 3))
+    ok('24 or 30 fps', min(abs(fps - 30), abs(fps - 24)) < 0.01, round(fps, 3))   # 24 = cinematic montage (no interpolation loss)
     ok('h264 + yuv420p', v['codec_name'] == 'h264' and v.get('pix_fmt') == 'yuv420p', f"{v['codec_name']}/{v.get('pix_fmt')}")
     ok('has audio (aac)', a is not None and a['codec_name'] == 'aac', a and a['codec_name'])
     ok('length 7-90 s', 7 <= dur <= 90, round(dur, 2))

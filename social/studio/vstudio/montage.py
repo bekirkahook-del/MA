@@ -30,20 +30,22 @@ def caption_layer(text, n_chars):
     """TikTok-style caption: white rounded box, black bold text, centred in the top safe zone"""
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    f = gfx.font(gfx.FONT_XB, 54)
-    words, lines, cur = text.split(), [], ''
-    for w_ in words:
-        t = (cur + ' ' + w_).strip()
-        if d.textlength(t, font=f) > W - 200:
-            lines.append(cur); cur = w_
-        else:
-            cur = t
-    lines.append(cur)
+    f = gfx.font(gfx.FONT_XB, 58)
+    lines = []
+    for para in text.split('\n'):          # a '\n' in the caption forces a line break
+        cur = ''
+        for w_ in para.split():
+            t = (cur + ' ' + w_).strip()
+            if d.textlength(t, font=f) > W - 200:
+                lines.append(cur); cur = w_
+            else:
+                cur = t
+        lines.append(cur)
     # type-on: show n_chars of the full text, but lay out with the final line breaks (no reflow jitter)
     shown, left = [], n_chars
     for ln in lines:
         shown.append(ln[:max(0, left)]); left -= len(ln) + 1
-    lh = 70
+    lh = 74
     boxw = max(d.textlength(ln, font=f) for ln in lines) + 70
     y0 = 250
     x0 = (W - boxw) / 2
@@ -90,7 +92,7 @@ def main(spec_path):
     for i in range(nf):
         tt = i / fps
         # the loop tail repeats shot 1, where the caption is still typing: keep it full there (no flash)
-        nch = len(text) if tt > type_s else int(len(text) * tt / type_s)
+        nch = len(text) if (type_s <= 0 or tt > type_s) else int(len(text) * tt / type_s)
         caption_layer(text, nch).save(os.path.join(capd, f'{i:05d}.png'))
     music = P(sp['music'])
     vf = f'[0:v][1:v]overlay=0:0:format=auto,format=yuv420p[v]'

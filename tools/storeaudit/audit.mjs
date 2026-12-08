@@ -62,8 +62,8 @@ async function audit(raw) {
   // public contact email (homepage + contact page), skip platform/vendor addresses
   const contact = await get(base + '/pages/contact');
   const pool = h + ' ' + (contact.ok ? contact.body : '');
-  const bad = /shopify|sentry|example|wixpress|domain\.com|email\.com|\.(png|jpg|webp|gif|svg)$/i;
-  r.email = [...new Set((pool.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || []).map(e => e.toLowerCase()))].filter(e => !bad.test(e))[0] || '';
+  const bad = /@\d+x|shopify|sentry|klaviyo|judge\.me|yotpo|privacy@|abuse@|noreply|no-reply|example|wixpress|domain\.com|email\.com|\.(png|jpg|webp|gif|svg)$/i;
+  r.email = [...new Set((pool.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || []).map(e => e.toLowerCase().replace(/^(u003e|u0022|x22|3e)+/, '')))].filter(e => !bad.test(e))[0] || '';
   r.issues = issues;
   r.score = issues.length; // more issues = better lead
   return r;

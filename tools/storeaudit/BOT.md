@@ -28,8 +28,8 @@ Runs Mon-Fri at 12:17pm ET as a scheduled task. Fully hands-off. Branch: `claude
    - Question -> answer it honestly and briefly.
 3. **Payments.** Stripe: list checkout sessions for the payment link (paid, last 14 days). For each paid
    session not in `customers.json` orders: take `customer_details.email` + custom field `store_url`.
-4. **Build Fix Pack** for each order/free pick: run `node audit.mjs` on their store, read their homepage and
-   products.json, write the pack (meta title <=60 chars, description <=155, alt text per image, 5 product
+4. **Build Fix Pack** for each order/free pick: run `node tools/storeaudit/fixpack.mjs <store>` (writes the facts +
+   checklist to out/), then write the pack from ONLY those facts (meta title <=60 chars, description <=155, alt text per image, 5 product
    description rewrites using only facts on their page, step list). Email it. Log in `customers.json`.
 5. **Find new stores.** Exa search for ~120 small storefronts, rotating niches daily
    (clothing boutique, streetwear, candles, jewelry, soap/skincare, pet, home decor, kids, fitness, Wix/Squarespace

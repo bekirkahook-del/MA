@@ -34,7 +34,7 @@ Runs Mon-Fri at 12:17pm ET as a scheduled task. Fully hands-off. Branch: `claude
 5. **Find new stores.** Exa search for ~120 small storefronts, rotating niches daily
    (clothing boutique, streetwear, candles, jewelry, soap/skincare, pet, home decor, kids, fitness, Wix/Squarespace
    local shops). Skip anything in `state/seen.txt`; append new URLs.
-6. **Audit** them: `node audit.mjs <file>`. Leads = score 3-98 with an email, not already in `sent.json`.
+6. **Audit** them: `node audit.mjs <file>`. Leads = `state/pending.json` first (then clear it), then score 3-98 with an email, not already in `sent.json`.
 7. **Send** up to 10 (minus bumps sent today) using the template below. Log to `state/sent.json`
    ({store,email,date,score,bumped:false}). Due bumps: one short line, "Just bumping this: happy to send the
    free write-up." Mark bumped.

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T05:43:41.063Z",
+ "generated": "2026-12-08T01:40:20.677Z",
  "thresholds": {
   "covered": 0.42,
   "partial": 0.26,
@@ -7,13 +7,13 @@
   "app": 0.45
  },
  "us": {
-  "pages": 1144,
-  "indexable": 298,
+  "pages": 1149,
+  "indexable": 303,
   "noindex": 846,
-  "sitemapUrls": 305,
+  "sitemapUrls": 310,
   "types": {
    "interview": 37,
-   "guide": 19,
+   "guide": 24,
    "school": 212,
    "template": 1,
    "career": 8,
@@ -21,28 +21,28 @@
    "salary": 1,
    "tool": 12
   },
-  "medianWords": 506,
+  "medianWords": 510,
   "features": {
    "faqSchema": 97,
    "articleSchema": 95,
    "breadcrumb": 99,
    "video": 0,
    "downloads": 3,
-   "toc": 0,
+   "toc": 90,
    "author": 0,
    "updated": 95,
-   "tables": 88,
+   "tables": 89,
    "emailCapture": 0,
    "calculator": 1,
    "deep": 1
   },
-  "medianAgeDays": 8
+  "medianAgeDays": 9
  },
  "sites": [
   {
    "id": "biws",
    "name": "Breaking Into Wall Street",
-   "crawled": "2026-12-07",
+   "crawled": "2026-12-08",
    "sitemapUrls": 285,
    "onScope": 284,
    "fetched": 214,
@@ -70,13 +70,13 @@
     "calculator": 0,
     "deep": 63
    },
-   "medianAgeDays": 720,
-   "coveredByUs": 19
+   "medianAgeDays": 721,
+   "coveredByUs": 22
   },
   {
    "id": "wsp",
    "name": "Wall Street Prep",
-   "crawled": "2026-12-07",
+   "crawled": "2026-12-08",
    "sitemapUrls": 1235,
    "onScope": 1234,
    "fetched": 220,
@@ -92,7 +92,7 @@
     "salary": 14,
     "template": 7
    },
-   "medianWords": 1581,
+   "medianWords": 1576,
    "features": {
     "faqSchema": 9,
     "articleSchema": 58,
@@ -107,16 +107,16 @@
     "calculator": 1,
     "deep": 52
    },
-   "medianAgeDays": 988,
-   "coveredByUs": 24
+   "medianAgeDays": 989,
+   "coveredByUs": 26
   },
   {
    "id": "cfi",
    "name": "Corporate Finance Institute",
-   "crawled": "2026-12-07",
+   "crawled": "2026-12-08",
    "sitemapUrls": 6610,
    "onScope": 6609,
-   "fetched": 220,
+   "fetched": 219,
    "types": {
     "guide": 5303,
     "template": 182,
@@ -134,32 +134,32 @@
    "medianWords": 1755,
    "features": {
     "faqSchema": 34,
-    "articleSchema": 15,
+    "articleSchema": 14,
     "breadcrumb": 100,
     "video": 5,
     "downloads": 2,
     "toc": 14,
-    "author": 55,
+    "author": 54,
     "updated": 100,
     "tables": 1,
     "emailCapture": 9,
     "calculator": 9,
     "deep": 58
    },
-   "medianAgeDays": 175,
-   "coveredByUs": 3
+   "medianAgeDays": 168,
+   "coveredByUs": 4
   },
   {
    "id": "wso",
    "name": "Wall Street Oasis",
-   "crawled": "2026-12-07",
-   "sitemapUrls": 31664,
-   "onScope": 31558,
+   "crawled": "2026-12-08",
+   "sitemapUrls": 31666,
+   "onScope": 31554,
    "fetched": 220,
    "types": {
     "salary": 2687,
-    "interview": 3642,
-    "guide": 16059,
+    "interview": 3644,
+    "guide": 16053,
     "career": 4472,
     "school": 2820,
     "glossary": 271,
@@ -171,7 +171,7 @@
     "video": 98,
     "course": 8
    },
-   "medianWords": 355,
+   "medianWords": 354,
    "features": {
     "faqSchema": 4,
     "articleSchema": 1,
@@ -186,13 +186,13 @@
     "calculator": 100,
     "deep": 8
    },
-   "medianAgeDays": 3984,
+   "medianAgeDays": 3985,
    "coveredByUs": 8
   },
   {
    "id": "mi",
    "name": "Mergers & Inquisitions",
-   "crawled": "2026-12-07",
+   "crawled": "2026-12-08",
    "sitemapUrls": 481,
    "onScope": 480,
    "fetched": 220,
@@ -221,13 +221,13 @@
     "calculator": 100,
     "deep": 97
    },
-   "medianAgeDays": 281,
+   "medianAgeDays": 282,
    "coveredByUs": 35
   },
   {
    "id": "macabacus",
    "name": "Macabacus",
-   "crawled": "2026-12-07",
+   "crawled": "2026-12-08",
    "sitemapUrls": 373,
    "onScope": 372,
    "fetched": 220,
@@ -256,13 +256,13 @@
     "calculator": 6,
     "deep": 15
    },
-   "medianAgeDays": 378,
-   "coveredByUs": 16
+   "medianAgeDays": 379,
+   "coveredByUs": 20
   },
   {
    "id": "rareliquid",
    "name": "Rareliquid",
-   "crawled": "2026-12-07",
+   "crawled": "2026-12-08",
    "sitemapUrls": 1544,
    "onScope": 1540,
    "fetched": 220,
@@ -292,13 +292,13 @@
     "calculator": 27,
     "deep": 14
    },
-   "medianAgeDays": 135,
-   "coveredByUs": 17
+   "medianAgeDays": 136,
+   "coveredByUs": 18
   },
   {
    "id": "sow",
    "name": "Street of Walls",
-   "crawled": "2026-12-07",
+   "crawled": "2026-12-08",
    "sitemapUrls": 20,
    "onScope": 17,
    "fetched": 10,
@@ -325,9 +325,9 @@
   }
  ],
  "coverage": {
-  "gap": 8173,
-  "covered": 949,
-  "partial": 1250,
+  "gap": 8041,
+  "covered": 1004,
+  "partial": 1326,
   "noindex-only": 12,
   "app-only": 54,
   "empty": 3
@@ -336,7 +336,7 @@
   {
    "kind": "build",
    "score": 35.23,
-   "what": "New guide page: \"Real Estate Financial Modeling Course\". 6 rival site(s) cover it (mi, wso, biws, wsp, cfi, macabacus), 12 pages, ~3477 words avg.",
+   "what": "New guide page: \"Real Estate Financial Modeling Course\". 6 rival site(s) cover it (mi, wso, biws, wsp, cfi, macabacus), 12 pages, ~3472 words avg.",
    "keywords": [
     "estate",
     "real",
@@ -351,82 +351,22 @@
   },
   {
    "kind": "deepen",
-   "score": 16.5,
-   "what": "Deepen https://mnaprep.com/guides/what-is-private-equity/: 1221 words vs up to 6123 at mi. Sections they have that you don't: \"Holistic training for each phase of the deal process\", \"Finance Passport © : 100+ Hours of Content for Private Equity and Investment Professionals\", \"Careers Beyond the MD/Partner Level: Senior Managing Partner, COO, CEO, and More\", \"Private Equity Careers Pros and Cons\".",
-   "examples": [
-    "https://mergersandinquisitions.com/real-estate-private-equity/",
-    "https://www.wallstreetprep.com/self-study-programs/private-equity-masterclass/"
-   ]
-  },
-  {
-   "kind": "feature",
-   "score": 5.08,
-   "what": "Author byline: 0% of your pages vs 61% avg at rivals (leaders: biws, wsp, cfi, wso, mi, macabacus, rareliquid)."
-  },
-  {
-   "kind": "build",
-   "score": 32.6,
-   "what": "New guide page: \"Pro Forma Balance Sheet\". 6 rival site(s) cover it (macabacus, biws, wsp, cfi, mi, rareliquid), 8 pages, ~1764 words avg.",
-   "keywords": [
-    "forma",
-    "pro",
-    "balance",
-    "sheet",
-    "model"
-   ],
-   "examples": [
-    "https://macabacus.com/lbo-model/pro-forma-balance-sheet",
-    "https://breakingintowallstreet.com/kb/accounting/balance-sheet/"
-   ]
-  },
-  {
-   "kind": "deepen",
-   "score": 15.86,
-   "what": "Deepen https://mnaprep.com/guides/corporate-banking-vs-investment-banking/: 321 words vs up to 3812 at biws. Sections they have that you don't: \"1 Your answer to the “Tell me about yourself” or “Walk me through your resume/CV” or “Why are you here?” question.\", \"2 Your ability to answer technical questions competently and prove that you can do the work.\", \"The BIWS Interactive Learning Portal is Your Roadmap to Fast Understanding and Quick Answers from Our Expert Support Tea\", \"A Global Bench of Experienced Faculty. 75+ Highly Specialized Investment Banking Practitioners\".",
+   "score": 15.24,
+   "what": "Deepen https://mnaprep.com/guides/corporate-banking-vs-investment-banking/: 821 words vs up to 3812 at biws. Sections they have that you don't: \"The BIWS Interactive Learning Portal is Your Roadmap to Fast Understanding and Quick Answers from Our Expert Support Tea\", \"A Global Bench of Experienced Faculty. 75+ Highly Specialized Investment Banking Practitioners\", \"The Only Firm With a Dedicated Middle Market Practice\", \"Topics We Teach\".",
    "examples": [
     "https://breakingintowallstreet.com/investment-banking-interview-guide/",
     "https://mergersandinquisitions.com/corporate-banking/"
    ]
   },
   {
-   "kind": "format",
-   "score": 8,
-   "what": "interview pages: you have 37, wso has 3642. Also ahead: wso, cfi."
-  },
-  {
-   "kind": "build",
-   "score": 30.93,
-   "what": "New guide page: \"IPO Model Template: Prepare for Your Initial Public Offering\". 6 rival site(s) cover it (macabacus, biws, wsp, cfi, mi, rareliquid), 7 pages, ~213 words avg.",
-   "keywords": [
-    "ipo",
-    "initial",
-    "public",
-    "offer",
-    "process"
-   ],
-   "examples": [
-    "https://macabacus.com/excel/templates/ipo-model",
-    "https://breakingintowallstreet.com/kb/debt-equity/ipo-valuation-model/"
-   ]
-  },
-  {
-   "kind": "deepen",
-   "score": 13.5,
-   "what": "Deepen https://mnaprep.com/tools/lbo-template/: 467 words vs up to 10579 at wsp. Sections they have that you don't: \"LBO Valuation, Step 2: Calculate the Required Investor Equity\", \"Footnotes, Fine Print, and Limitations\", \"Step 2. Sources and Uses of Funds Table\", \"Step 4. Closing Balance Sheet (B/S)\".",
-   "examples": [
-    "https://www.wallstreetprep.com/knowledge/leveraged-buyout-lbo-modeling-1-hour-practice-test/",
-    "https://macabacus.com/excel/templates/merger-model"
-   ]
-  },
-  {
    "kind": "feature",
-   "score": 3.58,
-   "what": "Downloadable files: 3% of your pages vs 46% avg at rivals (leaders: biws, wsp, wso, mi, macabacus)."
+   "score": 5,
+   "what": "Author byline: 0% of your pages vs 60% avg at rivals (leaders: biws, wsp, cfi, wso, mi, macabacus, rareliquid)."
   },
   {
    "kind": "build",
-   "score": 30.39,
-   "what": "New guide page: \"Learn Fixed Income\". 4 rival site(s) cover it (cfi, wsp, wso, mi), 39 pages, ~4496 words avg.",
+   "score": 30.34,
+   "what": "New guide page: \"Learn Fixed Income\". 4 rival site(s) cover it (cfi, wsp, wso, mi), 39 pages, ~4479 words avg.",
    "keywords": [
     "fix",
     "income",
@@ -440,22 +380,38 @@
    ]
   },
   {
+   "kind": "surface",
+   "score": 20.07,
+   "what": "\"How to Calculate Terminal Value in a DCF\" is taught in the app but has no public page. 4 rival site(s) rank a guide page for it.",
+   "keywords": [
+    "terminal",
+    "value",
+    "dcf",
+    "calculate",
+    "method"
+   ],
+   "examples": [
+    "https://breakingintowallstreet.com/how-to-calculate-terminal-value/",
+    "https://macabacus.com/valuation/dcf-terminal-value"
+   ]
+  },
+  {
    "kind": "deepen",
    "score": 13.5,
-   "what": "Deepen https://mnaprep.com/guides/wacc-explained/: 443 words vs up to 5344 at wsp. Sections they have that you don't: \"Marginal vs. Effective Tax Rate: What is the Difference?\", \"Industry Beta Approach\", \"Private vs. Public Companies: What is the Difference?\", \"2. Industry Comps Set Analysis\".",
+   "what": "Deepen https://mnaprep.com/tools/lbo-template/: 467 words vs up to 10579 at wsp. Sections they have that you don't: \"LBO Valuation, Step 2: Calculate the Required Investor Equity\", \"Footnotes, Fine Print, and Limitations\", \"Step 2. Sources and Uses of Funds Table\", \"Step 4. Closing Balance Sheet (B/S)\".",
    "examples": [
-    "https://www.wallstreetprep.com/knowledge/wacc/",
-    "https://mergersandinquisitions.com/wacc-formula/"
+    "https://www.wallstreetprep.com/knowledge/leveraged-buyout-lbo-modeling-1-hour-practice-test/",
+    "https://macabacus.com/excel/templates/merger-model"
    ]
   },
   {
    "kind": "format",
    "score": 8,
-   "what": "career pages: you have 8, wso has 4472. Also ahead: wso, cfi, mi, rareliquid, wsp."
+   "what": "interview pages: you have 37, wso has 3644. Also ahead: wso, cfi."
   },
   {
    "kind": "build",
-   "score": 29.86,
+   "score": 29.7,
    "what": "New guide page: \"Prepaid Lease\". 5 rival site(s) cover it (mi, macabacus, wsp, cfi, rareliquid), 12 pages, ~1630 words avg.",
    "keywords": [
     "lease",
@@ -471,112 +427,22 @@
   },
   {
    "kind": "deepen",
-   "score": 13.5,
-   "what": "Deepen https://mnaprep.com/guides/what-is-a-hedge-fund/: 438 words vs up to 5608 at mi. Sections they have that you don't: \"What are the Largest 100 Hedge Funds Ranked by AUM?\", \"Hedge Fund Career Pros and Cons\", \"A Day in the Life: What Does a Hedge Fund Analyst Do?\", \"Hedge Fund Analyst Hours and Lifestyle\".",
+   "score": 12.59,
+   "what": "Deepen https://mnaprep.com/guides/what-is-private-equity/: 1636 words vs up to 4510 at wsp. Sections they have that you don't: \"Careers Beyond the MD/Partner Level: Senior Managing Partner, COO, CEO, and More\", \"Private Equity Careers Pros and Cons\", \"Salaries, Bonuses, Hours, and Work/Life Balance\", \"Regional Variations in Private Equity Recruitment\".",
    "examples": [
-    "https://mergersandinquisitions.com/how-to-get-a-job-at-a-hedge-fund/",
-    "https://www.wallstreetprep.com/knowledge/top-hedge-funds/"
+    "https://www.wallstreetprep.com/self-study-programs/private-equity-masterclass/",
+    "https://breakingintowallstreet.com/private-equity-modeling/"
    ]
   },
   {
    "kind": "feature",
-   "score": 3.17,
-   "what": "Email capture: 0% of your pages vs 38% avg at rivals (leaders: wso, mi, rareliquid)."
-  },
-  {
-   "kind": "build",
-   "score": 29.49,
-   "what": "New guide page: \"Capital Allocation\". 5 rival site(s) cover it (macabacus, biws, rareliquid, cfi, wsp), 11 pages, ~1321 words avg.",
-   "keywords": [
-    "allocate",
-    "purchase",
-    "price",
-    "capital",
-    "lbo"
-   ],
-   "examples": [
-    "https://macabacus.com/lbo-model/purchase-price-allocation-steps",
-    "https://macabacus.com/merger-model/purchase-price-calculation"
-   ]
-  },
-  {
-   "kind": "deepen",
-   "score": 12.58,
-   "what": "Deepen https://mnaprep.com/guides/private-equity-vs-hedge-fund/: 438 words vs up to 4103 at biws. Sections they have that you don't: \"1 Conceptual Mastery of Private Equity Concepts and Fund Economics\", \"2 Excel Practice with Cash-Flow Modeling, Carry Waterfalls, and Valuations for Firms, Funds, and Companies\", \"3 Investment Recommendation Examples and a Deep Understanding of the Process\", \"Lifestyle, Hours, and Promotions\".",
-   "examples": [
-    "https://breakingintowallstreet.com/private-equity-funds-of-funds/",
-    "https://mergersandinquisitions.com/private-equity-fund-of-funds/"
-   ]
-  },
-  {
-   "kind": "format",
-   "score": 8,
-   "what": "salary pages: you have 1, wso has 2687. Also ahead: wso, cfi, wsp, rareliquid, mi, macabacus."
-  },
-  {
-   "kind": "build",
-   "score": 29.29,
-   "what": "New guide page: \"Working Capital\". 5 rival site(s) cover it (wsp, biws, macabacus, cfi, rareliquid), 8 pages, ~1951 words avg.",
-   "keywords": [
-    "work",
-    "capital",
-    "nwc",
-    "change",
-    "net"
-   ],
-   "examples": [
-    "https://www.wallstreetprep.com/knowledge/working-capital/",
-    "https://www.wallstreetprep.com/knowledge/change-in-net-working-capital-nwc/"
-   ]
-  },
-  {
-   "kind": "deepen",
-   "score": 12,
-   "what": "Deepen https://mnaprep.com/guides/lbo-interview-questions/: 976 words vs up to 7373 at wsp. Sections they have that you don't: \"Paper LBO Example: Real Case Study\", \"Paper LBO, Step 1 – Determine the End Goal\", \"Step 3. Financial Forecast and Debt Schedule\", \"1. Input Transaction and Operating Assumptions\".",
-   "examples": [
-    "https://www.wallstreetprep.com/knowledge/lbo-modeling-test-example-solutions/",
-    "https://mergersandinquisitions.com/lbo-modeling-test/"
-   ]
-  },
-  {
-   "kind": "feature",
-   "score": 3.08,
-   "what": "Table of contents: 0% of your pages vs 37% avg at rivals (leaders: biws, wsp, mi)."
-  },
-  {
-   "kind": "build",
-   "score": 29.17,
-   "what": "New guide page: \"Dividend Discount Model (DDM)\". 5 rival site(s) cover it (biws, rareliquid, wsp, cfi, mi), 5 pages, ~3173 words avg.",
-   "keywords": [
-    "dividend",
-    "discount",
-    "model",
-    "shawbrook",
-    "ddm"
-   ],
-   "examples": [
-    "https://breakingintowallstreet.com/kb/bank-modeling/dividend-discount-model-example-banks/",
-    "https://rareliquid.com/glossary/dividend-discount-model-ddm"
-   ]
-  },
-  {
-   "kind": "deepen",
-   "score": 11.56,
-   "what": "Deepen https://mnaprep.com/guides/private-equity-vs-investment-banking/: 428 words vs up to 2877 at mi. Sections they have that you don't: \"Why the two sides play by different rules\", \"The leverage trick that turns 10% into 15%\", \"Frenemies on the same deal: does the wall between PE and credit ever come down?\", \"The diligence is similar; the focus is not\".",
-   "examples": [
-    "https://mergersandinquisitions.com/investment-banking-vs-private-equity/",
-    "https://mergersandinquisitions.com/private-equity-vs-venture-capital/"
-   ]
-  },
-  {
-   "kind": "format",
-   "score": 8,
-   "what": "school pages: you have 212, wso has 2820. Also ahead: wso."
+   "score": 3.58,
+   "what": "Downloadable files: 3% of your pages vs 46% avg at rivals (leaders: biws, wsp, wso, mi, macabacus)."
   },
   {
    "kind": "build",
    "score": 27.12,
-   "what": "New guide page: \"Project Finance Topics Knowledge Base\". 4 rival site(s) cover it (mi, biws, wsp, cfi), 12 pages, ~2889 words avg.",
+   "what": "New guide page: \"Project Finance Topics Knowledge Base\". 4 rival site(s) cover it (mi, biws, wsp, cfi), 12 pages, ~2882 words avg.",
    "keywords": [
     "project",
     "knowledge",
@@ -591,81 +457,22 @@
   },
   {
    "kind": "deepen",
-   "score": 11.16,
-   "what": "Deepen https://mnaprep.com/guides/investment-banking-exit-opportunities/: 487 words vs up to 3819 at mi. Sections they have that you don't: \"Weren’t You in Banking for Life? How Did It Come to This?\", \"First Off: Don’t Believe It’s “Impossible”\", \"Step 1: Figure Out What You Want to Do\", \"Step 2: Position Yourself in the Right Group\".",
+   "score": 12.5,
+   "what": "Deepen https://mnaprep.com/guides/what-is-a-hedge-fund/: 1054 words vs up to 5608 at mi. Sections they have that you don't: \"Hedge Fund Career Pros and Cons\", \"How to Succeed and Get Promoted\", \"Preparing for the Internship\", \"Hedge Fund Internships: Pros and Cons\".",
    "examples": [
-    "https://mergersandinquisitions.com/ma-investment-banking/",
-    "https://mergersandinquisitions.com/investment-banking-associate-exit-opportunities/"
-   ]
-  },
-  {
-   "kind": "feature",
-   "score": 3.08,
-   "what": "Pages over 1,500 words: 1% of your pages vs 38% avg at rivals (leaders: biws, wsp, cfi, mi)."
-  },
-  {
-   "kind": "build",
-   "score": 25.71,
-   "what": "New guide page: \"Financial Modeling Guide\". 4 rival site(s) cover it (biws, wsp, cfi, mi), 7 pages, ~4120 words avg.",
-   "keywords": [
-    "model",
-    "financial",
-    "excel",
-    "cyberpunk",
-    "witcher"
-   ],
-   "examples": [
-    "https://breakingintowallstreet.com/kb/finance/how-to-learn-financial-modeling/",
-    "https://www.wallstreetprep.com/knowledge/financial-modeling/"
-   ]
-  },
-  {
-   "kind": "deepen",
-   "score": 10.79,
-   "what": "Deepen https://mnaprep.com/guides/what-is-ebitda/: 422 words vs up to 3454 at wsp. Sections they have that you don't: \"The Standard “Year 1 to Year 2” EBITDA Bridge\", \"The Limitations of the EBITDA Bridge\", \"How to Get from EBITDA to FCF\", \"Operating Lease Details\".",
-   "examples": [
-    "https://www.wallstreetprep.com/knowledge/ebitda/",
-    "https://www.wallstreetprep.com/knowledge/ntm-ebitda/"
+    "https://mergersandinquisitions.com/how-to-get-a-job-at-a-hedge-fund/",
+    "https://www.wallstreetprep.com/knowledge/top-hedge-funds/"
    ]
   },
   {
    "kind": "format",
    "score": 8,
-   "what": "firm pages: you have 0, wso has 1381. Also ahead: wso."
+   "what": "career pages: you have 8, wso has 4472. Also ahead: wso, cfi, mi, rareliquid, wsp."
   },
   {
    "kind": "build",
-   "score": 25.7,
-   "what": "New guide page: \"REIT Financial Modeling\". 4 rival site(s) cover it (biws, wsp, cfi, rareliquid), 9 pages, ~2052 words avg.",
-   "keywords": [
-    "reit",
-    "model",
-    "estate",
-    "nav",
-    "real"
-   ],
-   "examples": [
-    "https://breakingintowallstreet.com/reit-modeling/",
-    "https://breakingintowallstreet.com/kb/reit-modeling/how-to-calculate-discontinued-operations/"
-   ]
-  },
-  {
-   "kind": "deepen",
-   "score": 10.42,
-   "what": "Deepen https://mnaprep.com/links/: 131 words vs up to 4070 at wsp. Sections they have that you don't: \"How are the Three Financial Statements Linked?\", \"How to Answer, \"How are the Three Financial Statements Linked?\"\", \"How are the Income Statement and Cash Flow Statements Linked?\", \"How are the Cash Flow Statement and Balance Sheet Linked?\".",
-   "examples": [
-    "https://www.wallstreetprep.com/knowledge/how-are-the-financial-statements-linked/"
-   ]
-  },
-  {
-   "kind": "feature",
-   "score": 2.42,
-   "what": "Interactive inputs: 1% of your pages vs 30% avg at rivals (leaders: wso, mi, rareliquid)."
-  },
-  {
-   "kind": "build",
-   "score": 25.69,
-   "what": "New pricing page: \"LBO Buy-Side\". 5 rival site(s) cover it (cfi, wso, wsp, mi, rareliquid), 10 pages, ~1276 words avg.",
+   "score": 26.02,
+   "what": "New pricing page: \"LBO Buy-Side\". 5 rival site(s) cover it (cfi, wso, wsp, mi, rareliquid), 11 pages, ~1261 words avg.",
    "keywords": [
     "buy",
     "side",
@@ -680,17 +487,77 @@
   },
   {
    "kind": "deepen",
-   "score": 10,
-   "what": "Deepen https://mnaprep.com/guides/sales-and-trading-interview-questions/: 367 words vs up to 4959 at mi. Sections they have that you don't: \"Quantitative Ability\", \"Passion for the Financial Markets\", \"Sales & Trading Resume: Tips for the Bottom Section\", \"Case Studies? Programming Tests?\".",
+   "score": 12,
+   "what": "Deepen https://mnaprep.com/guides/pro-forma-balance-sheet/: 953 words vs up to 6391 at biws. Sections they have that you don't: \"Transcript: Bank & Financial Institution Modeling – Bank Balance Sheet to its Income Statement and Cash Flow Statement\", \"Balance Sheet Items in Each Section\", \"Revenue and Effective Gross Income\", \"Net Operating Income and Cash Flow\".",
    "examples": [
-    "https://mergersandinquisitions.com/sales-and-trading-interview-questions/",
-    "https://mergersandinquisitions.com/sales-trading-resumes/"
+    "https://breakingintowallstreet.com/kb/bank-modeling/bank-balance-sheet/",
+    "https://breakingintowallstreet.com/kb/real-estate-modeling/real-estate-pro-forma-model/"
+   ]
+  },
+  {
+   "kind": "feature",
+   "score": 3.17,
+   "what": "Email capture: 0% of your pages vs 38% avg at rivals (leaders: wso, mi, rareliquid)."
+  },
+  {
+   "kind": "build",
+   "score": 25.71,
+   "what": "New guide page: \"Financial Modeling Guide\". 4 rival site(s) cover it (biws, wsp, cfi, mi), 7 pages, ~4060 words avg.",
+   "keywords": [
+    "model",
+    "financial",
+    "excel",
+    "cyberpunk",
+    "witcher"
+   ],
+   "examples": [
+    "https://breakingintowallstreet.com/kb/finance/how-to-learn-financial-modeling/",
+    "https://www.wallstreetprep.com/knowledge/financial-modeling/"
+   ]
+  },
+  {
+   "kind": "deepen",
+   "score": 11.5,
+   "what": "Deepen https://mnaprep.com/guides/wacc-explained/: 989 words vs up to 5344 at wsp. Sections they have that you don't: \"Marginal vs. Effective Tax Rate: What is the Difference?\", \"Industry Beta Approach\", \"2. Industry Comps Set Analysis\", \"WACC Formula: Video Tutorial and Excel Templates\".",
+   "examples": [
+    "https://www.wallstreetprep.com/knowledge/wacc/",
+    "https://mergersandinquisitions.com/wacc-formula/"
    ]
   },
   {
    "kind": "format",
    "score": 8,
-   "what": "template pages: you have 1, cfi has 182. Also ahead: cfi, wso, macabacus, wsp, mi."
+   "what": "salary pages: you have 1, wso has 2687. Also ahead: wso, cfi, wsp, rareliquid, mi, macabacus."
+  },
+  {
+   "kind": "build",
+   "score": 25.69,
+   "what": "New guide page: \"REIT Financial Modeling\". 4 rival site(s) cover it (biws, wsp, cfi, rareliquid), 9 pages, ~2046 words avg.",
+   "keywords": [
+    "reit",
+    "model",
+    "estate",
+    "nav",
+    "real"
+   ],
+   "examples": [
+    "https://breakingintowallstreet.com/reit-modeling/",
+    "https://breakingintowallstreet.com/kb/reit-modeling/how-to-calculate-discontinued-operations/"
+   ]
+  },
+  {
+   "kind": "deepen",
+   "score": 11.06,
+   "what": "Deepen https://mnaprep.com/guides/private-equity-vs-investment-banking/: 830 words vs up to 2877 at mi. Sections they have that you don't: \"Why the two sides play by different rules\", \"The leverage trick that turns 10% into 15%\", \"Frenemies on the same deal: does the wall between PE and credit ever come down?\", \"The diligence is similar; the focus is not\".",
+   "examples": [
+    "https://mergersandinquisitions.com/investment-banking-vs-private-equity/",
+    "https://mergersandinquisitions.com/private-equity-vs-venture-capital/"
+   ]
+  },
+  {
+   "kind": "feature",
+   "score": 3.08,
+   "what": "Pages over 1,500 words: 1% of your pages vs 38% avg at rivals (leaders: biws, wsp, cfi, mi)."
   },
   {
    "kind": "build",
@@ -710,12 +577,46 @@
   },
   {
    "kind": "deepen",
-   "score": 9.94,
-   "what": "Deepen https://mnaprep.com/guides/free-cash-flow-explained/: 428 words vs up to 2780 at biws. Sections they have that you don't: \"The Big Idea Behind Valuation and DCF Analysis\", \"Case Study Description\", \"How to Calculate Unlevered Free Cash Flow: Putting Together the Full Projections\", \"The Cash Flow Statement Under U.S. GAAP vs. IFRS and the Direct Method\".",
+   "score": 11.01,
+   "what": "Deepen https://mnaprep.com/guides/private-equity-vs-hedge-fund/: 895 words vs up to 4103 at biws. Sections they have that you don't: \"1 Conceptual Mastery of Private Equity Concepts and Fund Economics\", \"3 Investment Recommendation Examples and a Deep Understanding of the Process\", \"Lifestyle, Hours, and Promotions\", \"Lifestyle and Culture\".",
    "examples": [
-    "https://breakingintowallstreet.com/kb/accounting/cash-flow-statement/",
-    "https://breakingintowallstreet.com/kb/financial-statement-analysis/free-cash-flow/"
+    "https://breakingintowallstreet.com/private-equity-funds-of-funds/",
+    "https://mergersandinquisitions.com/private-equity-fund-of-funds/"
    ]
+  },
+  {
+   "kind": "format",
+   "score": 8,
+   "what": "school pages: you have 212, wso has 2820. Also ahead: wso."
+  },
+  {
+   "kind": "build",
+   "score": 25.05,
+   "what": "New guide page: \"How to Break into Investment Banking as an Engineer – If You Enjoy the Punishment\". 4 rival site(s) cover it (mi, biws, wso, cfi), 7 pages, ~2618 words avg.",
+   "keywords": [
+    "engineer",
+    "jacob",
+    "company",
+    "resource",
+    "punishment"
+   ],
+   "examples": [
+    "https://mergersandinquisitions.com/getting-a-finance-job-from-engineering/",
+    "https://breakingintowallstreet.com/kb/interviews/engineering-to-investment-banking/"
+   ]
+  },
+  {
+   "kind": "deepen",
+   "score": 10.42,
+   "what": "Deepen https://mnaprep.com/links/: 131 words vs up to 4070 at wsp. Sections they have that you don't: \"How are the Three Financial Statements Linked?\", \"How to Answer, \"How are the Three Financial Statements Linked?\"\", \"How are the Income Statement and Cash Flow Statements Linked?\", \"How are the Cash Flow Statement and Balance Sheet Linked?\".",
+   "examples": [
+    "https://www.wallstreetprep.com/knowledge/how-are-the-financial-statements-linked/"
+   ]
+  },
+  {
+   "kind": "feature",
+   "score": 2.42,
+   "what": "Interactive inputs: 1% of your pages vs 30% avg at rivals (leaders: wso, mi, rareliquid)."
   },
   {
    "kind": "build",
@@ -735,37 +636,17 @@
   },
   {
    "kind": "deepen",
-   "score": 9.94,
-   "what": "Deepen https://mnaprep.com/guides/investment-banking-vs-sales-and-trading/: 393 words vs up to 3544 at mi. Sections they have that you don't: \"Sales and Trading Career Path: Roles and Responsibilities\", \"4. How the Career Paths Work\", \"6. Compensation and Exit Opportunities\".",
+   "score": 10.25,
+   "what": "Deepen https://mnaprep.com/guides/what-is-ebitda/: 855 words vs up to 3454 at wsp. Sections they have that you don't: \"The Limitations of the EBITDA Bridge\", \"The Final Word on EBITDA: Pros and Cons\", \"NTM vs. LTM EBITDA: What is the Difference?\", \"NTM vs. LTM EBITDA Multiple: What is the Difference?\".",
    "examples": [
-    "https://mergersandinquisitions.com/sales-and-trading-vs-investment-banking/",
-    "https://rareliquid.com/post/how-to-decide-between-investment-banking-equity-research-and-sales-trading-for-career-growth-a-finance-expert-s-guide"
+    "https://www.wallstreetprep.com/knowledge/ebitda/",
+    "https://www.wallstreetprep.com/knowledge/ntm-ebitda/"
    ]
   },
   {
-   "kind": "build",
-   "score": 24.57,
-   "what": "New guide page: \"How to Break into Investment Banking as an Engineer – If You Enjoy the Punishment\". 4 rival site(s) cover it (mi, biws, wso, cfi), 6 pages, ~2618 words avg.",
-   "keywords": [
-    "engineer",
-    "resource",
-    "punishment",
-    "enjoy",
-    "gett"
-   ],
-   "examples": [
-    "https://mergersandinquisitions.com/getting-a-finance-job-from-engineering/",
-    "https://breakingintowallstreet.com/kb/interviews/engineering-to-investment-banking/"
-   ]
-  },
-  {
-   "kind": "deepen",
-   "score": 9.88,
-   "what": "Deepen https://mnaprep.com/guides/enterprise-value-vs-equity-value/: 821 words vs up to 3927 at mi. Sections they have that you don't: \"Equity Value Example: Apple (NASDAQ: AAPL)\", \"Equity Value Calculator — Excel Template\", \"How to Break Into Value Investing\".",
-   "examples": [
-    "https://mergersandinquisitions.com/enterprise-value-vs-equity-value/",
-    "https://mergersandinquisitions.com/value-investing/"
-   ]
+   "kind": "format",
+   "score": 8,
+   "what": "firm pages: you have 0, wso has 1381. Also ahead: wso."
   },
   {
    "kind": "build",
@@ -785,11 +666,11 @@
   },
   {
    "kind": "deepen",
-   "score": 9.2,
-   "what": "Deepen https://mnaprep.com/guides/equity-research-interview-questions/: 293 words vs up to 3649 at mi. Sections they have that you don't: \"Watered-Down Stock Pitches\", \"Which Candidates Win These Internships?\", \"How to Prepare for the Internship\", \"The ER Associate Job: Right for You?\".",
+   "score": 10,
+   "what": "Deepen https://mnaprep.com/guides/sales-and-trading-interview-questions/: 367 words vs up to 4959 at mi. Sections they have that you don't: \"Quantitative Ability\", \"Passion for the Financial Markets\", \"Sales & Trading Resume: Tips for the Bottom Section\", \"Case Studies? Programming Tests?\".",
    "examples": [
-    "https://mergersandinquisitions.com/equity-research-recruiting/",
-    "https://mergersandinquisitions.com/equity-research-associate/"
+    "https://mergersandinquisitions.com/sales-and-trading-interview-questions/",
+    "https://mergersandinquisitions.com/sales-trading-resumes/"
    ]
   },
   {
@@ -810,12 +691,17 @@
   },
   {
    "kind": "deepen",
-   "score": 8.93,
-   "what": "Deepen https://mnaprep.com/guides/private-equity-interview-questions/: 1029 words vs up to 4973 at wsp. Sections they have that you don't: \"Private Equity: The Promised Land? Fact and Fiction…\", \"Are Any of These Reasons True?\".",
+   "score": 9.94,
+   "what": "Deepen https://mnaprep.com/guides/investment-banking-vs-sales-and-trading/: 393 words vs up to 3544 at mi. Sections they have that you don't: \"Sales and Trading Career Path: Roles and Responsibilities\", \"4. How the Career Paths Work\", \"6. Compensation and Exit Opportunities\".",
    "examples": [
-    "https://www.wallstreetprep.com/knowledge/25-private-equity-interview-questions-you-must-know/",
-    "https://mergersandinquisitions.com/private-equity-interviews/"
+    "https://mergersandinquisitions.com/sales-and-trading-vs-investment-banking/",
+    "https://rareliquid.com/post/how-to-decide-between-investment-banking-equity-research-and-sales-trading-for-career-growth-a-finance-expert-s-guide"
    ]
+  },
+  {
+   "kind": "format",
+   "score": 8,
+   "what": "template pages: you have 1, cfi has 182. Also ahead: cfi, wso, macabacus, wsp, mi."
   },
   {
    "kind": "build",
@@ -835,11 +721,11 @@
   },
   {
    "kind": "deepen",
-   "score": 8.91,
-   "what": "Deepen https://mnaprep.com/guides/valuation-multiples/: 443 words vs up to 2374 at biws. Sections they have that you don't: \"Theory Meets Reality: Why Valuation Multiples Do Not Always Mean Much in Real Life\", \"1. Operating Assumptions\", \"Unlevered Free Cash Flow\", \"Forward-Looking vs. Historical Multiples\".",
+   "score": 9.64,
+   "what": "Deepen https://mnaprep.com/guides/enterprise-value-vs-equity-value/: 1018 words vs up to 3927 at mi. Sections they have that you don't: \"Equity Value Example: Apple (NASDAQ: AAPL)\", \"Equity Value Calculator — Excel Template\", \"How to Break Into Value Investing\".",
    "examples": [
-    "https://breakingintowallstreet.com/kb/valuation/valuation-multiples/",
-    "https://macabacus.com/valuation/multiples"
+    "https://mergersandinquisitions.com/enterprise-value-vs-equity-value/",
+    "https://mergersandinquisitions.com/value-investing/"
    ]
   },
   {
@@ -860,11 +746,11 @@
   },
   {
    "kind": "deepen",
-   "score": 8.88,
-   "what": "Deepen https://mnaprep.com/guides/how-to-network-for-investment-banking/: 667 words vs up to 4169 at biws. Sections they have that you don't: \"Bonus Modules: Land Internships and Jobs with Email, LinkedIn, and More\", \"Plus Expert Support from Experienced Investment Banking Professionals\", \"$147 Is The Price… But What Could This Toolkit Be Worth To You?\".",
+   "score": 9.5,
+   "what": "Deepen https://mnaprep.com/guides/lbo-interview-questions/: 1473 words vs up to 7373 at wsp. Sections they have that you don't: \"Step 3. Financial Forecast and Debt Schedule\", \"1. Input Transaction and Operating Assumptions\", \"3. Financial Forecast\".",
    "examples": [
-    "https://breakingintowallstreet.com/networking-toolkit/",
-    "https://mergersandinquisitions.com/investment-banking-networking/"
+    "https://www.wallstreetprep.com/knowledge/lbo-modeling-test-example-solutions/",
+    "https://mergersandinquisitions.com/lbo-modeling-test/"
    ]
   },
   {
@@ -885,11 +771,11 @@
   },
   {
    "kind": "deepen",
-   "score": 8.88,
-   "what": "Deepen https://mnaprep.com/guides/investment-banking-career-path/: 525 words vs up to 3627 at mi. Sections they have that you don't: \"Investment Banker Positions: Junior to Senior Progression\", \"Senior Bankers (VPs and MDs)\", \"Why Would You Want to Become an MD?\", \"Careers Beyond the MD Level: Group Head, COO, CEO And More\".",
+   "score": 9.46,
+   "what": "Deepen https://mnaprep.com/guides/investment-banking-exit-opportunities/: 1053 words vs up to 3819 at mi. Sections they have that you don't: \"Weren’t You in Banking for Life? How Did It Come to This?\", \"First Off: Don’t Believe It’s “Impossible”\", \"Step 2: Position Yourself in the Right Group\", \"Step 7: Prepare for Associate/VP-Level Interviews\".",
    "examples": [
-    "https://mergersandinquisitions.com/investment-banking-career-path/",
-    "https://mergersandinquisitions.com/investment-banking-managing-director/"
+    "https://mergersandinquisitions.com/ma-investment-banking/",
+    "https://mergersandinquisitions.com/investment-banking-associate-exit-opportunities/"
    ]
   },
   {
@@ -910,11 +796,36 @@
   },
   {
    "kind": "deepen",
-   "score": 8.55,
-   "what": "Deepen https://mnaprep.com/guides/investment-banking-hours/: 387 words vs up to 2027 at mi. Sections they have that you don't: \"Possible Changes: Legal Challenges and Tragic Deaths\", \"Possible Changes: AI Tools and Workflow Automation\", \"1. Why Easy and Hard Weeks Matter\", \"1. Prioritize the Most Important Work\".",
+   "score": 9.2,
+   "what": "Deepen https://mnaprep.com/guides/equity-research-interview-questions/: 293 words vs up to 3649 at mi. Sections they have that you don't: \"Watered-Down Stock Pitches\", \"Which Candidates Win These Internships?\", \"How to Prepare for the Internship\", \"The ER Associate Job: Right for You?\".",
    "examples": [
-    "https://mergersandinquisitions.com/investment-banking-hours/",
-    "https://rareliquid.com/post/how-to-break-into-investment-banking-for-a-lucrative-finance-career-your-step-by-step-guide-copy"
+    "https://mergersandinquisitions.com/equity-research-recruiting/",
+    "https://mergersandinquisitions.com/equity-research-associate/"
+   ]
+  },
+  {
+   "kind": "build",
+   "score": 23.26,
+   "what": "New guide page: \"Learn Risk Management\". 3 rival site(s) cover it (cfi, macabacus, biws), 18 pages, ~2094 words avg.",
+   "keywords": [
+    "risk",
+    "management",
+    "map",
+    "sell",
+    "resource"
+   ],
+   "examples": [
+    "https://corporatefinanceinstitute.com/topic/risk-management/",
+    "https://macabacus.com/blog/financial-risk-modeling-management-strategies"
+   ]
+  },
+  {
+   "kind": "deepen",
+   "score": 8.93,
+   "what": "Deepen https://mnaprep.com/guides/private-equity-interview-questions/: 1029 words vs up to 4973 at wsp. Sections they have that you don't: \"Private Equity: The Promised Land? Fact and Fiction…\", \"Are Any of These Reasons True?\".",
+   "examples": [
+    "https://www.wallstreetprep.com/knowledge/25-private-equity-interview-questions-you-must-know/",
+    "https://mergersandinquisitions.com/private-equity-interviews/"
    ]
   },
   {
@@ -935,11 +846,11 @@
   },
   {
    "kind": "deepen",
-   "score": 8.5,
-   "what": "Deepen https://mnaprep.com/guides/how-to-pitch-a-stock-interview/: 647 words vs up to 5702 at biws. Sections they have that you don't: \"Stock Pitch Section 6: Risk Factors and Mitigating Factors\".",
+   "score": 8.88,
+   "what": "Deepen https://mnaprep.com/guides/how-to-network-for-investment-banking/: 667 words vs up to 4169 at biws. Sections they have that you don't: \"Bonus Modules: Land Internships and Jobs with Email, LinkedIn, and More\", \"Plus Expert Support from Experienced Investment Banking Professionals\", \"$147 Is The Price… But What Could This Toolkit Be Worth To You?\".",
    "examples": [
-    "https://breakingintowallstreet.com/kb/valuation/stock-pitch-example/",
-    "https://mergersandinquisitions.com/stock-pitch-guide/"
+    "https://breakingintowallstreet.com/networking-toolkit/",
+    "https://mergersandinquisitions.com/investment-banking-networking/"
    ]
   },
   {
@@ -960,16 +871,42 @@
   },
   {
    "kind": "deepen",
-   "score": 8,
-   "what": "Deepen https://mnaprep.com/guides/how-to-get-into-investment-banking/: 602 words vs up to 6827 at mi. Sections they have that you don't: \"There Are 4 Main Pathways For Getting into Investment Banking\", \"Getting into Investment Banking Around the World: Other Pathways and Other Regions\", \"Getting into Investment Banking: The Process and Timing for Each Pathway\".",
+   "score": 8.88,
+   "what": "Deepen https://mnaprep.com/guides/investment-banking-career-path/: 525 words vs up to 3627 at mi. Sections they have that you don't: \"Investment Banker Positions: Junior to Senior Progression\", \"Senior Bankers (VPs and MDs)\", \"Why Would You Want to Become an MD?\", \"Careers Beyond the MD Level: Group Head, COO, CEO And More\".",
    "examples": [
-    "https://mergersandinquisitions.com/how-to-get-into-investment-banking/"
+    "https://mergersandinquisitions.com/investment-banking-career-path/",
+    "https://mergersandinquisitions.com/investment-banking-managing-director/"
    ]
   },
   {
    "kind": "build",
-   "score": 23.07,
-   "what": "New guide page: \"Oil & Gas Financial Modeling\". 3 rival site(s) cover it (biws, mi, cfi), 12 pages, ~3975 words avg.",
+   "score": 23.06,
+   "what": "New guide page: \"Asset Management Salary and Lifestyle\". 4 rival site(s) cover it (wso, wsp, cfi, mi), 5 pages, ~1295 words avg.",
+   "keywords": [
+    "asset",
+    "management",
+    "lifestyle",
+    "salary",
+    "age"
+   ],
+   "examples": [
+    "https://www.wallstreetoasis.com/forum/asset-management/asset-management-salary-and-lifestyle",
+    "https://www.wallstreetprep.com/corporate/asset-management/"
+   ]
+  },
+  {
+   "kind": "deepen",
+   "score": 8.55,
+   "what": "Deepen https://mnaprep.com/guides/investment-banking-hours/: 387 words vs up to 2027 at mi. Sections they have that you don't: \"Possible Changes: Legal Challenges and Tragic Deaths\", \"Possible Changes: AI Tools and Workflow Automation\", \"1. Why Easy and Hard Weeks Matter\", \"1. Prioritize the Most Important Work\".",
+   "examples": [
+    "https://mergersandinquisitions.com/investment-banking-hours/",
+    "https://rareliquid.com/post/how-to-break-into-investment-banking-for-a-lucrative-finance-career-your-step-by-step-guide-copy"
+   ]
+  },
+  {
+   "kind": "build",
+   "score": 22.81,
+   "what": "New guide page: \"Oil & Gas Financial Modeling\". 3 rival site(s) cover it (biws, mi, cfi), 11 pages, ~3975 words avg.",
    "keywords": [
     "oil",
     "gas",
@@ -984,11 +921,85 @@
   },
   {
    "kind": "deepen",
-   "score": 7.99,
-   "what": "Deepen https://mnaprep.com/guides/investment-banking-resume/: 400 words vs up to 2791 at mi. Sections they have that you don't: \"Additional Resume Templates & Examples\", \"Responding To Objections\", \"Going Beyond Your Resume with Coaching and Internships\", \"Private Equity Resume Templates – from Investment Banking and Consulting\".",
+   "score": 8.5,
+   "what": "Deepen https://mnaprep.com/guides/how-to-pitch-a-stock-interview/: 647 words vs up to 5702 at biws. Sections they have that you don't: \"Stock Pitch Section 6: Risk Factors and Mitigating Factors\".",
    "examples": [
-    "https://mergersandinquisitions.com/private-equity-resume/",
-    "https://mergersandinquisitions.com/free-investment-banking-resume-template/"
+    "https://breakingintowallstreet.com/kb/valuation/stock-pitch-example/",
+    "https://mergersandinquisitions.com/stock-pitch-guide/"
+   ]
+  },
+  {
+   "kind": "build",
+   "score": 22.75,
+   "what": "New guide page: \"Coverage Ratio\". 4 rival site(s) cover it (biws, cfi, rareliquid, wsp), 5 pages, ~1384 words avg.",
+   "keywords": [
+    "coverage",
+    "service",
+    "ratio",
+    "debt",
+    "dscr"
+   ],
+   "examples": [
+    "https://breakingintowallstreet.com/kb/project-finance/debt-service-coverage-ratio/",
+    "https://corporatefinanceinstitute.com/resources/accounting/coverage-ratio-overview/"
+   ]
+  },
+  {
+   "kind": "deepen",
+   "score": 8.37,
+   "what": "Deepen https://mnaprep.com/guides/free-cash-flow-explained/: 886 words vs up to 2780 at biws. Sections they have that you don't: \"The Big Idea Behind Valuation and DCF Analysis\", \"Case Study Description\", \"The Cash Flow Statement Under U.S. GAAP vs. IFRS and the Direct Method\", \"Free Cash Flow Adjustments: Lease Asset Additions and “Effective CapEx”\".",
+   "examples": [
+    "https://breakingintowallstreet.com/kb/accounting/cash-flow-statement/",
+    "https://breakingintowallstreet.com/kb/valuation/levered-free-cash-flow/"
+   ]
+  },
+  {
+   "kind": "build",
+   "score": 22.56,
+   "what": "New guide page: \"Convertible Bond\". 4 rival site(s) cover it (rareliquid, wsp, cfi, mi), 5 pages, ~387 words avg.",
+   "keywords": [
+    "convertible",
+    "bond",
+    "glossary",
+    "lower",
+    "knowledge"
+   ],
+   "examples": [
+    "https://rareliquid.com/glossary/convertible-bond",
+    "https://www.wallstreetprep.com/knowledge/convertible-bonds/"
+   ]
+  },
+  {
+   "kind": "deepen",
+   "score": 8,
+   "what": "Deepen https://mnaprep.com/guides/corporate-finance-vs-investment-banking/: 648 words vs up to 6335 at wsp. Sections they have that you don't: \"Front Office vs. Back Office: What is the Difference?\", \"Sample Merger Process: Transaction Timeline\", \"Sales and Trading Division (S&T)\".",
+   "examples": [
+    "https://www.wallstreetprep.com/knowledge/investment-banking/",
+    "https://www.wallstreetprep.com/knowledge/investment-banking-industry/"
+   ]
+  },
+  {
+   "kind": "build",
+   "score": 22.31,
+   "what": "New template page: \"resource valuate pitchbook company template\". 3 rival site(s) cover it (cfi, wso, wsp), 13 pages.",
+   "keywords": [
+    "pitchbook",
+    "template",
+    "valuate",
+    "analysi",
+    "company"
+   ],
+   "examples": [
+    "https://corporatefinanceinstitute.com/resources/valuation/pitchbook-company-overview-template/",
+    "https://corporatefinanceinstitute.com/resources/valuation/pitchbook-key-industry-trends-template/"
+   ]
+  },
+  {
+   "kind": "deepen",
+   "score": 8,
+   "what": "Deepen https://mnaprep.com/guides/how-to-get-into-investment-banking/: 602 words vs up to 6827 at mi. Sections they have that you don't: \"There Are 4 Main Pathways For Getting into Investment Banking\", \"Getting into Investment Banking Around the World: Other Pathways and Other Regions\", \"Getting into Investment Banking: The Process and Timing for Each Pathway\".",
+   "examples": [
+    "https://mergersandinquisitions.com/how-to-get-into-investment-banking/"
    ]
   }
  ],
@@ -1014,8 +1025,8 @@
    "pages": 12,
    "status": "missing",
    "score": 35.23,
-   "avgWords": 3477,
-   "nearest": "https://mnaprep.com/guides/merger-model-accretion-dilution/",
+   "avgWords": 3472,
+   "nearest": "https://mnaprep.com/guides/dividend-discount-model/",
    "examples": [
     {
      "site": "mi",
@@ -1044,106 +1055,6 @@
    ]
   },
   {
-   "label": "Pro Forma Balance Sheet",
-   "keywords": [
-    "forma",
-    "pro",
-    "balance",
-    "sheet",
-    "model"
-   ],
-   "type": "guide",
-   "sites": [
-    "macabacus",
-    "biws",
-    "wsp",
-    "cfi",
-    "mi",
-    "rareliquid"
-   ],
-   "pages": 8,
-   "status": "missing",
-   "score": 32.6,
-   "avgWords": 1764,
-   "nearest": "https://mnaprep.com/cheat-sheet/",
-   "examples": [
-    {
-     "site": "macabacus",
-     "url": "https://macabacus.com/lbo-model/pro-forma-balance-sheet",
-     "title": "Pro Forma Balance Sheet - Example, Template, Model | Macabacus",
-     "words": 316
-    },
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/accounting/balance-sheet/",
-     "title": "The Balance Sheet in Financial Model and Interviews",
-     "words": 2255
-    },
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/pro-forma-financial-statements/",
-     "title": "Pro Forma Financial Statements | Wall Street Prep",
-     "words": 1576
-    },
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/real-estate-modeling/real-estate-pro-forma-model/",
-     "title": "Real Estate Pro-Forma: Calculations, Examples, and Scenarios (Video)",
-     "words": 2746
-    }
-   ]
-  },
-  {
-   "label": "IPO Model Template: Prepare for Your Initial Public Offering",
-   "keywords": [
-    "ipo",
-    "initial",
-    "public",
-    "offer",
-    "process"
-   ],
-   "type": "guide",
-   "sites": [
-    "macabacus",
-    "biws",
-    "wsp",
-    "cfi",
-    "mi",
-    "rareliquid"
-   ],
-   "pages": 7,
-   "status": "missing",
-   "score": 30.93,
-   "avgWords": 213,
-   "nearest": "https://mnaprep.com/guides/what-is-private-equity/",
-   "examples": [
-    {
-     "site": "macabacus",
-     "url": "https://macabacus.com/excel/templates/ipo-model",
-     "title": "IPO Model: Free Excel Template | Macabacus",
-     "words": 213
-    },
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/debt-equity/ipo-valuation-model/",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/ipo-initial-public-offering/",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/valuation/ipo-initial-public-offering/",
-     "title": "",
-     "words": null
-    }
-   ]
-  },
-  {
    "label": "Learn Fixed Income",
    "keywords": [
     "fix",
@@ -1161,8 +1072,8 @@
    ],
    "pages": 39,
    "status": "missing",
-   "score": 30.39,
-   "avgWords": 4496,
+   "score": 30.34,
+   "avgWords": 4479,
    "nearest": "https://mnaprep.com/guides/ohio-university-investment-banking/",
    "examples": [
     {
@@ -1175,7 +1086,7 @@
      "site": "wsp",
      "url": "https://www.wallstreetprep.com/self-study-programs/fixed-income-markets-certification-program/",
      "title": "Fixed Income Markets Certification (FIMC) Program",
-     "words": 6874
+     "words": 6839
     },
     {
      "site": "wso",
@@ -1210,7 +1121,7 @@
    ],
    "pages": 12,
    "status": "missing",
-   "score": 29.86,
+   "score": 29.7,
    "avgWords": 1630,
    "nearest": "https://mnaprep.com/guides/accounting-interview-questions/",
    "examples": [
@@ -1241,153 +1152,6 @@
    ]
   },
   {
-   "label": "Capital Allocation",
-   "keywords": [
-    "allocate",
-    "purchase",
-    "price",
-    "capital",
-    "lbo"
-   ],
-   "type": "guide",
-   "sites": [
-    "macabacus",
-    "biws",
-    "rareliquid",
-    "cfi",
-    "wsp"
-   ],
-   "pages": 11,
-   "status": "missing",
-   "score": 29.49,
-   "avgWords": 1321,
-   "nearest": "https://mnaprep.com/tools/lbo-template/",
-   "examples": [
-    {
-     "site": "macabacus",
-     "url": "https://macabacus.com/lbo-model/purchase-price-allocation-steps",
-     "title": "Purchase Price Allocation - Examples, Templates | Macabacus",
-     "words": 341
-    },
-    {
-     "site": "macabacus",
-     "url": "https://macabacus.com/merger-model/purchase-price-calculation",
-     "title": "M&A Purchase Price Calculator & ESO Valuation | Tips | Macabacus",
-     "words": 316
-    },
-    {
-     "site": "macabacus",
-     "url": "https://macabacus.com/merger-model/purchase-price-allocation",
-     "title": "M&A Purchase Price Allocation - Examples, Templates | Macabacus",
-     "words": 258
-    },
-    {
-     "site": "macabacus",
-     "url": "https://macabacus.com/accounting/purchase-price-allocation1",
-     "title": "M&A Purchase Price Allocation Guide & Methods | Macabacus",
-     "words": 1721
-    }
-   ]
-  },
-  {
-   "label": "Working Capital",
-   "keywords": [
-    "work",
-    "capital",
-    "nwc",
-    "change",
-    "net"
-   ],
-   "type": "guide",
-   "sites": [
-    "wsp",
-    "biws",
-    "macabacus",
-    "cfi",
-    "rareliquid"
-   ],
-   "pages": 8,
-   "status": "missing",
-   "score": 29.29,
-   "avgWords": 1951,
-   "nearest": "https://mnaprep.com/guides/what-is-private-equity/",
-   "examples": [
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/working-capital/",
-     "title": "Working Capital | Formula + Calculator",
-     "words": 3937
-    },
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/change-in-net-working-capital-nwc/",
-     "title": "Change in Net Working Capital (NWC) | Formula + Calculator",
-     "words": 1597
-    },
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/net-working-capital-nwc/",
-     "title": "Net Working Capital (NWC) | Formula + Calculator",
-     "words": 1511
-    },
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/financial-statement-analysis/change-in-working-capital/",
-     "title": "Change in Working Capital: Tutorial + Excel Download",
-     "words": 2341
-    }
-   ]
-  },
-  {
-   "label": "Dividend Discount Model (DDM)",
-   "keywords": [
-    "dividend",
-    "discount",
-    "model",
-    "shawbrook",
-    "ddm"
-   ],
-   "type": "guide",
-   "sites": [
-    "biws",
-    "rareliquid",
-    "wsp",
-    "cfi",
-    "mi"
-   ],
-   "pages": 5,
-   "status": "missing",
-   "score": 29.17,
-   "avgWords": 3173,
-   "nearest": "https://mnaprep.com/guides/merger-model-accretion-dilution/",
-   "examples": [
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/bank-modeling/dividend-discount-model-example-banks/",
-     "title": "Dividend Discount Model Example for Banks - Shawbrook",
-     "words": 5923
-    },
-    {
-     "site": "rareliquid",
-     "url": "https://rareliquid.com/glossary/dividend-discount-model-ddm",
-     "title": "Dividend Discount Model (DDM) Definition | rareliquid",
-     "words": 423
-    },
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/dividend-discount-model/",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/valuation/dividend-discount-model/",
-     "title": "",
-     "words": null
-    }
-   ]
-  },
-  {
    "label": "Project Finance Topics Knowledge Base",
    "keywords": [
     "project",
@@ -1406,8 +1170,8 @@
    "pages": 12,
    "status": "missing",
    "score": 27.12,
-   "avgWords": 2889,
-   "nearest": "https://mnaprep.com/guides/merger-model-accretion-dilution/",
+   "avgWords": 2882,
+   "nearest": "https://mnaprep.com/guides/dividend-discount-model/",
    "examples": [
     {
      "site": "mi",
@@ -1436,6 +1200,55 @@
    ]
   },
   {
+   "label": "LBO Buy-Side",
+   "keywords": [
+    "buy",
+    "side",
+    "sell",
+    "research",
+    "lbo"
+   ],
+   "type": "pricing",
+   "sites": [
+    "cfi",
+    "wso",
+    "wsp",
+    "mi",
+    "rareliquid"
+   ],
+   "pages": 11,
+   "status": "missing",
+   "score": 26.02,
+   "avgWords": 1261,
+   "nearest": "https://mnaprep.com/guides/corporate-finance-vs-investment-banking/",
+   "examples": [
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/valuation/lbo-buy-side-use-buy-side/",
+     "title": "LBO Buy-Side",
+     "words": 1017
+    },
+    {
+     "site": "wso",
+     "url": "https://www.wallstreetoasis.com/faqs/what-is-meant-by-buy-side-andor-sell-side",
+     "title": "What is the difference between buy side and sell side? | Wall Street Oasis",
+     "words": 462
+    },
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/self-study-programs/buy-side-financial-modeling/",
+     "title": "Buy-Side Financial Modeling | Wall Street Prep",
+     "words": 1913
+    },
+    {
+     "site": "mi",
+     "url": "https://mergersandinquisitions.com/buy-side-resume-walkthrough/",
+     "title": "Buy-Side Resume Walkthrough: How to Pitch Yourself",
+     "words": 2323
+    }
+   ]
+  },
+  {
    "label": "Financial Modeling Guide",
    "keywords": [
     "model",
@@ -1454,7 +1267,7 @@
    "pages": 7,
    "status": "missing",
    "score": 25.71,
-   "avgWords": 4120,
+   "avgWords": 4060,
    "nearest": "https://mnaprep.com/guides/how-to-learn-excel-for-investment-banking/",
    "examples": [
     {
@@ -1479,7 +1292,7 @@
      "site": "wsp",
      "url": "https://www.wallstreetprep.com/programs/",
      "title": "Financial Modeling Training | Learn financial modeling step by step",
-     "words": 2145
+     "words": 1905
     }
    ]
   },
@@ -1501,9 +1314,9 @@
    ],
    "pages": 9,
    "status": "missing",
-   "score": 25.7,
-   "avgWords": 2052,
-   "nearest": "https://mnaprep.com/guides/merger-model-accretion-dilution/",
+   "score": 25.69,
+   "avgWords": 2046,
+   "nearest": "https://mnaprep.com/guides/dividend-discount-model/",
    "examples": [
     {
      "site": "biws",
@@ -1532,55 +1345,6 @@
    ]
   },
   {
-   "label": "LBO Buy-Side",
-   "keywords": [
-    "buy",
-    "side",
-    "sell",
-    "research",
-    "lbo"
-   ],
-   "type": "pricing",
-   "sites": [
-    "cfi",
-    "wso",
-    "wsp",
-    "mi",
-    "rareliquid"
-   ],
-   "pages": 10,
-   "status": "missing",
-   "score": 25.69,
-   "avgWords": 1276,
-   "nearest": "https://mnaprep.com/guides/corporate-finance-vs-investment-banking/",
-   "examples": [
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/valuation/lbo-buy-side-use-buy-side/",
-     "title": "LBO Buy-Side",
-     "words": 1017
-    },
-    {
-     "site": "wso",
-     "url": "https://www.wallstreetoasis.com/faqs/what-is-meant-by-buy-side-andor-sell-side",
-     "title": "What is the difference between buy side and sell side? | Wall Street Oasis",
-     "words": 463
-    },
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/self-study-programs/buy-side-financial-modeling/",
-     "title": "Buy-Side Financial Modeling | Wall Street Prep",
-     "words": 1948
-    },
-    {
-     "site": "mi",
-     "url": "https://mergersandinquisitions.com/buy-side-resume-walkthrough/",
-     "title": "Buy-Side Resume Walkthrough: How to Pitch Yourself",
-     "words": 2323
-    }
-   ]
-  },
-  {
    "label": "Cost of Equity",
    "keywords": [
     "cost",
@@ -1600,7 +1364,7 @@
    "status": "missing",
    "score": 25.44,
    "avgWords": 1444,
-   "nearest": "https://mnaprep.com/guides/wacc-explained/",
+   "nearest": "https://mnaprep.com/guides/net-working-capital-explained/",
    "examples": [
     {
      "site": "wsp",
@@ -1629,61 +1393,13 @@
    ]
   },
   {
-   "label": "Return on Invested Capital (ROIC)",
-   "keywords": [
-    "roic",
-    "invest",
-    "return",
-    "capital",
-    "template"
-   ],
-   "type": "guide",
-   "sites": [
-    "wsp",
-    "cfi",
-    "biws",
-    "rareliquid"
-   ],
-   "pages": 5,
-   "status": "missing",
-   "score": 24.77,
-   "avgWords": 3952,
-   "nearest": "https://mnaprep.com/tools/lbo-calculator/",
-   "examples": [
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/roic-return-on-invested-capital/",
-     "title": "Return on Invested Capital (ROIC) | Formula + Calculator",
-     "words": 3952
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/financial-modeling/roic-excel-template/",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/financial-statement-analysis/roic-return-on-invested-capital/",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/accounting/roic-vs-roce/",
-     "title": "",
-     "words": null
-    }
-   ]
-  },
-  {
    "label": "How to Break into Investment Banking as an Engineer – If You Enjoy the Punishment",
    "keywords": [
     "engineer",
+    "jacob",
+    "company",
     "resource",
-    "punishment",
-    "enjoy",
-    "gett"
+    "punishment"
    ],
    "type": "guide",
    "sites": [
@@ -1692,9 +1408,9 @@
     "wso",
     "cfi"
    ],
-   "pages": 6,
+   "pages": 7,
    "status": "missing",
-   "score": 24.57,
+   "score": 25.05,
    "avgWords": 2618,
    "nearest": "https://mnaprep.com/guides/corporate-banking-vs-investment-banking/",
    "examples": [
@@ -1717,8 +1433,56 @@
      "words": null
     },
     {
+     "site": "wso",
+     "url": "https://www.wallstreetoasis.com/company/jacobs-engineering/salary",
+     "title": "",
+     "words": null
+    }
+   ]
+  },
+  {
+   "label": "Return on Invested Capital (ROIC)",
+   "keywords": [
+    "roic",
+    "invest",
+    "return",
+    "capital",
+    "template"
+   ],
+   "type": "guide",
+   "sites": [
+    "wsp",
+    "cfi",
+    "biws",
+    "rareliquid"
+   ],
+   "pages": 5,
+   "status": "missing",
+   "score": 24.77,
+   "avgWords": 3952,
+   "nearest": "https://mnaprep.com/guides/accounting-interview-questions/",
+   "examples": [
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/roic-return-on-invested-capital/",
+     "title": "Return on Invested Capital (ROIC) | Formula + Calculator",
+     "words": 3952
+    },
+    {
      "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/management/value-engineering/",
+     "url": "https://corporatefinanceinstitute.com/resources/financial-modeling/roic-excel-template/",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/financial-statement-analysis/roic-return-on-invested-capital/",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/accounting/roic-vs-roce/",
      "title": "",
      "words": null
     }
@@ -1888,7 +1652,7 @@
    "status": "missing",
    "score": 23.81,
    "avgWords": 1642,
-   "nearest": "https://mnaprep.com/guides/wacc-explained/",
+   "nearest": "https://mnaprep.com/guides/what-do-investment-banking-analysts-do/",
    "examples": [
     {
      "site": "biws",
@@ -2013,6 +1777,53 @@
    ]
   },
   {
+   "label": "Learn Risk Management",
+   "keywords": [
+    "risk",
+    "management",
+    "map",
+    "sell",
+    "resource"
+   ],
+   "type": "guide",
+   "sites": [
+    "cfi",
+    "macabacus",
+    "biws"
+   ],
+   "pages": 18,
+   "status": "missing",
+   "score": 23.26,
+   "avgWords": 2094,
+   "nearest": "https://mnaprep.com/guides/investment-banking-career-path/",
+   "examples": [
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/topic/risk-management/",
+     "title": "Learn Risk Management | Corporate Finance Institute",
+     "words": 2483
+    },
+    {
+     "site": "macabacus",
+     "url": "https://macabacus.com/blog/financial-risk-modeling-management-strategies",
+     "title": "Financial Risk Modeling and Strategies to Manage Risks | Macabacus",
+     "words": 2272
+    },
+    {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/finance/risk-free-rate/",
+     "title": "Risk-Free Rate: Full Tutorial and Examples",
+     "words": 1922
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/course/operational-risk-management-in-banks/",
+     "title": "Operational Risk Management in Banks Course | CFI",
+     "words": 1928
+    }
+   ]
+  },
+  {
    "label": "Leveraged Recapitalization Analysis",
    "keywords": [
     "leverag",
@@ -2109,53 +1920,6 @@
    ]
   },
   {
-   "label": "Oil & Gas Financial Modeling",
-   "keywords": [
-    "oil",
-    "gas",
-    "midstream",
-    "file",
-    "model"
-   ],
-   "type": "guide",
-   "sites": [
-    "biws",
-    "mi",
-    "cfi"
-   ],
-   "pages": 12,
-   "status": "missing",
-   "score": 23.07,
-   "avgWords": 3975,
-   "nearest": "https://mnaprep.com/guides/merger-model-accretion-dilution/",
-   "examples": [
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/oil-gas-modeling/midstream-oil-and-gas/",
-     "title": "Midstream Oil and Gas: Tutorial + Sample Excel Files",
-     "words": 2735
-    },
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/oil-gas-modeling/upstream-oil-and-gas/",
-     "title": "Upstream Oil and Gas: Tutorial + Sample Excel Files",
-     "words": 3038
-    },
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/oil-gas-modeling/type-curve-oil-and-gas/",
-     "title": "Type Curve Oil and Gas: Full Tutorial",
-     "words": 1811
-    },
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/oil-gas-modeling/oil-and-gas-revenue-projections/",
-     "title": "Oil and Gas Revenue Projections: Financial Modeling Tutorial",
-     "words": 4136
-    }
-   ]
-  },
-  {
    "label": "Asset Management Salary and Lifestyle",
    "keywords": [
     "asset",
@@ -2204,6 +1968,53 @@
    ]
   },
   {
+   "label": "Oil & Gas Financial Modeling",
+   "keywords": [
+    "oil",
+    "gas",
+    "midstream",
+    "file",
+    "model"
+   ],
+   "type": "guide",
+   "sites": [
+    "biws",
+    "mi",
+    "cfi"
+   ],
+   "pages": 11,
+   "status": "missing",
+   "score": 22.81,
+   "avgWords": 3975,
+   "nearest": "https://mnaprep.com/guides/how-to-learn-excel-for-investment-banking/",
+   "examples": [
+    {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/oil-gas-modeling/midstream-oil-and-gas/",
+     "title": "Midstream Oil and Gas: Tutorial + Sample Excel Files",
+     "words": 2735
+    },
+    {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/oil-gas-modeling/upstream-oil-and-gas/",
+     "title": "Upstream Oil and Gas: Tutorial + Sample Excel Files",
+     "words": 3038
+    },
+    {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/oil-gas-modeling/type-curve-oil-and-gas/",
+     "title": "Type Curve Oil and Gas: Full Tutorial",
+     "words": 1811
+    },
+    {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/oil-gas-modeling/oil-and-gas-revenue-projections/",
+     "title": "Oil and Gas Revenue Projections: Financial Modeling Tutorial",
+     "words": 4136
+    }
+   ]
+  },
+  {
    "label": "Coverage Ratio",
    "keywords": [
     "coverage",
@@ -2248,53 +2059,6 @@
      "url": "https://www.wallstreetprep.com/knowledge/debt-service/",
      "title": "",
      "words": null
-    }
-   ]
-  },
-  {
-   "label": "Learn Risk Management",
-   "keywords": [
-    "risk",
-    "management",
-    "map",
-    "sell",
-    "resource"
-   ],
-   "type": "guide",
-   "sites": [
-    "cfi",
-    "macabacus",
-    "biws"
-   ],
-   "pages": 15,
-   "status": "missing",
-   "score": 22.69,
-   "avgWords": 2094,
-   "nearest": "https://mnaprep.com/guides/investment-banking-career-path/",
-   "examples": [
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/topic/risk-management/",
-     "title": "Learn Risk Management | Corporate Finance Institute",
-     "words": 2483
-    },
-    {
-     "site": "macabacus",
-     "url": "https://macabacus.com/blog/financial-risk-modeling-management-strategies",
-     "title": "Financial Risk Modeling and Strategies to Manage Risks | Macabacus",
-     "words": 2272
-    },
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/finance/risk-free-rate/",
-     "title": "Risk-Free Rate: Full Tutorial and Examples",
-     "words": 1922
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/course/operational-risk-management-in-banks/",
-     "title": "Operational Risk Management in Banks Course | CFI",
-     "words": 1928
     }
    ]
   },
@@ -2459,7 +2223,7 @@
    "pages": 12,
    "status": "missing",
    "score": 22.1,
-   "avgWords": 2701,
+   "avgWords": 2696,
    "nearest": "https://mnaprep.com/guides/pitt-investment-banking/",
    "examples": [
     {
@@ -2484,7 +2248,7 @@
      "site": "wsp",
      "url": "https://www.wallstreetprep.com/self-study-programs/financial-planning-and-analysis-modeling-certification/",
      "title": "Certification in Financial Planning & Analysis Modeling (CFPAM™) | Wall Street Prep",
-     "words": 4337
+     "words": 4302
     }
    ]
   },
@@ -2884,7 +2648,7 @@
    "pages": 4,
    "status": "missing",
    "score": 20.44,
-   "avgWords": 2798,
+   "avgWords": 2799,
    "nearest": "https://mnaprep.com/terms/",
    "examples": [
     {
@@ -2903,7 +2667,7 @@
      "site": "cfi",
      "url": "https://corporatefinanceinstitute.com/certifications/ai-finance-professional-aifp/",
      "title": "AI Finance Professional (AIFP™) Certification: AI in Finance Skills",
-     "words": 4244
+     "words": 4247
     },
     {
      "site": "cfi",
@@ -3166,15 +2930,15 @@
    ],
    "pages": 10,
    "status": "missing",
-   "score": 20.03,
-   "avgWords": 1514,
+   "score": 20.01,
+   "avgWords": 1495,
    "nearest": "https://mnaprep.com/guides/investment-banking-career-path/",
    "examples": [
     {
      "site": "rareliquid",
      "url": "https://rareliquid.com/blog/mba",
      "title": "MBA | rareliquid",
-     "words": 1051
+     "words": 1012
     },
     {
      "site": "rareliquid",
@@ -3215,7 +2979,7 @@
    "status": "missing",
    "score": 19.99,
    "avgWords": 1817,
-   "nearest": "https://mnaprep.com/guides/valuation-methods-explained/",
+   "nearest": "https://mnaprep.com/guides/dividend-discount-model/",
    "examples": [
     {
      "site": "biws",
@@ -3514,6 +3278,53 @@
    ]
   },
   {
+   "label": "Purchase Price Calculation",
+   "keywords": [
+    "purchase",
+    "price",
+    "allocate",
+    "eso",
+    "calculate"
+   ],
+   "type": "guide",
+   "sites": [
+    "macabacus",
+    "biws",
+    "cfi"
+   ],
+   "pages": 8,
+   "status": "missing",
+   "score": 19.65,
+   "avgWords": 1815,
+   "nearest": "https://mnaprep.com/guides/capital-allocation/",
+   "examples": [
+    {
+     "site": "macabacus",
+     "url": "https://macabacus.com/merger-model/purchase-price-calculation",
+     "title": "M&A Purchase Price Calculator & ESO Valuation | Tips | Macabacus",
+     "words": 316
+    },
+    {
+     "site": "macabacus",
+     "url": "https://macabacus.com/accounting/purchase-price-allocation1",
+     "title": "M&A Purchase Price Allocation Guide & Methods | Macabacus",
+     "words": 1721
+    },
+    {
+     "site": "macabacus",
+     "url": "https://macabacus.com/accounting/purchase-price-allocation3",
+     "title": "Purchase Price Allocation III | Macabacus",
+     "words": 1744
+    },
+    {
+     "site": "macabacus",
+     "url": "https://macabacus.com/accounting/purchase-price-allocation2",
+     "title": "Purchase Price Allocation II | Macabacus",
+     "words": 2690
+    }
+   ]
+  },
+  {
    "label": "What is the Dow Jones Industrial Average (DJIA), and Why Does It Matter to Traders at Banks?",
    "keywords": [
     "dow",
@@ -3649,6 +3460,53 @@
     {
      "site": "cfi",
      "url": "https://corporatefinanceinstitute.com/resources/equities/distribution-waterfall/",
+     "title": "",
+     "words": null
+    }
+   ]
+  },
+  {
+   "label": "Deferred Revenue: How an “Easy” Interview Question Makes Real Life Confusing",
+   "keywords": [
+    "deferr",
+    "revenue",
+    "confus",
+    "excel",
+    "compensate"
+   ],
+   "type": "guide",
+   "sites": [
+    "biws",
+    "cfi",
+    "macabacus"
+   ],
+   "pages": 4,
+   "status": "missing",
+   "score": 19.53,
+   "avgWords": 1887,
+   "nearest": "https://mnaprep.com/guides/accounting-interview-questions/",
+   "examples": [
+    {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/accounting/deferred-revenue/",
+     "title": "Deferred Revenue: Tutorial, Excel Examples, Interview Q's",
+     "words": 1887
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/accounting/deferred-compensation/",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/wealth-management/deferred-interest/",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "macabacus",
+     "url": "https://macabacus.com/merger-model/deferred-revenue",
      "title": "",
      "words": null
     }
@@ -3796,47 +3654,6 @@
    ]
   },
   {
-   "label": "Net Income Available to Common",
-   "keywords": [
-    "net",
-    "income",
-    "available",
-    "lbo",
-    "mean"
-   ],
-   "type": "template",
-   "sites": [
-    "macabacus",
-    "biws",
-    "cfi"
-   ],
-   "pages": 3,
-   "status": "missing",
-   "score": 19.4,
-   "avgWords": 1063,
-   "nearest": "https://mnaprep.com/tools/lbo-template/",
-   "examples": [
-    {
-     "site": "macabacus",
-     "url": "https://macabacus.com/lbo-model/net-income",
-     "title": "Net Income Available to Common - Examples, Templates | Macabacus",
-     "words": 370
-    },
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/accounting/net-income/",
-     "title": "Net Income: Formula, Meaning and Real-Life Examples",
-     "words": 1756
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/financial-modeling/net-income-template/",
-     "title": "",
-     "words": null
-    }
-   ]
-  },
-  {
    "label": "Let's Talk Venture Capital",
    "keywords": [
     "venture",
@@ -3853,9 +3670,9 @@
    ],
    "pages": 7,
    "status": "missing",
-   "score": 19.4,
-   "avgWords": 975,
-   "nearest": "https://mnaprep.com/guides/investment-banking-exit-opportunities/",
+   "score": 19.41,
+   "avgWords": 984,
+   "nearest": "https://mnaprep.com/guides/net-working-capital-explained/",
    "examples": [
     {
      "site": "mi",
@@ -3873,7 +3690,7 @@
      "site": "rareliquid",
      "url": "https://rareliquid.com/blog/venture-capital",
      "title": "Venture Capital | rareliquid",
-     "words": 473
+     "words": 506
     },
     {
      "site": "rareliquid",
@@ -3943,7 +3760,7 @@
    "status": "missing",
    "score": 19.35,
    "avgWords": 351,
-   "nearest": "https://mnaprep.com/guides/investment-banking-exit-opportunities/",
+   "nearest": "https://mnaprep.com/guides/corporate-banking-vs-investment-banking/",
    "examples": [
     {
      "site": "rareliquid",
@@ -3989,14 +3806,14 @@
    "pages": 3,
    "status": "missing",
    "score": 19.33,
-   "avgWords": 3023,
+   "avgWords": 3022,
    "nearest": "https://mnaprep.com/guides/investment-banking-groups-explained/",
    "examples": [
     {
      "site": "wso",
      "url": "https://www.wallstreetoasis.com/faqs/fig-financial-institutions-group",
      "title": "FIG - Financial Institutions Group | Wall Street Oasis",
-     "words": 425
+     "words": 424
     },
     {
      "site": "mi",
@@ -4148,53 +3965,6 @@
    ]
   },
   {
-   "label": "Balance Sheet Not Balancing: Batman’s Guide to Fixing Your Balance Sheet",
-   "keywords": [
-    "balance",
-    "sheet",
-    "balanc",
-    "not",
-    "bank"
-   ],
-   "type": "guide",
-   "sites": [
-    "biws",
-    "cfi",
-    "macabacus"
-   ],
-   "pages": 4,
-   "status": "missing",
-   "score": 19.14,
-   "avgWords": 4258,
-   "nearest": "https://mnaprep.com/cheat-sheet/",
-   "examples": [
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/3-statement-models/balance-sheet-not-balancing/",
-     "title": "Balance Sheet Not Balancing: How to Fix It",
-     "words": 2125
-    },
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/bank-modeling/bank-balance-sheet/",
-     "title": "Bank Balance Sheet: How to Move from BS to IS and CFS",
-     "words": 6391
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/economics/fed-balance-sheet/",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "macabacus",
-     "url": "https://macabacus.com/merger-model/ltm-balance-sheets",
-     "title": "",
-     "words": null
-    }
-   ]
-  },
-  {
    "label": "company staple interview",
    "keywords": [
     "staple",
@@ -4330,6 +4100,53 @@
    ]
   },
   {
+   "label": "Let's Talk Growth Equity",
+   "keywords": [
+    "growth",
+    "equity",
+    "case",
+    "knowledge",
+    "sample"
+   ],
+   "type": "guide",
+   "sites": [
+    "mi",
+    "rareliquid",
+    "wsp"
+   ],
+   "pages": 6,
+   "status": "missing",
+   "score": 19.05,
+   "avgWords": 1772,
+   "nearest": "https://mnaprep.com/guides/what-is-private-equity/",
+   "examples": [
+    {
+     "site": "mi",
+     "url": "https://mergersandinquisitions.com/growth-equity/",
+     "title": "Growth Equity: Recruiting, Careers, and Sample Excel and Case Study",
+     "words": 2917
+    },
+    {
+     "site": "rareliquid",
+     "url": "https://rareliquid.com/blog/growth-equity",
+     "title": "Growth Equity | rareliquid",
+     "words": 626
+    },
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/growth-equity-interview/",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/growth-equity-guide/",
+     "title": "",
+     "words": null
+    }
+   ]
+  },
+  {
    "label": "Management Rollover vs. Management Option Pool in Leveraged Buyouts",
    "keywords": [
     "rollover",
@@ -4371,93 +4188,41 @@
    ]
   },
   {
-   "label": "Let's Talk Growth Equity",
+   "label": "The Investment Banking Associate: Senior Banker in Training, or Glorified Spell Checker?",
    "keywords": [
-    "growth",
-    "equity",
-    "case",
-    "knowledge",
-    "sample"
+    "associate",
+    "company",
+    "job",
+    "investment",
+    "bank"
    ],
-   "type": "guide",
+   "type": "career",
    "sites": [
     "mi",
-    "rareliquid",
-    "wsp"
+    "wso",
+    "cfi"
    ],
-   "pages": 6,
+   "pages": 3,
    "status": "missing",
-   "score": 19.03,
-   "avgWords": 1752,
-   "nearest": "https://mnaprep.com/guides/what-is-private-equity/",
+   "score": 19,
+   "avgWords": 2662,
+   "nearest": "https://mnaprep.com/guides/investment-banking-career-path/",
    "examples": [
     {
      "site": "mi",
-     "url": "https://mergersandinquisitions.com/growth-equity/",
-     "title": "Growth Equity: Recruiting, Careers, and Sample Excel and Case Study",
-     "words": 2917
+     "url": "https://mergersandinquisitions.com/investment-banking-associate-job/",
+     "title": "Investment Banking Associate: Job Description, Salary, Hours and More",
+     "words": 2662
     },
     {
-     "site": "rareliquid",
-     "url": "https://rareliquid.com/blog/growth-equity",
-     "title": "Growth Equity | rareliquid",
-     "words": 586
-    },
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/growth-equity-interview/",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/growth-equity-guide/",
-     "title": "",
-     "words": null
-    }
-   ]
-  },
-  {
-   "label": "Learn Cryptocurrency",
-   "keywords": [
-    "cryptocurrency",
-    "resource",
-    "blockchain",
-    "topic",
-    "dive"
-   ],
-   "type": "guide",
-   "sites": [
-    "cfi",
-    "mi"
-   ],
-   "pages": 16,
-   "status": "missing",
-   "score": 18.98,
-   "avgWords": 1809,
-   "nearest": "https://mnaprep.com/guides/yale-investment-banking/",
-   "examples": [
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/topic/cryptocurrency/",
-     "title": "Learn Cryptocurrency | Corporate Finance Institute",
-     "words": 1809
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/cryptocurrency/blockchain/",
+     "site": "wso",
+     "url": "https://www.wallstreetoasis.com/company/corporate-finance-associates/salary",
      "title": "",
      "words": null
     },
     {
      "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/cryptocurrency/libra-cryptocurrency/",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/cryptocurrency/cryptocurrency-vs-stocks/",
+     "url": "https://corporatefinanceinstitute.com/resources/management/associate-company/",
      "title": "",
      "words": null
     }
@@ -4511,94 +4276,6 @@
    ]
   },
   {
-   "label": "Deferred Revenue: How an “Easy” Interview Question Makes Real Life Confusing",
-   "keywords": [
-    "deferr",
-    "revenue",
-    "confus",
-    "excel",
-    "interest"
-   ],
-   "type": "guide",
-   "sites": [
-    "biws",
-    "cfi",
-    "macabacus"
-   ],
-   "pages": 3,
-   "status": "missing",
-   "score": 18.89,
-   "avgWords": 1887,
-   "nearest": "https://mnaprep.com/guides/accounting-interview-questions/",
-   "examples": [
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/accounting/deferred-revenue/",
-     "title": "Deferred Revenue: Tutorial, Excel Examples, Interview Q's",
-     "words": 1887
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/wealth-management/deferred-interest/",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "macabacus",
-     "url": "https://macabacus.com/merger-model/deferred-revenue",
-     "title": "",
-     "words": null
-    }
-   ]
-  },
-  {
-   "label": "Biotech Valuation",
-   "keywords": [
-    "biotech",
-    "valuate",
-    "cool",
-    "again",
-    "venture"
-   ],
-   "type": "course",
-   "sites": [
-    "biws",
-    "mi",
-    "wsp"
-   ],
-   "pages": 4,
-   "status": "missing",
-   "score": 18.89,
-   "avgWords": 2242,
-   "nearest": "https://mnaprep.com/guides/valuation-methods-explained/",
-   "examples": [
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/biotech/biotech-valuation/",
-     "title": "Biotech Valuation: Full Tutorial and Excel Example",
-     "words": 2206
-    },
-    {
-     "site": "mi",
-     "url": "https://mergersandinquisitions.com/biotech-venture-capital/",
-     "title": "Biotech Venture Capital: Full Industry + Career Guide",
-     "words": 2685
-    },
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/biotech-valuation/",
-     "title": "BIWS Biotech Valuation Course",
-     "words": 3358
-    },
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/self-study-programs/biotech-sotp-valuation/",
-     "title": "Biotech Sum-of-the-Parts (SOTP) Valuation",
-     "words": 719
-    }
-   ]
-  },
-  {
    "label": "Long-Short Equity (L/S)",
    "keywords": [
     "short",
@@ -4640,6 +4317,94 @@
    ]
   },
   {
+   "label": "Biotech Valuation",
+   "keywords": [
+    "biotech",
+    "valuate",
+    "cool",
+    "again",
+    "venture"
+   ],
+   "type": "course",
+   "sites": [
+    "biws",
+    "mi",
+    "wsp"
+   ],
+   "pages": 4,
+   "status": "missing",
+   "score": 18.88,
+   "avgWords": 2233,
+   "nearest": "https://mnaprep.com/guides/valuation-methods-explained/",
+   "examples": [
+    {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/biotech/biotech-valuation/",
+     "title": "Biotech Valuation: Full Tutorial and Excel Example",
+     "words": 2206
+    },
+    {
+     "site": "mi",
+     "url": "https://mergersandinquisitions.com/biotech-venture-capital/",
+     "title": "Biotech Venture Capital: Full Industry + Career Guide",
+     "words": 2685
+    },
+    {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/biotech-valuation/",
+     "title": "BIWS Biotech Valuation Course",
+     "words": 3358
+    },
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/self-study-programs/biotech-sotp-valuation/",
+     "title": "Biotech Sum-of-the-Parts (SOTP) Valuation",
+     "words": 684
+    }
+   ]
+  },
+  {
+   "label": "Comparable Companies Analysis",
+   "keywords": [
+    "comparable",
+    "analysi",
+    "company",
+    "cca",
+    "comp"
+   ],
+   "type": "guide",
+   "sites": [
+    "biws",
+    "macabacus",
+    "cfi"
+   ],
+   "pages": 3,
+   "status": "missing",
+   "score": 18.86,
+   "avgWords": 1855,
+   "nearest": "https://mnaprep.com/guides/valuation-methods-explained/",
+   "examples": [
+    {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/valuation/comparable-company-analysis-cca/",
+     "title": "Comparable Company Analysis (CCA) Tutorial and Excel Examples",
+     "words": 2242
+    },
+    {
+     "site": "macabacus",
+     "url": "https://macabacus.com/valuation/comparable-companies",
+     "title": "Comparable Companies Analysis - Trading Comps Examples | Macabacus",
+     "words": 1468
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/valuation/comparable-company-analysis/",
+     "title": "",
+     "words": null
+    }
+   ]
+  },
+  {
    "label": "Tariff Apocalypse: Trade Wars and Tariffs in Financial Models and Valuation",
    "keywords": [
     "tariff",
@@ -4675,53 +4440,6 @@
     {
      "site": "mi",
      "url": "https://mergersandinquisitions.com/tariffs-job-market/",
-     "title": "",
-     "words": null
-    }
-   ]
-  },
-  {
-   "label": "Recapitalization",
-   "keywords": [
-    "recapitalizate",
-    "resource",
-    "dividend",
-    "glossary",
-    "transaction"
-   ],
-   "type": "glossary",
-   "sites": [
-    "wsp",
-    "rareliquid",
-    "cfi"
-   ],
-   "pages": 6,
-   "status": "missing",
-   "score": 18.77,
-   "avgWords": 656,
-   "nearest": "https://mnaprep.com/guides/consulting-case-interview/",
-   "examples": [
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/recapitalization/",
-     "title": "Recapitalization | Definition + Transaction Examples",
-     "words": 900
-    },
-    {
-     "site": "rareliquid",
-     "url": "https://rareliquid.com/glossary/dividend-recapitalization",
-     "title": "Dividend Recapitalization Definition | rareliquid",
-     "words": 412
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/management/dividend-recapitalization/",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/equities/recapitalization/",
      "title": "",
      "words": null
     }
@@ -4816,6 +4534,52 @@
    ]
   },
   {
+   "label": "Learn Cryptocurrency",
+   "keywords": [
+    "cryptocurrency",
+    "resource",
+    "blockchain",
+    "topic",
+    "dive"
+   ],
+   "type": "guide",
+   "sites": [
+    "cfi",
+    "mi"
+   ],
+   "pages": 15,
+   "status": "missing",
+   "score": 18.68,
+   "avgWords": 1809,
+   "nearest": "https://mnaprep.com/guides/yale-investment-banking/",
+   "examples": [
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/topic/cryptocurrency/",
+     "title": "Learn Cryptocurrency | Corporate Finance Institute",
+     "words": 1809
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/cryptocurrency/blockchain/",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/cryptocurrency/libra-cryptocurrency/",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/cryptocurrency/cryptocurrency-vs-stocks/",
+     "title": "",
+     "words": null
+    }
+   ]
+  },
+  {
    "label": "Master Financial Modeling for Investment Banking",
    "keywords": [
     "model",
@@ -4904,6 +4668,47 @@
    ]
   },
   {
+   "label": "5 Cs of Credit",
+   "keywords": [
+    "cs",
+    "credit",
+    "framework",
+    "risk",
+    "lend"
+   ],
+   "type": "guide",
+   "sites": [
+    "wsp",
+    "cfi",
+    "wso"
+   ],
+   "pages": 3,
+   "status": "missing",
+   "score": 18.64,
+   "avgWords": 1636,
+   "nearest": "https://mnaprep.com/guides/corporate-banking-vs-investment-banking/",
+   "examples": [
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/5-cs-of-credit/",
+     "title": "5 Cs of Credit | Lending Risk Analysis Framework",
+     "words": 1636
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/commercial-lending/5-cs-of-credit/",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "wso",
+     "url": "https://www.wallstreetoasis.com/forum/investment-banking/cs-la-vs-cs-ny",
+     "title": "",
+     "words": null
+    }
+   ]
+  },
+  {
    "label": "Meet Your CPE Requirements with NASBA Accredited Courses",
    "keywords": [
     "cpe",
@@ -4944,53 +4749,6 @@
     {
      "site": "cfi",
      "url": "https://corporatefinanceinstitute.com/resources/career/cpe-credit-mistakes-how-to-avoid/",
-     "title": "",
-     "words": null
-    }
-   ]
-  },
-  {
-   "label": "knowledge invest capital",
-   "keywords": [
-    "capital",
-    "invest",
-    "knowledge",
-    "account",
-    "resource"
-   ],
-   "type": "guide",
-   "sites": [
-    "wsp",
-    "cfi",
-    "rareliquid"
-   ],
-   "pages": 6,
-   "status": "missing",
-   "score": 18.61,
-   "avgWords": null,
-   "nearest": "https://mnaprep.com/guides/private-equity-interview-questions/",
-   "examples": [
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/invested-capital/",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/accounting/working-capital-vs-investing-capital/",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/valuation/knowledge-capital/",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/accounting/invested-capital/",
      "title": "",
      "words": null
     }
@@ -5125,6 +4883,51 @@
     {
      "site": "cfi",
      "url": "https://corporatefinanceinstitute.com/resources/economics/capacity-utilization/",
+     "title": "",
+     "words": null
+    }
+   ]
+  },
+  {
+   "label": "Learn Data Science",
+   "keywords": [
+    "science",
+    "data",
+    "resource",
+    "min",
+    "mean"
+   ],
+   "type": "guide",
+   "sites": [
+    "cfi"
+   ],
+   "pages": 48,
+   "status": "missing",
+   "score": 18.49,
+   "avgWords": 2346,
+   "nearest": "https://mnaprep.com/tools/investment-banking-pay/",
+   "examples": [
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/topic/data-science/",
+     "title": "Learn Data Science | Corporate Finance Institute",
+     "words": 2281
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/specializations/data-science-analyst/",
+     "title": "Data Science Analyst Certificate Program | CFI Courses",
+     "words": 2410
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/data-science/autocorrelation/",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/data-science/boosting/",
      "title": "",
      "words": null
     }
@@ -5354,6 +5157,52 @@
    ]
   },
   {
+   "label": "Learn Wealth Management",
+   "keywords": [
+    "wealth",
+    "management",
+    "resource",
+    "bank",
+    "topic"
+   ],
+   "type": "guide",
+   "sites": [
+    "cfi",
+    "mi"
+   ],
+   "pages": 12,
+   "status": "missing",
+   "score": 18.23,
+   "avgWords": 2163,
+   "nearest": "https://mnaprep.com/guides/investment-banking-vs-consulting/",
+   "examples": [
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/topic/wealth-management/",
+     "title": "Learn Wealth Management | Corporate Finance Institute",
+     "words": 2163
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/wealth-management/estate/",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/wealth-management/discretionary-investment-management/",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/wealth-management/mortgage-bank/",
+     "title": "",
+     "words": null
+    }
+   ]
+  },
+  {
    "label": "Return on Equity (ROE): Meaning, Calculations, and Excel Examples",
    "keywords": [
     "roe",
@@ -5507,7 +5356,7 @@
    "status": "missing",
    "score": 18.17,
    "avgWords": 403,
-   "nearest": "https://mnaprep.com/guides/investment-banking-exit-opportunities/",
+   "nearest": "https://mnaprep.com/guides/net-working-capital-explained/",
    "examples": [
     {
      "site": "rareliquid",
@@ -5530,53 +5379,6 @@
     {
      "site": "wsp",
      "url": "https://www.wallstreetprep.com/knowledge/capital-gain/",
-     "title": "",
-     "words": null
-    }
-   ]
-  },
-  {
-   "label": "resource financial model market capitalizate template",
-   "keywords": [
-    "capitalizate",
-    "market",
-    "knowledge",
-    "template",
-    "model"
-   ],
-   "type": "guide",
-   "sites": [
-    "cfi",
-    "wsp",
-    "rareliquid"
-   ],
-   "pages": 5,
-   "status": "missing",
-   "score": 18.17,
-   "avgWords": null,
-   "nearest": "https://mnaprep.com/guides/market-sizing-questions/",
-   "examples": [
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/financial-modeling/market-capitalization-template/",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/market-capitalization/",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/capitalization-ratio/",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/valuation/what-is-market-capitalization/",
      "title": "",
      "words": null
     }
@@ -5630,6 +5432,53 @@
    ]
   },
   {
+   "label": "knowledge invest capital",
+   "keywords": [
+    "capital",
+    "invest",
+    "knowledge",
+    "resource",
+    "valuate"
+   ],
+   "type": "guide",
+   "sites": [
+    "wsp",
+    "cfi",
+    "rareliquid"
+   ],
+   "pages": 5,
+   "status": "missing",
+   "score": 18.17,
+   "avgWords": null,
+   "nearest": "https://mnaprep.com/guides/net-working-capital-explained/",
+   "examples": [
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/invested-capital/",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/valuation/knowledge-capital/",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/accounting/invested-capital/",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/capital_markets/a-guide-to-growth-investing/",
+     "title": "",
+     "words": null
+    }
+   ]
+  },
+  {
    "label": "Introduction",
    "keywords": [
     "introduction",
@@ -5648,7 +5497,7 @@
    "status": "missing",
    "score": 18.15,
    "avgWords": 777,
-   "nearest": "https://mnaprep.com/guides/merger-model-accretion-dilution/",
+   "nearest": "https://mnaprep.com/guides/dividend-discount-model/",
    "examples": [
     {
      "site": "wso",
@@ -5718,93 +5567,88 @@
    ]
   },
   {
-   "label": "Learn Wealth Management",
+   "label": "Recapitalization",
    "keywords": [
-    "wealth",
-    "management",
+    "recapitalizate",
     "resource",
-    "bank",
-    "topic"
+    "dividend",
+    "glossary",
+    "transaction"
    ],
-   "type": "guide",
+   "type": "glossary",
    "sites": [
-    "cfi",
-    "mi"
+    "wsp",
+    "rareliquid",
+    "cfi"
    ],
-   "pages": 12,
+   "pages": 6,
    "status": "missing",
-   "score": 18.06,
-   "avgWords": 2163,
-   "nearest": "https://mnaprep.com/guides/investment-banking-vs-consulting/",
+   "score": 18.1,
+   "avgWords": 656,
+   "nearest": "https://mnaprep.com/guides/dividend-discount-model/",
    "examples": [
     {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/topic/wealth-management/",
-     "title": "Learn Wealth Management | Corporate Finance Institute",
-     "words": 2163
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/recapitalization/",
+     "title": "Recapitalization | Definition + Transaction Examples",
+     "words": 900
+    },
+    {
+     "site": "rareliquid",
+     "url": "https://rareliquid.com/glossary/dividend-recapitalization",
+     "title": "Dividend Recapitalization Definition | rareliquid",
+     "words": 412
     },
     {
      "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/wealth-management/estate/",
+     "url": "https://corporatefinanceinstitute.com/resources/management/dividend-recapitalization/",
      "title": "",
      "words": null
     },
     {
      "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/wealth-management/discretionary-investment-management/",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/wealth-management/mortgage-bank/",
+     "url": "https://corporatefinanceinstitute.com/resources/equities/recapitalization/",
      "title": "",
      "words": null
     }
    ]
   },
   {
-   "label": "JV IPO",
+   "label": "Net Income Available to Common",
    "keywords": [
-    "jv",
-    "joint",
-    "venture",
-    "ipo",
-    "formate"
+    "net",
+    "income",
+    "available",
+    "lbo",
+    "mean"
    ],
-   "type": "guide",
+   "type": "template",
    "sites": [
     "macabacus",
-    "cfi",
-    "rareliquid"
+    "biws",
+    "cfi"
    ],
-   "pages": 4,
-   "status": "missing",
-   "score": 18.03,
-   "avgWords": 382,
-   "nearest": "https://mnaprep.com/guides/consulting-case-interview/",
+   "pages": 3,
+   "status": "thin-match",
+   "score": 18.06,
+   "avgWords": 1063,
+   "nearest": "https://mnaprep.com/guides/net-working-capital-explained/",
    "examples": [
     {
      "site": "macabacus",
-     "url": "https://macabacus.com/strategies/jv-ipo",
-     "title": "JV IPO Structure & Formation | Tax-Free Joint Ventures | Macabacus",
-     "words": 382
+     "url": "https://macabacus.com/lbo-model/net-income",
+     "title": "Net Income Available to Common - Examples, Templates | Macabacus",
+     "words": 370
+    },
+    {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/accounting/net-income/",
+     "title": "Net Income: Formula, Meaning and Real-Life Examples",
+     "words": 1756
     },
     {
      "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/commercial-real-estate/real-estate-joint-venture-jv/",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/valuation/what-is-joint-venture-jv/",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "rareliquid",
-     "url": "https://rareliquid.com/glossary/joint-venture-jv",
+     "url": "https://corporatefinanceinstitute.com/resources/financial-modeling/net-income-template/",
      "title": "",
      "words": null
     }
@@ -5829,7 +5673,7 @@
    "status": "missing",
    "score": 18.03,
    "avgWords": 389,
-   "nearest": "https://mnaprep.com/guides/accounting-interview-questions/",
+   "nearest": "https://mnaprep.com/guides/what-is-an-lbo/",
    "examples": [
     {
      "site": "rareliquid",
@@ -5898,51 +5742,6 @@
    ]
   },
   {
-   "label": "Learn Data Science",
-   "keywords": [
-    "science",
-    "data",
-    "resource",
-    "min",
-    "mean"
-   ],
-   "type": "guide",
-   "sites": [
-    "cfi"
-   ],
-   "pages": 41,
-   "status": "missing",
-   "score": 17.98,
-   "avgWords": 2346,
-   "nearest": "https://mnaprep.com/tools/investment-banking-pay/",
-   "examples": [
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/topic/data-science/",
-     "title": "Learn Data Science | Corporate Finance Institute",
-     "words": 2281
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/specializations/data-science-analyst/",
-     "title": "Data Science Analyst Certificate Program | CFI Courses",
-     "words": 2410
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/data-science/boosting/",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/data-science/data-mining-bias/",
-     "title": "",
-     "words": null
-    }
-   ]
-  },
-  {
    "label": "company flow trader interview",
    "keywords": [
     "trader",
@@ -5978,6 +5777,53 @@
     {
      "site": "mi",
      "url": "https://mergersandinquisitions.com/traders-vs-brokers/",
+     "title": "",
+     "words": null
+    }
+   ]
+  },
+  {
+   "label": "resource financial model market capitalizate template",
+   "keywords": [
+    "capitalizate",
+    "market",
+    "knowledge",
+    "template",
+    "model"
+   ],
+   "type": "guide",
+   "sites": [
+    "cfi",
+    "wsp",
+    "rareliquid"
+   ],
+   "pages": 5,
+   "status": "missing",
+   "score": 17.77,
+   "avgWords": null,
+   "nearest": "https://mnaprep.com/guides/market-sizing-questions/",
+   "examples": [
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/financial-modeling/market-capitalization-template/",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/market-capitalization/",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/capitalization-ratio/",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/valuation/what-is-market-capitalization/",
      "title": "",
      "words": null
     }
@@ -6084,7 +5930,7 @@
    "status": "missing",
    "score": 17.76,
    "avgWords": 1259,
-   "nearest": "https://mnaprep.com/guides/merger-model-accretion-dilution/",
+   "nearest": "https://mnaprep.com/guides/ipo-valuation-explained/",
    "examples": [
     {
      "site": "rareliquid",
@@ -6333,53 +6179,7 @@
     },
     {
      "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/derivatives/hedge-ratio/",
-     "title": "",
-     "words": null
-    }
-   ]
-  },
-  {
-   "label": "Learn Commodities",
-   "keywords": [
-    "commodity",
-    "resource",
-    "trad",
-    "topic",
-    "dive"
-   ],
-   "type": "guide",
-   "sites": [
-    "cfi",
-    "wso"
-   ],
-   "pages": 10,
-   "status": "missing",
-   "score": 17.59,
-   "avgWords": 1874,
-   "nearest": "https://mnaprep.com/guides/sales-and-trading-interview-questions/",
-   "examples": [
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/topic/commodities/",
-     "title": "Learn Commodities | Corporate Finance Institute",
-     "words": 1874
-    },
-    {
-     "site": "wso",
-     "url": "https://www.wallstreetoasis.com/company/commodity-futures-trading-commission/salary",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "wso",
-     "url": "https://www.wallstreetoasis.com/company/freepoint-commodities/salary",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/commodities/commodities-cash-settlement-vs-physical-delivery/",
+     "url": "https://corporatefinanceinstitute.com/resources/derivatives/international-swaps-and-derivatives-association-isda/",
      "title": "",
      "words": null
     }
@@ -6432,47 +6232,6 @@
    ]
   },
   {
-   "label": "company peg company salary",
-   "keywords": [
-    "peg",
-    "company",
-    "salary",
-    "ratio",
-    "valuate"
-   ],
-   "type": "salary",
-   "sites": [
-    "wso",
-    "cfi",
-    "rareliquid"
-   ],
-   "pages": 3,
-   "status": "missing",
-   "score": 17.5,
-   "avgWords": null,
-   "nearest": "https://mnaprep.com/guides/what-is-mergers-and-acquisitions/",
-   "examples": [
-    {
-     "site": "wso",
-     "url": "https://www.wallstreetoasis.com/company/peg-companies/salary",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "cfi",
-     "url": "https://corporatefinanceinstitute.com/resources/valuation/peg-ratio-overview/",
-     "title": "",
-     "words": null
-    },
-    {
-     "site": "rareliquid",
-     "url": "https://rareliquid.com/glossary/working-capital-peg",
-     "title": "",
-     "words": null
-    }
-   ]
-  },
-  {
    "label": "Debtor-in-Possession Financing (DIP)",
    "keywords": [
     "dip",
@@ -6512,108 +6271,234 @@
      "words": null
     }
    ]
+  },
+  {
+   "label": "Index Match Function Excel [Tutorial Video] (16:32)",
+   "keywords": [
+    "function",
+    "excel",
+    "match",
+    "video",
+    "applicate"
+   ],
+   "type": "guide",
+   "sites": [
+    "biws",
+    "wsp",
+    "cfi"
+   ],
+   "pages": 4,
+   "status": "thin-match",
+   "score": 17.37,
+   "avgWords": 1731,
+   "nearest": "https://mnaprep.com/guides/how-to-learn-excel-for-investment-banking/",
+   "examples": [
+    {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/excel/index-match-function-excel/",
+     "title": "Index Match Function Excel: Full Tutorial and Examples",
+     "words": 1628
+    },
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/excel-definition-for-finance/",
+     "title": "Excel Definition: Functions & Applications | Wall Street Prep",
+     "words": 1834
+    },
+    {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/excel/excel-database-functions/",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/excel/xnpv-function-in-excel/",
+     "title": "",
+     "words": null
+    }
+   ]
+  },
+  {
+   "label": "Credit Spread",
+   "keywords": [
+    "spread",
+    "credit",
+    "glossary",
+    "widen",
+    "knowledge"
+   ],
+   "type": "guide",
+   "sites": [
+    "rareliquid",
+    "wsp",
+    "cfi"
+   ],
+   "pages": 3,
+   "status": "missing",
+   "score": 17.37,
+   "avgWords": 366,
+   "nearest": "https://mnaprep.com/guides/corporate-banking-vs-investment-banking/",
+   "examples": [
+    {
+     "site": "rareliquid",
+     "url": "https://rareliquid.com/glossary/credit-spread",
+     "title": "Credit Spread Definition | rareliquid",
+     "words": 366
+    },
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/credit-spread/",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/capital_markets/credit-spread/",
+     "title": "",
+     "words": null
+    }
+   ]
+  },
+  {
+   "label": "Accrual Accounting",
+   "keywords": [
+    "accrual",
+    "account",
+    "glossary",
+    "incurr",
+    "basi"
+   ],
+   "type": "guide",
+   "sites": [
+    "rareliquid",
+    "wsp",
+    "cfi"
+   ],
+   "pages": 3,
+   "status": "missing",
+   "score": 17.31,
+   "avgWords": 314,
+   "nearest": "https://mnaprep.com/guides/accounting-interview-questions/",
+   "examples": [
+    {
+     "site": "rareliquid",
+     "url": "https://rareliquid.com/glossary/accrual-accounting",
+     "title": "Accrual Accounting Definition | rareliquid",
+     "words": 314
+    },
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/accrual-accounting-vs-cash-basis-accounting/",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/accounting/modified-accrual-accounting/",
+     "title": "",
+     "words": null
+    }
+   ]
+  },
+  {
+   "label": "Learn Commodities",
+   "keywords": [
+    "commodity",
+    "resource",
+    "trad",
+    "topic",
+    "dive"
+   ],
+   "type": "guide",
+   "sites": [
+    "cfi",
+    "wso"
+   ],
+   "pages": 9,
+   "status": "missing",
+   "score": 17.3,
+   "avgWords": 1874,
+   "nearest": "https://mnaprep.com/guides/sales-and-trading-interview-questions/",
+   "examples": [
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/topic/commodities/",
+     "title": "Learn Commodities | Corporate Finance Institute",
+     "words": 1874
+    },
+    {
+     "site": "wso",
+     "url": "https://www.wallstreetoasis.com/company/commodity-futures-trading-commission/salary",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "wso",
+     "url": "https://www.wallstreetoasis.com/company/freepoint-commodities/salary",
+     "title": "",
+     "words": null
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/commodities/commodities-cash-settlement-vs-physical-delivery/",
+     "title": "",
+     "words": null
+    }
+   ]
+  },
+  {
+   "label": "Corporate Development Careers: The Definitive Guide",
+   "keywords": [
+    "development",
+    "career",
+    "exit",
+    "resource",
+    "job"
+   ],
+   "type": "career",
+   "sites": [
+    "mi",
+    "cfi"
+   ],
+   "pages": 6,
+   "status": "missing",
+   "score": 17.28,
+   "avgWords": 3222,
+   "nearest": "https://mnaprep.com/guides/investment-banking-exit-opportunities/",
+   "examples": [
+    {
+     "site": "mi",
+     "url": "https://mergersandinquisitions.com/corporate-finance-vs-corporate-development/",
+     "title": "Corporate Finance vs Corporate Development: Recruiting, Job, and Exits",
+     "words": 2496
+    },
+    {
+     "site": "mi",
+     "url": "https://mergersandinquisitions.com/corporate-development-recruiting/",
+     "title": "Corporate Development Recruiting: Candidates, Networking, Interviews",
+     "words": 3684
+    },
+    {
+     "site": "mi",
+     "url": "https://mergersandinquisitions.com/corporate-development-careers/",
+     "title": "Corporate Development: Career Path, Salaries & Exit Opps",
+     "words": 3487
+    },
+    {
+     "site": "cfi",
+     "url": "https://corporatefinanceinstitute.com/resources/career/corporate-finance-vs-corporate-development/",
+     "title": "",
+     "words": null
+    }
+   ]
   }
  ],
  "deepen": [
   {
-   "ours": "https://mnaprep.com/guides/what-is-private-equity/",
-   "ourWords": 1221,
-   "ourH2": 10,
-   "rivalMaxWords": 6123,
-   "rivals": [
-    {
-     "site": "mi",
-     "url": "https://mergersandinquisitions.com/real-estate-private-equity/",
-     "words": 6123,
-     "h2": 11,
-     "faq": false,
-     "video": false,
-     "downloads": 3
-    },
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/self-study-programs/private-equity-masterclass/",
-     "words": 4509,
-     "h2": 5,
-     "faq": false,
-     "video": false,
-     "downloads": 1
-    },
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/private-equity-modeling/",
-     "words": 4168,
-     "h2": 2,
-     "faq": false,
-     "video": false,
-     "downloads": 1
-    },
-    {
-     "site": "mi",
-     "url": "https://mergersandinquisitions.com/private-equity-career-path/",
-     "words": 4049,
-     "h2": 12,
-     "faq": false,
-     "video": false,
-     "downloads": 1
-    }
-   ],
-   "missingSections": [
-    {
-     "heading": "Holistic training for each phase of the deal process",
-     "sites": [
-      "wsp"
-     ]
-    },
-    {
-     "heading": "Finance Passport © : 100+ Hours of Content for Private Equity and Investment Professionals",
-     "sites": [
-      "wsp"
-     ]
-    },
-    {
-     "heading": "Careers Beyond the MD/Partner Level: Senior Managing Partner, COO, CEO, and More",
-     "sites": [
-      "mi"
-     ]
-    },
-    {
-     "heading": "Private Equity Careers Pros and Cons",
-     "sites": [
-      "mi"
-     ]
-    },
-    {
-     "heading": "Salaries, Bonuses, Hours, and Work/Life Balance",
-     "sites": [
-      "mi"
-     ]
-    },
-    {
-     "heading": "Regional Variations in Private Equity Recruitment",
-     "sites": [
-      "mi"
-     ]
-    },
-    {
-     "heading": "What to Expect in the On-Cycle Process",
-     "sites": [
-      "mi"
-     ]
-    },
-    {
-     "heading": "What to Expect in the Off-Cycle Process",
-     "sites": [
-      "mi"
-     ]
-    }
-   ],
-   "score": 16.5
-  },
-  {
    "ours": "https://mnaprep.com/guides/corporate-banking-vs-investment-banking/",
-   "ourWords": 321,
-   "ourH2": 5,
+   "ourWords": 821,
+   "ourH2": 10,
    "rivalMaxWords": 3812,
    "rivals": [
     {
@@ -6635,15 +6520,6 @@
      "downloads": 3
     },
     {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/investment-banking-industry/",
-     "words": 3174,
-     "h2": 9,
-     "faq": false,
-     "video": false,
-     "downloads": 0
-    },
-    {
      "site": "mi",
      "url": "https://mergersandinquisitions.com/top-investment-banks/",
      "words": 3122,
@@ -6651,21 +6527,18 @@
      "faq": false,
      "video": false,
      "downloads": 4
+    },
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/ultimate-guide-to-corporate-banking/",
+     "words": 3066,
+     "h2": 22,
+     "faq": false,
+     "video": false,
+     "downloads": 0
     }
    ],
    "missingSections": [
-    {
-     "heading": "1 Your answer to the “Tell me about yourself” or “Walk me through your resume/CV” or “Why are you here?” question.",
-     "sites": [
-      "biws"
-     ]
-    },
-    {
-     "heading": "2 Your ability to answer technical questions competently and prove that you can do the work.",
-     "sites": [
-      "biws"
-     ]
-    },
     {
      "heading": "The BIWS Interactive Learning Portal is Your Roadmap to Fast Understanding and Quick Answers from Our Expert Support Tea",
      "sites": [
@@ -6691,31 +6564,43 @@
      ]
     },
     {
-     "heading": "Average Investment Banking Associate Salary",
+     "heading": "Corporate Banking as \"Loss Leader\"?",
      "sites": [
       "wsp"
      ]
     },
     {
-     "heading": "Investment Banking Associate Salary in New York",
+     "heading": "How to Break into Corporate Banking: Recruiting Process",
      "sites": [
       "wsp"
      ]
     },
     {
-     "heading": "Stub-Year Associates",
+     "heading": "Bilateral vs. Syndicated Loans: What is the Difference?",
      "sites": [
       "wsp"
      ]
     },
     {
-     "heading": "Investment Banking Associate Salary in London and Europe",
+     "heading": "Warnings and Disclaimers",
      "sites": [
-      "wsp"
+      "mi"
+     ]
+    },
+    {
+     "heading": "Bulge Bracket Investment Banks (BBs)",
+     "sites": [
+      "mi"
+     ]
+    },
+    {
+     "heading": "In-Between-a-Banks (IBABs)",
+     "sites": [
+      "mi"
      ]
     }
    ],
-   "score": 15.86
+   "score": 15.24
   },
   {
    "ours": "https://mnaprep.com/tools/lbo-template/",
@@ -6825,43 +6710,43 @@
    "score": 13.5
   },
   {
-   "ours": "https://mnaprep.com/guides/wacc-explained/",
-   "ourWords": 443,
-   "ourH2": 5,
-   "rivalMaxWords": 5344,
+   "ours": "https://mnaprep.com/guides/what-is-private-equity/",
+   "ourWords": 1636,
+   "ourH2": 14,
+   "rivalMaxWords": 4510,
    "rivals": [
     {
      "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/wacc/",
-     "words": 5344,
-     "h2": 13,
-     "faq": true,
+     "url": "https://www.wallstreetprep.com/self-study-programs/private-equity-masterclass/",
+     "words": 4510,
+     "h2": 5,
+     "faq": false,
      "video": false,
-     "downloads": 0
-    },
-    {
-     "site": "mi",
-     "url": "https://mergersandinquisitions.com/wacc-formula/",
-     "words": 3040,
-     "h2": 7,
-     "faq": false,
-     "video": true,
-     "downloads": 4
-    },
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/wacc-private-company/",
-     "words": 2131,
-     "h2": 10,
-     "faq": false,
-     "video": true,
      "downloads": 1
     },
     {
-     "site": "macabacus",
-     "url": "https://macabacus.com/valuation/dcf-wacc",
-     "words": 1181,
-     "h2": 4,
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/private-equity-modeling/",
+     "words": 4168,
+     "h2": 2,
+     "faq": false,
+     "video": false,
+     "downloads": 1
+    },
+    {
+     "site": "mi",
+     "url": "https://mergersandinquisitions.com/private-equity-career-path/",
+     "words": 4049,
+     "h2": 12,
+     "faq": false,
+     "video": false,
+     "downloads": 1
+    },
+    {
+     "site": "wso",
+     "url": "https://www.wallstreetoasis.com/forum/private-equity/overview-of-infrastructure-private-equity",
+     "words": 3885,
+     "h2": 0,
      "faq": false,
      "video": false,
      "downloads": 1
@@ -6869,66 +6754,48 @@
    ],
    "missingSections": [
     {
-     "heading": "Marginal vs. Effective Tax Rate: What is the Difference?",
-     "sites": [
-      "wsp"
-     ]
-    },
-    {
-     "heading": "Industry Beta Approach",
-     "sites": [
-      "wsp"
-     ]
-    },
-    {
-     "heading": "Private vs. Public Companies: What is the Difference?",
-     "sites": [
-      "wsp"
-     ]
-    },
-    {
-     "heading": "2. Industry Comps Set Analysis",
-     "sites": [
-      "wsp"
-     ]
-    },
-    {
-     "heading": "WACC Formula: Video Tutorial and Excel Templates",
+     "heading": "Careers Beyond the MD/Partner Level: Senior Managing Partner, COO, CEO, and More",
      "sites": [
       "mi"
      ]
     },
     {
-     "heading": "The Big Idea Behind the WACC Formula",
+     "heading": "Private Equity Careers Pros and Cons",
      "sites": [
       "mi"
      ]
     },
     {
-     "heading": "WACC Formula: The Quick-and-Dirty Method",
+     "heading": "Salaries, Bonuses, Hours, and Work/Life Balance",
      "sites": [
       "mi"
      ]
     },
     {
-     "heading": "For Further Learning About WACC",
+     "heading": "Regional Variations in Private Equity Recruitment",
      "sites": [
       "mi"
      ]
     },
     {
-     "heading": "Considerations in Calculating WACC",
+     "heading": "What to Expect in the On-Cycle Process",
      "sites": [
-      "macabacus"
+      "mi"
+     ]
+    },
+    {
+     "heading": "What to Expect in the Off-Cycle Process",
+     "sites": [
+      "mi"
      ]
     }
    ],
-   "score": 13.5
+   "score": 12.59
   },
   {
    "ours": "https://mnaprep.com/guides/what-is-a-hedge-fund/",
-   "ourWords": 438,
-   "ourH2": 5,
+   "ourWords": 1054,
+   "ourH2": 11,
    "rivalMaxWords": 5608,
    "rivals": [
     {
@@ -6970,31 +6837,7 @@
    ],
    "missingSections": [
     {
-     "heading": "What are the Largest 100 Hedge Funds Ranked by AUM?",
-     "sites": [
-      "wsp"
-     ]
-    },
-    {
      "heading": "Hedge Fund Career Pros and Cons",
-     "sites": [
-      "mi"
-     ]
-    },
-    {
-     "heading": "A Day in the Life: What Does a Hedge Fund Analyst Do?",
-     "sites": [
-      "mi"
-     ]
-    },
-    {
-     "heading": "Hedge Fund Analyst Hours and Lifestyle",
-     "sites": [
-      "mi"
-     ]
-    },
-    {
-     "heading": "Why Become an Analyst?",
      "sites": [
       "mi"
      ]
@@ -7030,167 +6873,96 @@
      ]
     }
    ],
-   "score": 13.5
+   "score": 12.5
   },
   {
-   "ours": "https://mnaprep.com/guides/private-equity-vs-hedge-fund/",
-   "ourWords": 438,
-   "ourH2": 5,
-   "rivalMaxWords": 4103,
+   "ours": "https://mnaprep.com/guides/pro-forma-balance-sheet/",
+   "ourWords": 953,
+   "ourH2": 9,
+   "rivalMaxWords": 6391,
    "rivals": [
     {
      "site": "biws",
-     "url": "https://breakingintowallstreet.com/private-equity-funds-of-funds/",
-     "words": 4103,
-     "h2": 5,
+     "url": "https://breakingintowallstreet.com/kb/bank-modeling/bank-balance-sheet/",
+     "words": 6391,
+     "h2": 1,
      "faq": false,
-     "video": false,
-     "downloads": 1
+     "video": true,
+     "downloads": 5
     },
     {
-     "site": "mi",
-     "url": "https://mergersandinquisitions.com/private-equity-fund-of-funds/",
-     "words": 4029,
-     "h2": 14,
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/real-estate-modeling/real-estate-pro-forma-model/",
+     "words": 2746,
+     "h2": 9,
      "faq": false,
-     "video": false,
+     "video": true,
      "downloads": 3
     },
     {
-     "site": "mi",
-     "url": "https://mergersandinquisitions.com/hedge-fund-vs-private-equity/",
-     "words": 2994,
-     "h2": 9,
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/accounting/balance-sheet/",
+     "words": 2255,
+     "h2": 5,
+     "faq": false,
+     "video": true,
+     "downloads": 9
+    },
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/pro-forma-financial-statements/",
+     "words": 1576,
+     "h2": 5,
      "faq": false,
      "video": false,
      "downloads": 0
-    },
-    {
-     "site": "macabacus",
-     "url": "https://macabacus.com/blog/modeling-private-equity-funds",
-     "words": 1737,
-     "h2": 7,
-     "faq": false,
-     "video": false,
-     "downloads": 1
     }
    ],
    "missingSections": [
     {
-     "heading": "1 Conceptual Mastery of Private Equity Concepts and Fund Economics",
+     "heading": "Transcript: Bank & Financial Institution Modeling – Bank Balance Sheet to its Income Statement and Cash Flow Statement",
      "sites": [
       "biws"
      ]
     },
     {
-     "heading": "2 Excel Practice with Cash-Flow Modeling, Carry Waterfalls, and Valuations for Firms, Funds, and Companies",
+     "heading": "Balance Sheet Items in Each Section",
      "sites": [
       "biws"
      ]
     },
     {
-     "heading": "3 Investment Recommendation Examples and a Deep Understanding of the Process",
+     "heading": "Revenue and Effective Gross Income",
      "sites": [
       "biws"
      ]
     },
     {
-     "heading": "Lifestyle, Hours, and Promotions",
-     "sites": [
-      "mi"
-     ]
-    },
-    {
-     "heading": "Lifestyle and Culture",
-     "sites": [
-      "mi"
-     ]
-    },
-    {
-     "heading": "Exit Opportunities: Private Equity Wins",
-     "sites": [
-      "mi"
-     ]
-    },
-    {
-     "heading": "Future Outlook",
-     "sites": [
-      "mi"
-     ]
-    }
-   ],
-   "score": 12.58
-  },
-  {
-   "ours": "https://mnaprep.com/guides/lbo-interview-questions/",
-   "ourWords": 976,
-   "ourH2": 3,
-   "rivalMaxWords": 7373,
-   "rivals": [
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/lbo-modeling-test-example-solutions/",
-     "words": 7373,
-     "h2": 11,
-     "faq": true,
-     "video": true,
-     "downloads": 1
-    },
-    {
-     "site": "mi",
-     "url": "https://mergersandinquisitions.com/lbo-modeling-test/",
-     "words": 2940,
-     "h2": 10,
-     "faq": false,
-     "video": true,
-     "downloads": 6
-    },
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/paper-lbo/",
-     "words": 2852,
-     "h2": 11,
-     "faq": true,
-     "video": true,
-     "downloads": 1
-    },
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/basics-of-an-lbo-model/",
-     "words": 2505,
-     "h2": 9,
-     "faq": true,
-     "video": true,
-     "downloads": 1
-    }
-   ],
-   "missingSections": [
-    {
-     "heading": "Paper LBO Example: Real Case Study",
+     "heading": "Net Operating Income and Cash Flow",
      "sites": [
       "biws"
      ]
     },
     {
-     "heading": "Paper LBO, Step 1 – Determine the End Goal",
+     "heading": "Differences in the Real Estate-Pro Forma for a Multifamily Property",
      "sites": [
       "biws"
      ]
     },
     {
-     "heading": "Step 3. Financial Forecast and Debt Schedule",
+     "heading": "How to Build Scenarios into a Real Estate Pro-Forma for a Multifamily Property",
+     "sites": [
+      "biws"
+     ]
+    },
+    {
+     "heading": "Key Components of Pro Forma Statements: A Detailed Breakdown",
      "sites": [
       "wsp"
      ]
     },
     {
-     "heading": "1. Input Transaction and Operating Assumptions",
-     "sites": [
-      "wsp"
-     ]
-    },
-    {
-     "heading": "3. Financial Forecast",
+     "heading": "Pro Forma Statements: Essential in Financial Analysis",
      "sites": [
       "wsp"
      ]
@@ -7199,9 +6971,89 @@
    "score": 12
   },
   {
+   "ours": "https://mnaprep.com/guides/wacc-explained/",
+   "ourWords": 989,
+   "ourH2": 9,
+   "rivalMaxWords": 5344,
+   "rivals": [
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/wacc/",
+     "words": 5344,
+     "h2": 13,
+     "faq": true,
+     "video": false,
+     "downloads": 0
+    },
+    {
+     "site": "mi",
+     "url": "https://mergersandinquisitions.com/wacc-formula/",
+     "words": 3040,
+     "h2": 7,
+     "faq": false,
+     "video": true,
+     "downloads": 4
+    },
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/wacc-private-company/",
+     "words": 2131,
+     "h2": 10,
+     "faq": false,
+     "video": true,
+     "downloads": 1
+    }
+   ],
+   "missingSections": [
+    {
+     "heading": "Marginal vs. Effective Tax Rate: What is the Difference?",
+     "sites": [
+      "wsp"
+     ]
+    },
+    {
+     "heading": "Industry Beta Approach",
+     "sites": [
+      "wsp"
+     ]
+    },
+    {
+     "heading": "2. Industry Comps Set Analysis",
+     "sites": [
+      "wsp"
+     ]
+    },
+    {
+     "heading": "WACC Formula: Video Tutorial and Excel Templates",
+     "sites": [
+      "mi"
+     ]
+    },
+    {
+     "heading": "The Big Idea Behind the WACC Formula",
+     "sites": [
+      "mi"
+     ]
+    },
+    {
+     "heading": "WACC Formula: The Quick-and-Dirty Method",
+     "sites": [
+      "mi"
+     ]
+    },
+    {
+     "heading": "For Further Learning About WACC",
+     "sites": [
+      "mi"
+     ]
+    }
+   ],
+   "score": 11.5
+  },
+  {
    "ours": "https://mnaprep.com/guides/private-equity-vs-investment-banking/",
-   "ourWords": 428,
-   "ourH2": 5,
+   "ourWords": 830,
+   "ourH2": 10,
    "rivalMaxWords": 2877,
    "rivals": [
     {
@@ -7267,21 +7119,9 @@
      ]
     },
     {
-     "heading": "Breaking in and moving up",
-     "sites": [
-      "wsp"
-     ]
-    },
-    {
      "heading": "So, who actually wins?",
      "sites": [
       "wsp"
-     ]
-    },
-    {
-     "heading": "Difference #1: Company Types",
-     "sites": [
-      "mi"
      ]
     },
     {
@@ -7301,223 +7141,98 @@
      "sites": [
       "mi"
      ]
+    },
+    {
+     "heading": "Difference #6: People and HR Strategy",
+     "sites": [
+      "mi"
+     ]
+    },
+    {
+     "heading": "Difference #8: Work and Culture",
+     "sites": [
+      "mi"
+     ]
     }
    ],
-   "score": 11.56
+   "score": 11.06
   },
   {
-   "ours": "https://mnaprep.com/guides/investment-banking-exit-opportunities/",
-   "ourWords": 487,
-   "ourH2": 4,
-   "rivalMaxWords": 3819,
+   "ours": "https://mnaprep.com/guides/private-equity-vs-hedge-fund/",
+   "ourWords": 895,
+   "ourH2": 9,
+   "rivalMaxWords": 4103,
    "rivals": [
     {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/private-equity-funds-of-funds/",
+     "words": 4103,
+     "h2": 5,
+     "faq": false,
+     "video": false,
+     "downloads": 1
+    },
+    {
      "site": "mi",
-     "url": "https://mergersandinquisitions.com/ma-investment-banking/",
-     "words": 3819,
+     "url": "https://mergersandinquisitions.com/private-equity-fund-of-funds/",
+     "words": 4029,
+     "h2": 14,
+     "faq": false,
+     "video": false,
+     "downloads": 3
+    },
+    {
+     "site": "mi",
+     "url": "https://mergersandinquisitions.com/hedge-fund-vs-private-equity/",
+     "words": 2994,
      "h2": 9,
      "faq": false,
      "video": false,
-     "downloads": 1
-    },
-    {
-     "site": "mi",
-     "url": "https://mergersandinquisitions.com/investment-banking-associate-exit-opportunities/",
-     "words": 3473,
-     "h2": 10,
-     "faq": false,
-     "video": false,
      "downloads": 0
     },
     {
-     "site": "mi",
-     "url": "https://mergersandinquisitions.com/investment-banking-exit-opportunities/",
-     "words": 3021,
-     "h2": 15,
-     "faq": false,
-     "video": false,
-     "downloads": 0
-    },
-    {
-     "site": "mi",
-     "url": "https://mergersandinquisitions.com/private-equity-exit-opportunities/",
-     "words": 2745,
-     "h2": 3,
-     "faq": false,
-     "video": false,
-     "downloads": 1
-    }
-   ],
-   "missingSections": [
-    {
-     "heading": "Weren’t You in Banking for Life? How Did It Come to This?",
-     "sites": [
-      "mi"
-     ]
-    },
-    {
-     "heading": "First Off: Don’t Believe It’s “Impossible”",
-     "sites": [
-      "mi"
-     ]
-    },
-    {
-     "heading": "Step 1: Figure Out What You Want to Do",
-     "sites": [
-      "mi"
-     ]
-    },
-    {
-     "heading": "Step 2: Position Yourself in the Right Group",
-     "sites": [
-      "mi"
-     ]
-    },
-    {
-     "heading": "Step 3: Make Your Move at the Right Time",
-     "sites": [
-      "mi"
-     ]
-    },
-    {
-     "heading": "Step 5: Reach Out to These Firms the Right Way",
-     "sites": [
-      "mi"
-     ]
-    },
-    {
-     "heading": "Step 7: Prepare for Associate/VP-Level Interviews",
-     "sites": [
-      "mi"
-     ]
-    },
-    {
-     "heading": "The Sell-Side M&A Process",
-     "sites": [
-      "mi"
-     ]
-    },
-    {
-     "heading": "The Buy-Side M&A Process",
-     "sites": [
-      "mi"
-     ]
-    },
-    {
-     "heading": "Mergers & Acquisitions: Pros and Cons",
-     "sites": [
-      "mi"
-     ]
-    }
-   ],
-   "score": 11.16
-  },
-  {
-   "ours": "https://mnaprep.com/guides/what-is-ebitda/",
-   "ourWords": 422,
-   "ourH2": 5,
-   "rivalMaxWords": 3454,
-   "rivals": [
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/ebitda/",
-     "words": 3454,
-     "h2": 17,
-     "faq": false,
-     "video": false,
-     "downloads": 1
-    },
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/ntm-ebitda/",
-     "words": 2437,
-     "h2": 10,
-     "faq": false,
-     "video": false,
-     "downloads": 0
-    },
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/financial-statement-analysis/ebitda-to-fcf/",
-     "words": 2322,
-     "h2": 5,
-     "faq": false,
-     "video": true,
-     "downloads": 5
-    },
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/valuation/ebit-vs-ebitda/",
-     "words": 1742,
+     "site": "macabacus",
+     "url": "https://macabacus.com/blog/modeling-private-equity-funds",
+     "words": 1737,
      "h2": 7,
      "faq": false,
-     "video": true,
-     "downloads": 5
+     "video": false,
+     "downloads": 1
     }
    ],
    "missingSections": [
     {
-     "heading": "The Standard “Year 1 to Year 2” EBITDA Bridge",
+     "heading": "1 Conceptual Mastery of Private Equity Concepts and Fund Economics",
      "sites": [
       "biws"
      ]
     },
     {
-     "heading": "The Limitations of the EBITDA Bridge",
+     "heading": "3 Investment Recommendation Examples and a Deep Understanding of the Process",
      "sites": [
       "biws"
      ]
     },
     {
-     "heading": "How to Get from EBITDA to FCF",
+     "heading": "Lifestyle, Hours, and Promotions",
      "sites": [
-      "biws"
+      "mi"
      ]
     },
     {
-     "heading": "Operating Lease Details",
+     "heading": "Lifestyle and Culture",
      "sites": [
-      "biws"
+      "mi"
      ]
     },
     {
-     "heading": "The Final Word on EBITDA: Pros and Cons",
+     "heading": "Future Outlook",
      "sites": [
-      "biws"
-     ]
-    },
-    {
-     "heading": "NTM vs. LTM EBITDA: What is the Difference?",
-     "sites": [
-      "wsp"
-     ]
-    },
-    {
-     "heading": "NTM vs. LTM EBITDA Multiple: What is the Difference?",
-     "sites": [
-      "wsp"
-     ]
-    },
-    {
-     "heading": "How to Analyze NTM EBITDA Multiple in M&A Analysis",
-     "sites": [
-      "wsp"
-     ]
-    },
-    {
-     "heading": "3. LTM to NTM EBITDA Bridge Analysis",
-     "sites": [
-      "wsp"
-     ]
-    },
-    {
-     "heading": "What are the Full-Form EBITDA Components?",
-     "sites": [
-      "wsp"
+      "mi"
      ]
     }
    ],
-   "score": 10.79
+   "score": 11.01
   },
   {
    "ours": "https://mnaprep.com/links/",
@@ -7586,6 +7301,107 @@
     }
    ],
    "score": 10.42
+  },
+  {
+   "ours": "https://mnaprep.com/guides/what-is-ebitda/",
+   "ourWords": 855,
+   "ourH2": 9,
+   "rivalMaxWords": 3454,
+   "rivals": [
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/ebitda/",
+     "words": 3454,
+     "h2": 17,
+     "faq": false,
+     "video": false,
+     "downloads": 1
+    },
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/ntm-ebitda/",
+     "words": 2437,
+     "h2": 10,
+     "faq": false,
+     "video": false,
+     "downloads": 0
+    },
+    {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/financial-statement-analysis/ebitda-to-fcf/",
+     "words": 2322,
+     "h2": 5,
+     "faq": false,
+     "video": true,
+     "downloads": 5
+    },
+    {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/valuation/ebit-vs-ebitda/",
+     "words": 1742,
+     "h2": 7,
+     "faq": false,
+     "video": true,
+     "downloads": 5
+    }
+   ],
+   "missingSections": [
+    {
+     "heading": "The Limitations of the EBITDA Bridge",
+     "sites": [
+      "biws"
+     ]
+    },
+    {
+     "heading": "The Final Word on EBITDA: Pros and Cons",
+     "sites": [
+      "biws"
+     ]
+    },
+    {
+     "heading": "NTM vs. LTM EBITDA: What is the Difference?",
+     "sites": [
+      "wsp"
+     ]
+    },
+    {
+     "heading": "NTM vs. LTM EBITDA Multiple: What is the Difference?",
+     "sites": [
+      "wsp"
+     ]
+    },
+    {
+     "heading": "How to Analyze NTM EBITDA Multiple in M&A Analysis",
+     "sites": [
+      "wsp"
+     ]
+    },
+    {
+     "heading": "3. LTM to NTM EBITDA Bridge Analysis",
+     "sites": [
+      "wsp"
+     ]
+    },
+    {
+     "heading": "What are the Full-Form EBITDA Components?",
+     "sites": [
+      "wsp"
+     ]
+    },
+    {
+     "heading": "What are the Pros and Cons of EBITDA?",
+     "sites": [
+      "wsp"
+     ]
+    },
+    {
+     "heading": "EBITDA Calculator — Excel Template",
+     "sites": [
+      "wsp"
+     ]
+    }
+   ],
+   "score": 10.25
   },
   {
    "ours": "https://mnaprep.com/guides/sales-and-trading-interview-questions/",
@@ -7659,101 +7475,6 @@
    "score": 10
   },
   {
-   "ours": "https://mnaprep.com/guides/free-cash-flow-explained/",
-   "ourWords": 428,
-   "ourH2": 5,
-   "rivalMaxWords": 2780,
-   "rivals": [
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/accounting/cash-flow-statement/",
-     "words": 2780,
-     "h2": 7,
-     "faq": true,
-     "video": true,
-     "downloads": 11
-    },
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/financial-statement-analysis/free-cash-flow/",
-     "words": 2223,
-     "h2": 5,
-     "faq": false,
-     "video": true,
-     "downloads": 10
-    },
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/accounting/cash-flow-from-operations/",
-     "words": 2065,
-     "h2": 4,
-     "faq": false,
-     "video": true,
-     "downloads": 10
-    },
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/discounted-cash-flow-analysis-dcf/unlevered-free-cash-flow/",
-     "words": 1862,
-     "h2": 3,
-     "faq": false,
-     "video": true,
-     "downloads": 5
-    }
-   ],
-   "missingSections": [
-    {
-     "heading": "The Big Idea Behind Valuation and DCF Analysis",
-     "sites": [
-      "biws"
-     ]
-    },
-    {
-     "heading": "Case Study Description",
-     "sites": [
-      "biws"
-     ]
-    },
-    {
-     "heading": "How to Calculate Unlevered Free Cash Flow: Putting Together the Full Projections",
-     "sites": [
-      "biws"
-     ]
-    },
-    {
-     "heading": "The Cash Flow Statement Under U.S. GAAP vs. IFRS and the Direct Method",
-     "sites": [
-      "biws"
-     ]
-    },
-    {
-     "heading": "Free Cash Flow Adjustments: Lease Asset Additions and “Effective CapEx”",
-     "sites": [
-      "biws"
-     ]
-    },
-    {
-     "heading": "Free Cash Flow Adjustments: Stock-Based Compensation",
-     "sites": [
-      "biws"
-     ]
-    },
-    {
-     "heading": "Cash Flow from Operations: Why It’s Not an Ideal Valuation Metric",
-     "sites": [
-      "biws"
-     ]
-    },
-    {
-     "heading": "Cash Flow from Operations Variations in Other Industries (Oil & Gas)",
-     "sites": [
-      "biws"
-     ]
-    }
-   ],
-   "score": 9.94
-  },
-  {
    "ours": "https://mnaprep.com/guides/investment-banking-vs-sales-and-trading/",
    "ourWords": 393,
    "ourH2": 5,
@@ -7811,8 +7532,8 @@
   },
   {
    "ours": "https://mnaprep.com/guides/enterprise-value-vs-equity-value/",
-   "ourWords": 821,
-   "ourH2": 3,
+   "ourWords": 1018,
+   "ourH2": 6,
    "rivalMaxWords": 3927,
    "rivals": [
     {
@@ -7872,7 +7593,155 @@
      ]
     }
    ],
-   "score": 9.88
+   "score": 9.64
+  },
+  {
+   "ours": "https://mnaprep.com/guides/lbo-interview-questions/",
+   "ourWords": 1473,
+   "ourH2": 9,
+   "rivalMaxWords": 7373,
+   "rivals": [
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/lbo-modeling-test-example-solutions/",
+     "words": 7373,
+     "h2": 11,
+     "faq": true,
+     "video": true,
+     "downloads": 1
+    },
+    {
+     "site": "mi",
+     "url": "https://mergersandinquisitions.com/lbo-modeling-test/",
+     "words": 2940,
+     "h2": 10,
+     "faq": false,
+     "video": true,
+     "downloads": 6
+    },
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/paper-lbo/",
+     "words": 2852,
+     "h2": 11,
+     "faq": true,
+     "video": true,
+     "downloads": 1
+    },
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/basics-of-an-lbo-model/",
+     "words": 2505,
+     "h2": 9,
+     "faq": true,
+     "video": true,
+     "downloads": 1
+    }
+   ],
+   "missingSections": [
+    {
+     "heading": "Step 3. Financial Forecast and Debt Schedule",
+     "sites": [
+      "wsp"
+     ]
+    },
+    {
+     "heading": "1. Input Transaction and Operating Assumptions",
+     "sites": [
+      "wsp"
+     ]
+    },
+    {
+     "heading": "3. Financial Forecast",
+     "sites": [
+      "wsp"
+     ]
+    }
+   ],
+   "score": 9.5
+  },
+  {
+   "ours": "https://mnaprep.com/guides/investment-banking-exit-opportunities/",
+   "ourWords": 1053,
+   "ourH2": 10,
+   "rivalMaxWords": 3819,
+   "rivals": [
+    {
+     "site": "mi",
+     "url": "https://mergersandinquisitions.com/ma-investment-banking/",
+     "words": 3819,
+     "h2": 9,
+     "faq": false,
+     "video": false,
+     "downloads": 1
+    },
+    {
+     "site": "mi",
+     "url": "https://mergersandinquisitions.com/investment-banking-associate-exit-opportunities/",
+     "words": 3473,
+     "h2": 10,
+     "faq": false,
+     "video": false,
+     "downloads": 0
+    },
+    {
+     "site": "mi",
+     "url": "https://mergersandinquisitions.com/investment-banking-exit-opportunities/",
+     "words": 3021,
+     "h2": 15,
+     "faq": false,
+     "video": false,
+     "downloads": 0
+    },
+    {
+     "site": "mi",
+     "url": "https://mergersandinquisitions.com/private-equity-exit-opportunities/",
+     "words": 2745,
+     "h2": 3,
+     "faq": false,
+     "video": false,
+     "downloads": 1
+    }
+   ],
+   "missingSections": [
+    {
+     "heading": "Weren’t You in Banking for Life? How Did It Come to This?",
+     "sites": [
+      "mi"
+     ]
+    },
+    {
+     "heading": "First Off: Don’t Believe It’s “Impossible”",
+     "sites": [
+      "mi"
+     ]
+    },
+    {
+     "heading": "Step 2: Position Yourself in the Right Group",
+     "sites": [
+      "mi"
+     ]
+    },
+    {
+     "heading": "Step 7: Prepare for Associate/VP-Level Interviews",
+     "sites": [
+      "mi"
+     ]
+    },
+    {
+     "heading": "Mergers & Acquisitions: Pros and Cons",
+     "sites": [
+      "mi"
+     ]
+    },
+    {
+     "heading": "Resources & Additional Learning",
+     "sites": [
+      "mi"
+     ]
+    }
+   ],
+   "score": 9.46
   },
   {
    "ours": "https://mnaprep.com/guides/equity-research-interview-questions/",
@@ -7994,68 +7863,6 @@
     }
    ],
    "score": 8.93
-  },
-  {
-   "ours": "https://mnaprep.com/guides/valuation-multiples/",
-   "ourWords": 443,
-   "ourH2": 5,
-   "rivalMaxWords": 2374,
-   "rivals": [
-    {
-     "site": "biws",
-     "url": "https://breakingintowallstreet.com/kb/valuation/valuation-multiples/",
-     "words": 2374,
-     "h2": 6,
-     "faq": false,
-     "video": true,
-     "downloads": 9
-    },
-    {
-     "site": "macabacus",
-     "url": "https://macabacus.com/valuation/multiples",
-     "words": 1671,
-     "h2": 4,
-     "faq": false,
-     "video": false,
-     "downloads": 1
-    },
-    {
-     "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/ev-ebitda-enterprise-value/",
-     "words": 1617,
-     "h2": 9,
-     "faq": false,
-     "video": true,
-     "downloads": 2
-    }
-   ],
-   "missingSections": [
-    {
-     "heading": "Theory Meets Reality: Why Valuation Multiples Do Not Always Mean Much in Real Life",
-     "sites": [
-      "biws"
-     ]
-    },
-    {
-     "heading": "1. Operating Assumptions",
-     "sites": [
-      "wsp"
-     ]
-    },
-    {
-     "heading": "Unlevered Free Cash Flow",
-     "sites": [
-      "macabacus"
-     ]
-    },
-    {
-     "heading": "Forward-Looking vs. Historical Multiples",
-     "sites": [
-      "macabacus"
-     ]
-    }
-   ],
-   "score": 8.91
   },
   {
    "ours": "https://mnaprep.com/guides/how-to-network-for-investment-banking/",
@@ -8280,6 +8087,136 @@
     }
    ],
    "score": 8.5
+  },
+  {
+   "ours": "https://mnaprep.com/guides/free-cash-flow-explained/",
+   "ourWords": 886,
+   "ourH2": 10,
+   "rivalMaxWords": 2780,
+   "rivals": [
+    {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/accounting/cash-flow-statement/",
+     "words": 2780,
+     "h2": 7,
+     "faq": true,
+     "video": true,
+     "downloads": 11
+    },
+    {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/valuation/levered-free-cash-flow/",
+     "words": 2508,
+     "h2": 5,
+     "faq": false,
+     "video": true,
+     "downloads": 3
+    },
+    {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/financial-statement-analysis/free-cash-flow/",
+     "words": 2223,
+     "h2": 5,
+     "faq": false,
+     "video": true,
+     "downloads": 10
+    },
+    {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/accounting/cash-flow-from-operations/",
+     "words": 2065,
+     "h2": 4,
+     "faq": false,
+     "video": true,
+     "downloads": 10
+    }
+   ],
+   "missingSections": [
+    {
+     "heading": "The Big Idea Behind Valuation and DCF Analysis",
+     "sites": [
+      "biws"
+     ]
+    },
+    {
+     "heading": "Case Study Description",
+     "sites": [
+      "biws"
+     ]
+    },
+    {
+     "heading": "The Cash Flow Statement Under U.S. GAAP vs. IFRS and the Direct Method",
+     "sites": [
+      "biws"
+     ]
+    },
+    {
+     "heading": "Free Cash Flow Adjustments: Lease Asset Additions and “Effective CapEx”",
+     "sites": [
+      "biws"
+     ]
+    },
+    {
+     "heading": "Cash Flow from Operations: Why It’s Not an Ideal Valuation Metric",
+     "sites": [
+      "biws"
+     ]
+    },
+    {
+     "heading": "Cash Flow from Operations Variations in Other Industries (Oil & Gas)",
+     "sites": [
+      "biws"
+     ]
+    }
+   ],
+   "score": 8.37
+  },
+  {
+   "ours": "https://mnaprep.com/guides/corporate-finance-vs-investment-banking/",
+   "ourWords": 648,
+   "ourH2": 7,
+   "rivalMaxWords": 6335,
+   "rivals": [
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/investment-banking/",
+     "words": 6335,
+     "h2": 22,
+     "faq": true,
+     "video": false,
+     "downloads": 0
+    },
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/investment-banking-industry/",
+     "words": 3174,
+     "h2": 9,
+     "faq": false,
+     "video": false,
+     "downloads": 0
+    }
+   ],
+   "missingSections": [
+    {
+     "heading": "Front Office vs. Back Office: What is the Difference?",
+     "sites": [
+      "wsp"
+     ]
+    },
+    {
+     "heading": "Sample Merger Process: Transaction Timeline",
+     "sites": [
+      "wsp"
+     ]
+    },
+    {
+     "heading": "Sales and Trading Division (S&T)",
+     "sites": [
+      "wsp"
+     ]
+    }
+   ],
+   "score": 8
   },
   {
    "ours": "https://mnaprep.com/guides/how-to-get-into-investment-banking/",
@@ -8553,8 +8490,58 @@
    "score": 7.47
   },
   {
+   "ours": "https://mnaprep.com/guides/valuation-multiples/",
+   "ourWords": 828,
+   "ourH2": 10,
+   "rivalMaxWords": 2374,
+   "rivals": [
+    {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/valuation/valuation-multiples/",
+     "words": 2374,
+     "h2": 6,
+     "faq": false,
+     "video": true,
+     "downloads": 9
+    },
+    {
+     "site": "macabacus",
+     "url": "https://macabacus.com/valuation/multiples",
+     "words": 1671,
+     "h2": 4,
+     "faq": false,
+     "video": false,
+     "downloads": 1
+    },
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/ev-ebitda-enterprise-value/",
+     "words": 1617,
+     "h2": 9,
+     "faq": false,
+     "video": true,
+     "downloads": 2
+    }
+   ],
+   "missingSections": [
+    {
+     "heading": "1. Operating Assumptions",
+     "sites": [
+      "wsp"
+     ]
+    },
+    {
+     "heading": "Unlevered Free Cash Flow",
+     "sites": [
+      "macabacus"
+     ]
+    }
+   ],
+   "score": 7.43
+  },
+  {
    "ours": "https://mnaprep.com/guides/dcf-interview-questions/",
-   "ourWords": 1423,
+   "ourWords": 1428,
    "ourH2": 3,
    "rivalMaxWords": 3200,
    "rivals": [
@@ -8603,7 +8590,7 @@
      ]
     }
    ],
-   "score": 7.22
+   "score": 7.21
   },
   {
    "ours": "https://mnaprep.com/guides/what-do-investment-banking-analysts-do/",
@@ -8653,30 +8640,60 @@
    "score": 7.14
   },
   {
-   "ours": "https://mnaprep.com/guides/corporate-finance-vs-investment-banking/",
-   "ourWords": 648,
-   "ourH2": 7,
-   "rivalMaxWords": 6335,
+   "ours": "https://mnaprep.com/guides/net-working-capital-explained/",
+   "ourWords": 643,
+   "ourH2": 8,
+   "rivalMaxWords": 3937,
    "rivals": [
     {
      "site": "wsp",
-     "url": "https://www.wallstreetprep.com/knowledge/investment-banking/",
-     "words": 6335,
-     "h2": 22,
-     "faq": true,
+     "url": "https://www.wallstreetprep.com/knowledge/working-capital/",
+     "words": 3937,
+     "h2": 17,
+     "faq": false,
      "video": false,
-     "downloads": 0
+     "downloads": 4
+    },
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/change-in-net-working-capital-nwc/",
+     "words": 1597,
+     "h2": 9,
+     "faq": false,
+     "video": false,
+     "downloads": 1
+    },
+    {
+     "site": "wsp",
+     "url": "https://www.wallstreetprep.com/knowledge/net-working-capital-nwc/",
+     "words": 1511,
+     "h2": 7,
+     "faq": false,
+     "video": false,
+     "downloads": 1
     }
    ],
    "missingSections": [
     {
-     "heading": "Front Office vs. Back Office: What is the Difference?",
+     "heading": "Working Capital Calculator — Excel Template",
+     "sites": [
+      "wsp"
+     ]
+    },
+    {
+     "heading": "Use AI to Automate NWC Calculations",
+     "sites": [
+      "wsp"
+     ]
+    },
+    {
+     "heading": "Change in NWC Calculator — Excel Template",
      "sites": [
       "wsp"
      ]
     }
    ],
-   "score": 7
+   "score": 7.12
   },
   {
    "ours": "https://mnaprep.com/guides/valuation-methods-explained/",
@@ -8752,7 +8769,7 @@
     {
      "site": "wsp",
      "url": "https://www.wallstreetprep.com/self-study-programs/corporate-restructuring/",
-     "words": 2782,
+     "words": 2747,
      "h2": 3,
      "faq": false,
      "video": false,
@@ -8874,6 +8891,25 @@
     }
    ],
    "score": 6.54
+  },
+  {
+   "ours": "https://mnaprep.com/guides/dividend-discount-model/",
+   "ourWords": 654,
+   "ourH2": 8,
+   "rivalMaxWords": 5923,
+   "rivals": [
+    {
+     "site": "biws",
+     "url": "https://breakingintowallstreet.com/kb/bank-modeling/dividend-discount-model-example-banks/",
+     "words": 5923,
+     "h2": 1,
+     "faq": false,
+     "video": true,
+     "downloads": 7
+    }
+   ],
+   "missingSections": [],
+   "score": 6.5
   },
   {
    "ours": "https://mnaprep.com/terms/",
@@ -9244,7 +9280,7 @@
   {
    "feature": "author",
    "ours": 0,
-   "theirAvg": 61,
+   "theirAvg": 60,
    "leaders": [
     "biws",
     "wsp",
@@ -9254,7 +9290,7 @@
     "macabacus",
     "rareliquid"
    ],
-   "gap": 61
+   "gap": 60
   },
   {
    "feature": "downloads",
@@ -9279,17 +9315,6 @@
     "rareliquid"
    ],
    "gap": 38
-  },
-  {
-   "feature": "toc",
-   "ours": 0,
-   "theirAvg": 37,
-   "leaders": [
-    "biws",
-    "wsp",
-    "mi"
-   ],
-   "gap": 37
   },
   {
    "feature": "deep",
@@ -9320,7 +9345,7 @@
    "type": "interview",
    "ours": 37,
    "leader": "wso",
-   "leaderCount": 3642,
+   "leaderCount": 3644,
    "sitesWithMore": [
     "wso",
     "cfi"
@@ -9570,88 +9595,88 @@
  "crawl": [
   {
    "id": "biws",
-   "crawled": "2026-12-07",
+   "crawled": "2026-12-08",
    "fetched": 214,
    "stats": {
-    "fetched": 0,
-    "cached": 228,
+    "fetched": 228,
+    "cached": 0,
     "blocked": 0,
     "failed": 0
    }
   },
   {
    "id": "wsp",
-   "crawled": "2026-12-07",
+   "crawled": "2026-12-08",
    "fetched": 220,
    "stats": {
-    "fetched": 0,
-    "cached": 231,
+    "fetched": 231,
+    "cached": 0,
     "blocked": 0,
     "failed": 0
    }
   },
   {
    "id": "cfi",
-   "crawled": "2026-12-07",
-   "fetched": 220,
+   "crawled": "2026-12-08",
+   "fetched": 219,
    "stats": {
-    "fetched": 0,
-    "cached": 235,
+    "fetched": 234,
+    "cached": 0,
     "blocked": 0,
-    "failed": 0
+    "failed": 1
    }
   },
   {
    "id": "wso",
-   "crawled": "2026-12-07",
+   "crawled": "2026-12-08",
    "fetched": 220,
    "stats": {
-    "fetched": 0,
-    "cached": 225,
+    "fetched": 225,
+    "cached": 0,
     "blocked": 0,
     "failed": 0
    }
   },
   {
    "id": "mi",
-   "crawled": "2026-12-07",
+   "crawled": "2026-12-08",
    "fetched": 220,
    "stats": {
-    "fetched": 0,
-    "cached": 226,
+    "fetched": 226,
+    "cached": 0,
     "blocked": 0,
     "failed": 0
    }
   },
   {
    "id": "macabacus",
-   "crawled": "2026-12-07",
+   "crawled": "2026-12-08",
    "fetched": 220,
    "stats": {
-    "fetched": 0,
-    "cached": 225,
+    "fetched": 225,
+    "cached": 0,
     "blocked": 0,
     "failed": 0
    }
   },
   {
    "id": "rareliquid",
-   "crawled": "2026-12-07",
+   "crawled": "2026-12-08",
    "fetched": 220,
    "stats": {
-    "fetched": 0,
-    "cached": 224,
+    "fetched": 224,
+    "cached": 0,
     "blocked": 0,
     "failed": 0
    }
   },
   {
    "id": "sow",
-   "crawled": "2026-12-07",
+   "crawled": "2026-12-08",
    "fetched": 10,
    "stats": {
-    "fetched": 0,
-    "cached": 21,
+    "fetched": 21,
+    "cached": 0,
     "blocked": 0,
     "failed": 0
    }

@@ -1,0 +1,52 @@
+{
+ "out": "out/nyc-v1.mp4",
+ "fps": 24,
+ "bpm": 92,
+ "music": "music.mp3",
+ "music_start": 0.0,
+ "caption": "what it must feel like being a first-year IB analyst in NYC",
+ "clips": [
+  {
+   "src": "../../lib/jake-nyc/ltx/01-alarm-pol.mp4",
+   "beats": 3,
+   "in": 0.0
+  },
+  {
+   "src": "../../lib/jake-nyc/ltx/02-subway-pol.mp4",
+   "beats": 2,
+   "in": 0.0
+  },
+  {
+   "src": "../../lib/jake-nyc/ltx/03-avenue-pol.mp4",
+   "beats": 2,
+   "in": 0.0
+  },
+  {
+   "src": "../../lib/jake-nyc/ltx/04-paperdrop-pol.mp4",
+   "beats": 2,
+   "in": 0.0
+  },
+  {
+   "src": "../../lib/jake-nyc/ltx/05-salad-pol.mp4",
+   "beats": 2,
+   "in": 0.0
+  },
+  {
+   "src": "../../lib/jake-nyc/ltx/06-skyline-pol.mp4",
+   "beats": 2,
+   "in": 0.0
+  },
+  {
+   "src": "../../lib/jake-nyc/ltx/07-asleep-pol.mp4",
+   "beats": 2,
+   "in": 0.0
+  },
+  {
+   "src": "../../lib/jake-nyc/ltx/08-rooftop-pol.mp4",
+   "beats": 2,
+   "in": 0.0
+  }
+ ],
+ "loop": true,
+ "loop_tail": 0.5
+}

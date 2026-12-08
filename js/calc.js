@@ -31,6 +31,24 @@
       var r = v.r / 100, g = v.g / 100, d1 = v.d0 * (1 + g);
       return { d1: usd(d1), price: r > g ? usd(d1 / (r - g)) : "r must be above g" };
     },
+    dcf: function (v) {
+      var r = v.wacc / 100, gr = v.gr / 100, g = v.g / 100, pv = 0, f = 0;
+      for (var t = 1; t <= v.years; t++) { f = v.fcf * Math.pow(1 + gr, t - 1); pv += f / Math.pow(1 + r, t); }
+      var pvtv = r > g ? f * (1 + g) / (r - g) / Math.pow(1 + r, v.years) : NaN, ev = pv + pvtv, eq = ev - v.nd;
+      return { pv: usd(pv, 0) + "M", pvtv: usd(pvtv, 0) + "M", ev: usd(ev, 0) + "M", eq: usd(eq, 0) + "M",
+        ps: v.sh > 0 ? usd(eq / v.sh) : "–", tvpct: pct(pvtv / ev, 0) };
+    },
+    lbo: function (v) {
+      var ev0 = v.e0 * v.m0, eq0 = ev0 * (1 - v.debt / 100), ev1 = v.e1 * v.m1, eq1 = ev1 - v.d1, moic = eq1 / eq0;
+      return { ev0: usd(ev0, 0), eq0: usd(eq0, 0), ev1: usd(ev1, 0), eq1: usd(eq1, 0),
+        moic: isFinite(moic) ? moic.toFixed(2) + "x" : "–", irr: moic > 0 ? pct(Math.pow(moic, 1 / v.years) - 1) : "–" };
+    },
+    ad: function (v) {
+      var t = 1 - v.tax / 100, newsh = v.pp * v.stock / 100 / v.ap, cost = v.pp * (1 - v.stock / 100) * v.rate / 100 * t;
+      var base = v.ani + v.tni - cost, e0 = v.ani / v.ash, sh = v.ash + newsh, e1 = (base + v.syn * t) / sh;
+      return { newsh: fix(newsh, 1) + "M", eps0: usd(e0), eps1: usd(e1), chg: pct(e1 / e0 - 1, 1),
+        be: usd(Math.max(0, (e0 * sh - base) / t), 0) + "M" };
+    },
     ebitda: function (v) {
       var ebit = v.ni + v.int + v.tax, e = ebit + v.da;
       return { ebit: usd(ebit, 0) + "M", ebitda: usd(e, 0) + "M", margin: v.rev > 0 ? pct(e / v.rev) : "–" };

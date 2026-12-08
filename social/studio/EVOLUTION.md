@@ -24,3 +24,4 @@ over time". One row per change. Measure before and after on the same test line (
 | Dec 8 | NYC reel | ltx_i2v.py: free generative image-to-video on CPU (LTX 2B distilled + latent upscaler) | own-motion 1.29 vs Veo Lite 1.23, 0 vs 727 cr | studio/ltx_i2v.py |
 | Dec 8 | NYC reel | polish.py: Real-ESRGAN x4 + 24 fps | Veo raw TOPIQ 0.465 -> 0.571; ours 0.477 -> 0.571 | studio/polish.py |
 | Dec 8 | NYC reel | montage.py: voice-less beat-cut reels with typed caption + loop | new format, no voice clock needed | studio/vstudio/montage.py |
+| Dec 8 | zero-credit rule | stills.py: our own Jake stills (SDXL + LCM 8 steps + IP-Adapter scene + face refs from lib/jake-face) + Real-ESRGAN | 0 cr vs 458/still; ~2 min CPU; TOPIQ 0.53 (nano-banana 0.60); hires img2img pass measured worse (0.49), left off | studio/stills.py |

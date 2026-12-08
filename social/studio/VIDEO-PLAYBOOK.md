@@ -7,6 +7,8 @@ is the running log of what got better with each video. Read both before every bu
 ## 0. Rules that came from Bekir's feedback (never break)
 | Rule | Why (his words) |
 |---|---|
+| **Zero credits: every new asset from our own code** (stills.py, ltx_i2v.py, animate.py, polish.py, montage.py; reuse owned music/HeyGen hook) | "use no money or outside credits build out the code urself" (Dec 8) |
+| Our free animation over paid Veo | "i like ours use ours" (Dec 8) |
 | Jake never sits facing camera, silent, while his voice plays | "His mouth movement is gone after the first clip" |
 | No 2D puppet mouth (warping a still to fake speech) | "Puppet still horrible" |
 | Head motion calm: about HeyGen's level (~2.6 px/frame on the desk shot) | "u move the head around too much" |
@@ -99,3 +101,8 @@ Scoreboard (subway shot, Dec 8, all judged at 1080x1920):
 Rules learned: 24 fps end to end for these reels (30-fps interpolation cost -1.5 MUSIQ); no grain/vignette (grain -6 MUSIQ);
 SR must run on the full 1024 frames (pre-shrinking to 540 lost 0.09 TOPIQ); LivePortrait faces are soft (-0.06 TOPIQ), so the rig
 is for life, LTX for action.
+
+Zero-credit pipeline (Dec 8): `stills.py` (scene stills, Jake via IP-Adapter) -> `ltx_i2v.py` -> `polish.py --fps 24` -> `montage.py`.
+Example: `social/vid/2026-12-09/recruiting/run.sh`. Weights: ~/.cache/sdxl (SDXL base, LCM-LoRA, IP-Adapter plus + plus-face, ViT-H),
+~/.cache/ltx (LTX 2B 0.9.8 distilled + T5 bf16). Disk is tight (~70 GB allowance): clean scratch renders after each video.
+Still missing for zero-credit TALKING videos: a local voice (next build: Kokoro-82M, Apache-2.0).

@@ -1,3 +1,10 @@
+# ZERO-CREDIT RULE (Bekir, Dec 8, 2026: "use no money or outside credits build out the code urself")
+**Supersedes every tier/budget line below.** No ElevenLabs, HeyGen, Veo, Higgsfield, vidIQ or any other paid generation.
+Every new video is made by our own code on our own CPU: stills (local open-weight image model), animation (`ltx_i2v.py`,
+`animate.py`), finishing (`polish.py`), music (reuse what we already own, or local generation), judging (`vjudge.py`).
+Already-paid assets (Jake stills, HeyGen hook, music beds) may be reused; nothing new is bought. Posting through Metricool is fine
+(it's a subscription, not per-use credits).
+
 # ElevenLabs credit plan (Dec 7 – Dec 30, 2026)
 
 Start: **108,746 credits left** (Creator plan, 242,266/month, resets Dec 30). Target: 2 videos a day = ~46 videos.

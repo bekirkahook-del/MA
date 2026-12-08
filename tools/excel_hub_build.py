@@ -9,7 +9,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = (ROOT / "tools/lbo-template/index.html").read_text(encoding="utf-8")
 CSS = re.search(r'<meta name="theme-color".*?</style>(?=\s*<script type="application/ld\+json">)', SRC, re.S).group(0)
 URL = "https://mnaprep.com/tools/excel-templates/"
-TITLE = "Free Finance Excel Templates: DCF, LBO, Merger Model and More"
+TITLE = "Free Excel Templates: DCF, LBO, Merger Model, Comps"
 DESC = "Free Excel models for finance interviews: DCF, LBO, accretion/dilution, WACC, terminal value, IRR and more. Live formulas, no sign-up."
 
 # (group, name, file, what it does, example result, guide to learn it)

@@ -21,6 +21,7 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--steps', type=int, default=20); ap.add_argument('--guidance', type=float, default=1.5)
     ap.add_argument('--seed', type=int, default=1247); ap.add_argument('--deepcache', type=int, default=1)
+    ap.add_argument('--chunk_frames', type=int, default=48)
     a = ap.parse_args()
     video, audio, out = (os.path.abspath(p) for p in (a.video, a.audio, a.out))
     os.chdir(REPO)                                   # the repo uses relative paths (configs/, checkpoints/)
@@ -49,17 +50,55 @@ def main():
         h = DeepCacheSDHelper(pipe=pipe)
         h.set_params(cache_interval=3, cache_branch_id=0)
         h.enable()
+    # whisper must run in fp32 (its numpy export rejects bf16): switch autocast off just for the audio encoder
+    for name in ('audio2feat', '_audio2feat'):
+        if hasattr(Audio2Feature, name):
+            fn = getattr(Audio2Feature, name)
+            def wrap(self, *ar, _fn=fn, **kw):
+                with torch.autocast('cpu', enabled=False):
+                    return _fn(self, *ar, **kw)
+            setattr(Audio2Feature, name, wrap)
+    # bf16 weights stored once (AMX matmuls, half the RAM); inputs cast at the UNet door, outputs back to fp32
+    pipe.unet.to(torch.bfloat16)
+    _fwd = pipe.unet.forward
+    def unet_bf16(sample, timestep, encoder_hidden_states=None, *ar, **kw):
+        o = _fwd(sample.to(torch.bfloat16), timestep,
+                 None if encoder_hidden_states is None else encoder_hidden_states.to(torch.bfloat16), *ar, **kw)
+        if hasattr(o, 'sample'):
+            o.sample = o.sample.float()
+        elif isinstance(o, tuple):
+            o = tuple(x.float() if torch.is_tensor(x) else x for x in o)
+        return o
+    pipe.unet.forward = unet_bf16
     set_seed(a.seed)
     print(f'loaded in {time.time() - t0:.0f}s', flush=True)
+    import subprocess, tempfile
     t1 = time.time()
-    with torch.autocast('cpu', dtype=torch.bfloat16):
-        pipe(video_path=video, audio_path=audio, video_out_path=out, num_frames=config.data.num_frames,
+    tmp = tempfile.mkdtemp(prefix='ls_')
+    dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', audio],
+                               capture_output=True, text=True).stdout.strip())
+    step = a.chunk_frames / 25.0                      # 48 frames = 3 LatentSync windows of 16, bounded RAM
+    parts, k = [], 0
+    while k * step < dur - 0.05:
+        s0 = k * step; ln = min(step, dur - s0)
+        v = os.path.join(tmp, f'v{k}.mp4'); w = os.path.join(tmp, f'a{k}.wav'); o = os.path.join(tmp, f'o{k}.mp4')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{s0:.3f}', '-i', video, '-t', f'{ln:.3f}', '-an',
+                        '-r', '25', '-c:v', 'libx264', '-crf', '12', v], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{s0:.3f}', '-i', audio, '-t', f'{ln:.3f}', '-ar', '16000',
+                        '-ac', '1', w], check=True)
+        pipe(video_path=v, audio_path=w, video_out_path=o, num_frames=config.data.num_frames,
              num_inference_steps=a.steps, guidance_scale=a.guidance, weight_dtype=torch.float32,
              width=config.data.resolution, height=config.data.resolution,
-             mask_image_path=config.data.mask_image_path,
-             temp_dir=os.path.join(os.path.dirname(out), 'ls_tmp'))
+             mask_image_path=config.data.mask_image_path, temp_dir=os.path.join(tmp, f't{k}'))
+        parts.append(o); k += 1
+        import gc; gc.collect()
+        print(f'chunk {k} done ({time.time() - t1:.0f}s)', flush=True)
+    lst = os.path.join(tmp, 'list.txt')
+    open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-i', audio, '-map', '0:v',
+                    '-map', '1:a', '-c:v', 'libx264', '-crf', '15', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest',
+                    out], check=True)
     print(f'latentsync done in {time.time() - t1:.0f}s -> {out}', flush=True)
-
 
 if __name__ == '__main__':
     main()

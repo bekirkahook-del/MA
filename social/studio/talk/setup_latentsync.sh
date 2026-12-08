@@ -12,6 +12,12 @@ if [ ! -d "$ROOT/LatentSync/.git" ]; then
     "$ROOT/LatentSync/latentsync/pipelines/lipsync_pipeline.py"
   sed -i 's/    if cuda_str == "cuda":/    if cuda_str in ("cuda", "cpu"):/; s/providers=\["CUDAExecutionProvider"\],/providers=["CPUExecutionProvider"],/' \
     "$ROOT/LatentSync/latentsync/utils/face_detector.py"
+  python3 - "$ROOT/LatentSync/latentsync/utils/image_processor.py" <<'PY'
+import sys; p = sys.argv[1]; s = open(p).read()
+s = s.replace('        if device == "cpu":\n            self.face_detector = None\n        else:\n            self.face_detector = FaceDetector(device=device)',
+              '        self.face_detector = FaceDetector(device=device)')
+open(p, 'w').write(s)
+PY
 fi
 python3 - "$ROOT" <<'PY'
 import os, sys, urllib.request

@@ -72,7 +72,7 @@ def match_light(new, old, m):
     for c in range(3):
         ma, sa = a[..., c][w].mean(), a[..., c][w].std() + 1e-3
         mb, sb = b[..., c][w].mean(), b[..., c][w].std() + 1e-3
-        k = sb / sa if c == 0 else 1.0           # keep the new face's own shading contrast, move its colour cast
+        k = 1.0                                   # shift only (Dec 10: rescaling contrast drew dark rings in backlight)
         a[..., c] = (a[..., c] - ma) * k + mb
     return cv2.cvtColor(np.clip(a, 0, 255).astype(np.uint8), cv2.COLOR_LAB2RGB).astype(np.float32)
 

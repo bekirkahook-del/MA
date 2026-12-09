@@ -147,9 +147,14 @@ def make_motion(sh_, d, still, log, rep):
                 continue
             if sh_.get('jake', True) and not os.path.exists(lk):
                 sh([PY, f'{HERE}/idlock.py', still, raw, lk], log, cwd=JV)
-            src = lk if os.path.exists(lk) else raw
-            s = last_json(sh([PY, f'{HERE}/shotscore.py', '--video', '--prompt', sh_['prompt'], src], log, cwd=JV).stdout)
-            s['file'] = src
+            # score the raw take AND the face-locked one; the lock is not always better (big head turns, backlight)
+            vs = [v for v in (raw, lk) if os.path.exists(v)]
+            sc = sh([PY, f'{HERE}/shotscore.py', '--video', '--prompt', sh_['prompt'], *vs], log, cwd=JV).stdout
+            rows = [json.loads(l) for l in sc.splitlines() if l.startswith('{')]
+            for r_ in rows:
+                r_['file'] = os.path.join(d, r_['file'])
+            s = max(rows, key=lambda r_: r_['score'] + (3 * r_['jake'] if sh_.get('jake', True) else 0)) if rows else {}
+            src = s.get('file', raw)
             s['pass'] = (s.get('jake', 1) >= 0.74 or not sh_.get('jake', True)) and s.get('warp', 0) <= 4.0
             takes.append(s)
             if s['pass'] and (not sh_.get('jake', True) or s.get('jake', 0) >= 0.8):

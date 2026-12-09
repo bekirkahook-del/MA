@@ -82,7 +82,13 @@ def main():
         d = W.get_kp_info(W.prepare_source(ci['img_crop_256x256']))
         if d0 is None:
             d0 = d
-        R = P.get_rotation_matrix(s['pitch'] + (d['pitch'] - d0['pitch']), s['yaw'] + (d['yaw'] - d0['yaw']), s['roll'])
+        dy, dp = float(d['yaw'] - d0['yaw']), float(d['pitch'] - d0['pitch'])
+        # LivePortrait breaks on big head turns (Dec 10, stairs shot: bruise-like blotches around the eyes in 3/4
+        # profile). Full lock up to 8 deg of turn, fade out by 20 deg; past that the take's own face stays.
+        wgt = float(np.clip(1 - (max(abs(dy), abs(dp)) - 8) / 12, 0, 1))
+        if wgt <= 0:
+            outf.append(fr); continue
+        R = P.get_rotation_matrix(s['pitch'] + dp, s['yaw'] + dy, s['roll'])
         exp = s['exp'] + (d['exp'] - d0['exp'])
         x_d = s['scale'] * (s['kp'] @ R + exp) + s['t']
         x_d = W.stitching(x_s, x_d)
@@ -99,7 +105,7 @@ def main():
         fh = int((f.bbox[3] - f.bbox[1]) * 0.08)
         mk = cv2.erode(mk, np.ones((5, 5), np.uint8), iterations=max(1, fh // 6))
         mk = cv2.GaussianBlur(mk, (0, 0), max(3, fh / 2))
-        mask = mk[..., None]
+        mask = mk[..., None] * wgt
         # match the take's lighting on this frame (the scene may get darker/brighter during the shot)
         m2 = cv2.resize(W.inference_cfg.mask_crop[..., 0] if W.inference_cfg.mask_crop.ndim == 3 else W.inference_cfg.mask_crop,
                         (I.shape[1], I.shape[0])).astype(np.float32) / 255.0

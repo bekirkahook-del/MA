@@ -27,6 +27,7 @@ import argparse, glob, json, math, os, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 PY = os.path.expanduser('~/.venvs/jv/bin/python')
 JV = os.path.expanduser('~/.cache/talk/JoyVASA')
+JAKE_STILL, JAKE_TAKE = 0.86, 0.84   # vs canonical refs: owned stills 0.96+, student set 0.82-0.90, off-model 0.78-0.84
 
 
 def sh(args, log, cwd=None):
@@ -126,7 +127,10 @@ def make_still(sh_, d, log, rep):
     sc = sh([PY, f'{HERE}/shotscore.py', '--prompt', sh_['prompt'], *ok], log, cwd=JV).stdout
     rows = [json.loads(l) for l in sc.splitlines() if l.startswith('{')]
     if sh_.get('jake', True):
-        good = [r for r in rows if r['jake'] >= 0.78] or rows
+        good = [r for r in rows if r['jake'] >= JAKE_STILL]   # Dec 10: no fallback to off-model Jakes
+        if not good:
+            rep['still_scores'] = rows
+            return None
     else:
         good = rows
     best = max(good, key=lambda r: r['score'])
@@ -143,7 +147,7 @@ def make_motion(sh_, d, still, log, rep):
     if sh_.get('kind', 'ltx') == 'ltx':
         nf = int(math.ceil((need + 4 - 1) / 8.0)) * 8 + 1
         takes = []
-        for seed in sh_.get('seeds', [7, 21]):
+        for seed in sh_.get('seeds', [7, 21, 42] if sh_.get('jake', True) else [7, 21]):
             raw = os.path.join(d, f'take-{seed}.raw.mp4'); lk = os.path.join(d, f'take-{seed}.mp4')
             if not os.path.exists(raw):
                 sh([PY, f'{HERE}/ltx_i2v.py', still, raw, '--frames', nf, '--seed', seed, '--prompt',
@@ -151,7 +155,7 @@ def make_motion(sh_, d, still, log, rep):
                     f"{sh_['motion']}. Smooth natural motion, consistent character, cinematic."], log)
             if not os.path.exists(raw):
                 continue
-            if sh_.get('jake', True) and not os.path.exists(lk):
+            if sh_.get('jake', True) and sh_.get('lock') and not os.path.exists(lk):   # idlock off by default: Bekir saw the pasted face lag
                 sh([PY, f'{HERE}/idlock.py', still, raw, lk], log, cwd=JV)
             # score the raw take AND the face-locked one; the lock is not always better (big head turns, backlight)
             vs = [v for v in (raw, lk) if os.path.exists(v)]
@@ -161,10 +165,10 @@ def make_motion(sh_, d, still, log, rep):
                 r_['file'] = os.path.join(d, r_['file'])
             s = max(rows, key=lambda r_: r_['score'] + (3 * r_['jake'] if sh_.get('jake', True) else 0)) if rows else {}
             src = s.get('file', raw)
-            s['pass'] = ((s.get('jake', 1) >= 0.74 or not sh_.get('jake', True)) and s.get('warp', 0) <= 4.0
+            s['pass'] = ((s.get('jake', 1) >= JAKE_TAKE or not sh_.get('jake', True)) and s.get('warp', 0) <= 4.0
                          and s.get('drift', 0) <= 99 and s.get('blob', 0) <= 0.07)   # drift is noisy with light changes (stairs 32.8 clean, walk 8.4 jeans): scored, reviewed by eye, not gated
             takes.append(s)
-            if s['pass'] and (not sh_.get('jake', True) or s.get('jake', 0) >= 0.8):
+            if s['pass'] and (not sh_.get('jake', True) or s.get('jake', 0) >= 0.9):
                 break                                # clearly good first take (or no Jake to drift): save ~15 min
         rep['takes'] = takes
         good = [t for t in takes if t['pass']]
@@ -175,7 +179,7 @@ def make_motion(sh_, d, still, log, rep):
         rep['fallback'] = 'rig (no LTX take passed)'
     dur = need / 24.0 + 0.2
     sh([PY, f'{HERE}/animate.py', still, out, '--dur', f'{dur:.2f}', '--fps', 24, '--cam', sh_.get('cam', 'push'),
-        '--amt', sh_.get('amt', 1.0), '--fx', sh_.get('fx', ''), '--faces', 'all' if sh_.get('jake', True) else 'none'],
+        '--amt', sh_.get('amt', 1.0), '--fx', sh_.get('fx', ''), '--faces', sh_.get('faces', 'none')],
        log, cwd=JV)
     return out if os.path.exists(out) else None
 
@@ -183,7 +187,8 @@ def make_motion(sh_, d, still, log, rep):
 def finish(sh_, d, take, log):
     out = os.path.join(d, 'final.mp4')
     if not os.path.exists(out):
-        sh([PY, f'{HERE}/polish.py', take, out, '--sr', 'anime', '--grain', 0, '--fps', 24, '--max', int(sh_['frames']) + 4], log)
+        sh([PY, f'{HERE}/polish.py', take, out, '--sr', 'anime', '--grain', 0, '--fps', 24, '--max', int(sh_['frames']) + 4,
+            '--pre', 540], log)
     return out if os.path.exists(out) else None
 
 

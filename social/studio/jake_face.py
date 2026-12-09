@@ -19,7 +19,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, 'talk'))
 sys.path.insert(0, os.environ.get('JOYVASA', os.path.expanduser('~/.cache/talk/JoyVASA')))
 FACES = os.path.join(HERE, '..', 'vid', 'lib', 'jake-face')
-PICK = ['00-', '01-', '02-', '04-', '05-', '08-', '11-', '13-', '16-']
+# Canonical Jake = the 8 paid NYC stills (analyst Jake). Dec 10: a mixed ref set let off-model Jakes pass
+# (s12 0.81, s14 0.78 vs 0.96+ for shots cut from owned stills); Bekir: "u use two different jakes".
+PICK = ['00-', '01-', '02-', '03-', '04-', '05-', '06-', '07-']
 SD = os.path.expanduser('~/.cache/sdxl')
 
 

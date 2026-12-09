@@ -1,0 +1,113 @@
+{
+ "shots": [
+  {
+   "id": "s01",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, a cozy suburban family house at dusk in December, snow on the roof, warm glowing windows, holiday lights and a wreath on the door, snow falling, no people, no text",
+   "motion": "snow falls gently, the holiday lights twinkle, slow push in toward the house",
+   "frames": 31
+  },
+  {
+   "id": "s02",
+   "kind": "ltx",
+   "jake": true,
+   "init": "/home/user/MA/social/vid/lib/jake-nyc/03-avenue.png",
+   "strengths": [
+    0.45,
+    0.5,
+    0.55
+   ],
+   "prompt": "young analyst Jake in a navy suit holding a coffee walking down a snowy New York street on a December evening, snow falling, holiday lights, warm shop windows, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake walks toward the camera through falling snow, smiling",
+   "frames": 95
+  },
+  {
+   "id": "s03",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, a big family gathered around a holiday dinner table with a roast turkey, grandmother, uncle, mom and dad looking expectantly toward the camera, warm dining room with Christmas lights, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+   "motion": "the whole family slowly turns their heads to look at the camera expectantly",
+   "frames": 112
+  },
+  {
+   "id": "s04",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, close-up of a sweet grandmother with glasses at a holiday dinner table leaning in with a curious squint, Christmas lights behind her, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+   "motion": "the grandmother leans in slowly with a curious squint",
+   "frames": 71
+  },
+  {
+   "id": "s05",
+   "kind": "ltx",
+   "jake": true,
+   "init": "/home/user/MA/social/vid/lib/jake/energy-drink-dinner.jpg",
+   "strengths": [
+    0.4,
+    0.5,
+    0.55
+   ],
+   "prompt": "young Jake in a navy hoodie with a napkin tucked in his collar at a festive holiday family dinner table, plate of roast turkey and mashed potatoes, Christmas lights behind him, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake talks excitedly and gestures with his fork as he explains",
+   "frames": 68
+  },
+  {
+   "id": "s06",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, family members at a holiday dinner table with glazed bored eyes, an uncle asleep in his chair, warm dining room, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+   "motion": "the uncle's head slowly droops as he dozes, the others blink with glazed eyes",
+   "frames": 32
+  },
+  {
+   "id": "s07",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, a sweet grandmother with glasses at a holiday dinner table nodding and holding up a small old home printer hopefully, warm dining room with Christmas lights, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+   "motion": "the grandmother nods slowly, then lifts the little printer with a hopeful smile",
+   "frames": 116
+  },
+  {
+   "id": "s08",
+   "kind": "ltx",
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake/panic-closeup-phone.jpg",
+   "prompt": "close-up of young Jake staring at his glowing phone in panic, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake stares at his buzzing phone in panic, eyes wide, the phone light flickers on his face",
+   "frames": 98
+  },
+  {
+   "id": "s09",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, a happy family laughing and eating at a holiday dinner table with one empty chair and an untouched plate in the foreground, warm dining room with Christmas lights, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+   "motion": "the family keeps laughing and eating around the empty chair, slow push in on the empty chair",
+   "frames": 90
+  }
+ ]
+}

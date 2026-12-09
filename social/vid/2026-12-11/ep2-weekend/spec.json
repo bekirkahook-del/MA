@@ -1,0 +1,134 @@
+{
+ "title": "Ep 2: the weekend migration (nature doc)",
+ "out": "out/ep2-weekend.mp4",
+ "fps": 24,
+ "grade": "film",
+ "voice": {
+  "file": "vo106.mp3",
+  "words": "words106.json",
+  "tighten": {
+   "max_gap": 0.45,
+   "keep": 0.3
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "/home/user/MA/social/vid/2026-12-08/nyc/music.mp3",
+  "gain": 0.22
+ },
+ "whoosh": "/home/user/MA/social/vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.12,
+ "sfx": [
+  {
+   "file": "/home/user/MA/social/vid/lib/sfx/scratch.mp3",
+   "at": "w:He-0.08",
+   "gain": 0.35
+  },
+  {
+   "file": "/home/user/MA/social/vid/lib/sfx/rimshot.mp3",
+   "at": "w:says..end",
+   "gain": 0.35
+  }
+ ],
+ "shots": [
+  {
+   "type": "clip",
+   "src": "shots/s01/final.mp4",
+   "at": 0,
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s02/final.mp4",
+   "at": "w:The",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s03/final.mp4",
+   "at": "w:His",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s04/final.mp4",
+   "at": "w:Then...",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s05/final.mp4",
+   "at": "w:The#3",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s06/final.mp4",
+   "at": "w:On",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s07/final.mp4",
+   "at": "w:He",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s08/final.mp4",
+   "at": "w:On#2",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s09/final.mp4",
+   "at": "w:Monday",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s10/final.mp4",
+   "at": "w:Relaxing",
+   "enter": "cut"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:The",
+   "lines": [
+    "6:58 PM Friday.",
+    "Why does he never leave?"
+   ],
+   "zone": "top"
+  },
+  {
+   "kind": "doc",
+   "from": "w:first-year-0.25",
+   "to": "w:His-0.3",
+   "name": "EP. 2: THE WEEKEND MIGRATION",
+   "latin": "Analysta exhaustus",
+   "place": "Native habitat: Midtown Manhattan",
+   "zone": "low",
+   "hide_captions": true
+  }
+ ],
+ "captions": {
+  "replace": {
+   "six": "6:58",
+   "fifty-eight": "",
+   "p.m.": "PM."
+  },
+  "highlight": [
+   "migrate.",
+   "shadow",
+   "small",
+   "brunch.",
+   "not.",
+   "window.",
+   "\"Relaxing,\""
+  ]
+ },
+ "cut_punch": 0
+}

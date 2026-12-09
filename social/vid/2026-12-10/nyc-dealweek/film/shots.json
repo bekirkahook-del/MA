@@ -74,13 +74,19 @@
     0.55,
     0.65
    ],
-   "prompt": "Jake in a navy suit walking confidently toward the camera down a sunny Midtown Manhattan avenue with a coffee cup, yellow taxis and commuters, Every person in the scene is a Pixar 3D animated cartoon character",
-   "motion": "Jake in his navy suit and navy suit trousers strides toward the camera sipping his coffee, commuters walk past, tracking shot",
+   "prompt": "medium shot from the waist up, Jake in a navy suit walking confidently toward the camera down a sunny Midtown Manhattan avenue with a coffee cup, yellow taxis behind him, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake walks toward the camera sipping his coffee, gentle walking bob, the city moves behind him, tracking shot",
    "jake": true,
    "direct": "/home/user/MA/social/vid/lib/jake-nyc/03-avenue.png",
    "seeds": [
-    21,
-    33
+    7,
+    21
+   ],
+   "init_crop": [
+    0.25,
+    0.14,
+    0.75,
+    0.636
    ]
   },
   {

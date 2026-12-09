@@ -13,3 +13,6 @@ social/vid/**/*.log
 social/vid/2026-12-09/recruiting/old/
 social/vid/**/*.parts/
 social/vid/**/cand/
+social/vid/**/shots/*/take-*
+social/vid/**/shots/*/log.txt
+social/vid/**/.vstudio/

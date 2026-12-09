@@ -217,7 +217,27 @@ def card_cta(age, url='mnaprep.com', l1='Get the job first.', l3='Interview prac
     return scale_about(img, pop(age, 0.2), (W / 2, 1210))
 
 
-CARDS = {'hook': card_hook, 'title': card_title, 'rank': card_rank, 'text': card_text,
+def card_doc(age, name, latin='', place='', zone='lower', **_):
+    """Nature-documentary species caption (lower left): bold name, italic-style latin line, thin rule; fades in."""
+    img = Image.new('RGBA', (W, H))
+    d = ImageDraw.Draw(img)
+    a = int(255 * min(1.0, age / 0.35))
+    x, y = 70, 1180 if zone == 'lower' else 300
+    sh = (0, 0, 0, int(a * 0.75))
+    for dx, dy in ((3, 3), (2, 2)):
+        d.text((x + dx, y + dy), name, font=font(FONT, 64), fill=sh)
+    d.text((x, y), name, font=font(FONT, 64), fill=(255, 255, 255, a))
+    w = d.textlength(name, font=font(FONT, 64))
+    d.rectangle((x, y + 86, x + min(w, 760) * min(1.0, age / 0.5), y + 90), fill=(255, 212, 0, a))
+    if latin:
+        d.text((x + 2, y + 104), latin, font=font(FONT_B, 42), fill=(0, 0, 0, int(a * 0.7)))
+        d.text((x, y + 102), latin, font=font(FONT_B, 42), fill=(235, 235, 235, a))
+    if place:
+        d.text((x, y + 160), place, font=font(FONT_B, 32), fill=(200, 205, 220, a))
+    return img
+
+
+CARDS = {'hook': card_hook, 'doc': card_doc, 'title': card_title, 'rank': card_rank, 'text': card_text,
          'suspense': card_suspense, 'cta': card_cta}
-ZONE_DEFAULT = {'hook': 'lower', 'title': 'center', 'rank': 'lower', 'text': 'lower', 'suspense': 'lower',
+ZONE_DEFAULT = {'hook': 'lower', 'doc': 'lower', 'title': 'center', 'rank': 'lower', 'text': 'lower', 'suspense': 'lower',
                 'cta': 'lower'}

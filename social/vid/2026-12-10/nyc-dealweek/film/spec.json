@@ -1,0 +1,152 @@
+{
+ "title": "NYC deal week (nature doc)",
+ "out": "out/dealweek-film.mp4",
+ "fps": 24,
+ "grade": "film",
+ "voice": {
+  "file": "vo106.mp3",
+  "words": "words106.json",
+  "tighten": {
+   "max_gap": 0.45,
+   "keep": 0.3
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../2026-12-08/nyc/music.mp3",
+  "gain": 0.22
+ },
+ "whoosh": "../../../lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.12,
+ "shots": [
+  {
+   "type": "clip",
+   "src": "shots/s01/final.mp4",
+   "at": 0,
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s02/final.mp4",
+   "at": "w:we",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s03/final.mp4",
+   "at": "w:first-year-0.25",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s04/final.mp4",
+   "at": "w:dawn,-0.3",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s05/final.mp4",
+   "at": "w:Confident.-0.1",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s06/final.mp4",
+   "at": "w:noon,-0.3",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s07/final.mp4",
+   "at": "w:approaches-0.05",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s08/final.mp4",
+   "at": "w:It-0.05",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s09/final.mp4",
+   "at": "w:Dinner-0.05",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s10/final.mp4",
+   "at": "w:eleven,-0.3",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s11/final.mp4",
+   "at": "w:He#2-0.05",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s12/final.mp4",
+   "at": "w:two-0.3",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s13/final.mp4",
+   "at": "w:printing-0.05",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s14/final.mp4",
+   "at": "w:four,-0.3",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s15/final.mp4",
+   "at": "w:for-0.05",
+   "enter": "cut"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:we",
+   "lines": [
+    "NYC analyst, deal week:",
+    "home at 4 AM. Worth it?"
+   ],
+   "zone": "top"
+  },
+  {
+   "kind": "doc",
+   "from": "w:first-year-0.25",
+   "to": "w:dawn,-0.3",
+   "name": "THE FIRST-YEAR ANALYST",
+   "latin": "Analysta exhaustus",
+   "place": "Native habitat: Midtown Manhattan"
+  }
+ ],
+ "captions": {
+  "replace": {
+   "two": "2",
+   "a.m.,": "AM,",
+   "four,": "4,",
+   "eleven,": "11,"
+  },
+  "highlight": [
+   "rare",
+   "Confident.",
+   "Caffeinated.",
+   "never",
+   "blinking.",
+   "not.",
+   "sacred",
+   "nest..."
+  ]
+ },
+ "cut_punch": 0
+}

@@ -120,6 +120,8 @@ def main():
     ap.add_argument('--n', type=int, default=1)
     ap.add_argument('--init', help='start from this still (img2img): keeps a paid still\'s look/lighting/Jake, new scene')
     ap.add_argument('--strength', type=float, default=0.7)
+    ap.add_argument('--init-crop', default='', help='x0,y0,x1,y1 (fractions): crop the init still first = a close-up '
+                    'of the paid still (img2img keeps composition, so "close-up" in words alone does nothing)')
     ap.add_argument('--many', default='', help='"out1.png:0.7:1,out2.png:0.8:2" = several img2img candidates, one model load')
     a = ap.parse_args()
     torch.set_num_threads(os.cpu_count() or 4)
@@ -134,6 +136,9 @@ def main():
     if a.init:
         from PIL import Image
         im0 = Image.open(a.init).convert('RGB')
+        if a.init_crop:
+            x0, y0, x1, y1 = [float(v) for v in a.init_crop.split(',')]
+            im0 = im0.crop((int(x0 * im0.width), int(y0 * im0.height), int(x1 * im0.width), int(y1 * im0.height)))
         s_ = max(a.w / im0.width, a.h / im0.height)
         im0 = im0.resize((round(im0.width * s_), round(im0.height * s_)), Image.LANCZOS)
         x_, y_ = (im0.width - a.w) // 2, (im0.height - a.h) // 2

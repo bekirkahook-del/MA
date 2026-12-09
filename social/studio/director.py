@@ -67,6 +67,8 @@ def make_still(sh_, d, log, rep):
              '--jake', int(sh_.get('jake', True))]
         if sh_.get('init'):
             a += ['--init', sh_['init'], '--strength', strengths[0]]
+            if sh_.get('init_crop'):
+                a += ['--init-crop', ','.join(map(str, sh_['init_crop']))]
         sh(a, log)
     for i, (st, seed) in enumerate(tries):
         if i >= len(strengths) and ok:
@@ -76,6 +78,8 @@ def make_still(sh_, d, log, rep):
             a = [PY, f'{HERE}/flux_stills.py', raw, '--prompt', sh_['prompt'], '--seed', seed, '--jake', int(sh_.get('jake', True))]
             if sh_.get('init'):
                 a += ['--init', sh_['init'], '--strength', st]
+                if sh_.get('init_crop'):
+                    a += ['--init-crop', ','.join(map(str, sh_['init_crop']))]
             sh(a, log)
         if not os.path.exists(raw):
             continue

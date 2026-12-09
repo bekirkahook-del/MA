@@ -34,13 +34,19 @@
    "frames": 47,
    "init": "/home/user/MA/social/vid/lib/jake-nyc/02-subway.png",
    "strengths": [
-    0.7,
-    0.75,
-    0.8
+    0.35,
+    0.45,
+    0.55
    ],
    "cam": "push",
-   "prompt": "close-up portrait of Jake in a navy suit inside a subway car, sleepy half-closed eyes, soft fluorescent light, blurred commuters behind him, Every person in the scene is a Pixar 3D animated cartoon character",
-   "jake": true
+   "prompt": "close-up portrait of Jake in a navy suit inside a subway car, sleepy half-closed eyes, soft fluorescent light, blurred commuters behind him, shallow depth of field, background softly blurred. Every person in the scene is a Pixar 3D animated cartoon character",
+   "jake": true,
+   "init_crop": [
+    0.27,
+    0.2,
+    0.77,
+    0.696
+   ]
   },
   {
    "id": "s04",
@@ -104,13 +110,19 @@
    "frames": 39,
    "init": "/home/user/MA/social/vid/lib/jake-nyc/04-paperdrop.png",
    "strengths": [
-    0.7,
-    0.75,
-    0.8
+    0.35,
+    0.45,
+    0.55
    ],
    "cam": "push",
-   "prompt": "close-up of Jake in a white shirt and navy tie at his desk, frozen forced smile, eyes wide, a towering stack of papers beside his face, Every person in the scene is a Pixar 3D animated cartoon character",
-   "jake": true
+   "prompt": "close-up of Jake in a white shirt and navy tie at his desk, frozen forced smile, eyes wide, a towering stack of papers beside his face, shallow depth of field, background softly blurred. Every person in the scene is a Pixar 3D animated cartoon character",
+   "jake": true,
+   "init_crop": [
+    0.22,
+    0.2,
+    0.72,
+    0.696
+   ]
   },
   {
    "id": "s09",
@@ -148,13 +160,19 @@
    "frames": 28,
    "init": "/home/user/MA/social/vid/lib/jake-nyc/06-skyline.png",
    "strengths": [
-    0.65,
-    0.75,
-    0.85
+    0.35,
+    0.45,
+    0.55
    ],
    "cam": "push",
-   "prompt": "close-up of Jake at 11 PM, tired deadpan face lit by the blue glow of his monitors, dark office behind him, Every person in the scene is a Pixar 3D animated cartoon character",
-   "jake": true
+   "prompt": "close-up of Jake at 11 PM, tired deadpan face lit by the blue glow of his monitors, dark office behind him, shallow depth of field, background softly blurred. Every person in the scene is a Pixar 3D animated cartoon character",
+   "jake": true,
+   "init_crop": [
+    0.3,
+    0.26,
+    0.8,
+    0.756
+   ]
   },
   {
    "id": "s12",

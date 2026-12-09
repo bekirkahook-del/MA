@@ -1,57 +1,12 @@
 [
  {
-  "store": "https://lejoyce-boutique.myshopify.com",
-  "email": "lejoyceboutique@gmail.com",
-  "score": 5,
-  "issues": [
-   "no meta description (Google shows random text)",
-   "no product reviews app found",
-   "no social share image (links look blank when shared)",
-   "no social links on homepage",
-   "70 of 84 products have almost no description"
-  ]
- },
- {
-  "store": "https://raisedonroses.myshopify.com",
-  "email": "raisedonroses@gmail.com",
-  "score": 4,
-  "issues": [
-   "no meta description (Google shows random text)",
-   "no product reviews app found",
-   "no social share image (links look blank when shared)",
-   "318 of 661 variants sold out"
-  ]
- },
- {
-  "store": "https://hippiecowgirlboutique.myshopify.com",
-  "email": "nancyblum8236@gmail.com",
-  "score": 4,
-  "issues": [
-   "no meta description (Google shows random text)",
-   "no product reviews app found",
-   "284 of 617 variants sold out",
-   "7 products have no photo"
-  ]
- },
- {
-  "store": "https://shopharpervale.com",
-  "email": "support@shopharpervale.com",
-  "score": 4,
-  "issues": [
-   "no meta description (Google shows random text)",
-   "no product reviews app found",
-   "no social share image (links look blank when shared)",
-   "no social links on homepage"
-  ]
- },
- {
-  "store": "https://new-lee-made.myshopify.com",
-  "email": "info@newleemade.com",
+  "store": "https://tamarahonaman.myshopify.com",
+  "email": "info@tamarahonaman.com",
   "score": 3,
   "issues": [
-   "no meta description (Google shows random text)",
    "no product reviews app found",
-   "no social share image (links look blank when shared)"
+   "246 of 250 products have almost no description",
+   "241 products have no photo"
   ]
  }
 ]

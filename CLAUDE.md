@@ -79,3 +79,7 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 ## Calculators, templates, SEO tools (Dec 8, 2026)
 - In-guide calculators: `js/calc.js` + `python3 tools/calcs_inject.py` (also reruns toc.py). Excel models: `python3 tools/templates_build.py` -> `templates/*.xlsx`; hub page `python3 tools/excel_hub_build.py` -> `/tools/excel-templates/`.
 - After any guide change: `python3 tools/seo_boost.py` (add `--bump` after real content changes; syncs sitemap lastmod so the IndexNow ping fires) and `python3 tools/llms_build.py` (llms.txt + llms-full.txt).
+
+## God Squad (Dec 9, 2026)
+- Store sales team for the Blue Chip Financial Shopify/TikTok Shop store: agents `god-squad` (commander) + `gs-plutus` (money/kill rules), `gs-ares` (paid ads), `gs-athena` (offers/creative), `gs-hephaestus` (store fixes), `gs-hermes` (free traffic). Law, caps, ledger, log: `social/godsquad/`. Money math: `node social/godsquad/plutus.mjs math|verdict|cap` (tests: `tests/godsquad.test.mjs`).
+- Bekir: "u will never talk to me about these agents u will do it all by urself", "allow everything never ask". The squad never asks or notifies him; its only report is `social/godsquad/LOG.md`. CLAUDE.md safety rules still bind it.

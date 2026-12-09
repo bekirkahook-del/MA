@@ -4,8 +4,9 @@
   ~/.venvs/jv/bin/python social/studio/vjudge.py a.mp4 b.mp4 ...
 
 Every clip is first scaled to delivery size (1080x1920, as the viewer sees it on a phone), then:
-  look     pyiqa no-reference image quality, mean of 8 frames: MUSIQ (0-100) and TOPIQ-NR (0-1). Research-standard
-           judges, not ours. Sharpness, noise, compression, aesthetics.
+  look     pyiqa no-reference image quality, mean of 8 frames: MUSIQ (0-100) and TOPIQ-NR (0-1) = technical
+           (they punish dark night scenes); LAION aesthetic (1-10) = does it look good. Bekir's eye matched LAION, not
+           MUSIQ, on Dec 9: recruiting v2 (bright, "looks very bad") 5.45 < film rework 5.67 ~ NYC (paid stills) 5.72.
   motion   optical flow (Farneback) at 30 fps-equivalent, in 1080-px units:
              move      mean px/frame of everything
              own       px/frame NOT explained by one camera move (homography residual) = things that move by
@@ -36,7 +37,7 @@ def look(frames):
     import torch, pyiqa
     torch.set_num_threads(4)
     if not hasattr(look, 'm'):
-        look.m = {k: pyiqa.create_metric(k, device='cpu') for k in ('musiq', 'topiq_nr')}
+        look.m = {k: pyiqa.create_metric(k, device='cpu') for k in ('musiq', 'topiq_nr', 'laion_aes')}
     idx = np.linspace(0, len(frames) - 1, 8).astype(int)
     res = {}
     for k, m in look.m.items():

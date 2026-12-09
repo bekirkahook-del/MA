@@ -1,0 +1,11 @@
+{
+ "still_pick": {
+  "direct": "/home/user/MA/social/vid/lib/jake-nyc/02-subway.png",
+  "crop": [
+   0.25,
+   0.18,
+   0.79,
+   0.73
+  ]
+ }
+}

@@ -2,5 +2,29 @@
  "still_pick": {
   "direct": "/home/user/MA/social/vid/lib/jake-nyc/02-subway.png",
   "crop": null
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s02/take-7.mp4",
+   "aes": 6.092,
+   "clip": 0.342,
+   "text": 0.02,
+   "jake": 0.869,
+   "dupes": 0,
+   "warp": 2.31,
+   "score": 9.857,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s02/take-7.mp4",
+  "aes": 6.092,
+  "clip": 0.342,
+  "text": 0.02,
+  "jake": 0.869,
+  "dupes": 0,
+  "warp": 2.31,
+  "score": 9.857,
+  "pass": true
  }
 }

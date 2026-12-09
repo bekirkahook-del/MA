@@ -2,5 +2,29 @@
  "still_pick": {
   "direct": "/home/user/MA/social/vid/lib/jake-nyc/03-avenue.png",
   "crop": null
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-7.mp4",
+   "aes": 6.341,
+   "clip": 0.364,
+   "text": 0.09,
+   "jake": 0.857,
+   "dupes": 0,
+   "warp": 3.15,
+   "score": 9.836,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-7.mp4",
+  "aes": 6.341,
+  "clip": 0.364,
+  "text": 0.09,
+  "jake": 0.857,
+  "dupes": 0,
+  "warp": 3.15,
+  "score": 9.836,
+  "pass": true
  }
 }

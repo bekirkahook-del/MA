@@ -30,8 +30,28 @@ def frames(path, n=3):
         if not ok:
             break
         fr.append(cv2.cvtColor(f, cv2.COLOR_BGR2RGB))
-    idx = np.linspace(0, min(len(fr), 31) - 1, n).astype(int)     # the part the edit uses (first 1.3 s)
+    idx = np.linspace(0, len(fr) - 1, n).astype(int)     # whole take (shots now run 2-4 s)
     return [fr[i] for i in idx], fr
+
+
+def wardrobe_drift(ims, fa, emb, ref, JF):
+    """Did his clothes change during the take? (Dec 10, walk shot: navy suit trousers turned into light-blue jeans.)
+    Region under Jake's face (2x face width, 4x face height), mean Lab colour per frame, max delta-E vs frame 0."""
+    cols = []
+    for im in ims:
+        faces = JF.analyze(im, fa, emb, ref)
+        if not faces:
+            continue
+        x0, y0, x1, y1 = faces[0]['bbox']; fw, fh = x1 - x0, y1 - y0; cx = (x0 + x1) / 2
+        X0, X1 = int(max(0, cx - fw)), int(min(im.shape[1], cx + fw))
+        Y0, Y1 = int(min(im.shape[0] - 2, y1 + 0.2 * fh)), int(min(im.shape[0], y1 + 4 * fh))
+        if Y1 - Y0 < 10 or X1 - X0 < 10:
+            continue
+        lab = cv2.cvtColor(im[Y0:Y1, X0:X1], cv2.COLOR_RGB2LAB).reshape(-1, 3).astype(np.float32)
+        cols.append(lab.mean(0))
+    if len(cols) < 2:
+        return 0.0
+    return round(float(max(np.linalg.norm(c - cols[0]) for c in cols[1:])), 1)
 
 
 def main():
@@ -84,8 +104,9 @@ def main():
         if a.video:
             fr, allf = frames(f)
             r['warp'] = vj.motion(allf[:33], 24)['warp_err']
+            r['drift'] = wardrobe_drift(ims, fa, emb, ref, JF)
         r['score'] = round(r['aes'] + 12 * r['clip'] - 3 * r['text'] + 6 * (r['jake'] - 0.8) - 2 * r['dupes']
-                           - 0.3 * r.get('warp', 0), 3)
+                           - 0.3 * r.get('warp', 0) - 0.15 * max(0, r.get('drift', 0) - 6), 3)
         rows.append(r)
         print(json.dumps(r), flush=True)
     rows.sort(key=lambda r: -r['score'])

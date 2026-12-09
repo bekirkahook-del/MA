@@ -67,8 +67,14 @@ def make_still(sh_, d, log, rep):
         s_ = max(W / im.width, H / im.height)
         im = im.resize((round(im.width * s_), round(im.height * s_)), Image.LANCZOS)
         x, y = (im.width - W) // 2, (im.height - H) // 2
-        im.crop((x, y, x + W, y + H)).save(out)
-        rep['still_pick'] = {'direct': sh_['direct'], 'crop': sh_.get('init_crop')}
+        raw = os.path.join(d, 'direct-raw.png'); fx = os.path.join(d, 'direct-fixed.png')
+        im.crop((x, y, x + W, y + H)).save(raw)
+        # owned stills carry signage too (01-alarm: a "...STER" poster): same OCR gate + inpaint as generated stills
+        fr = last_json(sh([PY, f'{HERE}/flawcheck.py', raw, fx, '--fix'], log, cwd=JV).stdout)
+        use = fx if fr.get('fixed') and os.path.exists(fx) else raw
+        shutil.copy(use, out)
+        rep['still_pick'] = {'direct': sh_['direct'], 'crop': sh_.get('init_crop'), 'text_left': fr.get('text'),
+                             'fixed': use == fx}
         return out
     cand = os.path.join(d, 'cand'); os.makedirs(cand, exist_ok=True)
     strengths = sh_.get('strengths', [0.7, 0.8, 0.9])

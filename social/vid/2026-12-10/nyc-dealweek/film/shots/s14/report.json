@@ -1,0 +1,83 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 0.85,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {
+    "faces": 1,
+    "jake_id_before": 0.741,
+    "dupes": [],
+    "jake_id_after": 0.764
+   },
+   "caption": "The image is a 3D rendering of a young man sitting in the driver's seat of a taxi. He is wearing a blue suit and has a surprised expression on his face. His hai",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 0.9,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {
+    "faces": 1,
+    "jake_id_before": 0.779,
+    "dupes": [],
+    "jake_id_after": 0.79
+   },
+   "caption": "The image is a 3D rendering of a young boy sitting in the driver's seat of a taxi. He is wearing a dark suit and tie and has a surprised expression on his face.",
+   "pass": true
+  },
+  {
+   "cand": "c2.png",
+   "strength": 0.95,
+   "seed": 3,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {
+    "faces": 1,
+    "jake_id_before": 0.741,
+    "dupes": [],
+    "jake_id_after": 0.765
+   },
+   "caption": "The image is a 3D rendering of a young boy sitting in the driver's seat of a yellow taxi. He is wearing a suit and tie and has a surprised expression on his fac",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c0.png",
+   "aes": 6.573,
+   "clip": 0.293,
+   "text": 0.01,
+   "jake": 0.761,
+   "dupes": 0,
+   "score": 9.825
+  },
+  {
+   "file": "c1.png",
+   "aes": 6.397,
+   "clip": 0.281,
+   "text": 0.0,
+   "jake": 0.79,
+   "dupes": 0,
+   "score": 9.709
+  },
+  {
+   "file": "c2.png",
+   "aes": 6.79,
+   "clip": 0.272,
+   "text": 0.0,
+   "jake": 0.785,
+   "dupes": 0,
+   "score": 9.964
+  }
+ ],
+ "still_pick": {
+  "file": "c0.png",
+  "note": "hand pick Dec 10: c2 had a sunset-orange sky (story says 4 AM), c1 had TAX sign text; c0 is night + neon, slumped in the seat",
+  "jake": 0.764
+ }
+}

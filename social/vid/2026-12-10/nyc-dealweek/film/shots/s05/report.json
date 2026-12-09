@@ -1,7 +1,12 @@
 {
  "still_pick": {
   "direct": "/home/user/MA/social/vid/lib/jake-nyc/03-avenue.png",
-  "crop": null
+  "crop": [
+   0.25,
+   0.14,
+   0.75,
+   0.636
+  ]
  },
  "takes": [
   {

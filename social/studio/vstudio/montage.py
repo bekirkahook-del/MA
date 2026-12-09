@@ -95,7 +95,10 @@ def main(spec_path):
         nch = len(text) if (type_s <= 0 or tt > type_s) else int(len(text) * tt / type_s)
         caption_layer(text, nch).save(os.path.join(capd, f'{i:05d}.png'))
     music = P(sp['music'])
-    vf = f'[0:v][1:v]overlay=0:0:format=auto,format=yuv420p[v]'
+    # film grade (Dec 9): medium-contrast curve + slight saturation + soft vignette. LAION aesthetic on NYC v3:
+    # 5.72 -> 5.82 (a teal/orange split-tone measured 5.73, not worth it). Captions stay ungraded (overlay after).
+    grade = {'film': 'curves=preset=medium_contrast,eq=saturation=1.08,vignette=PI/6,'}.get(sp.get('grade', 'film'), '')
+    vf = f'[0:v]{grade}null[g];[g][1:v]overlay=0:0:format=auto,format=yuv420p[v]'
     fade = sp.get('music_fade', 0.4)
     af = (f'[2:a]atrim=start={sp.get("music_start", 0)},asetpts=PTS-STARTPTS,atrim=0:{total},'
           f'afade=t=in:d=0.05,afade=t=out:st={total - fade}:d={fade},loudnorm=I=-14:TP=-1.5:LRA=11,'

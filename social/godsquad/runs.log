@@ -3,3 +3,4 @@
 2026-12-09 ARGUS follow-up: GS videos missing because the tasks were created 3:23 PM ET (after the morning slots); first run 12-10. PS2 ad stays draft.
 2026-12-09 PROMETHEUS ok run#0: growth division founded (law, growth.mjs + 12 tests, 6 agents); baseline 36 accounts, 6/wk, wall leave 77%
 2026-12-09 18:24 ET growth outreach #1 (setup): +36 targets, 0 sent (window closed), 3 suppressed, gate OK
+2026-12-10 01:xx ET HELIOS site#1: wall already gone since Dec 6; fixed in-app first-visit Level 1 path (schoolplan.js) + app.js null guards, staging b7492869, recheck Dec 13-16

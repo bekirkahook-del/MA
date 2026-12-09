@@ -1,7 +1,7 @@
 // Plutus: the God Squad's money math. Pure functions + a tiny CLI.
-//   node social/godsquad/plutus.mjs math                       -> breakeven table for every offer
-//   node social/godsquad/plutus.mjs verdict price=29 cost=0 spend=40 atc=1 buys=0 rev=0 streak=0
-//   node social/godsquad/plutus.mjs cap today=6 month=90 want=8 -> how much more may be spent
+//   node social/godsquad/store/plutus.mjs math                       -> breakeven table for every offer
+//   node social/godsquad/store/plutus.mjs verdict price=29 cost=0 spend=40 atc=1 buys=0 rev=0 streak=0
+//   node social/godsquad/store/plutus.mjs cap today=6 month=90 want=8 -> how much more may be spent
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 

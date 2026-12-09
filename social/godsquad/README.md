@@ -101,3 +101,6 @@ Scheduled tasks made from a cloud session can't carry connectors, so each connec
 | HERMES | session_018SnaHw8sQke7tGcfU6KxJL | daily 9:53 PM |
 | HEPHAESTUS | fresh session each run (no connectors needed) | Sun 1:23 PM, trig_016AeShL5L81omsDyi8vtvSz |
 Every run appends one line to `social/godsquad/runs.log` (date, bot, ok/fail, what). Silent: no messages to Bekir.
+
+## Store division (Dec 9)
+POSEIDON, PLUTUS, ARES, METIS, HESTIA, IRIS sell the Blue Chip Financial store (Shopify + TikTok Shop). Law, money gates, kill rules, ledger, log: `social/godsquad/store/`. PLUTUS also audits this division's credit spend against the Budget formula above and writes `PLUTUS:` lines at the top of LESSONS.md on a breach.

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { unitProfit, breakeven, verdict, room } from '../social/godsquad/plutus.mjs';
+import { unitProfit, breakeven, verdict, room } from '../social/godsquad/store/plutus.mjs';
 
 const fees = { pct: 0.029, fixed: 0.30 };
 

@@ -1,0 +1,27 @@
+{
+ "out": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/out/nyc-dealweek-preview.mp4",
+ "total": 5.065,
+ "fps": 24,
+ "shots": [
+  {
+   "src": "ltx/02-elevator-pol.mp4",
+   "t0": 0.0,
+   "t1": 1.957
+  },
+  {
+   "src": "ltx/01-lobby-pol.mp4",
+   "t0": 1.957,
+   "t1": 3.261
+  },
+  {
+   "src": "ltx/03-dropstack-pol.mp4",
+   "t0": 3.261,
+   "t1": 4.565
+  },
+  {
+   "src": "ltx/02-elevator-pol.mp4",
+   "t0": 4.565,
+   "t1": 5.065
+  }
+ ]
+}

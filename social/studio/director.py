@@ -151,7 +151,8 @@ def make_motion(sh_, d, still, log, rep):
         for seed in sh_.get('seeds', [7, 21, 42] if sh_.get('jake', True) else [7, 21]):
             raw = os.path.join(d, f'take-{seed}.raw.mp4'); lk = os.path.join(d, f'take-{seed}.mp4')
             if not os.path.exists(raw):
-                sh([PY, f'{HERE}/ltx_i2v.py', still, raw, '--frames', nf, '--seed', seed, '--prompt',
+                endk = sh_.get('end', 'same' if sh_.get('jake', True) else '')   # Jake: pin the owned still at both ends
+                sh([PY, f'{HERE}/ltx_i2v.py', still, raw, '--frames', nf, '--seed', seed, '--end', endk, '--prompt',
                     f"Pixar 3D animated feature film shot, every character is a Pixar cartoon character. {sh_['prompt']}. "
                     f"{sh_['motion']}. Smooth natural motion, consistent character, cinematic."], log)
             if not os.path.exists(raw):

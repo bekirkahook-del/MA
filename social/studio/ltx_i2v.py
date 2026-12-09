@@ -39,7 +39,9 @@ def main():
     ap.add_argument('--w', type=int, default=512); ap.add_argument('--h', type=int, default=896)
     ap.add_argument('--seed', type=int, default=7)
     ap.add_argument('--refine', type=int, default=1, help='latent x2 upscaler + a few refine steps (official recipe)')
-    ap.add_argument('--strength', type=float, default=0.3)   # 3 refine steps instead of 4
+    ap.add_argument('--strength', type=float, default=0.3)
+    ap.add_argument('--end', default='', help="keyframe for the LAST frame: a path, or 'same' = the input still again. "
+                    "Dec 10: pins Jake's owned still at both ends so his face can't drift mid-take (no face paste = no lag)")   # 3 refine steps instead of 4
     a = ap.parse_args()
     torch.set_num_threads(os.cpu_count() or 4)
     t0 = time.time()
@@ -59,7 +61,19 @@ def main():
     im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
     x, y = (im.width - a.w) // 2, (im.height - a.h) // 2
     im = im.crop((x, y, x + a.w, y + a.h))
-    cond = LTXVideoCondition(image=im, frame_index=0)
+    def fit(path, W, H):
+        q = Image.open(path).convert('RGB'); k = max(W / q.width, H / q.height)
+        q = q.resize((round(q.width * k), round(q.height * k)), Image.LANCZOS)
+        u, v = (q.width - W) // 2, (q.height - H) // 2
+        return q.crop((u, v, u + W, v + H))
+    endp = a.img if a.end == 'same' else a.end
+    last = (a.frames - 1) // 8 * 8                     # keyframes sit on latent boundaries (frames = 8k+1)
+    def conds(W, H, first):
+        c = [LTXVideoCondition(image=first, frame_index=0)]
+        if endp:
+            c.append(LTXVideoCondition(image=fit(endp, W, H), frame_index=last))
+        return c
+    cond = conds(a.w, a.h, im)
     g = torch.Generator().manual_seed(a.seed)
     t2 = time.time(); print(f'load {t2 - t1:.0f}s', flush=True)
     kw = dict(prompt_embeds=pe, prompt_attention_mask=pm, negative_prompt_embeds=ne,
@@ -67,10 +81,10 @@ def main():
               decode_timestep=0.05, decode_noise_scale=0.025, generator=g)
     with torch.no_grad():
         if not a.refine:
-            fr = pipe(conditions=[cond], width=a.w, height=a.h, timesteps=[1000, 993, 987, 981, 975, 909, 725, 0.03],
+            fr = pipe(conditions=cond, width=a.w, height=a.h, timesteps=[1000, 993, 987, 981, 975, 909, 725, 0.03],
                       image_cond_noise_scale=0.0, output_type='pil', **kw).frames[0]
         else:
-            lat = pipe(conditions=[cond], width=a.w, height=a.h, timesteps=[1000, 993, 987, 981, 975, 909, 725, 0.03],
+            lat = pipe(conditions=cond, width=a.w, height=a.h, timesteps=[1000, 993, 987, 981, 975, 909, 725, 0.03],
                        image_cond_noise_scale=0.0, output_type='latent', **kw).frames
             print(f'base {time.time() - t2:.0f}s', flush=True)
             from diffusers import LTXLatentUpsamplePipeline
@@ -83,8 +97,8 @@ def main():
             s2 = max(W2 / im2.width, H2 / im2.height)
             im2 = im2.resize((round(im2.width * s2), round(im2.height * s2)), Image.LANCZOS)
             x2, y2 = (im2.width - W2) // 2, (im2.height - H2) // 2
-            cond2 = LTXVideoCondition(image=im2.crop((x2, y2, x2 + W2, y2 + H2)), frame_index=0)
-            fr = pipe(conditions=[cond2], width=W2, height=H2, latents=lat, denoise_strength=a.strength,
+            cond2 = conds(W2, H2, im2.crop((x2, y2, x2 + W2, y2 + H2)))
+            fr = pipe(conditions=cond2, width=W2, height=H2, latents=lat, denoise_strength=a.strength,
                       num_inference_steps=10, image_cond_noise_scale=0.025, output_type='pil', **kw).frames[0]
     export_to_video(fr, a.out, fps=24)
     print(f'{a.out}: {len(fr)} frames, gen {time.time() - t2:.0f}s, total {time.time() - t0:.0f}s')

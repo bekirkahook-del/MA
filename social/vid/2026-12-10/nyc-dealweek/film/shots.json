@@ -20,9 +20,9 @@
    "frames": 58,
    "init": "/home/user/MA/social/vid/lib/jake-nyc/02-subway.png",
    "strengths": [
-    0.4,
-    0.5,
-    0.6
+    0.2,
+    0.25,
+    0.3
    ],
    "prompt": "inside a packed New York subway car, Jake in a navy suit squeezed between sleepy commuters, holding a coffee cup and his phone, Every person in the scene is a Pixar 3D animated cartoon character",
    "motion": "the train sways, Jake blinks slowly and grips his coffee as the crowd sways around him",

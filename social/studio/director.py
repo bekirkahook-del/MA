@@ -133,9 +133,8 @@ def make_motion(sh_, d, still, log, rep):
             s['file'] = src
             s['pass'] = (s.get('jake', 1) >= 0.74 or not sh_.get('jake', True)) and s.get('warp', 0) <= 4.0
             takes.append(s)
-            if s['pass'] and s.get('score', 0) > 0:
-                if len(takes) == 1 and s.get('jake', 1) >= 0.8:
-                    break                            # clearly good first take: save an hour
+            if s['pass'] and (not sh_.get('jake', True) or s.get('jake', 0) >= 0.8):
+                break                                # clearly good first take (or no Jake to drift): save ~15 min
         rep['takes'] = takes
         good = [t for t in takes if t['pass']]
         if good:

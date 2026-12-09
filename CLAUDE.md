@@ -88,3 +88,7 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 
 ## No action lists for Bekir (Bekir, Dec 9, 2026)
 - **"I never do actions u always figure it out."** Never end a reply with "Action needed" or a to-do list for Bekir. Find the cause, fix it, log it. Only tell him what got done, in a line or two. (This overrides the old "action needed" reply style.)
+
+## Graphify code graph (Dec 9, 2026)
+- Both repos (`bekirkahook-del/MA`, `bekirkahook-del/dueback-app`) are indexed in Graphify workspace `m-a-workspace`, plus a joined "Full Mission" graph. Use the Graphify tools first for code structure (where is X, who calls X, what breaks if I change X, which tests cover X) instead of grep or reading big files: `graphify_find`, `query_graph`, `graphify_callers`, `graphify_impact`, `graphify_tests_for`. Use grep only for literal strings/config.
+- `recall` before editing (pass the file paths); `remember` any new durable rule or gotcha. README.md holds the code map (the only doc Graphify indexes on the free plan): keep it updated when files move.

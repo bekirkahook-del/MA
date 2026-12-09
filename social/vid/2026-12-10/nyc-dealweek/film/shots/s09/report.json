@@ -2,5 +2,32 @@
  "still_pick": {
   "direct": "/home/user/MA/social/vid/lib/jake-nyc/05-salad.png",
   "crop": null
- }
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s09/take-7.raw.mp4",
+   "aes": 5.683,
+   "clip": 0.322,
+   "text": 0.05,
+   "jake": 0.733,
+   "dupes": 0,
+   "warp": 2.31,
+   "drift": 6.3,
+   "score": 8.257,
+   "pass": false
+  },
+  {
+   "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s09/take-21.mp4",
+   "aes": 5.249,
+   "clip": 0.307,
+   "text": 0.06,
+   "jake": 0.685,
+   "dupes": 0,
+   "warp": 2.58,
+   "drift": 13.9,
+   "score": 6.104,
+   "pass": false
+  }
+ ],
+ "fallback": "rig (no LTX take passed)"
 }

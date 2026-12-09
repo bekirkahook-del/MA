@@ -59,5 +59,32 @@
   "jake": 0.691,
   "dupes": 0,
   "score": 9.261
- }
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/take-7.raw.mp4",
+   "aes": 5.804,
+   "clip": 0.322,
+   "text": 0.04,
+   "jake": 0.695,
+   "dupes": 0,
+   "warp": 2.51,
+   "drift": 16.9,
+   "score": 6.53,
+   "pass": false
+  },
+  {
+   "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/take-21.raw.mp4",
+   "aes": 5.802,
+   "clip": 0.312,
+   "text": 0.02,
+   "jake": 0.697,
+   "dupes": 0,
+   "warp": 3.14,
+   "drift": 36.8,
+   "score": 3.306,
+   "pass": false
+  }
+ ],
+ "fallback": "rig (no LTX take passed)"
 }

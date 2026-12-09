@@ -5,6 +5,7 @@ whatever zone is busy, so text never sits on text.
 """
 import math, os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import numpy as np
 
 W, H = 1080, 1920
 _D = '/usr/share/fonts/opentype/inter/'
@@ -222,7 +223,13 @@ def card_doc(age, name, latin='', place='', zone='lower', **_):
     img = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(img)
     a = int(255 * min(1.0, age / 0.35))
-    x, y = 70, 1180 if zone == 'lower' else 300
+    x, y = 70, {'lower': 1180, 'low': 1390}.get(zone, 300)
+    # soft dark scrim under the text (Dec 10: on a busy subway close-up the bare text sat on Jake's mouth/suit)
+    g = np.zeros((H, W), np.float32); y0, y1 = max(0, y - 120), min(H, y + 300)
+    ramp = np.clip(np.minimum(np.arange(y0, y1) - y0, y1 - np.arange(y0, y1)) / 110.0, 0, 1)
+    g[y0:y1, :] = (ramp * 0.55 * a)[:, None]
+    img.putalpha(Image.fromarray(g.astype(np.uint8)))
+    d = ImageDraw.Draw(img)
     sh = (0, 0, 0, int(a * 0.75))
     for dx, dy in ((3, 3), (2, 2)):
         d.text((x + dx, y + dy), name, font=font(FONT, 64), fill=sh)

@@ -127,7 +127,9 @@
    "to": "w:dawn,-0.3",
    "name": "THE FIRST-YEAR ANALYST",
    "latin": "Analysta exhaustus",
-   "place": "Native habitat: Midtown Manhattan"
+   "place": "Native habitat: Midtown Manhattan",
+   "zone": "low",
+   "hide_captions": true
   }
  ],
  "captions": {

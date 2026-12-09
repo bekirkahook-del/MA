@@ -475,3 +475,12 @@ def mix_audio(spec, vo, D, cut_times, clock, out):
                 f'loudnorm=I=-14:TP=-2.5:LRA=9,alimiter=limit=0.82,atrim=0:{D:.3f}[out]')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', ';'.join(filt), '-map', '[out]',
                     '-ar', '48000', '-ac', '2', out], check=True)
+    # one-pass loudnorm + limiter lands ~1 LU low on short VO mixes (Dec 10 film: -15.1). Measure, then trim to -14.
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', out, '-af', 'ebur128', '-f', 'null', '-'],
+                       stderr=subprocess.PIPE, text=True)
+    m = re.findall(r'I:\s+(-?\d+\.\d) LUFS', r.stderr)
+    if m and abs(float(m[-1]) + 14) > 0.3:
+        g = -14 - float(m[-1]); tmp = out + '.lv.wav'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-af', f'volume={g:.2f}dB,alimiter=limit=0.89',
+                        '-ar', '48000', '-ac', '2', tmp], check=True)
+        os.replace(tmp, out)

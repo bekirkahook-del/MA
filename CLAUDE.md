@@ -61,6 +61,9 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 ## PS2 skits dropped (Bekir, Dec 9, 2026)
 - **No more PS2-style videos, ever** ("they are horrible"). The blocky low-poly engine (`social/studio/ps2/`, `social/gen/jake/`) and the "PS2 skit bot" scheduled task (turned off Dec 9) are retired. Character videos only in the Pixar-style 3D look. Full rule at the top of `social/DAILY.md`.
 
+## God Squad (Bekir, Dec 9, 2026)
+- **"The God Squad"** = 6 scheduled bots that make the 2 daily Pixar-style videos: ZEUS (3:47 AM writers' room), APOLLO (4:37 AM video 1, Jake story, ~12 PM), ATHENA (5:07 AM video 2, RANKED/market, ~6 PM), ARGUS (10:41 AM blind judge, holds anything under 100), HERMES (9:53 PM numbers + lessons), HEPHAESTUS (Sun 1:23 PM code upgrade). Playbook: `social/godsquad/README.md`. Credit rule: daily allowance = (left - 15,000) / days to reset.
+
 ## Never email (Bekir, Nov 29, 2026)
 - **Never email Hadi (tazetrick@gmail.com), Arthur Peron (arthurlouisperon@gmail.com), Nicolas Abdallah (nicea777@outlook.com)** (added to `mailoff` and `outreach-suppressed.json` on Nov 29, 2026). Covers bots, discount emails, bumps, everything.
 

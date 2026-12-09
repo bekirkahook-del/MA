@@ -1,0 +1,74 @@
+# THE GOD SQUAD: M&A Prep's video production team (Bekir, Dec 9, 2026)
+
+Bekir: "we go all in on pixar style and make the best production team of bots that has ever been assembled call them the god squad."
+Six scheduled bots. They make the 2 daily videos (12 PM + 6 PM ET) in the **Pixar-style 3D look only**. PS2 is dead (see top of `social/DAILY.md`).
+
+## Roster (all times America/New_York)
+| Bot | When | Job | Writes |
+|---|---|---|---|
+| **ZEUS** (showrunner) | daily 3:47 AM | Numbers + trends -> picks the 2 stories, 10 hooks + 10 jokes each, scripts, sourced facts, shot lists, budget | `<date>/brief.md`, `<date>/v1/spec.json`, `<date>/v2/spec.json` |
+| **APOLLO** (director, video 1) | daily 4:37 AM | Jake Pixar story: voice, stills, talking shots, vstudio build, QA, blind critic, schedules ~12 PM | `<date>/v1/report.md` |
+| **ATHENA** (director, video 2) | daily 5:07 AM | RANKED / big market story: same pipeline, graphics-heavy, schedules ~6 PM | `<date>/v2/report.md` |
+| **ARGUS** (judge) | daily 10:41 AM | Blind second review of both queued videos from Metricool. Under 100 = hold (draft) | `<date>/judge.md` |
+| **HERMES** (analyst) | daily 9:53 PM | 24-72 h numbers per God Squad post, credits left, lessons for ZEUS | `SCOREBOARD.md`, `LESSONS.md` |
+| **HEPHAESTUS** (engineer) | Sun 1:23 PM | One real code upgrade to vstudio per week from the week's QA misses | `social/studio/EVOLUTION.md` row |
+
+Handoff folder: `social/godsquad/<YYYY-MM-DD>/`. Every bot pulls first (`git pull --rebase`), commits only its own files, pushes to `main` (social/ never triggers a Netlify build).
+If a bot finds its input missing (ZEUS failed), it does the missing step itself (APOLLO/ATHENA write their own brief from section "Story rules").
+
+## Read before working (in this order, only the parts you need)
+1. Top of `social/DAILY.md`: "PS2 SKITS DROPPED" and "2 VIDEOS A DAY, 5X QUALITY" (the bar).
+2. `social/studio/VIDEO-PLAYBOOK.md` (Bekir's video rules, pipeline, failures list).
+3. `social/studio/CREDITS.md` + this file's Budget section.
+4. `social/godsquad/LESSONS.md` (newest first) and `social/winners.md` banner.
+5. `social/studio/vstudio/README.md` + example spec `social/vid/2026-12-07/bigeast/liam/spec.json`.
+
+## Story rules (ZEUS writes, directors check)
+- **Video 1 = Jake story**, Pixar 3D, a sequel or remix of a top-6 post (DAILY.md list) unless LESSONS.md names a newer winner. Real student pain in second 1, one real fix with an action or a number, 2+ real joke beats (write 10, keep the best 2-3).
+- **Video 2 = RANKED or big market story** (school lists, IPOs, deals, comp). Our own graphics carry the numbers; 1-2 Pixar stills for the host or reactions.
+- 25-40 s. 10 hooks per video; `python3 social/studio/copygate.py` must give the hook 5/5. Title scores >= 70 on `python3 social/studio/radar.py score "<title>"`.
+- Every number has a source URL in brief.md. No source = cut it. Never invent quotes, stats, users, results or testimonials. Never promise a job. Say "free to start", never "free" or "no paywall".
+- No real public figures, no real bank or school logos drawn by AI, no other brands' characters.
+- Never repeat a hook or topic already in `social/posted.md` or the last 14 days of `social/godsquad/*/brief.md`.
+
+## Production rules (APOLLO + ATHENA)
+- Look: Pixar-style 3D. Stills: ElevenLabs nano-banana 9:16 2K with `social/vid/2026-12-07/jake-ref.png` as reference (458 credits). Prompt rules in `social/studio/VISUALS.md` (no AI text, subject fills 40-60%, real sets, camera changes every shot). Check every still at full size (hands, limbs, no text) before use.
+- **Reuse first:** `social/vid/lib/jake/` (stills + clips), `social/vid/2026-12-07/quickq/ai/`, `social/vid/lib/sfx/`, `social/vid/lib/puppet/`. Save every good new still into `social/vid/lib/jake/<what-it-shows>.jpg` so tomorrow it costs 0.
+- Voice: ElevenLabs only, Liam `TX3LPaxmHKxFdv7VOQHJ`, eleven_multilingual_v2, 1 take. Never vidIQ, never any other voice engine.
+- Talking Jake: HeyGen hook only when the budget allows (under 5 s); otherwise free `talk` engine (`bash social/studio/talk/setup.sh`, `bash social/studio/talk/setup_latentsync.sh`). Jake is never silent facing camera while his voice plays (playbook). Narrator shots: Jake reacts, not facing camera.
+- Animated clip (minimax-h3 768p 6 s from a still, 2,181): only on budget-surplus days (Budget section). Never text-to-video, never 2K/4K video, never Seedance.
+- Build: `python3 social/studio/vstudio build <spec.json>`. QA must pass: vstudio's 11 checks, `social/studio/qa.py`, -14 LUFS, true peak <= -1, Whisper match >= 0.95, motion every 1.5 s, `social/studio/talk/sync_score.py` LSE-C >= 6.0 on talking shots, `social/studio/talk/motion_score.py` (speed <= 3, frozen <= 6%).
+- Frames: every 0.5 s for the first 3 s, then 1 every 2 s. Look at them.
+- **Blind critic:** a subagent that sees only the mp4 frames + `social/RUBRIC.md` + DAILY.md bar (not your notes) scores out of 100. Under 100: fix and re-render once, critic again. Still under 100: do not post; write why.
+- After the video: one code improvement in the owning module per VIDEO-PLAYBOOK "Evolve the code" + an EVOLUTION.md row.
+- Never commit `narrator_ref.wav`, secrets or personal data (repo is public). Final mp4s are hosted, not committed.
+
+## Posting (directors)
+- Metricool brand 7259200, tz America/New_York. TikTok (`isAigc` true), Instagram REEL on **mnaprep only** (`isAiGenerated` true), Facebook REEL. Never YouTube, never Pinterest.
+- Slots: video 1 at 12:00 PM, video 2 at 6:00 PM. If a carousel (or anything) is within 45 min on the same network, move the video to the nearest clean minute inside 11:00 AM-9:20 PM. Never in the past.
+- Hosting: Higgsfield `media_upload` -> curl PUT (from the file's folder) -> `media_confirm` -> cloudfront URL. Fallback: Google Drive like the carousel task (scratchpad file, anyoneWithLink reader, `uc?export=download&id=`).
+- Caption: the hook line, the fix or the ranking payoff in one line, a comment invite, `mnaprep.com/?utm_source=<tiktok|instagram|facebook>&utm_campaign=gs-<slug>` (TikTok/FB) or `mnaprep.com (link in bio)` (IG), `bluechipfinancial / M&A Prep`, "AI-generated characters. Educational only, not financial advice.", 3-5 hashtags.
+- Verify with getScheduledPosts after creating: no ERROR, media present, right times.
+
+## Budget (ElevenLabs credits; every paid bot checks `account_get_usage` first)
+- `left = character_limit - character_count`. Floor 15,000 is never crossed. `days = days until the reset date (next_character_count_reset_unix)`.
+- **Daily allowance = (left - 15,000) / days.** Video 1 gets 70%, video 2 gets 30%. Dec 9 start: 97,559 left, reset Dec 30 -> ~4,100/day (V1 ~2,900, V2 ~1,200).
+- Money shot (2,181) only if after it `left - 15,000 >= days x allowance`. HeyGen hook (~1,515 for 4 s) counts inside V1's share.
+- `estimate_only` before every paid call where offered. One take. Over 3,000 in one call: never. Log every spend in `social/studio/credits-ledger.md`.
+- After Dec 30 the formula scales up by itself (242,266/month plan).
+
+## Judge (ARGUS)
+- Pull today's scheduled God Squad posts (caption has `utm_campaign=gs-`), download each mp4, sample frames (0.5 s for 3 s, then every 2 s), check audio loudness, read the caption.
+- Score blind against `social/RUBRIC.md` + DAILY.md 5x bar + playbook rules. 100 = leave it. Under 100 = set `draft: true` on all 3 networks (updateScheduledPost with the full content) and write the fix list in `<date>/judge.md`. Facts: spot-check every number in the video against the sources in brief.md.
+- Also flags: any PS2-style video still queued (hold it), any post on YouTube/Pinterest (hold it).
+
+## Analyst (HERMES)
+- Metricool analytics for every God Squad post 24-72 h old (views, watch time if given, likes, shares, saves, comments, link clicks) per network. Append rows to `SCOREBOARD.md`.
+- Write 3 lines to the top of `LESSONS.md`: make more of X, stop Y, try Z (only from real numbers, never invented). Note the credit balance and today's allowance.
+- Mondays: also run `python3 social/studio/radar.py scan` and add the top 5 ideas to `LESSONS.md`.
+
+## Engineer (HEPHAESTUS)
+- Read the week's `*/v*/report.md`, `judge.md` and LESSONS.md. Pick the most common miss. Fix it in code (owning module), measure before/after on `social/studio/talk/train/hook.wav` or a past spec, log the row in EVOLUTION.md, bump `talk_cmd_rev` if talk changed. One real change, tested. Never deploy, never touch the site.
+
+## Never
+PS2 / blocky low-poly anything. vidIQ. YouTube posts. Pinterest. Quora. Text-to-video. Invented numbers. Deploys. The Home page. Email. Bekir's personal accounts.

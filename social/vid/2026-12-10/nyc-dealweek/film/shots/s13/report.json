@@ -1,0 +1,91 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 0.9,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a large printer in an office setting. The printer is grey in color and is surrounded by a pile of papers. The papers are flying in the air, crea",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 0.95,
+   "seed": 2,
+   "text": [
+    "RITRA"
+   ],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a large blue printer in an office setting. The printer is in the center of the image and is facing towards the right side of the frame. It has a",
+   "pass": false
+  },
+  {
+   "cand": "c2.png",
+   "strength": 0.97,
+   "seed": 3,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a large printer in an office setting. The printer is in the center of the image and is surrounded by a pile of papers. The papers are flying out",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c0.png",
+   "aes": 5.337,
+   "clip": 0.259,
+   "text": 0.05,
+   "jake": 0.0,
+   "dupes": 0,
+   "score": 3.495
+  },
+  {
+   "file": "c2.png",
+   "aes": 5.424,
+   "clip": 0.321,
+   "text": 0.12,
+   "jake": 0.0,
+   "dupes": 0,
+   "score": 4.116
+  }
+ ],
+ "still_pick": {
+  "file": "c2.png",
+  "aes": 5.424,
+  "clip": 0.321,
+  "text": 0.12,
+  "jake": 0.0,
+  "dupes": 0,
+  "score": 4.116
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s13/take-7.raw.mp4",
+   "aes": 5.161,
+   "clip": 0.32,
+   "text": 0.09,
+   "jake": 0.0,
+   "dupes": 0,
+   "warp": 3.24,
+   "drift": 0.0,
+   "score": 2.959,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s13/take-7.raw.mp4",
+  "aes": 5.161,
+  "clip": 0.32,
+  "text": 0.09,
+  "jake": 0.0,
+  "dupes": 0,
+  "warp": 3.24,
+  "drift": 0.0,
+  "score": 2.959,
+  "pass": true
+ }
+}

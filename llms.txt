@@ -114,6 +114,7 @@ Everything core is free. M&A Prep Pro adds a Superday simulator and instant inte
 - [Free networking tracker and cold email pack](https://mnaprep.com/tools/networking-templates/): Free Excel networking tracker and 8 fill-in-the-blank cold emails for finance recruiting. Track outreach.
 
 
+
 ## Free Excel templates
 All listed at https://mnaprep.com/tools/excel-templates/ . Free .xlsx files with live formulas, no sign-up.
 - [DCF model](https://mnaprep.com/templates/dcf-model-template.xlsx): 5-year build from revenue to unlevered free cash flow, terminal value, enterprise value and value per share.
@@ -344,5 +345,6 @@ All listed at https://mnaprep.com/tools/excel-templates/ . Free .xlsx files with
 ## Main pages
 - [Home / start training](https://mnaprep.com/): the training app
 - [All guides](https://mnaprep.com/guides/): index of free guides
+- [About M&A Prep](https://mnaprep.com/about/): what M&A Prep is, who it's for, what's free, and how the guides are written and checked
 - [Sitemap](https://mnaprep.com/sitemap.xml)
 - [Full text of every guide](https://mnaprep.com/llms-full.txt): one plain-text file for AI tools

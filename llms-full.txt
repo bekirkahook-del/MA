@@ -10,7 +10,7 @@ How the income statement, balance sheet and cash flow statement link together, p
 
 M&A Prep › Guides
 Accounting interview questions: the three statements, explained simply
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 Almost every finance interview starts its technicals with accounting, because everything else (valuation, LBOs, merger models) is built on the three statements.
 The income statement shows profit over a period. The balance sheet is a snapshot of what a company owns and owes on one date, and it always balances: assets = liabilities + equity. The cash flow statement starts with net income and explains how cash changed. If you can walk any change through all three statements, you're in good shape.
 ### Short answer
@@ -123,7 +123,8 @@ How the Bank of America investment banking summer analyst interview works: each 
 
 M&A Prep › Guides
 Bank of America investment banking interview guide
-Updated Nov 13, 2026 · M&A Prep
+Updated Nov 13, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
 Bank of America recruits summer analysts for New York and regional offices like Chicago, Houston, Los Angeles, Miami, Palo Alto and San Francisco, each with its own application.
 Networking matters a lot here: conversations with bankers often decide who moves forward. Then it's a HireVue and a short Superday.
 ## The interview process, step by step
@@ -171,7 +172,8 @@ How to answer 'walk me through your resume', 'why banking', your greatest weakne
 
 M&A Prep › Guides
 Behavioral and fit questions for finance interviews
-Updated Nov 3, 2026 · M&A Prep
+Updated Nov 3, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
 Fit questions decide more offers than people think. Interviewers want a believable story: where you started, what got you interested, what you've done about it and why this role is the next step.
 Prepare about five flexible stories (leadership, teamwork, conflict, failure and a challenge) using STAR: situation, task, action, result. Spend most of the time on what you did, and end with a concrete result.
 ## Behavioral questions
@@ -303,7 +305,8 @@ Common brain teasers and mental math questions from banking and trading intervie
 
 M&A Prep › Guides
 Brain teasers and mental math for finance interviews
-Updated Nov 3, 2026 · M&A Prep
+Updated Nov 3, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
 Some banks and most trading desks throw in brain teasers or quick mental math. They're testing how you think under pressure, so talk through your steps out loud even when you know the answer.
 If you get stuck, set up the problem with simple variables, try a smaller version, and sanity-check your result before you say it.
 ## Brain teasers
@@ -393,7 +396,7 @@ How investment banks are organized: bulge brackets, elite boutiques and middle-m
 
 M&A Prep › Guides
 Bulge bracket vs. elite boutique vs. middle-market banks
-Updated Nov 17, 2026 · M&A Prep
+Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
 Bulge brackets (like JPMorgan, Goldman Sachs and Morgan Stanley) are the largest global banks, with lending, trading and advisory under one roof. Elite boutiques (like Evercore, Lazard, Centerview and PJT) focus on advice for large deals without big lending arms. Middle-market banks (like Harris Williams, Baird and Houlihan Lokey) advise on smaller deals, often for private and PE-owned companies.
 Inside a bank, coverage groups own an industry (healthcare, TMT) and product groups own a type of deal (M&A, leveraged finance, ECM). On a deal team, analysts build the models and slides, associates and VPs manage the work, and MDs own the client relationship.
 ### Short answer
@@ -407,7 +410,7 @@ What capital allocation means, the five things a company can do with cash, the R
 
 M&A Prep › Guides
 Capital allocation explained: the 5 uses of cash
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 Capital allocation is how a company decides what to do with its cash.
 It is the CEO's most important job, and it comes up in stock pitches, M&A interviews and private equity cases.
 ### Short answer
@@ -473,7 +476,8 @@ How the Centerview Partners investment banking summer analyst interview works: e
 
 M&A Prep › Guides
 Centerview Partners investment banking interview guide
-Updated Nov 17, 2026 · M&A Prep
+Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
 Centerview is known for a small analyst class and a different style of interview. One guide says every stage happens live and out loud, with no online test, modeling test or written case.
 That same guide says the Superday leans on brainteasers, market sizing and situational prompts more than on pure finance.
 ## The interview process, step by step
@@ -521,8 +525,10 @@ How the Citi investment banking summer analyst interview works: each round, what
 
 M&A Prep › Guides
 Citi investment banking interview guide
-Updated Nov 13, 2026 · M&A Prep
-Citi's New York investment banking summer analysts interview for a generalist program and get placed into a group after the offer. Regional offices run their own processes.
+Updated Nov 13, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
+Citi's New York investment banking summer analysts interview for a generalist program and get placed into a group after the offer.
+Regional offices run their own processes.
 The process is a HireVue, a first round, and a 3-interview Superday that tests behavior, technicals and markets.
 ## The interview process, step by step
 Round | What happens |
@@ -556,7 +562,7 @@ Candidates report that New York offers have been generalist, with group placemen
 Does Citi have an early program for sophomores?
 The guide we read describes an early ID leadership program for sophomores that can lead to an accelerated process.
 How many Superday interviews does Citi do?
-Usually 3 back-to-back rooms.
+Citi's Superday is usually 3 back-to-back interview rooms.
 Practice these questions out loud in 5-minute levels, free.
 Start training on M&A Prep
 Sources: Exponent: Citi IB summer analyst interview. Processes change every cycle; treat this as a typical pattern, not a guarantee.
@@ -569,7 +575,7 @@ Good questions to ask in an investment banking or private equity coffee chat, ho
 
 M&A Prep › Guides
 Coffee chat questions for finance networking (and how to ask for one)
-Updated Nov 17, 2026 · M&A Prep
+Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
 A coffee chat is a short call (usually 15 to 30 minutes) with someone who works where you want to work. In banking, these chats matter a lot. They're how you learn about a group, and how a banker might remember your name when applications come in.
 The goal isn't to ask for a job. It's to learn, be easy to talk to, and leave them thinking you'd be a good fit.
 ### Short answer
@@ -614,7 +620,8 @@ How to structure a case interview (MECE, profitability, market entry), do case m
 
 M&A Prep › Guides
 Consulting case interviews: structure, math and recommendations
-Updated Nov 3, 2026 · M&A Prep
+Updated Nov 3, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
 Consulting firms like McKinsey, BCG and Bain use case interviews to see how you think. You get a business problem, ask clarifying questions, lay out a structure, work through data and math, then give a recommendation.
 Strong candidates use structures that are MECE (mutually exclusive, collectively exhaustive), talk through their math out loud, and finish with the answer first, followed by reasons, risks and next steps.
 ## Case and fit questions
@@ -711,7 +718,7 @@ A clear answer to 'walk me through a DCF', plus WACC, terminal value and the fol
 
 M&A Prep › Guides
 How to walk through a DCF (and the questions that follow)
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 A discounted cash flow (DCF) values a company as the present value of the cash it will generate. The standard answer: project unlevered free cash flow for 5 to 10 years, estimate a terminal value for everything after that, discount both back at WACC to get enterprise value, then bridge to equity value and divide by diluted shares.
 Interviewers then poke at the assumptions: how you get WACC, why terminal value is usually more than half the value, and what happens when inputs change. The questions below cover those follow-ups.
 ### Short answer
@@ -838,7 +845,7 @@ How the dividend discount model values a stock, the Gordon growth formula, a two
 
 M&A Prep › Guides
 Dividend discount model (DDM) explained, with examples
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 The dividend discount model (DDM) says a share is worth the value today of all the dividends it will pay in the future.
 It is a DCF where the cash flows are dividends and the discount rate is the cost of equity.
 ### Short answer
@@ -902,7 +909,7 @@ What enterprise value and equity value mean, how to bridge between them, which m
 
 M&A Prep › Guides
 Enterprise value vs. equity value
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 Equity value is what the shareholders' stake is worth: share price × diluted shares. Enterprise value (EV) is what the whole operating business is worth to everyone who funds it, debt and equity together.
 The bridge: EV = equity value + debt + preferred stock + noncontrolling interest − cash. Match multiples to the right numerator: metrics before interest (revenue, EBITDA, EBIT) go with EV; metrics after interest (net income, so P/E) go with equity value.
 ### Short answer
@@ -1012,7 +1019,8 @@ Common equity research interview questions, how to pitch a stock, and the valuat
 
 M&A Prep › Guides
 Equity research interview questions
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
 Equity research analysts study a group of companies and tell investors whether to buy, hold or sell their stocks.
 Interviews focus on one thing above all: can you pitch a stock clearly and back it up?
 ## What equity research interviews test
@@ -1080,7 +1088,8 @@ How the Evercore investment banking summer analyst interview works: each round, 
 
 M&A Prep › Guides
 Evercore investment banking interview guide
-Updated Nov 17, 2026 · M&A Prep
+Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
 Evercore's summer analyst process is described by candidates as short and technical: a resume screen, then live interviews with no online test or recorded video.
 One interview guide calls Evercore's IB summer analyst interviews the most technically demanding in investment banking. Candidate reviews agree that technicals dominate and behavioral questions are brief.
 ## The interview process, step by step
@@ -1128,7 +1137,8 @@ Where freshmen and sophomores can find finance internships and early programs, w
 
 M&A Prep › Guides
 Finance internships for freshmen and sophomores
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
 Big banks mostly hire juniors for summer internships, but what you do as a freshman and sophomore is what gets you there.
 Any experience with numbers, research or clients counts. It doesn't have to have a famous name on it.
 ## Where to look
@@ -1197,7 +1207,7 @@ What free cash flow is, the formulas for levered and unlevered free cash flow, a
 
 M&A Prep › Guides
 Free cash flow explained simply
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 Free cash flow is the cash a company has left after paying to run and maintain the business. It's the money that could go to investors.
 Bankers care about it because a company is worth the cash it can produce in the future.
 ### Short answer
@@ -1273,8 +1283,10 @@ How the Goldman Sachs investment banking summer analyst interview works: each ro
 
 M&A Prep › Guides
 Goldman Sachs investment banking interview guide
-Updated Nov 13, 2026 · M&A Prep
-Goldman Sachs runs one of the most competitive summer analyst programs on Wall Street. The good news: the process is simple and Goldman explains it publicly. There are two main steps, a short video interview and a Superday.
+Updated Nov 13, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
+Goldman Sachs runs one of the most competitive summer analyst programs on Wall Street. The good news: the process is simple and Goldman explains it publicly.
+There are two main steps, a short video interview and a Superday.
 Goldman says it cares more about how you think than about one "right" answer, so practice talking through your reasoning out loud.
 ## The interview process, step by step
 Round | What happens |
@@ -1307,7 +1319,7 @@ Goldman says it typically runs 2 to 5 interviews for campus hires, depending on 
 Does Goldman use HireVue?
 Goldman's first round is a recorded video interview of about 30 minutes that you complete on your own schedule.
 Is the video interview technical?
-It's mostly about your resume, skills and interest in Goldman's divisions. Expect technicals at the Superday.
+Goldman's video interview is mostly about your resume, skills and interest in Goldman's divisions. Expect technicals at the Superday.
 Practice these questions out loud in 5-minute levels, free.
 Start training on M&A Prep
 Sources: Goldman Sachs: prepare to apply · CNBC on Goldman's summer analyst process. Processes change every cycle; treat this as a typical pattern, not a guarantee.
@@ -1320,7 +1332,8 @@ How to structure a stock pitch (thesis, variant view, catalyst, valuation, risks
 
 M&A Prep › Guides
 Hedge fund interview questions and how to pitch a stock
-Updated Nov 3, 2026 · M&A Prep
+Updated Nov 3, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
 Hedge fund and asset management interviews center on one thing: your stock pitch. A strong pitch opens with the call (long or short, with a price target), gives two or three thesis points, explains why the market is wrong (your variant view), names a catalyst and backs the target with a valuation.
 Expect follow-ups on risk: what would make you wrong, how you'd size the position, and what you'd do if it fell 20%. Know current market levels and what's driving them.
 ## Markets and hedge fund questions
@@ -1445,8 +1458,10 @@ A step-by-step stock pitch template for investment banking, equity research, hed
 
 M&A Prep › Guides
 How to pitch a stock in an interview: a simple 2-minute template
-Updated Nov 9, 2026 · M&A Prep
-A stock pitch is a short argument for why a stock is priced wrong. Interviewers don't care if you pick a winner. They want to see if you can explain a business clearly, back an opinion with numbers, and think about risk.
+Updated Nov 9, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
+A stock pitch is a short argument for why a stock is priced wrong. Interviewers don't care if you pick a winner.
+They want to see if you can explain a business clearly, back an opinion with numbers, and think about risk.
 This is a simple template that fits in about two minutes.
 ## The 2-minute structure
 Part | Time | What to say |
@@ -1499,7 +1514,8 @@ How to prepare for an investment banking coffee chat: research the person, write
 
 M&A Prep › Guides
 How to prepare for a coffee chat: a simple checklist
-Updated Nov 17, 2026 · M&A Prep
+Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
 A coffee chat is short, so the prep matters more than the call. Bankers can tell in the first two minutes whether you did your homework, and a prepared student is much easier to help.
 You don't need hours. Here's what to do before, during and after, plus a way to practice the whole thing first.
 ## Before the call: the 5-step prep
@@ -1556,7 +1572,7 @@ For most chats, a focused 30 to 45 minutes is plenty: research the person and fi
 Should I send my resume before a coffee chat?
 Usually not unless they ask. Have it ready to send if they offer to look at it or pass it along.
 What if the conversation stalls?
-That's why you write more questions than you need. Go back to something they said earlier and ask them to say more about it, or ask what they wish they'd known before starting.
+If a coffee chat stalls, use your extra questions: that's why you write more than you need. Go back to something they said earlier and ask them to say more about it, or ask what they wish they'd known before starting.
 What should I wear for a virtual coffee chat?
 If it's on video, dress neatly, like business casual. If it's a phone call, it doesn't matter, but being in a quiet place does.
 How can I practice a coffee chat?
@@ -1572,7 +1588,7 @@ The investment banking ladder explained: what analysts, associates, vice preside
 
 M&A Prep › Guides
 The investment banking career path: from analyst to managing director
-Updated Nov 17, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 Investment banks have a clear ladder, and the job changes a lot at each step. Knowing the ladder helps you understand who you will work for and what your first years will actually look like.
 Titles and timing vary by firm, so treat the details below as the typical pattern, not a rule.
 ### Short answer
@@ -1597,6 +1613,31 @@ Managing Director | Leads client relationships, wins mandates and sets the strat
 Many banks have analysts stay for a couple of years before they move on or go to business school, but it varies by firm and by person. Promotions generally depend on performance and on how the firm is doing. Check what current employees at your target firm say about their own timeline.
 ## Where people go next
 A lot of analysts leave after a few years for private equity, hedge funds, corporate roles or business school. Some stay and rise through the ladder. See investment banking exit opportunities for the full picture.
+## What each level is judged on
+Level | Judged mostly on |
+Analyst | Accurate, fast work: models, slides, no errors |
+Associate | Managing analysts, checking their work, running pieces of a deal |
+Vice president | Running deals day to day, managing the team and the client's schedule |
+Director / executive director | Client relationships and bringing in new deals |
+Managing director | Winning mandates and revenue for the bank |
+The shift is from doing the work, to checking it, to selling it.
+## Two routes to associate
+Route | How it works |
+Promoted from analyst | Strong analysts are promoted after the analyst years, without leaving |
+After an MBA | Business school graduates join as associates, often through summer associate programs |
+## How promotions work
+- Most banks run yearly reviews where people you worked with rate your work.
+- Staffers and senior bankers who saw your work carry a lot of weight.
+- Exact timing and titles vary by bank, so ask current bankers at the firms you target.
+## Skills to build at each stage
+Stage | Focus |
+Analyst | Excel and PowerPoint speed, accounting, attention to detail |
+Associate | Teaching and checking, managing time across several deals |
+VP and up | Client trust, judgment on deals, building a network |
+## Mistakes that slow people down
+- Small errors that make seniors recheck everything you send.
+- Not asking for feedback until the yearly review.
+- Staying invisible: senior bankers can't vouch for work they never saw.
 ## Common questions
 Do all banks use the same titles?
 Mostly, but not exactly. Some firms add or skip levels, and boutique banks sometimes use different titles.
@@ -1604,6 +1645,10 @@ What is the difference between an analyst and an associate?
 Analysts build the work. Associates review it, manage analysts and handle more of the process and client communication.
 Do I need an MBA to move up?
 Not always, but some banks hire associates mainly from MBA programs. Analysts can also be promoted to associate directly at many firms.
+What is the difference between a director and a managing director?
+A director (or executive director at some banks) is the level below managing director. Both focus on clients, but the managing director is most responsible for winning deals and revenue.
+Can you get promoted from analyst to associate without an MBA?
+Yes. Many banks promote strong analysts straight to associate.
 Get ready for the analyst role with accounting, valuation and modeling questions, free.
 Start training free →
 
@@ -1615,7 +1660,8 @@ When banks actually read cover letters, a simple 3-paragraph template, and the m
 
 M&A Prep › Guides
 How to write an investment banking cover letter
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
 Many banks don't require a cover letter, and the ones that do skim it fast. When you need one, keep it short, specific and free of typos.
 Its job is simple: show you know why you want this firm and that you're a real fit.
 ## A simple 3-paragraph template
@@ -1683,7 +1729,7 @@ The most common exit opportunities from investment banking: private equity, hedg
 
 M&A Prep › Guides
 Investment banking exit opportunities: where analysts go next
-Updated Dec 7, 2026 · M&A Prep
+Updated Dec 7, 2026 · Written and reviewed by the M&A Prep team
 One reason investment banking is popular is that it can open many doors afterward. The training in modeling, valuation and deals is useful across finance.
 Here are the most common next steps and what each one actually involves.
 ### Short answer
@@ -1753,7 +1799,7 @@ No. Private equity gets the most attention, but corporate roles, venture capital
 Do I need to stay in banking for two years?
 Many people do, partly because of recruiting timelines and training, but it depends on the field you want and the firm's own rules.
 Does the bank I start at matter?
-It can, especially for the biggest private equity firms, but your deal experience and relationships matter too.
+The bank you start at can matter, especially for the biggest private equity firms, but your deal experience and relationships matter too.
 What is on-cycle recruiting?
 A structured hiring process at larger private equity funds where many firms interview in a short window, usually run through headhunters.
 What is a private equity modeling test?
@@ -1771,7 +1817,8 @@ What high school students can do now to get ahead for an investment banking care
 
 M&A Prep › Guides
 How to prepare for investment banking in high school
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
 You can't work at a bank in high school, but you can get a real head start. Most students don't learn what banking is until college, so knowing early is an advantage.
 Focus on three things: grades, getting into a strong college, and learning the basics.
 ## What to do now
@@ -1838,8 +1885,10 @@ The difference between coverage groups and product groups in investment banking,
 
 M&A Prep › Guides
 Investment banking groups explained
-Updated Dec 8, 2026 · M&A Prep
-Banks are split into teams called groups. Coverage groups focus on an industry. Product groups focus on a type of deal.
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
+Banks are split into teams called groups. Coverage groups focus on an industry.
+Product groups focus on a type of deal.
 On a real deal, a coverage team and a product team usually work together.
 ## The main groups
 Type | Examples | What they do |
@@ -1903,7 +1952,7 @@ How many hours investment bankers really work, what a typical day looks like, wh
 
 M&A Prep › Guides
 Investment banking hours and lifestyle
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 Junior investment bankers work some of the longest hours of any job out of college, often 70 to 90 hours a week, and more during busy deals.
 Many banks have added protected weekends and other rules, but expect a demanding schedule for your first few years.
 ### Short answer
@@ -1972,7 +2021,7 @@ The most common investment banking interview questions: fit, accounting, enterpr
 
 M&A Prep › Guides
 Investment banking interview questions, with what a strong answer covers
-Updated Nov 17, 2026 · M&A Prep
+Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
 Investment banking interviews test two things: whether you can do the technical work, and whether you'd be a good analyst to have on a deal team at 2am. Most first rounds and Superdays mix 'fit' questions (why banking, walk me through your resume) with technicals on accounting, valuation and M&A.
 Below are the questions that come up most, grouped by topic. For each one you'll see what a strong answer covers. Don't memorize scripts. Learn the logic, then practice saying it out loud until it's clean and under two minutes.
 ### Short answer
@@ -2110,7 +2159,7 @@ When to start preparing for investment banking: what to do freshman, sophomore a
 
 M&A Prep › Guides
 The investment banking recruiting timeline, year by year
-Updated Nov 17, 2026 · M&A Prep
+Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
 At large banks, most full-time analyst offers come from junior-summer internships, and recruiting for those internships often starts during sophomore year. That means preparation really starts freshman year.
 The usual path: build your GPA and join an investment club as a freshman, network and learn technicals so you're interview-ready as a sophomore, intern the summer after junior year, then convert that internship into a full-time offer. If you miss the main cycle, middle-market banks, boutiques and off-cycle roles often hire later.
 ### Short answer
@@ -2133,7 +2182,7 @@ The one-page resume format banks expect, what to put in each section, and simple
 
 M&A Prep › Guides
 How to write an investment banking resume
-Updated Nov 17, 2026 · M&A Prep
+Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
 Bankers spend under a minute on each resume. Yours needs to be one clean page that shows good grades, real experience and interest in finance, fast.
 Fancy design doesn't help. Clear, specific bullets do.
 ### Short answer
@@ -2186,7 +2235,7 @@ A plain-English comparison of investment banking and management consulting: what
 
 M&A Prep › Guides
 Investment banking vs. consulting: which one fits you?
-Updated Nov 17, 2026 · M&A Prep
+Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
 Investment banking and consulting are two of the most popular first jobs for ambitious business students. Both are competitive, both involve long hours and steep learning curves, and both are often mentioned in the same breath.
 They are different jobs, though. Here is how they compare, so you can decide which one to train for first (or whether to prepare for both).
 ### Short answer
@@ -2224,7 +2273,7 @@ Both are competitive and both vary by firm and school. The recruiting process is
 Which pays more, banking or consulting?
 Pay depends on the firm, location and level, and it changes from year to year. Check recent figures from the firms you are targeting rather than relying on a general rule.
 Can I switch from consulting to banking, or the reverse?
-It happens, but it is easier to switch early in your career. Be ready to explain why you want the move and to show the technical skills the new field expects.
+Switching between consulting and banking happens, but it is easier to switch early in your career. Be ready to explain why you want the move and to show the technical skills the new field expects.
 Should I apply to both?
 Many students do, especially early on. Just make sure you can tell a clear story for each one, because interviewers will ask why you want their particular field.
 Practice both: technical finance questions and structured thinking, in short levels you can finish between classes.
@@ -2238,7 +2287,7 @@ How investment banking and sales and trading differ in what you do, the pace of 
 
 M&A Prep › Guides
 Investment banking vs. sales and trading
-Updated Nov 17, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 Banks have two big sides that new students often confuse: investment banking and sales and trading. They sit in the same firm but feel very different day to day.
 Here is how they compare.
 ### Short answer
@@ -2257,13 +2306,44 @@ Talks with clients, shares market ideas and takes their orders. Relationship ski
 Manages the firm's positions and prices, and executes trades. Risk management and speed matter most.
 ## How to prepare
 For sales and trading, follow the markets daily, practice mental math, and be ready to pitch a trade idea. See sales and trading interview questions. For banking, focus on accounting and valuation (see investment banking interview questions).
+## A typical day in each
+| Investment banking | Sales and trading |
+Morning | Check email, update models and slides from the night before | Arrive before the market opens, read the news, join the morning meeting |
+Middle of the day | Client calls, internal reviews, turning comments on decks | Markets are open: quoting prices, taking orders, managing positions |
+Evening | Often the busiest stretch: new drafts, model changes | Wrap up after the close, review the day's trades, usually leave earlier |
+Weekends | Often needed on live deals | Usually off, since markets are closed |
+## What interviews test
+Topic | Investment banking | Sales and trading |
+Technicals | Accounting, valuation, DCF, M&A | Markets, rates, how products are priced |
+Current events | Recent deals and why they happened | What markets did this week and why |
+Mental math | Sometimes | Often, and under time pressure |
+Pitch | Sometimes a company or deal | Often a stock, trade or market view |
+Prep links: IB interview questions, S&T interview questions, mental math.
+## How recruiting differs
+- Banking interns usually join a group or a general pool; S&T interns often rotate across desks before being placed.
+- S&T interviews tend to test how you think about markets on the spot, so a daily habit of reading markets news matters more.
+- Many banks recruit both through the same application system, but the interviewers and the questions differ.
+## Where each job can lead
+| Common next steps |
+Investment banking | Private equity, corporate development, growth equity, staying in banking |
+Sales and trading | Hedge funds, asset management, staying on the desk, moving across desks |
+## Questions to help you choose
+- Do you like long projects that build to one big moment, or fast decisions all day?
+- Would you rather be judged on finished work, or on results you can see daily?
+- Do markets news and price moves hold your attention every day?
 ## Common questions
 Which has better work-life balance?
-It depends on the group and the firm. Trading hours are tied to the market, and banking hours are tied to deals, so each is demanding in a different way.
+Work-life balance in banking and sales and trading depends on the group and the firm. Trading hours are tied to the market, and banking hours are tied to deals, so each is demanding in a different way.
 Can I apply to both?
 Many students do. Just be ready to explain why you want each, because the interviews and the day-to-day work are different.
 Do traders need a finance degree?
 No, but they need strong math and market interest. Many come from quantitative or business majors.
+What does a sales and trading desk do?
+Salespeople keep in touch with investor clients and bring them ideas; traders quote prices, take the other side of client trades and manage the risk that creates.
+Is sales and trading easier to get into than investment banking?
+Neither is easy. They test different things: banking leans on accounting and valuation, S&T on markets knowledge and quick thinking.
+Do sales and trading interviews include mental math?
+Often, yes. Expect quick percentages, multiplication and probability questions, sometimes under time pressure.
 Practice mental math, market questions and technicals in short levels.
 Start training free →
 
@@ -2275,7 +2355,7 @@ How bankers value a company for an IPO, set the price, size the raise and work o
 
 M&A Prep › Guides
 How an IPO is valued and priced: the IPO model explained
-Updated Dec 7, 2026 · M&A Prep
+Updated Dec 7, 2026 · Written and reviewed by the M&A Prep team
 An initial public offering (IPO) is when a private company sells shares to the public for the first time and lists on a stock exchange.
 An IPO model answers three questions: what is the company worth, how many shares get sold, and at what price.
 ### Short answer
@@ -2335,7 +2415,7 @@ Memorize these IRR benchmarks to estimate returns in your head during PE and LBO
 
 M&A Prep › Guides
 IRR and MOIC cheat sheet for interviews
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 MOIC (multiple on invested capital) is simple: money out ÷ money in. IRR is the annual return that accounts for time: the same 2.0x is great over 3 years (about 26%) and mediocre over 7 (about 10%).
 In interviews you won't have a calculator, so learn a few anchors. The table below is computed exactly as MOIC^(1/years) − 1, rounded to the nearest percent. The Rule of 72 helps too: money doubles in about 72 ÷ rate years.
 ### Short answer
@@ -2383,7 +2463,8 @@ How the Jefferies investment banking summer analyst interview works: each round,
 
 M&A Prep › Guides
 Jefferies investment banking interview guide
-Updated Nov 13, 2026 · M&A Prep
+Updated Nov 13, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
 Jefferies is a full-service investment bank headquartered in New York with 30+ offices. It's known for strong deal flow and giving junior bankers hands-on work.
 Its process can include online tests, a phone screen and a Superday with a case you present.
 ## The interview process, step by step
@@ -2431,8 +2512,10 @@ How the JPMorgan investment banking summer analyst interview works: each round, 
 
 M&A Prep › Guides
 JPMorgan investment banking interview guide
-Updated Nov 13, 2026 · M&A Prep
-J.P. Morgan hires one of the biggest investment banking summer classes in the U.S., across offices like New York, Chicago, Houston and San Francisco. Decisions are rolling, so seats can fill early.
+Updated Nov 13, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
+J.P. Morgan hires one of the biggest investment banking summer classes in the U.S., across offices like New York, Chicago, Houston and San Francisco.
+Decisions are rolling, so seats can fill early.
 The process is usually an application, a HireVue, and a Superday. Some groups add a short first round.
 ## The interview process, step by step
 Round | What happens |
@@ -2479,7 +2562,8 @@ How the Lazard investment banking summer analyst interview works: each round, wh
 
 M&A Prep › Guides
 Lazard investment banking interview guide
-Updated Nov 17, 2026 · M&A Prep
+Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
 Lazard's US summer analyst process is described as a rolling process with two live stages: a short first round with junior bankers, then a Superday with senior bankers.
 Because it is rolling, roles can close early once the seats are filled, so timing matters.
 ## The interview process, step by step
@@ -2527,7 +2611,7 @@ How a leveraged buyout works, what makes a good LBO candidate, and a step-by-ste
 
 M&A Prep › Guides
 LBO interview questions and a worked paper LBO
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 In a leveraged buyout, a private equity firm buys a company using a lot of borrowed money. The company's own cash flow pays the debt down, and the sponsor earns its return when it sells. Returns come from three levers: EBITDA growth, multiple expansion and debt paydown.
 Worked example: buy $100 of EBITDA at 10x ($1,000), funded with $600 of debt and $400 of equity. In five years EBITDA is $150, you exit at 10x ($1,500), and debt is down to $300. Exit equity is $1,500 − $300 = $1,200, so MOIC is $1,200 ÷ $400 = 3.0x and IRR is about 25%.
 ### Short answer
@@ -2640,8 +2724,10 @@ How to answer market sizing (guesstimate) questions top-down or bottom-up, with 
 
 M&A Prep › Guides
 Market sizing questions, with worked examples
-Updated Nov 3, 2026 · M&A Prep
-Market sizing questions ask you to estimate a number you can't look up, like how many cups of coffee Americans drink a day. Interviewers grade the process, not the exact answer.
+Updated Nov 3, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
+Market sizing questions ask you to estimate a number you can't look up, like how many cups of coffee Americans drink a day.
+Interviewers grade the process, not the exact answer.
 Pick top-down (start from a big number like population and narrow it) or bottom-up (start from one store or customer and scale up). Say your assumptions out loud, round to easy numbers, and sanity-check at the end. Handy anchors: about 330 million people in the U.S. and about 130 million households.
 ## Market sizing practice
 Basic
@@ -2695,7 +2781,8 @@ The mental math tricks finance interviewers expect, like percentages, multiplyin
 
 M&A Prep › Guides
 Mental math for finance interviews: fast tricks and practice
-Updated Nov 5, 2026 · M&A Prep
+Updated Nov 5, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
 Some finance interviews throw in quick math with no calculator: "What's 13% of 87?" or "What's the IRR if you triple your money in 5 years?" They want to see that you can handle numbers under pressure and talk through your thinking.
 You don't need to be a genius. A few tricks cover most of it.
 ## The tricks
@@ -2741,7 +2828,7 @@ How to tell if an acquisition is accretive or dilutive, the P/E shortcut, the co
 
 M&A Prep › Guides
 Merger models and accretion/dilution, explained
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 A merger model asks one question: does the buyer's earnings per share (EPS) go up (accretive) or down (dilutive) after the deal? You combine both companies' net income, adjust for synergies, new interest and lost interest on cash, then divide by the new share count.
 The shortcut: compare the cost of each funding source with the target's earnings yield (its net income ÷ purchase price). Stock costs the buyer's earnings yield (1 ÷ its P/E). Debt costs its after-tax interest rate. Cash costs the after-tax interest it would have earned. If what you pay for is cheaper than what you buy, the deal is accretive.
 ### Short answer
@@ -2875,7 +2962,8 @@ How the Moelis investment banking summer analyst interview works: each round, wh
 
 M&A Prep › Guides
 Moelis investment banking interview guide
-Updated Nov 17, 2026 · M&A Prep
+Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
 Moelis publishes its recruiting steps, which makes it one of the easier firms to plan for. There is an online application with a short assessment, a first round with bankers, and an onsite final round.
 Moelis also runs a Leadership Development Program for sophomores that comes with a chance to interview for the summer analyst program.
 ## The interview process, step by step
@@ -2910,7 +2998,7 @@ Moelis says US applications typically open in December of your sophomore year. L
 How long is the Moelis summer analyst program?
 Moelis lists its US, London, Beijing and Hong Kong summer analyst programs as 10-week internships for undergraduates.
 What is the Moelis Leadership Development Program?
-It is a program for select, high-achieving sophomores interested in finance. It includes industry speakers, time with Moelis employees and deal case studies, and an opportunity to interview for the US Summer Analyst program.
+The Moelis Leadership Development Program is for select, high-achieving sophomores interested in finance. It includes industry speakers, time with Moelis employees and deal case studies, and an opportunity to interview for the US Summer Analyst program.
 Practice these questions out loud in 5-minute levels, free.
 Start training on M&A Prep
 Sources: Moelis: Explore opportunities. Processes change every cycle; treat this as a typical pattern, not a guarantee.
@@ -2923,8 +3011,10 @@ How the Morgan Stanley investment banking summer analyst interview works: each r
 
 M&A Prep › Guides
 Morgan Stanley investment banking interview guide
-Updated Nov 13, 2026 · M&A Prep
-Morgan Stanley's investment banking summer program is non-rotational: you're placed in one coverage or product group (like TMT, healthcare, sponsors or M&A) for the summer. On the application you rank offices and groups, so know what you want.
+Updated Nov 13, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
+Morgan Stanley's investment banking summer program is non-rotational: you're placed in one coverage or product group (like TMT, healthcare, sponsors or M&A) for the summer.
+On the application you rank offices and groups, so know what you want.
 Expect a HireVue, a short first round for some candidates, then a Superday where fit and motivation matter a lot.
 ## The interview process, step by step
 Round | What happens |
@@ -2971,7 +3061,7 @@ What net working capital is, the formula, a worked example, how changes in worki
 
 M&A Prep › Guides
 Net working capital explained simply, with an example
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 Working capital is the money tied up in running a business day to day: what customers owe you and the inventory on your shelves, minus what you owe suppliers.
 It matters because growing a business often eats cash before any profit shows up.
 ### Short answer
@@ -3028,8 +3118,10 @@ How the PJT Partners investment banking summer analyst interview works: each rou
 
 M&A Prep › Guides
 PJT Partners investment banking interview guide
-Updated Nov 17, 2026 · M&A Prep
-PJT Partners explains its recruiting process on its student careers page: explore, application, interview, offer. Its summer programs are generalist programs, so you do not pick a business when you apply.
+Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
+PJT Partners explains its recruiting process on its student careers page: explore, application, interview, offer.
+Its summer programs are generalist programs, so you do not pick a business when you apply.
 PJT says its interview questions test industry understanding, corporate finance fundamentals and behavioral skills.
 ## The interview process, step by step
 Round | What happens |
@@ -3077,7 +3169,7 @@ What PE interviewers ask: how funds work, LBO logic, paper LBOs, case studies an
 
 M&A Prep › Guides
 Private equity interview questions
-Updated Nov 17, 2026 · M&A Prep
+Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
 Private equity interviews go deeper than banking ones. Expect paper LBOs, timed modeling tests, case studies and one question above all: would you invest, and why? Funds want to see investment judgment, not just modeling.
 Know how a fund works (GPs, LPs, the '2 and 20' fees, carry and the hurdle) and the levers that create returns. Then practice talking through a company as an investment: the market, the business quality, the returns and what could go wrong.
 ### Short answer
@@ -3155,7 +3247,7 @@ How private equity recruiting works for analysts: on-cycle vs. off-cycle hiring,
 
 M&A Prep › Guides
 Private equity recruiting timeline: when it happens and how to prepare
-Updated Nov 17, 2026 · M&A Prep
+Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
 Private equity (PE) is one of the most common next steps for investment banking analysts. It is also known for recruiting earlier and faster than almost any other field.
 The exact dates change often, so this guide focuses on how the process works and how to be ready, not on a calendar you can't rely on.
 ### Short answer
@@ -3189,9 +3281,9 @@ During the process | Stay organized, track every conversation, and prepare for e
 Because timing is unpredictable, the safest plan is to be technically ready earlier than you think you need to be.
 ## Common questions
 Can I go straight into private equity from college?
-It is uncommon at the largest firms, which mostly hire analysts with prior experience. Some firms and smaller funds hire from undergrad, so it is worth checking each firm's recruiting page.
+Going straight into private equity from college is uncommon at the largest firms, which mostly hire analysts with prior experience. Some firms and smaller funds hire from undergrad, so it is worth checking each firm's recruiting page.
 Do I need to be at a top bank to get into PE?
-It helps, because large funds recruit heavily from well-known banks, but strong deal experience and good networking matter at every level.
+A top bank helps, because large funds recruit heavily from well-known banks, but strong deal experience and good networking matter at every level.
 What should I learn first?
 How a leveraged buyout works and how to estimate returns quickly. The IRR and MOIC cheat sheet is a good start.
 Is the timeline the same every year?
@@ -3207,7 +3299,7 @@ A simple comparison of private equity and hedge funds: what they invest in, how 
 
 M&A Prep › Guides
 Private equity vs. hedge funds: what's the difference?
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 Private equity and hedge funds are both investment firms that many students dream of joining, and people often mix them up. They work very differently.
 Here is a plain-English comparison.
 ### Short answer
@@ -3267,7 +3359,7 @@ See the private equity recruiting timeline for when each step happens.
 Which is harder to get into?
 Both are very competitive and the paths differ. PE often recruits from banking analyst classes, while hedge funds hire from many backgrounds, including investing experience.
 Can I switch between them?
-It happens, but the skills are different, so be ready to show you can do the new job.
+Switching between private equity and hedge funds happens, but the skills are different, so be ready to show you can do the new job.
 Do I need to know how to pitch a stock?
 For hedge funds, yes. See how to pitch a stock in an interview.
 What does “2 and 20” mean?
@@ -3285,7 +3377,7 @@ How to build a pro forma balance sheet after an acquisition: sources and uses, g
 
 M&A Prep › Guides
 Pro forma balance sheet in M&A, step by step
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 A pro forma balance sheet shows what the buyer looks like right after an acquisition closes.
 It is the two balance sheets added together, then adjusted for how the deal was paid for, goodwill, asset write-ups and fees. It comes up in merger model and accounting interviews.
 ### Short answer
@@ -3373,7 +3465,7 @@ Chapter 11 vs Chapter 7, recovery waterfalls, the fulcrum security, liability ma
 
 M&A Prep › Guides
 Restructuring interview questions
-Updated Nov 17, 2026 · M&A Prep
+Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
 Restructuring (RX) bankers advise companies, or their creditors, when a company has more debt than it can handle. Interviews test how bankruptcy works, who gets paid in what order, and how to value a distressed business.
 Learn the capital stack (secured debt, then unsecured, then equity), how to run a recovery waterfall and why the fulcrum security, the class where value runs out, usually ends up owning the company.
 ### Short answer
@@ -3494,7 +3586,7 @@ The most common sales and trading interview questions, from markets and pitching
 
 M&A Prep › Guides
 Sales and trading interview questions
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 Sales and trading (S&T) teams buy and sell stocks, bonds and other assets for big clients. Interviews test whether you follow markets and think fast with numbers.
 Expect market questions, a trade pitch, and quick mental math.
 ### Short answer
@@ -3562,7 +3654,7 @@ What happens at an investment banking Superday, how many interviews you'll have,
 
 M&A Prep › Guides
 The investment banking Superday: what to expect and how to prepare
-Updated Nov 17, 2026 · M&A Prep
+Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
 A Superday is the final round of investment banking recruiting. You do several back-to-back interviews in one day, usually with bankers from analyst up to managing director. Offers often come within a few days, sometimes the same night.
 It's less about one perfect answer and more about being consistent: sharp on technicals, clear on why you want the job, and easy to talk to for six hours straight.
 ### Short answer
@@ -3608,7 +3700,7 @@ A simple structure for the first question in almost every finance interview, wit
 
 M&A Prep › Guides
 How to answer "Tell me about yourself" in a finance interview
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 This is usually the first question, so it sets the tone. They're not asking for your life story. They want a short, clear path that ends with why you're in this interview.
 Aim for 60 to 90 seconds.
 ### Short answer
@@ -3674,7 +3766,7 @@ Terminal value in a DCF: the perpetuity growth and exit multiple methods, a work
 
 M&A Prep › Guides
 How to calculate terminal value in a DCF
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 Terminal value is what a company is worth at the end of your forecast, for all the years after it.
 You can't forecast cash flows forever, so a DCF projects about 5–10 years and then sums up everything after that in one number. It is often the biggest part of the value, so interviewers ask about it a lot.
 ### Short answer
@@ -3741,7 +3833,7 @@ The three main valuation methods used in investment banking, trading comps, prec
 
 M&A Prep › Guides
 Valuation methods explained: comps, precedents and DCF
-Updated Nov 17, 2026 · M&A Prep
+Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
 Valuation answers a simple question: what is a company worth? There is no single right answer, so bankers use several methods and compare them.
 These three methods show up in almost every banking interview.
 ### Short answer
@@ -3778,7 +3870,7 @@ None on its own. Bankers use all three and compare, because each has different s
 Why do precedent transactions include a premium?
 Buyers often pay extra to take control of a company, so deal prices tend to be higher than where the stock trades day to day.
 What is an LBO analysis used for in valuation?
-It estimates how much a financial buyer could pay and still earn its target return, which helps set a floor on the price. See what is an LBO.
+An LBO analysis estimates how much a financial buyer could pay and still earn its target return, which helps set a floor on the price. See what is an LBO.
 Test your valuation knowledge with real interview questions, scored as you go.
 Start training free →
 
@@ -3790,7 +3882,7 @@ What valuation multiples are, how EV/EBITDA, EV/Revenue and P/E work, which to u
 
 M&A Prep › Guides
 Valuation multiples explained: EV/EBITDA, P/E and more
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 A multiple compares a company's value to one of its numbers, like profit. It's how bankers quickly say whether something is cheap or expensive.
 If similar companies sell for 10x their EBITDA, a company with $50M of EBITDA might be worth about $500M.
 ### Short answer
@@ -3844,7 +3936,7 @@ Weakness | Markets can be too high or low today | Old deals may reflect differen
 - Using EV/EBITDA when EBITDA is negative. Use EV/revenue instead.
 ## Common questions
 What is a good EV/EBITDA multiple?
-It depends on the industry. Fast-growing tech companies trade at much higher multiples than slow-growing industries.
+A good EV/EBITDA multiple depends on the industry. Fast-growing tech companies trade at much higher multiples than slow-growing industries.
 Why can't you use EV / net income?
 Net income is after interest, so it only belongs to shareholders. It doesn't match enterprise value, which includes debt holders.
 What are trading comps?
@@ -3866,7 +3958,7 @@ What WACC (weighted average cost of capital) means, the formula, a worked exampl
 
 M&A Prep › Guides
 WACC explained simply
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 WACC is the average return a company has to pay the people who fund it: its lenders (debt) and its owners (equity). It's weighted by how much of each the company uses.
 In a DCF, WACC is the discount rate. A higher WACC means future cash is worth less today.
 ### Short answer
@@ -3946,7 +4038,8 @@ How the Wells Fargo investment banking summer analyst interview works: each roun
 
 M&A Prep › Guides
 Wells Fargo investment banking interview guide
-Updated Nov 13, 2026 · M&A Prep
+Updated Nov 13, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
 Wells Fargo's corporate and investment bank hires summer analysts mainly in New York and Charlotte. Its interviews are more structured than most: each round asks for specific examples graded on the same criteria.
 Expect a HireVue, sometimes a first round, then a 3-interview Superday.
 ## The interview process, step by step
@@ -3994,7 +4087,7 @@ What an investment banking analyst actually does all day: models, pitch decks, d
 
 M&A Prep › Guides
 What do investment banking analysts do? A day in the life
-Updated Nov 17, 2026 · M&A Prep
+Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
 Analysts are the entry-level bankers, usually hired right out of college for a 2- to 3-year program.
 They do much of the detailed work behind every deal: the numbers, the slides and the research.
 ### Short answer
@@ -4045,7 +4138,7 @@ What hedge funds are, how they invest and make money, the main strategies, and h
 
 M&A Prep › Guides
 What is a hedge fund? Explained simply
-Updated Dec 7, 2026 · M&A Prep
+Updated Dec 7, 2026 · Written and reviewed by the M&A Prep team
 A hedge fund is an investment fund that pools money from wealthy people and institutions and tries to earn strong returns in any market, up or down.
 Unlike a normal mutual fund, hedge funds can bet on stocks falling (short selling), use borrowed money and trade almost anything.
 ### Short answer
@@ -4116,7 +4209,7 @@ Operations and investor relations | Keep the fund running and talk to investors 
 - Either way, expect a stock pitch. See how to pitch a stock in an interview.
 ## Common questions
 How do hedge funds make money?
-They charge a management fee on the money they run and keep a share of the profits they make for investors.
+Hedge funds charge a management fee on the money they run and keep a share of the profits they make for investors.
 What is the difference between a hedge fund and a mutual fund?
 Mutual funds are open to everyone and mostly just buy stocks and bonds. Hedge funds are for wealthy investors and use more strategies, like shorting and leverage.
 How do you get a job at a hedge fund?
@@ -4138,7 +4231,7 @@ What a pitch book is, what goes into one, how banks use them to win mandates, an
 
 M&A Prep › Guides
 What is a pitch book in investment banking?
-Updated Nov 17, 2026 · M&A Prep
+Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
 If you have read about junior bankers staying up late, there is a good chance a pitch book was involved. It is one of the main documents in banking.
 Here is what it is and why it matters.
 ### Short answer
@@ -4183,7 +4276,7 @@ What a leveraged buyout is, why private equity firms use debt, and a simple step
 
 M&A Prep › Guides
 What is an LBO? A simple explanation with an example
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 A leveraged buyout (LBO) is when an investor, usually a private equity firm, buys a company using mostly borrowed money. The company's own cash flow pays down that debt over time.
 It's like buying a rental house with a mortgage: the rent pays the loan, and when you sell, you keep the gain.
 ### Short answer
@@ -4253,7 +4346,7 @@ What EBITDA means, how to calculate it, why bankers and investors use it so much
 
 M&A Prep › Guides
 What is EBITDA? Simple definition and example
-Updated Dec 8, 2026 · M&A Prep
+Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
 EBITDA stands for Earnings Before Interest, Taxes, Depreciation and Amortization. It's a quick way to measure how much money a company's core business makes.
 It ignores how the company is financed (interest), taxes, and non-cash costs (depreciation and amortization), so it's easier to compare companies.
 ### Short answer
@@ -4310,9 +4403,9 @@ EV/EBITDA compares enterprise value to EBITDA. Both belong to all capital provid
 Under IFRS 16, most lease costs move out of operating expenses into depreciation and interest, so EBITDA is higher than it would be under US GAAP for the same business. Check which rules a company reports under before comparing EBITDA across peers.
 ## Common questions
 Why do investment bankers use EBITDA?
-It's a simple way to compare the core profits of different companies, and it's used in the popular EV/EBITDA valuation multiple.
+EBITDA is a simple way to compare the core profits of different companies, and it's used in the popular EV/EBITDA valuation multiple.
 What is wrong with EBITDA?
-It ignores real costs like buying equipment (capital expenditures) and changes in working capital, so it can make a company look healthier than its actual cash flow.
+EBITDA ignores real costs like buying equipment (capital expenditures) and changes in working capital, so it can make a company look healthier than its actual cash flow.
 Is EBITDA the same as cash flow?
 No. Cash flow also subtracts things like capital expenditures, taxes and working capital changes.
 How do you calculate EBITDA from net income?
@@ -4332,7 +4425,7 @@ What mergers and acquisitions mean, why companies do deals, how a sale process w
 
 M&A Prep › Guides
 What is M&A (mergers and acquisitions)? Explained simply
-Updated Nov 17, 2026 · M&A Prep
+Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
 M&A stands for mergers and acquisitions: the buying, selling and combining of companies. When you read that one company is buying another, that is an M&A deal.
 Investment banks earn fees by advising on these deals, which is why M&A is one of the most talked-about areas of banking. Here are the basics.
 ### Short answer
@@ -4388,7 +4481,7 @@ What private equity is, how PE firms and funds work, the main types of PE, how a
 
 M&A Prep › Guides
 What is private equity? How private equity firms work
-Updated Dec 7, 2026 · M&A Prep
+Updated Dec 7, 2026 · Written and reviewed by the M&A Prep team
 Private equity (PE) is money that buys whole companies, or big stakes in them, outside the stock market. A private equity firm raises that money from big investors like pension funds and universities, buys companies, tries to make them more valuable over about 3 to 7 years, and then sells them for a profit.
 Famous PE firms include Blackstone, KKR, Apollo and Carlyle.
 ### Short answer
@@ -4514,7 +4607,7 @@ Placement rates, starting pay, finance hiring and the banks that recruit at 12 u
 
 M&A Prep › Guides
 Where business school grads go: placement, pay and finance hiring by school
-Updated Nov 29, 2026 · M&A Prep
+Updated Nov 29, 2026 · Written and reviewed by the M&A Prep team
 Where do business school grads actually end up? We pulled each school's own outcomes report and put the numbers side by side: how many grads land jobs, what they earn, how many go into finance, and which banks hire them.
 ### Key takeaways
 - Every school here reports 84% or more of grads with a job or next step.
@@ -4563,7 +4656,7 @@ How to answer "Why investment banking?" with a clear, believable story: a simple
 
 M&A Prep › Guides
 How to answer "Why investment banking?" in an interview
-Updated Nov 17, 2026 · M&A Prep
+Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
 "Why investment banking?" comes up in almost every banking interview, and a weak answer can sink an otherwise strong candidate. Interviewers want to know you understand the job, that you've thought about it, and that you'll stick it out through the long hours.
 The best answers are short, specific and backed by things you've actually done.
 ### Short answer
@@ -4589,6 +4682,6 @@ Be careful. It's common and interviewers know it, but making it your main reason
 How long should my answer to 'Why investment banking?' be?
 About 45 to 90 seconds. Long enough to tell a real story, short enough that they can ask follow-ups.
 What if I don't have a finance background?
-That's fine. Focus on what sparked the interest and what you've done since to learn, like clubs, self-study and networking. Effort is the proof.
+Not having a finance background is fine. Focus on what sparked the interest and what you've done since to learn, like clubs, self-study and networking. Effort is the proof.
 Write your answer, then get feedback on it in M&A Prep's interview practice. Free to start.
 Practice your answer →

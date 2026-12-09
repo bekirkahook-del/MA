@@ -140,6 +140,8 @@ def _fix_frames(src, out, n, interp=False):
 
 def render_shot(job):
     """Runs in a worker process. job: dict with type, n, out, vo, t0, t1, + type params."""
+    global FPS
+    FPS = job.get('fps', FPS)       # spec "fps": 24 for animated-clip films (no 24->30 frame repeats = no judder)
     t = time.time()
     n, out = job['n'], job['out']
     dur = n / FPS
@@ -216,8 +218,10 @@ def render_shot(job):
     elif typ == 'clip':
         ss = job.get('start', 0)
         loop = ['-stream_loop', '-1'] if job.get('loop') else []   # default: hold the last frame, never restart
+        # film grade (montage.py, LAION aesthetic 5.72 -> 5.82): contrast curve, +8% saturation, soft vignette
+        g = {'film': ['-vf', 'curves=preset=medium_contrast,eq=saturation=1.08,vignette=PI/6']}.get(job.get('grade'), [])
         subprocess.run(['ffmpeg', '-v', 'error', '-y', *loop, '-ss', str(ss), '-i', job['src'],
-                        '-an', '-t', f'{dur + 0.2:.3f}', '-c:v', 'libx264', '-crf', '14', tmp], check=True)
+                        '-an', '-t', f'{dur + 0.2:.3f}', *g, '-c:v', 'libx264', '-crf', '14', tmp], check=True)
     elif typ == 'color':
         c = job.get('color', '#0a143c')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'color=c={c}:s={W}x{H}:r={FPS}',
@@ -263,6 +267,8 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
     cache = os.path.join(spec['_base'], '.vstudio')
     os.makedirs(os.path.join(cache, 'shots'), exist_ok=True)
 
+    global FPS
+    FPS = spec.get('fps', 30)
     vo, words, vo_dur = voice.prepare(spec['voice'], cache)
     total = vo_dur + spec.get('tail', 0.5)
     clock = Clock(words, total)
@@ -279,7 +285,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
         if n < 6:
             raise ValueError(f"shot {k} ({s.get('type')} at {s.get('at')}) is only {n} frames: check anchors")
         job = {k_: v for k_, v in s.items() if k_ not in ('at',)}
-        job.update(id=k, n=n, t0=bounds[k] / FPS, t1=bounds[k + 1] / FPS, vo=vo)
+        job.update(id=k, n=n, t0=bounds[k] / FPS, t1=bounds[k + 1] / FPS, vo=vo, fps=FPS, grade=spec.get('grade'))
         if s.get('type') == 'talk':
             job['words'] = words
             job.setdefault('engine', 'lips')   # in the cache key, so switching engines re-renders

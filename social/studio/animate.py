@@ -323,6 +323,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('img'); ap.add_argument('out')
     ap.add_argument('--dur', type=float, default=2.5)
+    ap.add_argument('--fps', type=int, default=30)
     ap.add_argument('--cam', default='push'); ap.add_argument('--amt', type=float, default=1.0)
     ap.add_argument('--faces', default='all'); ap.add_argument('--talk-bg', action='store_true')
     ap.add_argument('--breath', type=float, default=1.0)
@@ -331,6 +332,8 @@ def main():
     ap.add_argument('--detail', type=int, default=1)
     ap.add_argument('--grain', type=float, default=0.0); ap.add_argument('--vig', type=float, default=0.0)
     a = ap.parse_args()
+    global FPS
+    FPS = a.fps
     t0 = time.time()
     import torch
     torch.set_num_threads(os.cpu_count() or 4)

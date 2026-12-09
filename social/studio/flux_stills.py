@@ -120,6 +120,7 @@ def main():
     ap.add_argument('--n', type=int, default=1)
     ap.add_argument('--init', help='start from this still (img2img): keeps a paid still\'s look/lighting/Jake, new scene')
     ap.add_argument('--strength', type=float, default=0.7)
+    ap.add_argument('--many', default='', help='"out1.png:0.7:1,out2.png:0.8:2" = several img2img candidates, one model load')
     a = ap.parse_args()
     torch.set_num_threads(os.cpu_count() or 4)
     if a.batch:
@@ -138,6 +139,20 @@ def main():
         x_, y_ = (im0.width - a.w) // 2, (im0.height - a.h) // 2
         kw = dict(image=im0.crop((x_, y_, x_ + a.w, y_ + a.h)), strength=a.strength)
     print(f'load {time.time() - t0:.0f}s', flush=True)
+    if a.many:
+        for item in a.many.split(','):
+            o, st, sd = item.split(':')
+            if os.path.exists(o):
+                continue
+            kw2 = dict(kw); n = a.steps
+            if a.init:
+                kw2['strength'] = float(st); n = max(a.steps, int(round(a.steps / float(st))))
+            with torch.no_grad():
+                im = p(prompt_embeds=pe, pooled_prompt_embeds=pooled, width=a.w, height=a.h, num_inference_steps=n,
+                       guidance_scale=0.0, generator=torch.Generator().manual_seed(int(sd)), max_sequence_length=256,
+                       **kw2).images[0]
+            im.save(o); print(f'{o} {time.time() - t0:.0f}s', flush=True)
+        return
     for k in range(a.n):
         g = torch.Generator().manual_seed(a.seed + k)
         with torch.no_grad():

@@ -1,0 +1,216 @@
+{
+ "shots": [
+  {
+   "id": "s01",
+   "kind": "ltx",
+   "frames": 56,
+   "jake": false,
+   "init": "/home/user/MA/social/vid/lib/jake-nyc/02-subway.png",
+   "strengths": [
+    0.85,
+    0.9,
+    0.95
+   ],
+   "prompt": "a New York City subway platform at dawn, a silver subway train rushing into the station with warm light glowing from its windows, sleepy commuters in coats waiting on the platform, tiled walls, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "the train rushes into the station from the right, commuters shift their weight, light flickers across the platform"
+  },
+  {
+   "id": "s02",
+   "kind": "ltx",
+   "frames": 58,
+   "init": "/home/user/MA/social/vid/lib/jake-nyc/02-subway.png",
+   "strengths": [
+    0.4,
+    0.5,
+    0.6
+   ],
+   "prompt": "inside a packed New York subway car, Jake in a navy suit squeezed between sleepy commuters, holding a coffee cup and his phone, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "the train sways, Jake blinks slowly and grips his coffee as the crowd sways around him",
+   "jake": true
+  },
+  {
+   "id": "s03",
+   "kind": "rig",
+   "frames": 47,
+   "init": "/home/user/MA/social/vid/lib/jake-nyc/02-subway.png",
+   "strengths": [
+    0.7,
+    0.75,
+    0.8
+   ],
+   "cam": "push",
+   "prompt": "close-up portrait of Jake in a navy suit inside a subway car, sleepy half-closed eyes, soft fluorescent light, blurred commuters behind him, Every person in the scene is a Pixar 3D animated cartoon character",
+   "jake": true
+  },
+  {
+   "id": "s04",
+   "kind": "ltx",
+   "frames": 51,
+   "init": "/home/user/MA/social/vid/lib/jake-nyc/03-avenue.png",
+   "strengths": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "prompt": "Jake in a navy suit climbing up the steps of a subway station exit onto a sunny Midtown Manhattan street at dawn, golden sunrise flaring between skyscrapers, coffee cup in hand, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake climbs the last steps into the sunlight and squints into the sunrise, golden light washes over him",
+   "jake": true
+  },
+  {
+   "id": "s05",
+   "kind": "ltx",
+   "frames": 60,
+   "init": "/home/user/MA/social/vid/lib/jake-nyc/03-avenue.png",
+   "strengths": [
+    0.45,
+    0.55,
+    0.65
+   ],
+   "prompt": "Jake in a navy suit walking confidently toward the camera down a sunny Midtown Manhattan avenue with a coffee cup, yellow taxis and commuters, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake strides toward the camera sipping his coffee, commuters walk past, tracking shot",
+   "jake": true
+  },
+  {
+   "id": "s06",
+   "kind": "ltx",
+   "frames": 47,
+   "jake": false,
+   "init": "/home/user/MA/social/vid/lib/jake-nyc/04-paperdrop.png",
+   "strengths": [
+    0.85,
+    0.9,
+    0.95
+   ],
+   "prompt": "an investment banking floor at noon, a serious senior banker in a dark suit walking down the aisle between desks carrying a huge leaning tower of printed pitch books, glowing monitors, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "the senior banker walks down the aisle toward the camera balancing the tall stack of pitch books"
+  },
+  {
+   "id": "s07",
+   "kind": "ltx",
+   "frames": 61,
+   "init": "/home/user/MA/social/vid/lib/jake-nyc/04-paperdrop.png",
+   "strengths": [
+    0.45,
+    0.55,
+    0.65
+   ],
+   "prompt": "a senior banker drops a huge stack of printed pitch books onto Jake desk, Jake in a white shirt and navy tie looks up with a forced smile, glowing monitors with charts, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "the stack lands on the desk with a thud and wobbles, Jake keeps his forced smile",
+   "jake": true
+  },
+  {
+   "id": "s08",
+   "kind": "rig",
+   "frames": 39,
+   "init": "/home/user/MA/social/vid/lib/jake-nyc/04-paperdrop.png",
+   "strengths": [
+    0.7,
+    0.75,
+    0.8
+   ],
+   "cam": "push",
+   "prompt": "close-up of Jake in a white shirt and navy tie at his desk, frozen forced smile, eyes wide, a towering stack of papers beside his face, Every person in the scene is a Pixar 3D animated cartoon character",
+   "jake": true
+  },
+  {
+   "id": "s09",
+   "kind": "ltx",
+   "frames": 83,
+   "init": "/home/user/MA/social/vid/lib/jake-nyc/05-salad.png",
+   "strengths": [
+    0.7,
+    0.8,
+    0.9
+   ],
+   "prompt": "7 PM at his desk on an investment banking floor, Jake in a white shirt with rolled-up sleeves eating takeout noodles with chopsticks while staring at a spreadsheet on his monitor, Manhattan lights through the window, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake slurps noodles while staring at the spreadsheet without blinking, the monitor glow flickers",
+   "jake": true
+  },
+  {
+   "id": "s10",
+   "kind": "rig",
+   "frames": 67,
+   "init": "/home/user/MA/social/vid/lib/jake-nyc/06-skyline.png",
+   "strengths": [
+    0.5,
+    0.6,
+    0.7
+   ],
+   "cam": "push",
+   "amt": 0.7,
+   "fx": "twinkle:0.0,0.1,1.0,0.35",
+   "prompt": "11 PM, a wide shot of a dark empty investment banking floor in a Midtown skyscraper, rows of empty desks, the Empire State Building glowing through floor-to-ceiling windows, one small desk lamp on far away where Jake still works alone, Every person in the scene is a Pixar 3D animated cartoon character",
+   "jake": true
+  },
+  {
+   "id": "s11",
+   "kind": "rig",
+   "frames": 28,
+   "init": "/home/user/MA/social/vid/lib/jake-nyc/06-skyline.png",
+   "strengths": [
+    0.65,
+    0.75,
+    0.85
+   ],
+   "cam": "push",
+   "prompt": "close-up of Jake at 11 PM, tired deadpan face lit by the blue glow of his monitors, dark office behind him, Every person in the scene is a Pixar 3D animated cartoon character",
+   "jake": true
+  },
+  {
+   "id": "s12",
+   "kind": "ltx",
+   "frames": 82,
+   "init": "/home/user/MA/social/vid/lib/jake-nyc/04-paperdrop.png",
+   "strengths": [
+    0.85,
+    0.9,
+    0.95
+   ],
+   "prompt": "2 AM in a dim office copy room of a Manhattan bank, Jake in a wrinkled white shirt and loosened tie standing next to a big office copier as it prints, tall stacks of printed pitch books around him, one fluorescent light, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "the copier prints pages nonstop, Jake sighs and leans on the copier, waiting",
+   "jake": true
+  },
+  {
+   "id": "s13",
+   "kind": "ltx",
+   "frames": 45,
+   "jake": false,
+   "init": "/home/user/MA/social/vid/lib/jake-nyc/04-paperdrop.png",
+   "strengths": [
+    0.9,
+    0.95,
+    0.97
+   ],
+   "prompt": "close-up of a big office copier at night printing pages, warm light, blank white paper sheets flying out into a growing pile, no text on the pages, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "white pages shoot out of the copier one after another and pile up"
+  },
+  {
+   "id": "s14",
+   "kind": "ltx",
+   "frames": 70,
+   "init": "/home/user/MA/social/vid/lib/jake-nyc/02-subway.png",
+   "strengths": [
+    0.85,
+    0.9,
+    0.95
+   ],
+   "prompt": "4 AM in the back seat of a yellow New York taxi, exhausted Jake in a navy suit leans his head against the window, neon and street lights of empty Manhattan streets streaking past, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "the taxi drives through the night, colored light slides across Jake face as his eyes slowly close",
+   "jake": true
+  },
+  {
+   "id": "s15",
+   "kind": "ltx",
+   "frames": 88,
+   "init": "/home/user/MA/social/vid/lib/jake-nyc/01-alarm.png",
+   "strengths": [
+    0.7,
+    0.8,
+    0.9
+   ],
+   "prompt": "4 AM in a small dark New York apartment, exhausted Jake still in his suit falls face-first onto his unmade bed, city lights through the window, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake flops face-first onto the bed and stays there, the city lights glow outside",
+   "jake": true
+  }
+ ]
+}

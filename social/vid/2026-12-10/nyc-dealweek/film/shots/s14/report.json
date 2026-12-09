@@ -79,5 +79,46 @@
   "file": "c0.png",
   "note": "hand pick Dec 10: c2 had a sunset-orange sky (story says 4 AM), c1 had TAX sign text; c0 is night + neon, slumped in the seat",
   "jake": 0.764
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s14/take-7.mp4",
+   "aes": 6.514,
+   "clip": 0.287,
+   "text": 0.02,
+   "jake": 0.762,
+   "dupes": 0,
+   "warp": 1.21,
+   "drift": 4.5,
+   "blob": 0.012,
+   "score": 9.307,
+   "pass": true
+  },
+  {
+   "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s14/take-21.mp4",
+   "aes": 6.152,
+   "clip": 0.296,
+   "text": 0.01,
+   "jake": 0.701,
+   "dupes": 0,
+   "warp": 1.16,
+   "drift": 23.9,
+   "blob": 0.006,
+   "score": 6.047,
+   "pass": false
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s14/take-7.mp4",
+  "aes": 6.514,
+  "clip": 0.287,
+  "text": 0.02,
+  "jake": 0.762,
+  "dupes": 0,
+  "warp": 1.21,
+  "drift": 4.5,
+  "blob": 0.012,
+  "score": 9.307,
+  "pass": true
  }
 }

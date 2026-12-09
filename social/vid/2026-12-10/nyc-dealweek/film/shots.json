@@ -211,26 +211,19 @@
    "kind": "ltx",
    "frames": 45,
    "jake": false,
-   "init": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/still.png",
    "strengths": [
     0.7,
     0.8,
     0.9
    ],
-   "prompt": "close-up of a big grey office copier in a dim copy room at 2 AM, cold blue fluorescent light, a thick neat stack of freshly printed blank white pages in the output tray, tall stacks of paper around it, nothing in the air, no text on the pages, Pixar 3D animated film still",
+   "prompt": "Pixar 3D animated film still, close-up of the output tray of a big grey office copier in a dim copy room at 2 AM, cold blue fluorescent light, a thick stack of freshly printed blank white pages in the tray, one page halfway out of the copier, tall stacks of paper in the soft-focus background, stylized cartoon props, no people, no text, no labels",
    "motion": "one fresh page slowly slides out of the copier onto the stack, the fluorescent light flickers softly, slow steady camera push in",
    "seeds": [
     7,
     21,
     42
    ],
-   "note": "Dec 10: airborne paper morphs in every LTX take (seed 7 giant sheet, 21 burst warp 5.9, 42 crumpled blobs). Calm beat instead. Init = s12 copy-room still (same room, same blue light as the shot before).",
-   "init_crop": [
-    0.5,
-    0.42,
-    1.0,
-    1.0
-   ]
+   "note": "Dec 10: airborne paper morphs in every LTX take (seed 7 giant sheet, 21 burst warp 5.9, 42 crumpled blobs). Calm beat instead. Init = s12 copy-room still (same room, same blue light as the shot before). Init from s12 crop gave photoreal + a headless Jake torso: from scratch instead."
   },
   {
    "id": "s14",
@@ -248,7 +241,7 @@
   },
   {
    "id": "s15",
-   "kind": "ltx",
+   "kind": "rig",
    "frames": 88,
    "init": "/home/user/MA/social/vid/lib/jake-nyc/01-alarm.png",
    "strengths": [
@@ -259,7 +252,9 @@
    "prompt": "before dawn in a small dark New York apartment, Jake sits on the edge of his bed squinting at his glowing phone alarm, city lights in the window",
    "motion": "Jake rubs his eyes and stares at the phone alarm, sighs, the city glows outside",
    "jake": true,
-   "direct": "/home/user/MA/social/vid/lib/jake-nyc/01-alarm.png"
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/01-alarm.png",
+   "cam": "push",
+   "note": "Dec 10: LTX seed 7 made the bedside lamp vanish and turned Jake into a younger kid sitting up; the closing 'short rest' beat is a hold, rig it."
   }
  ]
 }

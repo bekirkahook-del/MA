@@ -22,3 +22,7 @@ Published before this run (not judged): nyc-must-feel-like at 12:00, lunch-quest
   - Audio under target.
   - The 0 s frame is an empty idle pose before the hook card at 0.5 s.
   - It does have an end card at 23 s with the AI/disclaimer line.
+
+## Follow-up (same day)
+- Cause of the missing GS videos: all God Squad scheduled tasks were created 2026-12-09 3:23 PM ET, after ZEUS (3:47 AM), APOLLO (4:37 AM) and ATHENA (5:07 AM) times, so none of them could run today. First real run is 2026-12-10. Nothing to fix.
+- The PS2 mental-math ad (created 3:13 PM, before the squad existed) stays a draft for good. Its source isn't in the repo. ARGUS holds any PS2 video on sight.

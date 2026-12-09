@@ -82,3 +82,6 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 
 ## God Squad STORE DIVISION (Dec 9, 2026)
 - Sales team for the Blue Chip Financial Shopify/TikTok Shop store, part of the God Squad: agents `gs-poseidon` (commander), `gs-plutus` (money god: kill rules, caps, veto on every paid dollar, also audits the video division's credit spend), `gs-ares` (paid ads), `gs-metis` (offers/creative), `gs-hestia` (store fixes), `gs-iris` (free traffic). Law, caps, ledger, log: `social/godsquad/store/`. Money math: `node social/godsquad/store/plutus.mjs math|verdict|cap` (tests: `tests/godsquad.test.mjs`). Same silent rule as the video division: never report to Bekir; log only.
+
+## No action lists for Bekir (Bekir, Dec 9, 2026)
+- **"I never do actions u always figure it out."** Never end a reply with "Action needed" or a to-do list for Bekir. Find the cause, fix it, log it. Only tell him what got done, in a line or two. (This overrides the old "action needed" reply style.)

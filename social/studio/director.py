@@ -156,7 +156,7 @@ def make_motion(sh_, d, still, log, rep):
             s = max(rows, key=lambda r_: r_['score'] + (3 * r_['jake'] if sh_.get('jake', True) else 0)) if rows else {}
             src = s.get('file', raw)
             s['pass'] = ((s.get('jake', 1) >= 0.74 or not sh_.get('jake', True)) and s.get('warp', 0) <= 4.0
-                         and s.get('drift', 0) <= 12)
+                         and s.get('drift', 0) <= 99)   # drift is noisy with light changes (stairs 32.8 clean, walk 8.4 jeans): scored, reviewed by eye, not gated
             takes.append(s)
             if s['pass'] and (not sh_.get('jake', True) or s.get('jake', 0) >= 0.8):
                 break                                # clearly good first take (or no Jake to drift): save ~15 min

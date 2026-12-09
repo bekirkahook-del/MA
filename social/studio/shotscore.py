@@ -43,15 +43,19 @@ def wardrobe_drift(ims, fa, emb, ref, JF):
         if not faces:
             continue
         x0, y0, x1, y1 = faces[0]['bbox']; fw, fh = x1 - x0, y1 - y0; cx = (x0 + x1) / 2
-        X0, X1 = int(max(0, cx - fw)), int(min(im.shape[1], cx + fw))
-        Y0, Y1 = int(min(im.shape[0] - 2, y1 + 0.2 * fh)), int(min(im.shape[0], y1 + 4 * fh))
-        if Y1 - Y0 < 10 or X1 - X0 < 10:
-            continue
-        lab = cv2.cvtColor(im[Y0:Y1, X0:X1], cv2.COLOR_RGB2LAB).reshape(-1, 3).astype(np.float32)
-        cols.append(lab.mean(0))
+        X0, X1 = int(max(0, cx - 0.7 * fw)), int(min(im.shape[1], cx + 0.7 * fw))
+        regs = []
+        for a_, b_ in ((0.3, 2.5), (2.5, 6.0)):              # torso, legs (the jeans were on the legs)
+            Y0, Y1 = int(min(im.shape[0] - 2, y1 + a_ * fh)), int(min(im.shape[0], y1 + b_ * fh))
+            if Y1 - Y0 < 10 or X1 - X0 < 10:
+                regs.append(None); continue
+            regs.append(cv2.cvtColor(im[Y0:Y1, X0:X1], cv2.COLOR_RGB2LAB).reshape(-1, 3).astype(np.float32).mean(0))
+        cols.append(regs)
     if len(cols) < 2:
         return 0.0
-    return round(float(max(np.linalg.norm(c - cols[0]) for c in cols[1:])), 1)
+    d = [float(np.linalg.norm(c[k] - cols[0][k])) for c in cols[1:] for k in range(2)
+         if c[k] is not None and cols[0][k] is not None]
+    return round(max(d), 1) if d else 0.0
 
 
 def main():

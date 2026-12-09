@@ -106,3 +106,12 @@ Zero-credit pipeline (Dec 8): `stills.py` (scene stills, Jake via IP-Adapter) ->
 Example: `social/vid/2026-12-09/recruiting/run.sh`. Weights: ~/.cache/sdxl (SDXL base, LCM-LoRA, IP-Adapter plus + plus-face, ViT-H),
 ~/.cache/ltx (LTX 2B 0.9.8 distilled + T5 bf16). Disk is tight (~70 GB allowance): clean scratch renders after each video.
 Still missing for zero-credit TALKING videos: a local voice (next build: Kokoro-82M, Apache-2.0).
+
+## 7. Film-quality zero-credit pipeline (Dec 9-10, after "god awful" / "not on extra effort")
+1. Story first: the video must be about a guy in NYC doing finance (Bekir). Write 7 beats, each one action.
+2. Stills: `flux_stills.py --init <owned paid NYC still> --strength 0.6-0.95` (FLUX.1-schnell, Apache-2.0). Keeps the paid look.
+3. `bestof.sh <dir> <shots.tsv>`: 3 stills per shot (different strengths/seeds) -> `jake_face.py` (only Jake's face is
+   redrawn, light matched) -> `shotscore.py` picks the best; 2 LTX takes per shot -> picks the best; polish.
+4. Look at every winner anyway (scores miss gibberish signs; tesseract OCR was tried and cannot read FLUX's fake letters).
+5. `montage.py` (24 fps, film grade on), music we own, caption passes copygate.
+Never: daytime-for-night, Jake's face on other people, glasses on Jake, fake readable signage, off-topic stories.

@@ -55,6 +55,21 @@ def make_still(sh_, d, log, rep):
     out = os.path.join(d, 'still.png')
     if os.path.exists(out):
         return out
+    if sh_.get('direct'):
+        # an owned, already-approved still (the paid NYC set Bekir liked): no regeneration = no new flaws.
+        # Optional crop = a real close-up from the 2752-px original (no upscaling needed at 1080 wide).
+        from PIL import Image
+        im = Image.open(sh_['direct']).convert('RGB')
+        if sh_.get('init_crop'):
+            x0, y0, x1, y1 = sh_['init_crop']
+            im = im.crop((int(x0 * im.width), int(y0 * im.height), int(x1 * im.width), int(y1 * im.height)))
+        W, H = 1080, 1920
+        s_ = max(W / im.width, H / im.height)
+        im = im.resize((round(im.width * s_), round(im.height * s_)), Image.LANCZOS)
+        x, y = (im.width - W) // 2, (im.height - H) // 2
+        im.crop((x, y, x + W, y + H)).save(out)
+        rep['still_pick'] = {'direct': sh_['direct'], 'crop': sh_.get('init_crop')}
+        return out
     cand = os.path.join(d, 'cand'); os.makedirs(cand, exist_ok=True)
     strengths = sh_.get('strengths', [0.7, 0.8, 0.9])
     tries = [(s, k + 1) for k, s in enumerate(strengths)] + [(strengths[len(strengths) // 2], 10 + k) for k in range(2)]

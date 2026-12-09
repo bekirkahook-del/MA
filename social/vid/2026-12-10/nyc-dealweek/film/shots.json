@@ -26,7 +26,8 @@
    ],
    "prompt": "inside a packed New York subway car, Jake in a navy suit squeezed between sleepy commuters, holding a coffee cup and his phone, Every person in the scene is a Pixar 3D animated cartoon character",
    "motion": "the train sways, Jake blinks slowly and grips his coffee as the crowd sways around him",
-   "jake": true
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/02-subway.png"
   },
   {
    "id": "s03",
@@ -42,11 +43,12 @@
    "prompt": "close-up portrait of Jake in a navy suit inside a subway car, sleepy half-closed eyes, soft fluorescent light, blurred commuters behind him, shallow depth of field, background softly blurred. Every person in the scene is a Pixar 3D animated cartoon character",
    "jake": true,
    "init_crop": [
-    0.27,
-    0.2,
-    0.77,
-    0.696
-   ]
+    0.25,
+    0.18,
+    0.79,
+    0.73
+   ],
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/02-subway.png"
   },
   {
    "id": "s04",
@@ -74,7 +76,8 @@
    ],
    "prompt": "Jake in a navy suit walking confidently toward the camera down a sunny Midtown Manhattan avenue with a coffee cup, yellow taxis and commuters, Every person in the scene is a Pixar 3D animated cartoon character",
    "motion": "Jake strides toward the camera sipping his coffee, commuters walk past, tracking shot",
-   "jake": true
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/03-avenue.png"
   },
   {
    "id": "s06",
@@ -102,7 +105,8 @@
    ],
    "prompt": "a senior banker drops a huge stack of printed pitch books onto Jake desk, Jake in a white shirt and navy tie looks up with a forced smile, glowing monitors with charts, Every person in the scene is a Pixar 3D animated cartoon character",
    "motion": "the stack lands on the desk with a thud and wobbles, Jake keeps his forced smile",
-   "jake": true
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/04-paperdrop.png"
   },
   {
    "id": "s08",
@@ -118,11 +122,12 @@
    "prompt": "close-up of Jake in a white shirt and navy tie at his desk, frozen forced smile, eyes wide, a towering stack of papers beside his face, shallow depth of field, background softly blurred. Every person in the scene is a Pixar 3D animated cartoon character",
    "jake": true,
    "init_crop": [
-    0.22,
     0.2,
-    0.72,
-    0.696
-   ]
+    0.2,
+    0.74,
+    0.75
+   ],
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/04-paperdrop.png"
   },
   {
    "id": "s09",
@@ -134,9 +139,10 @@
     0.8,
     0.9
    ],
-   "prompt": "7 PM at his desk on an investment banking floor, Jake in a white shirt with rolled-up sleeves eating takeout noodles with chopsticks while staring at a spreadsheet on his monitor, Manhattan lights through the window, Every person in the scene is a Pixar 3D animated cartoon character",
-   "motion": "Jake slurps noodles while staring at the spreadsheet without blinking, the monitor glow flickers",
-   "jake": true
+   "prompt": "7 PM at his desk on an investment banking floor, Jake in a white shirt with rolled-up sleeves eating a salad with a fork while staring at a spreadsheet on his monitor, Manhattan lights through the window, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake chews his salad while staring at the spreadsheet without blinking, the monitor glow flickers",
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/05-salad.png"
   },
   {
    "id": "s10",
@@ -152,7 +158,8 @@
    "amt": 0.7,
    "fx": "twinkle:0.0,0.1,1.0,0.35",
    "prompt": "11 PM, a wide shot of a dark empty investment banking floor in a Midtown skyscraper, rows of empty desks, the Empire State Building glowing through floor-to-ceiling windows, one small desk lamp on far away where Jake still works alone, Every person in the scene is a Pixar 3D animated cartoon character",
-   "jake": true
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/06-skyline.png"
   },
   {
    "id": "s11",
@@ -168,11 +175,12 @@
    "prompt": "close-up of Jake at 11 PM, tired deadpan face lit by the blue glow of his monitors, dark office behind him, shallow depth of field, background softly blurred. Every person in the scene is a Pixar 3D animated cartoon character",
    "jake": true,
    "init_crop": [
-    0.3,
-    0.26,
-    0.8,
-    0.756
-   ]
+    0.27,
+    0.28,
+    0.81,
+    0.83
+   ],
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/06-skyline.png"
   },
   {
    "id": "s12",
@@ -226,9 +234,10 @@
     0.8,
     0.9
    ],
-   "prompt": "4 AM in a small dark New York apartment, exhausted Jake still in his suit falls face-first onto his unmade bed, city lights through the window, Every person in the scene is a Pixar 3D animated cartoon character",
-   "motion": "Jake flops face-first onto the bed and stays there, the city lights glow outside",
-   "jake": true
+   "prompt": "before dawn in a small dark New York apartment, Jake sits on the edge of his bed squinting at his glowing phone alarm, city lights in the window",
+   "motion": "Jake rubs his eyes and stares at the phone alarm, sighs, the city glows outside",
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/01-alarm.png"
   }
  ]
 }

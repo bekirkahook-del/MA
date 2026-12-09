@@ -25,3 +25,5 @@ over time". One row per change. Measure before and after on the same test line (
 | Dec 8 | NYC reel | polish.py: Real-ESRGAN x4 + 24 fps | Veo raw TOPIQ 0.465 -> 0.571; ours 0.477 -> 0.571 | studio/polish.py |
 | Dec 8 | NYC reel | montage.py: voice-less beat-cut reels with typed caption + loop | new format, no voice clock needed | studio/vstudio/montage.py |
 | Dec 8 | zero-credit rule | stills.py: our own Jake stills (SDXL + LCM 8 steps + IP-Adapter scene + face refs from lib/jake-face) + Real-ESRGAN | 0 cr vs 458/still; ~2 min CPU; TOPIQ 0.53 (nano-banana 0.60); hires img2img pass measured worse (0.49), left off | studio/stills.py |
+| Dec 9 | recruiting (film rework) | flux_stills.py: FLUX.1-schnell (Apache-2.0) GGUF Q5 on CPU, 4 steps, ~5 min/still | Bekir: v2 "looks very bad"; real night lighting, composition, no duplicates vs SDXL | studio/flux_stills.py |
+| Dec 9 | recruiting (film rework) | jake_face.py: id score (CLIP ViT-H vs Jake refs), redraw ONLY Jake's face (SDXL inpaint + IP face), match scene light, dupe check | Jake id 0.78 -> 0.83; banker no longer gets Jake's face | studio/jake_face.py |

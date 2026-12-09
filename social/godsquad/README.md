@@ -1,7 +1,15 @@
 # THE GOD SQUAD: M&A Prep's video production team (Bekir, Dec 9, 2026)
 
 Bekir: "we go all in on pixar style and make the best production team of bots that has ever been assembled call them the god squad."
+**Bekir, Dec 9: "u will never talk to me about these agents u will do it all by urself."** Bots never message, notify or ask Bekir. Problems get fixed by the squad and logged here, nothing goes to him.
 Six scheduled bots. They make the 2 daily videos (12 PM + 6 PM ET) in the **Pixar-style 3D look only**. PS2 is dead (see top of `social/DAILY.md`).
+
+## GOAL: 1,000,000 views by Dec 23, 2026 (Bekir, Dec 9)
+- Count = all views on TikTok + Instagram + Facebook posts published Dec 9-23. Pace needed: ~71,500 views a day. Best post so far: 6,845 (TikTok, US News school list), so this needs a 10x jump. Every bot works for it.
+- ZEUS: only build formats with proven numbers (SCOREBOARD/LESSONS, DAILY.md top-6). Any post that beats 5,000 views gets a sequel or part 2 within 24 h. Lean video 2 into school RANKED lists (our best format). Hook must stop the scroll in 1 s.
+- Directors: first frame = the hook visual, not a title card. Loop-friendly ending (last line sets up the first). Comment bait question in every caption.
+- HERMES: track the running total vs pace in LESSONS.md top line every night; if behind pace 3 days running, change the format mix, not the quality bar.
+- Never buy views, never fake engagement, never follow/unfollow tricks, never repost other creators' clips.
 
 ## Roster (all times America/New_York)
 | Bot | When | Job | Writes |
@@ -72,3 +80,15 @@ If a bot finds its input missing (ZEUS failed), it does the missing step itself 
 
 ## Never
 PS2 / blocky low-poly anything. vidIQ. YouTube posts. Pinterest. Quora. Text-to-video. Invented numbers. Deploys. The Home page. Email. Bekir's personal accounts.
+
+## Wiring (Dec 9)
+Scheduled tasks made from a cloud session can't carry connectors, so each connector bot fires into its own home session (persistent, holds the account's connectors):
+| Bot | Home session | Task |
+|---|---|---|
+| ZEUS | session_018SnaHsxvnZUDdsYUSe3qJZ | daily 3:47 AM |
+| APOLLO | session_018SnaHu8EQM8XUTVdUvNEJh | daily 4:37 AM |
+| ATHENA | session_018SnaHu9pQSuB2nM1CJcbQR | daily 5:07 AM |
+| ARGUS | session_018SnaHx7QdNZjUP3TB8bXn2 | daily 8:41 AM + 3:41 PM |
+| HERMES | session_018SnaHw8sQke7tGcfU6KxJL | daily 9:53 PM |
+| HEPHAESTUS | fresh session each run (no connectors needed) | Sun 1:23 PM, trig_016AeShL5L81omsDyi8vtvSz |
+Every run appends one line to `social/godsquad/runs.log` (date, bot, ok/fail, what). Silent: no messages to Bekir.

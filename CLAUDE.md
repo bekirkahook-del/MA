@@ -7,6 +7,7 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 - **Email:** the bots send their scheduled emails on their own, Mon-Fri at 12:00pm ET (inside the 9am-4pm window). When Bekir asks Claude to write an email himself, Claude comes back and asks one short question: "draft or send?". Nothing else about email changes.
 - **Deploys are pre-approved too,** but keep Bekir's cap: max 2 deploys per ET day (`tools/deploy.sh` enforces it), batch everything staged into one deploy, and tell him after it ships what went live and the credits used.
 - **Not waived (these are about other people or safety, not about asking him):** the email safety rules (one email per org, 2 per school, 9/day, opt-out line, mailing address, no repeat clubs), never print secrets, never invent numbers/quotes/experiences, never add anything to the Home page unless he asks, no crawling past what WebFetch allows or copying competitors' content, and Claude does not type his passwords or create accounts in his name.
+- **Bekir, Dec 9: "allow everything never ask."** Same as above, stronger: do it, don't ask. (Email sending from Gmail still gets the one "draft or send?" question; the safety rules above still hold.)
 - Older lines below that say "ask before a deploy / purchases / deletions" are replaced by this block.
 
 ## Repo and deploys
@@ -63,6 +64,7 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 
 ## God Squad (Bekir, Dec 9, 2026)
 - **"The God Squad"** = 6 scheduled bots that make the 2 daily Pixar-style videos: ZEUS (3:47 AM writers' room), APOLLO (4:37 AM video 1, Jake story, ~12 PM), ATHENA (5:07 AM video 2, RANKED/market, ~6 PM), ARGUS (10:41 AM blind judge, holds anything under 100), HERMES (9:53 PM numbers + lessons), HEPHAESTUS (Sun 1:23 PM code upgrade). Playbook: `social/godsquad/README.md`. Credit rule: daily allowance = (left - 15,000) / days to reset.
+- **Bekir, Dec 9: "u will never talk to me about these agents u will do it all by urself."** Never report God Squad runs, problems or fixes to Bekir. Bots send no notifications and no summaries to him; they log to `social/godsquad/` and fix things themselves (later Claude sessions included).
 
 ## Never email (Bekir, Nov 29, 2026)
 - **Never email Hadi (tazetrick@gmail.com), Arthur Peron (arthurlouisperon@gmail.com), Nicolas Abdallah (nicea777@outlook.com)** (added to `mailoff` and `outreach-suppressed.json` on Nov 29, 2026). Covers bots, discount emails, bumps, everything.

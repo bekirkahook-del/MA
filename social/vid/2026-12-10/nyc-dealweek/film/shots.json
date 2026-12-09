@@ -208,7 +208,7 @@
   },
   {
    "id": "s13",
-   "kind": "ltx",
+   "kind": "rig",
    "frames": 45,
    "jake": false,
    "strengths": [
@@ -223,7 +223,9 @@
     21,
     42
    ],
-   "note": "Dec 10: airborne paper morphs in every LTX take (seed 7 giant sheet, 21 burst warp 5.9, 42 crumpled blobs). Calm beat instead. Init = s12 copy-room still (same room, same blue light as the shot before). Init from s12 crop gave photoreal + a headless Jake torso: from scratch instead."
+   "note": "Dec 10: airborne paper morphs in every LTX take (seed 7 giant sheet, 21 burst warp 5.9, 42 crumpled blobs). Calm beat instead. Init = s12 copy-room still (same room, same blue light as the shot before). Init from s12 crop gave photoreal + a headless Jake torso: from scratch instead. LTX on the calm still turned the page into a block (seed 7). Rig: slow push + fluorescent flicker.",
+   "cam": "push",
+   "fx": "flicker:0.5,0.1,0.35"
   },
   {
    "id": "s14",

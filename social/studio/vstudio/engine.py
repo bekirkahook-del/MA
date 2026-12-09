@@ -481,6 +481,7 @@ def mix_audio(spec, vo, D, cut_times, clock, out):
     m = re.findall(r'I:\s+(-?\d+\.\d) LUFS', r.stderr)
     if m and abs(float(m[-1]) + 14) > 0.3:
         g = -14 - float(m[-1]); tmp = out + '.lv.wav'
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-af', f'volume={g:.2f}dB,alimiter=limit=0.89',
+        print(f'loudness trim: measured {m[-1]} LUFS, gain {g:+.2f} dB', flush=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-af', f'volume={g:.2f}dB,alimiter=limit=0.89:level=0',
                         '-ar', '48000', '-ac', '2', tmp], check=True)
         os.replace(tmp, out)

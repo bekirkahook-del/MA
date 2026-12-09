@@ -124,3 +124,6 @@ Never: daytime-for-night, Jake's face on other people, glasses on Jake, fake rea
 - Still look at every sheet.jpg. The gates miss things (s13 giant paper sheet passed warp; the blob gate was built from it).
 - One heavy process at a time (15 GB box). Never `pkill -f` a pattern that is also in the waiter's own command line.
 - Restart the director between shots after editing it (a running director keeps the old code).
+- LTX cannot do airborne paper (giant sheets, bursts, crumpled blobs in every seed) or keep a quiet bedroom still (lamp vanished, Jake turned into a kid). Inserts and holds = rig.
+- A killed director can leave a picked take.mp4 behind; delete take.mp4 + final.mp4 before a rerun or it silently reuses the old take.
+- Check the clock in every still: a 4 AM beat got a sunset sky (gates can't see story).

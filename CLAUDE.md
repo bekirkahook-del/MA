@@ -58,6 +58,9 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 ## Quora (Bekir, Nov 25, 2026)
 - **Quora is dropped.** Do not draft, post or chase Quora answers. The quora bots stay in the repo but are muted from the Today List.
 
+## PS2 skits dropped (Bekir, Dec 9, 2026)
+- **No more PS2-style videos, ever** ("they are horrible"). The blocky low-poly engine (`social/studio/ps2/`, `social/gen/jake/`) and the "PS2 skit bot" scheduled task (turned off Dec 9) are retired. Character videos only in the Pixar-style 3D look. Full rule at the top of `social/DAILY.md`.
+
 ## Never email (Bekir, Nov 29, 2026)
 - **Never email Hadi (tazetrick@gmail.com), Arthur Peron (arthurlouisperon@gmail.com), Nicolas Abdallah (nicea777@outlook.com)** (added to `mailoff` and `outreach-suppressed.json` on Nov 29, 2026). Covers bots, discount emails, bumps, everything.
 

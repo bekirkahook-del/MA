@@ -1,5 +1,11 @@
 # Daily TikTok run (@bluechipfinancial, via Metricool brand 7259200)
 
+## PS2 SKITS DROPPED (Bekir, 2026-12-09: "forget the ps2 style skits from now on they are horrible"; BEATS EVERYTHING BELOW)
+- **Never make, schedule, repost or un-draft a PS2-style video again.** That means the blocky low-poly engine (`social/studio/ps2/`, `social/gen/jake/*.js`, the claude.ai "PS2 skit bot"): skits, day-in-the-life, Brawls, PS2 ads and PS2 news hosts. Old numbers that say PS2 won do not count.
+- The "PS2 skit bot (daily, floor 100)" scheduled task is turned OFF (Dec 9). Do not turn it back on.
+- Character stories (Jake etc.) are still OK **only** in the Pixar-style 3D look of the 5x bar below (ElevenLabs / HeyGen / vstudio). RANKED and market videos: graphics, broadcast cards or the Pixar look, never PS2.
+- Any "PS2" line further down this file (or in `winners.md`, `QUALITY-NOTES.md`, the agent file) is history only.
+
 Goal: each day has **10 posts total, from 12:00pm to 11:00pm ET: 4 Blue Chip rankings + 3 "unexpected interview question" brain teasers + 3 quick quiz/tip posts** (Bekir set this on 2026-11-09; before that it was 3/day). Short and quick to digest. Only make what's missing.
 
 

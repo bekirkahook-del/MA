@@ -39,6 +39,7 @@ Everything learned while building the socials pipeline that a fresh session need
   - Earlier Chatterbox-era fixes still worth knowing: "cops" → "comp sheet", "Launch" → "lunch", "Deb" → "Dev".
 
 ## Video engine fixes already in place (PS2 engine, /home/user/jake2 = social/studio/ps2)
+- **RETIRED Dec 9, 2026 (Bekir: "forget the ps2 style skits... they are horrible"). History only; never render with this engine again.**
 - Cold open (TEASE dict in build.py): first 1.7 s = the climax shot + big yellow hook text. Fixed the weak "Meet Dev"/dark-skyline openings (IG skip rate was 55-87% on flops vs 39-47% on winners).
 - First frame is fully lit (no fade from black); Metricool cover `videoCoverMilliseconds: 1000`.
 - Captions sit at bottom 470px (clear of TikTok's bottom UI), bold sans.

@@ -1,5 +1,7 @@
 # Winners & losers scoreboard (Bekir, 2026-11-21: "Keep track of ideas that work and ones that dont. Always double down on winning ideas and content")
 
+> **Dec 9, 2026: PS2-style videos are retired (Bekir: "horrible").** Rows below tagged PS2 are history; never pick PS2 as a winner format again. Character stories only in the Pixar-style 3D look.
+
 How to use (every daily run):
 1. Before picking topics, read this file. **At least 2 of each day's 3-4 posts must come from the top 3 WINNING idea types** (a sequel, next episode or new angle on the same idea). At most 1 slot tests a new idea.
 2. 48h after each post, add its row to the log below (views = IG IGRE23 / TikTok TKPO07; add shares/saves when notable).

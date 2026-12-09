@@ -1,0 +1,149 @@
+{
+ "title": "Ep 5: mergers in the wild (nature doc)",
+ "out": "out/ep5-mna-wild.mp4",
+ "fps": 24,
+ "grade": "film",
+ "voice": {
+  "file": "vo106.mp3",
+  "words": "words106.json",
+  "tighten": {
+   "max_gap": 0.45,
+   "keep": 0.3
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "/home/user/MA/social/vid/2026-12-08/nyc/music.mp3",
+  "gain": 0.22
+ },
+ "whoosh": "/home/user/MA/social/vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.12,
+ "sfx": [
+  {
+   "file": "/home/user/MA/social/vid/lib/sfx/rimshot.mp3",
+   "at": "w:slides..end",
+   "gain": 0.35
+  },
+  {
+   "file": "/home/user/MA/social/vid/lib/sfx/ooh.mp3",
+   "at": "w:premium.",
+   "gain": 0.25
+  }
+ ],
+ "shots": [
+  {
+   "type": "clip",
+   "src": "shots/s01/final.mp4",
+   "at": 0,
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s02/final.mp4",
+   "at": "w:big",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s03/final.mp4",
+   "at": "w:This",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s04/final.mp4",
+   "at": "w:The#2",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s05/final.mp4",
+   "at": "w:a-0.1",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s06/final.mp4",
+   "at": "w:Why",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s07/final.mp4",
+   "at": "w:Synergies.",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s08/final.mp4",
+   "at": "w:But",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s09/final.mp4",
+   "at": "w:Lawyers.",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s10/final.mp4",
+   "at": "w:Bankers.",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s11/final.mp4",
+   "at": "w:Spreadsheets.",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s12/final.mp4",
+   "at": "w:And",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s13/final.mp4",
+   "at": "w:formatting",
+   "enter": "cut"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:big",
+   "lines": [
+    "How M&A really works,",
+    "explained like a nature doc"
+   ],
+   "zone": "top"
+  },
+  {
+   "kind": "doc",
+   "from": "w:acquisition.-0.6",
+   "to": "w:The#2-0.3",
+   "name": "EP. 5: MERGERS IN THE WILD",
+   "latin": "Acquisitio corporata",
+   "place": "Native habitat: Wall Street",
+   "zone": "low",
+   "hide_captions": true
+  }
+ ],
+ "captions": {
+  "replace": {},
+  "highlight": [
+   "wild,",
+   "swallowing",
+   "acquisition.",
+   "premium.",
+   "Synergies.",
+   "together.",
+   "diligence.",
+   "slides."
+  ]
+ },
+ "cut_punch": 0
+}

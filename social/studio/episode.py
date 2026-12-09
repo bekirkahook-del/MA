@@ -29,6 +29,19 @@ FPS, HANDLE = 24, 4
 OWNED = ('/vid/lib/jake-nyc/', '/vid/lib/jake/')
 
 
+def screen_clip(s, dur):
+    """shots/<id>/final.mp4 from a tall 1080-wide screenshot: eased scroll by s['scroll'] px (default 500) + 4% push."""
+    import subprocess
+    d = os.path.join('shots', s['id']); os.makedirs(d, exist_ok=True)
+    out = os.path.join(d, 'final.mp4')
+    S, D = s.get('scroll', 500), dur
+    y = f"{S}*(1-cos(PI*min(t/{D:.3f},1)))/2"
+    vf = (f"crop=1080:1920:0:'{y}',scale=w='trunc(1080*(1+0.04*t/{D:.3f})/2)*2':h=-2:eval=frame,"
+          f"crop=1080:1920,format=yuv420p")
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-r', str(FPS), '-i', s['png'], '-t', f'{D:.3f}',
+                    '-vf', vf, '-r', str(FPS), '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', out], check=True)
+
+
 def main():
     plan_path = os.path.abspath(sys.argv[1])
     proj = os.path.dirname(plan_path)
@@ -52,17 +65,22 @@ def main():
         dur = end - ats[i]
         s = dict(s)
         s['frames'] = int(math.ceil(dur * FPS)) + HANDLE
-        if s.get('jake', True):
+        if s.get('jake', True) and s.get('kind') != 'screen':
             src = s.get('direct') or s.get('init') or ''
             if not any(o in src for o in OWNED):
                 errors.append(f"{s['id']}: Jake shot without an owned still (direct/init from lib/jake*)")
             if s.get('init') and not s.get('direct') and max(s.get('strengths', [0.7])) > 0.6:
                 errors.append(f"{s['id']}: Jake img2img strength > 0.6 redraws Jake (off-model risk)")
         clips.append({'type': 'clip', 'src': f"shots/{s['id']}/final.mp4", 'at': s['at'], 'enter': 'cut'})
+        if s.get('kind') == 'screen':      # real site screen (sitecap.mjs png): eased scroll, no AI render
+            screen_clip(s, dur + HANDLE / FPS)
+            print(f"{s['id']}  {ats[i]:6.2f}s  {dur:5.2f}s  screen  {s['png']}")
+            continue
         print(f"{s['id']}  {ats[i]:6.2f}s  {dur:5.2f}s  {s['frames']:3d}f  {s.get('kind', 'ltx'):4s}  "
               f"{'JAKE' if s.get('jake', True) else '    '}  {s.get('direct') or s.get('init') or 'txt2img'}")
         s.pop('at')
-        shots.append(s)
+        if s.get('kind') != 'screen':
+            shots.append(s)
     if errors:
         print('\n'.join('PLAN ERROR ' + e for e in errors))
         sys.exit(1)
@@ -76,6 +94,7 @@ def main():
         d = P['doc']
         cards.append({'kind': 'doc', 'from': d['at'], 'to': d['to'], 'name': d['name'], 'latin': d.get('latin', ''),
                       'place': d.get('place', ''), 'zone': 'low', 'hide_captions': True})
+    cards += P.get('cards_extra', [])   # e.g. {"kind": "cta", "from": "w:Free", "to": "end", "l1": "..."}
     spec = {'title': P['title'], 'out': P.get('out', 'out/film.mp4'), 'fps': FPS, 'grade': 'film',
             'voice': v, 'tail': P.get('tail', 0.6), 'music': P.get('music'), 'whoosh': P.get('whoosh'),
             'whoosh_gain': P.get('whoosh_gain', 0.12), 'sfx': P.get('sfx', []), 'shots': clips, 'cards': cards,

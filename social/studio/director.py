@@ -27,6 +27,7 @@ import argparse, glob, json, math, os, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 PY = os.path.expanduser('~/.venvs/jv/bin/python')
 JV = os.path.expanduser('~/.cache/talk/JoyVASA')
+LTX_MAX = 97   # frames (~4 s); longer takes are stretched in finish()
 JAKE_STILL, JAKE_TAKE = 0.86, 0.84   # vs canonical refs: owned stills 0.96+, student set 0.82-0.90, off-model 0.78-0.84
 
 
@@ -145,7 +146,7 @@ def make_motion(sh_, d, still, log, rep):
         return out
     need = int(sh_['frames'])
     if sh_.get('kind', 'ltx') == 'ltx':
-        nf = int(math.ceil((need + 4 - 1) / 8.0)) * 8 + 1
+        nf = min(int(math.ceil((need + 4 - 1) / 8.0)) * 8 + 1, LTX_MAX)   # 113-frame takes restarted the box twice
         takes = []
         for seed in sh_.get('seeds', [7, 21, 42] if sh_.get('jake', True) else [7, 21]):
             raw = os.path.join(d, f'take-{seed}.raw.mp4'); lk = os.path.join(d, f'take-{seed}.mp4')
@@ -184,9 +185,25 @@ def make_motion(sh_, d, still, log, rep):
     return out if os.path.exists(out) else None
 
 
+def stretch(take, need, log):
+    """Take shorter than the shot (LTX capped at LTX_MAX frames)? Slow it a little with motion-compensated
+    interpolation instead of freezing the last frame. Up to ~20% reads as natural slow motion."""
+    import cv2
+    cap = cv2.VideoCapture(take); n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)); cap.release()
+    if n <= 0 or n >= need:
+        return take
+    k = need / n
+    st = take.replace('.mp4', '.st.mp4')
+    sh(['ffmpeg', '-v', 'error', '-y', '-i', take, '-vf',
+        f'setpts={k:.4f}*PTS,minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:vsbmc=1', '-frames:v', need,
+        '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', st], log)
+    return st if os.path.exists(st) else take
+
+
 def finish(sh_, d, take, log):
     out = os.path.join(d, 'final.mp4')
     if not os.path.exists(out):
+        take = stretch(take, int(sh_['frames']) + 4, log)
         sh([PY, f'{HERE}/polish.py', take, out, '--sr', 'anime', '--grain', 0, '--fps', 24, '--max', int(sh_['frames']) + 4,
             '--pre', 540], log)
     return out if os.path.exists(out) else None

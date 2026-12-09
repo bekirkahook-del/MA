@@ -1,0 +1,31 @@
+{
+ "shots": [
+  {
+   "id": "s01",
+   "kind": "ltx",
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/03-avenue.png",
+   "prompt": "young analyst Jake in a navy suit walking down a sunny Manhattan avenue holding a coffee, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake walks confidently toward the camera, people pass by, sunlight flares between the towers",
+   "frames": 93
+  },
+  {
+   "id": "s02",
+   "kind": "ltx",
+   "jake": false,
+   "direct": "/home/user/MA/social/vid/lib/jake/buried-slide-tower.jpg",
+   "prompt": "a college student Jake peeking out from behind a towering stack of printed slides in a dorm room at night, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "the tower of slides wobbles slightly as Jake peeks out nervously",
+   "frames": 82
+  },
+  {
+   "id": "s03",
+   "kind": "ltx",
+   "jake": false,
+   "direct": "/home/user/MA/social/vid/lib/jake/hopeful-phone-sunrise.jpg",
+   "prompt": "a college student Jake looking hopefully at his phone at sunrise, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake looks at his phone and a hopeful smile spreads across his face, soft sunrise light",
+   "frames": 100
+  }
+ ]
+}

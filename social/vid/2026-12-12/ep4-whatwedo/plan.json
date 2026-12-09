@@ -1,0 +1,125 @@
+{
+ "title": "Ep 4: how analysts survive recruiting (what M&A Prep does)",
+ "out": "out/ep4-whatwedo.mp4",
+ "voice": {
+  "file": "vo106.mp3",
+  "words": "words106.json",
+  "tighten": {
+   "max_gap": 0.45,
+   "keep": 0.3
+  }
+ },
+ "music": {
+  "file": "/home/user/MA/social/vid/2026-12-08/nyc/music.mp3",
+  "gain": 0.22
+ },
+ "whoosh": "/home/user/MA/social/vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.12,
+ "tail": 1.2,
+ "hook": [
+  "How first-year analysts",
+  "survived recruiting"
+ ],
+ "doc": {
+  "at": "w:recruiting-0.2",
+  "to": "w:The#2-0.3",
+  "name": "EP. 4: RECRUITING SEASON",
+  "latin": "Analysta futurus",
+  "place": "Native habitat: the campus library"
+ },
+ "captions": {
+  "replace": {},
+  "highlight": [
+   "Manhattan,",
+   "survive",
+   "prepare.",
+   "Five-minute",
+   "Real",
+   "mental",
+   "LBO",
+   "timeline",
+   "Free"
+  ]
+ },
+ "cards_extra": [
+  {
+   "kind": "cta",
+   "from": "w:Free-0.1",
+   "to": "end",
+   "l1": "Interview prep, 5 minutes at a time",
+   "url": "mnaprep.com",
+   "l3": "Free to start \u00b7 link in bio"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "at": 0,
+   "kind": "ltx",
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/03-avenue.png",
+   "prompt": "young analyst Jake in a navy suit walking down a sunny Manhattan avenue holding a coffee, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake walks confidently toward the camera, people pass by, sunlight flares between the towers"
+  },
+  {
+   "id": "s02",
+   "at": "w:he",
+   "kind": "ltx",
+   "jake": false,
+   "direct": "/home/user/MA/social/vid/lib/jake/buried-slide-tower.jpg",
+   "prompt": "a college student Jake peeking out from behind a towering stack of printed slides in a dorm room at night, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "the tower of slides wobbles slightly as Jake peeks out nervously"
+  },
+  {
+   "id": "s03",
+   "at": "w:The#2",
+   "kind": "ltx",
+   "jake": false,
+   "direct": "/home/user/MA/social/vid/lib/jake/hopeful-phone-sunrise.jpg",
+   "prompt": "a college student Jake looking hopefully at his phone at sunrise, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake looks at his phone and a hopeful smile spreads across his face, soft sunrise light"
+  },
+  {
+   "id": "s04",
+   "at": "w:Five-minute",
+   "kind": "screen",
+   "png": "/home/user/MA/social/vid/2026-12-12/ep4-whatwedo/caps/app-learn.png",
+   "scroll": 420
+  },
+  {
+   "id": "s05",
+   "at": "w:Real",
+   "kind": "screen",
+   "png": "/home/user/MA/social/vid/2026-12-12/ep4-whatwedo/caps/tool-superday-readiness-test.png",
+   "scroll": 520
+  },
+  {
+   "id": "s06",
+   "at": "w:A",
+   "kind": "screen",
+   "png": "/home/user/MA/social/vid/2026-12-12/ep4-whatwedo/caps/tool-mental-math-test.png",
+   "scroll": 300
+  },
+  {
+   "id": "s07",
+   "at": "w:An",
+   "kind": "screen",
+   "png": "/home/user/MA/social/vid/2026-12-12/ep4-whatwedo/caps/tool-lbo-calculator.png",
+   "scroll": 360
+  },
+  {
+   "id": "s08",
+   "at": "w:A#2",
+   "kind": "screen",
+   "png": "/home/user/MA/social/vid/2026-12-12/ep4-whatwedo/caps/tool-recruiting-timeline-calculator.png",
+   "scroll": 300
+  },
+  {
+   "id": "s09",
+   "at": "w:Free",
+   "kind": "screen",
+   "png": "/home/user/MA/social/vid/2026-12-12/ep4-whatwedo/caps/app-home.png",
+   "scroll": 0
+  }
+ ]
+}

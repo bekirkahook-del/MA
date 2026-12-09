@@ -218,7 +218,12 @@
     0.97
    ],
    "prompt": "close-up of a big office copier at night printing pages, warm light, blank white paper sheets flying out into a growing pile, no text on the pages, Every person in the scene is a Pixar 3D animated cartoon character",
-   "motion": "white pages shoot out of the copier one after another and pile up"
+   "motion": "the copier keeps printing, pages slide out one by one and settle on the pile, a few loose sheets drift down slowly, slow steady camera push in",
+   "seeds": [
+    21,
+    42,
+    77
+   ]
   },
   {
    "id": "s14",

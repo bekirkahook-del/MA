@@ -12,7 +12,10 @@ Per candidate (all standard, open models, CPU):
           a take where his face drifts loses
   dupes   other faces that also look like Jake (ghost/duplicate)
   warp    (videos) flicker/morph error from vjudge
-score = aes + 12*clip - 3*text + 6*(jake-0.8) - 2*dupes - 0.3*warp   (prints JSON, best first)
+  blob    (videos) biggest featureless object that swallows detail mid-take (Dec 10, s13 copier: a sheet of paper
+          grew to a quarter of the frame and parked over the copier; warp read 3.2 and passed). Share of the frame
+          that was textured in frame 0 and is now flat AND a different colour. Clean shots 0.00-0.05, that one 0.107.
+score = aes + 12*clip - 3*text + 6*(jake-0.8) - 2*dupes - 0.3*warp - 20*max(0, blob-0.05)   (prints JSON, best first)
 """
 import argparse, glob, json, os, sys
 import numpy as np
@@ -32,6 +35,24 @@ def frames(path, n=3):
         fr.append(cv2.cvtColor(f, cv2.COLOR_BGR2RGB))
     idx = np.linspace(0, len(fr) - 1, n).astype(int)     # whole take (shots now run 2-4 s)
     return [fr[i] for i in idx], fr
+
+
+def blob(allf, W=135, H=240):
+    """Largest connected region that had texture in frame 0 and is flat + recoloured later (a morph blob)."""
+    def tex(f):
+        f = cv2.resize(f, (W, H), interpolation=cv2.INTER_AREA)
+        g = cv2.cvtColor(f, cv2.COLOR_RGB2GRAY).astype(np.float32)
+        m = cv2.blur(g, (7, 7))
+        return np.sqrt(np.maximum(cv2.blur(g * g, (7, 7)) - m * m, 0)), cv2.cvtColor(f, cv2.COLOR_RGB2LAB).astype(np.float32)
+    sd0, lab0 = tex(allf[0]); tex0 = sd0 > 6; best = 0.0
+    for f in allf[1:]:
+        sd, lab = tex(f)
+        lost = (tex0 & (sd < 3) & (np.linalg.norm(lab - lab0, axis=2) > 18)).astype(np.uint8)
+        lost = cv2.morphologyEx(lost, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+        n, _, st, _ = cv2.connectedComponentsWithStats(lost)
+        if n > 1:
+            best = max(best, st[1:, cv2.CC_STAT_AREA].max() / lost.size)
+    return round(float(best), 3)
 
 
 def wardrobe_drift(ims, fa, emb, ref, JF):
@@ -109,8 +130,10 @@ def main():
             fr, allf = frames(f)
             r['warp'] = vj.motion(allf[:33], 24)['warp_err']
             r['drift'] = wardrobe_drift(ims, fa, emb, ref, JF)
+            r['blob'] = blob(allf)
         r['score'] = round(r['aes'] + 12 * r['clip'] - 3 * r['text'] + 6 * (r['jake'] - 0.8) - 2 * r['dupes']
-                           - 0.3 * r.get('warp', 0) - 0.15 * max(0, r.get('drift', 0) - 6), 3)
+                           - 0.3 * r.get('warp', 0) - 0.15 * max(0, r.get('drift', 0) - 6)
+                           - 20 * max(0, r.get('blob', 0) - 0.05), 3)
         rows.append(r)
         print(json.dumps(r), flush=True)
     rows.sort(key=lambda r: -r['score'])

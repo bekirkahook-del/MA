@@ -7,6 +7,34 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-09 (Wed, evening) PROMETHEUS outreach run #1 (setup; window closed, 0 emails sent)
+**Scoreboard** (Supabase): accounts 36 total, 6 in the last 7 d (same as run #0).
+
+**ARTEMIS: 36 targets added** to `state/targets.json` (16 club, 14 fund, 5 hs, 1 career; 31 colleges + 5 Ohio HS DECA advisors). Every email was seen verbatim on its `source` page (Exa fetch). Max 1 new org per school. `growth.mjs next 20` returns 9 (the daily cap); all 36 pass `blockReason`.
+- Dropped before saving: bcs@iastate.edu, palmer@broad.msu.edu, tippie-careerservice@uiowa.edu (already emailed Nov 13-16), Vanderbilt IBC and OHIO SEMG (those schools already have 2 orgs contacted), Husker Venture Fund (VC, weak fit).
+- Gmail showed ~254 sent outreach threads since Nov 1, far more than `outreach-log.json` lists. 20 old contacts at the target schools went into `state/sent.json` as `type: "legacy"` so the 1-per-org and 2-per-school rules count them. Others are not logged yet; before any first email, PEITHO still runs Gmail `in:sent to:<domain>`.
+
+**PEITHO: replies to the Nov 13-25 emails**
+| Org | Reply | Action |
+|---|---|---|
+| NC State Poole careers | "stop" | suppressed |
+| USC Marshall Fin. Services Career Hub | not interested; offered to pass the info to finance clubs | suppressed (no further email) |
+| Ohio State Fisher Honors | won't share outside resources; pointed to student orgs | suppressed |
+| VCU Career Services | redirected to business@vcu.edu (already emailed Nov 17) | none |
+| Purdue Business Careers (Colleen Pedley) | will share with team for consideration (Nov 24) | interested-ish; no action, bump already used |
+| Rutgers (John Renaldo) | active 8-message thread run by Bekir personally | leave it to him |
+- Bounces since Nov 14: 3 Villanova club addresses (Nov 18), one Pulaski schools address, 2 more failures and 2 delays (Dec 6-7). Bounced orgs stay contacted (1 per org).
+
+**Template test:** 3 sample emails (Bentley BIG, Dayton Davis Center, Olentangy HS DECA) are in `state/sample-emails.json`. `growth.mjs gate` passes everything except the time window (expected tonight).
+
+**Tools:** Gmail search/get_thread OK, Supabase execute_sql OK, Exa search and fetch OK (subagents).
+
+**BLOCKERS:** none. (Gmail `search_threads` pageToken did not page past 50 results; workaround is per-domain `in:sent to:` checks.)
+
+**Next (Thu 12:03 PM ET):** PEITHO sends the first 9 gated emails from `growth.mjs next`, highest reach first, running a Gmail `in:sent to:<domain>` check on each one.
+
+---
+
 ## 2026-12-09 (Wed) PROMETHEUS run #0: division founded, baseline
 **Scoreboard** (Supabase, project nbakxpnhcfzdosbzbupd, mailinator excluded)
 - Accounts total: 36 (since Nov 3). Last 7 d: 6. Prev 7 d: 5. Last 30 d: 34.

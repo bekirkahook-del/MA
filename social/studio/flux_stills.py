@@ -45,8 +45,8 @@ def encode(prompt):
     return pe, pooled
 
 
-def pipe():
-    from diffusers import FluxPipeline, FluxTransformer2DModel, AutoencoderKL, FlowMatchEulerDiscreteScheduler, GGUFQuantizationConfig
+def pipe(img2img=False):
+    from diffusers import FluxPipeline, FluxImg2ImgPipeline, FluxTransformer2DModel, AutoencoderKL, FlowMatchEulerDiscreteScheduler, GGUFQuantizationConfig
     cdir = os.path.join(C, 'transformer'); os.makedirs(cdir, exist_ok=True)
     json.dump(TCFG, open(os.path.join(cdir, 'config.json'), 'w'))
     tr = FluxTransformer2DModel.from_single_file(os.path.join(C, 'flux1-schnell-Q5_K_S.gguf'), config=cdir,
@@ -54,32 +54,96 @@ def pipe():
                                                  torch_dtype=torch.bfloat16)
     vae = AutoencoderKL.from_pretrained(os.path.join(C, 'vae'), torch_dtype=torch.bfloat16)
     sch = FlowMatchEulerDiscreteScheduler(num_train_timesteps=1000, shift=1.0, use_dynamic_shifting=False)
-    p = FluxPipeline(scheduler=sch, vae=vae, transformer=tr, text_encoder=None, tokenizer=None,
+    P = FluxImg2ImgPipeline if img2img else FluxPipeline
+    p = P(scheduler=sch, vae=vae, transformer=tr, text_encoder=None, tokenizer=None,
                      text_encoder_2=None, tokenizer_2=None)
     p.vae.enable_tiling()
     return p
 
 
+def batch(tsv, w, h, steps, seed):
+    """many stills, one model load: encode every prompt with T5 first (then free it), load FLUX once.
+    tsv rows: out<TAB>prompt<TAB>init-or-empty<TAB>strength. Saves ~2.5 min per still."""
+    from PIL import Image
+    rows = [l.rstrip('\n').split('\t') for l in open(tsv) if l.strip()]
+    rows = [r + [''] * (4 - len(r)) for r in rows]
+    rows = [r for r in rows if not os.path.exists(r[0])]
+    if not rows:
+        return
+    t0 = time.time()
+    embs = []
+    from transformers import T5EncoderModel, T5TokenizerFast, CLIPTextModel, CLIPTokenizer
+    tok = T5TokenizerFast.from_pretrained(T5)
+    enc = T5EncoderModel.from_pretrained(T5, torch_dtype=torch.bfloat16, low_cpu_mem_usage=True).eval()
+    ct = CLIPTokenizer.from_pretrained(os.path.join(C, 'tokenizer'))
+    ce = CLIPTextModel.from_pretrained(os.path.join(C, 'text_encoder'), torch_dtype=torch.bfloat16).eval()
+    for r in rows:
+        full = f'{JAKE}. {r[1]}. {STYLE}'
+        with torch.no_grad():
+            pe = enc(tok(full, padding='max_length', max_length=256, truncation=True, return_tensors='pt').input_ids)[0]
+            pooled = ce(ct(full, padding='max_length', max_length=77, truncation=True, return_tensors='pt').input_ids).pooler_output
+        embs.append((pe.to(torch.bfloat16), pooled.to(torch.bfloat16)))
+    del enc, ce; gc.collect()
+    print(f'text x{len(rows)} {time.time() - t0:.0f}s', flush=True)
+    pt, pi = None, None
+    for (out, prompt, init, strength), (pe, pooled) in zip(rows, embs):
+        kw = {}
+        if init:
+            if pi is None:
+                pt = None; gc.collect(); pi = pipe(img2img=True)
+            p = pi
+            st = float(strength or 0.7)
+            im0 = Image.open(init).convert('RGB')
+            s_ = max(w / im0.width, h / im0.height)
+            im0 = im0.resize((round(im0.width * s_), round(im0.height * s_)), Image.LANCZOS)
+            x_, y_ = (im0.width - w) // 2, (im0.height - h) // 2
+            kw = dict(image=im0.crop((x_, y_, x_ + w, y_ + h)), strength=st)
+            n = max(steps, int(round(steps / st)))
+        else:
+            if pt is None:
+                pi = None; gc.collect(); pt = pipe()
+            p = pt; n = steps
+        with torch.no_grad():
+            im = p(prompt_embeds=pe, pooled_prompt_embeds=pooled, width=w, height=h, num_inference_steps=n,
+                   guidance_scale=0.0, generator=torch.Generator().manual_seed(seed), max_sequence_length=256, **kw).images[0]
+        im.save(out)
+        print(f'{out} {time.time() - t0:.0f}s', flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('out'); ap.add_argument('--prompt', required=True)
+    ap.add_argument('out', nargs='?'); ap.add_argument('--prompt')
+    ap.add_argument('--batch', help='tsv: out, prompt, init, strength (one model load for all)')
     ap.add_argument('--jake', type=int, default=1, help='prepend the fixed Jake description')
     ap.add_argument('--w', type=int, default=768); ap.add_argument('--h', type=int, default=1344)
     ap.add_argument('--steps', type=int, default=4); ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--n', type=int, default=1)
+    ap.add_argument('--init', help='start from this still (img2img): keeps a paid still\'s look/lighting/Jake, new scene')
+    ap.add_argument('--strength', type=float, default=0.7)
     a = ap.parse_args()
     torch.set_num_threads(os.cpu_count() or 4)
+    if a.batch:
+        return batch(a.batch, a.w, a.h, a.steps, a.seed)
     t0 = time.time()
     full = (f'{JAKE}. ' if a.jake else '') + f'{a.prompt}. {STYLE}'
     pe, pooled = encode(full)
     print(f'text {time.time() - t0:.0f}s', flush=True)
-    p = pipe()
+    p = pipe(img2img=bool(a.init))
+    kw = {}
+    if a.init:
+        from PIL import Image
+        im0 = Image.open(a.init).convert('RGB')
+        s_ = max(a.w / im0.width, a.h / im0.height)
+        im0 = im0.resize((round(im0.width * s_), round(im0.height * s_)), Image.LANCZOS)
+        x_, y_ = (im0.width - a.w) // 2, (im0.height - a.h) // 2
+        kw = dict(image=im0.crop((x_, y_, x_ + a.w, y_ + a.h)), strength=a.strength)
     print(f'load {time.time() - t0:.0f}s', flush=True)
     for k in range(a.n):
         g = torch.Generator().manual_seed(a.seed + k)
         with torch.no_grad():
-            im = p(prompt_embeds=pe, pooled_prompt_embeds=pooled, width=a.w, height=a.h, num_inference_steps=a.steps,
-                   guidance_scale=0.0, generator=g, max_sequence_length=256).images[0]
+            im = p(prompt_embeds=pe, pooled_prompt_embeds=pooled, width=a.w, height=a.h,
+                   num_inference_steps=a.steps if not a.init else max(a.steps, int(round(a.steps / a.strength))),
+                   guidance_scale=0.0, generator=g, max_sequence_length=256, **kw).images[0]
         o = a.out if a.n == 1 else a.out.replace('.png', f'-{k}.png')
         im.save(o)
         print(f'{o} {time.time() - t0:.0f}s', flush=True)

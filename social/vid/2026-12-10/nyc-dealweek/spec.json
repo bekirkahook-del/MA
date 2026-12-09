@@ -9,12 +9,12 @@
  "caption": "NYC analyst, deal week:\nhome at 4 AM. Worth it?",
  "clips": [
   {
-   "src": "ltx/01-lobby-pol.mp4",
+   "src": "ltx/02-elevator-pol.mp4",
    "beats": 3,
    "in": 0.0
   },
   {
-   "src": "ltx/02-elevator-pol.mp4",
+   "src": "ltx/01-lobby-pol.mp4",
    "beats": 2,
    "in": 0.0
   },

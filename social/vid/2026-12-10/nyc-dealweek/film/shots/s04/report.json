@@ -70,37 +70,40 @@
  },
  "takes": [
   {
-   "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s04/take-7.mp4",
-   "aes": 6.135,
-   "clip": 0.37,
+   "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s04/take-7.raw.mp4",
+   "aes": 5.734,
+   "clip": 0.347,
    "text": 0.02,
-   "jake": 0.769,
+   "jake": 0.635,
    "dupes": 0,
-   "warp": 1.97,
-   "score": 9.738,
-   "pass": true
+   "warp": 1.94,
+   "drift": 17.4,
+   "score": 6.556,
+   "pass": false
   },
   {
-   "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s04/take-21.mp4",
-   "aes": 6.313,
-   "clip": 0.377,
-   "text": 0.02,
-   "jake": 0.788,
+   "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s04/take-21.raw.mp4",
+   "aes": 6.205,
+   "clip": 0.379,
+   "text": 0.01,
+   "jake": 0.774,
    "dupes": 0,
-   "warp": 2.84,
-   "score": 9.853,
+   "warp": 2.81,
+   "drift": 6.5,
+   "score": 9.649,
    "pass": true
   }
  ],
  "take_pick": {
-  "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s04/take-21.mp4",
-  "aes": 6.313,
-  "clip": 0.377,
-  "text": 0.02,
-  "jake": 0.788,
+  "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s04/take-21.raw.mp4",
+  "aes": 6.205,
+  "clip": 0.379,
+  "text": 0.01,
+  "jake": 0.774,
   "dupes": 0,
-  "warp": 2.84,
-  "score": 9.853,
+  "warp": 2.81,
+  "drift": 6.5,
+  "score": 9.649,
   "pass": true
  }
 }

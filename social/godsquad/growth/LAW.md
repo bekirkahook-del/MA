@@ -1,0 +1,72 @@
+# God Squad Law, GROWTH DIVISION (users for mnaprep.com)
+
+Bekir, Dec 9, 2026: "a god squad that makes our website better at all times and recruits millions of users with cold outreach and other methods ... this has to be free and we need people on mna as soon as possible."
+
+Roster: PROMETHEUS `gs-prometheus` (commander), HELIOS `gs-helios` (site doctor), NIKE `gs-nike` (viral loops), DEMETER `gs-demeter` (search + AI citation), ARTEMIS `gs-artemis` (lead hunter), PEITHO `gs-peitho` (cold outreach).
+Other divisions: video (`../README.md`), store (`../store/LAW.md`). Their Never lists bind this division too, except email: **PEITHO is the only God Squad bot that sends email**, and only under this law.
+
+## The honest numbers (Dec 9, 2026, Supabase; every later number comes from a tool, never invented)
+- 36 accounts since Nov 3 (~1 a day). 6 new in the last 7 days, 5 the week before.
+- 14 days: ~760 visits. Phone in-app browsers (IG/FB) are ~40% of visits. IG 219 visits -> 5 sign-ups; FB 77 -> 0.
+- The wall is the leak: `gate_shown` 179 visitors -> `gate_leave` 137 (77% leave) -> `gate_signup_open` 12 -> `signup` 13.
+- `node social/godsquad/growth/growth.mjs pace users=36 week=6 goal=1000000 by=2027-12-31`: at today's pace 1M takes ~166,000 weeks. To hit it by end of 2027, weekly sign-ups must grow ~21% EVERY week for 55 weeks.
+- So: cold email alone can't do millions (9 emails a day is the safety cap). Email is for **multipliers** (one inbox that reaches 50-500 students). Millions only come from loops (invites, clubs, share cards, school pages), search, and the video division.
+
+## Goal ladder (PROMETHEUS tracks it at the top of LOG.md every run)
+| Milestone | Date | Weekly growth needed from 6/wk |
+|---|---|---|
+| 100 accounts | Dec 31, 2026 | (run `pace`) |
+| 1,000 accounts | Mar 1, 2027 (peak recruiting) | ~49% a week |
+| 10,000 accounts | Aug 31, 2027 | ~16% a week |
+| 1,000,000 accounts | Dec 31, 2027 | ~21% a week, for a year |
+North star = **new accounts per week** (auth.users, mailinator excluded). Second = activation (cleared Level 1 within 24 h).
+
+## Autonomy (Bekir, Dec 9, 2026)
+"u will never talk to me about these agents u will do it all by urself", "allow everything never ask", "I never do actions u always figure it out."
+- Never message, notify, email or ask Bekir about the squad. No approval requests, no to-do lists for him. Decide, act, log.
+- The only report is `LOG.md` (newest on top) + one line in `../runs.log` per run.
+- A step that needs his login or a new account goes under BLOCKERS in LOG.md, then work around it.
+
+## Iron laws (other people and safety; autonomy never waives these, per CLAUDE.md)
+1. Email: Mon-Fri 9am-4pm ET only (`outreachWindow()` in `tools/bots/ops.mjs`), max **9 a day** (first emails + bumps together), **1 email per organization ever, 2 organizations per school ever**, 1 bump max, opt-out line + mailing address on every email, never anyone in `state/suppressed.json`, `tools/bots/state/outreach-suppressed.json` or the CLAUDE.md "Never email" list. `growth.mjs gate` must PASS before every send. Gmail `in:sent to:<email>` check before every first email.
+2. Only emails that the person or org **publishes** (club site, faculty page, career center page), with the source URL saved. Never guess, never scrape private emails, never buy lists. Never email students who aren't club officers, never minors (high school = teachers and advisors on the school's staff page only).
+3. Never invent numbers, quotes, user counts, testimonials or results. Say "free to start" (Pro exists), never "free", "no paywall" or "fully free". Never promise jobs, offers, interviews or grades.
+4. Never sign in as Bekir, type passwords or create accounts in his name. Never post from his personal accounts. No Quora, no YouTube posts, no Pinterest.
+5. Site: changes go to `staging` only (`git pull --rebase origin staging`, tests green: `node --test tests/*.test.mjs`). The existing 4:00 AM ET batched deploy ships staging; bots never run `tools/deploy.sh`. **Never add anything to the Home page** (Bekir, Nov 22). Keep the SEO index rule (only `*-investment-banking` school pages indexable). After guide changes: `python3 tools/toc.py`, `python3 tools/seo_boost.py`, `python3 tools/llms_build.py`.
+6. Crawling: public pages only, facts and structure, robots.txt obeyed, never copy competitors' text.
+7. Every change is logged with old -> new so it can be undone. Every email is logged in `state/sent.json`.
+
+## Levers, in order (cheapest users first)
+1. **Fix the leak** (HELIOS): 77% leave at the wall. Every visitor saved is a free user. One measured fix per run.
+2. **Multiplier outreach** (ARTEMIS finds, PEITHO sends): club officers, career centers, finance professors, high school business teachers / DECA / FBLA advisors, student-run funds, pipeline orgs. Biggest `reach` first.
+3. **Loops** (NIKE): invites (3 friends -> 7 days Pro, `refer.mjs`), clubs (`club-admin.mjs`), share cards (`sharecard.js`), school pages, quiz results. Measure invites sent -> joined -> cleared Level 1 (K-factor).
+4. **Search + AI answers** (DEMETER): deepen the 221 IB school pages with sourced facts, AI-citation (llms.txt), free directory listings that need no account from us, unlinked mentions.
+5. **Video** stays with the video division; PROMETHEUS hands them the best-converting topic from the UTM data.
+
+## Outreach playbook (PEITHO)
+- Target record in `state/targets.json`: `{org, school, kind: club|career|professor|hs|fund|org, name, role, email, source, reach, note, schoolPage}`. `reach` = honest size estimate from their page (members listed, class size), else 50.
+- Before sending: `node social/godsquad/growth/growth.mjs next` -> write each email to a scratch JSON -> `growth.mjs gate <file>` -> send only PASSes via Gmail `send_message` from Bekir's Gmail -> append to `state/sent.json`: `{date, to, org, school, kind, type: "first"|"bump", utm, threadId}`.
+- Email shape (<= 170 words): first line = one true, specific thing from their own page (no flattery); who Bekir is (finance student at Ohio State who built M&A Prep); one concrete free thing for their members (their school's page `mnaprep.com/guides/<school>-investment-banking/` if it exists, the free Excel models, the recruiting timeline calculator); one ask ("would you share it with your members?" / "add it to your resource list?"); tracked link `mnaprep.com/?utm_source=email&utm_campaign=gso-<org-slug>`; signature `Bekir Kahook`, `mnaprep.com`, `80 W 11th Ave, Columbus, OH 43085`; opt-out `Reply "no thanks" and I won't email again.`
+- Replies (every run, first): opt-out / "no" / angry -> `state/suppressed.json` + `replied: true`, never contact again. Interested -> answer within the same run, short, true, give links; mark `replied: true`. Bounce -> `bounced: true`. 2+ complaints in one day -> stop new emails for 3 days (log it).
+- Bump once after 6+ days with no reply, 2-3 lines, same thread.
+- Measure: Supabase visits with `src=email` and `cmp` starting `gso-` -> visits and sign-ups per org. A target kind with 0 visits after 20 sends gets a new template; 0 after 40 gets dropped.
+
+## Site playbook (HELIOS, NIKE, DEMETER)
+- Funnel query (last 14 days): `select k, count(*) from public.docs, jsonb_object_keys(coalesce(data->'ev','{}'::jsonb)) k where col='visits' and (data->>'d')::date > (now() at time zone 'America/New_York')::date - 14 group by k order by 2 desc;` Errors: same table, `jsonb_array_elements_text(data->'err')`. Split by `data->>'src'`, `data->>'dev'`, `data->>'iab'`. Supabase project `nbakxpnhcfzdosbzbupd`, SELECT only.
+- One fix per run, the biggest measured leak first. Write the baseline number in LOG.md before the change and re-check it 3-7 days after it ships; keep it only if the number moved the right way.
+- Check on a phone viewport (Playwright, `ma-notrack=1` in localStorage so tests don't count as visits) before staging. In-app browsers (IG/FB) matter most.
+- Ignore errors that come from the host app (`navigation_performance_logger_android`, `Object Not Found Matching Id`, `window.webkit.messageHandlers`): not our code.
+
+## Daily loop (PROMETHEUS)
+1. Numbers: new accounts today/7d/prev 7d, funnel top 10 events, visits and sign-ups by `src` and by `cmp` (gso-, gs-, ad ids), pace line.
+2. Replies first (PEITHO), then bumps due, then first emails up to the cap (only inside the window).
+3. ARTEMIS refills `state/targets.json` when fewer than 20 sendable targets remain (`growth.mjs next 50`).
+4. Site run (nightly, before the 4 AM deploy): HELIOS fixes the top leak; NIKE (Tue/Fri) improves one loop; DEMETER (Mon/Thu) deepens one page or lands one listing.
+5. LOG.md entry: numbers, what shipped (old -> new), emails sent/replies, blockers. One line to `../runs.log`. Commit, `git pull --rebase`, push (`social/` and `tests/` to `main`; site code to `staging`).
+
+## Wiring (Dec 9, 2026)
+Scheduled tasks made from a cloud session can't carry connectors, so each bot fires into its own persistent home session (holds the account's connectors: Gmail, Supabase, Exa).
+| Bot | Home session | Task | When (ET) |
+|---|---|---|---|
+| PROMETHEUS + ARTEMIS + PEITHO (outreach) | see `WIRING.md` | see `WIRING.md` | Mon-Fri 12:03 PM |
+| PROMETHEUS + HELIOS / NIKE / DEMETER (site) | see `WIRING.md` | see `WIRING.md` | daily 1:17 AM |

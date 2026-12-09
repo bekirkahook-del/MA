@@ -104,3 +104,6 @@ Every run appends one line to `social/godsquad/runs.log` (date, bot, ok/fail, wh
 
 ## Store division (Dec 9)
 POSEIDON, PLUTUS, ARES, METIS, HESTIA, IRIS sell the Blue Chip Financial store (Shopify + TikTok Shop). Law, money gates, kill rules, ledger, log: `social/godsquad/store/`. PLUTUS also audits this division's credit spend against the Budget formula above and writes `PLUTUS:` lines at the top of LESSONS.md on a breach.
+
+## Growth division (Dec 9)
+PROMETHEUS, HELIOS, NIKE, DEMETER, ARTEMIS, PEITHO get users for mnaprep.com for free: fix the sign-up leak, build loops (invites, clubs, share cards), search + AI citation, and cold outreach to multiplier inboxes (clubs, career centers, professors, teachers). Law, caps, log, wiring: `social/godsquad/growth/`. Exception to the Never list above: **PEITHO may send email**, only under `growth/LAW.md` (Mon-Fri 9-4 ET, 9/day, 1 per org, 2 orgs per school, `growth.mjs gate` PASS).

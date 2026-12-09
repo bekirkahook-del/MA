@@ -2,7 +2,8 @@
 **Supersedes every tier/budget line below.** No ElevenLabs, HeyGen, Veo, Higgsfield, vidIQ or any other paid generation.
 Every new video is made by our own code on our own CPU: stills (local open-weight image model), animation (`ltx_i2v.py`,
 `animate.py`), finishing (`polish.py`), music (reuse what we already own, or local generation), judging (`vjudge.py`).
-Already-paid assets (Jake stills, HeyGen hook, music beds) may be reused; nothing new is bought. Posting through Metricool is fine
+Already-paid assets (Jake stills, HeyGen hook, music beds) may be reused; nothing new is bought.
+**Exception (Bekir, Dec 10: "no use eleven labs for voice"): voiceovers ARE made with ElevenLabs TTS, 1 take.** Local Kokoro (`~/.cache/kokoro`) is the fallback only. Posting through Metricool is fine
 (it's a subscription, not per-use credits).
 
 # ElevenLabs credit plan (Dec 7 – Dec 30, 2026)

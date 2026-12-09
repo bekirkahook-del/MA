@@ -1,0 +1,5 @@
+Loading pretrained model MLP from /root/.cache/torch/hub/pyiqa/sac%2Blogos%2Bava1-l14-linearMSE.pth
+{"file": "03-dropstack-s1.png", "aes": 5.859, "clip": 0.263, "text": 0.1, "jake": 0.81, "dupes": 0, "score": 8.775}
+{"file": "03-dropstack-s2.png", "aes": 5.944, "clip": 0.263, "text": 0.08, "jake": 0.818, "dupes": 0, "score": 8.968}
+{"file": "03-dropstack-s3.png", "aes": 6.237, "clip": 0.265, "text": 0.15, "jake": 0.776, "dupes": 0, "score": 8.823}
+BEST {"file": "03-dropstack-s2.png", "aes": 5.944, "clip": 0.263, "text": 0.08, "jake": 0.818, "dupes": 0, "score": 8.968}

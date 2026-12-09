@@ -4,6 +4,7 @@
 - **Never make, schedule, repost or un-draft a PS2-style video again.** That means the blocky low-poly engine (`social/studio/ps2/`, `social/gen/jake/*.js`, the claude.ai "PS2 skit bot"): skits, day-in-the-life, Brawls, PS2 ads and PS2 news hosts. Old numbers that say PS2 won do not count.
 - The "PS2 skit bot (daily, floor 100)" scheduled task is turned OFF (Dec 9). Do not turn it back on.
 - Character stories (Jake etc.) are still OK **only** in the Pixar-style 3D look of the 5x bar below (ElevenLabs / HeyGen / vstudio). RANKED and market videos: graphics, broadcast cards or the Pixar look, never PS2.
+- **Dec 9 evening mix (Bekir):** video 1 = direct M&A Prep ad (Pixar Jake, real site captures, true features only), video 2 = college rankings. Rules: `social/godsquad/README.md` "VIDEO MIX".
 - **The God Squad makes the 2 daily videos now** (6 bots, playbook `social/godsquad/README.md`).
 - Any "PS2" line further down this file (or in `winners.md`, `QUALITY-NOTES.md`, the agent file) is history only.
 

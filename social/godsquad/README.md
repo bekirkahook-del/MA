@@ -4,6 +4,15 @@ Bekir: "we go all in on pixar style and make the best production team of bots th
 **Bekir, Dec 9: "u will never talk to me about these agents u will do it all by urself."** Bots never message, notify or ask Bekir. Problems get fixed by the squad and logged here, nothing goes to him.
 Six scheduled bots. They make the 2 daily videos (12 PM + 6 PM ET) in the **Pixar-style 3D look only**. PS2 is dead (see top of `social/DAILY.md`).
 
+## VIDEO MIX (Bekir, Dec 9 evening: "college rankings vids and vids about mnaprep services ... make them direct advertisements"; BEATS every other line in this file and in the task prompts)
+- **Video 1 = DIRECT AD for one M&A Prep service, starring Pixar Jake** (12 PM). Wherever a task prompt says "Jake Pixar story", it means this ad.
+  - 0-1 s: a real student pain in their words ("I bombed my first technical", "I don't know where to start with IB"). Middle: Jake lives the pain (funny, Pixar look), then opens M&A Prep and the **exact feature that fixes it, shown as a real capture of mnaprep.com** (Playwright screenshot or screen recording, 0 credits; if the sign-up wall blocks, capture public tool and guide pages). Last 3 s: hard CTA card "mnaprep.com - free to start - link in bio".
+  - One service per ad, rotate, never the same service 2 days running. Only services listed in `social/godsquad/SERVICES.md` may appear. ZEUS builds that file on its first run from the live site + repo (`index.html`, `js/`, `tools/`, `guides/`, `templates/`), one line per feature with its URL as evidence, and refreshes it weekly.
+  - Truth rules (FTC + Bekir's no-invention rule): problem framing yes ("stuck on DCFs?"), cure promises no. Never promise jobs, offers, interviews, grades or results. Never invent testimonials, user counts, ratings, before/after stories. Say "free to start" (Pro exists), never "free" or "no paywall".
+  - TikTok: `commercialContentOwnBrand` true plus `isAigc` true. Caption names M&A Prep plainly.
+- **Video 2 = COLLEGE RANKINGS** (6 PM): target/feeder school lists for IB, PE, consulting, conference RANKED (Big Ten, Big East, SEC...). Every number sourced (school career reports, US News, published firm data) with URLs in brief.md; one on-screen line saying how we ranked; school names in our own typed graphics, never AI-drawn logos. End card points to mnaprep.com school pages (`/<school>-investment-banking/`).
+- Rankings is our best format (6,845 TikTok views). If a rankings video beats 5,000 views, the next day's ad can be a ranking + ad hybrid ("Ranked #3? Here's how their students prep") as long as the truth rules hold.
+
 ## GOAL: 1,000,000 views by Dec 23, 2026 (Bekir, Dec 9)
 - Count = all views on TikTok + Instagram + Facebook posts published Dec 9-23. Pace needed: ~71,500 views a day. Best post so far: 6,845 (TikTok, US News school list), so this needs a 10x jump. Every bot works for it.
 - ZEUS: only build formats with proven numbers (SCOREBOARD/LESSONS, DAILY.md top-6). Any post that beats 5,000 views gets a sequel or part 2 within 24 h. Lean video 2 into school RANKED lists (our best format). Hook must stop the scroll in 1 s.

@@ -115,3 +115,12 @@ Still missing for zero-credit TALKING videos: a local voice (next build: Kokoro-
 4. Look at every winner anyway (scores miss gibberish signs; tesseract OCR was tried and cannot read FLUX's fake letters).
 5. `montage.py` (24 fps, film grade on), music we own, caption passes copygate.
 Never: daytime-for-night, Jake's face on other people, glasses on Jake, fake readable signage, off-topic stories.
+
+## 8. director.py (Dec 10: "no flaws, pixar style, voiceover")
+- One command per project: `python3 social/studio/director.py <proj>/shots.json [--only s05]`. Writes shots/<id>/{still,take,final,report,sheet}.
+- Owned still that already fits the beat? Use `"direct": <path>` (+ `"init_crop": [x0,y0,x1,y1]` for a close-up). Beats a FLUX redraw.
+- Jake waist-up beats full body (his trousers turned into jeans on every full-body walk take).
+- Gates: no text, <=30% photoreal faces, Jake id >= 0.78 still / 0.74 take, warp <= 4.0, blob <= 0.07. Fail -> next seed -> rig.
+- Still look at every sheet.jpg. The gates miss things (s13 giant paper sheet passed warp; the blob gate was built from it).
+- One heavy process at a time (15 GB box). Never `pkill -f` a pattern that is also in the waiter's own command line.
+- Restart the director between shots after editing it (a running director keeps the old code).

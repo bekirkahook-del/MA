@@ -1,6 +1,14 @@
-.vstudio/
-godsquad/*/v*/out/*.mp4
-godsquad/*/v*/cap/
-godsquad/*/v*/frames/
-godsquad/*/v*/build.log
-vid/lib/talk/superday-hook-heygen.mp4
+# render scratch from the film pipeline (director.py / vstudio / polish). Lives here (not the root .gitignore) so it
+# ships to main with a social-only push = no Netlify deploy.
+vid/**/*.log
+vid/**/*.parts/
+vid/**/cand/
+vid/**/.vstudio/
+vid/**/old/
+vid/**/old2/
+vid/**/shots/*/old*/
+vid/**/shots/*/take-*
+vid/**/shots/*/*.st.mp4
+vid/**/shots/*/*.push.mp4
+vid/**/shots/*/final.nopush.mp4
+vid/**/*.sr.mp4

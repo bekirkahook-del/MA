@@ -13,3 +13,4 @@
 2026-12-10 08:41ET ARGUS: 0 videos queued; v1 missing (no APOLLO log/report), v2 self-held by ATHENA (critic 85); nothing held by ARGUS
 2026-12-10 12:04 ET growth outreach #2: HELD, Gmail connector is bkwealthinc@ not bekirkahook@; 0 sent, 36 queued
 2026-12-10 18:17Z POSEIDON ok run#2: blocked (Shopify connector on DueBack); $0 ad balance, 0 pixels; no spend; 17 products public
+2026-12-10 16:3x ET APOLLO fail(held): 'Jake got asked for a DCF and froze at his Superday' built + QA pass, critic 63 -> 81 after fix round (<100, not posted); worker stalled 11 h so 12 PM missed; 2,496 credits; sitecap.py + clip fps interp + caption safe zone; post ids none

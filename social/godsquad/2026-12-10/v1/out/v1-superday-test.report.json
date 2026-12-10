@@ -1,0 +1,97 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-10/v1/out/v1-superday-test.mp4",
+ "duration": 32.79,
+ "shots": 9,
+ "rendered": 1,
+ "cached": 8,
+ "timings_s": {
+  "voice": 0.3,
+  "shots": 65.2,
+  "composite": 39.7,
+  "audio+mux": 3.2,
+  "total": 112.6
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 32.79
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "32.79 vs 32.79"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.7
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -3.6
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "11.5 MB"
+  },
+  "_all_pass": true
+ },
+ "credits": {
+  "voice_est": 500,
+  "heygen_hook_est": 1515,
+  "new_still_est": 458,
+  "stills_reused": 0
+ },
+ "captions": [
+  "I froze on question",
+  "1 of my Superday.",
+  "\"Walk me through",
+  "a DCF.\" My brain?",
+  "Buffering.",
+  "I said,",
+  "\"Discounted...",
+  "cash...",
+  "flowers?\" The interviewer",
+  "wrote something down.",
+  "It was not \"hire.\"",
+  "So now I practice",
+  "here first:",
+  "the Superday readiness",
+  "test on M&A Prep.",
+  "12 real-style questions.",
+  "Accounting,",
+  "enterprise value,",
+  "LBOs,",
+  "M&A,",
+  "quick math.",
+  "Answer all 12,",
+  "see your score,",
+  "and why each answer",
+  "is right.",
+  "Freeze here,",
+  "not on question",
+  "1."
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-10/v2/out/v2-conference-champs.mp4",
+ "duration": 35.87,
+ "shots": 14,
+ "rendered": 11,
+ "cached": 3,
+ "timings_s": {
+  "voice": 0.4,
+  "shots": 305.7,
+  "composite": 58.1,
+  "audio+mux": 4.5,
+  "total": 373.7
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 35.83
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "35.83 vs 35.87"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.7
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -3.7
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "14.6 MB"
+  },
+  "_all_pass": true
+ },
+ "credits": {
+  "voice_est": 500,
+  "stills_reused": 0
+ },
+ "captions": [
+  "Jake said the ACC's",
+  "number one business",
+  "school is in California.",
+  "Everyone laughed.",
+  "Then he checked.",
+  "Here's every power",
+  "conference's top business",
+  "school,",
+  "U.S. News 2027.",
+  "Big 12:",
+  "Arizona State,",
+  "number 31.",
+  "Big East:",
+  "Georgetown,",
+  "15.",
+  "SEC:",
+  "Texas,",
+  "tied for 6th.",
+  "Yes,",
+  "Texas is in",
+  "the SEC now.",
+  "Big Ten:",
+  "Michigan,",
+  "tied for 4th.",
+  "And the ACC?",
+  "Berkeley.",
+  "Number 3.",
+  "In California.",
+  "Geography teachers",
+  "are crying.",
+  "Which conference wins",
+  "next?",
+  "Find your school",
+  "at mnaprep.com."
+ ]
+}

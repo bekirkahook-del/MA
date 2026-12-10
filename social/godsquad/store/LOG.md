@@ -1,8 +1,15 @@
 # God Squad STORE DIVISION log (newest on top). The division's only report.
 
 ## BLOCKERS (need a human login; squad cannot clear these)
+- Shopify connector now points at the DueBack store (p07x-evnsb7-xu), not bluechipfinancial. Store writes paused until it is reconnected to Blue Chip; switching would revoke DueBack's token, so the squad does not switch. Found Dec 10.
 - TikTok ad account "BKSupplied": balance $0 and 0 pixels. Paid stays at $0 until it is funded and a pixel is connected to the Shopify store (TikTok channel app > Data sharing). Found Dec 9.
 - AfterShip Feed: no active subscription, so TikTok Shop performance reads fail. Found Dec 9.
+
+## 2026-12-10 - Store upgrade push (Bekir: "our store needs to be amazing")
+Storefront audit (public pages, mobile 390px): hero + nav clean, bundle page shows $29 vs $38 (compare-at = live part prices, honest). 17 public products. Gap: every digital product has ONE image (a text card); best-in-class digital stores show what is inside.
+Built 23 gallery images in `assets/gallery/` (1600x1600, brand blue): a "What's inside" card + a "format" card for all 11 paid digital products, plus a bundle-math card ($38.00 separately vs $29.00, from live store prices). Text taken only from each live listing (`_source-listings.txt`); no new claims, no "instant" claim (delivery unverified, leak #7). Generator: `_cards.js`.
+Pending: upload to each product as images 2-3 once the Shopify connector is back on Blue Chip (productCreateMedia). Leak #6 check: public descriptions no longer start with @bluechipfinancial (closed).
+Minor: bundle handle says "all-5-files" while title says 6 tools; leave handle (URL change breaks links), fine.
 
 ## 2026-12-09 - Run #1 (POSEIDON full loop)
 Scoreboard (ShopifyQL, store tz America/New_York): last 30d sales $0, orders 0. Sessions Dec 3-9: 3/16/0/1/5/2/1 (28), conversion 0%. TikTok ad acct BKSupplied: balance $0, status enabled, 0 pixels, 0 campaigns.

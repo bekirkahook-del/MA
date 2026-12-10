@@ -90,7 +90,8 @@
     1.0
    ],
    "prompt": "Pixar 3D animated film still, a group of young friends in their twenties laughing and clinking glasses at a cozy rooftop bar at night, string lights, Manhattan skyline behind, warm light, Every person in the scene is a Pixar 3D animated cartoon character, no text",
-   "motion": "the friends laugh and clink their glasses, string lights sway gently"
+   "motion": "the friends laugh and clink their glasses, string lights sway gently",
+   "end": "same"
   },
   {
    "id": "s04",
@@ -105,7 +106,8 @@
     0.86
    ],
    "prompt": "close-up of young analyst Jake at his office desk at night, Every person in the scene is a Pixar 3D animated cartoon character",
-   "motion": "a large dark shadow slowly falls across Jake from behind the camera, his face freezes in dread"
+   "motion": "a large dark shadow slowly falls across Jake from behind the camera and stays, his face freezes in dread",
+   "end": "/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s04/end-shadow.png"
   },
   {
    "id": "s05",

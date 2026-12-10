@@ -135,7 +135,8 @@ def main():
             import eyefix as EF                        # Dec 10 "lagged eyes??": blue/green iris drift = reject the take
             ev = [EF.offcolor(cv2.cvtColor(f_, cv2.COLOR_RGB2BGR), fa) for f_ in allf[::6]]
             ev = [x for x in ev if x is not None]
-            r['eyes'] = max(ev) if ev else 0.0
+            # drift vs the take's own pinned ends (= the still's irises), not an absolute: a still's own tint is fine
+            r['eyes'] = round(max(ev) - min(ev[0], ev[-1]), 3) if len(ev) >= 2 else 0.0
         r['score'] = round(r['aes'] + 12 * r['clip'] - 3 * r['text'] + 6 * (r['jake'] - 0.8) - 2 * r['dupes']
                            - 0.3 * r.get('warp', 0) - 0.15 * max(0, r.get('drift', 0) - 6)
                            - 20 * max(0, r.get('blob', 0) - 0.05), 3)

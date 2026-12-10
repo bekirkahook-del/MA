@@ -180,7 +180,7 @@ def make_motion(sh_, d, still, log, rep):
             src = s.get('file', raw)
             s['pass'] = ((s.get('jake', 1) >= sh_.get('jake_gate', JAKE_TAKE) or not sh_.get('jake', True)) and s.get('warp', 0) <= 4.0
                          and s.get('drift', 0) <= 99 and s.get('blob', 0) <= 0.07
-                         and (s.get('eyes', 0) <= 0.25 or not sh_.get('jake', True)))   # drift is noisy with light changes (stairs 32.8 clean, walk 8.4 jeans): scored, reviewed by eye, not gated
+                         and (s.get('eyes', 0) <= 0.2 or not sh_.get('jake', True)))   # drift is noisy with light changes (stairs 32.8 clean, walk 8.4 jeans): scored, reviewed by eye, not gated
             takes.append(s)
             if s['pass'] and (not sh_.get('jake', True) or s.get('jake', 0) >= sh_.get('jake_gate', JAKE_STILL)):   # anchored takes don't drift: first clean pass wins
                 break                                # clearly good first take (or no Jake to drift): save ~15 min

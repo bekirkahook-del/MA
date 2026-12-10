@@ -19,3 +19,4 @@ over time". One row per change. Measure before and after on the same test line (
 | Dec 8 | Big East v8.2 | eased head-motion turnarounds (no snap at bank bounce) | smoother turns | talk/lips.py |
 | Dec 8 | Big East v8.3 | bug: engine forced pose 1.6 over lips.py default | head speed 9.5 -> 2.4 px/frame (HeyGen 2.6) | vstudio/engine.py |
 | Dec 8 | Big East v8.3 | hook "Guess which?" | copygate hook 3/5 -> 5/5 | bigeast/liam/spec.json |
+| Dec 10 | GS v2 conference champs | flat `color` shots froze under long card runs (QA fail at 9.0 s, 31.2 s); CTA ignored spec lines + default said "Get the job first"; title source overflowed | frozen 2 -> 0, CTA from spec, source fits | vstudio/engine.py, vstudio/gfx.py |

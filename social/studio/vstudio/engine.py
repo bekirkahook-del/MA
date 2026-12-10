@@ -220,7 +220,16 @@ def render_shot(job):
                         '-an', '-t', f'{dur + 0.2:.3f}', '-c:v', 'libx264', '-crf', '14', tmp], check=True)
     elif typ == 'color':
         c = job.get('color', '#0a143c')
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'color=c={c}:s={W}x{H}:r={FPS}',
+        if job.get('static'):
+            src = f'color=c={c}:s={W}x{H}:r={FPS}'
+        else:
+            # living background (ATHENA, Dec 10): a flat fill under long card runs froze > 1.6 s and failed QA.
+            # Slow drifting 2-tone gradient (base -> 35% lighter) keeps every frame moving at 0 credits.
+            r, g, b = (int(c.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4))
+            c2 = '0x%02x%02x%02x' % tuple(min(255, int(v + (255 - v) * 0.12 + v * 0.35)) for v in (r, g, b))
+            src = (f"gradients=s={W}x{H}:c0=0x{c.lstrip('#')}:c1={c2}:x0=0:y0=0:x1={W}:y1={H}"
+                   f":speed={job.get('drift', 0.02)}:r={FPS}")
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', src,
                         '-t', f'{dur:.3f}', '-c:v', 'libx264', '-crf', '14', tmp], check=True)
     else:
         raise ValueError(f'unknown shot type {typ}')
@@ -285,6 +294,8 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
             job.setdefault('engine', 'lips')   # in the cache key, so switching engines re-renders
             job['talk_cmd_rev'] = 2   # bump when the talk command line changes (v2: no forced lip/pose overrides)
             job['engine_rev'] = hashlib.sha1(open(os.path.join(STUDIO, 'talk', 'lips.py'), 'rb').read() + open(os.path.join(HERE, 'body.py'), 'rb').read() + open(os.path.join(STUDIO, 'talk', 'latentsync_cpu.py'), 'rb').read()).hexdigest()[:8]
+        if s.get('type') == 'color':
+            job['color_rev'] = 2   # v2: drifting gradient (cache key, so old flat fills re-render)
         if s.get('punch') is not None:
             job['punch_rel'] = clock(s['punch']) - job['t0']
         files = [s.get('img'), s.get('src')] + ([os.path.join(s['set'], f) for f in sorted(os.listdir(s['set']))]

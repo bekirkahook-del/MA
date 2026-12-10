@@ -47,13 +47,44 @@
   },
   {
    "type": "still",
+   "img": "../../../vid/lib/jake/sunrise-slam-enter.jpg",
+   "at": "w:Big-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/energy-drink-dinner.jpg",
+   "at": "w:East-0.25",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
+   "at": "w:SEC-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
    "img": "../../../vid/lib/jake/floor-deadpan-topdown.jpg",
    "at": "w:Yes-0.05",
    "move": "push"
   },
   {
+   "type": "still",
+   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
+   "at": "w:Big#3-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/panic-closeup-phone.jpg",
+   "at": "w:And-0.05",
+   "move": "punch",
+   "punch": "w:ACC"
+  },
+  {
    "type": "color",
-   "at": "w:Big#3-0.05"
+   "at": "w:Berkeley-0.05"
   },
   {
    "type": "still",
@@ -63,8 +94,14 @@
    "shake": 0.3
   },
   {
+   "type": "still",
+   "img": "../../../vid/lib/jake/hopeful-phone-sunrise.jpg",
+   "at": "w:Which-0.05",
+   "move": "push"
+  },
+  {
    "type": "color",
-   "at": "w:Which-0.05"
+   "at": "w:Find-0.05"
   }
  ],
  "cards": [
@@ -75,7 +112,8 @@
    "lines": [
     "Guess which conference owns",
     "the #3 business school?"
-   ]
+   ],
+   "note": "Jake is fictional \u00b7 AI-generated"
   },
   {
    "kind": "title",
@@ -98,7 +136,7 @@
      "white"
     ]
    ],
-   "source": "Each conference's top school · U.S. News 2027 undergrad business rank"
+   "source": "Each conference's top school \u00b7 U.S. News 2027 undergrad business rank"
   },
   {
    "kind": "rank",
@@ -112,8 +150,8 @@
     29,
     64
    ],
-   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
-   "source": "via Poets&Quants, Sept 2026 · ties share a rank",
+   "header": "U.S. NEWS 2027 \u00b7 UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026 \u00b7 ties share a rank",
    "zone": "lower"
   },
   {
@@ -128,8 +166,8 @@
     30,
     66
    ],
-   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
-   "source": "via Poets&Quants, Sept 2026 · ties share a rank",
+   "header": "U.S. NEWS 2027 \u00b7 UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026 \u00b7 ties share a rank",
    "zone": "lower"
   },
   {
@@ -144,8 +182,8 @@
     87,
     0
    ],
-   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
-   "source": "via Poets&Quants, Sept 2026 · ties share a rank",
+   "header": "U.S. NEWS 2027 \u00b7 UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026 \u00b7 ties share a rank",
    "zone": "lower"
   },
   {
@@ -160,8 +198,8 @@
     39,
     76
    ],
-   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
-   "source": "via Poets&Quants, Sept 2026 · ties share a rank",
+   "header": "U.S. NEWS 2027 \u00b7 UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026 \u00b7 ties share a rank",
    "zone": "lower"
   },
   {
@@ -176,13 +214,13 @@
     50,
     98
    ],
-   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
-   "source": "via Poets&Quants, Sept 2026 · ties share a rank",
+   "header": "U.S. NEWS 2027 \u00b7 UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026 \u00b7 ties share a rank",
    "zone": "center"
   },
   {
    "kind": "cta",
-   "from": "w:Which-0.05",
+   "from": "w:Find-0.05",
    "to": "end",
    "lines": [
     "Find your school",

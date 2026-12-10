@@ -98,7 +98,7 @@ def caption(txt, hl, age, y=1250, size=92):
 
 
 # ---------------------------------------------------------------- cards
-def card_hook(age, lines, zone='lower', **_):
+def card_hook(age, lines, zone='lower', note=None, **_):
     """Frame-1 hook (also the thumbnail): 1-2 big lines, second one yellow."""
     img = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(img)
@@ -109,6 +109,9 @@ def card_hook(age, lines, zone='lower', **_):
         f = fit(d, ln, FONT, 90 if k else 82, 920)
         d.text((W / 2, y0 + 80 + 130 * k), ln, font=f, fill=YEL if k else WHITE, anchor='mm',
                stroke_width=6, stroke_fill=(0, 0, 0, 255))
+    if note:   # small disclosure under the hook, e.g. 'Jake is fictional · AI-generated'
+        d.text((W / 2, y0 + hgt + 34), note, font=fit(d, note, FONT_B, 34, 900), fill=(255, 255, 255, 215),
+               anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0, 255))
     return img
 
 
@@ -126,7 +129,7 @@ def card_title(age, lines, source=None, color=NAVY_PANEL, zone='center', **_):
         d.text((W / 2, y), t, font=f, fill=YEL if col == 'yel' else WHITE, anchor='mm')
         y += int(sz * 0.63)
     if source:
-        d.text((W / 2, y0 + hgt - 50), source, font=font(FONT_B, 32), fill=(255, 255, 255, 190), anchor='mm')
+        d.text((W / 2, y0 + hgt - 50), source, font=fit(d, source, FONT_B, 32, 820), fill=(255, 255, 255, 190), anchor='mm')
     return scale_about(img, pop(age, 0.2), (W / 2, y0 + hgt / 2))
 
 
@@ -207,7 +210,14 @@ def card_suspense(age, l1, l2, zone='lower', **_):
     return card_text(age, [[l1, 70, 'white'], [l2 + ' ' + q, 110, 'yel']], outline=YEL, zone=zone)
 
 
-def card_cta(age, url='mnaprep.com', l1='Get the job first.', l3='Interview practice · free to start', **_):
+def card_cta(age, url='mnaprep.com', l1='Prep before it counts.', l3='free to start · link in bio', lines=None, **_):
+    # spec 'lines' wins: [l1], [l1, url] or [l1, url, l3]. (ATHENA, Dec 10: lines were ignored and the old default
+    # 'Get the job first.' printed a job promise, which the truth rules ban.)
+    if lines:
+        lines = [x[0] if isinstance(x, (list, tuple)) else x for x in lines]
+        l1 = lines[0]
+        url = lines[1] if len(lines) > 1 else url
+        l3 = lines[2] if len(lines) > 2 else l3
     img = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(img)
     panel(img, (90, 990, 990, 1430), 50, (12, 16, 32, 235))

@@ -45,3 +45,5 @@ over time". One row per change. Measure before and after on the same test line (
 | Dec 10 | same | episode.py: plan.json -> shots.json + spec.json; frames from the tightened voice; rejects Jake shots without an owned still and out-of-order anchors | episode setup ~40 min by hand -> 1 command | studio/episode.py |
 | Dec 10 | Ep 2-5 | LTX keyframe pinning: owned Jake still = first + last frame (`--end same`) | Ep 2 s01: id 0.879, warp 0.34, steady camera vs unpinned take that drifted | studio/ltx_i2v.py, studio/director.py |
 | Dec 10 | Ep 4 (what we do) | sitecap.mjs: real phone screens of mnaprep.com (app tabs + tools) + episode.py screen shots | 6 product shots in ~1 min, 0 renders, nothing invented | studio/sitecap.mjs, studio/episode.py |
+| Dec 10 | Ep 2-5 ("make them faster") | refine pass (1024 px) only on Jake shots; other shots base 512 px -> polish | ~20 -> ~7 min per supporting take; after polish only slightly softer (A/B on Ep 2 s01, same seed) | studio/director.py |
+| Dec 10 | same | early-stop: pinned Jake takes stop at the first clean pass (id >= 0.86) | saves one ~20 min take per Jake shot | studio/director.py |

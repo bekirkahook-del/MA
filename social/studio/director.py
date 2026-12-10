@@ -152,7 +152,10 @@ def make_motion(sh_, d, still, log, rep):
             raw = os.path.join(d, f'take-{seed}.raw.mp4'); lk = os.path.join(d, f'take-{seed}.mp4')
             if not os.path.exists(raw):
                 endk = sh_.get('end', 'same' if sh_.get('jake', True) else '')   # Jake: pin the owned still at both ends
-                sh([PY, f'{HERE}/ltx_i2v.py', still, raw, '--frames', nf, '--seed', seed, '--end', endk, '--prompt',
+                # Dec 10 A/B (Ep 2 s01, same seed): the 1024-px refine pass = ~13 of ~20 min per take; after polish the
+                # base-only take is only a bit softer. Refine kept for Jake shots (close scrutiny), skipped for the rest.
+                rf = sh_.get('refine', 1 if sh_.get('jake', True) else 0)
+                sh([PY, f'{HERE}/ltx_i2v.py', still, raw, '--frames', nf, '--seed', seed, '--end', endk, '--refine', rf, '--prompt',
                     f"Pixar 3D animated feature film shot, every character is a Pixar cartoon character. {sh_['prompt']}. "
                     f"{sh_['motion']}. Smooth natural motion, consistent character, cinematic."], log)
             if not os.path.exists(raw):

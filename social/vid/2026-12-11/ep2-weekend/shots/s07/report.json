@@ -1,0 +1,36 @@
+{
+ "still_pick": {
+  "direct": "/home/user/MA/social/vid/lib/jake-nyc/05-salad.png",
+  "crop": null,
+  "text_left": [],
+  "fixed": false
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s07/take-7.raw.mp4",
+   "aes": 5.712,
+   "clip": 0.367,
+   "text": 0.15,
+   "jake": 0.943,
+   "dupes": 0,
+   "warp": 0.07,
+   "drift": 0.4,
+   "blob": 0.0,
+   "score": 10.503,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s07/take-7.raw.mp4",
+  "aes": 5.712,
+  "clip": 0.367,
+  "text": 0.15,
+  "jake": 0.943,
+  "dupes": 0,
+  "warp": 0.07,
+  "drift": 0.4,
+  "blob": 0.0,
+  "score": 10.503,
+  "pass": true
+ }
+}

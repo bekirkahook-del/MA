@@ -1,0 +1,44 @@
+{
+ "still_pick": {
+  "direct": "/home/user/MA/social/vid/lib/jake-nyc/04-paperdrop.png",
+  "crop": null
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s07/take-7.raw.mp4",
+   "aes": 5.927,
+   "clip": 0.318,
+   "text": 0.04,
+   "jake": 0.807,
+   "dupes": 0,
+   "warp": 0.89,
+   "drift": 41.2,
+   "score": 4.118,
+   "pass": false
+  },
+  {
+   "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s07/take-21.mp4",
+   "aes": 5.79,
+   "clip": 0.307,
+   "text": 0.01,
+   "jake": 0.811,
+   "dupes": 0,
+   "warp": 1.53,
+   "drift": 8.6,
+   "score": 8.661,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s07/take-21.mp4",
+  "aes": 5.79,
+  "clip": 0.307,
+  "text": 0.01,
+  "jake": 0.811,
+  "dupes": 0,
+  "warp": 1.53,
+  "drift": 8.6,
+  "score": 8.661,
+  "pass": true
+ }
+}

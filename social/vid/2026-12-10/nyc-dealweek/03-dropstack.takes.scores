@@ -1,0 +1,4 @@
+Loading pretrained model MLP from /root/.cache/torch/hub/pyiqa/sac%2Blogos%2Bava1-l14-linearMSE.pth
+{"file": "03-dropstack-t7.mp4", "aes": 5.751, "clip": 0.256, "text": 0.04, "jake": 0.786, "dupes": 0, "warp": 2.97, "score": 7.728}
+{"file": "03-dropstack-t21.mp4", "aes": 5.672, "clip": 0.256, "text": 0.03, "jake": 0.706, "dupes": 0, "warp": 3.42, "score": 7.064}
+BEST {"file": "03-dropstack-t7.mp4", "aes": 5.751, "clip": 0.256, "text": 0.04, "jake": 0.786, "dupes": 0, "warp": 2.97, "score": 7.728}

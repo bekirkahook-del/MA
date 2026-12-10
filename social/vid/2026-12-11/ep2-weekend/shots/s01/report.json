@@ -1,0 +1,38 @@
+{
+ "still_pick": {
+  "direct": "/home/user/MA/social/vid/lib/jake-nyc/06-skyline.png",
+  "crop": null,
+  "text_left": [],
+  "fixed": false
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s01/take-7.raw.mp4",
+   "aes": 6.253,
+   "clip": 0.3,
+   "text": 0.01,
+   "jake": 0.905,
+   "dupes": 0,
+   "warp": 0.4,
+   "drift": 2.8,
+   "blob": 0.0,
+   "eyes": 0.116,
+   "score": 10.333,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s01/take-7.raw.mp4",
+  "aes": 6.253,
+  "clip": 0.3,
+  "text": 0.01,
+  "jake": 0.905,
+  "dupes": 0,
+  "warp": 0.4,
+  "drift": 2.8,
+  "blob": 0.0,
+  "eyes": 0.116,
+  "score": 10.333,
+  "pass": true
+ }
+}

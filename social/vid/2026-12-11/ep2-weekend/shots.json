@@ -1,0 +1,127 @@
+{
+ "shots": [
+  {
+   "id": "s01",
+   "kind": "ltx",
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/06-skyline.png",
+   "prompt": "Friday night in a Manhattan bank office, young analyst Jake in a white shirt and loose tie at his desk, Empire State Building lit up in the window, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "slow push in toward Jake, city lights twinkle, Jake glances up hopefully",
+   "frames": 105
+  },
+  {
+   "id": "s02",
+   "kind": "ltx",
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/06-skyline.png",
+   "init_crop": [
+    0.15,
+    0.3,
+    0.85,
+    1.0
+   ],
+   "prompt": "young analyst Jake at his office desk at night, white shirt and loose tie, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake breaks into a hopeful smile and closes his laptop, ready to leave",
+   "frames": 80
+  },
+  {
+   "id": "s03",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, a group of young friends in their twenties laughing and clinking glasses at a cozy rooftop bar at night, string lights, Manhattan skyline behind, warm light, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+   "motion": "the friends laugh and clink their glasses, string lights sway gently",
+   "frames": 79,
+   "end": "same"
+  },
+  {
+   "id": "s04",
+   "kind": "ltx",
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/06-skyline.png",
+   "init_crop": [
+    0.22,
+    0.3,
+    0.78,
+    0.86
+   ],
+   "prompt": "close-up of young analyst Jake at his office desk at night, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "a large dark shadow slowly falls across Jake from behind the camera and stays, his face freezes in dread",
+   "frames": 83,
+   "end": "/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s04/end-shadow.png"
+  },
+  {
+   "id": "s05",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, low angle of a smiling silver-haired managing director in a dark suit holding up one thin folder in a dim office at night, friendly but ominous, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+   "motion": "the managing director smiles wider and leans toward the camera holding up the folder",
+   "frames": 78
+  },
+  {
+   "id": "s06",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, young friends laughing at a sunny Saturday brunch table at a New York cafe, pancakes and orange juice, bright morning light, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+   "motion": "the friends laugh and toast with their glasses in the sunshine",
+   "frames": 85
+  },
+  {
+   "id": "s07",
+   "kind": "ltx",
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/05-salad.png",
+   "prompt": "young analyst Jake eating a sad salad alone at his office desk on a Saturday, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake chews slowly and stares blankly at his screen, completely still otherwise",
+   "frames": 33
+  },
+  {
+   "id": "s08",
+   "kind": "ltx",
+   "jake": false,
+   "direct": "/home/user/MA/social/vid/lib/jake/window-friends-weekend.jpg",
+   "prompt": "Jake behind a window of a brick building looking out at people playing in a sunny park, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake presses his hands against the window glass while people play in the sunny park below",
+   "frames": 96
+  },
+  {
+   "id": "s09",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, a friendly young woman coworker in business clothes holding a coffee mug leaning over a cubicle wall on a Monday morning in a bright Manhattan bank office, smiling and asking a question, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+   "motion": "the coworker smiles, tilts her head and asks a friendly question",
+   "frames": 90
+  },
+  {
+   "id": "s10",
+   "kind": "ltx",
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/05-salad.png",
+   "init_crop": [
+    0.25,
+    0.02,
+    0.9,
+    0.67
+   ],
+   "prompt": "close-up of young analyst Jake at his office desk on a bright Monday morning, white shirt, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake turns toward the camera with a huge forced smile while one eye twitches nervously",
+   "frames": 61,
+   "note": "squint/wink frames score low on face id (0.79-0.81) while being the same Jake by eye"
+  }
+ ]
+}

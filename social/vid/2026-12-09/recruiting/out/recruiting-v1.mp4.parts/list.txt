@@ -1,0 +1,7 @@
+file '/home/user/MA/social/vid/2026-12-09/recruiting/out/recruiting-v1.mp4.parts/00.mp4'
+file '/home/user/MA/social/vid/2026-12-09/recruiting/out/recruiting-v1.mp4.parts/01.mp4'
+file '/home/user/MA/social/vid/2026-12-09/recruiting/out/recruiting-v1.mp4.parts/02.mp4'
+file '/home/user/MA/social/vid/2026-12-09/recruiting/out/recruiting-v1.mp4.parts/03.mp4'
+file '/home/user/MA/social/vid/2026-12-09/recruiting/out/recruiting-v1.mp4.parts/04.mp4'
+file '/home/user/MA/social/vid/2026-12-09/recruiting/out/recruiting-v1.mp4.parts/05.mp4'
+file '/home/user/MA/social/vid/2026-12-09/recruiting/out/recruiting-v1.mp4.parts/06.mp4'

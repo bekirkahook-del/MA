@@ -1,0 +1,186 @@
+{
+ "title": "Ep 2: the weekend migration (nature doc)",
+ "out": "out/ep2-weekend.mp4",
+ "voice": {
+  "file": "vo106.mp3",
+  "words": "words106.json",
+  "tighten": {
+   "max_gap": 0.45,
+   "keep": 0.3
+  }
+ },
+ "music": {
+  "file": "/home/user/MA/social/vid/2026-12-08/nyc/music.mp3",
+  "gain": 0.22
+ },
+ "whoosh": "/home/user/MA/social/vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.12,
+ "tail": 0.6,
+ "hook": [
+  "6:58 PM Friday.",
+  "Why does he never leave?"
+ ],
+ "doc": {
+  "at": "w:first-year-0.25",
+  "to": "w:His-0.3",
+  "name": "EP. 2: THE WEEKEND MIGRATION",
+  "latin": "Analysta exhaustus",
+  "place": "Native habitat: Midtown Manhattan"
+ },
+ "captions": {
+  "replace": {},
+  "highlight": [
+   "migrate.",
+   "shadow",
+   "small",
+   "brunch.",
+   "not.",
+   "window.",
+   "\"Relaxing,\"",
+   "6:58"
+  ],
+  "phrases": [
+   [
+    "six fifty-eight p.m.",
+    "6:58 PM."
+   ]
+  ]
+ },
+ "sfx": [
+  {
+   "file": "/home/user/MA/social/vid/lib/sfx/scratch.mp3",
+   "at": "w:He-0.08",
+   "gain": 0.35
+  },
+  {
+   "file": "/home/user/MA/social/vid/lib/sfx/rimshot.mp3",
+   "at": "w:says..end",
+   "gain": 0.35
+  }
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "at": 0,
+   "kind": "ltx",
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/06-skyline.png",
+   "prompt": "Friday night in a Manhattan bank office, young analyst Jake in a white shirt and loose tie at his desk, Empire State Building lit up in the window, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "slow push in toward Jake, city lights twinkle, Jake glances up hopefully"
+  },
+  {
+   "id": "s02",
+   "at": "w:The",
+   "kind": "ltx",
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/06-skyline.png",
+   "init_crop": [
+    0.15,
+    0.3,
+    0.85,
+    1.0
+   ],
+   "prompt": "young analyst Jake at his office desk at night, white shirt and loose tie, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake breaks into a hopeful smile and closes his laptop, ready to leave"
+  },
+  {
+   "id": "s03",
+   "at": "w:His",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, a group of young friends in their twenties laughing and clinking glasses at a cozy rooftop bar at night, string lights, Manhattan skyline behind, warm light, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+   "motion": "the friends laugh and clink their glasses, string lights sway gently",
+   "end": "same"
+  },
+  {
+   "id": "s04",
+   "at": "w:Then...",
+   "kind": "ltx",
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/06-skyline.png",
+   "init_crop": [
+    0.22,
+    0.3,
+    0.78,
+    0.86
+   ],
+   "prompt": "close-up of young analyst Jake at his office desk at night, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "a large dark shadow slowly falls across Jake from behind the camera and stays, his face freezes in dread",
+   "end": "/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s04/end-shadow.png"
+  },
+  {
+   "id": "s05",
+   "at": "w:The#3",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, low angle of a smiling silver-haired managing director in a dark suit holding up one thin folder in a dim office at night, friendly but ominous, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+   "motion": "the managing director smiles wider and leans toward the camera holding up the folder"
+  },
+  {
+   "id": "s06",
+   "at": "w:On",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, young friends laughing at a sunny Saturday brunch table at a New York cafe, pancakes and orange juice, bright morning light, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+   "motion": "the friends laugh and toast with their glasses in the sunshine"
+  },
+  {
+   "id": "s07",
+   "at": "w:He",
+   "kind": "ltx",
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/05-salad.png",
+   "prompt": "young analyst Jake eating a sad salad alone at his office desk on a Saturday, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake chews slowly and stares blankly at his screen, completely still otherwise"
+  },
+  {
+   "id": "s08",
+   "at": "w:On#2",
+   "kind": "ltx",
+   "jake": false,
+   "direct": "/home/user/MA/social/vid/lib/jake/window-friends-weekend.jpg",
+   "prompt": "Jake behind a window of a brick building looking out at people playing in a sunny park, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake presses his hands against the window glass while people play in the sunny park below"
+  },
+  {
+   "id": "s09",
+   "at": "w:Monday",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, a friendly young woman coworker in business clothes holding a coffee mug leaning over a cubicle wall on a Monday morning in a bright Manhattan bank office, smiling and asking a question, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+   "motion": "the coworker smiles, tilts her head and asks a friendly question"
+  },
+  {
+   "id": "s10",
+   "at": "w:Relaxing",
+   "kind": "ltx",
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/05-salad.png",
+   "init_crop": [
+    0.25,
+    0.02,
+    0.9,
+    0.67
+   ],
+   "prompt": "close-up of young analyst Jake at his office desk on a bright Monday morning, white shirt, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake turns toward the camera with a huge forced smile while one eye twitches nervously",
+   "note": "squint/wink frames score low on face id (0.79-0.81) while being the same Jake by eye"
+  }
+ ]
+}

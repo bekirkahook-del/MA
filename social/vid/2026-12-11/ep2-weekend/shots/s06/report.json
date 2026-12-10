@@ -1,0 +1,81 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 1.0,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a group of four young people sitting at a table in a restaurant. They are all smiling and appear to be enjoying their meal. On the table, there ",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 1.0,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.2,
+   "jake_face": {},
+   "caption": "The image shows a group of four young people sitting at a table in a restaurant. They are all smiling and appear to be enjoying their meal. The table is covered",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c0.png",
+   "aes": 6.445,
+   "clip": 0.392,
+   "text": 0.08,
+   "jake": 0.746,
+   "dupes": 0,
+   "score": 10.585
+  },
+  {
+   "file": "c1.png",
+   "aes": 5.991,
+   "clip": 0.396,
+   "text": 0.01,
+   "jake": 0.737,
+   "dupes": 0,
+   "score": 10.335
+  }
+ ],
+ "still_pick": {
+  "file": "c0.png",
+  "aes": 6.445,
+  "clip": 0.392,
+  "text": 0.08,
+  "jake": 0.746,
+  "dupes": 0,
+  "score": 10.585
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/take-7.raw.mp4",
+   "aes": 6.213,
+   "clip": 0.395,
+   "text": 0.05,
+   "jake": 0.709,
+   "dupes": 0,
+   "warp": 0.19,
+   "drift": 9.4,
+   "blob": 0.0,
+   "score": 9.69,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/take-7.raw.mp4",
+  "aes": 6.213,
+  "clip": 0.395,
+  "text": 0.05,
+  "jake": 0.709,
+  "dupes": 0,
+  "warp": 0.19,
+  "drift": 9.4,
+  "blob": 0.0,
+  "score": 9.69,
+  "pass": true
+ }
+}

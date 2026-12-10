@@ -1,0 +1,52 @@
+{
+ "out": "/home/user/MA/social/vid/2026-12-08/nyc/out/nyc-v3.mp4",
+ "total": 11.587,
+ "fps": 24,
+ "shots": [
+  {
+   "src": "../../lib/jake-nyc/ltx/01-alarm-pol.mp4",
+   "t0": 0.0,
+   "t1": 1.957
+  },
+  {
+   "src": "../../lib/jake-nyc/ltx/02-subway-pol.mp4",
+   "t0": 1.957,
+   "t1": 3.261
+  },
+  {
+   "src": "../../lib/jake-nyc/ltx/03-avenue-pol.mp4",
+   "t0": 3.261,
+   "t1": 4.565
+  },
+  {
+   "src": "../../lib/jake-nyc/ltx/04-paperdrop-pol.mp4",
+   "t0": 4.565,
+   "t1": 5.87
+  },
+  {
+   "src": "../../lib/jake-nyc/ltx/05-salad-pol.mp4",
+   "t0": 5.87,
+   "t1": 7.174
+  },
+  {
+   "src": "../../lib/jake-nyc/ltx/06-skyline-pol.mp4",
+   "t0": 7.174,
+   "t1": 8.478
+  },
+  {
+   "src": "../../lib/jake-nyc/ltx/07-asleep-pol.mp4",
+   "t0": 8.478,
+   "t1": 9.783
+  },
+  {
+   "src": "../../lib/jake-nyc/ltx/08-rooftop-pol.mp4",
+   "t0": 9.783,
+   "t1": 11.087
+  },
+  {
+   "src": "../../lib/jake-nyc/ltx/01-alarm-pol.mp4",
+   "t0": 11.087,
+   "t1": 11.587
+  }
+ ]
+}

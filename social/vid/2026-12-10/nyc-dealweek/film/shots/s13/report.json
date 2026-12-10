@@ -1,0 +1,72 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 0.7,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a close-up of a printer in a room with a stack of papers in the background. The printer is black and appears to be in the process of printing or",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 0.8,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a close-up of a printer in a room with a blue light shining on it. The printer is in the foreground, with a white sheet of paper in front of it.",
+   "pass": true
+  },
+  {
+   "cand": "c2.png",
+   "strength": 0.9,
+   "seed": 3,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a close-up of a blue Xerox printer in a room with stacks of papers in the background. The printer is in the center of the image and is facing to",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c0.png",
+   "aes": 5.235,
+   "clip": 0.218,
+   "text": 0.06,
+   "jake": 0.0,
+   "dupes": 0,
+   "score": 2.871
+  },
+  {
+   "file": "c1.png",
+   "aes": 5.345,
+   "clip": 0.248,
+   "text": 0.09,
+   "jake": 0.0,
+   "dupes": 0,
+   "score": 3.251
+  },
+  {
+   "file": "c2.png",
+   "aes": 5.166,
+   "clip": 0.206,
+   "text": 0.12,
+   "jake": 0.0,
+   "dupes": 0,
+   "score": 2.478
+  }
+ ],
+ "still_pick": {
+  "file": "c1.png",
+  "aes": 5.345,
+  "clip": 0.248,
+  "text": 0.09,
+  "jake": 0.0,
+  "dupes": 0,
+  "score": 3.251
+ }
+}

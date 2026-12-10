@@ -1,0 +1,224 @@
+{
+ "title": "Ep 5: mergers in the wild (nature doc)",
+ "out": "out/ep5-mna-wild.mp4",
+ "voice": {
+  "file": "vo106.mp3",
+  "words": "words106.json",
+  "tighten": {
+   "max_gap": 0.45,
+   "keep": 0.3
+  }
+ },
+ "music": {
+  "file": "/home/user/MA/social/vid/2026-12-08/nyc/music.mp3",
+  "gain": 0.22
+ },
+ "whoosh": "/home/user/MA/social/vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.12,
+ "tail": 0.6,
+ "hook": [
+  "Why do buyers pay",
+  "a premium in M&A?"
+ ],
+ "doc": {
+  "at": "w:acquisition.-0.6",
+  "to": "w:The#2-0.3",
+  "name": "EP. 5: MERGERS IN THE WILD",
+  "latin": "Acquisitio corporata",
+  "place": "Native habitat: Wall Street"
+ },
+ "captions": {
+  "replace": {},
+  "highlight": [
+   "wild,",
+   "swallowing",
+   "acquisition.",
+   "premium.",
+   "Synergies.",
+   "together.",
+   "diligence.",
+   "slides."
+  ]
+ },
+ "sfx": [
+  {
+   "file": "/home/user/MA/social/vid/lib/sfx/rimshot.mp3",
+   "at": "w:slides..end",
+   "gain": 0.35
+  },
+  {
+   "file": "/home/user/MA/social/vid/lib/sfx/ooh.mp3",
+   "at": "w:premium.",
+   "gain": 0.25
+  }
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "at": 0,
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, a lush jungle where the trees are glass skyscrapers, golden sunrise, birds flying between towers, wide establishing shot",
+   "motion": "slow aerial push through the skyscraper jungle, birds glide between the towers",
+   "end": ""
+  },
+  {
+   "id": "s02",
+   "at": "w:big",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, underwater, a huge friendly whale in a business suit and tie opening its mouth wide toward a tiny surprised fish in a little tie, bubbles, sunbeams through water",
+   "motion": "the huge whale slowly opens its mouth wider and glides toward the tiny fish, bubbles rise",
+   "end": ""
+  },
+  {
+   "id": "s03",
+   "at": "w:This",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, a big lion CEO in a suit shaking hands with a small meerkat CEO across a boardroom table, city view behind",
+   "motion": "the lion and the meerkat shake hands firmly and smile",
+   "end": "same"
+  },
+  {
+   "id": "s04",
+   "at": "w:The#2",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, a big lion in a suit sliding a giant overstuffed money bag across a table to a small meerkat whose eyes go wide, boardroom",
+   "motion": "the lion slides the giant money bag across the table toward the camera",
+   "end": ""
+  },
+  {
+   "id": "s05",
+   "at": "w:a-0.1",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, close-up of a small meerkat in a tie with huge sparkling eyes staring at a giant money bag, boardroom",
+   "motion": "the meerkat's eyes grow huge and sparkle, his jaw drops",
+   "end": ""
+  },
+  {
+   "id": "s06",
+   "at": "w:Why",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, a puzzled hippo accountant in round glasses scratching his head over a giant calculator, boardroom",
+   "motion": "the hippo scratches his head and squints at the calculator in confusion",
+   "end": "same"
+  },
+  {
+   "id": "s07",
+   "at": "w:Synergies.",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, a lion and a meerkat in suits pushing two glowing puzzle pieces together into one bigger shining piece, office background",
+   "motion": "the two animals push the puzzle pieces together and they click into one glowing piece",
+   "end": ""
+  },
+  {
+   "id": "s08",
+   "at": "w:But",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, a conference room buried under towering stacks of blank documents and binders at night, one desk lamp, a magnifying glass on top",
+   "motion": "slow push in on the towering stacks of documents, a loose page drifts down",
+   "end": "same"
+  },
+  {
+   "id": "s09",
+   "at": "w:Lawyers.",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, three serious owls in suits and glasses sitting in a row behind a long table, holding pens, boardroom",
+   "motion": "the three owls turn their heads in unison and blink",
+   "end": "same"
+  },
+  {
+   "id": "s10",
+   "at": "w:Bankers.",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, three sharp wolves in pinstripe suits walking confidently down a marble bank hallway",
+   "motion": "the wolves stride toward the camera in slow motion, coats flowing",
+   "end": ""
+  },
+  {
+   "id": "s11",
+   "at": "w:Spreadsheets.",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, a wall of glowing computer monitors showing colorful abstract grids and bar charts with no readable text, dark office at night, blue glow",
+   "motion": "the charts on the monitors flicker and update, slow push in",
+   "end": "same"
+  },
+  {
+   "id": "s12",
+   "at": "w:And",
+   "kind": "ltx",
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/06-skyline.png",
+   "prompt": "young analyst Jake at his office desk late at night, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "slow push in toward Jake at his desk, the city glows behind him"
+  },
+  {
+   "id": "s13",
+   "at": "w:formatting",
+   "kind": "ltx",
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/06-skyline.png",
+   "init_crop": [
+    0.22,
+    0.3,
+    0.78,
+    0.86
+   ],
+   "prompt": "young analyst Jake at his office desk late at night, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "close on Jake as he nudges a slide element one pixel to the left with a dead stare"
+  }
+ ]
+}

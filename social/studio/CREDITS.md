@@ -1,3 +1,15 @@
+# ZERO-CREDIT RULE (Bekir, Dec 8, 2026: "use no money or outside credits build out the code urself")
+**Supersedes every tier/budget line below.** No ElevenLabs, HeyGen, Veo, Higgsfield, vidIQ or any other paid generation.
+Every new video is made by our own code on our own CPU: stills (local open-weight image model), animation (`ltx_i2v.py`,
+`animate.py`), finishing (`polish.py`), music (reuse what we already own, or local generation), judging (`vjudge.py`).
+Already-paid assets (Jake stills, HeyGen hook, music beds) may be reused; nothing new is bought.
+**Exception (Bekir, Dec 10: "no use eleven labs for voice"): voiceovers ARE made with ElevenLabs TTS, 1 take.**
+**Minimize it (Bekir, Dec 10: "minimize credits on eleven labs"):** cost is ~1 credit per character on EVERY
+model in our flow (measured Dec 10: multilingual v2 383/348, flash v2.5 291/347 for 291/347 chars; flash is NOT cheaper
+here). So the levers are: script <= ~300 characters (20-25 s), `generations_count: 1`, `estimate_only` first, never
+regenerate to fix timing (tighten pauses locally with vstudio), reuse lines instead of re-voicing.
+(it's a subscription, not per-use credits).
+
 # ElevenLabs credit plan (Dec 7 – Dec 30, 2026)
 
 Start: **108,746 credits left** (Creator plan, 242,266/month, resets Dec 30). Target: 2 videos a day = ~46 videos.

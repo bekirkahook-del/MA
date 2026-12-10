@@ -1,0 +1,109 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 0.8,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.33,
+   "jake_face": {
+    "faces": 1,
+    "jake_id_before": 0.822,
+    "dupes": [],
+    "jake_id_after": 0.841
+   },
+   "caption": "The image shows a young man in a blue suit walking on a busy city street. He is holding a coffee cup in his hand and appears to be walking with a smile on his f",
+   "pass": false
+  },
+  {
+   "cand": "c1.png",
+   "strength": 0.85,
+   "seed": 2,
+   "text": [
+    "MCMES"
+   ],
+   "real_ratio": 1.0,
+   "jake_face": {
+    "faces": 1,
+    "jake_id_before": 0.846,
+    "dupes": [],
+    "jake_id_after": null
+   },
+   "caption": "The image is a 3D rendering of a cartoon character sitting on a set of stairs in a city. The character is a young boy with dark hair and a big smile on his face",
+   "pass": false
+  },
+  {
+   "cand": "c2.png",
+   "strength": 0.9,
+   "seed": 3,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {
+    "faces": 1,
+    "jake_id_before": 0.822,
+    "dupes": [],
+    "jake_id_after": 0.838
+   },
+   "caption": "The image shows a cartoon character of a young man in a suit and tie walking up a set of stairs. He is holding a coffee cup in his hand and appears to be in a h",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c2.png",
+   "aes": 6.436,
+   "clip": 0.356,
+   "text": 0.01,
+   "jake": 0.838,
+   "dupes": 0,
+   "score": 10.906
+  }
+ ],
+ "still_pick": {
+  "file": "c2.png",
+  "aes": 6.436,
+  "clip": 0.356,
+  "text": 0.01,
+  "jake": 0.838,
+  "dupes": 0,
+  "score": 10.906
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s04/take-7.raw.mp4",
+   "aes": 5.734,
+   "clip": 0.347,
+   "text": 0.02,
+   "jake": 0.635,
+   "dupes": 0,
+   "warp": 1.94,
+   "drift": 17.4,
+   "score": 6.556,
+   "pass": false
+  },
+  {
+   "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s04/take-21.raw.mp4",
+   "aes": 6.205,
+   "clip": 0.379,
+   "text": 0.01,
+   "jake": 0.774,
+   "dupes": 0,
+   "warp": 2.81,
+   "drift": 6.5,
+   "score": 9.649,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s04/take-21.raw.mp4",
+  "aes": 6.205,
+  "clip": 0.379,
+  "text": 0.01,
+  "jake": 0.774,
+  "dupes": 0,
+  "warp": 2.81,
+  "drift": 6.5,
+  "score": 9.649,
+  "pass": true
+ }
+}

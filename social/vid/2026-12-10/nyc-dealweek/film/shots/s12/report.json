@@ -1,0 +1,125 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 0.85,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {
+    "faces": 1,
+    "jake_id_before": 0.757,
+    "dupes": [],
+    "jake_id_after": 0.81
+   },
+   "caption": "The image is a 3D rendering of a young boy standing in an office. He is wearing a white shirt, blue jeans, and a brown tie. He has brown hair and is looking up ",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 0.9,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {
+    "faces": 1,
+    "jake_id_before": 0.776,
+    "dupes": [],
+    "jake_id_after": 0.763
+   },
+   "caption": "The image is a 3D rendering of a young boy standing in an office. He is wearing a light grey collared shirt and dark jeans. He has short, spiky black hair and i",
+   "pass": true
+  },
+  {
+   "cand": "c2.png",
+   "strength": 0.95,
+   "seed": 3,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {
+    "faces": 1,
+    "jake_id_before": 0.811,
+    "dupes": [],
+    "jake_id_after": 0.803
+   },
+   "caption": "The image is a 3D rendering of a cartoon character standing in an office. The character is a young boy with brown hair and a big smile on his face. He is wearin",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c0.png",
+   "aes": 6.667,
+   "clip": 0.304,
+   "text": 0.01,
+   "jake": 0.81,
+   "dupes": 0,
+   "score": 10.345
+  },
+  {
+   "file": "c1.png",
+   "aes": 6.638,
+   "clip": 0.302,
+   "text": 0.0,
+   "jake": 0.763,
+   "dupes": 0,
+   "score": 10.04
+  },
+  {
+   "file": "c2.png",
+   "aes": 6.717,
+   "clip": 0.298,
+   "text": 0.01,
+   "jake": 0.803,
+   "dupes": 0,
+   "score": 10.281
+  }
+ ],
+ "still_pick": {
+  "file": "c0.png",
+  "aes": 6.667,
+  "clip": 0.304,
+  "text": 0.01,
+  "jake": 0.81,
+  "dupes": 0,
+  "score": 10.345
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/take-7.raw.mp4",
+   "aes": 6.238,
+   "clip": 0.306,
+   "text": 0.04,
+   "jake": 0.741,
+   "dupes": 0,
+   "warp": 2.48,
+   "drift": 35.7,
+   "score": 4.237,
+   "pass": true
+  },
+  {
+   "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/take-21.mp4",
+   "aes": 6.141,
+   "clip": 0.304,
+   "text": 0.02,
+   "jake": 0.766,
+   "dupes": 0,
+   "warp": 1.96,
+   "drift": 13.4,
+   "score": 7.827,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/take-21.mp4",
+  "aes": 6.141,
+  "clip": 0.304,
+  "text": 0.02,
+  "jake": 0.766,
+  "dupes": 0,
+  "warp": 1.96,
+  "drift": 13.4,
+  "score": 7.827,
+  "pass": true
+ }
+}

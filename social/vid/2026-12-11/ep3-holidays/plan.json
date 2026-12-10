@@ -1,0 +1,175 @@
+{
+ "title": "Ep 3: the holiday return (nature doc)",
+ "out": "out/ep3-holidays.mp4",
+ "voice": {
+  "file": "vo106.mp3",
+  "words": "words106.json",
+  "tighten": {
+   "max_gap": 0.45,
+   "keep": 0.3
+  }
+ },
+ "music": {
+  "file": "/home/user/MA/social/vid/2026-12-08/nyc/music.mp3",
+  "gain": 0.22
+ },
+ "whoosh": "/home/user/MA/social/vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.12,
+ "tail": 0.6,
+ "hook": [
+  "Why do analysts dread",
+  "1 Christmas question?"
+ ],
+ "doc": {
+  "at": "w:first-year-0.25",
+  "to": "w:The#2-0.3",
+  "name": "EP. 3: THE HOLIDAY RETURN",
+  "latin": "Analysta exhaustus",
+  "place": "Seasonal habitat: the family dinner table"
+ },
+ "captions": {
+  "replace": {},
+  "highlight": [
+   "December.",
+   "nest.",
+   "actually",
+   "detail.",
+   "printer.",
+   "banker.",
+   "him."
+  ]
+ },
+ "sfx": [
+  {
+   "file": "/home/user/MA/social/vid/lib/sfx/scratch.mp3",
+   "at": "w:In-0.08",
+   "gain": 0.35
+  },
+  {
+   "file": "/home/user/MA/social/vid/lib/sfx/rimshot.mp3",
+   "at": "w:printer..end",
+   "gain": 0.35
+  },
+  {
+   "file": "/home/user/MA/social/vid/lib/sfx/buzz.mp3",
+   "at": "w:vibrates.",
+   "gain": 0.4
+  }
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "at": 0,
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, a cozy suburban family house at dusk in December, snow on the roof, warm glowing windows, holiday lights and a wreath on the door, snow falling, no people, no text",
+   "motion": "snow falls gently, the holiday lights twinkle, slow push in toward the house"
+  },
+  {
+   "id": "s02",
+   "at": "w:The",
+   "kind": "ltx",
+   "jake": true,
+   "init": "/home/user/MA/social/vid/lib/jake-nyc/03-avenue.png",
+   "strengths": [
+    0.45,
+    0.5,
+    0.55
+   ],
+   "prompt": "young analyst Jake in a navy suit holding a coffee walking down a snowy New York street on a December evening, snow falling, holiday lights, warm shop windows, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake walks toward the camera through falling snow, smiling"
+  },
+  {
+   "id": "s03",
+   "at": "w:The#2",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, a big family gathered around a holiday dinner table with a roast turkey, grandmother, uncle, mom and dad looking expectantly toward the camera, warm dining room with Christmas lights, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+   "motion": "the whole family slowly turns their heads to look at the camera expectantly",
+   "end": "same"
+  },
+  {
+   "id": "s04",
+   "at": "w:so...",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, close-up of a sweet grandmother with glasses at a holiday dinner table leaning in with a curious squint, Christmas lights behind her, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+   "motion": "the grandmother leans in slowly with a curious squint",
+   "end": "same"
+  },
+  {
+   "id": "s05",
+   "at": "w:He",
+   "kind": "ltx",
+   "jake": true,
+   "init": "/home/user/MA/social/vid/lib/jake-amber/energy-drink-dinner.png",
+   "strengths": [
+    0.4,
+    0.5,
+    0.55
+   ],
+   "prompt": "young Jake in a navy hoodie with a napkin tucked in his collar at a festive holiday family dinner table, plate of roast turkey and mashed potatoes, Christmas lights behind him, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake talks excitedly and gestures with his fork as he explains"
+  },
+  {
+   "id": "s06",
+   "at": "w:In",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, family members at a holiday dinner table with glazed bored eyes, an uncle asleep in his chair, warm dining room, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+   "motion": "the uncle's head slowly droops as he dozes, the others blink with glazed eyes",
+   "end": "same"
+  },
+  {
+   "id": "s07",
+   "at": "w:Grandmother",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, a sweet grandmother with glasses at a holiday dinner table nodding and holding up a small old home printer hopefully, warm dining room with Christmas lights, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+   "motion": "the grandmother nods slowly, then lifts the little printer with a hopeful smile",
+   "end": ""
+  },
+  {
+   "id": "s08",
+   "at": "w:Suddenly,",
+   "kind": "ltx",
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake/panic-closeup-phone.jpg",
+   "prompt": "close-up of young Jake staring at his glowing phone in panic, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake stares at his buzzing phone in panic, eyes wide, the phone light flickers on his face"
+  },
+  {
+   "id": "s09",
+   "at": "w:The#5",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, a happy family laughing and eating at a holiday dinner table with one empty chair and an untouched plate in the foreground, warm dining room with Christmas lights, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+   "motion": "the family keeps laughing and eating around the empty chair, slow push in on the empty chair",
+   "end": "same"
+  }
+ ]
+}

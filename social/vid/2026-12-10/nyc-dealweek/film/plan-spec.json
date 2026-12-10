@@ -1,0 +1,99 @@
+{
+ "title": "NYC deal week (nature doc)",
+ "out": "out/dealweek-film.mp4",
+ "fps": 24,
+ "grade": "film",
+ "voice": {
+  "file": "vo106.mp3",
+  "words": "words106.json",
+  "tighten": {
+   "max_gap": 0.45,
+   "keep": 0.3
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../2026-12-08/nyc/music.mp3",
+  "gain": 0.22
+ },
+ "whoosh": "../../../lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.12,
+ "shots": [
+  {
+   "type": "color",
+   "at": 0,
+   "color": "#203040"
+  },
+  {
+   "type": "color",
+   "at": "w:we",
+   "color": "#203040"
+  },
+  {
+   "type": "color",
+   "at": "w:first-year-0.25",
+   "color": "#203040"
+  },
+  {
+   "type": "color",
+   "at": "w:dawn,-0.3",
+   "color": "#203040"
+  },
+  {
+   "type": "color",
+   "at": "w:Confident.-0.1",
+   "color": "#203040"
+  },
+  {
+   "type": "color",
+   "at": "w:noon,-0.3",
+   "color": "#203040"
+  },
+  {
+   "type": "color",
+   "at": "w:approaches-0.05",
+   "color": "#203040"
+  },
+  {
+   "type": "color",
+   "at": "w:It-0.05",
+   "color": "#203040"
+  },
+  {
+   "type": "color",
+   "at": "w:Dinner-0.05",
+   "color": "#203040"
+  },
+  {
+   "type": "color",
+   "at": "w:eleven,-0.3",
+   "color": "#203040"
+  },
+  {
+   "type": "color",
+   "at": "w:He#2-0.05",
+   "color": "#203040"
+  },
+  {
+   "type": "color",
+   "at": "w:two-0.3",
+   "color": "#203040"
+  },
+  {
+   "type": "color",
+   "at": "w:printing-0.05",
+   "color": "#203040"
+  },
+  {
+   "type": "color",
+   "at": "w:four,-0.3",
+   "color": "#203040"
+  },
+  {
+   "type": "color",
+   "at": "w:for-0.05",
+   "color": "#203040"
+  }
+ ],
+ "cards": []
+}

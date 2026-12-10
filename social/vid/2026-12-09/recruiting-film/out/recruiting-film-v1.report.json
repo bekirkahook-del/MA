@@ -1,0 +1,42 @@
+{
+ "out": "/home/user/MA/social/vid/2026-12-09/recruiting-film/out/recruiting-film-v1.mp4",
+ "total": 8.978,
+ "fps": 24,
+ "shots": [
+  {
+   "src": "ltx/01-emails-pol.mp4",
+   "t0": 0.0,
+   "t1": 1.957
+  },
+  {
+   "src": "ltx/02-coffeechat-pol.mp4",
+   "t0": 1.957,
+   "t1": 3.261
+  },
+  {
+   "src": "ltx/03-library-pol.mp4",
+   "t0": 3.261,
+   "t1": 4.565
+  },
+  {
+   "src": "ltx/04-elevator-pol.mp4",
+   "t0": 4.565,
+   "t1": 5.87
+  },
+  {
+   "src": "ltx/05-offer-pol.mp4",
+   "t0": 5.87,
+   "t1": 7.174
+  },
+  {
+   "src": "ltx/06-celebrate-pol.mp4",
+   "t0": 7.174,
+   "t1": 8.478
+  },
+  {
+   "src": "ltx/01-emails-pol.mp4",
+   "t0": 8.478,
+   "t1": 8.978
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 1.0,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image is a 3D rendering of a cartoon character with a big smile on his face. He is wearing a black suit and glasses, and is holding a blank card in his righ",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 1.0,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image is a 3D rendering of a cartoon character with grey hair and a big smile on his face. He is wearing a dark suit and tie and is holding a blank white pa",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c0.png",
+   "aes": 6.472,
+   "clip": 0.34,
+   "text": 0.01,
+   "jake": 0.605,
+   "dupes": 0,
+   "score": 9.352
+  },
+  {
+   "file": "c1.png",
+   "aes": 6.597,
+   "clip": 0.351,
+   "text": 0.04,
+   "jake": 0.638,
+   "dupes": 0,
+   "score": 9.717
+  }
+ ],
+ "still_pick": {
+  "file": "c1.png",
+  "aes": 6.597,
+  "clip": 0.351,
+  "text": 0.04,
+  "jake": 0.638,
+  "dupes": 0,
+  "score": 9.717
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s05/take-7.raw.mp4",
+   "aes": 6.326,
+   "clip": 0.348,
+   "text": 0.18,
+   "jake": 0.654,
+   "dupes": 0,
+   "warp": 0.54,
+   "drift": 1.7,
+   "blob": 0.0,
+   "score": 8.924,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s05/take-7.raw.mp4",
+  "aes": 6.326,
+  "clip": 0.348,
+  "text": 0.18,
+  "jake": 0.654,
+  "dupes": 0,
+  "warp": 0.54,
+  "drift": 1.7,
+  "blob": 0.0,
+  "score": 8.924,
+  "pass": true
+ }
+}

@@ -5,6 +5,7 @@ whatever zone is busy, so text never sits on text.
 """
 import math, os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import numpy as np
 
 W, H = 1080, 1920
 _D = '/usr/share/fonts/opentype/inter/'
@@ -230,7 +231,34 @@ def card_cta(age, url='mnaprep.com', l1='Prep before it counts.', l3='free to st
     return scale_about(img, pop(age, 0.2), (W / 2, 1210))
 
 
-CARDS = {'hook': card_hook, 'title': card_title, 'rank': card_rank, 'text': card_text,
+def card_doc(age, name, latin='', place='', zone='lower', **_):
+    """Nature-documentary species caption (lower left): bold name, italic-style latin line, thin rule; fades in."""
+    img = Image.new('RGBA', (W, H))
+    d = ImageDraw.Draw(img)
+    a = int(255 * min(1.0, age / 0.35))
+    x, y = 70, {'lower': 1180, 'low': 1390}.get(zone, 300)
+    # soft dark scrim under the text (Dec 10: on a busy subway close-up the bare text sat on Jake's mouth/suit)
+    g = np.zeros((H, W), np.float32); y0, y1 = max(0, y - 120), min(H, y + 300)
+    ramp = np.clip(np.minimum(np.arange(y0, y1) - y0, y1 - np.arange(y0, y1)) / 110.0, 0, 1)
+    g[y0:y1, :] = (ramp * 0.55 * a)[:, None]
+    img.putalpha(Image.fromarray(g.astype(np.uint8)))
+    d = ImageDraw.Draw(img)
+    sh = (0, 0, 0, int(a * 0.75))
+    fn = fit(d, name, FONT, 64, W - 2 * x)          # Dec 10: "EP. 2: THE WEEKEND MIGRATION" ran off the right edge
+    for dx, dy in ((3, 3), (2, 2)):
+        d.text((x + dx, y + dy), name, font=fn, fill=sh)
+    d.text((x, y), name, font=fn, fill=(255, 255, 255, a))
+    w = d.textlength(name, font=fn)
+    d.rectangle((x, y + 86, x + min(w, 760) * min(1.0, age / 0.5), y + 90), fill=(255, 212, 0, a))
+    if latin:
+        d.text((x + 2, y + 104), latin, font=font(FONT_B, 42), fill=(0, 0, 0, int(a * 0.7)))
+        d.text((x, y + 102), latin, font=font(FONT_B, 42), fill=(235, 235, 235, a))
+    if place:
+        d.text((x, y + 160), place, font=font(FONT_B, 32), fill=(200, 205, 220, a))
+    return img
+
+
+CARDS = {'hook': card_hook, 'doc': card_doc, 'title': card_title, 'rank': card_rank, 'text': card_text,
          'suspense': card_suspense, 'cta': card_cta}
-ZONE_DEFAULT = {'hook': 'lower', 'title': 'center', 'rank': 'lower', 'text': 'lower', 'suspense': 'lower',
+ZONE_DEFAULT = {'hook': 'lower', 'doc': 'lower', 'title': 'center', 'rank': 'lower', 'text': 'lower', 'suspense': 'lower',
                 'cta': 'lower'}

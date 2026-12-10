@@ -7,6 +7,8 @@ is the running log of what got better with each video. Read both before every bu
 ## 0. Rules that came from Bekir's feedback (never break)
 | Rule | Why (his words) |
 |---|---|
+| **Zero credits: every new asset from our own code** (stills.py, ltx_i2v.py, animate.py, polish.py, montage.py; reuse owned music/HeyGen hook) | "use no money or outside credits build out the code urself" (Dec 8) |
+| Our free animation over paid Veo | "i like ours use ours" (Dec 8) |
 | Jake never sits facing camera, silent, while his voice plays | "His mouth movement is gone after the first clip" |
 | No 2D puppet mouth (warping a still to fake speech) | "Puppet still horrible" |
 | Head motion calm: about HeyGen's level (~2.6 px/frame on the desk shot) | "u move the head around too much" |
@@ -77,3 +79,63 @@ After each video, before the next one:
 Next ideas, best first: (a) more HeyGen Jake footage -> richer viseme + motion bank; (b) LatentSync seams (overlap chunks
 by 8 frames + crossfade); (c) per-shot SyncNet gate: re-render a shot with another seed if LSE-C < 5.5;
 (d) Colab/Kaggle GPU notebook to fine-tune LatentSync on Jake (needs Bekir to press Run).
+
+## 6. Animation without lip-sync (built Dec 8: "figure out animation", "beat any other video producer")
+Same method as the mouth: take the paid tool as the benchmark, build free, judge both with standard metrics.
+
+| Tool | What | Cost |
+|---|---|---|
+| `studio/ltx_i2v.py` | Free generative image-to-video: LTX-Video 2B 0.9.8 distilled (open weights), 8 steps at 512x896, then the official latent x2 upscaler + 4 refine steps -> 1024x1792, 49 frames @24. Real action (sips coffee, crowd moves). T5 encodes alone then is freed (fits 15 GB). | 0 cr, ~10 min CPU per 2 s clip |
+| `studio/polish.py` | Any clip -> Real-ESRGAN animevideov3 x4 (own 30-line net + official weights), area-down to 1080x1920, optional 30 fps interpolation, optional detail transfer from the source still (`--ref`). | 0 cr, ~10-15 min per 49 frames at 1024 input |
+| `studio/animate.py` | Rig mode (no generative model): every face alive via LivePortrait + HeyGen motion bank, Depth-Anything 3D camera (push/pan/walk/rumble), breathing, light flicker/twinkle/steam/Zs. Use when a shot only needs life, not action. | 0 cr, ~2 min per face (cached) |
+| `studio/vjudge.py` | Judge: pyiqa MUSIQ + TOPIQ-NR (look), optical-flow own-motion + alive% (action), warp error (flicker/morphing). | free |
+| `studio/vstudio/montage.py` | Voice-less reels: beat-cut clips, typed caption top, music, loop back to shot 1. | free |
+
+Scoreboard (subway shot, Dec 8, all judged at 1080x1920):
+| Clip | MUSIQ | TOPIQ | own motion | alive% | warp err (lower better) | credits |
+|---|---|---|---|---|---|---|
+| Veo 3.1 Lite raw (what a paid producer hands you) | 72.4 | 0.465 | 1.23 | 64 | 2.17 | 727 |
+| Veo 3.1 Lite + our polish @24 | 75.8 | 0.571 | 1.25 | 65 | 2.32 | 727 |
+| Our rig (animate.py, faces + depth camera) | 73.0 | 0.476 | 0.46 | 44 | 1.81 | 0 |
+| **Ours: LTX free + refine + polish @24** | **75.4** | **0.571** | **1.29** | **72** | **1.90** | **0** |
+Rules learned: 24 fps end to end for these reels (30-fps interpolation cost -1.5 MUSIQ); no grain/vignette (grain -6 MUSIQ);
+SR must run on the full 1024 frames (pre-shrinking to 540 lost 0.09 TOPIQ); LivePortrait faces are soft (-0.06 TOPIQ), so the rig
+is for life, LTX for action.
+
+Zero-credit pipeline (Dec 8): `stills.py` (scene stills, Jake via IP-Adapter) -> `ltx_i2v.py` -> `polish.py --fps 24` -> `montage.py`.
+Example: `social/vid/2026-12-09/recruiting/run.sh`. Weights: ~/.cache/sdxl (SDXL base, LCM-LoRA, IP-Adapter plus + plus-face, ViT-H),
+~/.cache/ltx (LTX 2B 0.9.8 distilled + T5 bf16). Disk is tight (~70 GB allowance): clean scratch renders after each video.
+Still missing for zero-credit TALKING videos: a local voice (next build: Kokoro-82M, Apache-2.0).
+
+## 7. Film-quality zero-credit pipeline (Dec 9-10, after "god awful" / "not on extra effort")
+1. Story first: the video must be about a guy in NYC doing finance (Bekir). Write 7 beats, each one action.
+2. Stills: `flux_stills.py --init <owned paid NYC still> --strength 0.6-0.95` (FLUX.1-schnell, Apache-2.0). Keeps the paid look.
+3. `bestof.sh <dir> <shots.tsv>`: 3 stills per shot (different strengths/seeds) -> `jake_face.py` (only Jake's face is
+   redrawn, light matched) -> `shotscore.py` picks the best; 2 LTX takes per shot -> picks the best; polish.
+4. Look at every winner anyway (scores miss gibberish signs; tesseract OCR was tried and cannot read FLUX's fake letters).
+5. `montage.py` (24 fps, film grade on), music we own, caption passes copygate.
+Never: daytime-for-night, Jake's face on other people, glasses on Jake, fake readable signage, off-topic stories.
+
+## 8. director.py (Dec 10: "no flaws, pixar style, voiceover")
+- One command per project: `python3 social/studio/director.py <proj>/shots.json [--only s05]`. Writes shots/<id>/{still,take,final,report,sheet}.
+- Owned still that already fits the beat? Use `"direct": <path>` (+ `"init_crop": [x0,y0,x1,y1]` for a close-up). Beats a FLUX redraw.
+- Jake waist-up beats full body (his trousers turned into jeans on every full-body walk take).
+- Gates: no text, <=30% photoreal faces, Jake id >= 0.78 still / 0.74 take, warp <= 4.0, blob <= 0.07. Fail -> next seed -> rig.
+- Still look at every sheet.jpg. The gates miss things (s13 giant paper sheet passed warp; the blob gate was built from it).
+- One heavy process at a time (15 GB box). Never `pkill -f` a pattern that is also in the waiter's own command line.
+- Restart the director between shots after editing it (a running director keeps the old code).
+- LTX cannot do airborne paper (giant sheets, bursts, crumpled blobs in every seed) or keep a quiet bedroom still (lamp vanished, Jake turned into a kid). Inserts and holds = rig.
+- A killed director can leave a picked take.mp4 behind; delete take.mp4 + final.mp4 before a rerun or it silently reuses the old take.
+- Check the clock in every still: a 4 AM beat got a sunset sky (gates can't see story).
+
+## 9. One Jake, no lag, faster (Dec 10, after Ep 1 "60/100", "two different jakes", "face always lagging")
+- Jake is only ever an OWNED still: `lib/jake-nyc/0*.png` (analyst) or `lib/jake/*.jpg` (student/hoodie). Direct, crop,
+  or img2img <= 0.6. Never regenerate him (regenerated Jakes scored 0.78-0.84 = the "other Jake"; owned 0.96+).
+- Identity refs = the 8 NYC stills only (`jake_face.PICK`); stills gate 0.86, takes 0.84.
+- Every Jake take is pinned: the same owned still is the FIRST and LAST keyframe (`ltx_i2v.py --end same`). The face
+  can't drift inside the model, so no face paste (idlock) and no LivePortrait faces = no lag. Ep 2 s01: id 0.879,
+  warp 0.34, camera steady (unpinned take of the same shot: camera wandered, face changed mid-shot).
+- Plan an episode in one file: `episode.py <proj>/plan.json` -> shots.json + spec.json, frames from the voice.
+  `"kind": "screen"` shots = real mnaprep.com screens from `sitecap.mjs` (eased scroll), no AI render, ~10 s each.
+- Max take 97 frames (113 restarted the box twice); longer shots get a smooth <= 20% stretch.
+- ElevenLabs: ~1 credit/char on every model here; keep scripts <= 300 chars, 1 take, estimate first.

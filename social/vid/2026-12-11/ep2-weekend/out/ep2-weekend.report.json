@@ -1,0 +1,87 @@
+{
+ "out": "/home/user/MA/social/vid/2026-12-11/ep2-weekend/out/ep2-weekend.mp4",
+ "duration": 31.0,
+ "shots": 10,
+ "rendered": 2,
+ "cached": 8,
+ "timings_s": {
+  "voice": 0.6,
+  "shots": 29.6,
+  "composite": 63.5,
+  "audio+mux": 3.6,
+  "total": 105.1
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 24.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 30.9
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "30.90 vs 31.00"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.0
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.8
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "17.2 MB"
+  },
+  "_all_pass": true
+ },
+ "credits": {},
+ "captions": [
+  "Friday,",
+  "6:58 PM.",
+  "The first-year analyst",
+  "prepares to migrate.",
+  "His friends have",
+  "already reached",
+  "the watering hole.",
+  "Then...",
+  "a shadow falls",
+  "across his desk.",
+  "The managing director",
+  "has one small favor.",
+  "On Saturday,",
+  "the herd gathers",
+  "for brunch.",
+  "He does not.",
+  "On Sunday,",
+  "he sees the sun...",
+  "through a window.",
+  "Monday morning,",
+  "a colleague asks",
+  "about his weekend.",
+  "\"Relaxing,\" he says."
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 0.85,
+   "seed": 1,
+   "text": [
+    "TRAGE 0.00"
+   ],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a subway station with a group of people waiting for the train. The train is stopped at the platform and the word \"STATE\" is written on the side ",
+   "pass": false
+  },
+  {
+   "cand": "c1.png",
+   "strength": 0.9,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 1.0,
+   "jake_face": {},
+   "caption": "The image shows a subway station platform with a group of people waiting for a train. The platform is made of concrete and has a blue tiled wall on the right si",
+   "pass": false
+  },
+  {
+   "cand": "c2.png",
+   "strength": 0.95,
+   "seed": 3,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a subway station platform with a group of people waiting for a train. The train is a silver train with the number 11357 on the front and the wor",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c2.png",
+   "aes": 5.807,
+   "clip": 0.311,
+   "text": 0.01,
+   "jake": 0.0,
+   "dupes": 0,
+   "score": 4.709
+  }
+ ],
+ "still_pick": {
+  "file": "c2.png",
+  "aes": 5.807,
+  "clip": 0.311,
+  "text": 0.01,
+  "jake": 0.0,
+  "dupes": 0,
+  "score": 4.709
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s01/take-7.raw.mp4",
+   "aes": 5.324,
+   "clip": 0.288,
+   "text": 0.1,
+   "jake": 0.0,
+   "dupes": 0,
+   "warp": 2.95,
+   "score": 2.795,
+   "pass": true
+  },
+  {
+   "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s01/take-21.raw.mp4",
+   "aes": 5.349,
+   "clip": 0.282,
+   "text": 0.03,
+   "jake": 0.25,
+   "dupes": 0,
+   "warp": 2.17,
+   "score": 4.692,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s01/take-21.raw.mp4",
+  "aes": 5.349,
+  "clip": 0.282,
+  "text": 0.03,
+  "jake": 0.25,
+  "dupes": 0,
+  "warp": 2.17,
+  "score": 4.692,
+  "pass": true
+ }
+}

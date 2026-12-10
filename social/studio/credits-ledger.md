@@ -13,3 +13,10 @@ Balance check = 242,266 limit minus account_get_usage character_count.
 | 2026-12-07 | Big East hook: HeyGen avatar6-turbo talking head, 4.0 s | 1,515 | ~105,163 (day total 3,583, under 4K cap) |
 | 2026-12-10 | ATHENA v2 conference champs: Liam voice 1 take (video held, critic 85) | 244 | ~95,503 |
 | 2026-12-10 | APOLLO v1 Superday ad: Liam voice 1 take 443; still interview-flowers-grin 229; HeyGen hook (arena set, rejected: wrong set) 454; still interview-suit-facecam 229; HeyGen hook v2 (suit, used) 454; fix round after critic 63: 3 consistent office/home stills 687 | 2,496 | ~93,007 (V1 share 2,785) |
+| 2026-12-08 | Big East v8 (HeyGen hook reused from Dec 7, LatentSync free) | 0 | |
+| 2026-12-08 | NYC "must feel like": 8 Jake stills (nano-banana-2.1 9:16 2K, 458 each) | 3,665 | |
+| 2026-12-08 | NYC: 2 Veo 3.1 Lite 4 s clips (subway, rooftop) as the benchmark for our free animation engine | 1,454 | |
+| 2026-12-08 | NYC: music bed, eleven_music_v2.5 25 s lo-fi 92 bpm (reusable for the "must feel like" series) | 900 | 98,813 (day 6,019: hero day over the 4K cap, borrowed from the week; the other 6 Veo clips, ~4,360, NOT spent: free LTX engine instead) |
+| 2026-12-10 | NYC deal week: documentary narrator VO (ElevenLabs Magellan, 1 take, Bekir's voice exception) | 438 | |
+| 2026-12-11 | Nature-doc Ep 2 (weekend migration) + Ep 3 (holiday return): narrator VO, ElevenLabs Magellan, 1 take each | 731 | ~97,000 left this cycle (account_get_usage Dec 9 6 PM ET) |
+| 2026-12-11 | Ep 4 (what M&A Prep does) + Ep 5 (how an acquisition works): narrator VO on flash v2.5, 1 take each (flash measured at the same ~1 credit/char as v2) | 638 | |

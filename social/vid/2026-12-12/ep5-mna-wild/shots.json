@@ -1,0 +1,171 @@
+{
+ "shots": [
+  {
+   "id": "s01",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, a lush jungle where the trees are glass skyscrapers, golden sunrise, birds flying between towers, wide establishing shot",
+   "motion": "slow aerial push through the skyscraper jungle, birds glide between the towers",
+   "end": "",
+   "frames": 51
+  },
+  {
+   "id": "s02",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, underwater, a huge friendly whale in a business suit and tie opening its mouth wide toward a tiny surprised fish in a little tie, bubbles, sunbeams through water",
+   "motion": "the huge whale slowly opens its mouth wider and glides toward the tiny fish, bubbles rise",
+   "end": "",
+   "frames": 110
+  },
+  {
+   "id": "s03",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, a big lion CEO in a suit shaking hands with a small meerkat CEO across a boardroom table, city view behind",
+   "motion": "the lion and the meerkat shake hands firmly and smile",
+   "end": "same",
+   "frames": 51
+  },
+  {
+   "id": "s04",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, a big lion in a suit sliding a giant overstuffed money bag across a table to a small meerkat whose eyes go wide, boardroom",
+   "motion": "the lion slides the giant money bag across the table toward the camera",
+   "end": "",
+   "frames": 88
+  },
+  {
+   "id": "s05",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, close-up of a small meerkat in a tie with huge sparkling eyes staring at a giant money bag, boardroom",
+   "motion": "the meerkat's eyes grow huge and sparkle, his jaw drops",
+   "end": "",
+   "frames": 36
+  },
+  {
+   "id": "s06",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, a puzzled hippo accountant in round glasses scratching his head over a giant calculator, boardroom",
+   "motion": "the hippo scratches his head and squints at the calculator in confusion",
+   "end": "same",
+   "frames": 45
+  },
+  {
+   "id": "s07",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, a lion and a meerkat in suits pushing two glowing puzzle pieces together into one bigger shining piece, office background",
+   "motion": "the two animals push the puzzle pieces together and they click into one glowing piece",
+   "end": "",
+   "frames": 113
+  },
+  {
+   "id": "s08",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, a conference room buried under towering stacks of blank documents and binders at night, one desk lamp, a magnifying glass on top",
+   "motion": "slow push in on the towering stacks of documents, a loose page drifts down",
+   "end": "same",
+   "frames": 95
+  },
+  {
+   "id": "s09",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, three serious owls in suits and glasses sitting in a row behind a long table, holding pens, boardroom",
+   "motion": "the three owls turn their heads in unison and blink",
+   "end": "same",
+   "frames": 35
+  },
+  {
+   "id": "s10",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, three sharp wolves in pinstripe suits walking confidently down a marble bank hallway",
+   "motion": "the wolves stride toward the camera in slow motion, coats flowing",
+   "end": "",
+   "frames": 30
+  },
+  {
+   "id": "s11",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still, a wall of glowing computer monitors showing colorful abstract grids and bar charts with no readable text, dark office at night, blue glow",
+   "motion": "the charts on the monitors flicker and update, slow push in",
+   "end": "same",
+   "frames": 39
+  },
+  {
+   "id": "s12",
+   "kind": "ltx",
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/06-skyline.png",
+   "prompt": "young analyst Jake at his office desk late at night, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "slow push in toward Jake at his desk, the city glows behind him",
+   "frames": 84
+  },
+  {
+   "id": "s13",
+   "kind": "ltx",
+   "jake": true,
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/06-skyline.png",
+   "init_crop": [
+    0.22,
+    0.3,
+    0.78,
+    0.86
+   ],
+   "prompt": "young analyst Jake at his office desk late at night, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "close on Jake as he nudges a slide element one pixel to the left with a dead stare",
+   "frames": 62
+  }
+ ]
+}

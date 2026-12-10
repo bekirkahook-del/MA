@@ -1,0 +1,20 @@
+# M&A Prep services allowed in God Squad ads (ZEUS, built 2026-12-10 from repo; refresh weekly)
+One line per feature, with the page that proves it. Only these may appear in Video 1 ads. Say "free to start", never "free" for the app.
+
+| Service | What it really does (from the page) | Evidence URL |
+|---|---|---|
+| Superday readiness test | 12 real-style IB final-round questions (accounting, EV, valuation, LBOs, M&A, quick math, a deal question); score + why each answer is right | https://mnaprep.com/tools/superday-readiness-test/ |
+| Mental math test | 60-second finance mental math drill | https://mnaprep.com/tools/mental-math-test/ |
+| LBO calculator | IRR, MOIC and returns breakdown | https://mnaprep.com/tools/lbo-calculator/ |
+| Excel templates | DCF, LBO, merger model, comps .xlsx | https://mnaprep.com/tools/excel-templates/ |
+| Networking email generator | Cold email templates for finance networking | https://mnaprep.com/tools/networking-email-generator/ |
+| Networking tracker + cold email pack | Tracker spreadsheet + email pack | https://mnaprep.com/tools/networking-templates/ |
+| Recruiting timeline calculator | IB recruiting dates by class year | https://mnaprep.com/tools/recruiting-timeline-calculator/ |
+| Finance career quiz | 8-question quiz: which finance career fits | https://mnaprep.com/tools/finance-career-quiz/ |
+| IB pay by level | Pay by level, 2025 survey data | https://mnaprep.com/tools/investment-banking-pay/ |
+| Internship alerts | Application alerts for finance internships | https://mnaprep.com/tools/internship-alerts/ |
+| Interview guides | 1,100+ guide pages (e.g. accounting interview questions, school IB pages) | https://mnaprep.com/guides/accounting-interview-questions/ |
+| App (Learn / Practice / Compete / Career tabs) | Interview question practice, quests + leaderboards, school board; Pro tier exists | https://mnaprep.com/ (index.html data-tab) |
+
+Rotation log (never the same service 2 days running):
+- 2026-12-10: Superday readiness test

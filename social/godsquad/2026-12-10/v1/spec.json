@@ -1,0 +1,165 @@
+{
+ "title": "Jake got asked for a DCF and froze at his Superday",
+ "out": "out/v1-superday-test.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.3,
+   "keep": 0.18
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.26
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "script": "I froze on question one of my Superday. \"Walk me through a DCF.\" My brain? Buffering. I said, \"Discounted... cash... flowers?\" The interviewer wrote something down. It was not \"hire.\" So now I practice here first: the Superday readiness test on M and A Prep. Twelve real-style questions. Accounting, enterprise value, LBOs, M and A, quick math. Answer all twelve, see your score, and why each answer is right. Freeze here, not on question one.",
+ "credits": {
+  "voice_est": 500,
+  "heygen_hook_est": 1515,
+  "new_still_est": 458,
+  "stills_reused": 0
+ },
+ "shots": [
+  {
+   "type": "clip",
+   "src": "../../../vid/lib/talk/superday-hook-heygen.mp4",
+   "at": 0,
+   "todo": "APOLLO renders HeyGen hook (<5 s) from lib/puppet/b1/heygen_rest.png; fallback type talk"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/panic-closeup-phone.jpg",
+   "at": "w:Walk-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/buffering-stare-4am.jpg",
+   "at": "w:Buffering-0.08",
+   "move": "punch",
+   "punch": "w:Buffering"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/interview-flowers-grin.jpg",
+   "at": "w:said-0.05",
+   "move": "push",
+   "todo": "NEW nano-banana still, prompt in brief.md"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "at": "w:wrote-0.05",
+   "move": "punch",
+   "punch": "w:hire",
+   "shake": 0.3
+  },
+  {
+   "type": "clip",
+   "src": "cap/site-landing.mp4",
+   "at": "w:So-0.05",
+   "todo": "Playwright capture https://mnaprep.com/tools/superday-readiness-test/ 1080x1920"
+  },
+  {
+   "type": "clip",
+   "src": "cap/site-questions.mp4",
+   "at": "w:Twelve-0.05"
+  },
+  {
+   "type": "clip",
+   "src": "cap/site-score.mp4",
+   "at": "w:Answer-0.05"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/hopeful-phone-sunrise.jpg",
+   "at": "w:Freeze-0.05",
+   "move": "push"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:Walk-0.05",
+   "lines": [
+    "I froze on question 1",
+    "of my Superday."
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:Twelve-0.05",
+   "to": "w:Accounting-0.05",
+   "lines": [
+    [
+     "12",
+     200,
+     "yel"
+    ],
+    [
+     "REAL-STYLE QUESTIONS",
+     80,
+     "white"
+    ]
+   ]
+  },
+  {
+   "kind": "cta",
+   "from": "end-3",
+   "to": "end",
+   "lines": [
+    "mnaprep.com",
+    "free to start",
+    "link in bio"
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/buzz.mp3",
+   "at": "w:Buffering.end",
+   "gain": 0.7
+  },
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:flowers.end",
+   "gain": 0.8
+  },
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:hire.end+0.05",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:So-0.02",
+   "gain": 0.9
+  }
+ ],
+ "captions": {
+  "replace": {
+   "one": "1",
+   "Twelve": "12",
+   "twelve": "12"
+  },
+  "phrases": [
+   [
+    "M and A Prep",
+    "M&A Prep"
+   ]
+  ],
+  "highlight": [
+   "froze",
+   "Buffering",
+   "flowers",
+   "hire",
+   "12",
+   "score"
+  ]
+ }
+}

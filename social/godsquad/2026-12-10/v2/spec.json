@@ -1,0 +1,257 @@
+{
+ "title": "Jake said the ACC's #1 college is in California and got roasted",
+ "out": "out/v2-conference-champs.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.3,
+   "keep": 0.18
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.26
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "script": "Jake said the ACC's number one business school is in California. Everyone laughed. Then he checked. Here's every power conference's top business school, U.S. News 2027. Big 12: Arizona State, number thirty-one. Big East: Georgetown, fifteen. SEC: Texas, tied for sixth. Yes, Texas is in the SEC now. Big Ten: Michigan, tied for fourth. And the ACC? Berkeley. Number three. In California. Geography teachers are crying. Which conference wins next? Find your school at M and A Prep dot com.",
+ "credits": {
+  "voice_est": 500,
+  "stills_reused": 0
+ },
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/hopeful-phone-sunrise.jpg",
+   "at": 0,
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "at": "w:Everyone-0.05",
+   "move": "punch",
+   "punch": "w:laughed"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/panic-closeup-phone.jpg",
+   "at": "w:Then-0.05",
+   "move": "push"
+  },
+  {
+   "type": "color",
+   "at": "w:Here's-0.05"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/floor-deadpan-topdown.jpg",
+   "at": "w:Yes-0.05",
+   "move": "push"
+  },
+  {
+   "type": "color",
+   "at": "w:Big#3-0.05"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/buffering-stare-4am.jpg",
+   "at": "w:Geography-0.05",
+   "move": "punch",
+   "shake": 0.3
+  },
+  {
+   "type": "color",
+   "at": "w:Which-0.05"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:Everyone-0.05",
+   "lines": [
+    "Guess which conference owns",
+    "the #3 business school?"
+   ]
+  },
+  {
+   "kind": "title",
+   "from": "w:Here's-0.05",
+   "to": "w:Big-0.05",
+   "lines": [
+    [
+     "CONFERENCE CHAMPS",
+     120,
+     "yel"
+    ],
+    [
+     "BUSINESS SCHOOLS",
+     86,
+     "white"
+    ],
+    [
+     "RANKED",
+     120,
+     "white"
+    ]
+   ],
+   "source": "Each conference's top school · U.S. News 2027 undergrad business rank"
+  },
+  {
+   "kind": "rank",
+   "from": "w:Big-0.05",
+   "to": "w:East-0.25",
+   "rank": "#31",
+   "name": "Arizona State",
+   "sub": "BIG 12",
+   "color": [
+    140,
+    29,
+    64
+   ],
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026 · ties share a rank",
+   "zone": "lower"
+  },
+  {
+   "kind": "rank",
+   "from": "w:East-0.25",
+   "to": "w:SEC-0.05",
+   "rank": "#15",
+   "name": "Georgetown",
+   "sub": "BIG EAST",
+   "color": [
+    4,
+    30,
+    66
+   ],
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026 · ties share a rank",
+   "zone": "lower"
+  },
+  {
+   "kind": "rank",
+   "from": "w:SEC-0.05",
+   "to": "w:Yes-0.05",
+   "rank": "T-6",
+   "name": "Texas",
+   "sub": "SEC",
+   "color": [
+    191,
+    87,
+    0
+   ],
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026 · ties share a rank",
+   "zone": "lower"
+  },
+  {
+   "kind": "rank",
+   "from": "w:Big#3-0.05",
+   "to": "w:And-0.05",
+   "rank": "T-4",
+   "name": "Michigan",
+   "sub": "BIG TEN",
+   "color": [
+    0,
+    39,
+    76
+   ],
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026 · ties share a rank",
+   "zone": "lower"
+  },
+  {
+   "kind": "rank",
+   "from": "w:Berkeley-0.05",
+   "to": "w:Geography-0.05",
+   "rank": "#3",
+   "name": "UC Berkeley",
+   "sub": "ACC",
+   "color": [
+    0,
+    50,
+    98
+   ],
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026 · ties share a rank",
+   "zone": "center"
+  },
+  {
+   "kind": "cta",
+   "from": "w:Which-0.05",
+   "to": "end",
+   "lines": [
+    "Find your school",
+    "mnaprep.com"
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:laughed.end",
+   "gain": 0.8
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:Arizona-0.02",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:Georgetown-0.02",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:Texas-0.02",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:now.end+0.05",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:Michigan-0.02",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:Berkeley-0.02",
+   "gain": 0.95
+  },
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:crying.end",
+   "gain": 0.6
+  }
+ ],
+ "captions": {
+  "replace": {
+   "thirty-one": "31",
+   "fifteen": "15",
+   "sixth": "6th",
+   "fourth": "4th",
+   "three": "3"
+  },
+  "phrases": [
+   [
+    "M and A Prep dot com",
+    "mnaprep.com"
+   ]
+  ],
+  "highlight": [
+   "California",
+   "checked",
+   "SEC",
+   "Berkeley",
+   "crying"
+  ]
+ }
+}

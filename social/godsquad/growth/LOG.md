@@ -7,6 +7,19 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-10 (Thu, 1:17 AM ET) PROMETHEUS site run #2: HELIOS + DEMETER
+**Scoreboard** (Supabase, mailinator excluded): accounts 36 total, 0 today, **3 in the last 7 d** (prev 7 d: 8). Visits since Dec 9: 71, 0 sign-ups.
+**Re-checks:** no division fix has shipped 3-7 days ago yet. Run #1's fix (`b7492869`, in-app Level 1 path) ships at the 4:00 AM deploy; re-check Dec 13-16.
+**HELIOS:** no second fix tonight. The top leak (in-app first visits on `/`, ~1.4% lesson_open) already has a fix staged from an hour ago, and stacking a second change on the same funnel before it ships would make both unmeasurable.
+**DEMETER (Thu): NYU Stern IB page deepened** (staging `0b3107b1`). Added a "Where graduates go" section plus its TOC link, all from Stern's own Undergraduate Class of 2025 Career Outcomes Report (PDF on stern.nyu.edu, linked on the page):
+- 98.0% placed within 3 months (716 grads, 557 confirmed outcomes).
+- $107,420 average total comp.
+- 30.4% into IB across the classes of 2021-2025; finance was 52.9% of job functions.
+- Top bank hirers 2021-25: JPMorgan Chase 103, UBS 67, Citi 66, Goldman 66, Morgan Stanley 56.
+- Visible date and dateModified Nov 13 -> Dec 10; sitemap lastmod synced; toc --check OK; tests 192/0. Page stays indexable (IB page).
+**Tool gotcha (fixed by hand, logged for next runs):** `seo_boost.py --bump` bumps the date on every guide with a calculator (16 pages), not just the one that changed. I reverted the 15 unrelated bumps, set the edited page's date by hand, then ran `seo_boost.py` without `--bump` to sync the sitemap. Next runs: don't use `--bump` for a one-page edit.
+**Next DEMETER candidates** (big IB pages with no outcomes section yet): Michigan Ross, Duke, Georgetown, Cornell, Indiana Kelley.
+
 ## 2026-12-10 (Thu, ~1 AM ET) PROMETHEUS site run #1: HELIOS
 **The baseline the prompt named was stale.** The sign-up wall stopped showing on Dec 6 (`gate.js`: signed-out visitors go straight in as guests). Dec 1-6: gate_shown 178 -> gate_leave 137. Dec 7-9: gate_shown 0.
 **Real leak now (Supabase, Dec 7-9):** 192 visits, 141 `gate_auto_guest`, 140 are IG/FB in-app phones landing on `/` (mostly ad `cmp=120256201273930558`). Those 3 days: 2 `lesson_open`, 2 `signup`, 1 `plan_teaser`. Cause: on a first visit `schoolplan.js` hides the "Start Level 1" button (`sp-hidecta`). The plan card's only main button ("Save my plan") opens sign-up, so no-account Level 1 was 2 taps deep (See all my steps -> Try Level 1 first). Reproduced on iPhone 13 + Instagram UA with Playwright.

@@ -10,20 +10,21 @@
    ],
    "prompt": "Pixar 3D animated film still, a cozy suburban family house at dusk in December, snow on the roof, warm glowing windows, holiday lights and a wreath on the door, snow falling, no people, no text",
    "motion": "snow falls gently, the holiday lights twinkle, slow push in toward the house",
+   "end": "",
    "frames": 31
   },
   {
    "id": "s02",
    "kind": "ltx",
    "jake": true,
-   "init": "/home/user/MA/social/vid/lib/jake-nyc/03-avenue.png",
+   "init": "/home/user/MA/social/vid/lib/jake-amber/closing-laptop-friday.png",
    "strengths": [
-    0.45,
+    0.4,
     0.5,
     0.55
    ],
-   "prompt": "young analyst Jake in a navy suit holding a coffee walking down a snowy New York street on a December evening, snow falling, holiday lights, warm shop windows, Every person in the scene is a Pixar 3D animated cartoon character",
-   "motion": "Jake walks toward the camera through falling snow, smiling",
+   "prompt": "young Jake in a navy hoodie back in his childhood bedroom at his parents' house in December, Christmas string lights, snow falling outside the dark window, cozy desk lamp, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake leans back in his chair and smiles with relief, snow falls outside the window",
    "frames": 95
   },
   {
@@ -96,7 +97,7 @@
    "id": "s08",
    "kind": "ltx",
    "jake": true,
-   "direct": "/home/user/MA/social/vid/lib/jake/panic-closeup-phone.jpg",
+   "direct": "/home/user/MA/social/vid/lib/jake-amber/panic-closeup-phone.png",
    "prompt": "close-up of young Jake staring at his glowing phone in panic, Every person in the scene is a Pixar 3D animated cartoon character",
    "motion": "Jake stares at his buzzing phone in panic, eyes wide, the phone light flickers on his face",
    "frames": 98
@@ -112,7 +113,7 @@
    "prompt": "Pixar 3D animated film still, a happy family laughing and eating at a holiday dinner table with one empty chair and an untouched plate in the foreground, warm dining room with Christmas lights, Every person in the scene is a Pixar 3D animated cartoon character, no text",
    "motion": "the family keeps laughing and eating around the empty chair, slow push in on the empty chair",
    "end": "same",
-   "frames": 90
+   "frames": 138
   }
  ]
 }

@@ -11,7 +11,7 @@
    "keep": 0.3
   }
  },
- "tail": 0.6,
+ "tail": 2.6,
  "music": {
   "file": "/home/user/MA/social/vid/2026-12-08/nyc/music.mp3",
   "gain": 0.22
@@ -111,6 +111,14 @@
    "place": "Seasonal habitat: the family dinner table",
    "zone": "low",
    "hide_captions": true
+  },
+  {
+   "kind": "cta",
+   "from": "end-2.4",
+   "to": "end",
+   "l1": "Prep before it counts.",
+   "l3": "free to start \u00b7 AI-animated",
+   "zone": "lower"
   }
  ],
  "captions": {

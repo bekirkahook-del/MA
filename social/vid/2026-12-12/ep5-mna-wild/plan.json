@@ -15,7 +15,7 @@
  },
  "whoosh": "/home/user/MA/social/vid/lib/sfx/whoosh.mp3",
  "whoosh_gain": 0.12,
- "tail": 0.6,
+ "tail": 2.6,
  "hook": [
   "Why do buyers pay",
   "a premium in M&A?"
@@ -219,6 +219,16 @@
    ],
    "prompt": "young analyst Jake at his office desk late at night, Every person in the scene is a Pixar 3D animated cartoon character",
    "motion": "close on Jake as he nudges a slide element one pixel to the left with a dead stare"
+  }
+ ],
+ "cards_extra": [
+  {
+   "kind": "cta",
+   "from": "end-2.4",
+   "to": "end",
+   "l1": "Prep before it counts.",
+   "l3": "free to start \u00b7 AI-animated",
+   "zone": "lower"
   }
  ]
 }

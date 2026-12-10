@@ -28,6 +28,10 @@ Runs Mon-Fri at 12:17pm ET as a scheduled task. Fully hands-off. Branch: `claude
   Resume after 3 business days at half volume (5/day).
 - The only limits are the Hard rules below. Those never bend.
 
+## Sending account (Dec 10, 2026)
+- Dec 9 batch went from bekirkahook@gmail.com; from Dec 10 the Gmail connector is bkwealthinc@gmail.com. `sent.json` has a `from` field per lead.
+  Replies to a lead only show in its `from` inbox. Bumps must go from the same account (reply in thread) or skip.
+
 ## Hard rules
 - Send only Mon-Fri 9am-4pm ET. Max **10 new emails/day**. One email + at most one bump (after 4 business
   days, no reply) per store. Never email anyone in `state/suppressed.txt` or in CLAUDE.md "Never email".

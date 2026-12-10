@@ -5,6 +5,14 @@
 - TikTok ad account "BKSupplied": balance $0 and 0 pixels. Paid stays at $0 until it is funded and a pixel is connected to the Shopify store (TikTok channel app > Data sharing). Found Dec 9.
 - AfterShip Feed: no active subscription, so TikTok Shop performance reads fail. Found Dec 9.
 
+## 2026-12-10 - Run #2 (daily loop, 18:17 UTC)
+Recon: Shopify connector still on DueBack store (sales/sessions for Blue Chip unreadable; blocker stands). Public storefront: 17 products live. TikTok BKSupplied: balance $0, 0 pixels.
+- PLUTUS: nothing live, no spend (G2, G5 fail). No ledger change.
+- HESTIA: no write possible (connector). Gallery upload (23 images) stays queued.
+- METIS: BRIEFS.md Dec 9 still current (hero = Starter Bundle); no new data to change it.
+- IRIS: nothing new executable without store/AfterShip access.
+- ARES: not dispatched.
+
 ## 2026-12-10 - Store upgrade push (Bekir: "our store needs to be amazing")
 Storefront audit (public pages, mobile 390px): hero + nav clean, bundle page shows $29 vs $38 (compare-at = live part prices, honest). 17 public products. Gap: every digital product has ONE image (a text card); best-in-class digital stores show what is inside.
 Built 23 gallery images in `assets/gallery/` (1600x1600, brand blue): a "What's inside" card + a "format" card for all 11 paid digital products, plus a bundle-math card ($38.00 separately vs $29.00, from live store prices). Text taken only from each live listing (`_source-listings.txt`); no new claims, no "instant" claim (delivery unverified, leak #7). Generator: `_cards.js`.

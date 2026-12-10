@@ -27,8 +27,7 @@
   {
    "type": "clip",
    "src": "../../../vid/lib/talk/superday-hook-heygen.mp4",
-   "at": 0,
-   "todo": "APOLLO renders HeyGen hook (<5 s) from lib/puppet/b1/heygen_rest.png; fallback type talk"
+   "at": 0
   },
   {
    "type": "still",
@@ -47,8 +46,7 @@
    "type": "still",
    "img": "../../../vid/lib/jake/interview-flowers-grin.jpg",
    "at": "w:said-0.05",
-   "move": "push",
-   "todo": "NEW nano-banana still, prompt in brief.md"
+   "move": "push"
   },
   {
    "type": "still",
@@ -61,8 +59,7 @@
   {
    "type": "clip",
    "src": "cap/site-landing.mp4",
-   "at": "w:So-0.05",
-   "todo": "Playwright capture https://mnaprep.com/tools/superday-readiness-test/ 1080x1920"
+   "at": "w:So-0.05"
   },
   {
    "type": "clip",
@@ -89,7 +86,8 @@
    "lines": [
     "I froze on question 1",
     "of my Superday."
-   ]
+   ],
+   "hide_captions": true
   },
   {
    "kind": "text",
@@ -113,9 +111,9 @@
    "from": "end-3",
    "to": "end",
    "lines": [
+    "Freeze here, not on Q1.",
     "mnaprep.com",
-    "free to start",
-    "link in bio"
+    "free to start \u00b7 link in bio"
    ]
   }
  ],
@@ -151,6 +149,10 @@
    [
     "M and A Prep",
     "M&A Prep"
+   ],
+   [
+    "M and A,",
+    "M&A,"
    ]
   ],
   "highlight": [

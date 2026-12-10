@@ -1,2 +1,5 @@
 .vstudio/
 godsquad/*/v*/out/*.mp4
+godsquad/*/v*/cap/
+godsquad/*/v*/frames/
+godsquad/*/v*/build.log

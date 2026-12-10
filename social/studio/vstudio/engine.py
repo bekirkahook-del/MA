@@ -127,6 +127,16 @@ def nframes(p):
     return int(r.stdout.strip().split(',')[0])
 
 
+def src_fps(p):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=r_frame_rate',
+                        '-of', 'csv=p=0', p], capture_output=True, text=True).stdout.strip().split(',')[0]
+    try:
+        a, b = (r.split('/') + ['1'])[:2]
+        return float(a) / float(b)
+    except (ValueError, ZeroDivisionError):
+        return FPS
+
+
 def _fix_frames(src, out, n, interp=False):
     """Force exactly n frames at 30 fps, 1080x1920 (pad by cloning the last frame, or cut).
     interp: build real in-between frames (motion-compensated) instead of repeating frames: 25 fps talking-head
@@ -235,7 +245,10 @@ def render_shot(job):
         raise ValueError(f'unknown shot type {typ}')
     got = nframes(tmp)
     if got != n or typ in ('clip', 'talk'):
-        _fix_frames(tmp, out, n, interp=(typ == 'talk'))
+        # clips not shot at 30 fps (HeyGen renders 25) get real in-between frames too (APOLLO, Dec 10: the Superday
+        # hook clip showed every 5th frame twice, frozen 15% vs the 6% limit).
+        interp = typ == 'talk' or (typ == 'clip' and job.get('interp', abs(src_fps(job['src']) - FPS) > 0.5))
+        _fix_frames(tmp, out, n, interp=interp)
         os.remove(tmp)
     else:
         os.replace(tmp, out)

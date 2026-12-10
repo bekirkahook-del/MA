@@ -87,7 +87,8 @@
     1.0
    ],
    "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, a big lion CEO in a suit shaking hands with a small meerkat CEO across a boardroom table, city view behind",
-   "motion": "the lion and the meerkat shake hands firmly and smile"
+   "motion": "the lion and the meerkat shake hands firmly and smile",
+   "end": "same"
   },
   {
    "id": "s04",
@@ -123,7 +124,8 @@
     1.0
    ],
    "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, a puzzled hippo accountant in round glasses scratching his head over a giant calculator, boardroom",
-   "motion": "the hippo scratches his head and squints at the calculator in confusion"
+   "motion": "the hippo scratches his head and squints at the calculator in confusion",
+   "end": "same"
   },
   {
    "id": "s07",
@@ -147,7 +149,8 @@
     1.0
    ],
    "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, a conference room buried under towering stacks of blank documents and binders at night, one desk lamp, a magnifying glass on top",
-   "motion": "slow push in on the towering stacks of documents, a loose page drifts down"
+   "motion": "slow push in on the towering stacks of documents, a loose page drifts down",
+   "end": "same"
   },
   {
    "id": "s09",
@@ -159,7 +162,8 @@
     1.0
    ],
    "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, three serious owls in suits and glasses sitting in a row behind a long table, holding pens, boardroom",
-   "motion": "the three owls turn their heads in unison and blink"
+   "motion": "the three owls turn their heads in unison and blink",
+   "end": "same"
   },
   {
    "id": "s10",
@@ -183,7 +187,8 @@
     1.0
    ],
    "prompt": "Pixar 3D animated film still, a wall of glowing computer monitors showing colorful abstract grids and bar charts with no readable text, dark office at night, blue glow",
-   "motion": "the charts on the monitors flicker and update, slow push in"
+   "motion": "the charts on the monitors flicker and update, slow push in",
+   "end": "same"
   },
   {
    "id": "s12",

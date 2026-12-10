@@ -1,0 +1,177 @@
+[s01] still
+[s01] motion
+[s01] done 0.25
+[s02] still
+[s01] still
+[s01] motion
+[s01] done 0.25
+[s02] still
+[s02] FAIL no still passed the gates
+[s03] still
+[s03] FAIL no still passed the gates
+[s04] still
+[s01] still
+[s01] motion
+[s01] done 0.25
+[s02] still
+[s01] still
+[s01] motion
+[s01] done 0.25
+[s02] still
+[s02] motion
+[s02] done 0.869
+[s03] still
+[s03] motion
+[s03] done "rig"
+[s04] still
+[s04] motion
+[s04] done 0.788
+[s05] still
+[s05] motion
+[s05] done 0.857
+[s06] still
+[s01] still
+[s01] motion
+[s01] done 0.25
+[s02] still
+[s02] motion
+[s02] done 0.869
+[s03] still
+[s03] motion
+[s03] done "rig"
+[s04] still
+[s04] motion
+[s04] done 0.774
+[s05] still
+[s05] motion
+[s05] done 0.833
+[s06] still
+[s06] motion
+[s06] done "rig (no LTX take passed)"
+[s07] still
+[s07] motion
+[s07] done 0.811
+[s08] still
+[s08] motion
+[s08] done "rig"
+[s09] still
+[s09] motion
+[s09] done "rig (no LTX take passed)"
+[s10] still
+[s10] motion
+[s01] still
+[s01] motion
+[s01] done 0.25
+[s02] still
+[s02] motion
+[s02] done 0.869
+[s03] still
+[s03] motion
+[s03] done "rig"
+[s04] still
+[s04] motion
+[s04] done 0.774
+[s05] still
+[s05] motion
+[s05] done 0.845
+[s06] still
+[s06] motion
+[s06] done 0.695
+[s07] still
+[s07] motion
+[s07] done 0.811
+[s08] still
+[s08] motion
+[s08] done "rig"
+[s09] still
+[s09] motion
+[s09] done "rig (no LTX take passed)"
+[s10] still
+[s10] motion
+[s10] done "rig"
+[s11] still
+[s11] motion
+[s11] done "rig"
+[s12] still
+[s12] motion
+[s12] done 0.766
+[s13] still
+[s01] still
+[s01] motion
+[s01] done 0.25
+[s02] still
+[s02] motion
+[s02] done 0.869
+[s03] still
+[s03] motion
+[s03] done "rig"
+[s04] still
+[s04] motion
+[s04] done 0.774
+[s05] still
+[s05] motion
+[s05] done 0.848
+[s06] still
+[s06] motion
+[s06] done 0.695
+[s07] still
+[s07] motion
+[s07] done 0.811
+[s08] still
+[s08] motion
+[s08] done "rig"
+[s09] still
+[s09] motion
+[s09] done "rig (no LTX take passed)"
+[s10] still
+[s10] motion
+[s10] done "rig"
+[s11] still
+[s11] motion
+[s11] done "rig"
+[s12] still
+[s12] motion
+[s12] done 0.766
+[s13] still
+[s13] motion
+[s13] done 0.0
+[s14] still
+[s14] motion
+main run exited 19:17:25
+[s13] still
+[s13] motion
+restart after container reboot 19:31:53
+[s13] still
+[s13] motion
+RUN_EXIT 19:52:25
+run s14 19:53:07
+[s14] still
+[s14] motion
+[s14] done 0.762
+ALLDONE
+run s15 20:47:42
+[s15] still
+[s15] motion
+run s13 21:19:14
+[s13] still
+CHAIN_EXIT 21:40:09
+run s15 rig 21:40:21
+[s15] still
+[s15] motion
+[s15] done "rig"
+ALLDONE
+S15_EXIT 22:00:07
+run s13 txt2img 22:00:09
+[s13] still
+[s13] motion
+S13_EXIT 22:29:20
+run s13 rig 22:29:25
+[s13] still
+[s13] motion
+[s13] done "rig"
+ALLDONE
+run s13 rig (2) 22:37:35
+[s13] still
+[s13] motion
+[s13] done "rig"
+ALLDONE

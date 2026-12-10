@@ -1,0 +1,243 @@
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/flux_stills.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/x.png --prompt 2 AM in a dim office copy room of a Manhattan bank, Jake in a wrinkled white shirt and loosened tie standing next to a big office copier as it prints, tall stacks of printed pitch books around him, one fluorescent light, Every person in the scene is a Pixar 3D animated cartoon character --many /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/c0raw.png:0.85:1,/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/c1raw.png:0.9:2,/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/c2raw.png:0.95:3 --jake 1 --init /home/user/MA/social/vid/lib/jake-nyc/04-paperdrop.png --strength 0.85
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:  43%|████▎     | 95/219 [00:00<00:00, 947.43it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 1644.36it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights: 100%|██████████| 196/196 [00:00<00:00, 2778.40it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1801.35it/s]
+  0%|          | 0/5 [00:00<?, ?it/s] 20%|██        | 1/5 [01:09<04:36, 69.10s/it] 40%|████      | 2/5 [02:17<03:25, 68.53s/it] 60%|██████    | 3/5 [03:28<02:19, 69.69s/it] 80%|████████  | 4/5 [04:38<01:09, 69.87s/it]100%|██████████| 5/5 [05:49<00:00, 70.31s/it]100%|██████████| 5/5 [05:49<00:00, 69.91s/it]
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [01:06<03:20, 66.96s/it] 50%|█████     | 2/4 [02:15<02:16, 68.16s/it] 75%|███████▌  | 3/4 [03:23<01:07, 67.99s/it]100%|██████████| 4/4 [04:31<00:00, 67.78s/it]100%|██████████| 4/4 [04:31<00:00, 67.80s/it]
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [01:08<03:25, 68.66s/it] 50%|█████     | 2/4 [02:18<02:18, 69.28s/it] 75%|███████▌  | 3/4 [03:26<01:08, 68.74s/it]100%|██████████| 4/4 [04:33<00:00, 67.92s/it]100%|██████████| 4/4 [04:33<00:00, 68.28s/it]
+text 17s
+load 30s
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/c0raw.png 402s
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/c1raw.png 693s
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/c2raw.png 985s
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/jake_face.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/c0raw.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/c0jake.png --strength 0.35
+Loading weights:   0%|          | 0/520 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 252/520 [00:00<00:00, 2516.18it/s]Loading weights: 100%|██████████| 520/520 [00:00<00:00, 3292.56it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/transformers/image_processing_backends.py:135: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  image = torch.from_numpy(image)
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1873.17it/s]
+Fetching 17 files:   0%|          | 0/17 [00:00<?, ?it/s]Fetching 17 files: 100%|██████████| 17/17 [00:00<00:00, 2011.15it/s]
+Loading pipeline components...:   0%|          | 0/7 [00:00<?, ?it/s]Loading pipeline components...:  29%|██▊       | 2/7 [00:00<00:01,  4.20it/s]Loading pipeline components...:  43%|████▎     | 3/7 [00:03<00:05,  1.36s/it]Loading pipeline components...:  71%|███████▏  | 5/7 [00:03<00:01,  1.54it/s]There are modules in UNet2DConditionModel that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+Loading pipeline components...:  86%|████████▌ | 6/7 [00:13<00:03,  3.37s/it]There are modules in AutoencoderKL that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+Loading pipeline components...: 100%|██████████| 7/7 [00:14<00:00,  2.51s/it]Loading pipeline components...: 100%|██████████| 7/7 [00:14<00:00,  2.03s/it]
+The config attributes {'skip_prk_steps': True} were passed to LCMScheduler, but are not expected and will be ignored. Please verify your scheduler_config.json configuration file.
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+Loading weights:   0%|          | 0/520 [00:00<?, ?it/s]Loading weights:  24%|██▎       | 123/520 [00:00<00:00, 1185.33it/s]Loading weights:  47%|████▋     | 242/520 [00:00<00:00, 1054.59it/s]Loading weights:  69%|██████▉   | 361/520 [00:00<00:00, 947.63it/s] Loading weights:  88%|████████▊ | 458/520 [00:00<00:00, 653.93it/s]Loading weights: 100%|██████████| 520/520 [00:00<00:00, 729.23it/s]
+There are modules in UNet2DConditionModel that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in AutoencoderKL that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in AutoencoderKL that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in AutoencoderKL that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in AutoencoderKL that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:07<00:15,  7.86s/it] 67%|██████▋   | 2/3 [00:15<00:07,  7.71s/it]100%|██████████| 3/3 [00:23<00:00,  7.77s/it]100%|██████████| 3/3 [00:23<00:00,  7.77s/it]
+{"faces": 1, "jake_id_before": 0.757, "dupes": [], "jake_id_after": 0.81}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/flawcheck.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/c0jake.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/c0.png --fix
+Loading weights:   0%|          | 0/917 [00:00<?, ?it/s]Loading weights:   7%|▋         | 61/917 [00:00<00:01, 536.86it/s]Loading weights:  13%|█▎        | 119/917 [00:00<00:01, 558.38it/s]Loading weights:  21%|██▏       | 197/917 [00:00<00:01, 652.11it/s]Loading weights:  31%|███       | 284/917 [00:00<00:00, 735.55it/s]Loading weights:  39%|███▉      | 358/917 [00:00<00:00, 728.90it/s]Loading weights:  47%|████▋     | 432/917 [00:00<00:00, 697.21it/s]Loading weights:  55%|█████▍    | 503/917 [00:00<00:00, 684.45it/s]Loading weights:  62%|██████▏   | 572/917 [00:00<00:00, 479.74it/s]Loading weights:  82%|████████▏ | 751/917 [00:01<00:00, 780.12it/s]Loading weights:  92%|█████████▏| 845/917 [00:01<00:00, 777.44it/s]Loading weights: 100%|██████████| 917/917 [00:01<00:00, 633.02it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+{"text": [], "faces": 1, "real_faces": 0, "caption": "The image is a 3D rendering of a young boy standing in an office. He is wearing a white shirt, blue jeans, and a brown tie. He has brown hair and is looking up at the camera with a surprised expression on his face. Behind him, there are stacks of papers and a computer monitor. The office has a high ceiling with fluorescent lights.", "fixed": false}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/jake_face.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/c1raw.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/c1jake.png --strength 0.35
+Loading weights:   0%|          | 0/520 [00:00<?, ?it/s]Loading weights:  44%|████▍     | 231/520 [00:00<00:00, 2309.14it/s]Loading weights: 100%|██████████| 520/520 [00:00<00:00, 3065.65it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/transformers/image_processing_backends.py:135: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  image = torch.from_numpy(image)
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2071.55it/s]
+Fetching 17 files:   0%|          | 0/17 [00:00<?, ?it/s]Fetching 17 files: 100%|██████████| 17/17 [00:00<00:00, 2239.91it/s]
+Loading pipeline components...:   0%|          | 0/7 [00:00<?, ?it/s]Loading pipeline components...:  29%|██▊       | 2/7 [00:00<00:01,  4.28it/s]Loading pipeline components...:  43%|████▎     | 3/7 [00:02<00:04,  1.19s/it]There are modules in UNet2DConditionModel that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+Loading pipeline components...:  86%|████████▌ | 6/7 [00:12<00:02,  2.51s/it]There are modules in AutoencoderKL that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+Loading pipeline components...: 100%|██████████| 7/7 [00:13<00:00,  2.00s/it]Loading pipeline components...: 100%|██████████| 7/7 [00:13<00:00,  1.87s/it]
+The config attributes {'skip_prk_steps': True} were passed to LCMScheduler, but are not expected and will be ignored. Please verify your scheduler_config.json configuration file.
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+Loading weights:   0%|          | 0/520 [00:00<?, ?it/s]Loading weights:  30%|██▉       | 155/520 [00:00<00:00, 1525.03it/s]Loading weights:  61%|██████    | 315/520 [00:00<00:00, 1505.20it/s]Loading weights:  94%|█████████▍| 489/520 [00:00<00:00, 1579.24it/s]Loading weights: 100%|██████████| 520/520 [00:00<00:00, 1622.60it/s]
+There are modules in UNet2DConditionModel that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in AutoencoderKL that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in AutoencoderKL that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in AutoencoderKL that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in AutoencoderKL that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:07<00:15,  7.72s/it] 67%|██████▋   | 2/3 [00:15<00:07,  7.78s/it]100%|██████████| 3/3 [00:23<00:00,  7.82s/it]100%|██████████| 3/3 [00:23<00:00,  7.80s/it]
+{"faces": 1, "jake_id_before": 0.776, "dupes": [], "jake_id_after": 0.763}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/flawcheck.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/c1jake.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/c1.png --fix
+Loading weights:   0%|          | 0/917 [00:00<?, ?it/s]Loading weights:   9%|▉         | 85/917 [00:00<00:01, 804.45it/s]Loading weights:  18%|█▊        | 166/917 [00:00<00:00, 775.66it/s]Loading weights:  27%|██▋       | 249/917 [00:00<00:00, 750.20it/s]Loading weights:  35%|███▌      | 325/917 [00:00<00:00, 752.24it/s]Loading weights:  44%|████▎     | 401/917 [00:00<00:00, 739.86it/s]Loading weights:  52%|█████▏    | 480/917 [00:00<00:00, 735.73it/s]Loading weights:  60%|██████    | 554/917 [00:00<00:00, 482.04it/s]Loading weights:  84%|████████▍ | 773/917 [00:01<00:00, 849.34it/s]Loading weights:  96%|█████████▌| 877/917 [00:01<00:00, 749.37it/s]Loading weights: 100%|██████████| 917/917 [00:01<00:00, 683.89it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+{"text": [], "faces": 1, "real_faces": 0, "caption": "The image is a 3D rendering of a young boy standing in an office. He is wearing a light grey collared shirt and dark jeans. He has short, spiky black hair and is looking up at the camera with a surprised expression on his face. Behind him, there are stacks of papers and a printer. The overall mood of the image is one of confusion or frustration.", "fixed": false}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/jake_face.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/c2raw.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/c2jake.png --strength 0.35
+Loading weights:   0%|          | 0/520 [00:00<?, ?it/s]Loading weights:  52%|█████▏    | 272/520 [00:00<00:00, 2718.00it/s]Loading weights: 100%|██████████| 520/520 [00:00<00:00, 3697.20it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/transformers/image_processing_backends.py:135: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  image = torch.from_numpy(image)
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2095.21it/s]
+Fetching 17 files:   0%|          | 0/17 [00:00<?, ?it/s]Fetching 17 files: 100%|██████████| 17/17 [00:00<00:00, 2188.89it/s]
+Loading pipeline components...:   0%|          | 0/7 [00:00<?, ?it/s]Loading pipeline components...:  29%|██▊       | 2/7 [00:00<00:00, 10.42it/s]Loading pipeline components...:  57%|█████▋    | 4/7 [00:01<00:01,  2.44it/s]There are modules in UNet2DConditionModel that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+Loading pipeline components...:  86%|████████▌ | 6/7 [00:08<00:01,  1.91s/it]There are modules in AutoencoderKL that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+Loading pipeline components...: 100%|██████████| 7/7 [00:09<00:00,  1.48s/it]Loading pipeline components...: 100%|██████████| 7/7 [00:09<00:00,  1.29s/it]
+The config attributes {'skip_prk_steps': True} were passed to LCMScheduler, but are not expected and will be ignored. Please verify your scheduler_config.json configuration file.
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+Loading weights:   0%|          | 0/520 [00:00<?, ?it/s]Loading weights:  29%|██▉       | 153/520 [00:00<00:00, 1415.52it/s]Loading weights:  57%|█████▊    | 299/520 [00:00<00:00, 1421.89it/s]Loading weights:  86%|████████▋ | 449/520 [00:00<00:00, 1450.61it/s]Loading weights: 100%|██████████| 520/520 [00:00<00:00, 1472.88it/s]
+There are modules in UNet2DConditionModel that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in AutoencoderKL that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in AutoencoderKL that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in AutoencoderKL that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in AutoencoderKL that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:08<00:16,  8.13s/it] 67%|██████▋   | 2/3 [00:15<00:07,  7.89s/it]100%|██████████| 3/3 [00:23<00:00,  7.82s/it]100%|██████████| 3/3 [00:23<00:00,  7.86s/it]
+{"faces": 1, "jake_id_before": 0.811, "dupes": [], "jake_id_after": 0.803}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/flawcheck.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/c2jake.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/c2.png --fix
+Loading weights:   0%|          | 0/917 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 119/917 [00:00<00:00, 1093.46it/s]Loading weights:  25%|██▍       | 229/917 [00:00<00:00, 1096.53it/s]Loading weights:  37%|███▋      | 342/917 [00:00<00:00, 1087.49it/s]Loading weights:  49%|████▉     | 451/917 [00:00<00:00, 880.73it/s] Loading weights:  59%|█████▉    | 544/917 [00:00<00:00, 736.46it/s]Loading weights:  82%|████████▏ | 751/917 [00:00<00:00, 1032.10it/s]Loading weights:  95%|█████████▍| 871/917 [00:00<00:00, 1076.16it/s]Loading weights: 100%|██████████| 917/917 [00:00<00:00, 953.55it/s] 
+/root/.venvs/jv/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+{"text": [], "faces": 1, "real_faces": 0, "caption": "The image is a 3D rendering of a cartoon character standing in an office. The character is a young boy with brown hair and a big smile on his face. He is wearing a light green collared shirt and a dark blue tie. He has his hands in his pockets and is standing in front of a stack of books. The background is blurred, but it appears to be a cluttered room with a computer monitor and other office supp", "fixed": false}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/shotscore.py --prompt 2 AM in a dim office copy room of a Manhattan bank, Jake in a wrinkled white shirt and loosened tie standing next to a big office copier as it prints, tall stacks of printed pitch books around him, one fluorescent light, Every person in the scene is a Pixar 3D animated cartoon character /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/c0.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/c1.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/cand/c2.png
+/root/.venvs/jv/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/520 [00:00<?, ?it/s]Loading weights:  42%|████▏     | 218/520 [00:00<00:00, 2174.34it/s]Loading weights: 100%|██████████| 520/520 [00:00<00:00, 2951.84it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/transformers/image_processing_backends.py:135: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  image = torch.from_numpy(image)
+Loading pretrained model MLP from /root/.cache/torch/hub/pyiqa/sac%2Blogos%2Bava1-l14-linearMSE.pth
+{"file": "c0.png", "aes": 6.667, "clip": 0.304, "text": 0.01, "jake": 0.81, "dupes": 0, "score": 10.345}
+{"file": "c1.png", "aes": 6.638, "clip": 0.302, "text": 0.0, "jake": 0.763, "dupes": 0, "score": 10.04}
+{"file": "c2.png", "aes": 6.717, "clip": 0.298, "text": 0.01, "jake": 0.803, "dupes": 0, "score": 10.281}
+BEST {"file": "c0.png", "aes": 6.667, "clip": 0.304, "text": 0.01, "jake": 0.81, "dupes": 0, "score": 10.345}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/ltx_i2v.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/still.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/take-7.raw.mp4 --frames 89 --seed 7 --prompt Pixar 3D animated feature film shot, every character is a Pixar cartoon character. 2 AM in a dim office copy room of a Manhattan bank, Jake in a wrinkled white shirt and loosened tie standing next to a big office copier as it prints, tall stacks of printed pitch books around him, one fluorescent light, Every person in the scene is a Pixar 3D animated cartoon character. the copier prints pages nonstop, Jake sighs and leans on the copier, waiting. Smooth natural motion, consistent character, cinematic.
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 61/219 [00:00<00:00, 606.41it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 1177.41it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1561.96it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+There are modules in LTXVideoTransformer3DModel that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in AutoencoderKLLTXVideo that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+/root/.venvs/jv/lib/python3.13/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Loading pipeline components...:   0%|          | 0/3 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 1/3 [00:00<00:00,  5.73it/s]Loading pipeline components...: 100%|██████████| 3/3 [00:00<00:00, 17.16it/s]
+`timesteps` were passed without `sigmas`. The timesteps are used as given, while the sigmas derived from them go through the scheduler's shifting, so the two may not be consistent. Pass `sigmas` to get a shifted schedule, or pass both `sigmas` and `timesteps` to control them separately.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:27<03:10, 27.18s/it] 25%|██▌       | 2/8 [00:47<02:18, 23.16s/it] 38%|███▊      | 3/8 [01:07<01:47, 21.58s/it] 50%|█████     | 4/8 [01:27<01:25, 21.26s/it] 62%|██████▎   | 5/8 [01:47<01:02, 20.77s/it] 75%|███████▌  | 6/8 [02:07<00:40, 20.34s/it] 88%|████████▊ | 7/8 [02:28<00:20, 20.50s/it]100%|██████████| 8/8 [02:49<00:00, 20.60s/it]100%|██████████| 8/8 [02:49<00:00, 21.13s/it]
+Loading pipeline components...:   0%|          | 0/2 [00:00<?, ?it/s]Loading pipeline components...:  50%|█████     | 1/2 [00:00<00:00,  1.19it/s]Loading pipeline components...: 100%|██████████| 2/2 [00:00<00:00,  2.37it/s]
+`timesteps` were passed without `sigmas`. The timesteps are used as given, while the sigmas derived from them go through the scheduler's shifting, so the two may not be consistent. Pass `sigmas` to get a shifted schedule, or pass both `sigmas` and `timesteps` to control them separately.
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [02:34<05:09, 154.99s/it] 67%|██████▋   | 2/3 [05:07<02:33, 153.83s/it]100%|██████████| 3/3 [07:38<00:00, 152.46s/it]100%|██████████| 3/3 [07:38<00:00, 152.94s/it]
+text 18s
+load 3s
+base 175s
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/take-7.raw.mp4: 89 frames, gen 974s, total 995s
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/idlock.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/still.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/take-7.raw.mp4 /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/take-7.mp4
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 10399.63it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:197: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
+  warnings.warn(
+[16:30:19] Load appearance_feature_extractor     live_portrait_wmg_wrapper.py:55
+           from                                                                 
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/appearance_feature_extr                                
+           actor.pth done.                                                      
+           Load motion_extractor from            live_portrait_wmg_wrapper.py:58
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/motion_extractor.pth                                   
+           done.                                                                
+[16:30:20] Load warping_module from              live_portrait_wmg_wrapper.py:61
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/warping_module.pth                                     
+           done.                                                                
+           Load spade_generator from             live_portrait_wmg_wrapper.py:64
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/spade_generator.pth                                    
+           done.                                                                
+           Load stitching_retargeting_module     live_portrait_wmg_wrapper.py:68
+           from                                                                 
+           /root/.cache/talk/weights/liveportrai                                
+           t/retargeting_models/stitching_retarg                                
+           eting_module.pth done.                                               
+using hubert chinese ori
+[16:30:23] Load motion_generator from            live_portrait_wmg_wrapper.py:82
+           /root/.cache/talk/weights/JoyVASA/mot                                
+           ion_generator/motion_generator_hubert                                
+           _chinese.pt done.                                                    
+           FaceAnalysisDIY warmup time: 0.040s           face_analysis_diy.py:79
+           LandmarkRunner warmup time: 0.033s        human_landmark_runner.py:95
+{"locked": 19, "frames": 89}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/shotscore.py --video --prompt 2 AM in a dim office copy room of a Manhattan bank, Jake in a wrinkled white shirt and loosened tie standing next to a big office copier as it prints, tall stacks of printed pitch books around him, one fluorescent light, Every person in the scene is a Pixar 3D animated cartoon character /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/take-7.raw.mp4 /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/take-7.mp4
+/root/.venvs/jv/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/520 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 294/520 [00:00<00:00, 2932.56it/s]Loading weights: 100%|██████████| 520/520 [00:00<00:00, 3866.64it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/transformers/image_processing_backends.py:135: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  image = torch.from_numpy(image)
+Loading pretrained model MLP from /root/.cache/torch/hub/pyiqa/sac%2Blogos%2Bava1-l14-linearMSE.pth
+{"file": "take-7.raw.mp4", "aes": 6.238, "clip": 0.306, "text": 0.04, "jake": 0.741, "dupes": 0, "warp": 2.48, "drift": 35.7, "score": 4.237}
+{"file": "take-7.mp4", "aes": 6.2, "clip": 0.306, "text": 0.05, "jake": 0.737, "dupes": 0, "warp": 2.5, "drift": 37.1, "score": 3.929}
+BEST {"file": "take-7.raw.mp4", "aes": 6.238, "clip": 0.306, "text": 0.04, "jake": 0.741, "dupes": 0, "warp": 2.48, "drift": 35.7, "score": 4.237}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/ltx_i2v.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/still.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/take-21.raw.mp4 --frames 89 --seed 21 --prompt Pixar 3D animated feature film shot, every character is a Pixar cartoon character. 2 AM in a dim office copy room of a Manhattan bank, Jake in a wrinkled white shirt and loosened tie standing next to a big office copier as it prints, tall stacks of printed pitch books around him, one fluorescent light, Every person in the scene is a Pixar 3D animated cartoon character. the copier prints pages nonstop, Jake sighs and leans on the copier, waiting. Smooth natural motion, consistent character, cinematic.
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:  42%|████▏     | 92/219 [00:00<00:00, 914.81it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 1396.69it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2215.02it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+There are modules in LTXVideoTransformer3DModel that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in AutoencoderKLLTXVideo that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+/root/.venvs/jv/lib/python3.13/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Loading pipeline components...:   0%|          | 0/3 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 1/3 [00:00<00:00,  8.24it/s]Loading pipeline components...: 100%|██████████| 3/3 [00:00<00:00, 24.54it/s]
+`timesteps` were passed without `sigmas`. The timesteps are used as given, while the sigmas derived from them go through the scheduler's shifting, so the two may not be consistent. Pass `sigmas` to get a shifted schedule, or pass both `sigmas` and `timesteps` to control them separately.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:23<02:42, 23.14s/it] 25%|██▌       | 2/8 [00:43<02:09, 21.52s/it] 38%|███▊      | 3/8 [01:03<01:44, 20.87s/it] 50%|█████     | 4/8 [01:23<01:22, 20.62s/it] 62%|██████▎   | 5/8 [01:43<01:01, 20.42s/it] 75%|███████▌  | 6/8 [02:03<00:40, 20.04s/it] 88%|████████▊ | 7/8 [02:24<00:20, 20.40s/it]100%|██████████| 8/8 [02:43<00:00, 20.12s/it]100%|██████████| 8/8 [02:43<00:00, 20.49s/it]
+Loading pipeline components...:   0%|          | 0/2 [00:00<?, ?it/s]Loading pipeline components...: 100%|██████████| 2/2 [00:00<00:00,  2.51it/s]Loading pipeline components...: 100%|██████████| 2/2 [00:00<00:00,  2.51it/s]
+`timesteps` were passed without `sigmas`. The timesteps are used as given, while the sigmas derived from them go through the scheduler's shifting, so the two may not be consistent. Pass `sigmas` to get a shifted schedule, or pass both `sigmas` and `timesteps` to control them separately.
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [02:34<05:08, 154.48s/it] 67%|██████▋   | 2/3 [05:09<02:34, 154.71s/it]100%|██████████| 3/3 [07:43<00:00, 154.35s/it]100%|██████████| 3/3 [07:43<00:00, 154.43s/it]
+text 19s
+load 2s
+base 169s
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/take-21.raw.mp4: 89 frames, gen 977s, total 998s
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/idlock.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/still.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/take-21.raw.mp4 /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/take-21.mp4
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 10645.19it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:197: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
+  warnings.warn(
+[16:48:49] Load appearance_feature_extractor     live_portrait_wmg_wrapper.py:55
+           from                                                                 
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/appearance_feature_extr                                
+           actor.pth done.                                                      
+           Load motion_extractor from            live_portrait_wmg_wrapper.py:58
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/motion_extractor.pth                                   
+           done.                                                                
+           Load warping_module from              live_portrait_wmg_wrapper.py:61
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/warping_module.pth                                     
+           done.                                                                
+[16:48:50] Load spade_generator from             live_portrait_wmg_wrapper.py:64
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/spade_generator.pth                                    
+           done.                                                                
+           Load stitching_retargeting_module     live_portrait_wmg_wrapper.py:68
+           from                                                                 
+           /root/.cache/talk/weights/liveportrai                                
+           t/retargeting_models/stitching_retarg                                
+           eting_module.pth done.                                               
+using hubert chinese ori
+[16:48:53] Load motion_generator from            live_portrait_wmg_wrapper.py:82
+           /root/.cache/talk/weights/JoyVASA/mot                                
+           ion_generator/motion_generator_hubert                                
+           _chinese.pt done.                                                    
+           FaceAnalysisDIY warmup time: 0.052s           face_analysis_diy.py:79
+           LandmarkRunner warmup time: 0.034s        human_landmark_runner.py:95
+{"locked": 44, "frames": 89}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/shotscore.py --video --prompt 2 AM in a dim office copy room of a Manhattan bank, Jake in a wrinkled white shirt and loosened tie standing next to a big office copier as it prints, tall stacks of printed pitch books around him, one fluorescent light, Every person in the scene is a Pixar 3D animated cartoon character /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/take-21.raw.mp4 /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/take-21.mp4
+/root/.venvs/jv/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/520 [00:00<?, ?it/s]Loading weights:  52%|█████▎    | 273/520 [00:00<00:00, 2722.40it/s]Loading weights: 100%|██████████| 520/520 [00:00<00:00, 3980.54it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/transformers/image_processing_backends.py:135: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  image = torch.from_numpy(image)
+Loading pretrained model MLP from /root/.cache/torch/hub/pyiqa/sac%2Blogos%2Bava1-l14-linearMSE.pth
+{"file": "take-21.raw.mp4", "aes": 6.177, "clip": 0.305, "text": 0.01, "jake": 0.775, "dupes": 0, "warp": 1.95, "drift": 14.5, "score": 7.797}
+{"file": "take-21.mp4", "aes": 6.141, "clip": 0.304, "text": 0.02, "jake": 0.766, "dupes": 0, "warp": 1.96, "drift": 13.4, "score": 7.827}
+BEST {"file": "take-21.mp4", "aes": 6.141, "clip": 0.304, "text": 0.02, "jake": 0.766, "dupes": 0, "warp": 1.96, "drift": 13.4, "score": 7.827}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/polish.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/take.mp4 /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/final.mp4 --sr anime --grain 0 --fps 24 --max 86
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s12/final.mp4: 86 frames in, anime SR, 24 fps

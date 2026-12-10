@@ -1,0 +1,46 @@
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/animate.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s03/still.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s03/take.mp4 --dur 2.16 --fps 24 --cam push --amt 1.0 --fx  --faces all
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 18439.00it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:197: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
+  warnings.warn(
+Loading weights:   0%|          | 0/287 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/287 [00:00<00:08, 33.54it/s]Loading weights:   4%|▍         | 12/287 [00:00<00:04, 56.14it/s]Loading weights:   7%|▋         | 20/287 [00:00<00:06, 39.69it/s]Loading weights:   9%|▊         | 25/287 [00:00<00:06, 37.54it/s]Loading weights:  11%|█         | 31/287 [00:00<00:09, 28.21it/s]Loading weights:  14%|█▍        | 41/287 [00:01<00:07, 33.33it/s]Loading weights:  16%|█▌        | 46/287 [00:01<00:10, 22.41it/s]Loading weights:  17%|█▋        | 49/287 [00:01<00:11, 20.19it/s]Loading weights:  22%|██▏       | 64/287 [00:02<00:07, 31.24it/s]Loading weights:  26%|██▋       | 76/287 [00:02<00:04, 42.88it/s]Loading weights:  32%|███▏      | 91/287 [00:02<00:04, 42.44it/s]Loading weights:  37%|███▋      | 107/287 [00:02<00:04, 41.14it/s]Loading weights:  40%|████      | 115/287 [00:03<00:04, 41.51it/s]Loading weights:  45%|████▍     | 128/287 [00:03<00:03, 52.12it/s]Loading weights:  47%|████▋     | 135/287 [00:03<00:02, 54.82it/s]Loading weights:  63%|██████▎   | 181/287 [00:03<00:00, 122.50it/s]Loading weights: 100%|██████████| 287/287 [00:03<00:00, 80.86it/s] 
+[09:53:57] Load appearance_feature_extractor     live_portrait_wmg_wrapper.py:55
+           from                                                                 
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/appearance_feature_extr                                
+           actor.pth done.                                                      
+           Load motion_extractor from            live_portrait_wmg_wrapper.py:58
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/motion_extractor.pth                                   
+           done.                                                                
+           Load warping_module from              live_portrait_wmg_wrapper.py:61
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/warping_module.pth                                     
+           done.                                                                
+[09:53:58] Load spade_generator from             live_portrait_wmg_wrapper.py:64
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/spade_generator.pth                                    
+           done.                                                                
+           Load stitching_retargeting_module     live_portrait_wmg_wrapper.py:68
+           from                                                                 
+           /root/.cache/talk/weights/liveportrai                                
+           t/retargeting_models/stitching_retarg                                
+           eting_module.pth done.                                               
+using hubert chinese ori
+[09:54:00] Load motion_generator from            live_portrait_wmg_wrapper.py:82
+           /root/.cache/talk/weights/JoyVASA/mot                                
+           ion_generator/motion_generator_hubert                                
+           _chinese.pt done.                                                    
+           FaceAnalysisDIY warmup time: 0.045s           face_analysis_diy.py:79
+           LandmarkRunner warmup time: 0.083s        human_landmark_runner.py:95
+faces: 6
+  face 1/6 done
+  face 2/6 done
+  face 3/6 done
+  face 4/6 done
+  face 5/6 done
+  face 6/6 done
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s03/take.mp4: 52 frames, faces 6 in 365s, total 383s
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/polish.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s03/take.mp4 /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s03/final.mp4 --sr anime --grain 0 --fps 24 --max 51
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s03/final.mp4: 51 frames in, anime SR, 24 fps

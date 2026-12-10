@@ -1,0 +1,157 @@
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/flux_stills.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/x.png --prompt an investment banking floor at noon, a serious senior banker in a dark suit walking down the aisle between desks carrying a huge leaning tower of printed pitch books, glowing monitors, Every person in the scene is a Pixar 3D animated cartoon character --many /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/c0raw.png:0.85:1,/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/c1raw.png:0.9:2,/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/c2raw.png:0.95:3 --jake 0 --init /home/user/MA/social/vid/lib/jake-nyc/04-paperdrop.png --strength 0.85
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 78/219 [00:00<00:00, 772.52it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 1434.71it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights: 100%|██████████| 196/196 [00:00<00:00, 2087.24it/s]
+Traceback (most recent call last):
+  File "/home/user/MA/social/studio/flux_stills.py", line 173, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/MA/social/studio/flux_stills.py", line 133, in main
+    print(f'text {time.time() - t0:.0f}s', flush=True)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/flux_stills.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/x.png --prompt an investment banking floor at noon, a serious senior banker in a dark suit walking down the aisle between desks carrying a huge leaning tower of printed pitch books, glowing monitors, Every person in the scene is a Pixar 3D animated cartoon character --many /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/c0raw.png:0.85:1,/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/c1raw.png:0.9:2,/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/c2raw.png:0.95:3 --jake 0 --init /home/user/MA/social/vid/lib/jake-nyc/04-paperdrop.png --strength 0.85
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:  43%|████▎     | 95/219 [00:00<00:00, 924.35it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 1570.67it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights: 100%|██████████| 196/196 [00:00<00:00, 2639.92it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2368.52it/s]
+  0%|          | 0/5 [00:00<?, ?it/s]text 20s
+load 36s
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/flux_stills.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/c0raw.png --prompt an investment banking floor at noon, a serious senior banker in a dark suit walking down the aisle between desks carrying a huge leaning tower of printed pitch books, glowing monitors, Every person in the scene is a Pixar 3D animated cartoon character --seed 1 --jake 0 --init /home/user/MA/social/vid/lib/jake-nyc/04-paperdrop.png --strength 0.85
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:  26%|██▋       | 58/219 [00:00<00:00, 567.10it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 1665.25it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights:  61%|██████    | 119/196 [00:00<00:00, 1180.87it/s]Loading weights: 100%|██████████| 196/196 [00:00<00:00, 1169.25it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1429.69it/s]
+  0%|          | 0/5 [00:00<?, ?it/s] 20%|██        | 1/5 [01:10<04:43, 70.78s/it] 40%|████      | 2/5 [02:22<03:34, 71.36s/it] 60%|██████    | 3/5 [03:34<02:23, 71.54s/it] 80%|████████  | 4/5 [04:44<01:11, 71.05s/it]100%|██████████| 5/5 [05:54<00:00, 70.52s/it]100%|██████████| 5/5 [05:54<00:00, 70.84s/it]
+text 24s
+load 39s
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/c0raw.png 416s
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/flawcheck.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/c0raw.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/c0.png --fix
+Loading weights:   0%|          | 0/917 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 113/917 [00:00<00:00, 1097.44it/s]Loading weights:  24%|██▍       | 223/917 [00:00<00:00, 890.98it/s] Loading weights:  34%|███▍      | 316/917 [00:00<00:00, 897.68it/s]Loading weights:  44%|████▍     | 408/917 [00:00<00:00, 894.38it/s]Loading weights:  54%|█████▍    | 499/917 [00:00<00:00, 866.00it/s]Loading weights:  64%|██████▍   | 587/917 [00:00<00:00, 657.13it/s]Loading weights:  83%|████████▎ | 765/917 [00:00<00:00, 941.22it/s]Loading weights:  95%|█████████▌| 872/917 [00:00<00:00, 943.84it/s]Loading weights: 100%|██████████| 917/917 [00:01<00:00, 849.48it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+{"text": [], "faces": 2, "real_faces": 1, "caption": "The image shows a man walking in an office with a large stack of papers in his hands. He is wearing a suit and glasses and appears to be in his late twenties or early thirties. The office has a high ceiling with recessed lighting and large windows that let in natural light. There are several desks and chairs in the background, and a few people can be seen working on their computers. The overall mo", "fixed": false}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/flux_stills.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/c1raw.png --prompt an investment banking floor at noon, a serious senior banker in a dark suit walking down the aisle between desks carrying a huge leaning tower of printed pitch books, glowing monitors, Every person in the scene is a Pixar 3D animated cartoon character --seed 2 --jake 0 --init /home/user/MA/social/vid/lib/jake-nyc/04-paperdrop.png --strength 0.9
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:  45%|████▌     | 99/219 [00:00<00:00, 987.44it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 1669.55it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights: 100%|██████████| 196/196 [00:00<00:00, 3011.12it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2619.34it/s]
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [01:06<03:20, 66.98s/it] 50%|█████     | 2/4 [02:15<02:15, 67.68s/it] 75%|███████▌  | 3/4 [03:23<01:07, 67.79s/it]100%|██████████| 4/4 [04:30<00:00, 67.70s/it]100%|██████████| 4/4 [04:30<00:00, 67.66s/it]
+text 16s
+load 29s
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/c1raw.png 322s
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/flawcheck.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/c1raw.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/c1.png --fix
+Loading weights:   0%|          | 0/917 [00:00<?, ?it/s]Loading weights:  10%|█         | 93/917 [00:00<00:00, 880.60it/s]Loading weights:  20%|█▉        | 183/917 [00:00<00:00, 883.36it/s]Loading weights:  30%|██▉       | 275/917 [00:00<00:00, 855.53it/s]Loading weights:  39%|███▉      | 361/917 [00:00<00:00, 848.15it/s]Loading weights:  49%|████▉     | 448/917 [00:00<00:00, 841.69it/s]Loading weights:  58%|█████▊    | 533/917 [00:00<00:00, 558.28it/s]Loading weights:  84%|████████▍ | 773/917 [00:00<00:00, 973.74it/s]Loading weights:  97%|█████████▋| 890/917 [00:01<00:00, 868.11it/s]Loading weights: 100%|██████████| 917/917 [00:01<00:00, 830.71it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+{"text": [], "faces": 1, "real_faces": 0, "caption": "The image shows a man in a suit carrying a large stack of papers in an office. He is walking through a large room with multiple computer monitors on the walls and desks. The man is wearing a black suit, white shirt, and brown shoes. He has a serious expression on his face and is looking towards the right side of the image. The room appears to be busy with people working on their computers. The ima", "fixed": false}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/flux_stills.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/c2raw.png --prompt an investment banking floor at noon, a serious senior banker in a dark suit walking down the aisle between desks carrying a huge leaning tower of printed pitch books, glowing monitors, Every person in the scene is a Pixar 3D animated cartoon character --seed 3 --jake 0 --init /home/user/MA/social/vid/lib/jake-nyc/04-paperdrop.png --strength 0.95
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:  49%|████▉     | 107/219 [00:00<00:00, 1067.37it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 1810.24it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights: 100%|██████████| 196/196 [00:00<00:00, 2928.70it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1421.87it/s]
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [01:04<03:12, 64.05s/it] 50%|█████     | 2/4 [02:09<02:09, 64.59s/it] 75%|███████▌  | 3/4 [03:12<01:04, 64.18s/it]100%|██████████| 4/4 [04:18<00:00, 64.94s/it]100%|██████████| 4/4 [04:18<00:00, 64.70s/it]
+text 17s
+load 31s
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/c2raw.png 311s
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/flawcheck.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/c2raw.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/c2.png --fix
+Loading weights:   0%|          | 0/917 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 113/917 [00:00<00:00, 1040.95it/s]Loading weights:  24%|██▍       | 219/917 [00:00<00:00, 1022.51it/s]Loading weights:  35%|███▌      | 322/917 [00:00<00:00, 965.63it/s] Loading weights:  46%|████▌     | 419/917 [00:00<00:00, 951.62it/s]Loading weights:  56%|█████▌    | 515/917 [00:00<00:00, 594.83it/s]Loading weights:  85%|████████▌ | 783/917 [00:00<00:00, 1078.44it/s]Loading weights: 100%|██████████| 917/917 [00:00<00:00, 926.22it/s] 
+/root/.venvs/jv/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+{"text": [], "faces": 1, "real_faces": 0, "caption": "The image shows a man in a suit carrying a large stack of papers on his head. He is walking in an office with rows of computer desks and monitors in the background. The man appears to be in a hurry, as he is walking away from the camera with a determined expression on his face. The stacks of papers are neatly stacked on top of each other, covering his head and shoulders. The office has a high ceil", "fixed": false}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/shotscore.py --prompt an investment banking floor at noon, a serious senior banker in a dark suit walking down the aisle between desks carrying a huge leaning tower of printed pitch books, glowing monitors, Every person in the scene is a Pixar 3D animated cartoon character /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/c1.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/cand/c2.png
+/root/.venvs/jv/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/520 [00:00<?, ?it/s]Loading weights:  39%|███▉      | 204/520 [00:00<00:00, 2030.67it/s]Loading weights: 100%|██████████| 520/520 [00:00<00:00, 3250.58it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/transformers/image_processing_backends.py:135: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  image = torch.from_numpy(image)
+Loading pretrained model MLP from /root/.cache/torch/hub/pyiqa/sac%2Blogos%2Bava1-l14-linearMSE.pth
+{"file": "c1.png", "aes": 6.213, "clip": 0.316, "text": 0.03, "jake": 0.691, "dupes": 0, "score": 9.261}
+{"file": "c2.png", "aes": 5.632, "clip": 0.238, "text": 0.17, "jake": 0.0, "dupes": 0, "score": 3.178}
+BEST {"file": "c1.png", "aes": 6.213, "clip": 0.316, "text": 0.03, "jake": 0.691, "dupes": 0, "score": 9.261}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/ltx_i2v.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/still.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/take-7.raw.mp4 --frames 57 --seed 7 --prompt Pixar 3D animated feature film shot, every character is a Pixar cartoon character. an investment banking floor at noon, a serious senior banker in a dark suit walking down the aisle between desks carrying a huge leaning tower of printed pitch books, glowing monitors, Every person in the scene is a Pixar 3D animated cartoon character. the senior banker walks down the aisle toward the camera balancing the tall stack of pitch books. Smooth natural motion, consistent character, cinematic.
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:  52%|█████▏    | 113/219 [00:00<00:00, 1129.40it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 1803.58it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1916.46it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+There are modules in LTXVideoTransformer3DModel that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in AutoencoderKLLTXVideo that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+/root/.venvs/jv/lib/python3.13/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Loading pipeline components...:   0%|          | 0/3 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 1/3 [00:00<00:00,  4.59it/s]Loading pipeline components...: 100%|██████████| 3/3 [00:00<00:00, 13.69it/s]
+`timesteps` were passed without `sigmas`. The timesteps are used as given, while the sigmas derived from them go through the scheduler's shifting, so the two may not be consistent. Pass `sigmas` to get a shifted schedule, or pass both `sigmas` and `timesteps` to control them separately.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:17<02:03, 17.63s/it] 25%|██▌       | 2/8 [00:29<01:26, 14.48s/it] 38%|███▊      | 3/8 [00:41<01:05, 13.05s/it] 50%|█████     | 4/8 [00:53<00:50, 12.54s/it] 62%|██████▎   | 5/8 [01:04<00:36, 12.17s/it] 75%|███████▌  | 6/8 [01:16<00:23, 11.96s/it] 88%|████████▊ | 7/8 [01:27<00:11, 11.82s/it]100%|██████████| 8/8 [01:39<00:00, 11.75s/it]100%|██████████| 8/8 [01:39<00:00, 12.40s/it]
+Loading pipeline components...:   0%|          | 0/2 [00:00<?, ?it/s]Loading pipeline components...:  50%|█████     | 1/2 [00:00<00:00,  2.29it/s]Loading pipeline components...: 100%|██████████| 2/2 [00:00<00:00,  4.57it/s]
+`timesteps` were passed without `sigmas`. The timesteps are used as given, while the sigmas derived from them go through the scheduler's shifting, so the two may not be consistent. Pass `sigmas` to get a shifted schedule, or pass both `sigmas` and `timesteps` to control them separately.
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [01:27<02:54, 87.37s/it] 67%|██████▋   | 2/3 [02:50<01:25, 85.05s/it]100%|██████████| 3/3 [04:12<00:00, 83.50s/it]100%|██████████| 3/3 [04:12<00:00, 84.15s/it]
+text 16s
+load 3s
+base 105s
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/take-7.raw.mp4: 57 frames, gen 563s, total 583s
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/shotscore.py --video --prompt an investment banking floor at noon, a serious senior banker in a dark suit walking down the aisle between desks carrying a huge leaning tower of printed pitch books, glowing monitors, Every person in the scene is a Pixar 3D animated cartoon character /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/take-7.raw.mp4
+/root/.venvs/jv/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/520 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 143/520 [00:00<00:00, 1395.56it/s]Loading weights: 100%|██████████| 520/520 [00:00<00:00, 2754.14it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/transformers/image_processing_backends.py:135: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  image = torch.from_numpy(image)
+Loading pretrained model MLP from /root/.cache/torch/hub/pyiqa/sac%2Blogos%2Bava1-l14-linearMSE.pth
+{"file": "take-7.raw.mp4", "aes": 5.804, "clip": 0.322, "text": 0.04, "jake": 0.695, "dupes": 0, "warp": 2.51, "drift": 16.9, "score": 6.53}
+BEST {"file": "take-7.raw.mp4", "aes": 5.804, "clip": 0.322, "text": 0.04, "jake": 0.695, "dupes": 0, "warp": 2.51, "drift": 16.9, "score": 6.53}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/ltx_i2v.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/still.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/take-21.raw.mp4 --frames 57 --seed 21 --prompt Pixar 3D animated feature film shot, every character is a Pixar cartoon character. an investment banking floor at noon, a serious senior banker in a dark suit walking down the aisle between desks carrying a huge leaning tower of printed pitch books, glowing monitors, Every person in the scene is a Pixar 3D animated cartoon character. the senior banker walks down the aisle toward the camera balancing the tall stack of pitch books. Smooth natural motion, consistent character, cinematic.
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:  53%|█████▎    | 115/219 [00:00<00:00, 1148.23it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 1951.95it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1537.82it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+There are modules in LTXVideoTransformer3DModel that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in AutoencoderKLLTXVideo that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+/root/.venvs/jv/lib/python3.13/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Loading pipeline components...:   0%|          | 0/3 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 1/3 [00:00<00:00,  7.36it/s]Loading pipeline components...: 100%|██████████| 3/3 [00:00<00:00, 21.89it/s]
+`timesteps` were passed without `sigmas`. The timesteps are used as given, while the sigmas derived from them go through the scheduler's shifting, so the two may not be consistent. Pass `sigmas` to get a shifted schedule, or pass both `sigmas` and `timesteps` to control them separately.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:17<02:00, 17.23s/it] 25%|██▌       | 2/8 [00:28<01:23, 13.87s/it] 38%|███▊      | 3/8 [00:40<01:03, 12.76s/it] 50%|█████     | 4/8 [00:51<00:48, 12.08s/it] 62%|██████▎   | 5/8 [01:02<00:35, 11.67s/it] 75%|███████▌  | 6/8 [01:13<00:22, 11.44s/it] 88%|████████▊ | 7/8 [01:23<00:11, 11.12s/it]100%|██████████| 8/8 [01:34<00:00, 11.18s/it]100%|██████████| 8/8 [01:34<00:00, 11.87s/it]
+Loading pipeline components...:   0%|          | 0/2 [00:00<?, ?it/s]Loading pipeline components...:  50%|█████     | 1/2 [00:00<00:00,  2.53it/s]Loading pipeline components...: 100%|██████████| 2/2 [00:00<00:00,  5.06it/s]
+`timesteps` were passed without `sigmas`. The timesteps are used as given, while the sigmas derived from them go through the scheduler's shifting, so the two may not be consistent. Pass `sigmas` to get a shifted schedule, or pass both `sigmas` and `timesteps` to control them separately.
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [01:26<02:52, 86.02s/it] 67%|██████▋   | 2/3 [02:49<01:24, 84.43s/it]100%|██████████| 3/3 [04:11<00:00, 83.35s/it]100%|██████████| 3/3 [04:11<00:00, 83.80s/it]
+text 16s
+load 4s
+base 100s
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/take-21.raw.mp4: 57 frames, gen 559s, total 578s
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/shotscore.py --video --prompt an investment banking floor at noon, a serious senior banker in a dark suit walking down the aisle between desks carrying a huge leaning tower of printed pitch books, glowing monitors, Every person in the scene is a Pixar 3D animated cartoon character /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/take-21.raw.mp4
+/root/.venvs/jv/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/520 [00:00<?, ?it/s]Loading weights:  39%|███▉      | 205/520 [00:00<00:00, 2040.83it/s]Loading weights: 100%|██████████| 520/520 [00:00<00:00, 3112.01it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/transformers/image_processing_backends.py:135: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  image = torch.from_numpy(image)
+Loading pretrained model MLP from /root/.cache/torch/hub/pyiqa/sac%2Blogos%2Bava1-l14-linearMSE.pth
+{"file": "take-21.raw.mp4", "aes": 5.802, "clip": 0.312, "text": 0.02, "jake": 0.697, "dupes": 0, "warp": 3.14, "drift": 36.8, "score": 3.306}
+BEST {"file": "take-21.raw.mp4", "aes": 5.802, "clip": 0.312, "text": 0.02, "jake": 0.697, "dupes": 0, "warp": 3.14, "drift": 36.8, "score": 3.306}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/animate.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/still.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/take.mp4 --dur 2.16 --fps 24 --cam push --amt 1.0 --fx  --faces none
+Loading weights:   0%|          | 0/287 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 109/287 [00:00<00:00, 1083.38it/s]Loading weights: 100%|██████████| 287/287 [00:00<00:00, 1690.58it/s]
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/take.mp4: 52 frames, faces 0 in 1s, total 11s
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/polish.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/take.mp4 /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/final.mp4 --sr anime --grain 0 --fps 24 --max 51
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/final.mp4: 51 frames in, anime SR, 24 fps
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/shotscore.py --video --prompt an investment banking floor at noon, a serious senior banker in a dark suit walking down the aisle between desks carrying a huge leaning tower of printed pitch books, glowing monitors, Every person in the scene is a Pixar 3D animated cartoon character /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/take-7.raw.mp4
+/root/.venvs/jv/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/520 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 242/520 [00:00<00:00, 2413.47it/s]Loading weights: 100%|██████████| 520/520 [00:00<00:00, 3381.85it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/transformers/image_processing_backends.py:135: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  image = torch.from_numpy(image)
+Loading pretrained model MLP from /root/.cache/torch/hub/pyiqa/sac%2Blogos%2Bava1-l14-linearMSE.pth
+{"file": "take-7.raw.mp4", "aes": 5.804, "clip": 0.322, "text": 0.04, "jake": 0.695, "dupes": 0, "warp": 2.51, "drift": 16.9, "score": 6.53}
+BEST {"file": "take-7.raw.mp4", "aes": 5.804, "clip": 0.322, "text": 0.04, "jake": 0.695, "dupes": 0, "warp": 2.51, "drift": 16.9, "score": 6.53}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/polish.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/take.mp4 /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/final.mp4 --sr anime --grain 0 --fps 24 --max 51
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s06/final.mp4: 51 frames in, anime SR, 24 fps

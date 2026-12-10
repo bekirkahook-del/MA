@@ -1,0 +1,4 @@
+file '/home/user/MA/social/vid/2026-12-10/nyc-dealweek/out/nyc-dealweek-preview.mp4.parts/00.mp4'
+file '/home/user/MA/social/vid/2026-12-10/nyc-dealweek/out/nyc-dealweek-preview.mp4.parts/01.mp4'
+file '/home/user/MA/social/vid/2026-12-10/nyc-dealweek/out/nyc-dealweek-preview.mp4.parts/02.mp4'
+file '/home/user/MA/social/vid/2026-12-10/nyc-dealweek/out/nyc-dealweek-preview.mp4.parts/03.mp4'

@@ -1,0 +1,59 @@
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/animate.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s10/still.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s10/take.mp4 --dur 2.99 --fps 24 --cam push --amt 0.7 --fx twinkle:0.0,0.1,1.0,0.35 --faces all
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 9512.53it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:197: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
+  warnings.warn(
+Traceback (most recent call last):
+  File "/home/user/MA/social/studio/animate.py", line 379, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/MA/social/studio/animate.py", line 343, in main
+    frames, boxes = cached_faces(a, base, n)
+                    ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/user/MA/social/studio/animate.py", line 312, in cached_faces
+    R = animate_faces(base, n, a.faces, seed=a.seed, talk_bg=a.talk_bg)
+  File "/home/user/MA/social/studio/animate.py", line 110, in animate_faces
+    log(f'  face {j + 1}/{len(rigs)} done')
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/animate.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s10/still.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s10/take.mp4 --dur 2.99 --fps 24 --cam push --amt 0.7 --fx twinkle:0.0,0.1,1.0,0.35 --faces all
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 13429.41it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:197: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
+  warnings.warn(
+Loading weights:   0%|          | 0/287 [00:00<?, ?it/s]Loading weights:  52%|█████▏    | 148/287 [00:00<00:00, 1470.11it/s]Loading weights: 100%|██████████| 287/287 [00:00<00:00, 2140.43it/s]
+[15:28:00] Load appearance_feature_extractor     live_portrait_wmg_wrapper.py:55
+           from                                                                 
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/appearance_feature_extr                                
+           actor.pth done.                                                      
+[15:28:01] Load motion_extractor from            live_portrait_wmg_wrapper.py:58
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/motion_extractor.pth                                   
+           done.                                                                
+           Load warping_module from              live_portrait_wmg_wrapper.py:61
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/warping_module.pth                                     
+           done.                                                                
+           Load spade_generator from             live_portrait_wmg_wrapper.py:64
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/spade_generator.pth                                    
+           done.                                                                
+           Load stitching_retargeting_module     live_portrait_wmg_wrapper.py:68
+           from                                                                 
+           /root/.cache/talk/weights/liveportrai                                
+           t/retargeting_models/stitching_retarg                                
+           eting_module.pth done.                                               
+using hubert chinese ori
+[15:28:04] Load motion_generator from            live_portrait_wmg_wrapper.py:82
+           /root/.cache/talk/weights/JoyVASA/mot                                
+           ion_generator/motion_generator_hubert                                
+           _chinese.pt done.                                                    
+           FaceAnalysisDIY warmup time: 0.067s           face_analysis_diy.py:79
+           LandmarkRunner warmup time: 0.038s        human_landmark_runner.py:95
+faces: 1
+  face 1/1 done
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s10/take.mp4: 72 frames, faces 1 in 87s, total 103s
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/polish.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s10/take.mp4 /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s10/final.mp4 --sr anime --grain 0 --fps 24 --max 71
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s10/final.mp4: 71 frames in, anime SR, 24 fps

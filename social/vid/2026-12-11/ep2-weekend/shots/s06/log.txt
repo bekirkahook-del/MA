@@ -1,0 +1,71 @@
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/flux_stills.py /home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/cand/x.png --prompt Pixar 3D animated film still, young friends laughing at a sunny Saturday brunch table at a New York cafe, pancakes and orange juice, bright morning light, Every person in the scene is a Pixar 3D animated cartoon character, no text --many /home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/cand/c0raw.png:1.0:1,/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/cand/c1raw.png:1.0:2 --jake 0
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:  65%|██████▍   | 142/219 [00:00<00:00, 1396.84it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 1568.03it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights: 100%|██████████| 196/196 [00:00<00:00, 2227.28it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2335.17it/s]
+  0%|          | 0/4 [00:00<?, ?it/s]
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/flux_stills.py /home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/cand/x.png --prompt Pixar 3D animated film still, young friends laughing at a sunny Saturday brunch table at a New York cafe, pancakes and orange juice, bright morning light, Every person in the scene is a Pixar 3D animated cartoon character, no text --many /home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/cand/c0raw.png:1.0:1,/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/cand/c1raw.png:1.0:2 --jake 0
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:  45%|████▌     | 99/219 [00:00<00:00, 986.53it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 1740.34it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights: 100%|██████████| 196/196 [00:00<00:00, 2161.08it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2466.82it/s]
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [01:15<03:46, 75.34s/it] 50%|█████     | 2/4 [02:35<02:36, 78.19s/it] 75%|███████▌  | 3/4 [03:55<01:19, 79.06s/it]100%|██████████| 4/4 [05:13<00:00, 78.60s/it]100%|██████████| 4/4 [05:13<00:00, 78.38s/it]
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [01:16<03:50, 76.74s/it] 50%|█████     | 2/4 [02:32<02:32, 76.20s/it] 75%|███████▌  | 3/4 [03:46<01:15, 75.15s/it]100%|██████████| 4/4 [05:04<00:00, 76.27s/it]100%|██████████| 4/4 [05:04<00:00, 76.12s/it]
+text 15s
+load 29s
+/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/cand/c0raw.png 363s
+/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/cand/c1raw.png 686s
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/flawcheck.py /home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/cand/c0raw.png /home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/cand/c0.png --fix
+Loading weights:   0%|          | 0/917 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 215/917 [00:00<00:00, 1983.86it/s]Loading weights:  45%|████▌     | 414/917 [00:00<00:00, 1540.23it/s]Loading weights:  63%|██████▎   | 574/917 [00:00<00:00, 579.88it/s] Loading weights:  83%|████████▎ | 765/917 [00:00<00:00, 804.00it/s]Loading weights:  98%|█████████▊| 900/917 [00:01<00:00, 693.86it/s]Loading weights: 100%|██████████| 917/917 [00:01<00:00, 771.44it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+{"text": [], "faces": 4, "real_faces": 0, "caption": "The image shows a group of four young people sitting at a table in a restaurant. They are all smiling and appear to be enjoying their meal. On the table, there are plates of pancakes and orange juice. The restaurant has large windows that let in natural light and offer a view of the city outside. The people are dressed in casual clothes and are sitting close together, with one person holding a pho", "fixed": false}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/flawcheck.py /home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/cand/c1raw.png /home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/cand/c1.png --fix
+Loading weights:   0%|          | 0/917 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 211/917 [00:00<00:00, 2109.30it/s]Loading weights:  46%|████▌     | 422/917 [00:00<00:00, 1796.98it/s]Loading weights:  66%|██████▌   | 605/917 [00:00<00:00, 1662.84it/s]Loading weights:  90%|█████████ | 829/917 [00:00<00:00, 1856.98it/s]Loading weights: 100%|██████████| 917/917 [00:00<00:00, 1696.86it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+{"text": [], "faces": 5, "real_faces": 1, "caption": "The image shows a group of four young people sitting at a table in a restaurant. They are all smiling and appear to be enjoying their meal. The table is covered with a white tablecloth and there are plates of food and glasses of orange juice on it. The background shows a cityscape with buildings and people walking around. The overall mood of the image is cheerful and relaxed.", "fixed": false}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/shotscore.py --prompt Pixar 3D animated film still, young friends laughing at a sunny Saturday brunch table at a New York cafe, pancakes and orange juice, bright morning light, Every person in the scene is a Pixar 3D animated cartoon character, no text /home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/cand/c0.png /home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/cand/c1.png
+/root/.venvs/jv/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/520 [00:00<?, ?it/s]Loading weights:  31%|███▏      | 163/520 [00:00<00:00, 1625.06it/s]Loading weights:  81%|████████  | 422/520 [00:00<00:00, 2191.54it/s]Loading weights: 100%|██████████| 520/520 [00:00<00:00, 2565.91it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/transformers/image_processing_backends.py:135: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  image = torch.from_numpy(image)
+Loading pretrained model MLP from /root/.cache/torch/hub/pyiqa/sac%2Blogos%2Bava1-l14-linearMSE.pth
+{"file": "c0.png", "aes": 6.445, "clip": 0.392, "text": 0.08, "jake": 0.746, "dupes": 0, "score": 10.585}
+{"file": "c1.png", "aes": 5.991, "clip": 0.396, "text": 0.01, "jake": 0.737, "dupes": 0, "score": 10.335}
+BEST {"file": "c0.png", "aes": 6.445, "clip": 0.392, "text": 0.08, "jake": 0.746, "dupes": 0, "score": 10.585}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/ltx_i2v.py /home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/still.png /home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/take-7.raw.mp4 --frames 89 --seed 7 --end same --refine 0 --prompt Pixar 3D animated feature film shot, every character is a Pixar cartoon character. Pixar 3D animated film still, young friends laughing at a sunny Saturday brunch table at a New York cafe, pancakes and orange juice, bright morning light, Every person in the scene is a Pixar 3D animated cartoon character, no text. the friends laugh and toast with their glasses in the sunshine. Smooth natural motion, consistent character, cinematic.
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 2455.33it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1681.18it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+There are modules in LTXVideoTransformer3DModel that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in AutoencoderKLLTXVideo that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+/root/.venvs/jv/lib/python3.13/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Loading pipeline components...:   0%|          | 0/3 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 1/3 [00:00<00:00,  6.41it/s]Loading pipeline components...: 100%|██████████| 3/3 [00:00<00:00, 19.20it/s]
+`timesteps` were passed without `sigmas`. The timesteps are used as given, while the sigmas derived from them go through the scheduler's shifting, so the two may not be consistent. Pass `sigmas` to get a shifted schedule, or pass both `sigmas` and `timesteps` to control them separately.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:29<03:27, 29.66s/it] 25%|██▌       | 2/8 [00:55<02:43, 27.21s/it] 38%|███▊      | 3/8 [01:19<02:10, 26.04s/it] 50%|█████     | 4/8 [01:45<01:43, 25.79s/it] 62%|██████▎   | 5/8 [02:09<01:16, 25.42s/it] 75%|███████▌  | 6/8 [02:32<00:49, 24.60s/it] 88%|████████▊ | 7/8 [02:57<00:24, 24.51s/it]100%|██████████| 8/8 [03:22<00:00, 24.85s/it]100%|██████████| 8/8 [03:22<00:00, 25.36s/it]
+text 11s
+load 3s
+/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/take-7.raw.mp4: 89 frames, gen 295s, total 308s
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/shotscore.py --video --prompt Pixar 3D animated film still, young friends laughing at a sunny Saturday brunch table at a New York cafe, pancakes and orange juice, bright morning light, Every person in the scene is a Pixar 3D animated cartoon character, no text /home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/take-7.raw.mp4
+/root/.venvs/jv/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/520 [00:00<?, ?it/s]Loading weights:  45%|████▍     | 232/520 [00:00<00:00, 2310.08it/s]Loading weights: 100%|██████████| 520/520 [00:00<00:00, 2677.81it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/transformers/image_processing_backends.py:135: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  image = torch.from_numpy(image)
+Loading pretrained model MLP from /root/.cache/torch/hub/pyiqa/sac%2Blogos%2Bava1-l14-linearMSE.pth
+{"file": "take-7.raw.mp4", "aes": 6.213, "clip": 0.395, "text": 0.05, "jake": 0.709, "dupes": 0, "warp": 0.19, "drift": 9.4, "blob": 0.0, "score": 9.69}
+BEST {"file": "take-7.raw.mp4", "aes": 6.213, "clip": 0.395, "text": 0.05, "jake": 0.709, "dupes": 0, "warp": 0.19, "drift": 9.4, "blob": 0.0, "score": 9.69}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/polish.py /home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/take.mp4 /home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/final.mp4 --sr anime --grain 0 --fps 24 --max 89 --pre 540
+/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s06/final.mp4: 89 frames in, anime SR, 24 fps
+
+$ ffmpeg -v error -y -i shots/s06/final.mp4 -vf scale=w='trunc(1080*(1+0.07*(1-cos(PI*min(t/3.708,1)))/2)/2)*2':h=-2:eval=frame:flags=lanczos,crop=1080:1920 -c:v libx264 -crf 14 -preset veryfast shots/s06/final.push.mp4

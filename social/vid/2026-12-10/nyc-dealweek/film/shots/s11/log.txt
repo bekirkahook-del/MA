@@ -1,0 +1,41 @@
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/animate.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s11/still.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s11/take.mp4 --dur 1.37 --fps 24 --cam push --amt 1.0 --fx  --faces all
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 9486.53it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:197: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
+  warnings.warn(
+Loading weights:   0%|          | 0/287 [00:00<?, ?it/s]Loading weights: 100%|██████████| 287/287 [00:00<00:00, 3709.34it/s]
+[15:43:14] Load appearance_feature_extractor     live_portrait_wmg_wrapper.py:55
+           from                                                                 
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/appearance_feature_extr                                
+           actor.pth done.                                                      
+           Load motion_extractor from            live_portrait_wmg_wrapper.py:58
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/motion_extractor.pth                                   
+           done.                                                                
+           Load warping_module from              live_portrait_wmg_wrapper.py:61
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/warping_module.pth                                     
+           done.                                                                
+[15:43:15] Load spade_generator from             live_portrait_wmg_wrapper.py:64
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/spade_generator.pth                                    
+           done.                                                                
+           Load stitching_retargeting_module     live_portrait_wmg_wrapper.py:68
+           from                                                                 
+           /root/.cache/talk/weights/liveportrai                                
+           t/retargeting_models/stitching_retarg                                
+           eting_module.pth done.                                               
+using hubert chinese ori
+[15:43:17] Load motion_generator from            live_portrait_wmg_wrapper.py:82
+           /root/.cache/talk/weights/JoyVASA/mot                                
+           ion_generator/motion_generator_hubert                                
+           _chinese.pt done.                                                    
+           FaceAnalysisDIY warmup time: 0.040s           face_analysis_diy.py:79
+           LandmarkRunner warmup time: 0.031s        human_landmark_runner.py:95
+faces: 1
+  face 1/1 done
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s11/take.mp4: 33 frames, faces 1 in 41s, total 49s
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/polish.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s11/take.mp4 /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s11/final.mp4 --sr anime --grain 0 --fps 24 --max 32
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s11/final.mp4: 32 frames in, anime SR, 24 fps

@@ -1,0 +1,258 @@
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/ltx_i2v.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/still.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-7.raw.mp4 --frames 65 --seed 7 --prompt Pixar 3D animated feature film shot, every character is a Pixar cartoon character. Jake in a navy suit walking confidently toward the camera down a sunny Midtown Manhattan avenue with a coffee cup, yellow taxis and commuters, Every person in the scene is a Pixar 3D animated cartoon character. Jake strides toward the camera sipping his coffee, commuters walk past, tracking shot. Smooth natural motion, consistent character, cinematic.
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:  40%|████      | 88/219 [00:00<00:00, 862.08it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 1495.74it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1515.83it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+There are modules in LTXVideoTransformer3DModel that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in AutoencoderKLLTXVideo that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+/root/.venvs/jv/lib/python3.13/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Loading pipeline components...:   0%|          | 0/3 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 1/3 [00:00<00:00,  4.34it/s]Loading pipeline components...: 100%|██████████| 3/3 [00:00<00:00, 13.00it/s]
+`timesteps` were passed without `sigmas`. The timesteps are used as given, while the sigmas derived from them go through the scheduler's shifting, so the two may not be consistent. Pass `sigmas` to get a shifted schedule, or pass both `sigmas` and `timesteps` to control them separately.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:19<02:19, 19.89s/it] 25%|██▌       | 2/8 [00:32<01:33, 15.62s/it] 38%|███▊      | 3/8 [00:45<01:11, 14.30s/it] 50%|█████     | 4/8 [00:58<00:54, 13.74s/it] 62%|██████▎   | 5/8 [01:11<00:41, 13.75s/it] 75%|███████▌  | 6/8 [01:25<00:27, 13.65s/it] 88%|████████▊ | 7/8 [01:39<00:13, 13.70s/it]100%|██████████| 8/8 [01:52<00:00, 13.66s/it]100%|██████████| 8/8 [01:52<00:00, 14.09s/it]
+Loading pipeline components...:   0%|          | 0/2 [00:00<?, ?it/s]Loading pipeline components...: 100%|██████████| 2/2 [00:00<00:00,  2.29it/s]Loading pipeline components...: 100%|██████████| 2/2 [00:00<00:00,  2.29it/s]
+`timesteps` were passed without `sigmas`. The timesteps are used as given, while the sigmas derived from them go through the scheduler's shifting, so the two may not be consistent. Pass `sigmas` to get a shifted schedule, or pass both `sigmas` and `timesteps` to control them separately.
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [01:43<03:26, 103.10s/it] 67%|██████▋   | 2/3 [03:20<01:39, 99.57s/it] 100%|██████████| 3/3 [04:59<00:00, 99.63s/it]100%|██████████| 3/3 [04:59<00:00, 99.97s/it]
+text 20s
+load 3s
+base 119s
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-7.raw.mp4: 65 frames, gen 672s, total 694s
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/idlock.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/still.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-7.raw.mp4 /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-7.mp4
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 15838.61it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:197: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
+  warnings.warn(
+[11:25:52] Load appearance_feature_extractor     live_portrait_wmg_wrapper.py:55
+           from                                                                 
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/appearance_feature_extr                                
+           actor.pth done.                                                      
+[11:25:53] Load motion_extractor from            live_portrait_wmg_wrapper.py:58
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/motion_extractor.pth                                   
+           done.                                                                
+           Load warping_module from              live_portrait_wmg_wrapper.py:61
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/warping_module.pth                                     
+           done.                                                                
+           Load spade_generator from             live_portrait_wmg_wrapper.py:64
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/spade_generator.pth                                    
+           done.                                                                
+           Load stitching_retargeting_module     live_portrait_wmg_wrapper.py:68
+           from                                                                 
+           /root/.cache/talk/weights/liveportrai                                
+           t/retargeting_models/stitching_retarg                                
+           eting_module.pth done.                                               
+using hubert chinese ori
+[11:25:56] Load motion_generator from            live_portrait_wmg_wrapper.py:82
+           /root/.cache/talk/weights/JoyVASA/mot                                
+           ion_generator/motion_generator_hubert                                
+           _chinese.pt done.                                                    
+           FaceAnalysisDIY warmup time: 0.051s           face_analysis_diy.py:79
+[11:25:57] LandmarkRunner warmup time: 0.043s        human_landmark_runner.py:95
+{"locked": 65, "frames": 65}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/shotscore.py --video --prompt Jake in a navy suit walking confidently toward the camera down a sunny Midtown Manhattan avenue with a coffee cup, yellow taxis and commuters, Every person in the scene is a Pixar 3D animated cartoon character /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-7.mp4
+/root/.venvs/jv/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/520 [00:00<?, ?it/s]Loading weights:  50%|█████     | 261/520 [00:00<00:00, 2601.33it/s]Loading weights: 100%|██████████| 520/520 [00:00<00:00, 3272.80it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/transformers/image_processing_backends.py:135: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  image = torch.from_numpy(image)
+Loading pretrained model MLP from /root/.cache/torch/hub/pyiqa/sac%2Blogos%2Bava1-l14-linearMSE.pth
+{"file": "take-7.mp4", "aes": 6.341, "clip": 0.364, "text": 0.09, "jake": 0.857, "dupes": 0, "warp": 3.15, "score": 9.836}
+BEST {"file": "take-7.mp4", "aes": 6.341, "clip": 0.364, "text": 0.09, "jake": 0.857, "dupes": 0, "warp": 3.15, "score": 9.836}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/polish.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take.mp4 /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/final.mp4 --sr anime --grain 0 --fps 24 --max 64
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/final.mp4: 64 frames in, anime SR, 24 fps
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/idlock.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/still.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-7.raw.mp4 /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-7.mp4
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 52074.03it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:197: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
+  warnings.warn(
+[11:54:59] Load appearance_feature_extractor     live_portrait_wmg_wrapper.py:55
+           from                                                                 
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/appearance_feature_extr                                
+           actor.pth done.                                                      
+           Load motion_extractor from            live_portrait_wmg_wrapper.py:58
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/motion_extractor.pth                                   
+           done.                                                                
+[11:55:00] Load warping_module from              live_portrait_wmg_wrapper.py:61
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/warping_module.pth                                     
+           done.                                                                
+           Load spade_generator from             live_portrait_wmg_wrapper.py:64
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/spade_generator.pth                                    
+           done.                                                                
+           Load stitching_retargeting_module     live_portrait_wmg_wrapper.py:68
+           from                                                                 
+           /root/.cache/talk/weights/liveportrai                                
+           t/retargeting_models/stitching_retarg                                
+           eting_module.pth done.                                               
+using hubert chinese ori
+[11:55:02] Load motion_generator from            live_portrait_wmg_wrapper.py:82
+           /root/.cache/talk/weights/JoyVASA/mot                                
+           ion_generator/motion_generator_hubert                                
+           _chinese.pt done.                                                    
+           FaceAnalysisDIY warmup time: 0.042s           face_analysis_diy.py:79
+           LandmarkRunner warmup time: 0.037s        human_landmark_runner.py:95
+{"locked": 65, "frames": 65}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/shotscore.py --video --prompt Jake in a navy suit walking confidently toward the camera down a sunny Midtown Manhattan avenue with a coffee cup, yellow taxis and commuters, Every person in the scene is a Pixar 3D animated cartoon character /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-7.raw.mp4 /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-7.mp4
+/root/.venvs/jv/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/520 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 296/520 [00:00<00:00, 2952.20it/s]Loading weights: 100%|██████████| 520/520 [00:00<00:00, 3750.40it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/transformers/image_processing_backends.py:135: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  image = torch.from_numpy(image)
+Loading pretrained model MLP from /root/.cache/torch/hub/pyiqa/sac%2Blogos%2Bava1-l14-linearMSE.pth
+{"file": "take-7.raw.mp4", "aes": 6.1, "clip": 0.364, "text": 0.09, "jake": 0.775, "dupes": 0, "warp": 3.14, "drift": 13.3, "score": 8.011}
+{"file": "take-7.mp4", "aes": 6.218, "clip": 0.367, "text": 0.09, "jake": 0.833, "dupes": 0, "warp": 3.15, "drift": 10.6, "score": 8.915}
+BEST {"file": "take-7.mp4", "aes": 6.218, "clip": 0.367, "text": 0.09, "jake": 0.833, "dupes": 0, "warp": 3.15, "drift": 10.6, "score": 8.915}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/polish.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take.mp4 /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/final.mp4 --sr anime --grain 0 --fps 24 --max 64
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/final.mp4: 64 frames in, anime SR, 24 fps
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/ltx_i2v.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/still.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-21.raw.mp4 --frames 65 --seed 21 --prompt Pixar 3D animated feature film shot, every character is a Pixar cartoon character. Jake in a navy suit walking confidently toward the camera down a sunny Midtown Manhattan avenue with a coffee cup, yellow taxis and commuters, Every person in the scene is a Pixar 3D animated cartoon character. Jake in his navy suit and navy suit trousers strides toward the camera sipping his coffee, commuters walk past, tracking shot. Smooth natural motion, consistent character, cinematic.
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 71/219 [00:00<00:00, 700.21it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 1378.31it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2635.09it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+There are modules in LTXVideoTransformer3DModel that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in AutoencoderKLLTXVideo that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+/root/.venvs/jv/lib/python3.13/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Loading pipeline components...:   0%|          | 0/3 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 1/3 [00:00<00:00,  7.74it/s]Loading pipeline components...: 100%|██████████| 3/3 [00:00<00:00, 23.07it/s]
+`timesteps` were passed without `sigmas`. The timesteps are used as given, while the sigmas derived from them go through the scheduler's shifting, so the two may not be consistent. Pass `sigmas` to get a shifted schedule, or pass both `sigmas` and `timesteps` to control them separately.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:15<01:47, 15.39s/it] 25%|██▌       | 2/8 [00:29<01:27, 14.52s/it] 38%|███▊      | 3/8 [00:43<01:12, 14.44s/it] 50%|█████     | 4/8 [00:58<00:58, 14.70s/it] 62%|██████▎   | 5/8 [01:13<00:43, 14.58s/it] 75%|███████▌  | 6/8 [01:28<00:29, 14.79s/it] 88%|████████▊ | 7/8 [01:44<00:15, 15.10s/it]100%|██████████| 8/8 [01:58<00:00, 14.89s/it]100%|██████████| 8/8 [01:58<00:00, 14.81s/it]
+Loading pipeline components...:   0%|          | 0/2 [00:00<?, ?it/s]Loading pipeline components...: 100%|██████████| 2/2 [00:00<00:00,  8.47it/s]Loading pipeline components...: 100%|██████████| 2/2 [00:00<00:00,  8.47it/s]
+`timesteps` were passed without `sigmas`. The timesteps are used as given, while the sigmas derived from them go through the scheduler's shifting, so the two may not be consistent. Pass `sigmas` to get a shifted schedule, or pass both `sigmas` and `timesteps` to control them separately.
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [01:39<03:19, 99.76s/it] 67%|██████▋   | 2/3 [03:19<01:39, 100.00s/it]100%|██████████| 3/3 [05:00<00:00, 100.38s/it]100%|██████████| 3/3 [05:00<00:00, 100.25s/it]
+text 17s
+load 2s
+base 122s
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-21.raw.mp4: 65 frames, gen 661s, total 680s
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/idlock.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/still.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-21.raw.mp4 /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-21.mp4
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 10404.03it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:197: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
+  warnings.warn(
+[15:04:40] Load appearance_feature_extractor     live_portrait_wmg_wrapper.py:55
+           from                                                                 
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/appearance_feature_extr                                
+           actor.pth done.                                                      
+[15:04:41] Load motion_extractor from            live_portrait_wmg_wrapper.py:58
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/motion_extractor.pth                                   
+           done.                                                                
+           Load warping_module from              live_portrait_wmg_wrapper.py:61
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/warping_module.pth                                     
+           done.                                                                
+           Load spade_generator from             live_portrait_wmg_wrapper.py:64
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/spade_generator.pth                                    
+           done.                                                                
+           Load stitching_retargeting_module     live_portrait_wmg_wrapper.py:68
+           from                                                                 
+           /root/.cache/talk/weights/liveportrai                                
+           t/retargeting_models/stitching_retarg                                
+           eting_module.pth done.                                               
+using hubert chinese ori
+[15:04:44] Load motion_generator from            live_portrait_wmg_wrapper.py:82
+           /root/.cache/talk/weights/JoyVASA/mot                                
+           ion_generator/motion_generator_hubert                                
+           _chinese.pt done.                                                    
+           FaceAnalysisDIY warmup time: 0.044s           face_analysis_diy.py:79
+           LandmarkRunner warmup time: 0.036s        human_landmark_runner.py:95
+{"locked": 65, "frames": 65}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/shotscore.py --video --prompt Jake in a navy suit walking confidently toward the camera down a sunny Midtown Manhattan avenue with a coffee cup, yellow taxis and commuters, Every person in the scene is a Pixar 3D animated cartoon character /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-21.raw.mp4 /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-21.mp4
+/root/.venvs/jv/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/520 [00:00<?, ?it/s]Loading weights:  41%|████▏     | 215/520 [00:00<00:00, 2144.65it/s]Loading weights: 100%|██████████| 520/520 [00:00<00:00, 3132.90it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/transformers/image_processing_backends.py:135: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  image = torch.from_numpy(image)
+Loading pretrained model MLP from /root/.cache/torch/hub/pyiqa/sac%2Blogos%2Bava1-l14-linearMSE.pth
+{"file": "take-21.raw.mp4", "aes": 6.242, "clip": 0.367, "text": 0.06, "jake": 0.808, "dupes": 0, "warp": 3.3, "drift": 19.0, "score": 7.574}
+{"file": "take-21.mp4", "aes": 6.281, "clip": 0.368, "text": 0.1, "jake": 0.845, "dupes": 0, "warp": 3.32, "drift": 20.3, "score": 7.526}
+BEST {"file": "take-21.raw.mp4", "aes": 6.242, "clip": 0.367, "text": 0.06, "jake": 0.808, "dupes": 0, "warp": 3.3, "drift": 19.0, "score": 7.574}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/polish.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take.mp4 /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/final.mp4 --sr anime --grain 0 --fps 24 --max 64
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/final.mp4: 64 frames in, anime SR, 24 fps
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/ltx_i2v.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/still.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-7.raw.mp4 --frames 65 --seed 7 --prompt Pixar 3D animated feature film shot, every character is a Pixar cartoon character. medium shot from the waist up, Jake in a navy suit walking confidently toward the camera down a sunny Midtown Manhattan avenue with a coffee cup, yellow taxis behind him, Every person in the scene is a Pixar 3D animated cartoon character. Jake walks toward the camera sipping his coffee, gentle walking bob, the city moves behind him, tracking shot. Smooth natural motion, consistent character, cinematic.
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:   1%|          | 2/219 [00:00<00:29,  7.30it/s]Loading weights:   1%|▏         | 3/219 [00:00<00:29,  7.44it/s]Loading weights:   2%|▏         | 4/219 [00:00<00:44,  4.81it/s]Loading weights:   2%|▏         | 5/219 [00:01<01:02,  3.44it/s]Loading weights:   4%|▎         | 8/219 [00:02<01:18,  2.69it/s]Loading weights:   4%|▍         | 9/219 [00:03<01:43,  2.03it/s]Loading weights:   5%|▍         | 10/219 [00:03<01:25,  2.43it/s]Loading weights:   5%|▌         | 11/219 [00:03<01:13,  2.82it/s]Loading weights:   6%|▋         | 14/219 [00:03<00:40,  5.08it/s]Loading weights:   8%|▊         | 17/219 [00:04<00:26,  7.59it/s]Loading weights:   9%|▊         | 19/219 [00:04<00:35,  5.67it/s]Loading weights:  10%|█         | 22/219 [00:05<00:56,  3.51it/s]Loading weights:  11%|█         | 23/219 [00:06<01:06,  2.94it/s]Loading weights:  11%|█▏        | 25/219 [00:06<00:51,  3.76it/s]Loading weights:  12%|█▏        | 26/219 [00:06<00:46,  4.16it/s]Loading weights:  13%|█▎        | 28/219 [00:07<00:38,  4.94it/s]Loading weights:  14%|█▎        | 30/219 [00:07<00:35,  5.27it/s]Loading weights:  14%|█▍        | 31/219 [00:07<00:42,  4.47it/s]Loading weights:  16%|█▌        | 35/219 [00:08<00:26,  6.82it/s]Loading weights:  16%|█▋        | 36/219 [00:08<00:43,  4.25it/s]Loading weights:  17%|█▋        | 37/219 [00:09<00:41,  4.40it/s]Loading weights:  18%|█▊        | 39/219 [00:09<00:32,  5.55it/s]Loading weights:  19%|█▊        | 41/219 [00:09<00:29,  6.14it/s]Loading weights:  20%|██        | 44/219 [00:09<00:22,  7.75it/s]Loading weights:  21%|██        | 45/219 [00:10<00:28,  6.02it/s]Loading weights:  22%|██▏       | 48/219 [00:10<00:27,  6.27it/s]Loading weights:  23%|██▎       | 50/219 [00:10<00:26,  6.33it/s]Loading weights:  24%|██▎       | 52/219 [00:11<00:23,  7.09it/s]Loading weights:  24%|██▍       | 53/219 [00:11<00:24,  6.87it/s]Loading weights:  25%|██▍       | 54/219 [00:11<00:23,  7.06it/s]Loading weights:  25%|██▌       | 55/219 [00:11<00:31,  5.24it/s]Loading weights:  26%|██▌       | 57/219 [00:11<00:23,  6.81it/s]Loading weights:  26%|██▋       | 58/219 [00:12<00:23,  6.83it/s]Loading weights:  27%|██▋       | 60/219 [00:12<00:20,  7.77it/s]Loading weights:  28%|██▊       | 62/219 [00:12<00:16,  9.34it/s]Loading weights:  30%|██▉       | 65/219 [00:13<00:33,  4.58it/s]Loading weights:  30%|███       | 66/219 [00:14<00:45,  3.39it/s]Loading weights:  31%|███       | 67/219 [00:15<01:04,  2.36it/s]Loading weights:  31%|███       | 68/219 [00:15<01:09,  2.18it/s]Loading weights:  32%|███▏      | 69/219 [00:16<01:11,  2.10it/s]Loading weights:  32%|███▏      | 71/219 [00:16<01:02,  2.36it/s]Loading weights:  33%|███▎      | 72/219 [00:17<00:56,  2.60it/s]Loading weights:  35%|███▍      | 76/219 [00:17<00:27,  5.19it/s]Loading weights:  36%|███▌      | 78/219 [00:17<00:22,  6.31it/s]Loading weights:  37%|███▋      | 80/219 [00:17<00:23,  6.01it/s]Loading weights:  37%|███▋      | 81/219 [00:18<00:30,  4.47it/s]Loading weights:  40%|███▉      | 87/219 [00:19<00:21,  6.21it/s]Loading weights:  40%|████      | 88/219 [00:19<00:27,  4.76it/s]Loading weights:  41%|████      | 90/219 [00:21<00:46,  2.78it/s]Loading weights:  42%|████▏     | 91/219 [00:21<00:49,  2.58it/s]Loading weights:  43%|████▎     | 94/219 [00:22<00:36,  3.41it/s]Loading weights:  43%|████▎     | 95/219 [00:22<00:40,  3.10it/s]Loading weights:  44%|████▍     | 96/219 [00:22<00:40,  3.07it/s]Loading weights:  44%|████▍     | 97/219 [00:23<00:39,  3.05it/s]Loading weights:  45%|████▍     | 98/219 [00:23<00:35,  3.41it/s]Loading weights:  46%|████▌     | 100/219 [00:23<00:26,  4.41it/s]Loading weights:  46%|████▌     | 101/219 [00:24<00:31,  3.71it/s]Loading weights:  47%|████▋     | 102/219 [00:24<00:41,  2.81it/s]Loading weights:  47%|████▋     | 103/219 [00:25<00:51,  2.24it/s]Loading weights:  48%|████▊     | 105/219 [00:26<00:48,  2.37it/s]Loading weights:  49%|████▉     | 107/219 [00:26<00:32,  3.42it/s]Loading weights:  51%|█████     | 112/219 [00:26<00:14,  7.19it/s]Loading weights:  52%|█████▏    | 114/219 [00:26<00:16,  6.56it/s]Loading weights:  53%|█████▎    | 116/219 [00:28<00:27,  3.81it/s]Loading weights:  53%|█████▎    | 117/219 [00:28<00:24,  4.18it/s]Loading weights:  54%|█████▍    | 118/219 [00:28<00:23,  4.33it/s]Loading weights:  56%|█████▌    | 122/219 [00:28<00:14,  6.87it/s]Loading weights:  57%|█████▋    | 124/219 [00:29<00:16,  5.68it/s]Loading weights:  57%|█████▋    | 125/219 [00:29<00:22,  4.21it/s]Loading weights:  58%|█████▊    | 127/219 [00:30<00:19,  4.83it/s]Loading weights:  58%|█████▊    | 128/219 [00:30<00:24,  3.72it/s]Loading weights:  59%|█████▉    | 129/219 [00:31<00:31,  2.82it/s]Loading weights:  59%|█████▉    | 130/219 [00:31<00:28,  3.13it/s]Loading weights: 100%|██████████| 219/219 [00:31<00:00,  6.96it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1166.61it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+There are modules in LTXVideoTransformer3DModel that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in AutoencoderKLLTXVideo that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+/root/.venvs/jv/lib/python3.13/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Loading pipeline components...:   0%|          | 0/3 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 1/3 [00:00<00:01,  1.11it/s]Loading pipeline components...: 100%|██████████| 3/3 [00:00<00:00,  3.31it/s]
+`timesteps` were passed without `sigmas`. The timesteps are used as given, while the sigmas derived from them go through the scheduler's shifting, so the two may not be consistent. Pass `sigmas` to get a shifted schedule, or pass both `sigmas` and `timesteps` to control them separately.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [02:05<14:36, 125.27s/it] 25%|██▌       | 2/8 [02:21<06:05, 60.97s/it]  38%|███▊      | 3/8 [02:37<03:23, 40.65s/it] 50%|█████     | 4/8 [02:54<02:04, 31.22s/it] 62%|██████▎   | 5/8 [03:11<01:18, 26.16s/it] 75%|███████▌  | 6/8 [03:26<00:44, 22.25s/it] 88%|████████▊ | 7/8 [03:42<00:20, 20.30s/it]100%|██████████| 8/8 [03:58<00:00, 18.94s/it]100%|██████████| 8/8 [03:58<00:00, 29.83s/it]
+Loading pipeline components...:   0%|          | 0/2 [00:00<?, ?it/s]Loading pipeline components...: 100%|██████████| 2/2 [00:16<00:00,  8.18s/it]Loading pipeline components...: 100%|██████████| 2/2 [00:16<00:00,  8.18s/it]
+`timesteps` were passed without `sigmas`. The timesteps are used as given, while the sigmas derived from them go through the scheduler's shifting, so the two may not be consistent. Pass `sigmas` to get a shifted schedule, or pass both `sigmas` and `timesteps` to control them separately.
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [01:54<03:49, 114.87s/it] 67%|██████▋   | 2/3 [03:41<01:50, 110.19s/it]100%|██████████| 3/3 [05:29<00:00, 108.91s/it]100%|██████████| 3/3 [05:29<00:00, 109.72s/it]
+text 259s
+load 75s
+base 268s
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-7.raw.mp4: 65 frames, gen 890s, total 1224s
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/idlock.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/still.png /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-7.raw.mp4 /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-7.mp4
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 13711.55it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:197: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
+  warnings.warn(
+[17:29:29] Load appearance_feature_extractor     live_portrait_wmg_wrapper.py:55
+           from                                                                 
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/appearance_feature_extr                                
+           actor.pth done.                                                      
+[17:29:34] Load motion_extractor from            live_portrait_wmg_wrapper.py:58
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/motion_extractor.pth                                   
+           done.                                                                
+[17:29:40] Load warping_module from              live_portrait_wmg_wrapper.py:61
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/warping_module.pth                                     
+           done.                                                                
+[17:29:48] Load spade_generator from             live_portrait_wmg_wrapper.py:64
+           /root/.cache/talk/weights/liveportrai                                
+           t/base_models/spade_generator.pth                                    
+           done.                                                                
+           Load stitching_retargeting_module     live_portrait_wmg_wrapper.py:68
+           from                                                                 
+           /root/.cache/talk/weights/liveportrai                                
+           t/retargeting_models/stitching_retarg                                
+           eting_module.pth done.                                               
+using hubert chinese ori
+[17:30:26] Load motion_generator from            live_portrait_wmg_wrapper.py:82
+           /root/.cache/talk/weights/JoyVASA/mot                                
+           ion_generator/motion_generator_hubert                                
+           _chinese.pt done.                                                    
+[17:30:27] FaceAnalysisDIY warmup time: 0.205s           face_analysis_diy.py:79
+[17:30:31] LandmarkRunner warmup time: 0.038s        human_landmark_runner.py:95
+{"locked": 65, "frames": 65}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/shotscore.py --video --prompt medium shot from the waist up, Jake in a navy suit walking confidently toward the camera down a sunny Midtown Manhattan avenue with a coffee cup, yellow taxis behind him, Every person in the scene is a Pixar 3D animated cartoon character /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-7.raw.mp4 /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take-7.mp4
+/root/.venvs/jv/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/520 [00:00<?, ?it/s]Loading weights:   1%|▏         | 7/520 [00:00<00:11, 45.05it/s]Loading weights:   2%|▏         | 12/520 [00:00<00:37, 13.73it/s]Loading weights:   3%|▎         | 15/520 [00:01<00:43, 11.73it/s]Loading weights:   3%|▎         | 17/520 [00:01<00:39, 12.64it/s]Loading weights:   4%|▎         | 19/520 [00:01<00:38, 13.11it/s]Loading weights:   4%|▍         | 21/520 [00:01<00:35, 14.15it/s]Loading weights:   4%|▍         | 23/520 [00:01<00:32, 15.14it/s]Loading weights:   6%|▌         | 30/520 [00:01<00:18, 26.30it/s]Loading weights:   7%|▋         | 34/520 [00:02<00:32, 14.81it/s]Loading weights:   8%|▊         | 40/520 [00:02<00:22, 21.19it/s]Loading weights:   8%|▊         | 44/520 [00:02<00:20, 22.89it/s]Loading weights:   9%|▉         | 48/520 [00:02<00:27, 17.06it/s]Loading weights:  10%|█         | 53/520 [00:03<00:24, 19.15it/s]Loading weights:  12%|█▏        | 64/520 [00:03<00:19, 23.15it/s]Loading weights:  13%|█▎        | 68/520 [00:03<00:27, 16.19it/s]Loading weights:  14%|█▎        | 71/520 [00:04<00:29, 15.32it/s]Loading weights:  14%|█▍        | 73/520 [00:04<00:38, 11.74it/s]Loading weights:  15%|█▍        | 76/520 [00:04<00:37, 11.80it/s]Loading weights:  15%|█▌        | 78/520 [00:05<00:37, 11.71it/s]Loading weights:  16%|█▌        | 81/520 [00:05<00:46,  9.47it/s]Loading weights:  16%|█▌        | 83/520 [00:05<00:55,  7.88it/s]Loading weights:  16%|█▋        | 85/520 [00:06<01:02,  6.95it/s]Loading weights:  17%|█▋        | 90/520 [00:06<00:42, 10.07it/s]Loading weights:  18%|█▊        | 94/520 [00:06<00:38, 11.02it/s]Loading weights:  18%|█▊        | 96/520 [00:07<00:49,  8.48it/s]Loading weights:  19%|█▉        | 98/520 [00:07<00:50,  8.33it/s]Loading weights:  19%|█▉        | 101/520 [00:07<00:53,  7.82it/s]Loading weights:  20%|█▉        | 102/520 [00:08<00:53,  7.85it/s]Loading weights:  20%|██        | 104/520 [00:08<00:52,  7.90it/s]Loading weights:  21%|██        | 109/520 [00:08<00:36, 11.16it/s]Loading weights:  22%|██▏       | 114/520 [00:08<00:31, 12.94it/s]Loading weights:  22%|██▏       | 116/520 [00:09<00:44,  9.16it/s]Loading weights:  23%|██▎       | 120/520 [00:09<00:37, 10.63it/s]Loading weights:  24%|██▍       | 125/520 [00:09<00:28, 13.78it/s]Loading weights:  24%|██▍       | 127/520 [00:10<00:35, 10.96it/s]Loading weights:  25%|██▍       | 129/520 [00:10<00:34, 11.44it/s]Loading weights:  25%|██▌       | 131/520 [00:10<00:39,  9.75it/s]Loading weights:  26%|██▋       | 137/520 [00:11<00:38,  9.97it/s]Loading weights:  27%|██▋       | 139/520 [00:11<00:53,  7.08it/s]Loading weights:  28%|██▊       | 144/520 [00:11<00:35, 10.56it/s]Loading weights:  28%|██▊       | 146/520 [00:12<00:32, 11.37it/s]Loading weights:  29%|██▊       | 149/520 [00:12<00:39,  9.49it/s]Loading weights:  30%|██▉       | 155/520 [00:13<00:33, 10.80it/s]Loading weights:  30%|███       | 157/520 [00:13<00:36,  9.95it/s]Loading weights:  31%|███       | 159/520 [00:13<00:36,  9.98it/s]Loading weights:  31%|███       | 161/520 [00:13<00:33, 10.78it/s]Loading weights:  32%|███▏      | 164/520 [00:13<00:34, 10.27it/s]Loading weights:  32%|███▏      | 167/520 [00:14<00:29, 11.87it/s]Loading weights:  32%|███▎      | 169/520 [00:14<00:35, 10.02it/s]Loading weights:  33%|███▎      | 171/520 [00:14<00:37,  9.35it/s]Loading weights:  33%|███▎      | 173/520 [00:14<00:41,  8.33it/s]Loading weights:  35%|███▍      | 180/520 [00:15<00:21, 15.61it/s]Loading weights:  36%|███▌      | 185/520 [00:15<00:16, 20.48it/s]Loading weights:  36%|███▌      | 188/520 [00:15<00:26, 12.56it/s]Loading weights:  37%|███▋      | 191/520 [00:15<00:23, 14.25it/s]Loading weights:  37%|███▋      | 194/520 [00:16<00:32,  9.99it/s]Loading weights:  38%|███▊      | 196/520 [00:16<00:32, 10.00it/s]Loading weights:  38%|███▊      | 198/520 [00:17<00:46,  6.92it/s]Loading weights:  39%|███▊      | 201/520 [00:17<00:45,  6.98it/s]Loading weights:  39%|███▉      | 203/520 [00:17<00:41,  7.58it/s]Loading weights:  39%|███▉      | 205/520 [00:18<00:39,  8.03it/s]Loading weights:  40%|████      | 210/520 [00:18<00:32,  9.46it/s]Loading weights:  42%|████▏     | 216/520 [00:18<00:28, 10.72it/s]Loading weights:  42%|████▏     | 219/520 [00:19<00:29, 10.33it/s]Loading weights:  43%|████▎     | 224/520 [00:19<00:25, 11.61it/s]Loading weights:  43%|████▎     | 226/520 [00:19<00:23, 12.28it/s]Loading weights:  44%|████▍     | 228/520 [00:20<00:26, 10.87it/s]Loading weights:  44%|████▍     | 230/520 [00:20<00:29,  9.80it/s]Loading weights:  45%|████▌     | 234/520 [00:20<00:22, 12.47it/s]Loading weights:  45%|████▌     | 236/520 [00:20<00:25, 11.01it/s]Loading weights:  46%|████▌     | 238/520 [00:21<00:41,  6.79it/s]Loading weights:  47%|████▋     | 243/520 [00:21<00:32,  8.61it/s]Loading weights:  47%|████▋     | 245/520 [00:22<00:38,  7.13it/s]Loading weights:  48%|████▊     | 248/520 [00:22<00:34,  7.94it/s]Loading weights:  48%|████▊     | 250/520 [00:22<00:31,  8.69it/s]Loading weights:  49%|████▉     | 254/520 [00:22<00:22, 11.74it/s]Loading weights:  49%|████▉     | 256/520 [00:23<00:37,  6.96it/s]Loading weights:  50%|████▉     | 258/520 [00:23<00:34,  7.69it/s]Loading weights:  50%|█████     | 261/520 [00:23<00:29,  8.85it/s]Loading weights:  51%|█████     | 263/520 [00:24<00:43,  5.94it/s]Loading weights:  52%|█████▏    | 268/520 [00:25<00:31,  7.99it/s]Loading weights:  52%|█████▏    | 271/520 [00:25<00:39,  6.29it/s]Loading weights:  52%|█████▎    | 273/520 [00:25<00:36,  6.69it/s]Loading weights:  53%|█████▎    | 275/520 [00:26<00:38,  6.29it/s]Loading weights:  54%|█████▍    | 283/520 [00:26<00:25,  9.46it/s]Loading weights:  55%|█████▍    | 284/520 [00:27<00:27,  8.43it/s]Loading weights:  55%|█████▌    | 286/520 [00:27<00:32,  7.12it/s]Loading weights:  56%|█████▌    | 292/520 [00:28<00:24,  9.18it/s]Loading weights:  56%|█████▋    | 293/520 [00:28<00:28,  8.00it/s]Loading weights:  57%|█████▋    | 295/520 [00:28<00:26,  8.58it/s]Loading weights:  57%|█████▋    | 297/520 [00:28<00:25,  8.92it/s]Loading weights:  58%|█████▊    | 301/520 [00:29<00:24,  9.02it/s]Loading weights:  58%|█████▊    | 302/520 [00:29<00:26,  8.16it/s]Loading weights:  58%|█████▊    | 303/520 [00:29<00:28,  7.72it/s]Loading weights:  58%|█████▊    | 304/520 [00:29<00:32,  6.61it/s]Loading weights:  60%|█████▉    | 311/520 [00:30<00:17, 11.75it/s]Loading weights:  61%|██████    | 317/520 [00:30<00:14, 13.73it/s]Loading weights:  61%|██████▏   | 319/520 [00:30<00:15, 12.77it/s]Loading weights:  63%|██████▎   | 328/520 [00:31<00:13, 14.67it/s]Loading weights:  63%|██████▎   | 330/520 [00:31<00:13, 13.92it/s]Loading weights:  64%|██████▍   | 332/520 [00:31<00:13, 13.52it/s]Loading weights: 100%|██████████| 520/520 [00:31<00:00, 16.50it/s]
+/root/.venvs/jv/lib/python3.13/site-packages/transformers/image_processing_backends.py:135: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  image = torch.from_numpy(image)
+Loading pretrained model MLP from /root/.cache/torch/hub/pyiqa/sac%2Blogos%2Bava1-l14-linearMSE.pth
+{"file": "take-7.raw.mp4", "aes": 6.23, "clip": 0.329, "text": 0.02, "jake": 0.825, "dupes": 0, "warp": 1.41, "drift": 30.0, "score": 6.245}
+{"file": "take-7.mp4", "aes": 6.301, "clip": 0.326, "text": 0.02, "jake": 0.848, "dupes": 0, "warp": 1.42, "drift": 30.0, "score": 6.415}
+BEST {"file": "take-7.mp4", "aes": 6.301, "clip": 0.326, "text": 0.02, "jake": 0.848, "dupes": 0, "warp": 1.42, "drift": 30.0, "score": 6.415}
+
+$ /root/.venvs/jv/bin/python /home/user/MA/social/studio/polish.py /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/take.mp4 /home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/final.mp4 --sr anime --grain 0 --fps 24 --max 64
+/home/user/MA/social/vid/2026-12-10/nyc-dealweek/film/shots/s05/final.mp4: 64 frames in, anime SR, 24 fps

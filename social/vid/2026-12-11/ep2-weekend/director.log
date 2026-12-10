@@ -1,0 +1,115 @@
+START ep2-weekend 23:14:54
+[s01] still
+[s01] motion
+START ep2-weekend 23:26:25
+[s01] still
+[s01] motion
+START 2026-12-11/ep2-weekend 23:55:09
+[s01] still
+[s01] motion
+START 2026-12-11/ep2-weekend 00:26:34
+[s01] still
+[s01] motion
+[s01] done 0.879
+[s02] still
+[s02] motion
+START 2026-12-11/ep2-weekend 00:44:57
+[s01] still
+[s01] motion
+[s01] done 0.879
+[s02] still
+[s02] motion
+[s02] done 0.895
+[s03] still
+[s03] motion
+[s03] done 0.599
+[s04] still
+[s04] motion
+[s04] done 0.902
+[s05] still
+[s05] motion
+[s05] done 0.656
+[s06] still
+START 2026-12-11/ep2-weekend 02:30:34
+[s01] still
+[s01] motion
+[s01] done 0.879
+[s02] still
+[s02] motion
+[s02] done 0.895
+[s03] still
+[s03] motion
+[s03] done 0.67
+[s04] still
+[s04] motion
+[s04] done 0.868
+[s05] still
+[s05] motion
+[s05] done 0.654
+[s06] still
+[s06] motion
+[s06] done 0.709
+[s07] still
+[s07] motion
+[s07] done 0.943
+[s08] still
+[s08] motion
+[s08] done 0.789
+[s09] still
+[s09] motion
+[s09] done 0.613
+[s10] still
+[s10] motion
+START /home/user/MA/social/vid/2026-12-11/ep2-weekend 04:38:10
+[s01] still
+[s01] motion
+[s01] done 0.879
+[s02] still
+[s02] motion
+[s02] done 0.895
+[s03] still
+[s03] motion
+[s03] done 0.67
+[s04] still
+[s04] motion
+[s04] done 0.868
+[s05] still
+[s05] motion
+[s05] done 0.654
+[s06] still
+[s06] motion
+[s06] done 0.709
+[s07] still
+[s07] motion
+[s07] done 0.943
+[s08] still
+[s08] motion
+[s08] done 0.789
+[s09] still
+[s09] motion
+[s09] done 0.613
+[s10] still
+[s10] motion
+END /home/user/MA/social/vid/2026-12-11/ep2-weekend 05:07:38
+[s10] still
+[s10] motion
+[s10] done "rig"
+ALLDONE
+S10FIX START 05:23:05
+[s10] still
+[s10] motion
+S10FIX END 05:26:27
+FIX s01,s10 05:31:12
+[s01] still
+[s01] motion
+FIX s01,s10 06:02:19
+[s01] still
+[s01] motion
+[s01] done 0.905
+[s10] still
+[s10] motion
+END ep2-fixes 06:38:22
+[s10] still
+[s10] motion
+[s10] done 0.856
+ALLDONE

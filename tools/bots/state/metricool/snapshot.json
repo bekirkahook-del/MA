@@ -1,25 +1,25 @@
 {
-  "pulled": "2026-12-09",
-  "note": "Metricool brand 7259200. now = Dec 2-8 (sum), prev = Nov 25-Dec 1. Followers: now = Dec 8, prev = Dec 1. Dec 8 may be a partial day. Aggregates only.",
+  "pulled": "2026-12-10",
+  "note": "Metricool brand 7259200. now = Dec 4-9 (6 days, sum), prev = Nov 27-Dec 2 (6 days, sum). Followers: now = Dec 9, prev = Dec 2. Dec 9 may be a partial day. Aggregates only.",
   "platforms": {
     "instagram": {
       "views": {
-        "now": 13290,
-        "prev": 16619
+        "now": 12333,
+        "prev": 17577
       },
       "followers": {
-        "now": 414,
-        "prev": 425
+        "now": 413,
+        "prev": 423
       }
     },
     "tiktok": {
       "views": {
-        "now": 6534,
-        "prev": 10070
+        "now": 5332,
+        "prev": 7009
       },
       "followers": {
-        "now": 1721,
-        "prev": 1745
+        "now": 1716,
+        "prev": 1739
       }
     }
   },
@@ -39,7 +39,8 @@
         "12-05": 2223,
         "12-06": 1412,
         "12-07": 1253,
-        "12-08": 1515
+        "12-08": 1845,
+        "12-09": 4216
       }
     },
     "tiktok": {
@@ -48,16 +49,17 @@
         "11-26": 177,
         "11-27": 1238,
         "11-28": 1422,
-        "11-29": 1304,
-        "11-30": 1220,
+        "11-29": 1305,
+        "11-30": 1221,
         "12-01": 1346,
-        "12-02": 475,
-        "12-03": 1528,
-        "12-04": 1115,
-        "12-05": 763,
-        "12-06": 1002,
-        "12-07": 893,
-        "12-08": 758
+        "12-02": 477,
+        "12-03": 1531,
+        "12-04": 1117,
+        "12-05": 764,
+        "12-06": 1003,
+        "12-07": 899,
+        "12-08": 768,
+        "12-09": 781
       }
     }
   }

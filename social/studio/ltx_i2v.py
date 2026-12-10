@@ -40,12 +40,13 @@ def main():
     ap.add_argument('--seed', type=int, default=7)
     ap.add_argument('--refine', type=int, default=1, help='latent x2 upscaler + a few refine steps (official recipe)')
     ap.add_argument('--strength', type=float, default=0.3)
+    ap.add_argument('--neg-extra', default='', help='extra negative prompt words (Jake shots: "blue eyes")')
     ap.add_argument('--end', default='', help="keyframe for the LAST frame: a path, or 'same' = the input still again. "
                     "Dec 10: pins Jake's owned still at both ends so his face can't drift mid-take (no face paste = no lag)")   # 3 refine steps instead of 4
     a = ap.parse_args()
     torch.set_num_threads(os.cpu_count() or 4)
     t0 = time.time()
-    pe, pm, ne, nm = encode(a.prompt, NEG)
+    pe, pm, ne, nm = encode(a.prompt, NEG + (', ' + a.neg_extra if a.neg_extra else ''))
     t1 = time.time(); print(f'text {t1 - t0:.0f}s', flush=True)
     from diffusers import LTXConditionPipeline, LTXVideoTransformer3DModel, AutoencoderKLLTXVideo
     from diffusers.pipelines.ltx.pipeline_ltx_condition import LTXVideoCondition

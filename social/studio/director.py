@@ -146,7 +146,10 @@ def make_motion(sh_, d, still, log, rep):
         return out
     need = int(sh_['frames'])
     if sh_.get('kind', 'ltx') == 'ltx':
-        nf = min(int(math.ceil((need + 4 - 1) / 8.0)) * 8 + 1, LTX_MAX)   # 113-frame takes restarted the box twice
+        # pinned takes snap back to the end keyframe in their last ~10 frames (Bekir, Dec 10: "lagged eyes??"):
+        # render ~35% longer and keep only the first frames (polish --max), so the snap-back is cut off
+        over = 1.35 if sh_.get('end', 'same') else 1.0
+        nf = min(int(math.ceil((need * over + 4 - 1) / 8.0)) * 8 + 1, LTX_MAX)   # 113-frame takes restarted the box twice
         takes = []
         for seed in sh_.get('seeds', [7, 21, 42] if sh_.get('jake', True) else [7, 21]):
             raw = os.path.join(d, f'take-{seed}.raw.mp4'); lk = os.path.join(d, f'take-{seed}.mp4')
@@ -157,8 +160,11 @@ def make_motion(sh_, d, still, log, rep):
                 # Dec 10 A/B (Ep 2 s01, same seed): the 1024-px refine pass = ~13 of ~20 min per take; after polish the
                 # base-only take is only a bit softer. Refine kept for Jake shots (close scrutiny), skipped for the rest.
                 rf = sh_.get('refine', 1 if sh_.get('jake', True) else 0)
-                sh([PY, f'{HERE}/ltx_i2v.py', still, raw, '--frames', nf, '--seed', seed, '--end', endk, '--refine', rf, '--prompt',
-                    f"Pixar 3D animated feature film shot, every character is a Pixar cartoon character. {sh_['prompt']}. "
+                jk = sh_.get('jake', True)
+                sh([PY, f'{HERE}/ltx_i2v.py', still, raw, '--frames', nf, '--seed', seed, '--end', endk, '--refine', rf,
+                    '--neg-extra', 'blue eyes, changing eye color' if jk else '', '--prompt',
+                    f"Pixar 3D animated feature film shot, every character is a Pixar cartoon character. {sh_['prompt']}"
+                    f"{', Jake has hazel-green eyes' if jk else ''}. "
                     f"{sh_['motion']}. Smooth natural motion, consistent character, cinematic."], log)
             if not os.path.exists(raw):
                 continue
@@ -172,10 +178,10 @@ def make_motion(sh_, d, still, log, rep):
                 r_['file'] = os.path.join(d, r_['file'])
             s = max(rows, key=lambda r_: r_['score'] + (3 * r_['jake'] if sh_.get('jake', True) else 0)) if rows else {}
             src = s.get('file', raw)
-            s['pass'] = ((s.get('jake', 1) >= JAKE_TAKE or not sh_.get('jake', True)) and s.get('warp', 0) <= 4.0
+            s['pass'] = ((s.get('jake', 1) >= sh_.get('jake_gate', JAKE_TAKE) or not sh_.get('jake', True)) and s.get('warp', 0) <= 4.0
                          and s.get('drift', 0) <= 99 and s.get('blob', 0) <= 0.07)   # drift is noisy with light changes (stairs 32.8 clean, walk 8.4 jeans): scored, reviewed by eye, not gated
             takes.append(s)
-            if s['pass'] and (not sh_.get('jake', True) or s.get('jake', 0) >= JAKE_STILL):   # anchored takes don't drift: first clean pass wins
+            if s['pass'] and (not sh_.get('jake', True) or s.get('jake', 0) >= sh_.get('jake_gate', JAKE_STILL)):   # anchored takes don't drift: first clean pass wins
                 break                                # clearly good first take (or no Jake to drift): save ~15 min
         rep['takes'] = takes
         good = [t for t in takes if t['pass']]
@@ -206,10 +212,40 @@ def stretch(take, need, log):
     return st if os.path.exists(st) else take
 
 
+def stillness(path):
+    """share of frame steps with ~no change (pinned takes can sit nearly still: Ep 2 s07 34/37 frames frozen)"""
+    import cv2, numpy as np
+    cap = cv2.VideoCapture(path); prev, fz, n = None, 0, 0
+    while True:
+        ok, f = cap.read()
+        if not ok:
+            break
+        g = cv2.resize(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), (108, 192)).astype(np.float32)
+        if prev is not None:
+            n += 1; fz += float(np.abs(g - prev).mean()) < 0.15
+        prev = g
+    return fz / max(1, n)
+
+
+def camera_push(take, log, amt=0.07):
+    """Slow eased push-in (1.0 -> 1+amt) so a near-still take still moves (house rule: motion every 1.5 s).
+    Pure 2D zoom on the whole frame: nothing can morph."""
+    import cv2
+    cap = cv2.VideoCapture(take); w, h = int(cap.get(3)), int(cap.get(4)); n = cap.get(7) or 1; cap.release()
+    D = n / 24.0; out = take.replace('.mp4', '.push.mp4')
+    z = f"(1+{amt}*(1-cos(PI*min(t/{D:.3f},1)))/2)"
+    sh(['ffmpeg', '-v', 'error', '-y', '-i', take, '-vf',
+        f"scale=w='trunc({w}*{z}/2)*2':h=-2:eval=frame:flags=lanczos,crop={w}:{h}", '-c:v', 'libx264', '-crf', '14',
+        '-preset', 'veryfast', out], log)
+    return out if os.path.exists(out) else take
+
+
 def finish(sh_, d, take, log):
     out = os.path.join(d, 'final.mp4')
     if not os.path.exists(out):
         take = stretch(take, int(sh_['frames']) + 4, log)
+        if sh_.get('push', stillness(take) > 0.3):
+            take = camera_push(take, log, sh_.get('push_amt', 0.07))
         sh([PY, f'{HERE}/polish.py', take, out, '--sr', 'anime', '--grain', 0, '--fps', 24, '--max', int(sh_['frames']) + 4,
             '--pre', 540], log)
     return out if os.path.exists(out) else None

@@ -28,11 +28,7 @@
   "place": "Native habitat: Midtown Manhattan"
  },
  "captions": {
-  "replace": {
-   "six": "6:58",
-   "fifty-eight": "",
-   "p.m.": "PM."
-  },
+  "replace": {},
   "highlight": [
    "migrate.",
    "shadow",
@@ -40,7 +36,14 @@
    "brunch.",
    "not.",
    "window.",
-   "\"Relaxing,\""
+   "\"Relaxing,\"",
+   "6:58"
+  ],
+  "phrases": [
+   [
+    "six fifty-eight p.m.",
+    "6:58 PM."
+   ]
   ]
  },
  "sfx": [
@@ -176,7 +179,9 @@
     0.8
    ],
    "prompt": "close-up of young Jake with a huge forced smile, Every person in the scene is a Pixar 3D animated cartoon character",
-   "motion": "Jake holds a huge forced smile while one eye twitches nervously"
+   "motion": "Jake holds a huge forced smile while one eye twitches nervously",
+   "jake_gate": 0.78,
+   "note": "squint/wink frames score low on face id (0.79-0.81) while being the same Jake by eye"
   }
  ]
 }

@@ -115,11 +115,7 @@
   }
  ],
  "captions": {
-  "replace": {
-   "six": "6:58",
-   "fifty-eight": "",
-   "p.m.": "PM."
-  },
+  "replace": {},
   "highlight": [
    "migrate.",
    "shadow",
@@ -127,7 +123,14 @@
    "brunch.",
    "not.",
    "window.",
-   "\"Relaxing,\""
+   "\"Relaxing,\"",
+   "6:58"
+  ],
+  "phrases": [
+   [
+    "six fifty-eight p.m.",
+    "6:58 PM."
+   ]
   ]
  },
  "cut_punch": 0

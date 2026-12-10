@@ -231,10 +231,11 @@ def card_doc(age, name, latin='', place='', zone='lower', **_):
     img.putalpha(Image.fromarray(g.astype(np.uint8)))
     d = ImageDraw.Draw(img)
     sh = (0, 0, 0, int(a * 0.75))
+    fn = fit(d, name, FONT, 64, W - 2 * x)          # Dec 10: "EP. 2: THE WEEKEND MIGRATION" ran off the right edge
     for dx, dy in ((3, 3), (2, 2)):
-        d.text((x + dx, y + dy), name, font=font(FONT, 64), fill=sh)
-    d.text((x, y), name, font=font(FONT, 64), fill=(255, 255, 255, a))
-    w = d.textlength(name, font=font(FONT, 64))
+        d.text((x + dx, y + dy), name, font=fn, fill=sh)
+    d.text((x, y), name, font=fn, fill=(255, 255, 255, a))
+    w = d.textlength(name, font=fn)
     d.rectangle((x, y + 86, x + min(w, 760) * min(1.0, age / 0.5), y + 90), fill=(255, 212, 0, a))
     if latin:
         d.text((x + 2, y + 104), latin, font=font(FONT_B, 42), fill=(0, 0, 0, int(a * 0.7)))

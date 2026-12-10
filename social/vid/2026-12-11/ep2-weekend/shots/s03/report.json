@@ -42,5 +42,33 @@
   "jake": 0.709,
   "dupes": 0,
   "score": 10.79
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s03/take-7.raw.mp4",
+   "aes": 6.058,
+   "clip": 0.391,
+   "text": 0.03,
+   "jake": 0.67,
+   "dupes": 0,
+   "warp": 0.27,
+   "drift": 0.5,
+   "blob": 0.001,
+   "score": 9.799,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s03/take-7.raw.mp4",
+  "aes": 6.058,
+  "clip": 0.391,
+  "text": 0.03,
+  "jake": 0.67,
+  "dupes": 0,
+  "warp": 0.27,
+  "drift": 0.5,
+  "blob": 0.001,
+  "score": 9.799,
+  "pass": true
  }
 }

@@ -1,0 +1,81 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 1.0,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a cartoon character of a young woman sitting at a desk in an office. She is wearing a black suit and has a big smile on her face. The woman is h",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 1.0,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a 3D rendering of a young woman sitting at a desk in an office. She is wearing a blue blazer and has long brown hair. She has a big smile on her",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c0.png",
+   "aes": 6.382,
+   "clip": 0.37,
+   "text": 0.02,
+   "jake": 0.637,
+   "dupes": 0,
+   "score": 9.784
+  },
+  {
+   "file": "c1.png",
+   "aes": 6.298,
+   "clip": 0.356,
+   "text": 0.11,
+   "jake": 0.624,
+   "dupes": 0,
+   "score": 9.184
+  }
+ ],
+ "still_pick": {
+  "file": "c0.png",
+  "aes": 6.382,
+  "clip": 0.37,
+  "text": 0.02,
+  "jake": 0.637,
+  "dupes": 0,
+  "score": 9.784
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s09/take-7.raw.mp4",
+   "aes": 6.058,
+   "clip": 0.357,
+   "text": 0.05,
+   "jake": 0.613,
+   "dupes": 0,
+   "warp": 0.48,
+   "drift": 5.0,
+   "blob": 0.0,
+   "score": 8.926,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s09/take-7.raw.mp4",
+  "aes": 6.058,
+  "clip": 0.357,
+  "text": 0.05,
+  "jake": 0.613,
+  "dupes": 0,
+  "warp": 0.48,
+  "drift": 5.0,
+  "blob": 0.0,
+  "score": 8.926,
+  "pass": true
+ }
+}

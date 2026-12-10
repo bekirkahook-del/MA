@@ -1,0 +1,36 @@
+{
+ "still_pick": {
+  "direct": "/home/user/MA/social/vid/lib/jake/window-friends-weekend.jpg",
+  "crop": null,
+  "text_left": [],
+  "fixed": false
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s08/take-7.raw.mp4",
+   "aes": 5.877,
+   "clip": 0.317,
+   "text": 0.09,
+   "jake": 0.789,
+   "dupes": 0,
+   "warp": 0.22,
+   "drift": 1.3,
+   "blob": 0.0,
+   "score": 9.279,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-11/ep2-weekend/shots/s08/take-7.raw.mp4",
+  "aes": 5.877,
+  "clip": 0.317,
+  "text": 0.09,
+  "jake": 0.789,
+  "dupes": 0,
+  "warp": 0.22,
+  "drift": 1.3,
+  "blob": 0.0,
+  "score": 9.279,
+  "pass": true
+ }
+}

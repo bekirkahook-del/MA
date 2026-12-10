@@ -1,0 +1,13 @@
+{
+ "still_pick": {
+  "direct": "/home/user/MA/social/vid/lib/jake/eye-twitch-fake-smile.jpg",
+  "crop": [
+   0.1,
+   0.0,
+   0.9,
+   0.8
+  ],
+  "text_left": [],
+  "fixed": true
+ }
+}

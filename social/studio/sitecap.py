@@ -7,7 +7,7 @@ sees), runs optional JS steps between shots, then turns tall screenshots into sm
 1080x1920 30 fps scroll clips (eased, with holds) for vstudio `clip` shots.
 
   python3 social/studio/sitecap.py shot <url> <out.png> [--js "code run before the shot"]...
-  python3 social/studio/sitecap.py pan <tall.png> <out.mp4> --y0 0 --y1 700 --t 7 [--hold 0.6]
+  python3 social/studio/sitecap.py pan <tall.png> <out.mp4> --y0 0 --y1 700 --t 7 [--hold 0.6] [--framed]
   python3 social/studio/sitecap.py find <tall.png> --red|--green   # rows with feedback colors
 
 Lessons baked in (Dec 10 Superday ad):
@@ -61,18 +61,37 @@ def shot(url, out, steps):
         os.unlink(f.name)
 
 
-def pan(src, out, y0, y1, t, hold=0.6, fps=30):
+# framed layout (APOLLO, Dec 10 critic: captions on top of page text were unreadable): the page scrolls inside a
+# window (WX, WY, WW x WH) on a navy backdrop, so the caption zone (y >= 1250) and TikTok's top tabs stay clear.
+WX, WY, WW, WH = 100, 170, 880, 1040
+BG = '0x0a143c'
+
+
+def pan(src, out, y0, y1, t, hold=0.6, fps=30, framed=False):
+    """y0/y1 = top of the visible area in screenshot px. framed: show 1276 px of page (880 px wide window)."""
     from PIL import Image
     im = Image.open(src)
-    top = max(0, min(y0, y1)); bot = min(im.height, max(y0, y1) + 1920)
+    vh = int(WH * 1080 / WW) if framed else 1920
+    top = max(0, min(y0, y1)); bot = min(im.height, max(y0, y1) + vh)
     tmp = out + '.crop.png'
-    im.crop((0, top, 1080, bot)).save(tmp)
-    a, b, m = y0 - top, y1 - top, max(0.01, t - 2 * hold)
+    c = im.crop((0, top, 1080, bot))
+    k = WW / 1080 if framed else 1
+    if framed:
+        c = c.resize((WW, round(c.height * k)), Image.LANCZOS)
+    c.save(tmp)
+    a, b, m = (y0 - top) * k, (y1 - top) * k, max(0.01, t - 2 * hold)
     u = f"clip((t-{hold})/{m},0,1)"
-    y = f"{a}+({b}-{a})*({u}*{u}*(3-2*{u}))"  # smoothstep ease in/out
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-framerate', str(fps), '-i', tmp,
-                    '-t', str(t), '-vf', f"crop=1080:1920:0:'{y}',format=yuv420p", '-r', str(fps),
-                    '-c:v', 'libx264', '-crf', '16', out], check=True)
+    y = f"{a:.1f}+({b - a:.1f})*({u}*{u}*(3-2*{u}))"  # smoothstep ease in/out
+    if framed:
+        vf = (f"[1:v]crop={WW}:{WH}:0:'{y}'[w];[0:v][w]overlay={WX}:{WY},"
+              f"drawbox=x={WX - 6}:y={WY - 6}:w={WW + 12}:h={WH + 12}:color=white@0.9:t=6,format=yuv420p")
+        cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i',
+               f"gradients=s=1080x1920:c0={BG}:c1=0x1b2a66:x0=0:y0=0:x1=1080:y1=1920:speed=0.02:r={fps}",
+               '-loop', '1', '-framerate', str(fps), '-i', tmp, '-filter_complex', vf]
+    else:
+        cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-framerate', str(fps), '-i', tmp,
+               '-vf', f"crop=1080:1920:0:'{y}',format=yuv420p"]
+    subprocess.run(cmd + ['-t', str(t), '-r', str(fps), '-c:v', 'libx264', '-crf', '16', out], check=True)
     os.unlink(tmp)
 
 
@@ -98,13 +117,13 @@ if __name__ == '__main__':
     s = sp.add_parser('shot'); s.add_argument('url'); s.add_argument('out'); s.add_argument('--js', action='append', default=[])
     q = sp.add_parser('pan'); q.add_argument('src'); q.add_argument('out')
     q.add_argument('--y0', type=int, required=True); q.add_argument('--y1', type=int, required=True)
-    q.add_argument('--t', type=float, required=True); q.add_argument('--hold', type=float, default=0.6)
+    q.add_argument('--t', type=float, required=True); q.add_argument('--hold', type=float, default=0.6); q.add_argument('--framed', action='store_true')
     f = sp.add_parser('find'); f.add_argument('src'); g = f.add_mutually_exclusive_group(required=True)
     g.add_argument('--red', action='store_true'); g.add_argument('--green', action='store_true')
     a = ap.parse_args()
     if a.cmd == 'shot':
         shot(a.url, a.out, [f"() => {{ {j} }}" for j in a.js])
     elif a.cmd == 'pan':
-        pan(a.src, a.out, a.y0, a.y1, a.t, a.hold)
+        pan(a.src, a.out, a.y0, a.y1, a.t, hold=a.hold, framed=a.framed)
     else:
         find(a.src, 'red' if a.red else 'green')

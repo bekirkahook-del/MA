@@ -12,4 +12,4 @@ Balance check = 242,266 limit minus account_get_usage character_count.
 | 2026-12-07 | Big East Liam voice (1 take) 497; HeyGen avatar6-turbo 3 s talking-head benchmark 909 | 1,406 | ~106,678 |
 | 2026-12-07 | Big East hook: HeyGen avatar6-turbo talking head, 4.0 s | 1,515 | ~105,163 (day total 3,583, under 4K cap) |
 | 2026-12-10 | ATHENA v2 conference champs: Liam voice 1 take (video held, critic 85) | 244 | ~95,503 |
-| 2026-12-10 | APOLLO v1 Superday ad: Liam voice 1 take 443; still interview-flowers-grin 229; HeyGen hook (arena set, rejected: wrong set) 454; still interview-suit-facecam 229; HeyGen hook v2 (suit, used) 454 | 1,809 | ~93,694 (V1 share 2,785) |
+| 2026-12-10 | APOLLO v1 Superday ad: Liam voice 1 take 443; still interview-flowers-grin 229; HeyGen hook (arena set, rejected: wrong set) 454; still interview-suit-facecam 229; HeyGen hook v2 (suit, used) 454; fix round after critic 63: 3 consistent office/home stills 687 | 2,496 | ~93,007 (V1 share 2,785) |

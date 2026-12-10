@@ -21,6 +21,7 @@ _fc = {}
 
 # caption y (top of text) per free zone. TikTok/Reels: top ~170 px and bottom ~380 px are covered by app UI.
 CAP_Y = {'lower': 1250, 'top': 215}
+CAP_MAXW = 820
 
 
 def font(path, size):
@@ -86,12 +87,14 @@ def caption(txt, hl, age, y=1250, size=92):
     f = font(FONT, size)
     words = txt.split(' ')
     tw = lambda f_: sum(d.textlength(w, font=f_) for w in words) + d.textlength(' ', font=f_) * (len(words) - 1)
-    if tw(f) > 940:
-        f = font(FONT, int(size * 940 / tw(f)))
-    x = (W - tw(f)) / 2
+    # safe zone (APOLLO, Dec 10 critic): captions max 820 px wide and nudged 20 px left so they clear the
+    # TikTok/Reels right-rail buttons (was 940 px centered = 93% of the width).
+    if tw(f) > CAP_MAXW:
+        f = font(FONT, int(size * CAP_MAXW / tw(f)))
+    x = (W - tw(f)) / 2 - 20
     hls = set(hl if isinstance(hl, (list, tuple, set)) else [hl])
     for w in words:
-        d.text((x, y), w, font=f, fill=YEL if w in hls else WHITE, stroke_width=9, stroke_fill=(0, 0, 0, 255))
+        d.text((x, y), w, font=f, fill=YEL if w in hls else WHITE, stroke_width=7, stroke_fill=(0, 0, 0, 255))
         x += d.textlength(w + ' ', font=f)
     sc = 0.82 + 0.18 * min(1, age / 0.09) if age < 0.09 else 1.0
     return scale_about(img, sc, (W / 2, y + 50))

@@ -31,13 +31,13 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/panic-closeup-phone.jpg",
+   "img": "../../../vid/lib/jake/office-blank-stare-sweat.jpg",
    "at": "w:Walk-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/buffering-stare-4am.jpg",
+   "img": "../../../vid/lib/jake/office-blank-stare-sweat.jpg",
    "at": "w:Buffering-0.08",
    "move": "punch",
    "punch": "w:Buffering"
@@ -50,16 +50,22 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "img": "../../../vid/lib/jake/office-fake-smile-twitch.jpg",
    "at": "w:wrote-0.05",
    "move": "punch",
    "punch": "w:hire",
    "shake": 0.3
   },
   {
+   "type": "still",
+   "img": "../../../vid/lib/jake/practice-laptop-evening.jpg",
+   "at": "w:So-0.05",
+   "move": "push"
+  },
+  {
    "type": "clip",
    "src": "cap/site-landing.mp4",
-   "at": "w:So-0.05"
+   "at": "w:Superday#2-0.1"
   },
   {
    "type": "clip",
@@ -67,13 +73,25 @@
    "at": "w:Twelve-0.05"
   },
   {
+   "type": "still",
+   "img": "../../../vid/lib/jake/practice-laptop-evening.jpg",
+   "at": "w:Answer-0.05",
+   "move": "punch",
+   "punch": "w:all"
+  },
+  {
    "type": "clip",
    "src": "cap/site-score.mp4",
-   "at": "w:Answer-0.05"
+   "at": "w:see-0.05"
+  },
+  {
+   "type": "clip",
+   "src": "cap/site-explain.mp4",
+   "at": "w:why-0.3"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/hopeful-phone-sunrise.jpg",
+   "img": "../../../vid/lib/jake/interview-suit-facecam.jpg",
    "at": "w:Freeze-0.05",
    "move": "push"
   }
@@ -104,7 +122,8 @@
      80,
      "white"
     ]
-   ]
+   ],
+   "hide_captions": true
   },
   {
    "kind": "cta",
@@ -113,7 +132,7 @@
    "lines": [
     "Freeze here, not on Q1.",
     "mnaprep.com",
-    "free to start \u00b7 link in bio"
+    "free to start \u00b7 Jake is fictional"
    ]
   }
  ],

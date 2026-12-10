@@ -151,7 +151,9 @@ def make_motion(sh_, d, still, log, rep):
         for seed in sh_.get('seeds', [7, 21, 42] if sh_.get('jake', True) else [7, 21]):
             raw = os.path.join(d, f'take-{seed}.raw.mp4'); lk = os.path.join(d, f'take-{seed}.mp4')
             if not os.path.exists(raw):
-                endk = sh_.get('end', 'same' if sh_.get('jake', True) else '')   # Jake: pin the owned still at both ends
+                # pin the still at both ends by default (Dec 10: unpinned takes lost Jake's face, the MD's folder and
+                # the crowd's hands); action shots that must END somewhere else set "end": "" or an end keyframe path
+                endk = sh_.get('end', 'same')
                 # Dec 10 A/B (Ep 2 s01, same seed): the 1024-px refine pass = ~13 of ~20 min per take; after polish the
                 # base-only take is only a bit softer. Refine kept for Jake shots (close scrutiny), skipped for the rest.
                 rf = sh_.get('refine', 1 if sh_.get('jake', True) else 0)

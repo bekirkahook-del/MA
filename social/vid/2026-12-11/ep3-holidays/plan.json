@@ -146,7 +146,8 @@
     1.0
    ],
    "prompt": "Pixar 3D animated film still, a sweet grandmother with glasses at a holiday dinner table nodding and holding up a small old home printer hopefully, warm dining room with Christmas lights, Every person in the scene is a Pixar 3D animated cartoon character, no text",
-   "motion": "the grandmother nods slowly, then lifts the little printer with a hopeful smile"
+   "motion": "the grandmother nods slowly, then lifts the little printer with a hopeful smile",
+   "end": ""
   },
   {
    "id": "s08",

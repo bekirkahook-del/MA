@@ -63,7 +63,8 @@
     1.0
    ],
    "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, a lush jungle where the trees are glass skyscrapers, golden sunrise, birds flying between towers, wide establishing shot",
-   "motion": "slow aerial push through the skyscraper jungle, birds glide between the towers"
+   "motion": "slow aerial push through the skyscraper jungle, birds glide between the towers",
+   "end": ""
   },
   {
    "id": "s02",
@@ -75,7 +76,8 @@
     1.0
    ],
    "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, underwater, a huge friendly whale in a business suit and tie opening its mouth wide toward a tiny surprised fish in a little tie, bubbles, sunbeams through water",
-   "motion": "the huge whale slowly opens its mouth wider and glides toward the tiny fish, bubbles rise"
+   "motion": "the huge whale slowly opens its mouth wider and glides toward the tiny fish, bubbles rise",
+   "end": ""
   },
   {
    "id": "s03",
@@ -100,7 +102,8 @@
     1.0
    ],
    "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, a big lion in a suit sliding a giant overstuffed money bag across a table to a small meerkat whose eyes go wide, boardroom",
-   "motion": "the lion slides the giant money bag across the table toward the camera"
+   "motion": "the lion slides the giant money bag across the table toward the camera",
+   "end": ""
   },
   {
    "id": "s05",
@@ -112,7 +115,8 @@
     1.0
    ],
    "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, close-up of a small meerkat in a tie with huge sparkling eyes staring at a giant money bag, boardroom",
-   "motion": "the meerkat's eyes grow huge and sparkle, his jaw drops"
+   "motion": "the meerkat's eyes grow huge and sparkle, his jaw drops",
+   "end": ""
   },
   {
    "id": "s06",
@@ -137,7 +141,8 @@
     1.0
    ],
    "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, a lion and a meerkat in suits pushing two glowing puzzle pieces together into one bigger shining piece, office background",
-   "motion": "the two animals push the puzzle pieces together and they click into one glowing piece"
+   "motion": "the two animals push the puzzle pieces together and they click into one glowing piece",
+   "end": ""
   },
   {
    "id": "s08",
@@ -175,7 +180,8 @@
     1.0
    ],
    "prompt": "Pixar 3D animated film still, cute cartoon animal characters wearing business suits, warm cinematic light, no text, no logos, three sharp wolves in pinstripe suits walking confidently down a marble bank hallway",
-   "motion": "the wolves stride toward the camera in slow motion, coats flowing"
+   "motion": "the wolves stride toward the camera in slow motion, coats flowing",
+   "end": ""
   },
   {
    "id": "s11",

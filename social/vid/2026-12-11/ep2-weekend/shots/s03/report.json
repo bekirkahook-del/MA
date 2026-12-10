@@ -1,0 +1,46 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 1.0,
+   "seed": 1,
+   "text": [
+    "CALIFORNIA"
+   ],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a group of four young women sitting at a table with wine glasses in front of them. They are all smiling and appear to be enjoying each other's c",
+   "pass": false
+  },
+  {
+   "cand": "c1.png",
+   "strength": 1.0,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a group of five young people sitting at a table with wine glasses in front of them. They are all smiling and appear to be enjoying each other's ",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c1.png",
+   "aes": 6.494,
+   "clip": 0.406,
+   "text": 0.01,
+   "jake": 0.709,
+   "dupes": 0,
+   "score": 10.79
+  }
+ ],
+ "still_pick": {
+  "file": "c1.png",
+  "aes": 6.494,
+  "clip": 0.406,
+  "text": 0.01,
+  "jake": 0.709,
+  "dupes": 0,
+  "score": 10.79
+ }
+}

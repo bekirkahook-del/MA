@@ -14,9 +14,8 @@ bash social/studio/talk/setup.sh
 
 # 1. LTX-Video 2B 0.9.8 distilled (ltx_i2v.py): single-file weights + T5-XXL encoder; configs come from the HF hub
 get "$HF/Lightricks/LTX-Video/resolve/main/ltxv-2b-0.9.8-distilled.safetensors" ~/.cache/ltx/ltxv-2b-0.9.8-distilled.safetensors
-for f in config.json model.safetensors; do
-  get "$HF/Lightricks/LTX-Video-0.9.7-distilled/resolve/main/text_encoder/$f" ~/.cache/ltx/t5/$f || true
-done
+get "$HF/Lightricks/LTX-Video-0.9.7-distilled/resolve/main/text_encoder/config.json" ~/.cache/ltx/t5/config.json
+~/.venvs/jv/bin/python social/studio/t5_fetch.py   # HF ships 4 fp32 shards now (single file 404s): fetched + cast to bf16
 for f in spiece.model tokenizer_config.json special_tokens_map.json; do
   get "$HF/Lightricks/LTX-Video-0.9.7-distilled/resolve/main/tokenizer/$f" ~/.cache/ltx/t5/$f || true
 done

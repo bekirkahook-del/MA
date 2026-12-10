@@ -3,7 +3,7 @@
 Every run adds one dated entry here: scoreboard, actions (old -> new), emails, blockers. Numbers only from tool results.
 
 ## BLOCKERS (things that need a login or account the bots can't make; work around them)
-- None yet.
+- 2026-12-10: Gmail connector is on bkwealthinc@gmail.com, not bekirkahook@gmail.com. Outreach is held until it is back (see run #2).
 
 ---
 

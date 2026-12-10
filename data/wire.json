@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T16:52:00Z",
+  "updated": "2026-12-10T16:52:02Z",
   "TICKER_DATE": "Nov 20",
   "TICKER": [
     [
@@ -109,19 +109,10 @@
     ]
   ],
   "RECAP": {
-    "d": "Dec 8",
-    "t": "Dec 8 close (MarketScreener, preliminary Reuters data): S&P 500 7,255.63, up 33.09 points (0.47%); Nasdaq Composite 24,028.19, up 0.85%; Dow 50,734.02, up 0.62%. Tech rebounded after recent AI-doubt selling, while Nvidia stayed choppy ahead of a delayed 10-Q and Tesla fell after a BNP Paribas downgrade."
+    "d": "Dec 9",
+    "t": "Dec 9 close (Investing.com): S&P 500 7,257.99, flat; Nasdaq Composite 24,063.38, up 0.2%; Dow 50,734.94, flat. Stocks ended flat after the Fed raised rates a quarter point to 4.00%-4.25% (12-0) and its projections implied at least two more hikes in 2027. Chip stocks rallied (Micron, Nvidia up); Microsoft fell."
   },
   "CAL": [
-    [
-      "Wed Dec 9",
-      "Fed rate decision",
-      "FOMC decision with new projections at 2:00 p.m. ET, press conference 2:30 p.m. A quarter-point hike to 4.00%-4.25% is the expected outcome (Kitco, Dec 4).",
-      [
-        "Kitco (Dec 4)",
-        "https://www.kitco.com/news/off-the-wire/2026-12-04/fed-rate-hike-seen-next-week-two-tap-2027"
-      ]
-    ],
     [
       "Thu Dec 10",
       "November CPI",
@@ -142,30 +133,6 @@
     ]
   ],
   "EARN": [
-    [
-      "2026-12-09",
-      "CHWY",
-      "Chewy",
-      "BMO",
-      "",
-      ""
-    ],
-    [
-      "2026-12-09",
-      "AVGO",
-      "Broadcom",
-      "AMC",
-      "$3.82",
-      ""
-    ],
-    [
-      "2026-12-09",
-      "ADBE",
-      "Adobe",
-      "AMC",
-      "$6.32",
-      ""
-    ],
     [
       "2026-12-10",
       "CIEN",
@@ -199,6 +166,22 @@
       ""
     ],
     [
+      "2026-12-15",
+      "HEI",
+      "Heico",
+      "AMC",
+      "$1.66",
+      ""
+    ],
+    [
+      "2026-12-15",
+      "NDSN",
+      "Nordson",
+      "AMC",
+      "$3.53",
+      ""
+    ],
+    [
       "2026-12-16",
       "NKE",
       "Nike",
@@ -223,6 +206,14 @@
       ""
     ],
     [
+      "2026-12-16",
+      "JBL",
+      "Jabil",
+      "BMO",
+      "$4.09",
+      ""
+    ],
+    [
       "2026-12-17",
       "MU",
       "Micron",
@@ -239,11 +230,43 @@
       ""
     ],
     [
+      "2026-12-17",
+      "PAYX",
+      "Paychex",
+      "",
+      "$1.30",
+      ""
+    ],
+    [
+      "2026-12-17",
+      "CTAS",
+      "Cintas",
+      "",
+      "$1.39",
+      ""
+    ],
+    [
+      "2026-12-17",
+      "FDS",
+      "FactSet",
+      "",
+      "$5.04",
+      ""
+    ],
+    [
       "2026-12-18",
       "CCL",
       "Carnival",
       "AMC",
       "$0.22",
+      ""
+    ],
+    [
+      "2026-12-18",
+      "DRI",
+      "Darden Restaurants",
+      "",
+      "$2.28",
       ""
     ]
   ],
@@ -269,8 +292,48 @@
       "https://pro.thestreet.com/earnings/week/2026-11-30"
     ]
   ],
-  "NEWS_DATE": "Dec 9, 2026",
+  "NEWS_DATE": "Dec 10, 2026",
   "NEWS": [
+    {
+      "k": "Fed",
+      "d": "Dec 9",
+      "h": "Fed hikes 25 bp to 4.00%-4.25% and projects at least two more hikes in 2027",
+      "w": "The FOMC raised the federal funds target range by a quarter point to 4.00%-4.25% in a 12-0 vote. The median projection puts the rate at 4.6% at the end of 2027, up from 4.1% in September; 17 of 18 officials expect at least two hikes and eight expect three. Chair Kevin Warsh said the Fed is on its front foot on inflation. The 10-year Treasury yield fell to about 4.96% during the session.",
+      "m": "Thursday's November CPI (8:30 a.m. ET) is the next test of whether the projected hiking path holds.",
+      "a": "Interview point: explain why a rate hike can coincide with a falling long-term yield (markets may read the Fed as credible on inflation).",
+      "s": [
+        [
+          "Investing.com, Dec 9 close",
+          "https://www.investing.com/news/stock-market-news/us-stock-futures-dip-with-fed-rate-hike-nvidia-filing-in-focus-5075119"
+        ],
+        [
+          "Yahoo Finance, Dec 9",
+          "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-fed-hikes-interest-rates-210421172.html"
+        ]
+      ]
+    },
+    {
+      "k": "Markets",
+      "d": "Dec 9",
+      "h": "Stocks end flat after the Fed hike: S&P 500 7,257.99, Nasdaq +0.2%",
+      "w": "The S&P 500 closed flat at 7,257.99, the Nasdaq Composite rose 0.2% to 24,063.38 and the Dow finished flat at 50,734.94. The S&P fell as much as 1.37% intraday before recovering, per 24/7 Wall St. Micron jumped after a buyback restriction tied to its CHIPS Act funding expired and Nvidia gained about 2%; Microsoft fell more than 3%. Lululemon dropped about 6% after hours on lower sales and a trimmed full-year outlook.",
+      "m": "Nasdaq 100 futures slid after the close, then pared losses, as traders weighed the 2027 hike path.",
+      "a": "Interview point: a flat close can hide a big intraday swing; explain what the 1.37% intraday drop and recovery says about positioning.",
+      "s": [
+        [
+          "Investing.com, Dec 9 close",
+          "https://www.investing.com/news/stock-market-news/us-stock-futures-dip-with-fed-rate-hike-nvidia-filing-in-focus-5075119"
+        ],
+        [
+          "24/7 Wall St., Dec 10",
+          "https://247wallst.com/investing/2026/12/10/stock-futures-tumbled-wednesday-night-after-the-feds-rate-hike/"
+        ],
+        [
+          "Yahoo Finance, Dec 9",
+          "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-fed-hikes-interest-rates-210421172.html"
+        ]
+      ]
+    },
     {
       "k": "Markets",
       "d": "Dec 8",
@@ -464,77 +527,41 @@
           "https://www.fxempire.com/forecasts/article/adp-jobs-report-private-payrolls-rise-76000-as-october-gain-revised-lower-1649197"
         ]
       ]
-    },
-    {
-      "k": "Markets",
-      "d": "Dec 1",
-      "h": "Stocks rise for a third straight day as chip stocks lead, even with oil up 4.6%",
-      "w": "The S&P 500 closed at 7,404.20 (+0.81%), the Nasdaq at 24,800.05 (+1.31%) and the Dow at 50,935.33 (+0.22%). Broadcom rose 5.41% and Nvidia 2.70%; Microsoft fell 2.41%.",
-      "m": "WTI crude jumped to $86.20 after Iranian officials threatened Gulf oil infrastructure; the article says these were threats, not attacks. The Nasdaq is still about 10.1% below its record.",
-      "a": "Interview point: be ready to explain why oil spikes on threats alone and how that feeds into inflation and rate expectations.",
-      "s": [
-        [
-          "Company Chronicle (Dec 1)",
-          "https://thecompanychronicle.com/story/stocks-close-sp500-up-0-8-percent-nasdaq-1-3-percent-10-year-yield-tops-5-percent-december-1-2026"
-        ],
-        [
-          "Motley Fool (Dec 1)",
-          "https://www.fool.com/coverage/stock-market-today/2026/12/01/stock-market-today-dec-1-stocks-roar-back-after-a-brutal-november-is-wall-street-setting-up-for-a-december-rally/"
-        ]
-      ]
-    },
-    {
-      "k": "Fed",
-      "d": "Dec 1",
-      "h": "Job openings beat at 7.739 million and ISM manufacturing holds at 55.4 as the 10-year yield tops 5%",
-      "w": "October JOLTS job openings were 7.739 million vs a 7.44 million forecast, and the November ISM manufacturing PMI was 55.4 vs 55.0 expected (55.5 in October). The ISM prices index eased to 70.2 from 75.2.",
-      "m": "The 10-year Treasury yield rose above 5% after the reports; FedWatch had a December quarter-point hike fully priced in before the data (FXEmpire).",
-      "a": "Interview point: explain why a hot jobs-openings number pushes yields up, and what higher rates do to LBO returns and M&A volume.",
-      "s": [
-        [
-          "FXEmpire (Dec 1)",
-          "https://www.fxempire.com/forecasts/article/reaction-manufacturing-pmi-and-jolts-1648866"
-        ],
-        [
-          "Sharecast (Dec 1)",
-          "https://www.sharecast.com/news/market-report-us/wall-street-nyse-dow-jones-nasdaq-stocks-equities-nvidia-jolts-pmi--24336594.html"
-        ]
-      ]
     }
   ],
   "NEWS_QUIZ": [
     [
-      "The S&P 500 rose 0.47% on Dec 8 after a tech-led selloff. Why is one rebound day weak evidence of a trend change?",
+      "The Fed raised the target range to 4.00%-4.25%. By how many basis points did it hike?",
       [
-        "It is a single session with Fed and CPI risk still ahead",
-        "Rebounds are illegal to trade",
-        "Indexes cannot rise after falling",
-        "It only counts if volume doubles"
+        "25",
+        "50",
+        "10",
+        "100"
       ],
       0,
-      "One up day after declines doesn't show a trend; the Fed decision and CPI could still move prices."
+      "A quarter-point move is 25 basis points; the range went from 3.75%-4.00% to 4.00%-4.25%."
     ],
     [
-      "Markets expect a quarter-point Fed hike from 3.75%-4.00%. What range results?",
+      "The Fed's median projection is 4.6% at end-2027, versus 4.1% in September. What does that imply?",
       [
-        "4.00%-4.25%",
-        "3.50%-3.75%",
-        "4.25%-4.50%",
-        "3.75%-4.00%"
+        "More hikes than previously expected",
+        "Rate cuts are coming",
+        "No change in policy",
+        "The Fed will end balance-sheet runoff"
       ],
       0,
-      "A 25 bp hike adds 0.25 points to both ends of the target range."
+      "A higher projected path means markets should expect more tightening than the Fed signaled in September."
     ],
     [
-      "Tesla fell on a BNP Paribas downgrade to 'underperform'. What does that rating mean?",
+      "The S&P 500 closed flat on Dec 9 after falling as much as 1.37% intraday. What does a flat close after a big swing tell you?",
       [
-        "The analyst expects it to do worse than the market",
-        "The company missed earnings",
-        "Trading was halted",
-        "It was removed from the S&P 500"
+        "Selling was absorbed and buyers stepped in by the close",
+        "The market was closed",
+        "Volume was zero",
+        "Index funds were rebalancing only"
       ],
       0,
-      "Underperform means the analyst expects the stock to lag its benchmark or peers."
+      "A large intraday drop that recovers shows dip-buying into the close; the close alone hides the volatility."
     ]
   ],
   "DEALS_DATE": "Dec 4, 2026",

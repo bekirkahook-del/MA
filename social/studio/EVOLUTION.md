@@ -43,3 +43,5 @@ over time". One row per change. Measure before and after on the same test line (
 | Dec 10 | same | Face lag: idlock face paste and LivePortrait faces off by default; acting comes only from LTX (whole-frame coherent), 3 seeds per Jake shot, raw takes gated >= 0.84 | lag source removed, not patched | studio/director.py |
 | Dec 10 | same ("make them faster to produce") | polish SR from 540 px (--pre 540) | 13.3 -> 2.8 min/shot, LAION 6.64 -> 6.73 | studio/director.py |
 | Dec 10 | same | episode.py: plan.json -> shots.json + spec.json; frames from the tightened voice; rejects Jake shots without an owned still and out-of-order anchors | episode setup ~40 min by hand -> 1 command | studio/episode.py |
+| Dec 10 | Ep 2-5 | LTX keyframe pinning: owned Jake still = first + last frame (`--end same`) | Ep 2 s01: id 0.879, warp 0.34, steady camera vs unpinned take that drifted | studio/ltx_i2v.py, studio/director.py |
+| Dec 10 | Ep 4 (what we do) | sitecap.mjs: real phone screens of mnaprep.com (app tabs + tools) + episode.py screen shots | 6 product shots in ~1 min, 0 renders, nothing invented | studio/sitecap.mjs, studio/episode.py |

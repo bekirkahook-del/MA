@@ -127,3 +127,15 @@ Never: daytime-for-night, Jake's face on other people, glasses on Jake, fake rea
 - LTX cannot do airborne paper (giant sheets, bursts, crumpled blobs in every seed) or keep a quiet bedroom still (lamp vanished, Jake turned into a kid). Inserts and holds = rig.
 - A killed director can leave a picked take.mp4 behind; delete take.mp4 + final.mp4 before a rerun or it silently reuses the old take.
 - Check the clock in every still: a 4 AM beat got a sunset sky (gates can't see story).
+
+## 9. One Jake, no lag, faster (Dec 10, after Ep 1 "60/100", "two different jakes", "face always lagging")
+- Jake is only ever an OWNED still: `lib/jake-nyc/0*.png` (analyst) or `lib/jake/*.jpg` (student/hoodie). Direct, crop,
+  or img2img <= 0.6. Never regenerate him (regenerated Jakes scored 0.78-0.84 = the "other Jake"; owned 0.96+).
+- Identity refs = the 8 NYC stills only (`jake_face.PICK`); stills gate 0.86, takes 0.84.
+- Every Jake take is pinned: the same owned still is the FIRST and LAST keyframe (`ltx_i2v.py --end same`). The face
+  can't drift inside the model, so no face paste (idlock) and no LivePortrait faces = no lag. Ep 2 s01: id 0.879,
+  warp 0.34, camera steady (unpinned take of the same shot: camera wandered, face changed mid-shot).
+- Plan an episode in one file: `episode.py <proj>/plan.json` -> shots.json + spec.json, frames from the voice.
+  `"kind": "screen"` shots = real mnaprep.com screens from `sitecap.mjs` (eased scroll), no AI render, ~10 s each.
+- Max take 97 frames (113 restarted the box twice); longer shots get a smooth <= 20% stretch.
+- ElevenLabs: ~1 credit/char on every model here; keep scripts <= 300 chars, 1 take, estimate first.

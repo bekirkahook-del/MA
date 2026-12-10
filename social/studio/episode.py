@@ -26,7 +26,7 @@ import voice  # noqa: E402
 from engine import Clock  # noqa: E402
 
 FPS, HANDLE = 24, 4
-OWNED = ('/vid/lib/jake-nyc/', '/vid/lib/jake/')
+OWNED = ('/vid/lib/jake-nyc/', '/vid/lib/jake/', '/vid/lib/jake-amber/')   # jake-amber: owned stills, irises set to Jake's amber (eyefix.py)
 
 
 def screen_clip(s, dur):

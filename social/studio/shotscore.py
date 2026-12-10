@@ -12,6 +12,7 @@ Per candidate (all standard, open models, CPU):
           a take where his face drifts loses
   dupes   other faces that also look like Jake (ghost/duplicate)
   warp    (videos) flicker/morph error from vjudge
+  eyes    (videos) worst share of green/blue iris pixels over sampled frames (eyefix.offcolor); Jake's are amber
   blob    (videos) biggest featureless object that swallows detail mid-take (Dec 10, s13 copier: a sheet of paper
           grew to a quarter of the frame and parked over the copier; warp read 3.2 and passed). Share of the frame
           that was textured in frame 0 and is now flat AND a different colour. Clean shots 0.00-0.05, that one 0.107.
@@ -131,6 +132,10 @@ def main():
             r['warp'] = vj.motion(allf[:33], 24)['warp_err']
             r['drift'] = wardrobe_drift(ims, fa, emb, ref, JF)
             r['blob'] = blob(allf)
+            import eyefix as EF                        # Dec 10 "lagged eyes??": blue/green iris drift = reject the take
+            ev = [EF.offcolor(cv2.cvtColor(f_, cv2.COLOR_RGB2BGR), fa) for f_ in allf[::6]]
+            ev = [x for x in ev if x is not None]
+            r['eyes'] = max(ev) if ev else 0.0
         r['score'] = round(r['aes'] + 12 * r['clip'] - 3 * r['text'] + 6 * (r['jake'] - 0.8) - 2 * r['dupes']
                            - 0.3 * r.get('warp', 0) - 0.15 * max(0, r.get('drift', 0) - 6)
                            - 20 * max(0, r.get('blob', 0) - 0.05), 3)

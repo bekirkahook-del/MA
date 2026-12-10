@@ -162,9 +162,9 @@ def make_motion(sh_, d, still, log, rep):
                 rf = sh_.get('refine', 1 if sh_.get('jake', True) else 0)
                 jk = sh_.get('jake', True)
                 sh([PY, f'{HERE}/ltx_i2v.py', still, raw, '--frames', nf, '--seed', seed, '--end', endk, '--refine', rf,
-                    '--neg-extra', 'blue eyes, changing eye color' if jk else '', '--prompt',
+                    '--neg-extra', 'blue eyes, green eyes, changing eye color' if jk else '', '--prompt',
                     f"Pixar 3D animated feature film shot, every character is a Pixar cartoon character. {sh_['prompt']}"
-                    f"{', Jake has hazel-green eyes' if jk else ''}. "
+                    f"{', Jake has warm amber-brown eyes' if jk else ''}. "
                     f"{sh_['motion']}. Smooth natural motion, consistent character, cinematic."], log)
             if not os.path.exists(raw):
                 continue
@@ -179,7 +179,8 @@ def make_motion(sh_, d, still, log, rep):
             s = max(rows, key=lambda r_: r_['score'] + (3 * r_['jake'] if sh_.get('jake', True) else 0)) if rows else {}
             src = s.get('file', raw)
             s['pass'] = ((s.get('jake', 1) >= sh_.get('jake_gate', JAKE_TAKE) or not sh_.get('jake', True)) and s.get('warp', 0) <= 4.0
-                         and s.get('drift', 0) <= 99 and s.get('blob', 0) <= 0.07)   # drift is noisy with light changes (stairs 32.8 clean, walk 8.4 jeans): scored, reviewed by eye, not gated
+                         and s.get('drift', 0) <= 99 and s.get('blob', 0) <= 0.07
+                         and (s.get('eyes', 0) <= 0.25 or not sh_.get('jake', True)))   # drift is noisy with light changes (stairs 32.8 clean, walk 8.4 jeans): scored, reviewed by eye, not gated
             takes.append(s)
             if s['pass'] and (not sh_.get('jake', True) or s.get('jake', 0) >= sh_.get('jake_gate', JAKE_STILL)):   # anchored takes don't drift: first clean pass wins
                 break                                # clearly good first take (or no Jake to drift): save ~15 min

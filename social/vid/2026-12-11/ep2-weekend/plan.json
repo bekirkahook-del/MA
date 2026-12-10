@@ -171,16 +171,15 @@
    "at": "w:Relaxing",
    "kind": "ltx",
    "jake": true,
-   "direct": "/home/user/MA/social/vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "direct": "/home/user/MA/social/vid/lib/jake-nyc/05-salad.png",
    "init_crop": [
-    0.1,
-    0.0,
+    0.25,
+    0.02,
     0.9,
-    0.8
+    0.67
    ],
-   "prompt": "close-up of young Jake with a huge forced smile, Every person in the scene is a Pixar 3D animated cartoon character",
-   "motion": "Jake holds a huge forced smile while one eye twitches nervously",
-   "jake_gate": 0.78,
+   "prompt": "close-up of young analyst Jake at his office desk on a bright Monday morning, white shirt, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake turns toward the camera with a huge forced smile while one eye twitches nervously",
    "note": "squint/wink frames score low on face id (0.79-0.81) while being the same Jake by eye"
   }
  ]

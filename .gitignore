@@ -18,3 +18,9 @@ social/vid/**/shots/*/log.txt
 social/vid/**/.vstudio/
 social/vid/**/shots/*/old/
 social/vid/**/shots/*/old2/
+
+# director scratch (archived takes, in-progress renders)
+social/vid/**/shots/*/old*/
+social/vid/**/shots/*/*.st.mp4
+social/vid/**/shots/*/*.push.mp4
+social/vid/**/shots/*/final.nopush.mp4

@@ -21,7 +21,7 @@
   },
   {
    "id": "s03",
-   "kind": "rig",
+   "kind": "ltx",
    "jake": true,
    "direct": "/home/user/MA/social/vid/lib/jake-nyc/06-skyline.png",
    "init_crop": [
@@ -30,10 +30,8 @@
     0.75,
     0.8
    ],
-   "cam": "push",
-   "amt": 1.3,
-   "prompt": "close-up of Jake at his desk at night",
-   "motion": "slow push in",
+   "prompt": "close-up of young analyst Jake in a white shirt and loose tie at his office desk at night, lit by his monitor, Every person in the scene is a Pixar 3D animated cartoon character",
+   "motion": "Jake leans in toward the screen and slowly narrows his eyes, reading carefully",
    "frames": 83
   },
   {
@@ -95,13 +93,12 @@
   },
   {
    "id": "s10",
-   "kind": "rig",
+   "kind": "ltx",
    "jake": false,
-   "cam": "push",
-   "amt": 1.0,
    "direct": "/home/user/MA/social/vid/2026-12-12/ep4-the-number/shots/s09/still.png",
-   "prompt": "Maya hopeful at sunrise",
-   "motion": "slow push in",
+   "prompt": "Pixar 3D animated film still, medium close-up of Maya, a young woman with long dark wavy hair and warm brown skin in light blue nurse scrubs, in a cozy apartment kitchen at sunrise holding her phone, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+   "motion": "Maya glances at the clock, then back at her phone, and gives a small hopeful smile",
+   "end": "same",
    "frames": 90
   }
  ]

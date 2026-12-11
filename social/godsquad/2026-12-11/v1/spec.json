@@ -1,0 +1,153 @@
+{
+ "title": "Jake got told IB recruiting already started",
+ "out": "out/v1-recruiting-timeline.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.3,
+   "keep": 0.18
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.26
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "script": "Did I miss IB recruiting at nineteen? My friend already has a coffee chat. With a VP. He's nineteen. I thought \"superday\" was a sale at Target. So I opened the recruiting timeline calculator on M and A Prep. Type your graduation year. Pick investment banking. It gives you a month-by-month plan, and a countdown to your main application window. Now I know my dates. Do you know yours?",
+ "credits": {
+  "voice_est": 450,
+  "heygen_hook_est": 910,
+  "new_still_est": 0
+ },
+ "shots": [
+  {
+   "type": "clip",
+   "src": "../../../vid/lib/talk/recruiting-hook-heygen.mp4",
+   "at": 0,
+   "todo": "APOLLO: HeyGen <=4 s from lib/jake/interview-suit-facecam.jpg, panic face from frame 1"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/panic-closeup-phone.jpg",
+   "at": "w:My-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/office-fake-smile-twitch.jpg",
+   "at": "w:He's-0.05",
+   "move": "punch",
+   "punch": "w:nineteen.#2",
+   "shake": 0.3
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/office-blank-stare-sweat.jpg",
+   "at": "w:I#2-0.05",
+   "move": "pan-right",
+   "punch": "w:Target."
+  },
+  {
+   "type": "clip",
+   "src": "cap/timeline-landing.mp4",
+   "at": "w:So-0.05",
+   "todo": "sitecap.py --framed https://mnaprep.com/tools/recruiting-timeline-calculator/ ; Jake reaction cutout in bottom band"
+  },
+  {
+   "type": "clip",
+   "src": "cap/timeline-form.mp4",
+   "at": "w:Type-0.05",
+   "todo": "Playwright: type grad year, pick Investment banking, click Show my timeline"
+  },
+  {
+   "type": "clip",
+   "src": "cap/timeline-result.mp4",
+   "at": "w:It-0.05",
+   "todo": "capture result plan + countdown"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/practice-laptop-evening.jpg",
+   "at": "w:Now-0.05",
+   "move": "push"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:My-0.05",
+   "lines": [
+    "Did I miss IB recruiting",
+    "at 19?"
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:It-0.05",
+   "to": "w:Now-0.05",
+   "lines": [
+    [
+     "MONTH BY MONTH",
+     90,
+     "yel"
+    ],
+    [
+     "+ COUNTDOWN",
+     90,
+     "white"
+    ]
+   ],
+   "zone": "lower",
+   "opaque": true
+  },
+  {
+   "kind": "cta",
+   "from": "end-3",
+   "to": "end",
+   "lines": [
+    "mnaprep.com",
+    "free to start",
+    "link in bio"
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:nineteen.#2.end",
+   "gain": 0.8
+  },
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:Target.end",
+   "gain": 0.6
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:So-0.02",
+   "gain": 0.9
+  }
+ ],
+ "captions": {
+  "replace": {
+   "nineteen": "19"
+  },
+  "phrases": [
+   [
+    "M and A Prep",
+    "M&A Prep"
+   ]
+  ],
+  "highlight": [
+   "nineteen",
+   "Target",
+   "calculator",
+   "countdown",
+   "yours"
+  ]
+ }
+}

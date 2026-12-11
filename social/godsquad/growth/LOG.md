@@ -7,6 +7,18 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-11 (Fri, 1:17 AM ET) PROMETHEUS site run #3: HELIOS + NIKE
+**Scoreboard** (Supabase, mailinator excluded): 38 accounts total, 0 today, **4 in the last 7 d** (prev 7 d: 7). Visits since Dec 10: ig 25 / fb 13 / direct 19 / email 2, 2 sign-ups (both direct).
+**Re-checks:** nothing to re-check. `b7492869` (in-app Level 1) and `0b3107b1` (NYU Stern) are still on staging because no deploy has run since Dec 8 (see BLOCKERS).
+**HELIOS:** held again. The top leak's fix isn't live yet, so a second change there can't be measured.
+**NIKE (Fri), loop baseline:** K = **0**. `refby` docs 0 (0 done), 1 club, and **0 invite/share/refer events in 14 days**. The top of the loop was invisible: the invite sheet fired an event only on "Copy link".
+**Change (staging `b4ded002`, `js/invite.js`):**
+- Phones with Web Share get a **📤 Share** button first in the quick row, opening the native share sheet (Instagram DMs, WhatsApp, iMessage). Old: Copy / Text / Email only.
+- New events: `invite_open_<mode>`, `invite_share_<mode>`, `invite_sms_<mode>`, `invite_email_<mode>` (plus the existing `invite_copy_`).
+- Truth fix in the friend invite text: "It's free and plays like a game" -> "It's free to start and plays like a game".
+- Playwright check (iPhone 13 + IG UA): opening the sheet fired `invite_open_friends`, Share fired `invite_share_friends`, the share payload had the text and the `?utm_source=invite` link, 0 page errors. Tests 192/0.
+**Re-check:** 3-7 days after the next deploy. Count invite_open, share-tap rate, `utm_source=invite` visits, then refby rows.
+
 ## 2026-12-10 (Thu, 1:17 AM ET) PROMETHEUS site run #2: HELIOS + DEMETER
 **Scoreboard** (Supabase, mailinator excluded): accounts 36 total, 0 today, **3 in the last 7 d** (prev 7 d: 8). Visits since Dec 9: 71, 0 sign-ups.
 **Re-checks:** no division fix has shipped 3-7 days ago yet. Run #1's fix (`b7492869`, in-app Level 1 path) ships at the 4:00 AM deploy; re-check Dec 13-16.

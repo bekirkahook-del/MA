@@ -1,0 +1,13 @@
+{
+ "still_pick": {
+  "direct": "/home/user/MA/social/vid/lib/jake-nyc/06-skyline.png",
+  "crop": [
+   0.25,
+   0.3,
+   0.75,
+   0.8
+  ],
+  "text_left": [],
+  "fixed": false
+ }
+}

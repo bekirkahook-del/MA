@@ -1,0 +1,23 @@
+{
+ "name": "family-table-expectant",
+ "tags": [
+  "holiday",
+  "dinner",
+  "family",
+  "table",
+  "turkey",
+  "grandma",
+  "grandpa",
+  "expectant",
+  "question"
+ ],
+ "jake": false,
+ "note": "family at the holiday table with the turkey, all looking at camera expectantly (the ancient question)",
+ "frames": 114,
+ "source": "../2026-12-11/ep3-holidays/shots/s03",
+ "prompt": "Pixar 3D animated film still, wide centered shot of a holiday dinner table with a roast turkey, exactly four family members seated behind the table fully in frame: grandmother with glasses, uncle, mom and dad, all looking straight at the camera expectantly, nobody cut off at the edges, warm dining room with Christmas lights, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+ "motion": "the whole family slowly turns their heads to look at the camera expectantly",
+ "kind": "ltx",
+ "jake_id": 0.716,
+ "added": "2026-12-11"
+}

@@ -1,0 +1,53 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 1.0,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a group of four people sitting around a dining table with a large turkey on a platter in the center. The turkey is golden brown and appears to b",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 1.0,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a family of four sitting at a dining table for a Thanksgiving dinner. The table is covered with a beige tablecloth and there are plates of food ",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c0.png",
+   "aes": 6.238,
+   "clip": 0.366,
+   "text": 0.0,
+   "jake": 0.754,
+   "dupes": 0,
+   "score": 10.354
+  },
+  {
+   "file": "c1.png",
+   "aes": 6.27,
+   "clip": 0.33,
+   "text": 0.0,
+   "jake": 0.634,
+   "dupes": 0,
+   "score": 9.234
+  }
+ ],
+ "still_pick": {
+  "file": "c0.png",
+  "aes": 6.238,
+  "clip": 0.366,
+  "text": 0.0,
+  "jake": 0.754,
+  "dupes": 0,
+  "score": 10.354
+ }
+}

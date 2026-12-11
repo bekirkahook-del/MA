@@ -84,6 +84,12 @@
    "src": "shots/s09/final.mp4",
    "at": "w:Maya.",
    "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s10/final.mp4",
+   "at": "w:You",
+   "enter": "cut"
   }
  ],
  "cards": [

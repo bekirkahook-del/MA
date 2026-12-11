@@ -91,7 +91,18 @@
    ],
    "prompt": "Pixar 3D animated film still, medium close-up of Maya, a young woman in her twenties with long dark wavy hair and warm brown skin, wearing light blue nurse scrubs, standing in a cozy apartment kitchen at sunrise, holding her phone with a hopeful little smile, warm golden window light, filling the frame, Every person in the scene is a Pixar 3D animated cartoon character, no text",
    "motion": "Maya looks down at her phone and smiles hopefully, then glances up as if waiting",
-   "frames": 166
+   "frames": 80
+  },
+  {
+   "id": "s10",
+   "kind": "rig",
+   "jake": false,
+   "cam": "push",
+   "amt": 1.0,
+   "direct": "/home/user/MA/social/vid/2026-12-12/ep4-the-number/shots/s09/still.png",
+   "prompt": "Maya hopeful at sunrise",
+   "motion": "slow push in",
+   "frames": 90
   }
  ]
 }

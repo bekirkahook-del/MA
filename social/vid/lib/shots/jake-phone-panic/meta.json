@@ -1,0 +1,24 @@
+{
+ "name": "jake-phone-panic",
+ "tags": [
+  "jake",
+  "phone",
+  "panic",
+  "closeup",
+  "night",
+  "buzz",
+  "call",
+  "student",
+  "hoodie",
+  "shock"
+ ],
+ "jake": true,
+ "note": "student Jake's face lit by his phone, pure panic; push-in + phone-light flicker, owned still (the buzz reaction)",
+ "frames": 102,
+ "source": "../2026-12-11/ep3-holidays/shots/s08",
+ "prompt": "close-up of young Jake staring at his glowing phone in panic, Every person in the scene is a Pixar 3D animated cartoon character",
+ "motion": "Jake stares at his buzzing phone in panic, eyes wide, the phone light flickers on his face",
+ "kind": "rig",
+ "jake_id": null,
+ "added": "2026-12-11"
+}

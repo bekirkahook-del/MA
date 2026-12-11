@@ -102,5 +102,50 @@
   "jake": 0.848,
   "dupes": 0,
   "score": 10.289
- }
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-11/ep3-holidays/shots/s02/take-7.raw.mp4",
+   "aes": 6.16,
+   "clip": 0.309,
+   "text": 0.02,
+   "jake": 0.797,
+   "dupes": 0,
+   "warp": 1.15,
+   "drift": 9.0,
+   "blob": 0.003,
+   "eyes": 0.014,
+   "score": 8.995,
+   "pass": false
+  },
+  {
+   "file": "/home/user/MA/social/vid/2026-12-11/ep3-holidays/shots/s02/take-21.raw.mp4",
+   "aes": 6.242,
+   "clip": 0.31,
+   "text": 0.03,
+   "jake": 0.796,
+   "dupes": 0,
+   "warp": 0.39,
+   "drift": 5.9,
+   "blob": 0.0,
+   "eyes": 0.261,
+   "score": 9.731,
+   "pass": false
+  },
+  {
+   "file": "/home/user/MA/social/vid/2026-12-11/ep3-holidays/shots/s02/take-42.raw.mp4",
+   "aes": 6.258,
+   "clip": 0.302,
+   "text": 0.02,
+   "jake": 0.801,
+   "dupes": 0,
+   "warp": 0.7,
+   "drift": 14.8,
+   "blob": 0.003,
+   "eyes": 0.419,
+   "score": 8.298,
+   "pass": false
+  }
+ ],
+ "fallback": "rig (no LTX take passed)"
 }

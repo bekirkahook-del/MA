@@ -128,7 +128,16 @@ def make_still(sh_, d, log, rep):
     sc = sh([PY, f'{HERE}/shotscore.py', '--prompt', sh_['prompt'], *ok], log, cwd=JV).stdout
     rows = [json.loads(l) for l in sc.splitlines() if l.startswith('{')]
     if sh_.get('jake', True):
-        good = [r for r in rows if r['jake'] >= JAKE_STILL]   # Dec 10: no fallback to off-model Jakes
+        # Gate RELATIVE to the owned init still (Dec 11, Ep 3 s02): the face-id net scores an owned still with closed
+        # eyes ~0.85, so img2img copies of it (same Jake, 0.840-0.848) failed the absolute 0.86 bar. A copy may lose at
+        # most 0.02 vs its own source; the absolute bar still applies to stills drawn without an owned init.
+        gate = JAKE_STILL
+        if sh_.get('init'):
+            src = sh([PY, f'{HERE}/shotscore.py', '--prompt', sh_['prompt'], sh_['init']], log, cwd=JV).stdout
+            srow = [json.loads(l) for l in src.splitlines() if l.startswith('{')]
+            if srow and srow[0].get('jake'):
+                gate = min(JAKE_STILL, srow[0]['jake'] - 0.02); rep['still_gate'] = {'init_jake': srow[0]['jake'], 'gate': gate}
+        good = [r for r in rows if r['jake'] >= gate]   # Dec 10: no fallback to off-model Jakes
         if not good:
             rep['still_scores'] = rows
             return None

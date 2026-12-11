@@ -29,6 +29,36 @@
    "jake_face": {},
    "caption": "The image shows a young boy sitting at a desk with a laptop in front of him. He is wearing a blue hoodie and has a big smile on his face. The desk is cluttered ",
    "pass": true
+  },
+  {
+   "cand": "c0.png",
+   "strength": 0.4,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a young boy sitting at a desk with a laptop in front of him. He is wearing a blue hoodie and has a big smile on his face. The desk is cluttered ",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 0.5,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a young boy sitting at a desk with a laptop in front of him. He is wearing a blue hoodie and has a big smile on his face. The desk is cluttered ",
+   "pass": true
+  },
+  {
+   "cand": "c2.png",
+   "strength": 0.55,
+   "seed": 3,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a young boy sitting at a desk with a laptop in front of him. He is wearing a blue hoodie and has a big smile on his face. The desk is cluttered ",
+   "pass": true
   }
  ],
  "still_scores": [
@@ -59,5 +89,18 @@
    "dupes": 0,
    "score": 10.266
   }
- ]
+ ],
+ "still_gate": {
+  "init_jake": 0.863,
+  "gate": 0.843
+ },
+ "still_pick": {
+  "file": "c0.png",
+  "aes": 6.401,
+  "clip": 0.3,
+  "text": 0.0,
+  "jake": 0.848,
+  "dupes": 0,
+  "score": 10.289
+ }
 }

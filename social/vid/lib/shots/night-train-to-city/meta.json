@@ -1,0 +1,24 @@
+{
+ "name": "night-train-to-city",
+ "tags": [
+  "train",
+  "night",
+  "midnight",
+  "manhattan",
+  "skyline",
+  "snow",
+  "commute",
+  "travel",
+  "return",
+  "city"
+ ],
+ "jake": false,
+ "note": "lit commuter train speeding through snow toward the Manhattan skyline at midnight; moves every frame",
+ "frames": 111,
+ "source": "../2026-12-12/ep4-the-number/shots/s01",
+ "prompt": "Pixar 3D animated film still at night, a lone commuter train with warm lit windows speeding along a snowy riverbank toward the glowing Manhattan skyline at midnight, snow falling, deep blue night sky, no people visible, no text",
+ "motion": "the train speeds toward the city skyline, snow streaks past, the camera tracks alongside the train",
+ "kind": "ltx",
+ "jake_id": 0.0,
+ "added": "2026-12-11"
+}

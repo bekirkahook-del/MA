@@ -1,0 +1,22 @@
+{
+ "name": "md-shadow-falls",
+ "tags": [
+  "office",
+  "night",
+  "jake",
+  "md",
+  "shadow",
+  "boss",
+  "dread",
+  "favor"
+ ],
+ "jake": true,
+ "note": "the MD's shadow falls across Jake at his desk and stays (running gag; 06-skyline family)",
+ "frames": 87,
+ "source": "../2026-12-11/ep2-weekend/shots/s04",
+ "prompt": "close-up of young analyst Jake at his office desk at night, Every person in the scene is a Pixar 3D animated cartoon character",
+ "motion": "a large dark shadow slowly falls across Jake from behind the camera and stays, his face freezes in dread",
+ "kind": "ltx",
+ "jake_id": 0.868,
+ "added": "2026-12-11"
+}

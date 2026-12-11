@@ -1,0 +1,23 @@
+{
+ "name": "office-night-wide",
+ "tags": [
+  "office",
+  "night",
+  "manhattan",
+  "skyline",
+  "jake",
+  "desk",
+  "wide",
+  "late",
+  "takeout"
+ ],
+ "jake": true,
+ "note": "Jake alone at his desk at night, Empire State in the window, takeout boxes (jake-nyc 06-skyline family)",
+ "frames": 107,
+ "source": "../2026-12-11/ep2-weekend/shots/s01",
+ "prompt": "Friday night in a Manhattan bank office, young analyst Jake in a white shirt and loose tie at his desk, Empire State Building lit up in the window, Every person in the scene is a Pixar 3D animated cartoon character",
+ "motion": "slow push in toward Jake, city lights twinkle, Jake glances up hopefully",
+ "kind": "ltx",
+ "jake_id": 0.905,
+ "added": "2026-12-11"
+}

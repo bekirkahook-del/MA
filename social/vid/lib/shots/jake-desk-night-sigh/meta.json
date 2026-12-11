@@ -1,0 +1,21 @@
+{
+ "name": "jake-desk-night-sigh",
+ "tags": [
+  "office",
+  "night",
+  "jake",
+  "desk",
+  "medium",
+  "tired",
+  "talk"
+ ],
+ "jake": true,
+ "note": "medium: Jake at desk at night, mouths words, tired (06-skyline family)",
+ "frames": 84,
+ "source": "../2026-12-11/ep2-weekend/shots/s02",
+ "prompt": "young analyst Jake at his office desk at night, white shirt and loose tie, Every person in the scene is a Pixar 3D animated cartoon character",
+ "motion": "Jake breaks into a hopeful smile and closes his laptop, ready to leave",
+ "kind": "ltx",
+ "jake_id": 0.895,
+ "added": "2026-12-11"
+}

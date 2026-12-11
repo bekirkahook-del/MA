@@ -1,0 +1,83 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 1.0,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image is a close-up of an elderly woman's face. She has white hair and is wearing round glasses with black frames. She is sitting at a table with a plate of",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 1.0,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image is a close-up of an elderly woman's face. She has grey hair and is wearing black-rimmed glasses. She is smiling and looking directly at the camera. In",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c0.png",
+   "aes": 6.423,
+   "clip": 0.392,
+   "text": 0.03,
+   "jake": 0.541,
+   "dupes": 0,
+   "score": 9.483
+  },
+  {
+   "file": "c1.png",
+   "aes": 6.289,
+   "clip": 0.384,
+   "text": 0.01,
+   "jake": 0.643,
+   "dupes": 0,
+   "score": 9.925
+  }
+ ],
+ "still_pick": {
+  "file": "c1.png",
+  "aes": 6.289,
+  "clip": 0.384,
+  "text": 0.01,
+  "jake": 0.643,
+  "dupes": 0,
+  "score": 9.925
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-11/ep3-holidays/shots/s04/take-7.raw.mp4",
+   "aes": 6.04,
+   "clip": 0.387,
+   "text": 0.03,
+   "jake": 0.585,
+   "dupes": 0,
+   "warp": 1.4,
+   "drift": 8.1,
+   "blob": 0.004,
+   "eyes": 0.019,
+   "score": 8.569,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-11/ep3-holidays/shots/s04/take-7.raw.mp4",
+  "aes": 6.04,
+  "clip": 0.387,
+  "text": 0.03,
+  "jake": 0.585,
+  "dupes": 0,
+  "warp": 1.4,
+  "drift": 8.1,
+  "blob": 0.004,
+  "eyes": 0.019,
+  "score": 8.569,
+  "pass": true
+ }
+}

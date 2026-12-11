@@ -115,7 +115,7 @@ def card_hook(age, lines, zone='lower', note=None, **_):
         d.text((W / 2 - 20, y0 + 80 + 130 * k), ln, font=f, fill=YEL if k else WHITE, anchor='mm',
                stroke_width=6, stroke_fill=(0, 0, 0, 255))
     if note:   # small disclosure under the hook, e.g. 'Jake is fictional · AI-generated'
-        d.text((W / 2, y0 + hgt + 34), note, font=fit(d, note, FONT_B, 34, 900), fill=(255, 255, 255, 215),
+        d.text((W / 2, y0 + hgt + 30), note, font=fit(d, note, FONT_B, 40, 900), fill=(255, 255, 255, 215),
                anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0, 255))
     return img
 
@@ -149,7 +149,8 @@ def _change_chip(d, img, cx, cy, change, size=54):
     d.text((cx, cy), txt, font=f, fill=WHITE, anchor='mm')
 
 
-def card_rank(age, rank, name, color=NAVY_PANEL, change=None, sub=None, source=None, header=None, zone='lower', **_):
+def card_rank(age, rank, name, color=NAVY_PANEL, change=None, sub=None, source=None, header=None, zone='lower',
+              opaque=False, **_):
     """Rank card. zone='center': full broadcast card. zone='lower': compact lower third (keeps the face clear)."""
     img = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(img)
@@ -170,25 +171,29 @@ def card_rank(age, rank, name, color=NAVY_PANEL, change=None, sub=None, source=N
             d.text((W / 2, y1 - 40), source, font=font(FONT_B, 30), fill=(255, 255, 255, 190), anchor='mm')
         return scale_about(img, pop(age, 0.2), (W / 2, (y0 + y1) / 2))
     # lower third: [ RANK | name / change ]  slides up from below
-    x0, y0, x1, y1 = 60, 1040, 1020, 1430
+    # x1 940 (was 1020): keeps the card out of TikTok/Reels' right-side button column (critic, Dec 11)
+    x0, y0, x1, y1 = 60, 1040, 940, 1430
     slide = (1 - min(1, age / 0.16)) ** 3 * 260
     lay = Image.new('RGBA', (W, H))
-    panel(lay, (x0, y0, x1, y1), 44, col + (245,), outline=WHITE, width=7)
+    panel(lay, (x0, y0, x1, y1), 44, col + (255 if opaque else 245,), outline=WHITE, width=7)
     dl = ImageDraw.Draw(lay)
-    dl.rounded_rectangle((x0 + 22, y0 + 22, x0 + 372, y1 - 22), 32, fill=(0, 0, 0, 90))
+    # rank box: a solid darker shade of the card color. (ImageDraw writes alpha, it does not blend, so the old
+    # fill=(0,0,0,90) punched a 35%-opaque hole and the scene showed through: critic Dec 10, ATHENA fix Dec 11.)
+    dl.rounded_rectangle((x0 + 22, y0 + 22, x0 + 372, y1 - 22), 32,
+                         fill=tuple(int(v * 0.62) for v in col) + (255,))
     fr = fit(dl, rank, FONT, 190, 300)
     dl.text((x0 + 197, (y0 + y1) / 2 - 8), rank, font=fr, fill=YEL, anchor='mm', stroke_width=5,
             stroke_fill=(0, 0, 0, 120))
     nx = (x0 + 372 + x1) / 2
     if header:
-        dl.text((nx, y0 + 62), header, font=fit(dl, header, FONT_XB, 30, 560), fill=(255, 255, 255, 210), anchor='mm')
-    dl.text((nx, y0 + 165), name, font=fit(dl, name, FONT, 76, 570), fill=WHITE, anchor='mm')
+        dl.text((nx, y0 + 62), header, font=fit(dl, header, FONT_XB, 30, 480), fill=(255, 255, 255, 210), anchor='mm')
+    dl.text((nx, y0 + 165), name, font=fit(dl, name, FONT, 76, 490), fill=WHITE, anchor='mm')
     if change:
         _change_chip(dl, lay, nx, y0 + 275, change, 50)
     elif sub:
-        dl.text((nx, y0 + 275), sub, font=fit(dl, sub, FONT_XB, 46, 570), fill=(255, 255, 255, 235), anchor='mm')
+        dl.text((nx, y0 + 275), sub, font=fit(dl, sub, FONT_XB, 46, 490), fill=(255, 255, 255, 235), anchor='mm')
     if source:
-        dl.text((nx, y1 - 40), source, font=fit(dl, source, FONT_B, 26, 570), fill=(255, 255, 255, 170), anchor='mm')
+        dl.text((nx, y1 - 40), source, font=fit(dl, source, FONT_B, 26, 490), fill=(255, 255, 255, 170), anchor='mm')
     img.alpha_composite(lay, (0, int(slide)))
     return fade(img, min(1, age / 0.08))
 

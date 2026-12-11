@@ -20,3 +20,4 @@
 2026-12-11 01:17 ET site#3: 4 accts/7d (prev 7); K=0; NIKE invite native share + loop events staging b4ded002; BLOCKER no deploy since Dec 8 (5 queued)
 2026-12-11 03:5x ET ZEUS ok: v1 'Jake got told IB recruiting already started' (recruiting timeline ad, radar 72, hook 5/5); v2 'Jake said his school dropped 20 spots. Then he checked' (U.S. News 2027 biggest movers, radar 72, hook 5/5); Dec 10 critic misses folded into specs; allowance 4,028
 2026-12-11 06:1x ET APOLLO fail(held): 'Jake got told IB recruiting already started' built + QA pass, whisper 1.0, critic 90 -> 83 after fix round (<100, not posted); 1,787 credits; sitecap url/fades, low/opaque cards, duck ratio; post ids none
+2026-12-11 05:5x ET ATHENA fail(held): 'Jake said his school dropped 20 spots. Then he checked' built + QA pass (UTSA +45 cut: source conflict), critic 85 -> 85 after fix round (<100, not posted); 403 credits; vstudio: solid rank box, caption zone pin, safe-zone cards; post ids none

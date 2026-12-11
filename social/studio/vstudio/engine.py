@@ -329,6 +329,9 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
             f"{os.path.basename(j.get('set') or j.get('img') or j.get('src') or '')}"
             f"{'  (cached)' if os.path.exists(j['out']) else ''}")
     caps = chunk_captions(words, spec.get('captions', {}), total)
+    global CAP_PREF
+    CAP_PREF = spec.get('captions', {}).get('zone', 'lower')
+    _OV.clear()
     cards = []
     for c in spec.get('cards', []):
         c = dict(c)
@@ -434,6 +437,7 @@ def composite(plan, caps, cards, spec, out, total):
 
 
 _OV = {}
+CAP_PREF = 'lower'   # spec captions.zone: 'top' keeps captions in one place when lower-third cards come and go
 
 
 def overlay_at(sec, caps, cards):
@@ -450,7 +454,8 @@ def overlay_at(sec, caps, cards):
             hide |= bool(params.get('hide_captions')) or kind == 'cta'
     zone = None
     if not hide:
-        zone = 'lower' if 'lower' not in busy else 'top' if 'top' not in busy and 'center' not in busy else None
+        order = ('top', 'lower') if CAP_PREF == 'top' else ('lower', 'top')
+        zone = next((z for z in order if z not in busy and not (z == 'top' and 'center' in busy)), None)
         if zone:
             for k, (s, e, txt, hl) in enumerate(caps):
                 if s <= sec < e:

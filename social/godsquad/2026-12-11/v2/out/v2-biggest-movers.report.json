@@ -1,0 +1,93 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-11/v2/out/v2-biggest-movers.mp4",
+ "duration": 27.69,
+ "shots": 12,
+ "rendered": 12,
+ "cached": 0,
+ "timings_s": {
+  "voice": 0.3,
+  "shots": 426.0,
+  "composite": 46.8,
+  "audio+mux": 3.4,
+  "total": 480.4
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 27.67
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "27.67 vs 27.69"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.0
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.8
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "14.9 MB"
+  },
+  "_all_pass": true
+ },
+ "credits": {
+  "voice": 403,
+  "stills_reused": 0
+ },
+ "captions": [
+  "Jake said his school",
+  "dropped 20 spots.",
+  "Then he checked.",
+  "Wrong school.",
+  "Biggest movers,",
+  "U.S. News 2027.",
+  "Rutgers New Brunswick,",
+  "up 38,",
+  "to 39.",
+  "That's not a ranking,",
+  "that's a glow-up.",
+  "Drexel,",
+  "up 26.",
+  "RIT,",
+  "up 19,",
+  "to 58.",
+  "And the drops?",
+  "Arizona State,",
+  "24 to 31.",
+  "St. John's,",
+  "down 20.",
+  "That's the school",
+  "he saw.",
+  "Is yours up",
+  "or down?",
+  "mnaprep.com."
+ ]
+}

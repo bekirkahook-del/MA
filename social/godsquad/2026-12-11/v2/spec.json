@@ -9,22 +9,22 @@
    "keep": 0.18
   }
  },
- "tail": 0.6,
+ "tail": 0.25,
  "music": {
   "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
   "gain": 0.26
  },
  "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
  "whoosh_gain": 0.4,
- "script": "Jake said his school dropped twenty spots. Then he checked. Wrong school. Biggest movers, U.S. News 2027. UTSA, up forty-five. That's not a ranking, that's a glow-up. Rutgers New Brunswick, up thirty-eight. RIT, up nineteen, to fifty-eight. And the drops? Arizona State, twenty-four to thirty-one. St. John's, down twenty. That's the one. Is yours up or down? M and A Prep dot com.",
+ "script": "Jake said his school dropped twenty spots. Then he checked. Wrong school. Biggest movers, U.S. News 2027. Rutgers New Brunswick, up thirty-eight, to thirty-nine. That's not a ranking, that's a glow-up. Drexel, up twenty-six. RIT, up nineteen, to fifty-eight. And the drops? Arizona State, twenty-four to thirty-one. St. John's, down twenty. That's the school he saw. Is yours up or down? M and A Prep dot com.",
  "credits": {
-  "voice_est": 300,
+  "voice": 403,
   "stills_reused": 0
  },
  "shots": [
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/office-blank-stare-sweat.jpg",
+   "img": "../../../vid/lib/jake/library-phone-shock-v2.jpg",
    "at": 0,
    "move": "push"
   },
@@ -42,31 +42,33 @@
    "punch": "w:Wrong"
   },
   {
-   "type": "color",
-   "at": "w:Biggest-0.05"
-  },
-  {
    "type": "still",
-   "img": "../../../vid/lib/jake/sunrise-slam-enter.jpg",
-   "at": "w:UTSA-0.05",
+   "img": "../../../vid/lib/jake/hopeful-phone-sunrise.jpg",
+   "at": "w:Biggest-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/hopeful-phone-sunrise.jpg",
-   "at": "w:That's-0.05",
-   "move": "punch",
-   "punch": "w:glow-up."
-  },
-  {
-   "type": "still",
-   "img": "../../../vid/lib/jake/practice-laptop-evening.jpg",
+   "img": "../../../vid/lib/jake/sunrise-slam-enter.jpg",
    "at": "w:Rutgers-0.05",
-   "move": "pan-right"
+   "move": "push"
   },
   {
    "type": "still",
    "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
+   "at": "w:That's-0.05",
+   "move": "punch",
+   "punch": "w:glow-up"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/library-phone-shock.jpg",
+   "at": "w:Drexel-0.05",
+   "move": "pan-right"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
    "at": "w:RIT-0.05",
    "move": "push"
   },
@@ -79,16 +81,16 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/office-fake-smile-twitch.jpg",
+   "img": "../../../vid/lib/jake/panic-closeup-phone.jpg",
    "at": "w:Arizona-0.05",
    "move": "pan-right"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/buffering-stare-4am.jpg",
+   "img": "../../../vid/lib/jake/floor-deadpan-topdown.jpg",
    "at": "w:St.-0.05",
-   "move": "push",
-   "punch": "w:one."
+   "move": "punch",
+   "punch": "w:That's#3"
   },
   {
    "type": "still",
@@ -103,14 +105,15 @@
    "from": 0,
    "to": "w:Then-0.05",
    "lines": [
-    "Jake's school dropped",
-    "20 spots?"
-   ]
+    "Jake's school:",
+    "-20 spots?!"
+   ],
+   "note": "Jake is fictional \u00b7 AI-generated"
   },
   {
    "kind": "title",
    "from": "w:Biggest-0.05",
-   "to": "w:UTSA-0.05",
+   "to": "w:Rutgers-0.05",
    "lines": [
     [
      "BIGGEST MOVERS",
@@ -123,42 +126,44 @@
      "white"
     ],
     [
-     "+45 vs -20",
+     "+38 vs -20",
      120,
      "white"
     ]
    ],
-   "source": "Biggest one-year moves · school + P&Q reports"
-  },
-  {
-   "kind": "rank",
-   "from": "w:UTSA-0.05",
-   "to": "w:That's-0.05",
-   "rank": "+45",
-   "name": "UTSA",
-   "color": [
-    22,
-    140,
-    72
-   ],
-   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
-   "source": "UTSA's own count · business.utsa.edu",
-   "zone": "lower",
-   "opaque": true
+   "source": "Biggest one-year moves \u00b7 U.S. News 2027 via Poets&Quants",
+   "zone": "lower"
   },
   {
    "kind": "rank",
    "from": "w:Rutgers-0.05",
-   "to": "w:RIT-0.05",
-   "rank": "+38",
+   "to": "w:That's-0.05",
+   "rank": "#39",
    "name": "Rutgers-New Brunswick",
    "color": [
     22,
     140,
     72
    ],
-   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
-   "source": "Poets&Quants, Sept 2026",
+   "header": "U.S. NEWS 2027 \u00b7 UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026",
+   "zone": "lower",
+   "opaque": true,
+   "change": "+38"
+  },
+  {
+   "kind": "rank",
+   "from": "w:Drexel-0.05",
+   "to": "w:RIT-0.05",
+   "rank": "+26",
+   "name": "Drexel LeBow",
+   "color": [
+    22,
+    140,
+    72
+   ],
+   "header": "U.S. NEWS 2027 \u00b7 UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026",
    "zone": "lower",
    "opaque": true
   },
@@ -174,8 +179,8 @@
     140,
     72
    ],
-   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
-   "source": "rit.edu",
+   "header": "U.S. NEWS 2027 \u00b7 UNDERGRAD BUSINESS",
+   "source": "rit.edu \u00b7 via Poets&Quants",
    "zone": "lower",
    "opaque": true
   },
@@ -191,7 +196,7 @@
     12,
     47
    ],
-   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "header": "U.S. NEWS 2027 \u00b7 UNDERGRAD BUSINESS",
    "source": "via Poets&Quants, Sept 2026",
    "zone": "lower",
    "opaque": true
@@ -208,14 +213,14 @@
     12,
     47
    ],
-   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "header": "U.S. NEWS 2027 \u00b7 UNDERGRAD BUSINESS",
    "source": "via Poets&Quants, Sept 2026",
    "zone": "lower",
    "opaque": true
   },
   {
    "kind": "cta",
-   "from": "w:Is-0.05",
+   "from": "w:M-0.05",
    "to": "end",
    "lines": [
     "Up or down?",
@@ -226,17 +231,12 @@
  "sfx": [
   {
    "file": "../../../vid/lib/sfx/scratch.mp3",
-   "at": "w:Wrong-0.1",
+   "at": "w:school#2.end",
    "gain": 0.8
   },
   {
-   "file": "../../../vid/lib/sfx/enter.mp3",
-   "at": "w:UTSA-0.02",
-   "gain": 0.9
-  },
-  {
    "file": "../../../vid/lib/sfx/ooh.mp3",
-   "at": "w:glow-up..end",
+   "at": "w:glow-up.end",
    "gain": 0.6
   },
   {
@@ -260,21 +260,26 @@
    "gain": 0.6
   },
   {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:Drexel-0.02",
+   "gain": 0.85
+  },
+  {
    "file": "../../../vid/lib/sfx/rimshot.mp3",
-   "at": "w:one..end+0.05",
+   "at": "w:saw.end+0.05",
    "gain": 0.85
   }
  ],
  "captions": {
   "replace": {
    "twenty": "20",
-   "forty-five.": "45.",
-   "thirty-eight.": "38.",
-   "nineteen,": "19,",
-   "fifty-eight.": "58.",
    "twenty-four": "24",
-   "thirty-one.": "31.",
-   "twenty.": "20."
+   "thirty-eight": "38",
+   "thirty-nine": "39",
+   "twenty-six": "26",
+   "nineteen": "19",
+   "fifty-eight": "58",
+   "thirty-one": "31"
   },
   "phrases": [
    [
@@ -284,10 +289,10 @@
   ],
   "highlight": [
    "Wrong",
-   "glow-up.",
-   "forty-five.",
-   "drops?",
-   "twenty."
-  ]
+   "glow-up",
+   "drops",
+   "38"
+  ],
+  "zone": "top"
  }
 }

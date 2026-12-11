@@ -12,7 +12,8 @@
  "tail": 3.3,
  "music": {
   "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
-  "gain": 0.26
+  "gain": 0.5,
+  "duck_ratio": 3
  },
  "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
  "whoosh_gain": 0.4,
@@ -30,13 +31,13 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/library-phone-shock.jpg",
+   "img": "../../../vid/lib/jake/library-phone-shock-v2.jpg",
    "at": "w:My-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/library-phone-shock.jpg",
+   "img": "../../../vid/lib/jake/library-phone-shock-v2.jpg",
    "at": "w:He's-0.05",
    "move": "punch",
    "punch": "w:nineteen.#2",
@@ -75,7 +76,7 @@
   {
    "kind": "hook",
    "from": 0,
-   "to": "w:My-0.05",
+   "to": "w:My-0.06",
    "lines": [
     "Did I miss IB recruiting at 19?"
    ],
@@ -84,8 +85,55 @@
    "note": "Jake is fictional \u00b7 AI-generated"
   },
   {
+   "kind": "text",
+   "from": "w:So-0.05",
+   "to": "w:Type-0.05",
+   "zone": "low",
+   "opaque": true,
+   "lines": [
+    [
+     "Recruiting timeline calculator",
+     58,
+     "white"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:Type-0.05",
+   "to": "w:It-0.05",
+   "zone": "low",
+   "opaque": true,
+   "lines": [
+    [
+     "Pick: 2030 \u00b7 Investment banking",
+     58,
+     "yel"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:It-0.05",
+   "to": "w:Now-0.1",
+   "zone": "low",
+   "opaque": true,
+   "lines": [
+    [
+     "10 MONTHS",
+     150,
+     "yel"
+    ],
+    [
+     "until my window opens. I didn't miss it.",
+     44,
+     "white"
+    ]
+   ]
+  },
+  {
    "kind": "cta",
-   "from": "end-3.1",
+   "from": "end-3.2",
    "to": "end",
    "lines": [
     "Know your dates.",
@@ -109,6 +157,11 @@
    "file": "../../../vid/lib/sfx/enter.mp3",
    "at": "w:So-0.02",
    "gain": 0.9
+  },
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:Target.end+0.05",
+   "gain": 0.8
   }
  ],
  "captions": {

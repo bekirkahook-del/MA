@@ -67,11 +67,12 @@ WX, WY, WW, WH = 100, 170, 880, 1040
 BG = '0x0a143c'
 
 
-def pan(src, out, y0, y1, t, hold=0.6, fps=30, framed=False):
+def pan(src, out, y0, y1, t, hold=0.6, fps=30, framed=False, wy=None, wh=None, url=None):
     """y0/y1 = top of the visible area in screenshot px. framed: show 1276 px of page (880 px wide window)."""
-    from PIL import Image
+    from PIL import Image, ImageDraw, ImageFont
+    WY_, WH_ = wy or WY, wh or WH
     im = Image.open(src)
-    vh = int(WH * 1080 / WW) if framed else 1920
+    vh = int(WH_ * 1080 / WW) if framed else 1920
     top = max(0, min(y0, y1)); bot = min(im.height, max(y0, y1) + vh)
     tmp = out + '.crop.png'
     c = im.crop((0, top, 1080, bot))
@@ -83,16 +84,35 @@ def pan(src, out, y0, y1, t, hold=0.6, fps=30, framed=False):
     u = f"clip((t-{hold})/{m},0,1)"
     y = f"{a:.1f}+({b - a:.1f})*({u}*{u}*(3-2*{u}))"  # smoothstep ease in/out
     if framed:
-        vf = (f"[1:v]crop={WW}:{WH}:0:'{y}'[w];[0:v][w]overlay={WX}:{WY},"
-              f"drawbox=x={WX - 6}:y={WY - 6}:w={WW + 12}:h={WH + 12}:color=white@0.9:t=6,format=yuv420p")
+        # chrome (APOLLO, Dec 11 critic: lines sliced at the window edges, no sign it is mnaprep.com): soft white fades
+        # on the window's top/bottom 70 px + an optional browser-style address pill above the window.
+        ov = Image.new('RGBA', (1080, 1920))
+        d = ImageDraw.Draw(ov)
+        for i in range(70):
+            a = int(255 * (1 - i / 70) ** 1.6)
+            d.line([(WX, WY_ + i), (WX + WW - 1, WY_ + i)], fill=(255, 255, 255, a))
+            d.line([(WX, WY_ + WH_ - 1 - i), (WX + WW - 1, WY_ + WH_ - 1 - i)], fill=(255, 255, 255, a))
+        if url:
+            d.rounded_rectangle((WX, WY_ - 78, WX + WW, WY_ - 14), 30, fill=(255, 255, 255, 235))
+            try:
+                f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 30)
+            except OSError:
+                f = ImageFont.load_default()
+            d.text((WX + WW / 2, WY_ - 46), url, font=f, fill=(20, 32, 70, 255), anchor='mm')
+        chrome = out + '.chrome.png'
+        ov.save(chrome)
+        vf = (f"[1:v]crop={WW}:{WH_}:0:'{y}'[w];[0:v][w]overlay={WX}:{WY_}[b];[b][2:v]overlay=0:0,"
+              f"drawbox=x={WX - 6}:y={WY_ - 6}:w={WW + 12}:h={WH_ + 12}:color=white@0.9:t=6,format=yuv420p")
         cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i',
                f"gradients=s=1080x1920:c0={BG}:c1=0x1b2a66:x0=0:y0=0:x1=1080:y1=1920:speed=0.02:r={fps}",
-               '-loop', '1', '-framerate', str(fps), '-i', tmp, '-filter_complex', vf]
+               '-loop', '1', '-framerate', str(fps), '-i', tmp, '-loop', '1', '-i', chrome, '-filter_complex', vf]
     else:
         cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-framerate', str(fps), '-i', tmp,
                '-vf', f"crop=1080:1920:0:'{y}',format=yuv420p"]
     subprocess.run(cmd + ['-t', str(t), '-r', str(fps), '-c:v', 'libx264', '-crf', '16', out], check=True)
     os.unlink(tmp)
+    if framed:
+        os.unlink(chrome)
 
 
 def find(src, color):
@@ -117,13 +137,13 @@ if __name__ == '__main__':
     s = sp.add_parser('shot'); s.add_argument('url'); s.add_argument('out'); s.add_argument('--js', action='append', default=[])
     q = sp.add_parser('pan'); q.add_argument('src'); q.add_argument('out')
     q.add_argument('--y0', type=int, required=True); q.add_argument('--y1', type=int, required=True)
-    q.add_argument('--t', type=float, required=True); q.add_argument('--hold', type=float, default=0.6); q.add_argument('--framed', action='store_true')
+    q.add_argument('--t', type=float, required=True); q.add_argument('--hold', type=float, default=0.6); q.add_argument('--framed', action='store_true'); q.add_argument('--wy', type=int); q.add_argument('--wh', type=int); q.add_argument('--url')
     f = sp.add_parser('find'); f.add_argument('src'); g = f.add_mutually_exclusive_group(required=True)
     g.add_argument('--red', action='store_true'); g.add_argument('--green', action='store_true')
     a = ap.parse_args()
     if a.cmd == 'shot':
         shot(a.url, a.out, [f"() => {{ {j} }}" for j in a.js])
     elif a.cmd == 'pan':
-        pan(a.src, a.out, a.y0, a.y1, a.t, hold=a.hold, framed=a.framed)
+        pan(a.src, a.out, a.y0, a.y1, a.t, hold=a.hold, framed=a.framed, wy=a.wy, wh=a.wh, url=a.url)
     else:
         find(a.src, 'red' if a.red else 'green')

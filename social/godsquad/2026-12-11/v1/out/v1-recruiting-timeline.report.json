@@ -2,14 +2,14 @@
  "out": "/home/user/MA/social/godsquad/2026-12-11/v1/out/v1-recruiting-timeline.mp4",
  "duration": 25.39,
  "shots": 8,
- "rendered": 2,
- "cached": 6,
+ "rendered": 1,
+ "cached": 7,
  "timings_s": {
   "voice": 0.2,
-  "shots": 8.3,
-  "composite": 29.9,
+  "shots": 3.1,
+  "composite": 37.0,
   "audio+mux": 2.5,
-  "total": 44.0
+  "total": 46.1
  },
  "qa": {
   "resolution 1080x1920": {
@@ -38,11 +38,11 @@
   },
   "loudness -14 LUFS (+/-1)": {
    "pass": true,
-   "value": -14.0
+   "value": -14.1
   },
   "true peak <= -1 dBTP": {
    "pass": true,
-   "value": -2.9
+   "value": -3.7
   },
   "no black frames": {
    "pass": true,
@@ -54,7 +54,7 @@
   },
   "file < 287 MB (TikTok)": {
    "pass": true,
-   "value": "11.0 MB"
+   "value": "11.5 MB"
   },
   "_all_pass": true
  },

@@ -111,8 +111,8 @@ def card_hook(age, lines, zone='lower', note=None, **_):
     hgt = 150 + 130 * (len(lines) - 1)
     panel(img, (50, y0, 1030, y0 + hgt), 40, (0, 0, 0, 170), shadow=False)
     for k, ln in enumerate(lines):
-        f = fit(d, ln, FONT, 90 if k else 82, 920)
-        d.text((W / 2, y0 + 80 + 130 * k), ln, font=f, fill=YEL if k else WHITE, anchor='mm',
+        f = fit(d, ln, FONT, 90 if k else 82, 840)   # 840 + 20 px left: clear of the TikTok right rail (Dec 11)
+        d.text((W / 2 - 20, y0 + 80 + 130 * k), ln, font=f, fill=YEL if k else WHITE, anchor='mm',
                stroke_width=6, stroke_fill=(0, 0, 0, 255))
     if note:   # small disclosure under the hook, e.g. 'Jake is fictional · AI-generated'
         d.text((W / 2, y0 + hgt + 34), note, font=fit(d, note, FONT_B, 34, 900), fill=(255, 255, 255, 215),
@@ -193,13 +193,15 @@ def card_rank(age, rank, name, color=NAVY_PANEL, change=None, sub=None, source=N
     return fade(img, min(1, age / 0.08))
 
 
-def card_text(age, lines, color=NAVY_PANEL, outline=WHITE, zone='lower', **_):
+def card_text(age, lines, color=NAVY_PANEL, outline=WHITE, zone='lower', opaque=False, **_):
     """Generic panel: lines = [[text, size, 'yel'|'white'|'grey'], ...]"""
     img = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(img)
     hgt = sum(int(sz * 1.3) for _, sz, _ in lines) + 80
-    y0 = {'lower': 1040, 'center': 560, 'top': 240}[zone]
-    panel(img, (80, y0, 1000, y0 + hgt), 40, rgb(color) + (232,), outline=rgb(outline) + (255,), width=6)
+    # 'low' (APOLLO, Dec 11): under a framed site capture (window ends ~1175), captions move to the top zone
+    y0 = {'lower': 1040, 'center': 560, 'top': 240, 'low': 1195}[zone]
+    panel(img, (80, y0, 1000, y0 + hgt), 40, rgb(color) + (255 if opaque else 232,), outline=rgb(outline) + (255,),
+          width=6)
     y = y0 + 40
     cols = {'yel': YEL, 'white': WHITE, 'grey': (210, 216, 232, 255)}
     for t, sz, c in lines:

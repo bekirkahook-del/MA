@@ -445,6 +445,8 @@ def overlay_at(sec, caps, cards):
             state = int(age / 0.4) % 3 if kind == 'suspense' else (round(age * 30) if age < 0.25 else 'static')
             active.append(('card', k, state, age))
             busy.add(params['zone'])
+            if params['zone'] == 'low':   # a 'low' card fills the lower caption band too
+                busy.add('lower')
             hide |= bool(params.get('hide_captions')) or kind == 'cta'
     zone = None
     if not hide:
@@ -484,8 +486,9 @@ def mix_audio(spec, vo, D, cut_times, clock, out):
         m = spec['music']
         inputs += ['-stream_loop', '-1', '-i', m['file']]
         filt += [f"[1:a]atrim=0:{D:.3f},volume={m.get('gain', 0.3)},afade=t=in:d=0.3,"
-                 f"afade=t=out:st={max(0, D - 1.2):.3f}:d=1.2[mus]",
-                 '[mus][sc]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=350[duck]']
+                 f"afade=t=out:st={max(0, D - 0.6):.3f}:d=0.6[mus]",
+                 # duck ratio per spec (APOLLO, Dec 11 critic: ratio 6 left the gaps at about -49 dB, no audible bed)
+                 f"[mus][sc]sidechaincompress=threshold=0.03:ratio={m.get('duck_ratio', 6)}:attack=15:release=350[duck]"]
         labels.append('[duck]')
         n = 2
     else:

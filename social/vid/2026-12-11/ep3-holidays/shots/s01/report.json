@@ -1,0 +1,83 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 1.0,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image is of a two-story house with a sloping roof covered in snow. The house is lit up with warm orange and yellow lights, creating a cozy and festive atmos",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 1.0,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image is a digital illustration of a small house covered in snow at night. The house is a two-story building with a sloping roof and a chimney on the left s",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c0.png",
+   "aes": 5.615,
+   "clip": 0.296,
+   "text": 0.0,
+   "jake": 0.0,
+   "dupes": 0,
+   "score": 4.367
+  },
+  {
+   "file": "c1.png",
+   "aes": 5.844,
+   "clip": 0.362,
+   "text": 0.0,
+   "jake": 0.0,
+   "dupes": 0,
+   "score": 5.388
+  }
+ ],
+ "still_pick": {
+  "file": "c1.png",
+  "aes": 5.844,
+  "clip": 0.362,
+  "text": 0.0,
+  "jake": 0.0,
+  "dupes": 0,
+  "score": 5.388
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-11/ep3-holidays/shots/s01/take-7.raw.mp4",
+   "aes": 5.753,
+   "clip": 0.35,
+   "text": 0.02,
+   "jake": 0.0,
+   "dupes": 0,
+   "warp": 0.91,
+   "drift": 0.0,
+   "blob": 0.01,
+   "eyes": 0.0,
+   "score": 4.82,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-11/ep3-holidays/shots/s01/take-7.raw.mp4",
+  "aes": 5.753,
+  "clip": 0.35,
+  "text": 0.02,
+  "jake": 0.0,
+  "dupes": 0,
+  "warp": 0.91,
+  "drift": 0.0,
+  "blob": 0.01,
+  "eyes": 0.0,
+  "score": 4.82,
+  "pass": true
+ }
+}

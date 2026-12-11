@@ -18,6 +18,23 @@ NEG = 'worst quality, inconsistent motion, blurry, jittery, distorted, morphing 
 
 
 def encode(prompt, neg):
+    """T5-XXL embeddings, cached on disk by prompt hash (Dec 11): every seed/retake of a shot re-sent the same prompt and
+    re-loaded the 9.5 GB encoder for it. Cache hit = no T5 load at all."""
+    import hashlib
+    key = hashlib.sha1(f'{prompt}\x00{neg}\x00128'.encode()).hexdigest()
+    cp = os.path.join(C, 'emb', key + '.pt')
+    if os.path.exists(cp):
+        try:
+            return torch.load(cp)
+        except Exception:
+            pass                                   # torn/old file: re-encode and overwrite
+    out = _encode(prompt, neg)
+    os.makedirs(os.path.dirname(cp), exist_ok=True)
+    torch.save(out, cp + '.tmp'); os.replace(cp + '.tmp', cp)   # atomic: a killed run never leaves half a cache file
+    return out
+
+
+def _encode(prompt, neg):
     from transformers import T5EncoderModel, T5TokenizerFast
     tok = T5TokenizerFast.from_pretrained(os.path.join(C, 't5'))
     enc = T5EncoderModel.from_pretrained(os.path.join(C, 't5'), torch_dtype=torch.bfloat16, low_cpu_mem_usage=True).eval()

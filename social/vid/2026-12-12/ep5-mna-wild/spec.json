@@ -1,5 +1,5 @@
 {
- "title": "Ep 5: mergers in the wild (nature doc)",
+ "title": "Ep 4: mergers in the wild (nature doc)",
  "out": "out/ep5-mna-wild.mp4",
  "fps": 24,
  "grade": "film",
@@ -125,7 +125,7 @@
    "kind": "doc",
    "from": "w:acquisition.-0.6",
    "to": "w:The#2-0.3",
-   "name": "EP. 5: MERGERS IN THE WILD",
+   "name": "EP. 4: MERGERS IN THE WILD",
    "latin": "Acquisitio corporata",
    "place": "Native habitat: Wall Street",
    "zone": "low",
@@ -135,7 +135,7 @@
    "kind": "cta",
    "from": "end-2.4",
    "to": "end",
-   "l1": "Prep before it counts.",
+   "l1": "Next episode: the all-nighter.",
    "l3": "free to start \u00b7 AI-animated",
    "zone": "lower"
   }

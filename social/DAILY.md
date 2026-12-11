@@ -1,5 +1,10 @@
 # Daily TikTok run (@bluechipfinancial, via Metricool brand 7259200)
 
+## JAKE SERIES = 1 EPISODE A DAY (Bekir, 2026-12-11: "1 of these vids a day keep the series going and make a storyline out of it"; BEATS THE VIDEO MIX BELOW)
+- One nature-doc Jake episode every day, 6:00 PM ET, TikTok + IG Reel + FB Reel. It is one of the 2 daily videos; the other slot stays as the mix below says.
+- Episodes follow ONE storyline: `social/series/BIBLE.md` (season arc, running gags, status). Read it before writing an episode; update its status column after posting.
+- Each episode ends on a hook into the next (end card "Next episode: ..."), post text starts "Part N".
+
 ## PS2 SKITS DROPPED (Bekir, 2026-12-09: "forget the ps2 style skits from now on they are horrible"; BEATS EVERYTHING BELOW)
 - **Never make, schedule, repost or un-draft a PS2-style video again.** That means the blocky low-poly engine (`social/studio/ps2/`, `social/gen/jake/*.js`, the claude.ai "PS2 skit bot"): skits, day-in-the-life, Brawls, PS2 ads and PS2 news hosts. Old numbers that say PS2 won do not count.
 - The "PS2 skit bot (daily, floor 100)" scheduled task is turned OFF (Dec 9). Do not turn it back on.

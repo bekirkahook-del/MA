@@ -113,15 +113,19 @@
   {
    "id": "s05",
    "at": "w:He",
-   "kind": "ltx",
+   "kind": "rig",
    "jake": false,
-   "strengths": [
+   "prompt": "the family stares, frozen, as Jake explains",
+   "motion": "slow deadpan push in",
+   "cam": "push",
+   "amt": 1.6,
+   "direct": "/home/user/MA/social/vid/lib/shots/family-table-expectant/still.png",
+   "init_crop": [
+    0.0,
+    0.0,
     1.0,
-    1.0
-   ],
-   "prompt": "Pixar 3D animated film still, over-the-shoulder shot from behind a young man with messy dark brown hair in a navy hoodie seated at a festive holiday dinner table, his face not visible, he holds up a fork while explaining, across the table grandmother with glasses, uncle, mom and dad listen politely with slowly glazing eyes, roast turkey, warm dining room with Christmas lights, Every person in the scene is a Pixar 3D animated cartoon character, no text",
-   "motion": "the young man in the foreground gestures enthusiastically with his fork while the family across the table blink slowly with glazed eyes",
-   "end": "same"
+    0.75
+   ]
   },
   {
    "id": "s06",

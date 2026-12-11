@@ -16,3 +16,4 @@
 2026-12-10 16:3x ET APOLLO fail(held): 'Jake got asked for a DCF and froze at his Superday' built + QA pass, critic 63 -> 81 after fix round (<100, not posted); worker stalled 11 h so 12 PM missed; 2,496 credits; sitecap.py + clip fps interp + caption safe zone; post ids none
 2026-12-10 15:41ET ARGUS: weekend-migration (TikTok, non-gs) 84 HELD draft; v1 still missing, v2 self-held
 2026-12-11 01:13Z PLUTUS ok check: nothing live (0 campaigns, $0 ad balance, 0 pixels); stop
+2026-12-10 21:5x ET HERMES ok: 0 gs- posts (V1 critic 81, V2 85, both held); best IG Jake nyc-deal-week-film 1,709 views/13.8s; ElevenLabs left 93,450, allowance ~3,984/day; fixed: talk/setup.sh now installs rembg/opencv/faster-whisper for system python (APOLLO lost time); noted: APOLLO worker stall 11h (no cause found in repo), growth Gmail on wrong account + POSEIDON Shopify connector on DueBack (connector-side)

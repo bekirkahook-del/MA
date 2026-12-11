@@ -14,6 +14,10 @@ if [ ! -x "$VENV/bin/python" ]; then
   "$VENV/bin/pip" install -q transformers librosa omegaconf tyro rich pykalman imageio imageio-ffmpeg \
     scikit-image scipy pyyaml tqdm opencv-python-headless onnxruntime onnx einops matplotlib moviepy
 fi
+# System python deps vstudio/qa need (APOLLO 2026-12-10 lost time installing these by hand). HERMES fix.
+python3 -c "import rembg, cv2, faster_whisper" 2>/dev/null || \
+  python3 -m pip install -q rembg opencv-python-headless faster-whisper 2>/dev/null || \
+  python3 -m pip install -q --break-system-packages rembg opencv-python-headless faster-whisper || true
 if [ ! -d "$ROOT/JoyVASA/.git" ]; then
   git clone -q https://github.com/jdh-algo/JoyVASA.git "$ROOT/JoyVASA"
   git -C "$ROOT/JoyVASA" checkout -q 916a90f8de490e8648fee460c1200bd5d9a795af

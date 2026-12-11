@@ -32,3 +32,24 @@
 | 2026-12-09 | flashcards | FB reel | 12-08 23:09 | 47 | 0 | - | - | - | - | 3 |
 
 Note 2026-12-09: 0 God Squad (gs-) posts yet; rows above are pre-squad posts 24-72 h old. '-' = Metricool returned nothing. FB 'shares' not given (reel actions all 0 except quick-question fb 1).
+| 2026-12-10 | alumni-outreach | TikTok | 12-09 00:15 | 123 | 4 | 0 | - | 0 | - | - |
+| 2026-12-10 | big-east-ranked (Jake RANKED) | TikTok | 12-09 02:46 | 118 | 3 | 0 | - | 0 | - | - |
+| 2026-12-10 | applied-too-late | TikTok | 12-09 18:03 | 118 | 2 | 0 | - | 0 | - | - |
+| 2026-12-10 | nyc-must-feel-like (Jake) | TikTok | 12-09 17:05 | 145 | 7 | 0 | - | 0 | - | - |
+| 2026-12-10 | lunch-question | TikTok | 12-09 19:27 | 67 | 2 | 0 | - | 0 | - | - |
+| 2026-12-10 | depreciation-walkthrough | TikTok | 12-09 21:03 | 120 | 2 | 0 | - | 0 | - | - |
+| 2026-12-10 | nyc-deal-week-film (Jake) | TikTok | 12-09 23:20 | 90 | 3 | 0 | - | 0 | - | - |
+| 2026-12-10 | big-east-ranked (Jake RANKED) | IG reel | 12-09 02:48 | 1239 | 11 | 1 | 5 | 2 | - | 10.8 |
+| 2026-12-10 | nyc-must-feel-like (Jake) | IG reel | 12-09 17:08 | 1466 | 6 | 1 | 3 | 1 | - | 6.7 |
+| 2026-12-10 | lunch-question | IG reel | 12-09 19:28 | 176 | 4 | 0 | 3 | 1 | - | 7.0 |
+| 2026-12-10 | nyc-deal-week-film (Jake) | IG reel | 12-09 23:20 | 1709 | 10 | 4 | 5 | 1 | - | 13.8 |
+| 2026-12-10 | big-east-ranked (fb utm) | FB reel | 12-09 02:46 | 26 | 0 | - | - | - | - | 2 |
+| 2026-12-10 | big-east-ranked | FB reel | 12-09 02:48 | 78 | 1 | - | - | - | - | 2 |
+| 2026-12-10 | nyc-must-feel-like | FB reel | 12-09 17:08 | 1 | 0 | - | - | - | - | 1 |
+| 2026-12-10 | nyc-must-feel-like | FB reel | 12-09 17:12 | 4 | 0 | - | - | - | - | 3 |
+| 2026-12-10 | lunch-question | FB reel | 12-09 19:27 | 183 | 0 | - | - | - | - | 3 |
+| 2026-12-10 | lunch-question | FB reel | 12-09 19:27 | 111 | 0 | - | - | - | - | 4 |
+| 2026-12-10 | nyc-deal-week-film | FB reel | 12-09 23:20 | 117 | 0 | - | - | - | - | 3 |
+| 2026-12-10 | nyc-deal-week-film | FB reel | 12-09 23:21 | 44 | 0 | - | - | - | - | 7 |
+
+Note 2026-12-10: 0 gs- posts again (APOLLO + ATHENA both held under 100). Rows = pre-squad posts from Dec 9 UTC.

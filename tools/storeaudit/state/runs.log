@@ -1,3 +1,4 @@
 2026-12-09 09:10 ET | manual first batch | found 25 (4 dead) | leads 11 | sent 10 | replies 0 | paid 0 | niches: candles, jewelry
 2026-12-09 12:17 ET | daily run | found 0 (cap already hit at 9:09) | sent 0 | replies 0 | bounces 0 | paid 0 | delivered 0
 2026-12-10 12:20 ET | daily run | found 38 (12 dead, 27 no email) | leads 6 | sent 5 (skipped Ruffled Nest: password page) | replies 0* | paid 0 | niches: pet, home decor | *Gmail connector now = bkwealthinc@gmail.com; today's 5 sent from it; Dec 9 batch (bekirkahook@) replies NOT visible to bot
+2026-12-11 12:25 ET | found 36 (soap/skincare + kids boutiques): 6 dead, 7 no email | sent 10 from bkwealthinc@ | 3 queued in pending.json for Mon | replies 0 | payments 0 | free packs 0 | Dec 9 replies still unchecked (bekirkahook@ inbox not connected)

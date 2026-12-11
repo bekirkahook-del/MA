@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "store": "https://talmadge-homemade.myshopify.com",
+    "email": "talmadgehomemade@icloud.com",
+    "score": 3,
+    "found": "2026-12-11"
+  },
+  {
+    "store": "https://rrrgoatmilksoap.myshopify.com",
+    "email": "adarrow@rrrgoatmilksoap.com",
+    "score": 3,
+    "found": "2026-12-11"
+  },
+  {
+    "store": "https://shoptortoiseandhare.com",
+    "email": "customerservice@shoptortoiseandhare.com",
+    "score": 3,
+    "found": "2026-12-11"
+  }
+]

@@ -1,137 +1,227 @@
 [
- {
-  "store": "https://lejoyce-boutique.myshopify.com",
-  "email": "lejoyceboutique@gmail.com",
-  "date": "2026-12-09",
-  "score": 5,
-  "thread": "1a25b23f869d39da",
-  "bumped": false,
-  "from": "bekirkahook@gmail.com"
- },
- {
-  "store": "https://raisedonroses.myshopify.com",
-  "email": "raisedonroses@gmail.com",
-  "date": "2026-12-09",
-  "score": 4,
-  "thread": "1a25b23fb4140525",
-  "bumped": false,
-  "from": "bekirkahook@gmail.com"
- },
- {
-  "store": "https://hippiecowgirlboutique.myshopify.com",
-  "email": "nancyblum8236@gmail.com",
-  "date": "2026-12-09",
-  "score": 4,
-  "thread": "1a25b23fd0154ec9",
-  "bumped": false,
-  "from": "bekirkahook@gmail.com"
- },
- {
-  "store": "https://shopharpervale.com",
-  "email": "support@shopharpervale.com",
-  "date": "2026-12-09",
-  "score": 4,
-  "thread": "1a25b23ff261321e",
-  "bumped": false,
-  "from": "bekirkahook@gmail.com"
- },
- {
-  "store": "https://new-lee-made.myshopify.com",
-  "email": "info@newleemade.com",
-  "date": "2026-12-09",
-  "score": 3,
-  "thread": "1a25b23ff8364707",
-  "bumped": false,
-  "from": "bekirkahook@gmail.com"
- },
- {
-  "store": "https://darkfawn.myshopify.com",
-  "email": "hello@darkfawn.com",
-  "date": "2026-12-09",
-  "score": 5,
-  "thread": "1a25b240156bd44c",
-  "bumped": false,
-  "from": "bekirkahook@gmail.com"
- },
- {
-  "store": "https://ityga-naturals.myshopify.com",
-  "email": "ityganaturals@gmail.com",
-  "date": "2026-12-09",
-  "score": 4,
-  "thread": "1a25b240278b28e1",
-  "bumped": false,
-  "from": "bekirkahook@gmail.com"
- },
- {
-  "store": "https://kaily-jayne.myshopify.com",
-  "email": "kailyjayne@gmail.com",
-  "date": "2026-12-09",
-  "score": 4,
-  "thread": "1a25b24056fad4f8",
-  "bumped": false,
-  "from": "bekirkahook@gmail.com"
- },
- {
-  "store": "https://aleistudios.com",
-  "email": "aleistudioshop@gmail.com",
-  "date": "2026-12-09",
-  "score": 4,
-  "thread": "1a25b2407c0522e9",
-  "bumped": false,
-  "from": "bekirkahook@gmail.com"
- },
- {
-  "store": "https://cora-wick-candle.myshopify.com",
-  "email": "corawickcandle@gmail.com",
-  "date": "2026-12-09",
-  "score": 3,
-  "thread": "1a25b2409ea27380",
-  "bumped": false,
-  "from": "bekirkahook@gmail.com"
- },
- {
-  "store": "https://pinelodgeshop.myshopify.com",
-  "email": "info@pinelodgeshop.com",
-  "date": "2026-12-10",
-  "score": 5,
-  "thread": "1a260f7f25b7f205",
-  "bumped": false,
-  "from": "bkwealthinc@gmail.com"
- },
- {
-  "store": "https://hattie-mae-home-decor.myshopify.com",
-  "email": "hattiemaeorders@gmail.com",
-  "date": "2026-12-10",
-  "score": 5,
-  "thread": "1a260f7f4a02d6c6",
-  "bumped": false,
-  "from": "bkwealthinc@gmail.com"
- },
- {
-  "store": "https://abbysbarkery.myshopify.com",
-  "email": "megan@abbysbarkery.com",
-  "date": "2026-12-10",
-  "score": 4,
-  "thread": "1a260f7f7ee00a1c",
-  "bumped": false,
-  "from": "bkwealthinc@gmail.com"
- },
- {
-  "store": "https://roomandporch.com",
-  "email": "info@roomandporch.com",
-  "date": "2026-12-10",
-  "score": 3,
-  "thread": "1a260f7f8496a671",
-  "bumped": false,
-  "from": "bkwealthinc@gmail.com"
- },
- {
-  "store": "https://tamarahonaman.myshopify.com",
-  "email": "info@tamarahonaman.com",
-  "date": "2026-12-10",
-  "score": 3,
-  "thread": "1a260f7fbba08a64",
-  "bumped": false,
-  "from": "bkwealthinc@gmail.com"
- }
+  {
+    "store": "https://lejoyce-boutique.myshopify.com",
+    "email": "lejoyceboutique@gmail.com",
+    "date": "2026-12-09",
+    "score": 5,
+    "thread": "1a25b23f869d39da",
+    "bumped": false,
+    "from": "bekirkahook@gmail.com"
+  },
+  {
+    "store": "https://raisedonroses.myshopify.com",
+    "email": "raisedonroses@gmail.com",
+    "date": "2026-12-09",
+    "score": 4,
+    "thread": "1a25b23fb4140525",
+    "bumped": false,
+    "from": "bekirkahook@gmail.com"
+  },
+  {
+    "store": "https://hippiecowgirlboutique.myshopify.com",
+    "email": "nancyblum8236@gmail.com",
+    "date": "2026-12-09",
+    "score": 4,
+    "thread": "1a25b23fd0154ec9",
+    "bumped": false,
+    "from": "bekirkahook@gmail.com"
+  },
+  {
+    "store": "https://shopharpervale.com",
+    "email": "support@shopharpervale.com",
+    "date": "2026-12-09",
+    "score": 4,
+    "thread": "1a25b23ff261321e",
+    "bumped": false,
+    "from": "bekirkahook@gmail.com"
+  },
+  {
+    "store": "https://new-lee-made.myshopify.com",
+    "email": "info@newleemade.com",
+    "date": "2026-12-09",
+    "score": 3,
+    "thread": "1a25b23ff8364707",
+    "bumped": false,
+    "from": "bekirkahook@gmail.com"
+  },
+  {
+    "store": "https://darkfawn.myshopify.com",
+    "email": "hello@darkfawn.com",
+    "date": "2026-12-09",
+    "score": 5,
+    "thread": "1a25b240156bd44c",
+    "bumped": false,
+    "from": "bekirkahook@gmail.com"
+  },
+  {
+    "store": "https://ityga-naturals.myshopify.com",
+    "email": "ityganaturals@gmail.com",
+    "date": "2026-12-09",
+    "score": 4,
+    "thread": "1a25b240278b28e1",
+    "bumped": false,
+    "from": "bekirkahook@gmail.com"
+  },
+  {
+    "store": "https://kaily-jayne.myshopify.com",
+    "email": "kailyjayne@gmail.com",
+    "date": "2026-12-09",
+    "score": 4,
+    "thread": "1a25b24056fad4f8",
+    "bumped": false,
+    "from": "bekirkahook@gmail.com"
+  },
+  {
+    "store": "https://aleistudios.com",
+    "email": "aleistudioshop@gmail.com",
+    "date": "2026-12-09",
+    "score": 4,
+    "thread": "1a25b2407c0522e9",
+    "bumped": false,
+    "from": "bekirkahook@gmail.com"
+  },
+  {
+    "store": "https://cora-wick-candle.myshopify.com",
+    "email": "corawickcandle@gmail.com",
+    "date": "2026-12-09",
+    "score": 3,
+    "thread": "1a25b2409ea27380",
+    "bumped": false,
+    "from": "bekirkahook@gmail.com"
+  },
+  {
+    "store": "https://pinelodgeshop.myshopify.com",
+    "email": "info@pinelodgeshop.com",
+    "date": "2026-12-10",
+    "score": 5,
+    "thread": "1a260f7f25b7f205",
+    "bumped": false,
+    "from": "bkwealthinc@gmail.com"
+  },
+  {
+    "store": "https://hattie-mae-home-decor.myshopify.com",
+    "email": "hattiemaeorders@gmail.com",
+    "date": "2026-12-10",
+    "score": 5,
+    "thread": "1a260f7f4a02d6c6",
+    "bumped": false,
+    "from": "bkwealthinc@gmail.com"
+  },
+  {
+    "store": "https://abbysbarkery.myshopify.com",
+    "email": "megan@abbysbarkery.com",
+    "date": "2026-12-10",
+    "score": 4,
+    "thread": "1a260f7f7ee00a1c",
+    "bumped": false,
+    "from": "bkwealthinc@gmail.com"
+  },
+  {
+    "store": "https://roomandporch.com",
+    "email": "info@roomandporch.com",
+    "date": "2026-12-10",
+    "score": 3,
+    "thread": "1a260f7f8496a671",
+    "bumped": false,
+    "from": "bkwealthinc@gmail.com"
+  },
+  {
+    "store": "https://tamarahonaman.myshopify.com",
+    "email": "info@tamarahonaman.com",
+    "date": "2026-12-10",
+    "score": 3,
+    "thread": "1a260f7fbba08a64",
+    "bumped": false,
+    "from": "bkwealthinc@gmail.com"
+  },
+  {
+    "store": "https://smalltownkidsohio.com",
+    "email": "smalltownkids2024@gmail.com",
+    "date": "2026-12-11",
+    "score": 6,
+    "thread": "1a2661fb1e44dfb0",
+    "bumped": false,
+    "from": "bkwealthinc@gmail.com"
+  },
+  {
+    "store": "https://willowtreesoapco.myshopify.com",
+    "email": "willowtreesoapcompany@gmail.com",
+    "date": "2026-12-11",
+    "score": 5,
+    "thread": "1a2661fb3108d160",
+    "bumped": false,
+    "from": "bkwealthinc@gmail.com"
+  },
+  {
+    "store": "https://love-lather-handmade-soaps.myshopify.com",
+    "email": "lotsofloveandlather@gmail.com",
+    "date": "2026-12-11",
+    "score": 4,
+    "thread": "1a2661fb2ab31eb7",
+    "bumped": false,
+    "from": "bkwealthinc@gmail.com"
+  },
+  {
+    "store": "https://mud-and-grace.myshopify.com",
+    "email": "mud_and_grace@yahoo.com",
+    "date": "2026-12-11",
+    "score": 4,
+    "thread": "1a2661fb4642b7a2",
+    "bumped": false,
+    "from": "bkwealthinc@gmail.com"
+  },
+  {
+    "store": "https://littlelolaboutique.com",
+    "email": "littlelolababy@outlook.com",
+    "date": "2026-12-11",
+    "score": 4,
+    "thread": "1a2661fb7a3785e0",
+    "bumped": false,
+    "from": "bkwealthinc@gmail.com"
+  },
+  {
+    "store": "https://buzzybeezboutique.com",
+    "email": "buzzybeezboutiques@gmail.com",
+    "date": "2026-12-11",
+    "score": 4,
+    "thread": "1a2661fbb65e6e0d",
+    "bumped": false,
+    "from": "bkwealthinc@gmail.com"
+  },
+  {
+    "store": "https://cyrella-marie-soap-co.myshopify.com",
+    "email": "cyrellamariesoap@gmail.com",
+    "date": "2026-12-11",
+    "score": 3,
+    "thread": "1a2661fbe0a27201",
+    "bumped": false,
+    "from": "bkwealthinc@gmail.com"
+  },
+  {
+    "store": "https://wcfgoat.myshopify.com",
+    "email": "whisperingcreekfarmgirls@gmail.com",
+    "date": "2026-12-11",
+    "score": 3,
+    "thread": "1a2661fc00df5d2e",
+    "bumped": false,
+    "from": "bkwealthinc@gmail.com"
+  },
+  {
+    "store": "https://preciouspoppy.com",
+    "email": "orders@preciouspoppy.com",
+    "date": "2026-12-11",
+    "score": 3,
+    "thread": "1a2661fc351a434f",
+    "bumped": false,
+    "from": "bkwealthinc@gmail.com"
+  },
+  {
+    "store": "https://littlehensnaturals.com",
+    "email": "ramey.sonya@icloud.com",
+    "date": "2026-12-11",
+    "score": 3,
+    "thread": "1a2661fc5ffd5fd6",
+    "bumped": false,
+    "from": "bkwealthinc@gmail.com"
+  }
 ]

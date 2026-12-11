@@ -191,7 +191,10 @@ def make_motion(sh_, d, still, log, rep):
                          and s.get('drift', 0) <= 99 and s.get('blob', 0) <= 0.07
                          and (s.get('eyes', 0) <= 0.2 or not sh_.get('jake', True)))   # drift is noisy with light changes (stairs 32.8 clean, walk 8.4 jeans): scored, reviewed by eye, not gated
             takes.append(s)
-            if s['pass'] and (not sh_.get('jake', True) or s.get('jake', 0) >= sh_.get('jake_gate', JAKE_STILL)):   # anchored takes don't drift: first clean pass wins
+            # early stop vs the shot's OWN still (Dec 11): student-set stills score ~0.85, so the absolute 0.86 bar
+            # forced all 3 seeds (~17 min each) on every student-Jake shot even when take 1 matched its still
+            stop_at = min(sh_.get('jake_gate', JAKE_STILL), (rep.get('still_pick') or {}).get('jake', 1.0) - 0.03)
+            if s['pass'] and (not sh_.get('jake', True) or s.get('jake', 0) >= stop_at):   # anchored takes don't drift: first clean pass wins
                 break                                # clearly good first take (or no Jake to drift): save ~15 min
         rep['takes'] = takes
         good = [t for t in takes if t['pass']]

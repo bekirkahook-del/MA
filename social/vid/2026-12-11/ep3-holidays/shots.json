@@ -60,14 +60,8 @@
    "prompt": "the family stares, frozen, as Jake explains",
    "motion": "slow deadpan push in",
    "cam": "push",
-   "amt": 1.6,
+   "amt": 1.0,
    "direct": "/home/user/MA/social/vid/lib/shots/family-table-expectant/still.png",
-   "init_crop": [
-    0.0,
-    0.0,
-    1.0,
-    0.75
-   ],
    "frames": 68
   },
   {

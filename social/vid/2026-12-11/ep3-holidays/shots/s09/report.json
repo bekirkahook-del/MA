@@ -1,0 +1,83 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 1.0,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a group of four children sitting at a dining table in a restaurant. The table is set with plates of food and a candle, and there is a plate of s",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 1.0,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a group of five children sitting around a dining table in a dimly lit room with a large window in the background. The table is covered with a wh",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c0.png",
+   "aes": 6.125,
+   "clip": 0.338,
+   "text": 0.0,
+   "jake": 0.663,
+   "dupes": 0,
+   "score": 9.359
+  },
+  {
+   "file": "c1.png",
+   "aes": 6.38,
+   "clip": 0.319,
+   "text": 0.0,
+   "jake": 0.71,
+   "dupes": 0,
+   "score": 9.668
+  }
+ ],
+ "still_pick": {
+  "file": "c1.png",
+  "aes": 6.38,
+  "clip": 0.319,
+  "text": 0.0,
+  "jake": 0.71,
+  "dupes": 0,
+  "score": 9.668
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-11/ep3-holidays/shots/s09/take-7.raw.mp4",
+   "aes": 6.007,
+   "clip": 0.333,
+   "text": 0.01,
+   "jake": 0.687,
+   "dupes": 0,
+   "warp": 0.16,
+   "drift": 1.1,
+   "blob": 0.0,
+   "eyes": 0.0,
+   "score": 9.247,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-11/ep3-holidays/shots/s09/take-7.raw.mp4",
+  "aes": 6.007,
+  "clip": 0.333,
+  "text": 0.01,
+  "jake": 0.687,
+  "dupes": 0,
+  "warp": 0.16,
+  "drift": 1.1,
+  "blob": 0.0,
+  "eyes": 0.0,
+  "score": 9.247,
+  "pass": true
+ }
+}

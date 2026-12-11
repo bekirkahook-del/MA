@@ -12,6 +12,9 @@ bash social/studio/talk/setup.sh
 ~/.venvs/jv/bin/pip install -q "diffusers>=0.32" transformers accelerate gguf sentencepiece pyiqa open_clip_torch timm einops \
   opencv-python-headless imageio imageio-ffmpeg faster-whisper
 
+# director.py itself runs on the system python3 (stretch/stillness/camera_push use cv2)
+pip install -q opencv-python-headless numpy pillow
+
 # 1. LTX-Video 2B 0.9.8 distilled (ltx_i2v.py): single-file weights + T5-XXL encoder; configs come from the HF hub
 get "$HF/Lightricks/LTX-Video/resolve/main/ltxv-2b-0.9.8-distilled.safetensors" ~/.cache/ltx/ltxv-2b-0.9.8-distilled.safetensors
 get "$HF/Lightricks/LTX-Video-0.9.7-distilled/resolve/main/text_encoder/config.json" ~/.cache/ltx/t5/config.json

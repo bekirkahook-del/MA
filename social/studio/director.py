@@ -257,7 +257,25 @@ def sheet(d, final):
                     '-frames:v', '1', os.path.join(d, 'sheet.jpg')])
 
 
+def preflight():
+    """Fail in 1 s, not 15 min in (Dec 11: a fresh box lacked cv2 and the first shot died at finish())."""
+    missing = []
+    for m in ('cv2', 'numpy', 'PIL'):
+        try:
+            __import__(m)
+        except ImportError:
+            missing.append(m)
+    for f in (PY, os.path.join(HERE, 'ltx_i2v.py'), os.path.expanduser('~/.cache/ltx/ltxv-2b-0.9.8-distilled.safetensors')):
+        if not os.path.exists(f):
+            missing.append(f)
+    if shutil.which('ffmpeg') is None:
+        missing.append('ffmpeg')
+    if missing:
+        sys.exit('director preflight: missing ' + ', '.join(missing) + ' (run social/studio/setup_film.sh)')
+
+
 def main():
+    preflight()
     ap = argparse.ArgumentParser()
     ap.add_argument('shots'); ap.add_argument('--only', default='')
     a = ap.parse_args()

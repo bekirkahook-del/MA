@@ -1,0 +1,83 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 1.0,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a man and a little girl sitting at a table in a restaurant. The man is on the left side of the image, with a big smile on his face and his eyes ",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 1.0,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a man and a woman sitting at a table in a restaurant. The man is on the left side of the image, with a big smile on his face and his eyes closed",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c0.png",
+   "aes": 6.195,
+   "clip": 0.325,
+   "text": 0.01,
+   "jake": 0.614,
+   "dupes": 0,
+   "score": 8.949
+  },
+  {
+   "file": "c1.png",
+   "aes": 6.662,
+   "clip": 0.305,
+   "text": 0.07,
+   "jake": 0.65,
+   "dupes": 0,
+   "score": 9.212
+  }
+ ],
+ "still_pick": {
+  "file": "c1.png",
+  "aes": 6.662,
+  "clip": 0.305,
+  "text": 0.07,
+  "jake": 0.65,
+  "dupes": 0,
+  "score": 9.212
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-11/ep3-holidays/shots/s06/take-7.raw.mp4",
+   "aes": 6.465,
+   "clip": 0.31,
+   "text": 0.05,
+   "jake": 0.641,
+   "dupes": 0,
+   "warp": 0.06,
+   "drift": 0.1,
+   "blob": 0.0,
+   "eyes": 0.0,
+   "score": 9.063,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-11/ep3-holidays/shots/s06/take-7.raw.mp4",
+  "aes": 6.465,
+  "clip": 0.31,
+  "text": 0.05,
+  "jake": 0.641,
+  "dupes": 0,
+  "warp": 0.06,
+  "drift": 0.1,
+  "blob": 0.0,
+  "eyes": 0.0,
+  "score": 9.063,
+  "pass": true
+ }
+}

@@ -94,11 +94,14 @@
   },
   {
    "id": "s08",
-   "kind": "ltx",
+   "kind": "rig",
    "jake": true,
    "direct": "/home/user/MA/social/vid/lib/jake-amber/panic-closeup-phone.png",
    "prompt": "close-up of young Jake staring at his glowing phone in panic, Every person in the scene is a Pixar 3D animated cartoon character",
    "motion": "Jake stares at his buzzing phone in panic, eyes wide, the phone light flickers on his face",
+   "cam": "push",
+   "amt": 1.2,
+   "fx": "flicker:0.5,0.33,0.3 flicker:0.5,0.82,0.2",
    "frames": 98
   },
   {

@@ -1,0 +1,24 @@
+{
+ "name": "jake-home-bedroom-relief",
+ "tags": [
+  "home",
+  "bedroom",
+  "jake",
+  "student",
+  "happy",
+  "relief",
+  "night",
+  "christmas",
+  "lights",
+  "laptop"
+ ],
+ "jake": true,
+ "note": "student Jake at his childhood desk, eyes closed, relieved smile, string lights (rig push; jake-amber student family)",
+ "frames": 99,
+ "source": "../2026-12-11/ep3-holidays/shots/s02",
+ "prompt": "young Jake in a navy hoodie back in his childhood bedroom at his parents' house in December, Christmas string lights, snow falling outside the dark window, cozy desk lamp, Every person in the scene is a Pixar 3D animated cartoon character",
+ "motion": "Jake leans back in his chair and smiles with relief, snow falls outside the window",
+ "kind": "ltx",
+ "jake_id": null,
+ "added": "2026-12-11"
+}

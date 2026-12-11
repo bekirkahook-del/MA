@@ -264,6 +264,30 @@ def finish(sh_, d, take, log):
     return out if os.path.exists(out) else None
 
 
+def from_lib(sh_, d, log):
+    """Reuse a reviewed library shot: trim to the frames the line needs, or stretch <= 20% (motion-compensated)."""
+    import shotlib
+    out = os.path.join(d, 'final.mp4')
+    if os.path.exists(out):
+        return out
+    need = int(sh_['frames']) + 4
+    src = os.path.join(d, 'lib.mp4'); shutil.copy(shotlib.path(sh_['lib']), src)
+    n = shotlib.frames(src)
+    if n < need and need / max(1, n) > 1.2:
+        sh(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', 'reverse', '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast',
+            os.path.join(d, 'lib-rev.mp4')], log)   # too short to stretch: play it forward then back (ping-pong hold)
+        sh(['ffmpeg', '-v', 'error', '-y', '-i', src, '-i', os.path.join(d, 'lib-rev.mp4'), '-filter_complex',
+            '[0:v][1:v]concat=n=2:v=1[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast',
+            os.path.join(d, 'lib-pp.mp4')], log)
+        src = os.path.join(d, 'lib-pp.mp4')
+    src = stretch(src, need, log)
+    sh(['ffmpeg', '-v', 'error', '-y', '-i', src, '-frames:v', need, '-r', 24, '-c:v', 'libx264', '-crf', '14',
+        '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-an', out + '.tmp.mp4'], log)
+    if os.path.exists(out + '.tmp.mp4'):
+        os.replace(out + '.tmp.mp4', out)
+    return out if os.path.exists(out) else None
+
+
 def sheet(d, final):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', final, '-vf', "select='not(mod(n\\,8))',scale=200:-1,tile=6x2",
                     '-frames:v', '1', os.path.join(d, 'sheet.jpg')])
@@ -299,6 +323,12 @@ def main():
         d = os.path.join(proj, 'shots', sh_['id']); os.makedirs(d, exist_ok=True)
         log = os.path.join(d, 'log.txt'); rp = os.path.join(d, 'report.json')
         rep = json.load(open(rp)) if os.path.exists(rp) else {}
+        if sh_.get('lib'):                       # approved shot from the library (shotlib.py): 0 render time
+            fin = from_lib(sh_, d, log)
+            print(f"[{sh_['id']}] {'done lib ' + sh_['lib'] if fin else 'FAIL lib ' + sh_['lib']}", flush=True)
+            if fin:
+                sheet(d, fin)
+            continue
         print(f"[{sh_['id']}] still", flush=True)
         still = make_still(sh_, d, log, rep); json.dump(rep, open(rp, 'w'), indent=1)
         if not still:

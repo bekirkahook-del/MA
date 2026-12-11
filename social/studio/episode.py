@@ -65,7 +65,10 @@ def main():
         dur = end - ats[i]
         s = dict(s)
         s['frames'] = int(math.ceil(dur * FPS)) + HANDLE
-        if s.get('jake', True) and s.get('kind') != 'screen':
+        if s.get('lib'):                   # reviewed library shot (shotlib.py): Jake in it was already gated
+            import shotlib
+            shotlib.path(s['lib'])
+        elif s.get('jake', True) and s.get('kind') != 'screen':
             src = s.get('direct') or s.get('init') or ''
             if not any(o in src for o in OWNED):
                 errors.append(f"{s['id']}: Jake shot without an owned still (direct/init from lib/jake*)")
@@ -77,7 +80,7 @@ def main():
             print(f"{s['id']}  {ats[i]:6.2f}s  {dur:5.2f}s  screen  {s['png']}")
             continue
         print(f"{s['id']}  {ats[i]:6.2f}s  {dur:5.2f}s  {s['frames']:3d}f  {s.get('kind', 'ltx'):4s}  "
-              f"{'JAKE' if s.get('jake', True) else '    '}  {s.get('direct') or s.get('init') or 'txt2img'}")
+              f"{'JAKE' if s.get('jake', True) else '    '}  {('lib:' + s['lib']) if s.get('lib') else (s.get('direct') or s.get('init') or 'txt2img')}")
         s.pop('at')
         if s.get('kind') != 'screen':
             shots.append(s)

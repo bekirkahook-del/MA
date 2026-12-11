@@ -1,0 +1,21 @@
+{
+ "name": "grandma-leans-in",
+ "tags": [
+  "holiday",
+  "dinner",
+  "grandma",
+  "family",
+  "reaction",
+  "curious",
+  "closeup"
+ ],
+ "jake": false,
+ "note": "grandma leans in, peers over her glasses (the 'so what do you do?' look)",
+ "frames": 75,
+ "source": "../2026-12-11/ep3-holidays/shots/s04",
+ "prompt": "Pixar 3D animated film still, close-up of a sweet grandmother with glasses at a holiday dinner table leaning in with a curious squint, Christmas lights behind her, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+ "motion": "the grandmother leans in slowly with a curious squint",
+ "kind": "ltx",
+ "jake_id": 0.585,
+ "added": "2026-12-11"
+}

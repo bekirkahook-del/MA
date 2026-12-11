@@ -30,4 +30,6 @@ Bekir, Dec 11, 2026: "1 of these vids a day keep the series going and make a sto
 | 10 | Dec 18 | The tombstone | The deal closes; Jake gets his first lucite deal toy | season finale tease | to write |
 | Special | when ready | Prequel: recruiting season | How Jake got the job (folder ep4-whatwedo, M&A Prep features) | back to Ep 5 | old session rendering; relabel its card "PREQUEL" before build |
 
+Before planning a shot: `python3 social/studio/shotlib.py find <words>`; reuse any library shot that fits (0 render). After review, add every approved shot: `shotlib.py add <shotdir> <name> --tags ...`.
+
 Write the next 2 scripts ahead so one is always ready; plan.json goes in social/vid/<air date>/epN-<slug>/.

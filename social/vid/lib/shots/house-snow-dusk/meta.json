@@ -1,0 +1,21 @@
+{
+ "name": "house-snow-dusk",
+ "tags": [
+  "holiday",
+  "house",
+  "snow",
+  "dusk",
+  "establishing",
+  "exterior",
+  "december"
+ ],
+ "jake": false,
+ "note": "suburban family house at dusk, snow falling, lit windows, wreath; moves every frame",
+ "frames": 35,
+ "source": "../2026-12-11/ep3-holidays/shots/s01",
+ "prompt": "Pixar 3D animated film still, a cozy suburban family house at dusk in December, snow on the roof, warm glowing windows, holiday lights and a wreath on the door, snow falling, no people, no text",
+ "motion": "snow falls gently, the holiday lights twinkle, slow push in toward the house",
+ "kind": "ltx",
+ "jake_id": 0.0,
+ "added": "2026-12-11"
+}

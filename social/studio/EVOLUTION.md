@@ -63,3 +63,5 @@ over time". One row per change. Measure before and after on the same test line (
 | Dec 11 | Ep 3 | T5 prompt embeddings cached on disk by prompt hash (atomic write) | retakes/reruns skip the 9.5 GB encoder load | studio/ltx_i2v.py |
 | Dec 11 | Ep 3 | director preflight (cv2/numpy/PIL/ffmpeg/weights) | fresh box died at shot 1 finish() after 15 min; now fails in 1 s | studio/director.py |
 | Dec 11 | Ep 3 | measured: Jake take = base 189 s + 1024-px refine ~815 s | refine is ~80% of every Jake take: next speed target | (measure) |
+| Dec 11 | Ep 3 (Bekir: "needs to be saved so that we don't need to spend 5 hours on every video") | shotlib.py: every by-eye-approved final shot saved to vid/lib/shots/<name> with tags + prompt; plan shot `"lib": "<name>"` = director trims/stretches/ping-pongs it to the line, 0 render | first 2 shots in (house-snow-dusk, grandma-leans-in); reuse = seconds vs ~10-50 min per rendered shot | studio/shotlib.py, director.py, episode.py |
+| Dec 11 | same | Jake early-stop relative to the shot's own still (still id - 0.03) | student-set shots forced all 3 seeds (~17 min each) | studio/director.py |

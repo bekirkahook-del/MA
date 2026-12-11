@@ -1,0 +1,91 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-11/v1/out/v1-recruiting-timeline.mp4",
+ "duration": 25.39,
+ "shots": 8,
+ "rendered": 2,
+ "cached": 6,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 8.3,
+  "composite": 29.9,
+  "audio+mux": 2.5,
+  "total": 44.0
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 25.38
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "25.38 vs 25.39"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.0
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.9
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "11.0 MB"
+  },
+  "_all_pass": true
+ },
+ "credits": {
+  "voice_est": 450,
+  "heygen_hook_est": 910,
+  "new_still_est": 0
+ },
+ "captions": [
+  "Did I miss IB",
+  "recruiting at 19?",
+  "My friend already",
+  "has a coffee chat.",
+  "With a VP.",
+  "He's 19.",
+  "I thought \"superday\"",
+  "was a sale",
+  "at Target.",
+  "So I opened",
+  "the recruiting timeline",
+  "calculator on M&A Prep.",
+  "Type your graduation",
+  "year.",
+  "Pick investment banking.",
+  "It gives you",
+  "a month-by-month plan,",
+  "and a countdown",
+  "to your main application",
+  "window.",
+  "Now I know",
+  "my dates.",
+  "Do you know yours?"
+ ]
+}

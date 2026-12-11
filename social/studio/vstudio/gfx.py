@@ -106,7 +106,8 @@ def card_hook(age, lines, zone='lower', note=None, **_):
     """Frame-1 hook (also the thumbnail): 1-2 big lines, second one yellow."""
     img = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(img)
-    y0 = 1030 if zone == 'lower' else 230
+    # 'low' (APOLLO, Dec 11): a 1-line hook sits on the table/desk line instead of over the hands (critic C1, Dec 10)
+    y0 = {'lower': 1030, 'top': 230, 'low': 1330}.get(zone, 1030)
     hgt = 150 + 130 * (len(lines) - 1)
     panel(img, (50, y0, 1030, y0 + hgt), 40, (0, 0, 0, 170), shadow=False)
     for k, ln in enumerate(lines):

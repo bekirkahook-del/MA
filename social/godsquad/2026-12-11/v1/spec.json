@@ -9,7 +9,7 @@
    "keep": 0.18
   }
  },
- "tail": 0.6,
+ "tail": 3.3,
  "music": {
   "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
   "gain": 0.26
@@ -26,18 +26,17 @@
   {
    "type": "clip",
    "src": "../../../vid/lib/talk/recruiting-hook-heygen.mp4",
-   "at": 0,
-   "todo": "APOLLO: HeyGen <=4 s from lib/jake/interview-suit-facecam.jpg, panic face from frame 1"
+   "at": 0
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/panic-closeup-phone.jpg",
+   "img": "../../../vid/lib/jake/library-phone-shock.jpg",
    "at": "w:My-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/office-fake-smile-twitch.jpg",
+   "img": "../../../vid/lib/jake/library-phone-shock.jpg",
    "at": "w:He's-0.05",
    "move": "punch",
    "punch": "w:nineteen.#2",
@@ -52,26 +51,23 @@
   },
   {
    "type": "clip",
-   "src": "cap/timeline-landing.mp4",
-   "at": "w:So-0.05",
-   "todo": "sitecap.py --framed https://mnaprep.com/tools/recruiting-timeline-calculator/ ; Jake reaction cutout in bottom band"
+   "src": "cap/site-form.mp4",
+   "at": "w:So-0.05"
   },
   {
    "type": "clip",
-   "src": "cap/timeline-form.mp4",
-   "at": "w:Type-0.05",
-   "todo": "Playwright: type grad year, pick Investment banking, click Show my timeline"
+   "src": "cap/site-result.mp4",
+   "at": "w:It-0.05"
   },
   {
    "type": "clip",
-   "src": "cap/timeline-result.mp4",
-   "at": "w:It-0.05",
-   "todo": "capture result plan + countdown"
+   "src": "../../../vid/lib/talk/recruiting-outro-heygen.mp4",
+   "at": "w:Now-0.094"
   },
   {
    "type": "still",
    "img": "../../../vid/lib/jake/practice-laptop-evening.jpg",
-   "at": "w:Now-0.05",
+   "at": "w:yours?.end+0.08",
    "move": "push"
   }
  ],
@@ -81,37 +77,20 @@
    "from": 0,
    "to": "w:My-0.05",
    "lines": [
-    "Did I miss IB recruiting",
-    "at 19?"
-   ]
-  },
-  {
-   "kind": "text",
-   "from": "w:It-0.05",
-   "to": "w:Now-0.05",
-   "lines": [
-    [
-     "MONTH BY MONTH",
-     90,
-     "yel"
-    ],
-    [
-     "+ COUNTDOWN",
-     90,
-     "white"
-    ]
+    "Did I miss IB recruiting at 19?"
    ],
-   "zone": "lower",
-   "opaque": true
+   "zone": "low",
+   "hide_captions": true,
+   "note": "Jake is fictional \u00b7 AI-generated"
   },
   {
    "kind": "cta",
-   "from": "end-3",
+   "from": "end-3.1",
    "to": "end",
    "lines": [
+    "Know your dates.",
     "mnaprep.com",
-    "free to start",
-    "link in bio"
+    "free to start \u00b7 link in bio"
    ]
   }
  ],
@@ -143,11 +122,11 @@
    ]
   ],
   "highlight": [
-   "nineteen",
+   "19",
    "Target",
    "calculator",
    "countdown",
-   "yours"
+   "yours?"
   ]
  }
 }

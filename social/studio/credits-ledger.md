@@ -20,3 +20,4 @@ Balance check = 242,266 limit minus account_get_usage character_count.
 | 2026-12-10 | NYC deal week: documentary narrator VO (ElevenLabs Magellan, 1 take, Bekir's voice exception) | 438 | |
 | 2026-12-11 | Nature-doc Ep 2 (weekend migration) + Ep 3 (holiday return): narrator VO, ElevenLabs Magellan, 1 take each | 731 | ~97,000 left this cycle (account_get_usage Dec 9 6 PM ET) |
 | 2026-12-11 | Ep 4 (what M&A Prep does) + Ep 5 (how an acquisition works): narrator VO on flash v2.5, 1 take each (flash measured at the same ~1 credit/char as v2) | 638 | |
+| 2026-12-11 | APOLLO v1 recruiting-timeline ad: Liam voice 192; stills office-panic-facecam + library-phone-shock 458; HeyGen hook 454 + HeyGen outro "Do you know yours?" 454 | 1,558 | ~91,744 (V1 share ~2,825) |

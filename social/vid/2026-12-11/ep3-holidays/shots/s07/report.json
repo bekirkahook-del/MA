@@ -1,0 +1,83 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 1.0,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image is a 3D rendering of an elderly woman sitting at a table with a Christmas tree in the background. The woman is wearing a red sweater and has white hai",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 1.0,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows an elderly woman sitting at a dining table with a young boy. The woman is wearing a gray sweater and glasses and has a big smile on her face. Sh",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c0.png",
+   "aes": 6.198,
+   "clip": 0.41,
+   "text": 0.01,
+   "jake": 0.592,
+   "dupes": 0,
+   "score": 9.84
+  },
+  {
+   "file": "c1.png",
+   "aes": 6.012,
+   "clip": 0.353,
+   "text": 0.0,
+   "jake": 0.585,
+   "dupes": 0,
+   "score": 8.958
+  }
+ ],
+ "still_pick": {
+  "file": "c0.png",
+  "aes": 6.198,
+  "clip": 0.41,
+  "text": 0.01,
+  "jake": 0.592,
+  "dupes": 0,
+  "score": 9.84
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-11/ep3-holidays/shots/s07/take-7.raw.mp4",
+   "aes": 5.649,
+   "clip": 0.388,
+   "text": 0.08,
+   "jake": 0.559,
+   "dupes": 0,
+   "warp": 2.99,
+   "drift": 49.7,
+   "blob": 0.019,
+   "eyes": 0.278,
+   "score": 1.167,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-11/ep3-holidays/shots/s07/take-7.raw.mp4",
+  "aes": 5.649,
+  "clip": 0.388,
+  "text": 0.08,
+  "jake": 0.559,
+  "dupes": 0,
+  "warp": 2.99,
+  "drift": 49.7,
+  "blob": 0.019,
+  "eyes": 0.278,
+  "score": 1.167,
+  "pass": true
+ }
+}

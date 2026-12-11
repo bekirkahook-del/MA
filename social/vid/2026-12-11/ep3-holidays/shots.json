@@ -74,8 +74,8 @@
     1.0,
     1.0
    ],
-   "prompt": "Pixar 3D animated film still, family members at a holiday dinner table with glazed bored eyes, an uncle asleep in his chair, warm dining room, Every person in the scene is a Pixar 3D animated cartoon character, no text",
-   "motion": "the uncle's head slowly droops as he dozes, the others blink with glazed eyes",
+   "prompt": "Pixar 3D animated film still, medium close-up at a holiday dinner table in the evening, a chubby uncle asleep upright in his chair with his head tilted back and mouth open, next to him a mom resting her chin on her hand with glazed bored half-closed eyes, both filling the frame, dark night window with Christmas string lights behind them, warm lamp light, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+   "motion": "the uncle's head slowly droops forward as he dozes, the mom blinks slowly with glazed eyes",
    "end": "same",
    "frames": 32
   },

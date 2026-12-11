@@ -1,0 +1,83 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 1.0,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a young boy sitting at a dining table with a fork in his hand. He is wearing a black hoodie and has short brown hair. The table is covered with ",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 1.0,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a young boy sitting at a dining table with a fork in his hand. He is wearing a blue hoodie and has short brown hair. The boy is looking at a roa",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c0.png",
+   "aes": 6.179,
+   "clip": 0.393,
+   "text": 0.0,
+   "jake": 0.513,
+   "dupes": 0,
+   "score": 9.173
+  },
+  {
+   "file": "c1.png",
+   "aes": 6.299,
+   "clip": 0.393,
+   "text": 0.0,
+   "jake": 0.69,
+   "dupes": 0,
+   "score": 10.355
+  }
+ ],
+ "still_pick": {
+  "file": "c1.png",
+  "aes": 6.299,
+  "clip": 0.393,
+  "text": 0.0,
+  "jake": 0.69,
+  "dupes": 0,
+  "score": 10.355
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-11/ep3-holidays/shots/s05/take-7.raw.mp4",
+   "aes": 6.024,
+   "clip": 0.398,
+   "text": 0.01,
+   "jake": 0.696,
+   "dupes": 0,
+   "warp": 0.35,
+   "drift": 0.3,
+   "blob": 0.0,
+   "eyes": 0.119,
+   "score": 10.041,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-11/ep3-holidays/shots/s05/take-7.raw.mp4",
+  "aes": 6.024,
+  "clip": 0.398,
+  "text": 0.01,
+  "jake": 0.696,
+  "dupes": 0,
+  "warp": 0.35,
+  "drift": 0.3,
+  "blob": 0.0,
+  "eyes": 0.119,
+  "score": 10.041,
+  "pass": true
+ }
+}

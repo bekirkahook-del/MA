@@ -1,0 +1,147 @@
+{
+ "title": "Ep 4: the number (nature doc)",
+ "out": "out/ep4-the-number.mp4",
+ "fps": 24,
+ "grade": "film",
+ "voice": {
+  "file": "vo106.mp3",
+  "words": "words106.json",
+  "tighten": {
+   "max_gap": 0.45,
+   "keep": 0.3
+  }
+ },
+ "tail": 2.6,
+ "music": {
+  "file": "/home/user/MA/social/vid/2026-12-08/nyc/music.mp3",
+  "gain": 0.22
+ },
+ "whoosh": "/home/user/MA/social/vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.12,
+ "sfx": [
+  {
+   "file": "/home/user/MA/social/vid/lib/sfx/scratch.mp3",
+   "at": "w:three..end",
+   "gain": 0.3
+  },
+  {
+   "file": "/home/user/MA/social/vid/lib/sfx/buzz.mp3",
+   "at": "w:lights-0.1",
+   "gain": 0.4
+  }
+ ],
+ "shots": [
+  {
+   "type": "clip",
+   "src": "shots/s01/final.mp4",
+   "at": 0,
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s02/final.mp4",
+   "at": "w:His",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s03/final.mp4",
+   "at": "w:Page",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s04/final.mp4",
+   "at": "w:The#3",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s05/final.mp4",
+   "at": "w:Then,",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s06/final.mp4",
+   "at": "w:One",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s07/final.mp4",
+   "at": "w:By",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s08/final.mp4",
+   "at": "w:His#3",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s09/final.mp4",
+   "at": "w:Maya.",
+   "enter": "cut"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:His",
+   "lines": [
+    "1 wrong number.",
+    "1 night to fix it."
+   ],
+   "zone": "top"
+  },
+  {
+   "kind": "doc",
+   "from": "w:first-year-0.25",
+   "to": "w:His-0.3",
+   "name": "EP. 4: THE NUMBER",
+   "latin": "Analysta perfectus",
+   "place": "Native habitat: the 30th floor, after midnight",
+   "zone": "low",
+   "hide_captions": true
+  },
+  {
+   "kind": "cta",
+   "from": "end-2.4",
+   "to": "end",
+   "l1": "Next episode: Christmas Eve.",
+   "l3": "free to start \u00b7 AI-animated",
+   "zone": "lower"
+  }
+ ],
+ "captions": {
+  "replace": {},
+  "highlight": [
+   "nest.",
+   "fix.",
+   "47.",
+   "his.",
+   "shadow.",
+   "in.",
+   "perfect.",
+   "promised."
+  ],
+  "phrases": [
+   [
+    "Please fix.",
+    "pls fix."
+   ],
+   [
+    "forty-seven.",
+    "47."
+   ],
+   [
+    "Eight p.m.",
+    "8 PM."
+   ]
+  ]
+ },
+ "cut_punch": 0
+}

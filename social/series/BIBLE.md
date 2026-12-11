@@ -20,8 +20,8 @@ Bekir, Dec 11, 2026: "1 of these vids a day keep the series going and make a sto
 |---|---|---|---|---|---|
 | 1 | Dec 9 | Deal week | Jake's first deal week in Manhattan | - | posted |
 | 2 | Dec 10 | Weekend migration | The MD's "one small favor" eats the weekend | - | IG/FB posted, TikTok held |
-| 3 | Dec 11 | The holiday return | Home for the holidays; family asks what he does; the phone buzzes | a senior banker calls | rendering |
-| 4 | Dec 12 | Mergers in the wild | The call was a deal: what an acquisition, premium, synergies, diligence are | Jake is put on the pitch book | planned (folder ep5-mna-wild) |
+| 3 | Dec 11 | The holiday return | Home for the holidays; family asks what he does; the phone buzzes | a senior banker calls | scheduled 6 PM (TT/IG/FB) |
+| 4 | Dec 12 | The number (STORYLINE.md Ep 4; the M&A explainer moved to a special) | The call was a deal: what an acquisition, premium, synergies, diligence are | Jake is put on the pitch book | planned (folder ep5-mna-wild) |
 | 5 | Dec 13 | The all-nighter | Pitch book due at 7 AM; the model breaks at 2 AM | the MD reads it | to write |
 | 6 | Dec 14 | The comments | The MD's page of red pen; "turn the comments" | the client meeting | to write |
 | 7 | Dec 15 | The pitch | Jake in the room (silent, flips pages); the client says maybe | the deal goes live | to write |

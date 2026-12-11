@@ -1,0 +1,86 @@
+{
+ "out": "/home/user/MA/social/vid/2026-12-11/ep3-holidays/out/ep3-holidays.mp4",
+ "duration": 30.0,
+ "shots": 9,
+ "rendered": 0,
+ "cached": 9,
+ "timings_s": {
+  "voice": 0.4,
+  "shots": 0.0,
+  "composite": 56.5,
+  "audio+mux": 3.3,
+  "total": 66.5
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 24.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 29.9
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "29.90 vs 30.00"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.0
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -1.8
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "16.3 MB"
+  },
+  "_all_pass": true
+ },
+ "credits": {},
+ "captions": [
+  "December.",
+  "The first-year analyst",
+  "returns to his",
+  "native nest.",
+  "The elders gather",
+  "around the feast",
+  "to ask the ancient",
+  "question:",
+  "so...",
+  "what do you actually",
+  "do?",
+  "He explains mergers",
+  "and acquisitions.",
+  "In detail.",
+  "Grandmother nods slowly...",
+  "then asks him",
+  "to fix her printer.",
+  "Suddenly,",
+  "his phone vibrates.",
+  "A senior banker.",
+  "The feast continues...",
+  "without him."
+ ]
+}

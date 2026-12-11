@@ -1,0 +1,42 @@
+{
+ "file": "vid/2026-12-11/ep3-holidays/out/ep3-holidays.mp4",
+ "measured": "2026-12-11 16:15",
+ "aes": 5.32,
+ "warp": 1.46,
+ "alive": 22.7,
+ "frozen": 0.7,
+ "first_move": 0.0,
+ "longest_still": 0.79,
+ "loud_err": 0.0,
+ "voice_match": 0.982,
+ "heard": "december the first year analyst returns to his native nest the elders gather around the feast to ask the ancient question so what do you actually do he explains mergers and acquisitions in hell grandmother nods slowly then asks him to fix her printer suddenly his phone vibrates a senior banker the feast continues without him",
+ "review": {
+  "one_jake": true,
+  "framing": false,
+  "time_of_day": false,
+  "no_morph": true,
+  "story_clear": true,
+  "jokes_land": true,
+  "hook_1_5s": true,
+  "end_card": true,
+  "grammar_pronunciation": true,
+  "captions_clean": true
+ },
+ "review_notes": "Framing: s09 cuts two faces at the frame edges. Time of day: s03/s05 windows read as late-afternoon light while s06/s07/s09 are full night inside the same dinner. Everything else clean after 6 shots were re-planned by eye.",
+ "eye": 80.0,
+ "score": {
+  "total": 84.7,
+  "vs": "ep2-weekend",
+  "per_metric": {
+   "eye": 100.0,
+   "aes": 100.0,
+   "warp": 100.0,
+   "alive": 0.0,
+   "frozen": 86.0,
+   "first_move": 60.0,
+   "longest_still": 66.39999999999999,
+   "voice_match": 86.00000000000003,
+   "loud_err": 60.0
+  }
+ }
+}

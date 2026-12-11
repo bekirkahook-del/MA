@@ -1,0 +1,15 @@
+{
+ "name": "ep3-holidays",
+ "set": "2026-12-11 16:16",
+ "metrics": {
+  "eye": 80.0,
+  "aes": 5.32,
+  "warp": 1.46,
+  "alive": 31.4,
+  "frozen": 0.7,
+  "first_move": 0.0,
+  "longest_still": 0.79,
+  "voice_match": 0.982,
+  "loud_err": 0.0
+ }
+}

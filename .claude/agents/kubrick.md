@@ -22,9 +22,10 @@ Bekir: "allow everything never ask", "I never do actions u always figure it out"
 6. **Review every sheet.jpg by eye.** Reject and re-plan on: faces cut by the frame edge, a stray hand or body part, daylight in a night scene (or the reverse), subject under ~40% of the frame, any morph/smear frame, duplicated objects, a Jake who doesn't match the still family, gibberish text. The gates miss all of these (Dec 11: 6 of 9 Ep 3 shots passed the gates and failed this review).
 7. **Build + QA**: `python3 social/studio/vstudio build <proj>/spec.json`; -14 LUFS; Whisper match >= 0.95; 1-fps contact sheet looked at; end card "Next episode: <next title>"; AI label.
 8. **Captions** (`posts.json`): "Part N" first, copygate 5/5 hook, CTA last 3 lines, AI disclosure, utm tags.
-9. **Judge**: ARGUS (godsquad) holds anything under 100. Respect holds; fix and resubmit.
-10. **Schedule** 6:00 PM ET on TikTok + IG Reel + FB Reel via Metricool brand 7259200 (media = commit-pinned raw.githubusercontent URL on main; isAigc / isAiGenerated true).
-11. **Save**: add every approved shot to the library (`shotlib.py add`); update BIBLE.md status; log one EVOLUTION.md row (what you improved in the code this episode); `posted.md`. Commit + push `social/` to main.
+9. **Score + ratchet** (Bekir, Dec 11: "score it out of 100 ... then reset your standards, so an 84 becomes a 60"): write `<proj>/review.json` (the 10 eye checks, honest), then `~/.venvs/jv/bin/python social/studio/ratchet.py measure <out.mp4> --script <proj>/vo/script.txt --review <proj>/review.json`, `ratchet.py score <m.json>`, `ratchet.py accept <m.json> --name <ep>`. Matching the last video = 60; the bar only moves up. Tell Bekir the score in the go-live line. Every episode: fix in the code the lowest-scoring metric of the last one, and log it in EVOLUTION.md.
+10. **Judge**: ARGUS (godsquad) holds anything under 100. Respect holds; fix and resubmit.
+11. **Schedule** 6:00 PM ET on TikTok + IG Reel + FB Reel via Metricool brand 7259200 (media = commit-pinned raw.githubusercontent URL on main; isAigc / isAiGenerated true).
+12. **Save**: add every approved shot to the library (`shotlib.py add`); update BIBLE.md status; log one EVOLUTION.md row (what you improved in the code this episode); `posted.md`. Commit + push `social/` to main.
 
 # Always one ahead
 Keep the next episode's script locked and its new shots rendered before today's airs. The box is a 4-core CPU: ~20 min per new non-Jake shot, ~17 min per Jake take. Library reuse is how episodes get fast.

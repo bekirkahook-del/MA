@@ -1,0 +1,27 @@
+{
+ "file": "vid/2026-12-11/ep2-weekend/out/ep2-weekend.mp4",
+ "measured": "2026-12-11 16:13",
+ "aes": 5.153,
+ "warp": 1.7,
+ "alive": 31.4,
+ "frozen": 2.0,
+ "first_move": 0.0,
+ "longest_still": 0.83,
+ "loud_err": 0.0,
+ "voice_match": 0.969,
+ "heard": "friday 658 p m the first year analyst prepares to migrate his friends have already reached the watering hole then a shadow falls across his desk the managing director has one small favor on saturday the herd gathers for brunch he does not on sunday he sees the sun through a window monday morning a colleague asks about his weekend relaxing he says",
+ "review": {
+  "one_jake": false,
+  "framing": true,
+  "time_of_day": true,
+  "no_morph": true,
+  "story_clear": true,
+  "jokes_land": true,
+  "hook_1_5s": false,
+  "end_card": false,
+  "grammar_pronunciation": true,
+  "captions_clean": true
+ },
+ "review_notes": "ARGUS Dec 10, 84/100: 06-skyline Jake (0-13 s) vs 05-salad Jake (21 s, 29 s) read as different faces; 0-3 s one locked shot (weak hook); no in-video end card / AI label.",
+ "eye": 70.0
+}

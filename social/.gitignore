@@ -14,3 +14,10 @@ vid/**/shots/*/final.nopush.mp4
 vid/**/*.sr.mp4
 vid/**/shots/*/log.txt
 vid/lib/talk/recruiting-*-heygen.mp4
+# God Squad renders (APOLLO/ATHENA): outputs + scratch never committed
+.vstudio/
+godsquad/*/v*/out/*.mp4
+godsquad/*/v*/cap/
+godsquad/*/v*/frames/
+godsquad/*/v*/build.log
+vid/lib/talk/superday-hook-heygen.mp4

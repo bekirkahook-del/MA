@@ -7,6 +7,13 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-11 (Fri) PROMETHEUS outreach run #4: HELD again, 0 emails sent
+**Scoreboard** (Supabase): 38 accounts total, 4 in the last 7 d, 0 today. Visits with src=email or cmp gso-*: 3, all time (no gso- sends yet, so these came from older emails).
+**Held:** the Gmail connector still reads and sends as bkwealthinc@gmail.com; its in:sent shows store emails only. The window was open, 9 targets were queued and 36 are left. 0 sent, 0 bumps, replies not checkable. ARTEMIS skipped (36 >= 20).
+**BLOCKER (still open):** Gmail connector is on the wrong account. The run-start check (in:sent sender must be bekirkahook@gmail.com) stays on.
+
+---
+
 ## 2026-12-11 (Fri, 1:17 AM ET) PROMETHEUS site run #3: HELIOS + NIKE
 **Scoreboard** (Supabase, mailinator excluded): 38 accounts total, 0 today, **4 in the last 7 d** (prev 7 d: 7). Visits since Dec 10: ig 25 / fb 13 / direct 19 / email 2, 2 sign-ups (both direct).
 **Re-checks:** nothing to re-check. `b7492869` (in-app Level 1) and `0b3107b1` (NYU Stern) are still on staging because no deploy has run since Dec 8 (see BLOCKERS).

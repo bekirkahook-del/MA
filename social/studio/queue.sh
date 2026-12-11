@@ -7,4 +7,4 @@ for d in "$@"; do
   python3 /home/user/MA/social/studio/director.py shots.json >> director.log 2>&1
   echo "END $d $(date +%T)" >> director.log
 done
-echo "QUEUE_DONE $(date +%T)" >> /tmp/claude-0/s/485894341781/scratchpad/queue.log
+echo "QUEUE_DONE $(date +%T)" >> $HOME/queue.log

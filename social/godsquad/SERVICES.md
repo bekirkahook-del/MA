@@ -19,3 +19,4 @@ One line per feature, with the page that proves it. Only these may appear in Vid
 Rotation log (never the same service 2 days running):
 - 2026-12-10: Superday readiness test
 - 2026-12-11: Recruiting timeline calculator
+- 2026-12-12: Mental math test

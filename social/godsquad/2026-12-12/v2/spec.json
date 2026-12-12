@@ -1,0 +1,262 @@
+{
+ "title": "Jake got told 3 SEC schools are tied at 24",
+ "out": "out/v2-sec-tie.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.3,
+   "keep": 0.18
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.26
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "script": "Three SEC schools are tied at twenty-four. Same score. Same rank. Same group chat drama. U.S. News 2027, undergrad business. Georgia, twenty-four. Florida, twenty-four. Texas A&M, twenty-four. SEC football has overtime. Rankings don't. So who's number one in the SEC? Texas. Tied for sixth in the whole country. Yes, Texas is in the SEC now. Keep up. Which SEC school is underrated? Find yours at M and A Prep dot com.",
+ "credits": {
+  "voice_est": 200,
+  "stills_reused": 0
+ },
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/panic-closeup-phone.jpg",
+   "at": 0,
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
+   "at": "w:Same-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "at": "w:Same#3-0.05",
+   "move": "punch",
+   "punch": "w:drama."
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/buffering-stare-4am.jpg",
+   "at": "w:U.S.-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/panic-closeup-phone.jpg",
+   "at": "w:Georgia,-0.05",
+   "move": "pan-right"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
+   "at": "w:Florida,-0.05",
+   "move": "pan-right"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "at": "w:Texas-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
+   "at": "w:SEC#2-0.05",
+   "move": "punch",
+   "punch": "w:don't."
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/panic-closeup-phone.jpg",
+   "at": "w:So-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/buffering-stare-4am.jpg",
+   "at": "w:Yes-0.05",
+   "move": "punch",
+   "punch": "w:up."
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
+   "at": "w:Which-0.05",
+   "move": "push"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:Same-0.05",
+   "lines": [
+    "3 SEC schools tied at #24.",
+    "Guess which?"
+   ]
+  },
+  {
+   "kind": "title",
+   "from": "w:U.S.-0.05",
+   "to": "w:Georgia,-0.05",
+   "lines": [
+    [
+     "SEC",
+     150,
+     "yel"
+    ],
+    [
+     "BUSINESS SCHOOLS",
+     86,
+     "white"
+    ],
+    [
+     "RANKED",
+     120,
+     "white"
+    ]
+   ],
+   "source": "U.S. News 2027 undergrad business rank · ties share a rank"
+  },
+  {
+   "kind": "rank",
+   "from": "w:Georgia,-0.05",
+   "to": "w:SEC#2-0.05",
+   "rank": "T-24",
+   "name": "Georgia",
+   "color": [
+    186,
+    12,
+    47
+   ],
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026 · ties share a rank",
+   "zone": "lower",
+   "opaque": true,
+   "stack": 0
+  },
+  {
+   "kind": "rank",
+   "from": "w:Florida,-0.05",
+   "to": "w:SEC#2-0.05",
+   "rank": "T-24",
+   "name": "Florida",
+   "color": [
+    0,
+    33,
+    165
+   ],
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026 · ties share a rank",
+   "zone": "lower",
+   "opaque": true,
+   "stack": 1
+  },
+  {
+   "kind": "rank",
+   "from": "w:Texas-0.05",
+   "to": "w:SEC#2-0.05",
+   "rank": "T-24",
+   "name": "Texas A&M",
+   "color": [
+    80,
+    0,
+    0
+   ],
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026 · ties share a rank",
+   "zone": "lower",
+   "opaque": true,
+   "stack": 2
+  },
+  {
+   "kind": "rank",
+   "from": "w:Texas#2-0.05",
+   "to": "w:Yes-0.05",
+   "rank": "T-6",
+   "name": "Texas",
+   "color": [
+    191,
+    87,
+    0
+   ],
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026 · ties share a rank",
+   "zone": "center",
+   "opaque": true
+  },
+  {
+   "kind": "cta",
+   "from": "w:Which-0.05",
+   "to": "end",
+   "lines": [
+    "Which SEC school is underrated?",
+    "mnaprep.com"
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:drama..end+0.05",
+   "gain": 0.6
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:Georgia,-0.02",
+   "gain": 0.8
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:Florida,-0.02",
+   "gain": 0.8
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:Texas-0.02",
+   "gain": 0.8
+  },
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:don't..end+0.05",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:Texas#2-0.02",
+   "gain": 0.95
+  },
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:up..end+0.05",
+   "gain": 0.8
+  }
+ ],
+ "captions": {
+  "replace": {
+   "Three": "3",
+   "twenty-four.": "24.",
+   "sixth": "6th"
+  },
+  "phrases": [
+   [
+    "M and A Prep dot com",
+    "mnaprep.com"
+   ]
+  ],
+  "highlight": [
+   "tied",
+   "drama.",
+   "overtime.",
+   "Texas.",
+   "underrated?"
+  ]
+ }
+}

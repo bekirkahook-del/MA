@@ -1,0 +1,166 @@
+{
+ "title": "Jake got asked one math question and his brain quit",
+ "out": "out/v1-mental-math.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.3,
+   "keep": 0.18
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.26
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "script": "My mind went blank on fifteen percent of three sixty. My calculator was in my backpack. My brain was in airplane mode. I said, \"around... a lot?\" So now I warm up on the sixty-second mental math test on M and A Prep. Pick a mode. Hit start. Type the answer, press Enter. Miss one, and it shows you the right one. The trick? Ten percent, plus half of that. Fifty-four. Who's faster, you or Jake?",
+ "credits": {
+  "voice_est": 200,
+  "heygen_hook_est": 908,
+  "new_still_est": 0
+ },
+ "shots": [
+  {
+   "type": "clip",
+   "src": "../../../vid/lib/talk/mentalmath-hook-heygen.mp4",
+   "at": 0,
+   "todo": "APOLLO: HeyGen <=4 s, hoodie/dorm Jake, panic from frame 1"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
+   "at": "w:My#2-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/buffering-stare-4am.jpg",
+   "at": "w:My#3-0.05",
+   "move": "punch",
+   "punch": "w:mode."
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "at": "w:I-0.05",
+   "move": "push"
+  },
+  {
+   "type": "clip",
+   "src": "cap/mm-landing.mp4",
+   "at": "w:So-0.05",
+   "todo": "sitecap.py screen recording https://mnaprep.com/tools/mental-math-test/ 55-60% frame"
+  },
+  {
+   "type": "clip",
+   "src": "cap/mm-start.mp4",
+   "at": "w:Pick-0.05",
+   "todo": "click Percent of, click Start the 60-second test"
+  },
+  {
+   "type": "clip",
+   "src": "cap/mm-answers.mp4",
+   "at": "w:Type-0.05",
+   "todo": "type 2 right + 1 wrong, right answer appears"
+  },
+  {
+   "type": "color",
+   "at": "w:trick?-0.3",
+   "todo": "graphic 36 + 18 = 54"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
+   "at": "w:Who's-0.05",
+   "move": "push"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:My#2-0.05",
+   "lines": [
+    "My mind went blank",
+    "on 15% of 360"
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:trick?-0.3",
+   "to": "w:Who's-0.05",
+   "lines": [
+    [
+     "10% + HALF",
+     100,
+     "white"
+    ],
+    [
+     "36 + 18 = 54",
+     170,
+     "yel"
+    ]
+   ],
+   "opaque": true
+  },
+  {
+   "kind": "cta",
+   "from": "end-3",
+   "to": "end",
+   "lines": [
+    "mnaprep.com",
+    "free to start",
+    "link in bio"
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:mode..end+0.05",
+   "gain": 0.8
+  },
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:lot?.end+0.05",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:Jake?.end+0.05",
+   "gain": 0.6
+  }
+ ],
+ "captions": {
+  "replace": {
+   "fifteen": "15",
+   "sixty": "360",
+   "sixty-second": "60-second",
+   "Fifty-four.": "54."
+  },
+  "phrases": [
+   [
+    "fifteen percent of three sixty",
+    "15% of 360"
+   ],
+   [
+    "M and A Prep",
+    "M&A Prep"
+   ],
+   [
+    "Ten percent",
+    "10%"
+   ]
+  ],
+  "highlight": [
+   "blank",
+   "airplane",
+   "lot?",
+   "Enter.",
+   "Fifty-four."
+  ]
+ }
+}

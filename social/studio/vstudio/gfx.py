@@ -107,8 +107,8 @@ def card_hook(age, lines, zone='lower', note=None, **_):
     img = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(img)
     # 'low' (APOLLO, Dec 11): a 1-line hook sits on the table/desk line instead of over the hands (critic C1, Dec 10)
-    y0 = {'lower': 1030, 'top': 230, 'low': 1330}.get(zone, 1030)
     hgt = 150 + 130 * (len(lines) - 1)
+    y0 = {'lower': 1030, 'top': 230, 'low': 1330 - 130 * (len(lines) - 1)}.get(zone, 1030)
     panel(img, (50, y0, 1030, y0 + hgt), 40, (0, 0, 0, 170), shadow=False)
     for k, ln in enumerate(lines):
         f = fit(d, ln, FONT, 90 if k else 82, 840)   # 840 + 20 px left: clear of the TikTok right rail (Dec 11)
@@ -205,14 +205,15 @@ def card_text(age, lines, color=NAVY_PANEL, outline=WHITE, zone='lower', opaque=
     hgt = sum(int(sz * 1.3) for _, sz, _ in lines) + 80
     # 'low' (APOLLO, Dec 11): under a framed site capture (window ends ~1175), captions move to the top zone
     y0 = {'lower': 1040, 'center': 560, 'top': 240, 'low': 1195}[zone]
-    panel(img, (80, y0, 1000, y0 + hgt), 40, rgb(color) + (255 if opaque else 232,), outline=rgb(outline) + (255,),
+    x0, x1 = (110, 950) if zone == 'low' else (80, 1000)   # 'low' chips clear the TikTok right rail (Dec 12 critic)
+    panel(img, (x0, y0, x1, y0 + hgt), 40, rgb(color) + (255 if opaque else 232,), outline=rgb(outline) + (255,),
           width=6)
     y = y0 + 40
     cols = {'yel': YEL, 'white': WHITE, 'grey': (210, 216, 232, 255)}
     for t, sz, c in lines:
         y += int(sz * 0.65)
-        d.text((W / 2, y), t, font=fit(d, t, FONT if sz >= 60 else FONT_XB, sz, 840), fill=cols.get(c, WHITE),
-               anchor='mm')
+        d.text(((x0 + x1) / 2, y), t, font=fit(d, t, FONT if sz >= 60 else FONT_XB, sz, x1 - x0 - 80),
+               fill=cols.get(c, WHITE), anchor='mm')
         y += int(sz * 0.65)
     return scale_about(img, pop(age, 0.2), (W / 2, y0 + hgt / 2))
 

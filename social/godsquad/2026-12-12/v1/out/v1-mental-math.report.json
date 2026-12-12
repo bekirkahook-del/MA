@@ -2,14 +2,14 @@
  "out": "/home/user/MA/social/godsquad/2026-12-12/v1/out/v1-mental-math.mp4",
  "duration": 34.65,
  "shots": 7,
- "rendered": 7,
- "cached": 0,
+ "rendered": 2,
+ "cached": 5,
  "timings_s": {
-  "voice": 0.2,
-  "shots": 320.0,
-  "composite": 44.8,
-  "audio+mux": 3.2,
-  "total": 372.4
+  "voice": 0.3,
+  "shots": 40.1,
+  "composite": 48.0,
+  "audio+mux": 3.3,
+  "total": 95.7
  },
  "qa": {
   "resolution 1080x1920": {
@@ -38,11 +38,11 @@
   },
   "loudness -14 LUFS (+/-1)": {
    "pass": true,
-   "value": -14.1
+   "value": -14.0
   },
   "true peak <= -1 dBTP": {
    "pass": true,
-   "value": -3.6
+   "value": -2.5
   },
   "no black frames": {
    "pass": true,
@@ -54,7 +54,7 @@
   },
   "file < 287 MB (TikTok)": {
    "pass": true,
-   "value": "14.1 MB"
+   "value": "13.9 MB"
   },
   "_all_pass": true
  },

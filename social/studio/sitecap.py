@@ -26,7 +26,7 @@ import argparse, json, os, subprocess, sys, tempfile
 SCALE = 1080 / 390  # iPhone-ish 390 css px -> 1080 px
 CLEAN = r"""async () => {
   const st = document.createElement('style');
-  st.textContent = '.tw-ov,#mkPlan,.auth-ov{display:none!important} html,body{overflow:auto!important} main,.wrap{filter:none!important;pointer-events:auto!important}';
+  st.textContent = '.tw-ov,#mkPlan,.auth-ov,.gw-sbar{display:none!important} html,body{overflow:auto!important} main,.wrap{filter:none!important;pointer-events:auto!important}';
   document.head.appendChild(st);
   document.body.classList.remove('tw-on');
   for (const e of document.querySelectorAll('body *')) {
@@ -192,6 +192,10 @@ def frame(src, out, wy=None, wh=None, url=None, fps=30):
     WY_, WH_ = wy or WY, wh or WH
     ov = Image.new('RGBA', (1080, 1920))
     d = ImageDraw.Draw(ov)
+    for i in range(70):   # soft edge fades so no text line is sliced at the window edges (Dec 12 critic C2)
+        a = int(255 * (1 - i / 70) ** 1.6)
+        d.line([(WX, WY_ + i), (WX + WW - 1, WY_ + i)], fill=(255, 255, 255, a))
+        d.line([(WX, WY_ + WH_ - 1 - i), (WX + WW - 1, WY_ + WH_ - 1 - i)], fill=(255, 255, 255, a))
     if url:
         d.rounded_rectangle((WX, WY_ - 78, WX + WW, WY_ - 14), 30, fill=(255, 255, 255, 235))
         try:

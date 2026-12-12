@@ -22,4 +22,4 @@ Balance check = 242,266 limit minus account_get_usage character_count.
 | 2026-12-11 | Ep 4 (what M&A Prep does) + Ep 5 (how an acquisition works): narrator VO on flash v2.5, 1 take each (flash measured at the same ~1 credit/char as v2) | 638 | |
 | 2026-12-11 | APOLLO v1 recruiting-timeline ad: Liam voice 192; stills office-panic-facecam + library-phone-shock 458; HeyGen hook 454 + HeyGen outro "Do you know yours?" 454; fix round: library-phone-shock-v2 (consistent Jake) 229 | 1,787 | ~91,515 (V1 share ~2,825) |
 | 2026-12-11 | ATHENA v2 biggest movers: Liam voice 2 takes (199 + 204; video held, critic 85) | 403 | ~91,112 |
-| 2026-12-12 | APOLLO v1 mental-math ad: Liam voice 197; still dorm-panic-facecam 229; HeyGen hook 606 + HeyGen "around... a lot?" 454 (list prices; 50% MCP discount may apply when charged) | 1,486 | ~89,410 (V1 share ~2,887) |
+| 2026-12-12 | APOLLO v1 mental-math ad: Liam voice 197; still dorm-panic-facecam 229; HeyGen hook 606 + HeyGen "around... a lot?" 454; fix round: still backpack-dig-dorm (non-facing) 229 (list prices; 50% MCP discount may apply when charged) | 1,715 | ~89,181 (V1 share ~2,887) |

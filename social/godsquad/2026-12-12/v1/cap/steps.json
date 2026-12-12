@@ -1,4 +1,5 @@
-[{"t": 4.8, "tap": "[data-m=pct]"},
+[{"t": 2.4, "tap": "[data-m=all]"},
+ {"t": 4.8, "tap": "[data-m=pct]"},
  {"t": 6.2, "tap": "#go"},
  {"t": 6.5, "js": "window.scrollTo({top: document.getElementById('q').getBoundingClientRect().top + scrollY - 70, behavior: 'smooth'})"},
  {"t": 7.7, "answer": "right"},

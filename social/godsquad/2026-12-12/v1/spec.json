@@ -5,14 +5,15 @@
   "file": "vo.mp3",
   "words": "words.json",
   "tighten": {
-   "max_gap": 0.3,
+   "max_gap": 3.0,
    "keep": 0.18
   }
  },
- "tail": 0.6,
+ "tail": 3.3,
  "music": {
   "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
-  "gain": 0.26
+  "gain": 0.5,
+  "duck_ratio": 3
  },
  "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
  "whoosh_gain": 0.4,
@@ -26,50 +27,34 @@
   {
    "type": "clip",
    "src": "../../../vid/lib/talk/mentalmath-hook-heygen.mp4",
-   "at": 0,
-   "todo": "APOLLO: HeyGen <=4 s, hoodie/dorm Jake, panic from frame 1"
+   "at": 0
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
+   "img": "../../../vid/lib/jake/panic-closeup-phone.jpg",
    "at": "w:My#2-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/buffering-stare-4am.jpg",
-   "at": "w:My#3-0.05",
-   "move": "punch",
-   "punch": "w:mode."
-  },
-  {
-   "type": "still",
-   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
-   "at": "w:I-0.05",
+   "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
+   "at": "w:brain-0.2",
    "move": "push"
   },
   {
    "type": "clip",
-   "src": "cap/mm-landing.mp4",
-   "at": "w:So-0.05",
-   "todo": "sitecap.py screen recording https://mnaprep.com/tools/mental-math-test/ 55-60% frame"
+   "src": "../../../vid/lib/talk/mentalmath-said-heygen.mp4",
+   "at": "w:I-0.155"
   },
   {
    "type": "clip",
-   "src": "cap/mm-start.mp4",
-   "at": "w:Pick-0.05",
-   "todo": "click Percent of, click Start the 60-second test"
-  },
-  {
-   "type": "clip",
-   "src": "cap/mm-answers.mp4",
-   "at": "w:Type-0.05",
-   "todo": "type 2 right + 1 wrong, right answer appears"
+   "src": "cap/mm-rec.mp4",
+   "at": "w:So-0.08"
   },
   {
    "type": "color",
-   "at": "w:trick?-0.3",
-   "todo": "graphic 36 + 18 = 54"
+   "color": "#0a143c",
+   "at": "w:trick?-0.25"
   },
   {
    "type": "still",
@@ -82,38 +67,102 @@
   {
    "kind": "hook",
    "from": 0,
-   "to": "w:My#2-0.05",
+   "to": "w:My#2-0.06",
    "lines": [
-    "My mind went blank",
-    "on 15% of 360"
+    "My mind went blank on 15% of 360."
+   ],
+   "zone": "low",
+   "hide_captions": true,
+   "note": "Jake is fictional \u00b7 AI-generated"
+  },
+  {
+   "kind": "text",
+   "from": "w:So-0.08",
+   "to": "w:Pick-0.05",
+   "zone": "low",
+   "opaque": true,
+   "lines": [
+    [
+     "60-second mental math test",
+     58,
+     "white"
+    ]
    ]
   },
   {
    "kind": "text",
-   "from": "w:trick?-0.3",
-   "to": "w:Who's-0.05",
+   "from": "w:Pick-0.05",
+   "to": "w:Type-0.05",
+   "zone": "low",
+   "opaque": true,
    "lines": [
     [
-     "10% + HALF",
-     100,
+     "Pick a mode \u2192 Start",
+     62,
+     "yel"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:Type-0.05",
+   "to": "w:Miss-0.05",
+   "zone": "low",
+   "opaque": true,
+   "lines": [
+    [
+     "Type it \u00b7 press Enter",
+     62,
+     "yel"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:Miss-0.05",
+   "to": "w:trick?-0.25",
+   "zone": "low",
+   "opaque": true,
+   "lines": [
+    [
+     "Miss one? It shows the right one.",
+     52,
+     "white"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:trick?-0.25",
+   "to": "w:Who's-0.05",
+   "zone": "center",
+   "opaque": true,
+   "lines": [
+    [
+     "15% of 360",
+     90,
      "white"
     ],
     [
      "36 + 18 = 54",
      170,
      "yel"
+    ],
+    [
+     "10% + half of 10%",
+     60,
+     "grey"
     ]
-   ],
-   "opaque": true
+   ]
   },
   {
    "kind": "cta",
-   "from": "end-3",
+   "from": "end-3.2",
    "to": "end",
    "lines": [
+    "Beat Jake's score.",
     "mnaprep.com",
-    "free to start",
-    "link in bio"
+    "free to start \u00b7 link in bio"
    ]
   }
  ],
@@ -125,12 +174,17 @@
   },
   {
    "file": "../../../vid/lib/sfx/rimshot.mp3",
-   "at": "w:lot?.end+0.05",
+   "at": "w:lot?.end+0.08",
    "gain": 0.85
   },
   {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:So-0.3",
+   "gain": 0.7
+  },
+  {
    "file": "../../../vid/lib/sfx/ooh.mp3",
-   "at": "w:Jake?.end+0.05",
+   "at": "w:Jake?.end+0.1",
    "gain": 0.6
   }
  ],

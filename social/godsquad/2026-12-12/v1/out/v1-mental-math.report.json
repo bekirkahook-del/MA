@@ -1,0 +1,94 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-12/v1/out/v1-mental-math.mp4",
+ "duration": 34.65,
+ "shots": 7,
+ "rendered": 7,
+ "cached": 0,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 320.0,
+  "composite": 44.8,
+  "audio+mux": 3.2,
+  "total": 372.4
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 34.59
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "34.59 vs 34.65"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.1
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -3.6
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "14.1 MB"
+  },
+  "_all_pass": true
+ },
+ "credits": {
+  "voice_est": 200,
+  "heygen_hook_est": 908,
+  "new_still_est": 0
+ },
+ "captions": [
+  "My mind went blank",
+  "on 15% of 360.",
+  "My calculator",
+  "was in my backpack.",
+  "My brain was",
+  "in airplane mode.",
+  "I said,",
+  "\"around...",
+  "a lot?\"",
+  "So now I warm",
+  "up on the 60-second",
+  "mental math test",
+  "on M&A Prep.",
+  "Pick a mode.",
+  "Hit start.",
+  "Type the answer,",
+  "press Enter.",
+  "Miss one,",
+  "and it shows",
+  "you the right one.",
+  "The trick?",
+  "10%,",
+  "plus half of that.",
+  "54.",
+  "Who's faster,",
+  "you or Jake?"
+ ]
+}

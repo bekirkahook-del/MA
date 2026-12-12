@@ -9,6 +9,11 @@ sees), runs optional JS steps between shots, then turns tall screenshots into sm
   python3 social/studio/sitecap.py shot <url> <out.png> [--js "code run before the shot"]...
   python3 social/studio/sitecap.py pan <tall.png> <out.mp4> --y0 0 --y1 700 --t 7 [--hold 0.6] [--framed]
   python3 social/studio/sitecap.py find <tall.png> --red|--green   # rows with feedback colors
+  python3 social/studio/sitecap.py rec <url> <out.mp4> --steps steps.json --t 14 [--vh 326] [--scroll-to '#mode']
+      steps.json = [{"t": 4.8, "tap": "[data-m=pct]"}, {"t": 7.6, "type": "54\n"}, {"t": 9, "js": "..."}]
+      Real interactive screen recording (Dec 12 critic: a passive screenshot is not a demo): high-res
+      viewport frames ~8-12 fps, a visible tap ripple on every tap, typed keys, assembled to 30 fps.
+      Then frame it like a pan: `sitecap.py frame <rec.mp4> <out.mp4> --wy 440 --wh 735 --url ...`
 
 Lessons baked in (Dec 10 Superday ad):
 - `networkidle` never settles on mnaprep.com (analytics pings): wait for `load` + 2.5 s.
@@ -115,6 +120,98 @@ def pan(src, out, y0, y1, t, hold=0.6, fps=30, framed=False, wy=None, wh=None, u
         os.unlink(chrome)
 
 
+REC_NODE = r"""
+const {chromium} = require('playwright');
+const fs = require('fs');
+const [url, dir, steps, T, VH, scrollTo] = [process.argv[2], process.argv[3], JSON.parse(process.argv[4]),
+  parseFloat(process.argv[5]), parseInt(process.argv[6]), process.argv[7]];
+(async () => {
+  const b = await chromium.launch();
+  const c = await b.newContext({viewport: {width: 390, height: VH}, deviceScaleFactor: %f, isMobile: true, hasTouch: true,
+    userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});
+  const p = await c.newPage();
+  p.on('dialog', d => d.accept());
+  await p.goto(url, {waitUntil: 'load', timeout: 60000});
+  await p.waitForTimeout(2500);
+  const clean = %s;
+  await p.evaluate(clean);
+  await p.evaluate(() => { window.__tap = sel => { const e = document.querySelector(sel); if (!e) return;
+    const r = e.getBoundingClientRect(), d = document.createElement('div');
+    d.style.cssText = `position:fixed;left:${r.left + r.width / 2 - 22}px;top:${r.top + r.height / 2 - 22}px;width:44px;height:44px;border-radius:50%%;background:rgba(255,200,0,.55);border:3px solid #ffb700;z-index:99999;pointer-events:none;transition:transform .45s,opacity .45s`;
+    document.body.appendChild(d); requestAnimationFrame(() => { d.style.transform = 'scale(1.8)'; d.style.opacity = '0'; });
+    setTimeout(() => d.remove(), 600); e.click(); }; });
+  if (scrollTo) await p.evaluate(s => { const e = document.querySelector(s); if (e) window.scrollTo(0, e.getBoundingClientRect().top + scrollY - 12); }, scrollTo);
+  await p.waitForTimeout(300);
+  const t0 = Date.now(); const stamps = []; let i = 0, k = 0, running = true;
+  const act = (async () => { for (const s of steps) {
+      const wait = s.t * 1000 - (Date.now() - t0); if (wait > 0) await new Promise(r => setTimeout(r, wait));
+      if (s.tap) await p.evaluate(sel => window.__tap(sel), s.tap);
+      if (s.js) await p.evaluate(s.js);
+      if (s.answer) { const a = await p.evaluate(() => (typeof cur !== 'undefined' && cur) ? cur.a : null);
+        if (a !== null) s.type = String(s.answer === 'wrong' ? a + 7 : a) + '\n'; }
+      if (s.type) { for (const ch of s.type) { if (ch === '\n') await p.keyboard.press('Enter'); else await p.keyboard.type(ch); await new Promise(r => setTimeout(r, 140)); } }
+      if (s.scroll) await p.evaluate(dy => window.scrollBy({top: dy, behavior: 'smooth'}), s.scroll);
+    } })();
+  while (Date.now() - t0 < T * 1000) {
+    const f = `${dir}/f${String(i).padStart(5, '0')}.jpg`;
+    if (i %% 10 === 0) await p.evaluate(clean);   // nudges pop in later (Dec 12): keep cleaning
+    await p.screenshot({path: f, type: 'jpeg', quality: 92});
+    stamps.push([f, (Date.now() - t0) / 1000]); i++;
+  }
+  await act;
+  fs.writeFileSync(`${dir}/stamps.json`, JSON.stringify(stamps));
+  await b.close();
+})();
+""" % (SCALE, CLEAN)
+
+
+def rec(url, out, steps, t, vh=326, scroll_to=''):
+    d = tempfile.mkdtemp(prefix='sitecap-rec-')
+    with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False) as f:
+        f.write(REC_NODE)
+    try:
+        subprocess.run(['node', f.name, url, d, json.dumps(steps), str(t), str(vh), scroll_to or ''], check=True)
+    finally:
+        os.unlink(f.name)
+    stamps = json.load(open(os.path.join(d, 'stamps.json')))
+    lst = os.path.join(d, 'list.txt')
+    with open(lst, 'w') as fh:
+        for k, (fp, ts) in enumerate(stamps):
+            nxt = stamps[k + 1][1] if k + 1 < len(stamps) else t
+            fh.write(f"file '{fp}'\nduration {max(0.01, nxt - ts):.3f}\n")
+        fh.write(f"file '{stamps[-1][0]}'\n")
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst,
+                    '-vf', 'fps=30,scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p', '-t', str(t),
+                    '-c:v', 'libx264', '-crf', '16', out], check=True)
+    print(f'{len(stamps)} frames in {t:.1f} s = {len(stamps) / t:.1f} fps captured')
+
+
+def frame(src, out, wy=None, wh=None, url=None, fps=30):
+    """Place a recording into the framed layout (same chrome as pan --framed)."""
+    from PIL import Image, ImageDraw, ImageFont
+    WY_, WH_ = wy or WY, wh or WH
+    ov = Image.new('RGBA', (1080, 1920))
+    d = ImageDraw.Draw(ov)
+    if url:
+        d.rounded_rectangle((WX, WY_ - 78, WX + WW, WY_ - 14), 30, fill=(255, 255, 255, 235))
+        try:
+            fnt = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 30)
+        except OSError:
+            fnt = ImageFont.load_default()
+        d.text((WX + WW / 2, WY_ - 46), url, font=fnt, fill=(20, 32, 70, 255), anchor='mm')
+    chrome = out + '.chrome.png'
+    ov.save(chrome)
+    dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src],
+                               capture_output=True, text=True).stdout)
+    vf = (f"[1:v]scale={WW}:-2,crop={WW}:min(ih\\,{WH_}):0:0[w];[0:v][w]overlay={WX}:{WY_}[b];[b][2:v]overlay=0:0,"
+          f"drawbox=x={WX - 6}:y={WY_ - 6}:w={WW + 12}:h={WH_ + 12}:color=white@0.9:t=6,format=yuv420p")
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i',
+                    f"gradients=s=1080x1920:c0={BG}:c1=0x1b2a66:x0=0:y0=0:x1=1080:y1=1920:speed=0.02:r={fps}",
+                    '-i', src, '-loop', '1', '-i', chrome, '-filter_complex', vf, '-t', f'{dur:.3f}', '-r', str(fps),
+                    '-c:v', 'libx264', '-crf', '16', out], check=True)
+    os.unlink(chrome)
+
+
 def find(src, color):
     import numpy as np
     from PIL import Image
@@ -140,10 +237,17 @@ if __name__ == '__main__':
     q.add_argument('--t', type=float, required=True); q.add_argument('--hold', type=float, default=0.6); q.add_argument('--framed', action='store_true'); q.add_argument('--wy', type=int); q.add_argument('--wh', type=int); q.add_argument('--url')
     f = sp.add_parser('find'); f.add_argument('src'); g = f.add_mutually_exclusive_group(required=True)
     g.add_argument('--red', action='store_true'); g.add_argument('--green', action='store_true')
+    r = sp.add_parser('rec'); r.add_argument('url'); r.add_argument('out'); r.add_argument('--steps', required=True)
+    r.add_argument('--t', type=float, required=True); r.add_argument('--vh', type=int, default=326); r.add_argument('--scroll-to', default='')
+    fr = sp.add_parser('frame'); fr.add_argument('src'); fr.add_argument('out'); fr.add_argument('--wy', type=int); fr.add_argument('--wh', type=int); fr.add_argument('--url')
     a = ap.parse_args()
     if a.cmd == 'shot':
         shot(a.url, a.out, [f"() => {{ {j} }}" for j in a.js])
     elif a.cmd == 'pan':
         pan(a.src, a.out, a.y0, a.y1, a.t, hold=a.hold, framed=a.framed, wy=a.wy, wh=a.wh, url=a.url)
+    elif a.cmd == 'rec':
+        rec(a.url, a.out, json.load(open(a.steps)), a.t, a.vh, a.scroll_to)
+    elif a.cmd == 'frame':
+        frame(a.src, a.out, a.wy, a.wh, a.url)
     else:
         find(a.src, 'red' if a.red else 'green')

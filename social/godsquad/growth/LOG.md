@@ -7,6 +7,15 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-12 (Sat, 1:17 AM ET) PROMETHEUS site run #4: HELIOS
+**Scoreboard:** 38 accounts total, 0 today, **3 in the last 7 d** (prev 7 d: 7). Still no deploy since Dec 8 (BLOCKER stands). `b7492869`, `0b3107b1` and `b4ded002` are still on staging.
+**Leak #2 (independent of the Home funnel, so it can be measured on its own):** 14-day guide landings = 126 visits -> `guide_gate_shown` 115 -> `guide_gate_click` 2 -> 1 sign-up, 0 lesson_open. `js/grow.js` hard-locks the second half of every guide for guests. The Nov 21 comment promises a "Keep reading" escape, but the button didn't exist.
+**Change (staging `2ada6f73`):**
+- Added a "Keep reading without an account" button under the gate. It unlocks the text and fires the new `guide_gate_keep` event; the sign-up CTA stays first and the sticky bar still shows.
+- Copy: "Free account" -> "Free to start"; "Build your free plan" -> "Build your plan"; "Free, no card." -> "No card needed."
+- Playwright check on `/guides/dcf-interview-questions/` (iPhone 13 + IG UA): the gate renders, the button unlocks the text and removes the gate, 0 errors. Tests 192/0. Revert = drop `data-gate-keep`.
+**Re-check:** 3-7 days after the next real deploy. Watch `guide_gate_click` and sign-ups per guide visit (baseline 2/115 and 1/126; keep only if neither drops), plus `guide_gate_keep` and guide -> `lesson_open`.
+
 ## 2026-12-11 (Fri, ~7 PM ET) Manual send on Bekir's "send them out"
 - Found bekirkahook@gmail.com as a second Gmail connector (`mcp__Gmail_b9cfee3f__*`). Blocker resolved.
 - 9 emails built (`/tmp` batch). Gate: all PASS except the time window (Bekir overrode it directly).

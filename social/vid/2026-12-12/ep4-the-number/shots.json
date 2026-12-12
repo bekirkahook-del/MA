@@ -75,7 +75,7 @@
     1.0,
     1.0
    ],
-   "prompt": "Pixar 3D animated film still, close-up of a smartphone lying face up on an office desk at sunrise, its screen glowing with a big red heart icon, soft golden morning light, no text, no letters",
+   "prompt": "Pixar 3D animated film still, close-up of a smartphone lying face up on a bank office desk next to a stack of printed pages and a coffee mug, its screen glowing with a big red heart icon, floor-to-ceiling glass windows behind with Manhattan skyscrapers at sunrise, golden morning light, no curtains, no text, no letters",
    "motion": "the phone screen pulses with light and the phone vibrates gently on the desk",
    "frames": 40
   },
@@ -93,12 +93,13 @@
   },
   {
    "id": "s10",
-   "kind": "ltx",
+   "kind": "rig",
    "jake": false,
-   "direct": "/home/user/MA/social/vid/2026-12-12/ep4-the-number/shots/s09/still.png",
-   "prompt": "Pixar 3D animated film still, medium close-up of Maya, a young woman with long dark wavy hair and warm brown skin in light blue nurse scrubs, in a cozy apartment kitchen at sunrise holding her phone, Every person in the scene is a Pixar 3D animated cartoon character, no text",
-   "motion": "Maya glances at the clock, then back at her phone, and gives a small hopeful smile",
-   "end": "same",
+   "direct": "/home/user/MA/social/vid/2026-12-12/ep4-the-number/maya-closeup.png",
+   "prompt": "close-up of Maya looking straight at the camera with a knowing smile",
+   "motion": "slow push in on her face",
+   "cam": "push",
+   "amt": 0.8,
    "frames": 90
   }
  ]

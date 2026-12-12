@@ -171,12 +171,13 @@
   {
    "id": "s10",
    "at": "w:You",
-   "kind": "ltx",
+   "kind": "rig",
    "jake": false,
-   "direct": "/home/user/MA/social/vid/2026-12-12/ep4-the-number/shots/s09/still.png",
-   "prompt": "Pixar 3D animated film still, medium close-up of Maya, a young woman with long dark wavy hair and warm brown skin in light blue nurse scrubs, in a cozy apartment kitchen at sunrise holding her phone, Every person in the scene is a Pixar 3D animated cartoon character, no text",
-   "motion": "Maya glances at the clock, then back at her phone, and gives a small hopeful smile",
-   "end": "same"
+   "direct": "/home/user/MA/social/vid/2026-12-12/ep4-the-number/maya-closeup.png",
+   "prompt": "close-up of Maya looking straight at the camera with a knowing smile",
+   "motion": "slow push in on her face",
+   "cam": "push",
+   "amt": 0.8
   }
  ]
 }

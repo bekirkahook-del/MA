@@ -5,6 +5,9 @@
 - TikTok ad account "BKSupplied": balance $0 and 0 pixels. Paid stays at $0 until it is funded and a pixel is connected to the Shopify store (TikTok channel app > Data sharing). Found Dec 9.
 - AfterShip Feed: no active subscription, so TikTok Shop performance reads fail. Found Dec 9.
 
+## 2026-12-12 - Run #4 (daily loop, 18:17 UTC)
+Recon: Shopify connector still on DueBack (blocker stands). Public storefront: 17 products. TikTok BKSupplied: balance $0, 0 pixels. No spend, no store writes possible; gallery upload still queued. 3rd straight blocked run.
+
 ## 2026-12-11 - Run #3 (daily loop, 18:17 UTC)
 Recon: Shopify connector still on DueBack (blocker stands; Blue Chip sales/sessions unreadable). Public storefront: 17 products. TikTok BKSupplied: balance $0, 0 pixels.
 - PLUTUS: nothing live, no spend. HESTIA: no write path; 23 gallery images still queued. METIS: BRIEFS.md unchanged (no new data). IRIS: nothing executable. ARES: not dispatched.

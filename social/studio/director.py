@@ -159,11 +159,6 @@ def make_motion(sh_, d, still, log, rep):
         # render ~35% longer and keep only the first frames (polish --max), so the snap-back is cut off
         over = 1.35 if sh_.get('end', 'same') else 1.0
         nf = min(int(math.ceil((need * over + 4 - 1) / 8.0)) * 8 + 1, LTX_MAX)   # 113-frame takes restarted the box twice
-        # Dec 12: 97-frame takes with the 1024-px refine pass ran the 15 GB box out of RAM 3x in a row at the start of
-        # the refine (the VM rebooted each time = the "worker restarts"). Refine takes are capped at 81 frames; the
-        # shortfall is covered by stretch() (<= ~20% slow-mo) in finish().
-        if sh_.get('refine', 1 if sh_.get('jake', True) else 0):
-            nf = min(nf, sh_.get('refine_max', 81))
         takes = []
         for seed in sh_.get('seeds', [7, 21, 42] if sh_.get('jake', True) else [7, 21]):
             raw = os.path.join(d, f'take-{seed}.raw.mp4'); lk = os.path.join(d, f'take-{seed}.mp4')

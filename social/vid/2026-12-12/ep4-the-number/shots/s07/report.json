@@ -1,0 +1,53 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 1.0,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a desk in an office with a large window that offers a beautiful view of the city skyline at sunset. The sun is setting in the background, castin",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 1.0,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a desk in an office with a large window that offers a beautiful view of the Empire State Building in New York City. The sky is orange and yellow",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c0.png",
+   "aes": 5.878,
+   "clip": 0.299,
+   "text": 0.01,
+   "jake": 0.0,
+   "dupes": 0,
+   "score": 4.636
+  },
+  {
+   "file": "c1.png",
+   "aes": 6.293,
+   "clip": 0.337,
+   "text": 0.14,
+   "jake": 0.0,
+   "dupes": 0,
+   "score": 5.117
+  }
+ ],
+ "still_pick": {
+  "file": "c1.png",
+  "aes": 6.293,
+  "clip": 0.337,
+  "text": 0.14,
+  "jake": 0.0,
+  "dupes": 0,
+  "score": 5.117
+ }
+}

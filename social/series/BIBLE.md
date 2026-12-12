@@ -3,6 +3,7 @@
 Bekir, Dec 11, 2026: "1 of these vids a day keep the series going and make a storyline out of it".
 
 ## Format (every episode)
+- **BANKING FIRST (Bekir, Dec 12, 2026: Ep 3 "sucked ... not about banking at all").** The audience follows for investment banking. Every episode's A-plot is the JOB: a deal, a model, a comment, a staffer, a pitch book, the MD, bonus, recruiting. The first 2 seconds show the job (desk, screen, phone with an email, the office). Family/love/holidays only appear as the COST of the job (the missed dinner because of the turn), never as the story on its own. Every episode carries at least 2 real IB terms or inside jokes from RESEARCH-IB.md on screen or in the narration. Zero episodes set only at home.
 - ONE episode a day, every day, 6:00 PM ET, TikTok + IG Reel + FB Reel (Metricool brand 7259200). It is one of the 2 daily videos.
 - 25-40 s, narrator = ElevenLabs Magellan (CJlEMfhTiz6ruIfdcWB8), script <= 300 chars, 1 take. Pipeline: VIDEO-PLAYBOOK.md 7-9.
 - Title card "EP. N: <TITLE>" + fake Latin name + habitat line. Caption/post title starts "Part N".

@@ -49,5 +49,35 @@
   "jake": 0.616,
   "dupes": 0,
   "score": 10.851
+ },
+ "takes": [
+  {
+   "file": "/home/user/MA/social/vid/2026-12-12/ep4-the-number/shots/s09/take-7.raw.mp4",
+   "aes": 6.305,
+   "clip": 0.408,
+   "text": 0.01,
+   "jake": 0.541,
+   "dupes": 0,
+   "warp": 0.67,
+   "drift": 7.5,
+   "blob": 0.006,
+   "eyes": 0.052,
+   "score": 9.191,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/home/user/MA/social/vid/2026-12-12/ep4-the-number/shots/s09/take-7.raw.mp4",
+  "aes": 6.305,
+  "clip": 0.408,
+  "text": 0.01,
+  "jake": 0.541,
+  "dupes": 0,
+  "warp": 0.67,
+  "drift": 7.5,
+  "blob": 0.006,
+  "eyes": 0.052,
+  "score": 9.191,
+  "pass": true
  }
 }

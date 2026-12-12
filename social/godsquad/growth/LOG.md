@@ -3,7 +3,15 @@
 Every run adds one dated entry here: scoreboard, actions (old -> new), emails, blockers. Numbers only from tool results.
 
 ## BLOCKERS (things that need a login or account the bots can't make; work around them)
-- 2026-12-10: Gmail connector is on bkwealthinc@gmail.com, not bekirkahook@gmail.com. Outreach is held until it is back (see run #2).
+- RESOLVED 2026-12-11: bekirkahook@gmail.com is connected as its own Gmail connector (tools `mcp__Gmail_b9cfee3f__*`). `mcp__Gmail__*` is bkwealthinc@ (store). Outreach must use the b9cfee3f tools.
+
+---
+
+## 2026-12-11 (Fri, ~7 PM ET) Manual send on Bekir's "send them out"
+- Found bekirkahook@gmail.com as a second Gmail connector (`mcp__Gmail_b9cfee3f__*`). Blocker resolved.
+- 9 emails built (`/tmp` batch). Gate: all PASS except the time window (Bekir overrode it directly).
+- **Sent 1:** marsilil@lafayette.edu (Lafayette Investment Club), thread 1a2689117e74e970.
+- The session's permission check refused the Bentley and Dayton sends, and the 6 others never ran. Bentley, Dayton, Elon, Davidson, Alabama IBA, Auburn AFS, Tennessee TCMS and FSU Willow Partners stay queued for the next window (Mon 12:03 PM run).
 
 ---
 

@@ -178,5 +178,17 @@
   "kind": "career",
   "type": "legacy",
   "note": "sent before the growth division (Gmail in:sent); counts toward 1/org and 2/school"
+ },
+ {
+  "date": "2026-12-11",
+  "to": "marsilil@lafayette.edu",
+  "org": "Lafayette Investment Club",
+  "school": "Lafayette College",
+  "kind": "fund",
+  "type": "first",
+  "utm": "gso-lafayette-investment-club",
+  "threadId": "1a2689117e74e970",
+  "from": "bekirkahook@gmail.com",
+  "note": "sent outside window on Bekir's direct 'send them out' (Fri 7pm ET)"
  }
 ]

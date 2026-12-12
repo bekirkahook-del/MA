@@ -268,5 +268,33 @@ def card_doc(age, name, latin='', place='', zone='lower', **_):
 
 CARDS = {'hook': card_hook, 'doc': card_doc, 'title': card_title, 'rank': card_rank, 'text': card_text,
          'suspense': card_suspense, 'cta': card_cta}
+
+def card_notif(age, app='Messages', who='Maya', msg='', zone='top', **_):
+    """Phone lock-screen notification banner (Dec 12, Ep 4: a generated phone screen can't show who is texting;
+    the banner makes the sender and the message read in 1 s). Slides down from the top, iOS-style frosted panel."""
+    img = Image.new('RGBA', (W, H))
+    d = ImageDraw.Draw(img)
+    slide = min(1.0, max(0.0, age) / 0.28)
+    y0 = int({'top': 230, 'center': 760, 'lower': 1040}[zone] - (1 - slide) ** 2 * 260)
+    x0, x1, hgt = 60, W - 60, 230
+    panel(img, (x0, y0, x1, y0 + hgt), 46, (245, 245, 250, int(240 * slide)))
+    # app icon: green rounded square with a white speech bubble
+    ix, iy = x0 + 36, y0 + 36
+    d.rounded_rectangle((ix, iy, ix + 64, iy + 64), 16, fill=(52, 199, 89, int(255 * slide)))
+    d.ellipse((ix + 12, iy + 14, ix + 52, iy + 46), fill=(255, 255, 255, int(255 * slide)))
+    d.polygon([(ix + 18, iy + 40), (ix + 14, iy + 54), (ix + 30, iy + 44)], fill=(255, 255, 255, int(255 * slide)))
+    a = int(255 * slide)
+    d.text((ix + 84, iy + 32), app.upper(), font=font(FONT_B, 30), fill=(110, 110, 118, a), anchor='lm')
+    d.text((x1 - 40, iy + 32), 'now', font=font(FONT_B, 30), fill=(110, 110, 118, a), anchor='rm')
+    name, heart = (who.replace('♥', '').strip(), '♥' in who)
+    fn = fit(d, name, FONT, 50, x1 - x0 - 140)
+    d.text((x0 + 36, y0 + 132), name, font=fn, fill=(15, 15, 20, a), anchor='lm')
+    if heart:  # Inter has no heart glyph: DejaVu's, in red
+        hx = x0 + 36 + d.textlength(name, font=fn) + 16
+        d.text((hx, y0 + 134), '♥', font=font('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 46),
+               fill=(255, 45, 85, a), anchor='lm')
+    d.text((x0 + 36, y0 + 190), msg, font=fit(d, msg, FONT_B, 44, x1 - x0 - 80), fill=(40, 40, 48, a), anchor='lm')
+    return img
+
 ZONE_DEFAULT = {'hook': 'lower', 'doc': 'lower', 'title': 'center', 'rank': 'lower', 'text': 'lower', 'suspense': 'lower',
-                'cta': 'lower'}
+                'cta': 'lower', 'notif': 'top'}

@@ -72,8 +72,16 @@
    "from": "end-2.4",
    "to": "end",
    "l1": "Next episode: Christmas Eve.",
-   "l3": "free to start \u00b7 AI-animated",
+   "l3": "free to start · AI-animated",
    "zone": "lower"
+  },
+  {
+   "kind": "notif",
+   "from": "w:lights",
+   "to": "end-2.4",
+   "who": "Maya ♥",
+   "msg": "Friday. 8 PM. You promised.",
+   "zone": "top"
   }
  ],
  "shots": [

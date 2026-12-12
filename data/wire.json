@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T16:53:14Z",
+ "updated": "2026-12-12T16:00:00Z",
  "TICKER_DATE": "Nov 20",
  "TICKER": [
   [
@@ -109,8 +109,8 @@
   ]
  ],
  "RECAP": {
-  "d": "Dec 10",
-  "t": "Dec 10 close (CBS News, Yahoo Finance): Dow 49,148.59, down 1,587 points (3.1%); S&P 500 7,046.57, down 2.9%; Nasdaq Composite 23,334.34, down about 3%. Stocks tumbled a day after the Fed hike as November CPI held at 3.7% year over year, AI-spending doubts grew and Nvidia fell nearly 6%."
+  "d": "Dec 11",
+  "t": "Dec 11 close (The Company Chronicle, Vista P Global): Dow 48,993.88, down 154.71 points (0.31%); S&P 500 7,066.17, up 0.28%; Nasdaq Composite 23,587.96, up 1.09%. Chips rebounded (semiconductor index up about 4.2%, Micron +6.6%, Broadcom +8.7%) while WTI crude fell about 6% to near $77, dragging Exxon and Chevron. For the week the Dow lost 3.5%, S&P 500 3.2% and Nasdaq 2.5%."
  },
  "CAL": [
   [
@@ -123,12 +123,21 @@
    ]
   ],
   [
+   "Tue Dec 15",
+   "PPI + Empire State survey",
+   "Producer price index, core PPI and the Empire State manufacturing survey.",
+   [
+    "The week ahead (Finviz, Dec 10)",
+    "https://finviz.com/news/432447/the-week-ahead-inflation-data-final-triple-witching-of-2026"
+   ]
+  ],
+  [
    "Wed Dec 16",
    "Retail sales",
-   "Monthly retail sales report; producer price, manufacturing and housing data also land this week.",
+   "Monthly retail sales, industrial production and flash PMIs.",
    [
-    "Investors seek balm in tech earnings (Dec 11)",
-    "https://wabx.net/2026/12/11/investors-seek-balm-in-tech-earnings-after-rocky-week/"
+    "The week ahead (Finviz, Dec 10)",
+    "https://finviz.com/news/432447/the-week-ahead-inflation-data-final-triple-witching-of-2026"
    ]
   ],
   [
@@ -218,7 +227,7 @@
    "2026-12-17",
    "ACN",
    "Accenture",
-   "",
+   "BMO",
    "$3.99",
    ""
   ],
@@ -234,7 +243,7 @@
    "2026-12-17",
    "CTAS",
    "Cintas",
-   "",
+   "BMO",
    "$1.39",
    ""
   ],
@@ -242,8 +251,16 @@
    "2026-12-17",
    "FDS",
    "FactSet",
-   "",
+   "BMO",
    "$5.04",
+   ""
+  ],
+  [
+   "2026-12-17",
+   "KMX",
+   "CarMax",
+   "BMO",
+   "$0.47",
    ""
   ],
   [
@@ -289,8 +306,54 @@
    "https://www.atlas-stocks.com/calendar/earnings/next-week"
   ]
  ],
- "NEWS_DATE": "Dec 11, 2026",
+ "NEWS_DATE": "Dec 12, 2026",
  "NEWS": [
+  {
+   "k": "Markets",
+   "d": "Dec 11",
+   "h": "Chips rebound, oil sinks 6%: Nasdaq +1.1%, S&P 500 +0.28%, Dow -0.31%; all three lose for the week",
+   "w": "The Nasdaq Composite rose 1.09% to 23,587.96 and the S&P 500 gained 0.28% to 7,066.17, while the Dow slipped 154.71 points to 48,993.88. The semiconductor index rose about 4.2% after a 4.7% drop Thursday (Micron +6.6%, Broadcom +8.7%). WTI crude fell about 6% to near $77, its lowest since early August, and Exxon and Chevron each fell more than 5%. Weekly losses: Dow 3.5%, S&P 500 3.2%, Nasdaq 2.5%.",
+   "m": "The S&P 500 closed about 9.6% below its Oct 6 high, roughly 29 points above the 10% correction line; the 10-year Treasury yield eased to 4.88%.",
+   "a": "Interview point: explain why a price-weighted index like the Dow can fall on an oil drop while the cap-weighted S&P 500 and Nasdaq rise on chips.",
+   "s": [
+    [
+     "Stocks close mixed (The Company Chronicle, Dec 11)",
+     "https://thecompanychronicle.com/story/stocks-close-chips-rebound-oil-slides-dow-falls-december-11-2026"
+    ],
+    [
+     "Weekly Market Summary (Vista P Global, Dec 11)",
+     "https://vistapglobal.com/weekly-market-summary-wall-street-ends-a-turbulent-week-as-the-feds-rate-hike-ai-funding-worries-and-an-oil-plunge-dominate-friday-december-11-2026-aglt-amzn-ant-eprx-gme-googl-meta/"
+    ]
+   ]
+  },
+  {
+   "k": "M&A",
+   "d": "Dec 8",
+   "h": "Samsung to buy Modexus (formerly Modine) for $14.5B in cash",
+   "w": "Samsung signed a deal to acquire Modexus Solutions (MOD) for $267.35 per share in cash, a 30.69% premium, valuing the company at about $14.5 billion or 21.83x EBITDA. Modexus makes thermal management systems for commercial HVAC and data center cooling. J.P. Morgan advises Samsung and Barclays advises Modexus; close is expected mid-2027.",
+   "m": "Another AI-infrastructure-linked deal: data center cooling is the growth segment cited.",
+   "a": "Interview point: a 21.8x EBITDA multiple is rich for an industrial; be ready to say what growth in data center cooling justifies it.",
+   "s": [
+    [
+     "InsideArbitrage (Dec 9)",
+     "https://www.insidearbitrage.com/2026/12/samsung-to-acquire-modexus-for-14-50-billion/"
+    ]
+   ]
+  },
+  {
+   "k": "M&A",
+   "d": "Dec 7",
+   "h": "Verizon to buy Fidium for about $6.5B and Array spectrum for $1.5B",
+   "w": "Verizon agreed to buy fiber provider Fidium from Searchlight Capital and BCI for about $6.5 billion, roughly 9.5x estimated 2027 EBITDA after synergies and tax effects, and to pay $1.5 billion in cash to Array Digital Infrastructure for spectrum licenses ($8 billion combined). Fidium adds about 2 million fiber passings in 13 states; close is expected in early 2028.",
+   "m": "Searchlight and BCI took the company (then Consolidated Communications) private in 2023, so this is a sponsor exit to a strategic.",
+   "a": "Interview point: walk through why a buyer cites post-synergy EBITDA multiples.",
+   "s": [
+    [
+     "StockAnalysis (Dec 7)",
+     "https://stockanalysis.com/news/verizon-buys-fidium-array-spectrum-8b/"
+    ]
+   ]
+  },
   {
    "k": "Markets",
    "d": "Dec 10",
@@ -412,165 +475,119 @@
      "https://www.heygotrade.com/en/news/weekly-economic-outlook-2026-12-07/"
     ]
    ]
-  },
-  {
-   "k": "Markets",
-   "d": "Dec 4",
-   "h": "Chip and AI stocks sink; S&P 500 ETF falls about 1.5%, Nasdaq-100 ETF 2.6%",
-   "w": "At the 4 p.m. bell the SPY fund was down 1.49%, QQQ down 2.64% and DIA down 0.81%. The iShares Semiconductor ETF fell 6.59%; Nvidia lost 7.81%, AMD 8.01% and Broadcom 7.82%. A WSJ report said OpenAI's revenue run rate is roughly flat and about 20% below its internal target (OpenAI did not confirm), and Nvidia's quarterly filing is reported late.",
-   "m": "SentinelOne rose 19.98% after raising its full-year outlook; Freedom Holding fell 25.40% after SEC fraud charges, which it says lack merit.",
-   "a": "Interview point: explain how one customer's weak revenue can hit a whole supplier chain.",
-   "s": [
-    [
-     "StockTitan, Stock Market Today (Dec 4)",
-     "https://stocktitan.net/articles/stock-market-today-live-december-4-2026"
-    ],
-    [
-     "FinancialMarkets.com, Saturday Review (Dec 5)",
-     "https://www.financialmarkets.com/article/financial-market-news-saturday-review-761a"
-    ]
-   ]
-  },
-  {
-   "k": "Jobs",
-   "d": "Dec 4",
-   "h": "November payrolls fall by 6,000; unemployment slips to 4.0%",
-   "w": "Nonfarm payrolls fell 6,000 versus a forecast gain of about 86,000-90,000. September and October were revised down by a combined 78,000 jobs. Unemployment was 4.0% (expected 4.1%) and average hourly earnings rose 0.2% (expected 0.3%).",
-   "m": "Yields dipped after the report, yet futures still treat a quarter-point Fed hike on Dec. 9 as close to certain (FinancialMarkets.com).",
-   "a": "Interview point: say why a weak jobs print and a Fed hike can both be on the table.",
-   "s": [
-    [
-     "StockTitan, Stock Market Today (Dec 4)",
-     "https://stocktitan.net/articles/stock-market-today-live-december-4-2026"
-    ],
-    [
-     "FinancialMarkets.com, Saturday Review (Dec 5)",
-     "https://www.financialmarkets.com/article/financial-market-news-saturday-review-761a"
-    ]
-   ]
-  },
-  {
-   "k": "Fed",
-   "d": "Dec 4",
-   "h": "Traders still expect a quarter-point Fed hike next week, with two more priced for 2027",
-   "w": "Futures kept betting on a 25 bp hike at the Dec. 8-9 meeting, which would lift the target range to 4.00%-4.25%; half-point hike bets were nearly erased. Markets now price two more quarter-point hikes in 2027, down from three before the jobs report. The Fed's preferred inflation measure was 3.8% in October (core 3.3%) and has not eased since the September hike.",
-   "m": "JPMorgan's Michael Feroli expects a unanimous 25 bp hike and says the jobs data will not change that (Kitco).",
-   "a": "Interview point: explain why a central bank can hike into a weak jobs report when inflation is far above target.",
-   "s": [
-    [
-     "Kitco, Fed rate hike seen next week, two on tap in 2027 (Dec 4)",
-     "https://www.kitco.com/news/off-the-wire/2026-12-04/fed-rate-hike-seen-next-week-two-tap-2027"
-    ]
-   ]
-  },
-  {
-   "k": "Banks",
-   "d": "Dec 4",
-   "h": "Cliffwater's $30B private credit fund gets redemption requests for about 15% of shares",
-   "w": "Requests were about 15% of shares against a 5% cap. Overnight Treasury-backed loan rates hit 4.03% on Nov. 30, above the Fed's range, and dealers used the Fed's backstop.",
-   "m": "Alexandria Real Estate guided 2027 funds from operations about 26% lower.",
-   "a": "Interview point: explain why a redemption cap exists in a fund that holds illiquid loans.",
-   "s": [
-    [
-     "FinancialMarkets.com, Saturday Review (Dec 5)",
-     "https://www.financialmarkets.com/article/financial-market-news-saturday-review-761a"
-    ]
-   ]
-  },
-  {
-   "k": "PE",
-   "d": "Dec 4",
-   "h": "KKR-affiliated holder sells 21.5M BrightView shares at $9.10",
-   "w": "BrightView priced a secondary offering of 21,533,123 shares by a KKR-affiliated stockholder at $9.10 a share; the stock rose 9.28%.",
-   "m": "A secondary is a sponsor selling shares of a company it already owns, a common way PE firms exit.",
-   "a": "Interview point: name three ways a PE firm exits an investment.",
-   "s": [
-    [
-     "StockTitan, Stock Market Today (Dec 4)",
-     "https://stocktitan.net/articles/stock-market-today-live-december-4-2026"
-    ]
-   ]
-  },
-  {
-   "k": "Markets",
-   "d": "Dec 3",
-   "h": "Stocks edge higher as cybersecurity names surge, but the Dow slips",
-   "w": "The S&P 500 rose 0.1% to 7,405.98 and the Nasdaq gained 0.3% to 24,773.02, while the Dow fell 0.2% to 51,156.87. Palo Alto Networks rose 14.2% and CrowdStrike 13.5% after the NSA urged businesses to upgrade encryption; Nvidia fell 0.8% after CEO Jensen Huang testified before the Senate Banking Committee.",
-   "m": "Energy stocks fell 1.2% while materials rose 1.3%; the VIX closed at 18.46.",
-   "a": "Interview point: explain why one agency warning can re-rate a whole sector in a day.",
-   "s": [
-    [
-     "Yahoo Finance, Stock Market News (Dec 4)",
-     "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-4-132300717.html"
-    ]
-   ]
-  },
-  {
-   "k": "Jobs",
-   "d": "Dec 3",
-   "h": "ISM services index rises to 55.8 in November; jobless claims at 181,000",
-   "w": "The ISM Services Index rose to 55.8 from 54.5 in October, and initial jobless claims for the week ending Nov. 28 were 181,000. October factory orders rose 0.3%.",
-   "m": "CME FedWatch put the chance of a quarter-point Fed hike on Dec. 9 at 92.5% (Yahoo Finance/Zacks). November payrolls are due Dec. 4.",
-   "a": "Interview point: say why strong services data raises the odds of a hike, not a cut.",
-   "s": [
-    [
-     "Yahoo Finance, Stock Market News (Dec 4)",
-     "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-4-132300717.html"
-    ]
-   ]
-  },
-  {
-   "k": "M&A",
-   "d": "Dec 3",
-   "h": "Hershey to buy protein-bar maker BUILT Brands for $2.8B",
-   "w": "Hershey agreed to pay $2.8 billion in cash plus up to $400 million in contingent payments for BUILT Brands, about 5.6x projected sales. BUILT expects about $500 million of 2026 net sales, up roughly 17%, and Houlihan Lokey advised BUILT.",
-   "m": "Hershey expects the deal to add to adjusted EPS in year one and funds it with cash and short-term borrowing; close expected in Q1 2027.",
-   "a": "Interview point: net price after about $500 million of expected tax benefits is about $2.3 billion.",
-   "s": [
-    [
-     "Utah Business (Dec 3)",
-     "https://www.utahbusiness.com/industry/2026/12/03/hershey-to-buy-utahs-built-brands-in-28-billion-deal/"
-    ]
-   ]
   }
  ],
  "NEWS_QUIZ": [
   [
-   "November CPI rose 3.7% year over year while prices fell 0.1% on the month. What mainly explains the monthly drop?",
+   "The Dow fell 154.71 points to 48,993.88 on Dec 11 while the Nasdaq rose 1.09%. Which index is price-weighted?",
    [
-    "Gasoline prices fell 8.6%",
-    "Rents fell",
-    "Airfares fell",
-    "Food prices fell"
+    "Dow Jones Industrial Average",
+    "Nasdaq Composite",
+    "S&P 500",
+    "All three"
    ],
    0,
-   "Energy was the largest contributor to the monthly decline."
+   "The Dow is price-weighted, so high-priced stocks move it most; the S&P 500 and Nasdaq are market-cap weighted."
   ],
   [
-   "The Dow fell 1,587 points to 49,149. About what percent is that?",
+   "Samsung is paying $14.5B for Modexus at 21.83x EBITDA. What does that multiple compare?",
    [
-    "3.1%",
-    "0.3%",
-    "10%",
-    "1.5%"
+    "Enterprise value to EBITDA",
+    "Price to book",
+    "Debt to equity",
+    "Dividend yield"
    ],
    0,
-   "1,587 / (49,149 + 1,587) is about 3.1%."
+   "EV/EBITDA is the standard multiple for valuing a whole business in M&A."
   ],
   [
-   "The Fed hiked to 4.00%-4.25% and CPI stayed at 3.7%. Which inflation target is the Fed aiming for?",
+   "Verizon cited about 9.5x Fidium's 2027 EBITDA after synergies. What are synergies?",
    [
-    "2%",
-    "3.7%",
-    "4%",
-    "0%"
+    "Cost savings and extra revenue from combining",
+    "The purchase price",
+    "A breakup fee",
+    "Interest on debt"
    ],
    0,
-   "The Fed's long-run inflation goal is 2%."
+   "Synergies are the savings and added revenue a buyer expects from combining the businesses."
   ]
  ],
- "DEALS_DATE": "Dec 4, 2026",
+ "DEALS_DATE": "Dec 12, 2026",
  "DEALS": [
+  {
+   "id": "d70",
+   "buyer": "Samsung",
+   "target": "Modexus Solutions (formerly Modine)",
+   "value": "$14.5B",
+   "usd": 14.5,
+   "date": "Dec 8, 2026",
+   "terms": [
+    "$267.35 per share in cash",
+    "30.69% premium to last close",
+    "About 21.83x EBITDA",
+    "J.P. Morgan advises Samsung; Barclays advises Modexus",
+    "Expected close mid-2027"
+   ],
+   "what": "Samsung agreed to acquire Modexus Solutions for $267.35 per share in cash, valuing the company at about $14.5 billion.",
+   "why": "Modexus makes thermal management systems for commercial HVAC and data center cooling, the fast-growing segment Samsung cites.",
+   "say": "\"Samsung is paying a 30.7% premium and about 21.8 times EBITDA, funded from existing cash.\"",
+   "src": [
+    [
+     "InsideArbitrage (Dec 9)",
+     "https://www.insidearbitrage.com/2026/12/samsung-to-acquire-modexus-for-14-50-billion/"
+    ]
+   ],
+   "q": [
+    [
+     "Samsung is paying a 30.69% premium. What is a premium?",
+     [
+      "The extra over the pre-deal share price",
+      "A breakup fee",
+      "A dividend",
+      "Debt assumed"
+     ],
+     0,
+     "A takeover premium is the percentage paid above the target's last close."
+    ]
+   ]
+  },
+  {
+   "id": "d69",
+   "buyer": "Verizon",
+   "target": "Fidium (from Searchlight Capital and BCI)",
+   "value": "$6.5B (+$1.5B spectrum)",
+   "usd": 6.5,
+   "date": "Dec 7, 2026",
+   "terms": [
+    "About $6.5 billion for Fidium",
+    "About 9.5x estimated 2027 EBITDA after synergies and tax effects",
+    "$1.5 billion cash to Array Digital Infrastructure for spectrum",
+    "Needs FCC and antitrust approval",
+    "Fidium close expected early 2028"
+   ],
+   "what": "Verizon agreed to buy fiber provider Fidium for about $6.5 billion and Array's C-band spectrum for $1.5 billion.",
+   "why": "Fidium adds about 2 million fiber passings in 13 states, taking Verizon's fiber network to 39 states.",
+   "say": "\"Searchlight and BCI took this private in 2023 as Consolidated Communications and are exiting to a strategic at about 9.5x post-synergy EBITDA.\"",
+   "src": [
+    [
+     "StockAnalysis (Dec 7)",
+     "https://stockanalysis.com/news/verizon-buys-fidium-array-spectrum-8b/"
+    ]
+   ],
+   "q": [
+    [
+     "Verizon quoted a multiple of EBITDA after synergies. Why does that matter?",
+     [
+      "It shows the price on pro forma earnings",
+      "It is the debt level",
+      "It is a tax rate",
+      "It is a dividend"
+     ],
+     0,
+     "Buyers cite post-synergy multiples to show a lower effective price."
+    ]
+   ]
+  },
   {
    "id": "d68",
    "buyer": "Hershey",
@@ -831,47 +848,6 @@
    ]
   },
   {
-   "id": "d61",
-   "buyer": "Advance Publications",
-   "target": "Lindblad Expeditions",
-   "value": "$3.2B EV ($2.7B equity)",
-   "usd": 3.2,
-   "date": "Nov 30, 2026",
-   "terms": [
-    "$41.00 per share in cash, a 26% premium to the Nov. 27 close",
-    "Enterprise value about $3.2 billion; equity value about $2.7 billion excluding debt (Bloomberg)",
-    "No financing contingency",
-    "Closing expected in Spring 2027, subject to shareholder and regulatory approvals",
-    "Lindblad will delist from Nasdaq"
-   ],
-   "what": "Advance, the family-held owner of Condé Nast, agreed on Nov. 30 to take Lindblad Expeditions private for $41.00 per share in cash.",
-   "why": "Lindblad runs expedition travel brands, including National Geographic-Lindblad Expeditions, and the buyer is a private family-held investor rather than a sponsor fund.",
-   "say": "\"The gap between $2.7 billion of equity value and $3.2 billion of enterprise value is Lindblad's net debt, and the buyer is a family holding company with no financing contingency.\"",
-   "src": [
-    [
-     "Lindblad press release (Nov 30)",
-     "https://investors.expeditions.com/press-releases/news-details/2026/Lindblad-Expeditions-Announces-Agreement-to-be-Acquired-by-Advance/default.aspx"
-    ],
-    [
-     "Bloomberg (Nov 30)",
-     "https://www.bloomberg.com/news/articles/2026-11-30/conde-nast-owner-to-buy-cruise-company-lindblad-for-2-7-billion"
-    ]
-   ],
-   "q": [
-    [
-     "Lindblad's equity value is about $2.7B and its enterprise value $3.2B. What explains the $0.5B gap?",
-     [
-      "Net debt",
-      "A termination fee",
-      "Synergies",
-      "Taxes"
-     ],
-     0,
-     "Enterprise value equals equity value plus net debt (and other claims), so the difference is mainly net debt."
-    ]
-   ]
-  },
-  {
    "id": "d60",
    "buyer": "Brookfield",
    "target": "PGP Glass (from Blackstone)",
@@ -1101,56 +1077,6 @@
      ],
      0,
      "With a fixed exchange ratio the number of shares is set, so the dollar value moves with the buyer's share price."
-    ]
-   ]
-  },
-  {
-   "id": "d38",
-   "buyer": "Marvell Technology",
-   "target": "Lumentum",
-   "value": "~$115B",
-   "usd": 115,
-   "date": "Nov 2, 2026",
-   "terms": [
-    "4.5 Marvell shares per Lumentum share",
-    "All stock",
-    "~23.9% premium to Oct 28 prices"
-   ],
-   "what": "Marvell agreed to buy Lumentum, a maker of lasers and optical parts for AI data centers, in an all-stock deal valued at about $115 billion, or about $1,132 per Lumentum share at Oct 28 prices. Marvell owners would hold about 67% of the combined company and Lumentum owners about 33%, with closing expected in the first half of 2028.",
-   "why": "Marvell makes chips that move data, and it wants more optical technology and factory capacity as AI data centers shift from copper to light. The companies expect more than $1 billion of yearly cost savings and say the deal should add to Marvell's adjusted EPS in the first year after closing.",
-   "say": "\"Because Marvell is paying a fixed 4.5 shares, the $115 billion headline moves with its stock, so Lumentum's owners take on Marvell's share price risk until closing in 2028.\"",
-   "src": [
-    [
-     "Yahoo Finance",
-     "https://finance.yahoo.com/markets/stocks/articles/marvell-strikes-115b-deal-acquire-124300132.html"
-    ],
-    [
-     "Marvell 8-K via Stocktitan",
-     "https://www.stocktitan.net/sec-filings/MRVL/8-k-marvell-technology-inc-reports-material-event-7df547335b18.html"
-    ]
-   ],
-   "q": [
-    [
-     "Marvell is paying a fixed 4.5 Marvell shares for each Lumentum share. If Marvell's stock falls before closing, what happens to Lumentum owners' payout?",
-     [
-      "It stays locked at the $1,132 headline price",
-      "It rises because Marvell issues extra shares",
-      "Its value falls because the 4.5 ratio is fixed",
-      "It converts into cash at the Oct 28 stock price"
-     ],
-     2,
-     "With a fixed exchange ratio, the share count stays the same, so the dollar value moves up and down with the buyer's stock."
-    ],
-    [
-     "Marvell must pay Lumentum $3.2 billion if the merger ends over certain regulatory problems. Why would Lumentum ask for this fee?",
-     [
-      "It pays Lumentum for failed-review risk",
-      "It lets Marvell skip the U.S. antitrust review",
-      "It raises the exchange ratio when deals close",
-      "It funds the $1 billion of planned cost savings"
-     ],
-     0,
-     "A reverse termination fee protects the target, which can lose years and business momentum if regulators block the merger."
     ]
    ]
   }

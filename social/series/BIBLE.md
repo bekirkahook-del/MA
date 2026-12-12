@@ -23,12 +23,13 @@ Bekir, Dec 11, 2026: "1 of these vids a day keep the series going and make a sto
 | 2 | Dec 10 | Weekend migration | The MD's "one small favor" eats the weekend | - | IG/FB posted, TikTok held |
 | 3 | Dec 11 | The holiday return | Home for the holidays; family asks what he does; the phone buzzes | a senior banker calls | scheduled 6 PM (TT/IG/FB) |
 | 4 | Dec 12 | The number (STORYLINE.md Ep 4; the M&A explainer moved to a special) | The call was a deal: what an acquisition, premium, synergies, diligence are | Jake is put on the pitch book | planned (folder ep5-mna-wild) |
-| 5 | Dec 13 | The all-nighter | Pitch book due at 7 AM; the model breaks at 2 AM | the MD reads it | to write |
-| 6 | Dec 14 | The comments | The MD's page of red pen; "turn the comments" | the client meeting | to write |
-| 7 | Dec 15 | The pitch | Jake in the room (silent, flips pages); the client says maybe | the deal goes live | to write |
-| 8 | Dec 16 | Due diligence | The data room, a thousand files, one missing number | the number is found | to write |
-| 9 | Dec 17 | Signing | The deal signs at midnight; the herd celebrates with cold pizza | closing day | to write |
-| 10 | Dec 18 | The tombstone | The deal closes; Jake gets his first lucite deal toy | season finale tease | to write |
+| 5 | Dec 13 | Christmas Eve | 5:58 PM: the MD's "quick turn" on the pitch book; market refresh, comps, v23 FINAL; the family dinner on FaceTime in the corner of the frame | the foil plate; "A few comments. thx." | to write (STORYLINE v3) |
+| 6 | Dec 14 | Quick question | Christmas morning in the empty bullpen: v24 FINAL FINAL, Maya's watch "Be home by 9", the MD's "quick question" with 8 sub-bullets | her birthday Friday | to write |
+| 7 | Dec 15 | The bathroom turn | Comments land at 7:59 PM; Jake turns them in the restaurant bathroom while the waiters sing to an empty chair | the NYE promise | to write |
+| 8 | Dec 16 | The staffer | "Do you have capacity?": Jake is staffed on a live deal, Chloe isn't; the pizza count starts | "Signing target: Dec 31" | to write |
+| 9 | Dec 17 | Fire drill | The signing slips; pencils down at 9 PM; a fire drill for back-pocket pages turns his NYE cab around | the full champagne glass | to write |
+| 10 | Dec 18 | Signing | The deal signs at 3 AM (signing, not closing); Priya: "Good work, Jake"; the car home; Maya's note | end of Act 1 | to write |
+| 11-50 | Dec 19 on | see STORYLINE.md (v3, banking first) | Act 2 The cost, Act 3 The breaking point, Act 4 The big deal (Falcon), Act 5 Coming home | Season 2 | to write |
 | Special | when ready | Prequel: recruiting season | How Jake got the job (folder ep4-whatwedo, M&A Prep features) | back to Ep 5 | old session rendering; relabel its card "PREQUEL" before build |
 
 Before planning a shot: `python3 social/studio/shotlib.py find <words>`; reuse any library shot that fits (0 render). After review, add every approved shot: `shotlib.py add <shotdir> <name> --tags ...`.

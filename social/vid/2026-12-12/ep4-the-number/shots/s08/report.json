@@ -1,0 +1,53 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 1.0,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a desk in an office with a large window that offers a beautiful view of the city skyline at sunset. The sky is orange and yellow, and the sun is",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 1.0,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a desk with a laptop, a cup of coffee, and some papers on it. In the foreground, there is a smartphone with a red heart on the screen. The backg",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c0.png",
+   "aes": 5.889,
+   "clip": 0.201,
+   "text": 0.02,
+   "jake": 0.0,
+   "dupes": 0,
+   "score": 3.441
+  },
+  {
+   "file": "c1.png",
+   "aes": 5.755,
+   "clip": 0.207,
+   "text": 0.06,
+   "jake": 0.0,
+   "dupes": 0,
+   "score": 3.259
+  }
+ ],
+ "still_pick": {
+  "file": "c0.png",
+  "aes": 5.889,
+  "clip": 0.201,
+  "text": 0.02,
+  "jake": 0.0,
+  "dupes": 0,
+  "score": 3.441
+ }
+}

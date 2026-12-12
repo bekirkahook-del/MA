@@ -1,0 +1,87 @@
+{
+ "out": "/home/user/MA/social/vid/2026-12-12/ep4-the-number/out/ep4-the-number.mp4",
+ "duration": 28.5,
+ "shots": 10,
+ "rendered": 0,
+ "cached": 10,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 0.0,
+  "composite": 32.0,
+  "audio+mux": 2.8,
+  "total": 38.4
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 24.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 28.49
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "28.49 vs 28.50"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.1
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.6
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "17.1 MB"
+  },
+  "_all_pass": true
+ },
+ "credits": {},
+ "captions": [
+  "Midnight.",
+  "The first-year analyst",
+  "flees the holiday",
+  "nest.",
+  "His associate writes:",
+  "pls fix.",
+  "Page 47.",
+  "Footnote three.",
+  "The mistake...",
+  "is his.",
+  "Then,",
+  "a shadow.",
+  "One survival strategy",
+  "remains:",
+  "lock in.",
+  "By sunrise,",
+  "the page is perfect.",
+  "His phone lights",
+  "up.",
+  "Maya.",
+  "Friday.",
+  "8 PM.",
+  "You promised."
+ ]
+}

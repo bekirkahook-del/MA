@@ -1,0 +1,44 @@
+{
+ "file": "vid/2026-12-12/ep4-the-number/out/ep4-the-number.mp4",
+ "measured": "2026-12-12 05:46",
+ "aes": 5.049,
+ "warp": 1.76,
+ "alive": 36.2,
+ "frozen": 2.8,
+ "first_move": 0.0,
+ "longest_still": 1.04,
+ "loud_err": 0.1,
+ "voice_match": 0.989,
+ "heard": "midnight the first year analyst flees the holiday nest his associate writes please fix page forty seven footnote three mistake is his then a shadow one survival strategy remains lock in by sunrise the page is perfect his phone lights up maya friday eight pm you promised",
+ "review": {
+  "one_jake": true,
+  "framing": true,
+  "time_of_day": true,
+  "no_morph": true,
+  "story_clear": true,
+  "jokes_land": true,
+  "hook_1_5s": true,
+  "end_card": true,
+  "grammar_pronunciation": true,
+  "captions_clean": true,
+  "banking_first": true,
+  "characters_talk": false
+ },
+ "review_notes": "Banking A-plot end to end (pls fix, page 47, footnote 3, MD shadow, all-nighter); Maya only as the cost. s08 re-shot in the office (first take read as a bedroom) and s10 re-planned (was a near-duplicate of s09). Generated phone screen could not show the sender, so a new notif card carries Maya's text. Still nobody speaks on screen: lip-sync dialogue is the next fix.",
+ "eye": 91.7,
+ "score": {
+  "total": 60.3,
+  "vs": "ep3-holidays",
+  "per_metric": {
+   "eye": 100.0,
+   "aes": 0.0,
+   "warp": 0.0,
+   "alive": 100.0,
+   "frozen": 18.000000000000007,
+   "first_move": 60.0,
+   "longest_still": 20.0,
+   "voice_match": 74.00000000000001,
+   "loud_err": 46.666666666666664
+  }
+ }
+}

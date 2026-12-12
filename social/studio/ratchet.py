@@ -50,11 +50,32 @@ SPEC = {
     'loud_err':      (0.03, -1, 0.3, 'abs'),
 }
 EYE_ITEMS = ['one_jake', 'framing', 'time_of_day', 'no_morph', 'story_clear', 'jokes_land', 'hook_1_5s', 'end_card',
-             'grammar_pronunciation', 'captions_clean']
+             'grammar_pronunciation', 'captions_clean',
+             # Bekir, Dec 12: Ep 3 "sucked ... not about banking at all"; earlier: "no one is shown talking to each other"
+             'banking_first', 'characters_talk']
+
+
+_ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen ' \
+        'seventeen eighteen nineteen'.split()
+_TENS = 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split()
+
+
+def _num_words(n):
+    n = int(n)
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        return _TENS[n // 10] + ('' if n % 10 == 0 else ' ' + _ONES[n % 10])
+    return str(n)
 
 
 def _norm_words(s):
-    return re.findall(r"[a-z0-9']+", s.lower().replace('-', ' '))
+    """Spoken-form words, so Whisper's "47", "8 p m" match a script's "forty-seven", "Eight p.m."
+    (Dec 12: Ep 4 scored 0.917 on a perfect read purely on digit/abbreviation spelling)."""
+    s = s.lower().replace('-', ' ')
+    s = re.sub(r'\b([ap])\.? ?m\b\.?', r'\1m', s)
+    s = re.sub(r'\b\d{1,2}\b', lambda m: _num_words(m.group()), s)
+    return re.findall(r"[a-z0-9']+", s)
 
 
 def voice_match(mp4, script):

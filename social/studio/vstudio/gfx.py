@@ -298,3 +298,4 @@ def card_notif(age, app='Messages', who='Maya', msg='', zone='top', **_):
 
 ZONE_DEFAULT = {'hook': 'lower', 'doc': 'lower', 'title': 'center', 'rank': 'lower', 'text': 'lower', 'suspense': 'lower',
                 'cta': 'lower', 'notif': 'top'}
+CARDS['notif'] = card_notif

@@ -1,0 +1,53 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 1.0,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a desk with a computer monitor and a smartphone on it. The desk is in front of a window with a view of the sun setting outside. The window is co",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 1.0,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a smartphone on a wooden desk in an office. The phone is in the center of the image and is facing towards the right side of the frame. The scree",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c0.png",
+   "aes": 5.36,
+   "clip": 0.341,
+   "text": 0.01,
+   "jake": 0.0,
+   "dupes": 0,
+   "score": 4.622
+  },
+  {
+   "file": "c1.png",
+   "aes": 5.411,
+   "clip": 0.331,
+   "text": 0.02,
+   "jake": 0.0,
+   "dupes": 0,
+   "score": 4.523
+  }
+ ],
+ "still_pick": {
+  "file": "c0.png",
+  "aes": 5.36,
+  "clip": 0.341,
+  "text": 0.01,
+  "jake": 0.0,
+  "dupes": 0,
+  "score": 4.622
+ }
+}

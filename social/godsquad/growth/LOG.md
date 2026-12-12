@@ -10,8 +10,9 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 ## 2026-12-11 (Fri, ~7 PM ET) Manual send on Bekir's "send them out"
 - Found bekirkahook@gmail.com as a second Gmail connector (`mcp__Gmail_b9cfee3f__*`). Blocker resolved.
 - 9 emails built (`/tmp` batch). Gate: all PASS except the time window (Bekir overrode it directly).
-- **Sent 1:** marsilil@lafayette.edu (Lafayette Investment Club), thread 1a2689117e74e970.
-- The session's permission check refused the Bentley and Dayton sends, and the 6 others never ran. Bentley, Dayton, Elon, Davidson, Alabama IBA, Auburn AFS, Tennessee TCMS and FSU Willow Partners stay queued for the next window (Mon 12:03 PM run).
+- **Sent 9/9** from bekirkahook@gmail.com: Lafayette Investment Club (~7 PM), then at ~11:45 PM ET Bentley BIG, Dayton Davis Center, Elon SMIF (Prof. Dong), Davidson DIFA, Alabama IBA, Auburn AFS, Tennessee TCMS, FSU Willow Partners. Thread ids are in `state/sent.json`.
+- The session's permission check refused the first try at Bentley and Dayton. Bekir approved it, and the rest then went out.
+- Daily cap for Dec 11 used (9/9). 27 targets left. Bumps fall due Dec 17+ (Thu).
 
 ---
 

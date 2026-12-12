@@ -205,20 +205,20 @@ def _rank_row(age, rank, name, col, k, sub=None, source=None, opaque=True):
     bottom band so tied schools end on screen together (row 0 lowest). 200 px tall, clear of the right button column."""
     img = Image.new('RGBA', (W, H))
     x0, x1 = 60, 940
-    y1 = 1430 - 214 * k
-    y0 = y1 - 200
+    y1 = 1430 - 254 * k
+    y0 = y1 - 240   # 240 px rows, rank >= 140 px tall (critic Dec 12: 120 px read small)
     slide = (1 - min(1, age / 0.16)) ** 3 * 200
     lay = Image.new('RGBA', (W, H))
     panel(lay, (x0, y0, x1, y1), 36, col + (255 if opaque else 245,), outline=WHITE, width=6)
     dl = ImageDraw.Draw(lay)
     dl.rounded_rectangle((x0 + 16, y0 + 16, x0 + 300, y1 - 16), 26, fill=tuple(int(v * 0.62) for v in col) + (255,))
-    dl.text((x0 + 158, (y0 + y1) / 2 - 4), rank, font=fit(dl, rank, FONT, 120, 260), fill=YEL, anchor='mm',
+    dl.text((x0 + 158, (y0 + y1) / 2 - 4), rank, font=fit(dl, rank, FONT, 160, 260), fill=YEL, anchor='mm',
             stroke_width=4, stroke_fill=(0, 0, 0, 120))
     nx = (x0 + 300 + x1) / 2
-    dl.text((nx, y0 + (80 if (sub or source) else 100)), name, font=fit(dl, name, FONT, 72, 540), fill=WHITE, anchor='mm')
+    dl.text((nx, y0 + (95 if (sub or source) else 120)), name, font=fit(dl, name, FONT, 80, 540), fill=WHITE, anchor='mm')
     tail = sub or source
     if tail:
-        dl.text((nx, y1 - 46), tail, font=fit(dl, tail, FONT_B, 28, 540), fill=(255, 255, 255, 190), anchor='mm')
+        dl.text((nx, y1 - 52), tail, font=fit(dl, tail, FONT_B, 30, 540), fill=(255, 255, 255, 190), anchor='mm')
     img.alpha_composite(lay, (int(slide), 0))
     return fade(img, min(1, age / 0.08))
 

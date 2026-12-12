@@ -1,15 +1,15 @@
 {
  "out": "/home/user/MA/social/godsquad/2026-12-12/v2/out/v2-sec-tie.mp4",
- "duration": 33.11,
- "shots": 25,
- "rendered": 25,
+ "duration": 35.39,
+ "shots": 28,
+ "rendered": 28,
  "cached": 0,
  "timings_s": {
-  "voice": 0.3,
-  "shots": 813.3,
-  "composite": 58.9,
-  "audio+mux": 4.7,
-  "total": 882.0
+  "voice": 0.4,
+  "shots": 870.8,
+  "composite": 65.2,
+  "audio+mux": 5.0,
+  "total": 946.7
  },
  "qa": {
   "resolution 1080x1920": {
@@ -30,11 +30,11 @@
   },
   "length 7-90 s": {
    "pass": true,
-   "value": 33.01
+   "value": 35.39
   },
   "length matches timeline": {
    "pass": true,
-   "value": "33.01 vs 33.11"
+   "value": "35.39 vs 35.39"
   },
   "loudness -14 LUFS (+/-1)": {
    "pass": true,
@@ -42,7 +42,7 @@
   },
   "true peak <= -1 dBTP": {
    "pass": true,
-   "value": -2.9
+   "value": -3.0
   },
   "no black frames": {
    "pass": true,
@@ -54,17 +54,17 @@
   },
   "file < 287 MB (TikTok)": {
    "pass": true,
-   "value": "17.9 MB"
+   "value": "21.2 MB"
   },
   "_all_pass": true
  },
  "credits": {
-  "voice_est": 200,
+  "voice": 437,
   "stills_reused": 0
  },
  "captions": [
   "3 SEC schools",
-  "are tied at 24.",
+  "are tied at T-24.",
   "Same score.",
   "Same rank.",
   "Same group chat",
@@ -72,11 +72,15 @@
   "U.S. News 2027,",
   "undergrad business.",
   "Georgia,",
-  "24.",
+  "T-24.",
+  "Down from 19.",
   "Florida,",
-  "24.",
+  "T-24.",
+  "Same as last year.",
   "Texas A&M,",
-  "24.",
+  "T-24.",
+  "A&M fans want",
+  "a recount.",
   "SEC football has",
   "overtime.",
   "Rankings don't.",
@@ -89,8 +93,7 @@
   "Texas is in",
   "the SEC now.",
   "Keep up.",
-  "Which SEC school",
-  "is underrated?",
-  "Find yours at mnaprep.com."
+  "Find your school",
+  "at mnaprep.com."
  ]
 }

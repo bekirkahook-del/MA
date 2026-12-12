@@ -297,7 +297,9 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
     T['voice'] = round(time.time() - t0, 1)
 
     # timeline: frame-exact shot boundaries
-    shots = spec['shots']
+    # shots may be listed in any order (e.g. extra cut-ins appended to split long framings): sort by resolved time
+    order = sorted(range(len(spec['shots'])), key=lambda i: clock(spec['shots'][i].get('at', 0)))
+    shots = [spec['shots'][i] for i in order]
     starts = [clock(s.get('at', 0)) for s in shots]
     starts[0] = 0.0
     bounds = [round(x * FPS) for x in starts] + [round(total * FPS)]

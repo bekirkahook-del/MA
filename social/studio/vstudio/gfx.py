@@ -150,7 +150,7 @@ def _change_chip(d, img, cx, cy, change, size=54):
 
 
 def card_rank(age, rank, name, color=NAVY_PANEL, change=None, sub=None, source=None, header=None, zone='lower',
-              opaque=False, **_):
+              opaque=False, stack=None, **_):
     """Rank card. zone='center': full broadcast card. zone='lower': compact lower third (keeps the face clear)."""
     img = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(img)
@@ -170,6 +170,8 @@ def card_rank(age, rank, name, color=NAVY_PANEL, change=None, sub=None, source=N
         if source:
             d.text((W / 2, y1 - 40), source, font=font(FONT_B, 30), fill=(255, 255, 255, 190), anchor='mm')
         return scale_about(img, pop(age, 0.2), (W / 2, (y0 + y1) / 2))
+    if stack is not None:
+        return _rank_row(age, rank, name, rgb(color), int(stack), sub=sub, source=source, opaque=opaque)
     # lower third: [ RANK | name / change ]  slides up from below
     # x1 940 (was 1020): keeps the card out of TikTok/Reels' right-side button column (critic, Dec 11)
     x0, y0, x1, y1 = 60, 1040, 940, 1430
@@ -195,6 +197,29 @@ def card_rank(age, rank, name, color=NAVY_PANEL, change=None, sub=None, source=N
     if source:
         dl.text((nx, y1 - 40), source, font=fit(dl, source, FONT_B, 26, 490), fill=(255, 255, 255, 170), anchor='mm')
     img.alpha_composite(lay, (0, int(slide)))
+    return fade(img, min(1, age / 0.08))
+
+
+def _rank_row(age, rank, name, col, k, sub=None, source=None, opaque=True):
+    """Stacked compact rank row (ATHENA, Dec 12): `stack: 0, 1, 2` on lower rank cards piles rows upward from the
+    bottom band so tied schools end on screen together (row 0 lowest). 200 px tall, clear of the right button column."""
+    img = Image.new('RGBA', (W, H))
+    x0, x1 = 60, 940
+    y1 = 1430 - 214 * k
+    y0 = y1 - 200
+    slide = (1 - min(1, age / 0.16)) ** 3 * 200
+    lay = Image.new('RGBA', (W, H))
+    panel(lay, (x0, y0, x1, y1), 36, col + (255 if opaque else 245,), outline=WHITE, width=6)
+    dl = ImageDraw.Draw(lay)
+    dl.rounded_rectangle((x0 + 16, y0 + 16, x0 + 300, y1 - 16), 26, fill=tuple(int(v * 0.62) for v in col) + (255,))
+    dl.text((x0 + 158, (y0 + y1) / 2 - 4), rank, font=fit(dl, rank, FONT, 120, 260), fill=YEL, anchor='mm',
+            stroke_width=4, stroke_fill=(0, 0, 0, 120))
+    nx = (x0 + 300 + x1) / 2
+    dl.text((nx, y0 + (80 if (sub or source) else 100)), name, font=fit(dl, name, FONT, 72, 540), fill=WHITE, anchor='mm')
+    tail = sub or source
+    if tail:
+        dl.text((nx, y1 - 46), tail, font=fit(dl, tail, FONT_B, 28, 540), fill=(255, 255, 255, 190), anchor='mm')
+    img.alpha_composite(lay, (int(slide), 0))
     return fade(img, min(1, age / 0.08))
 
 

@@ -9,7 +9,7 @@
    "keep": 0.18
   }
  },
- "tail": 0.6,
+ "tail": 0.25,
  "music": {
   "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
   "gain": 0.26
@@ -36,10 +36,16 @@
   },
   {
    "type": "still",
+   "img": "../../../vid/lib/jake/energy-drink-dinner.jpg",
+   "at": "w:Same#2-0.05",
+   "move": "pan-right"
+  },
+  {
+   "type": "still",
    "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
    "at": "w:Same#3-0.05",
    "move": "punch",
-   "punch": "w:drama."
+   "punch": "w:drama"
   },
   {
    "type": "still",
@@ -49,14 +55,20 @@
   },
   {
    "type": "still",
+   "img": "../../../vid/lib/jake/buried-slide-tower.jpg",
+   "at": "w:undergrad-0.05",
+   "move": "pan-right"
+  },
+  {
+   "type": "still",
    "img": "../../../vid/lib/jake/panic-closeup-phone.jpg",
-   "at": "w:Georgia,-0.05",
+   "at": "w:Georgia-0.05",
    "move": "pan-right"
   },
   {
    "type": "still",
    "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
-   "at": "w:Florida,-0.05",
+   "at": "w:Florida-0.05",
    "move": "pan-right"
   },
   {
@@ -69,8 +81,14 @@
    "type": "still",
    "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
    "at": "w:SEC#2-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/buffering-stare-4am.jpg",
+   "at": "w:Rankings-0.05",
    "move": "punch",
-   "punch": "w:don't."
+   "punch": "w:don't"
   },
   {
    "type": "still",
@@ -80,15 +98,83 @@
   },
   {
    "type": "still",
+   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
+   "at": "w:Texas#2-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/energy-drink-dinner.jpg",
+   "at": "w:Tied#2-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
    "img": "../../../vid/lib/jake/buffering-stare-4am.jpg",
    "at": "w:Yes-0.05",
    "move": "punch",
-   "punch": "w:up."
+   "punch": "w:now"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "at": "w:Keep-0.05",
+   "move": "punch",
+   "punch": "w:up",
+   "shake": 0.3
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
+   "at": "w:Which-0.05",
+   "move": "push"
   },
   {
    "type": "still",
    "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
-   "at": "w:Which-0.05",
+   "at": "w:Find-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/buried-slide-tower.jpg",
+   "at": "w:tied-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
+   "at": "w:2027-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/panic-closeup-phone.jpg",
+   "at": "w:twenty-four#4-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
+   "at": "w:overtime-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "at": "w:SEC#3-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/panic-closeup-phone.jpg",
+   "at": "w:SEC#4-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/energy-drink-dinner.jpg",
+   "at": "w:underrated-0.05",
    "move": "push"
   }
  ],
@@ -100,12 +186,13 @@
    "lines": [
     "3 SEC schools tied at #24.",
     "Guess which?"
-   ]
+   ],
+   "note": "Jake is fictional \u00b7 AI-generated"
   },
   {
    "kind": "title",
    "from": "w:U.S.-0.05",
-   "to": "w:Georgia,-0.05",
+   "to": "w:Georgia-0.05",
    "lines": [
     [
      "SEC",
@@ -123,11 +210,12 @@
      "white"
     ]
    ],
-   "source": "U.S. News 2027 undergrad business rank · ties share a rank"
+   "source": "U.S. News 2027 undergrad business rank \u00b7 ties share a rank",
+   "zone": "lower"
   },
   {
    "kind": "rank",
-   "from": "w:Georgia,-0.05",
+   "from": "w:Georgia-0.05",
    "to": "w:SEC#2-0.05",
    "rank": "T-24",
    "name": "Georgia",
@@ -136,15 +224,15 @@
     12,
     47
    ],
-   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
-   "source": "via Poets&Quants, Sept 2026 · ties share a rank",
+   "header": "U.S. NEWS 2027 \u00b7 UNDERGRAD BUSINESS",
+   "source": "U.S. News 2027 via Poets&Quants \u00b7 ties share a rank",
    "zone": "lower",
    "opaque": true,
    "stack": 0
   },
   {
    "kind": "rank",
-   "from": "w:Florida,-0.05",
+   "from": "w:Florida-0.05",
    "to": "w:SEC#2-0.05",
    "rank": "T-24",
    "name": "Florida",
@@ -153,8 +241,8 @@
     33,
     165
    ],
-   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
-   "source": "via Poets&Quants, Sept 2026 · ties share a rank",
+   "header": "U.S. NEWS 2027 \u00b7 UNDERGRAD BUSINESS",
+   "source": "U.S. News 2027 via Poets&Quants \u00b7 ties share a rank",
    "zone": "lower",
    "opaque": true,
    "stack": 1
@@ -170,8 +258,8 @@
     0,
     0
    ],
-   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
-   "source": "via Poets&Quants, Sept 2026 · ties share a rank",
+   "header": "U.S. NEWS 2027 \u00b7 UNDERGRAD BUSINESS",
+   "source": "U.S. News 2027 via Poets&Quants \u00b7 ties share a rank",
    "zone": "lower",
    "opaque": true,
    "stack": 2
@@ -187,17 +275,17 @@
     87,
     0
    ],
-   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
-   "source": "via Poets&Quants, Sept 2026 · ties share a rank",
+   "header": "U.S. NEWS 2027 \u00b7 UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026 \u00b7 ties share a rank",
    "zone": "center",
    "opaque": true
   },
   {
    "kind": "cta",
-   "from": "w:Which-0.05",
+   "from": "w:M-0.05",
    "to": "end",
    "lines": [
-    "Which SEC school is underrated?",
+    "Find your school",
     "mnaprep.com"
    ]
   }
@@ -205,17 +293,17 @@
  "sfx": [
   {
    "file": "../../../vid/lib/sfx/ooh.mp3",
-   "at": "w:drama..end+0.05",
+   "at": "w:drama.end+0.05",
    "gain": 0.6
   },
   {
    "file": "../../../vid/lib/sfx/enter.mp3",
-   "at": "w:Georgia,-0.02",
+   "at": "w:Georgia-0.02",
    "gain": 0.8
   },
   {
    "file": "../../../vid/lib/sfx/enter.mp3",
-   "at": "w:Florida,-0.02",
+   "at": "w:Florida-0.02",
    "gain": 0.8
   },
   {
@@ -225,7 +313,7 @@
   },
   {
    "file": "../../../vid/lib/sfx/rimshot.mp3",
-   "at": "w:don't..end+0.05",
+   "at": "w:don't.end+0.05",
    "gain": 0.85
   },
   {
@@ -235,14 +323,14 @@
   },
   {
    "file": "../../../vid/lib/sfx/scratch.mp3",
-   "at": "w:up..end+0.05",
+   "at": "w:up.end+0.05",
    "gain": 0.8
   }
  ],
  "captions": {
   "replace": {
    "Three": "3",
-   "twenty-four.": "24.",
+   "twenty-four": "24",
    "sixth": "6th"
   },
   "phrases": [
@@ -253,10 +341,11 @@
   ],
   "highlight": [
    "tied",
-   "drama.",
-   "overtime.",
-   "Texas.",
-   "underrated?"
-  ]
+   "drama",
+   "overtime",
+   "Texas",
+   "underrated"
+  ],
+  "zone": "top"
  }
 }

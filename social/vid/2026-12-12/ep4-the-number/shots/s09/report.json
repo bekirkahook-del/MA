@@ -1,0 +1,53 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 1.0,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image is a digital illustration of a young girl standing in a kitchen. She is wearing a blue jumpsuit and has long dark hair. The girl is holding a white sm",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 1.0,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image is a digital illustration of a young girl standing in a kitchen. She is wearing a blue scrub suit and has long dark hair that is styled in loose curls",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c0.png",
+   "aes": 6.796,
+   "clip": 0.419,
+   "text": 0.0,
+   "jake": 0.637,
+   "dupes": 0,
+   "score": 10.846
+  },
+  {
+   "file": "c1.png",
+   "aes": 6.903,
+   "clip": 0.421,
+   "text": 0.0,
+   "jake": 0.616,
+   "dupes": 0,
+   "score": 10.851
+  }
+ ],
+ "still_pick": {
+  "file": "c1.png",
+  "aes": 6.903,
+  "clip": 0.421,
+  "text": 0.0,
+  "jake": 0.616,
+  "dupes": 0,
+  "score": 10.851
+ }
+}

@@ -53,3 +53,11 @@ Note 2026-12-09: 0 God Squad (gs-) posts yet; rows above are pre-squad posts 24-
 | 2026-12-10 | nyc-deal-week-film | FB reel | 12-09 23:21 | 44 | 0 | - | - | - | - | 7 |
 
 Note 2026-12-10: 0 gs- posts again (APOLLO + ATHENA both held under 100). Rows = pre-squad posts from Dec 9 UTC.
+| 2026-12-11 | accretion-dilution | TikTok | 12-10 00:15 | 98 | 1 | 0 | - | 0 | - | - |
+| 2026-12-11 | resume-specifics | TikTok | 12-10 16:05 | 231 | 4 | 0 | - | 0 | - | - |
+| 2026-12-11 | walk-me-through | TikTok | 12-10 21:04 | 148 | 4 | 0 | - | 0 | - | - |
+| 2026-12-11 | weekend-migration (Jake doc ep2) | IG reel | 12-10 23:06 | 1367 | 10 | 4 | 5 | 1 | - | 11.3 |
+| 2026-12-11 | weekend-migration (Jake doc ep2) | FB reel | 12-10 23:04 | 24 | 0 | - | - | - | - | 5 |
+| 2026-12-11 | weekend-migration (Jake doc ep2) | FB reel | 12-10 23:06 | 121 | 0 | - | - | - | - | 1 |
+
+Note 2026-12-11: 0 gs- posts (V1 83, V2 85, held). weekend-migration TikTok held by ARGUS (draft), so no TT row.

@@ -26,3 +26,4 @@
 2026-12-11 18:17Z POSEIDON ok run#3: blocked (Shopify on DueBack), $0 ad balance, 0 pixels, no spend, 17 products public
 2026-12-11 15:41ET ARGUS: holiday-return (KUBRICK ep3) 88 -> hold attempted but IG/FB already PUBLISHED (worker restart delayed 3h); TT stays draft
 2026-12-12 01:13Z PLUTUS ok check: nothing live ($0 ad balance, 0 pixels as of 18:18Z Dec 11); stop
+2026-12-11 21:5x ET HERMES ok: 0 gs- posts (V1 83, V2 85, held; 4/4 squad videos held so far); best IG Jake doc ep2 weekend-migration 1,367 views/11.3s at 28h; ElevenLabs left 91,112, allowance ~4,072/day; health: all bots logged, no script failure; note ARGUS hold landed after IG/FB published (worker restart 3h) - nothing to fix in repo

@@ -1,0 +1,240 @@
+{
+ "title": "Jake said his state school beat Cornell and got roasted",
+ "out": "out/v2-public-top10.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.3,
+   "keep": 0.18
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "script": "Half the top ten business schools are public. Jake said his state school beat Cornell. Everyone laughed. Two of them actually do. U.S. News 2027. Berkeley, number three. Michigan, tied for fourth. Michigan fans will now say \"first.\" Indiana, UNC and Texas, all tied with Cornell at sixth. Same rank. Way more tailgates. Then Virginia at twelve, and Ohio State at fifteen. Is your state school on the list? Find it at M and A Prep dot com.",
+ "credits": {
+  "voice_est": 220,
+  "new_stills_est": 458
+ },
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/panic-closeup-phone.jpg",
+   "at": 0,
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/smug-point-phone.jpg",
+   "at": "w:Jake-0.05",
+   "move": "push",
+   "todo": "NEW nano-banana"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "at": "w:Everyone-0.05",
+   "move": "punch",
+   "punch": "w:do."
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
+   "at": "w:U.S.-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/buffering-stare-4am.jpg",
+   "at": "w:Berkeley,-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
+   "at": "w:Michigan,-0.05",
+   "move": "punch",
+   "punch": "w:first."
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
+   "at": "w:Indiana,-0.05",
+   "move": "push",
+   "punch": "w:tailgates.",
+   "todo": "NEW nano-banana"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/panic-closeup-phone.jpg",
+   "at": "w:Then-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/smug-point-phone.jpg",
+   "at": "w:Is-0.05",
+   "move": "push"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:Jake-0.05",
+   "lines": [
+    "Half the top 10 business",
+    "schools are public."
+   ],
+   "y": 360
+  },
+  {
+   "kind": "title",
+   "from": "w:U.S.-0.05",
+   "to": "w:Berkeley,-0.05",
+   "lines": [
+    [
+     "PUBLIC SCHOOLS",
+     110,
+     "yel"
+    ],
+    [
+     "IN THE TOP 10",
+     90,
+     "white"
+    ]
+   ],
+   "source": "U.S. News 2027 undergrad business · public universities · ties share a rank",
+   "zone": "lower"
+  },
+  {
+   "kind": "rank",
+   "from": "w:Berkeley,-0.05",
+   "to": "w:Michigan,-0.05",
+   "rank": "#3",
+   "name": "UC Berkeley",
+   "color": [
+    0,
+    50,
+    98
+   ],
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026 · ties share a rank",
+   "zone": "lower",
+   "opaque": true
+  },
+  {
+   "kind": "rank",
+   "from": "w:Michigan,-0.05",
+   "to": "w:Indiana,-0.05",
+   "rank": "T-4",
+   "name": "Michigan",
+   "color": [
+    0,
+    39,
+    76
+   ],
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026 · ties share a rank",
+   "zone": "lower",
+   "opaque": true
+  },
+  {
+   "kind": "rank",
+   "from": "w:Indiana,-0.05",
+   "to": "w:Then-0.05",
+   "rank": "T-6",
+   "name": "Indiana · UNC · Texas",
+   "sub": "tied with Cornell",
+   "color": [
+    153,
+    0,
+    0
+   ],
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026 · ties share a rank",
+   "zone": "lower",
+   "opaque": true
+  },
+  {
+   "kind": "rank",
+   "from": "w:Then-0.05",
+   "to": "w:Is-0.05",
+   "rank": "T-12 · #15",
+   "name": "Virginia · Ohio State",
+   "color": [
+    187,
+    0,
+    0
+   ],
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "source": "P&Q table; fisher.osu.edu",
+   "zone": "lower",
+   "opaque": true
+  },
+  {
+   "kind": "cta",
+   "from": "w:Is-0.05",
+   "to": "end",
+   "lines": [
+    "Is your state school on the list?",
+    "mnaprep.com"
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:do..end+0.05",
+   "gain": 0.8
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:Berkeley,-0.02",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:first..end+0.05",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:Indiana,-0.02",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:tailgates..end+0.05",
+   "gain": 0.6
+  }
+ ],
+ "captions": {
+  "replace": {
+   "ten": "10",
+   "three.": "3.",
+   "fourth.": "4th.",
+   "sixth.": "6th.",
+   "twelve,": "12,",
+   "fifteen.": "15."
+  },
+  "phrases": [
+   [
+    "M and A Prep dot com",
+    "mnaprep.com"
+   ]
+  ],
+  "highlight": [
+   "public.",
+   "Cornell.",
+   "first.",
+   "tailgates.",
+   "list?"
+  ]
+ }
+}

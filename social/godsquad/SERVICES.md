@@ -20,3 +20,4 @@ Rotation log (never the same service 2 days running):
 - 2026-12-10: Superday readiness test
 - 2026-12-11: Recruiting timeline calculator
 - 2026-12-12: Mental math test
+- 2026-12-13: Networking email generator

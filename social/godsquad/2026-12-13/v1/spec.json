@@ -1,0 +1,183 @@
+{
+ "title": "Jake sent a cold email to a banker and got ghosted",
+ "out": "out/v1-cold-email.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.3,
+   "keep": 0.18
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "script": "Zero replies. I wrote \"Dear Sir or Madam.\" To a guy named Kevin. I attached my resume. And a selfie. Hope this finds you well... it did not find him at all. So now I use the networking email generator on M and A Prep. Fill in your school and his firm. Pick how you're connected. It writes four ready-to-edit messages. Then add one real detail about him. Who are you emailing first? Me? Kevin.",
+ "credits": {
+  "voice_est": 200,
+  "heygen_hook_est": 908,
+  "new_stills_est": 458
+ },
+ "shots": [
+  {
+   "type": "clip",
+   "src": "../../../vid/lib/talk/coldemail-hook-heygen.mp4",
+   "at": 0,
+   "todo": "APOLLO: HeyGen <=4 s dorm hoodie Jake"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cringe-laptop-email.jpg",
+   "at": "w:To-0.05",
+   "move": "punch",
+   "punch": "w:Kevin.",
+   "todo": "NEW nano-banana"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
+   "at": "w:attached-0.3",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/facepalm-dorm-night.jpg",
+   "at": "w:And-0.05",
+   "move": "punch",
+   "punch": "w:selfie.",
+   "todo": "NEW nano-banana"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/buffering-stare-4am.jpg",
+   "at": "w:Hope-0.05",
+   "move": "push",
+   "punch": "w:all."
+  },
+  {
+   "type": "clip",
+   "src": "cap/ne-landing.mp4",
+   "at": "w:So-0.05",
+   "todo": "screen recording starts on this line; tap ripple <=1.2 s"
+  },
+  {
+   "type": "clip",
+   "src": "cap/ne-fill.mp4",
+   "at": "w:Fill-0.05",
+   "todo": "type school + firm, pick 'They went to my school'"
+  },
+  {
+   "type": "clip",
+   "src": "cap/ne-messages.mp4",
+   "at": "w:writes-0.3",
+   "todo": "4 messages appear"
+  },
+  {
+   "type": "clip",
+   "src": "cap/ne-detail.mp4",
+   "at": "w:Then-0.05",
+   "todo": "type in 'One specific thing about them'"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
+   "at": "w:Who-0.05",
+   "move": "push"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:To-0.05",
+   "lines": [
+    "0 replies.",
+    "I wrote Dear Sir or Madam."
+   ],
+   "y": 360
+  },
+  {
+   "kind": "text",
+   "from": "w:writes-0.3",
+   "to": "w:Then-0.05",
+   "lines": [
+    [
+     "4",
+     170,
+     "yel"
+    ],
+    [
+     "READY-TO-EDIT MESSAGES",
+     70,
+     "white"
+    ]
+   ],
+   "zone": "lower",
+   "opaque": true
+  },
+  {
+   "kind": "text",
+   "from": "w:Then-0.05",
+   "to": "w:Who-0.05",
+   "lines": [
+    [
+     "ADD 1 REAL DETAIL",
+     80,
+     "yel"
+    ]
+   ],
+   "zone": "lower",
+   "opaque": true
+  },
+  {
+   "kind": "cta",
+   "from": "end-3",
+   "to": "end",
+   "lines": [
+    "mnaprep.com",
+    "free to start",
+    "link in bio"
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:Kevin..end+0.05",
+   "gain": 0.8
+  },
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:selfie..end+0.05",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:all..end+0.05",
+   "gain": 0.6
+  }
+ ],
+ "captions": {
+  "replace": {
+   "Zero": "0",
+   "four": "4"
+  },
+  "phrases": [
+   [
+    "M and A Prep",
+    "M&A Prep"
+   ]
+  ],
+  "highlight": [
+   "Madam.",
+   "Kevin.",
+   "selfie.",
+   "four",
+   "detail"
+  ]
+ }
+}

@@ -1,0 +1,101 @@
+diff --git a/src/live_portrait_wmg_wrapper.py b/src/live_portrait_wmg_wrapper.py
+index fb58143..75bd6b0 100644
+--- a/src/live_portrait_wmg_wrapper.py
++++ b/src/live_portrait_wmg_wrapper.py
+@@ -87,7 +87,7 @@ class LivePortraitWrapper(object):
+         self.n_audio_samples = round(self.audio_unit * self.n_motions)
+         self.pad_mode = self.motion_generator_args.pad_mode
+         self.use_indicator = self.motion_generator_args.use_indicator
+-        self.templete_dict = pickle.load(open(inference_cfg.motion_template_path, 'rb'))
++        self.templete_dict = __import__('src.utils.safe_pickle', fromlist=['load']).load(open(inference_cfg.motion_template_path, 'rb'))
+ 
+ 
+     def inference_ctx(self):
+@@ -506,4 +506,4 @@ class LivePortraitWrapperAnimal(LivePortraitWrapper):
+         self.n_audio_samples = round(self.audio_unit * self.n_motions)
+         self.pad_mode = self.motion_generator_args.pad_mode
+         self.use_indicator = self.motion_generator_args.use_indicator
+-        self.templete_dict = pickle.load(open(inference_cfg.motion_template_path, 'rb'))
++        self.templete_dict = __import__('src.utils.safe_pickle', fromlist=['load']).load(open(inference_cfg.motion_template_path, 'rb'))
+diff --git a/src/modules/common.py b/src/modules/common.py
+index 207ffa2..c9ad297 100644
+--- a/src/modules/common.py
++++ b/src/modules/common.py
+@@ -24,7 +24,7 @@ class PositionalEncoding(nn.Module):
+         return self.dropout(x)
+ 
+ 
+-def enc_dec_mask(T, S, frame_width=2, expansion=0, device='cuda'):
++def enc_dec_mask(T, S, frame_width=2, expansion=0, device='cpu'):
+     mask = torch.ones(T, S)
+     for i in range(T):
+         mask[i, max(0, (i - expansion) * frame_width):(i + expansion + 1) * frame_width] = 0
+diff --git a/src/modules/dit_talking_head.py b/src/modules/dit_talking_head.py
+index 014561a..a9573cc 100644
+--- a/src/modules/dit_talking_head.py
++++ b/src/modules/dit_talking_head.py
+@@ -58,7 +58,7 @@ class DiffusionSchedule(nn.Module):
+ 
+ 
+ class DitTalkingHead(nn.Module):
+-    def __init__(self, device='cuda', target="sample", architecture="decoder",
++    def __init__(self, device='cpu', target="sample", architecture="decoder",
+                  motion_feat_dim=76, fps=25, n_motions=100, n_prev_motions=10, 
+                  audio_model="hubert", feature_dim=512, n_diff_steps=500, diff_schedule="cosine", 
+                  cfg_mode="incremental", guiding_conditions="audio,"):
+@@ -90,7 +90,7 @@ class DitTalkingHead(nn.Module):
+             if platform.system() == "Windows":
+                 model_path = '../../pretrained_weights/chinese-hubert-base'
+             from .hubert import HubertModel
+-            self.audio_encoder = HubertModel.from_pretrained(make_abs_path(model_path))
++            self.audio_encoder = HubertModel.from_pretrained(make_abs_path(model_path), attn_implementation='eager')
+             self.audio_encoder.feature_extractor._freeze_parameters()
+         else:
+             raise ValueError(f'Unknown audio model {self.audio_model}!')
+@@ -341,7 +341,7 @@ class DitTalkingHead(nn.Module):
+ 
+ 
+ class DenoisingNetwork(nn.Module):
+-    def __init__(self, device='cuda', motion_feat_dim=76, 
++    def __init__(self, device='cpu', motion_feat_dim=76, 
+                  use_indicator=None, architecture="decoder", feature_dim=512, n_heads=8, 
+                  n_layers=8, mlp_ratio=4, align_mask_width=1, no_use_learnable_pe=True, n_prev_motions=10,
+                  n_motions=100, n_diff_steps=500, ):
+@@ -468,7 +468,7 @@ class DenoisingNetwork(nn.Module):
+         return motion_feat_target
+ 
+ if __name__ == "__main__":
+-    device = "cuda"
++    device = "cpu"
+     motion_feat_dim = 76
+     n_motions = 100 # L
+     n_prev_motions = 10 # L_p
+diff --git a/src/utils/filter.py b/src/utils/filter.py
+index 8dea9bb..f1c1f3a 100644
+--- a/src/utils/filter.py
++++ b/src/utils/filter.py
+@@ -5,7 +5,7 @@ import numpy as np
+ from pykalman import KalmanFilter
+ PI = np.pi
+ 
+-device = "cuda"
++device = "cpu"
+ def get_rotation_matrix(pitch_, yaw_, roll_):
+     """ the input is in degree
+     """
+diff --git a/src/utils/helper.py b/src/utils/helper.py
+index 1b756b4..9bd32c0 100644
+--- a/src/utils/helper.py
++++ b/src/utils/helper.py
+@@ -158,7 +158,10 @@ def load_model(ckpt_path, model_config, device, model_type):
+     elif model_type == 'motion_extractor':
+         model = MotionExtractor(**model_params).to(device)
+     elif model_type == 'motion_generator':
+-        model_data = torch.load(ckpt_path, map_location=device)
++        import argparse
++        import pathlib
++        with torch.serialization.safe_globals([argparse.Namespace, (pathlib.PosixPath, "pathlib.PosixPath")]):
++            model_data = torch.load(ckpt_path, map_location=device, weights_only=True)
+         model_args = NullableArgs(model_data['args'])
+         model = DitTalkingHead(motion_feat_dim=model_args.motion_feat_dim, 
+                                n_motions=model_args.n_motions, 

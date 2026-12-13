@@ -1,0 +1,14 @@
+stills/
+shots/
+out/*
+!out/jake-quickq.fixed.mp4
+*.wav
+voB.mp3
+melt-raw.mp4
+vp*.mp3
+vp*.wav
+shots.log
+shots_still/
+ai/*.mp4
+liamB.mp3
+voA.wav

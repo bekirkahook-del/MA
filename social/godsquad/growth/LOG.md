@@ -3,9 +3,21 @@
 Every run adds one dated entry here: scoreboard, actions (old -> new), emails, blockers. Numbers only from tool results.
 
 ## BLOCKERS (things that need a login or account the bots can't make; work around them)
+- 2026-12-13 (still open since 2026-12-11): **staging isn't shipping.** The last deploy in `tools/bots/state/deploys.log` is 2026-12-08 22:37. No 4 AM batch has run since. Bots never deploy.
 - RESOLVED 2026-12-11: bekirkahook@gmail.com is connected as its own Gmail connector (tools `mcp__Gmail_b9cfee3f__*`). `mcp__Gmail__*` is bkwealthinc@ (store). Outreach must use the b9cfee3f tools.
 
 ---
+
+## 2026-12-13 (Sun, 1:17 AM ET) PROMETHEUS site run #5: HELIOS (incident)
+**Scoreboard:** 38 accounts total, 0 today, **3 in the last 7 d** (prev 7 d: 7). 1,463 visits in 14 d. No deploy since Dec 8.
+**INCIDENT, fixed:** staging commit `4994f75b` ("Morning bot Dec 12: numbers snapshot + Metricool", Sat 11:54 AM ET) kept only `tools/`. It deleted 4,249 tracked files (the site, guides, js, social), probably a bot committing from a partial checkout.
+- Restored in `0bee8fb4`: the tree is back to `2ada6f73`, plus that commit's 2 real changes (`tools/bots/state/learn/snapshot.json`, `metricool/snapshot.json`). Staging has 4,251 files again; the trial merge into main shows 0 deletions.
+- A plain merge of `4994f75b` into main would have conflicted (modify/delete), so `deploy.sh` would most likely have stopped. A manual "fix the conflict and push" could still have wiped the site.
+- Guard (staging `d7b72c9c`): `tools/deploy.sh` now refuses any deploy that would delete more than 100 files. Active on main after the next deploy.
+- Prevention note for the snapshot bot: commit only `git add tools/bots/state/learn tools/bots/state/metricool`, never `git add -A`/`commit -a` from a sparse or shallow checkout.
+**HELIOS fix (staging `fb63c350`):** `js/smartfill.js:176` used a regex lookbehind `(?<=[.;])`, a parse-time SyntaxError on Safari before 16.4 that killed the whole file (1 error logged in 14 d). Replaced it with `.replace(/([.;])\s+/g,"$1\n").split(/\n+/)`; same output on 5 test strings. Tests 192/0.
+- Left for later: `js/app.js:3378` builds a lookbehind with `new RegExp`. That fails only when the code runs, not at page load; no errors logged.
+**Re-check:** 3-7 days after the next deploy: the smartfill error should be gone. Earlier re-checks (in-app Level 1, NYU, invite share, guide gate) still wait for a deploy.
 
 ## 2026-12-12 (Sat, 1:17 AM ET) PROMETHEUS site run #4: HELIOS
 **Scoreboard:** 38 accounts total, 0 today, **3 in the last 7 d** (prev 7 d: 7). Still no deploy since Dec 8 (BLOCKER stands). `b7492869`, `0b3107b1` and `b4ded002` are still on staging.

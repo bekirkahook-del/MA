@@ -1,0 +1,97 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-13/v1/out/v1-cold-email.mp4",
+ "duration": 33.33,
+ "shots": 9,
+ "rendered": 3,
+ "cached": 6,
+ "timings_s": {
+  "voice": 0.3,
+  "shots": 99.4,
+  "composite": 51.5,
+  "audio+mux": 4.0,
+  "total": 162.1
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 33.25
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "33.25 vs 33.33"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.0
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -3.3
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "14.9 MB"
+  },
+  "_all_pass": true
+ },
+ "credits": {
+  "voice": 196,
+  "heygen_hook": 757,
+  "new_stills": 612
+ },
+ "captions": [
+  "0 replies.",
+  "I wrote \"Dear Sir",
+  "or Madam.\" To",
+  "a guy named Kevin.",
+  "I attached my resume.",
+  "And a selfie.",
+  "Hope this finds",
+  "you well...",
+  "it did not find",
+  "him at all.",
+  "So now I use",
+  "the networking email",
+  "generator on M&A Prep.",
+  "Fill in your school",
+  "and his firm.",
+  "Pick how you're",
+  "connected.",
+  "It writes 4 ready-to-edit",
+  "messages.",
+  "Then add one real",
+  "detail about him.",
+  "Who are you emailing",
+  "first?",
+  "Me?",
+  "Kevin."
+ ]
+}

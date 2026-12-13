@@ -61,3 +61,11 @@ Note 2026-12-10: 0 gs- posts again (APOLLO + ATHENA both held under 100). Rows =
 | 2026-12-11 | weekend-migration (Jake doc ep2) | FB reel | 12-10 23:06 | 121 | 0 | - | - | - | - | 1 |
 
 Note 2026-12-11: 0 gs- posts (V1 83, V2 85, held). weekend-migration TikTok held by ARGUS (draft), so no TT row.
+| 2026-12-12 | market-cap-vs-ev | TikTok | 12-11 00:30 | 184 | 6 | 0 | - | 0 | - | - |
+| 2026-12-12 | cold-email-fix | TikTok | 12-11 18:08 | 352 | 9 | 0 | - | 0 | - | - |
+| 2026-12-12 | ebitda-explain | TikTok | 12-11 21:02 | 369 | 11 | 0 | - | 0 | - | - |
+| 2026-12-12 | holiday-return (Jake doc ep3, KUBRICK) | IG reel | 12-11 23:03 | 175 | 1 | 0 | 1 | 1 | - | 9.6 |
+| 2026-12-12 | holiday-return (Jake doc ep3) | FB reel | 12-11 23:03 | 113 | 0 | - | - | - | - | 3 |
+| 2026-12-12 | holiday-return (Jake doc ep3) | FB reel | 12-11 23:04 | 26 | 0 | - | - | - | - | 2 |
+
+Note 2026-12-12: 0 gs- posts (V1 90, V2 87, held). holiday-return TikTok held as draft by ARGUS.

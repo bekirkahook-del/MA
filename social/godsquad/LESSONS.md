@@ -1,5 +1,9 @@
 # God Squad lessons (newest first; HERMES writes, ZEUS reads)
 
+- 2026-12-12 HERMES: ElevenLabs left 88,744 (242,266 - 153,522), reset Dec 30 (17.7 days) -> allowance (88,744 - 15,000)/17.7 = ~4,169/day (V1 ~2,918, V2 ~1,251).
+  - Make more of X: not enough gs- data yet (0 posted). Context: TikTok one-concept fix videos rising (ebitda-explain 369, cold-email-fix 352 in ~24-30 h; best TikTok week so far).
+  - Stop Y: not enough gs- data yet. Context: 6 of 6 squad videos held (81-90 vs bar 100), ~7,080 credits, 0 views.
+  - Try Z: not enough gs- data yet. Context: doc series IG drop ep1 1,878 -> ep2 1,393 -> ep3 175 at ~28 h; ep3 hook needs a rethink.
 - 2026-12-11 HERMES: ElevenLabs left 91,112 (242,266 - 151,154), reset Dec 30 (18.7 days) -> allowance (91,112 - 15,000)/18.7 = ~4,072/day (V1 ~2,851, V2 ~1,222).
   - Make more of X: not enough gs- data yet (0 posted in 2 days). Context: Jake "nature documentary" series holds on IG: ep1 1,878 views / 16.2 s at ~51 h, ep2 1,367 / 11.3 s at ~28 h.
   - Stop Y: not enough gs- data yet. Context: 4 of 4 squad videos held (81, 85, 83, 85; bar 100) = 0 views for ~4,930 credits.

@@ -9,11 +9,12 @@
    "keep": 0.18
   }
  },
- "tail": 3.0,
+ "tail": 3.3,
  "music": {
   "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
-  "gain": 0.35,
-  "duck_ratio": 5
+  "gain": 0.38,
+  "duck_ratio": 3,
+  "skip": 2.5
  },
  "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
  "whoosh_gain": 0.8,
@@ -21,7 +22,7 @@
  "credits": {
   "voice": 196,
   "heygen_hook": 757,
-  "new_stills": 612
+  "new_stills": 918
  },
  "shots": [
   {
@@ -31,33 +32,33 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/cringe-laptop-email.jpg",
+   "img": "../../../vid/lib/jake/cringe-laptop-email-lit.jpg",
    "at": "w:To-0.05",
    "move": "punch",
    "punch": "w:Kevin.#1"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/send-proud-dorm.jpg",
+   "img": "../../../vid/lib/jake/send-proud-dorm-lit.jpg",
    "at": "w:I#2-0.25",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/facepalm-dorm-night.jpg",
+   "img": "../../../vid/lib/jake/facepalm-dorm-night-lit.jpg",
    "at": "w:And-0.05",
    "move": "punch",
    "punch": "w:selfie."
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/empty-inbox-slump.jpg",
+   "img": "../../../vid/lib/jake/empty-inbox-slump-lit.jpg",
    "at": "w:Hope-0.3",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
+   "img": "../../../vid/lib/jake/ghosted-stare-dorm.jpg",
    "at": "w:it-0.1",
    "move": "punch",
    "punch": "w:all."
@@ -75,8 +76,15 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
+   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
    "at": "w:Me?-0.05",
+   "move": "punch",
+   "punch": "w:Kevin.#2"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/smug-typing-again-blur.jpg",
+   "at": "end-3.2",
    "move": "push"
   }
  ],
@@ -84,25 +92,40 @@
   {
    "kind": "hook",
    "from": 0,
-   "to": "w:To-0.05",
+   "to": "w:I-0.05",
    "lines": [
-    "0 replies.",
-    "I wrote \"Dear Sir or Madam.\""
+    "0 replies."
+   ],
+   "sizes": [
+    170
    ],
    "y": 1185,
    "hide_captions": true,
    "note": "Jake & Kevin are fictional \u00b7 AI-generated"
   },
   {
+   "kind": "hook",
+   "from": "w:I-0.05",
+   "to": "w:To-0.05",
+   "lines": [
+    "0 replies."
+   ],
+   "sizes": [
+    170
+   ],
+   "y": 1185,
+   "note": "Jake & Kevin are fictional \u00b7 AI-generated"
+  },
+  {
    "kind": "text",
    "from": "w:So-0.08",
    "to": "w:Fill-0.05",
-   "zone": "low",
+   "zone": "under",
    "opaque": true,
    "lines": [
     [
      "Networking email generator",
-     56,
+     52,
      "white"
     ]
    ]
@@ -111,12 +134,12 @@
    "kind": "text",
    "from": "w:Fill-0.05",
    "to": "w:Pick-0.05",
-   "zone": "low",
+   "zone": "under",
    "opaque": true,
    "lines": [
     [
      "Your school + their firm",
-     60,
+     54,
      "yel"
     ]
    ]
@@ -125,12 +148,12 @@
    "kind": "text",
    "from": "w:Pick-0.05",
    "to": "w:writes-0.2",
-   "zone": "low",
+   "zone": "under",
    "opaque": true,
    "lines": [
     [
      "How you're connected",
-     60,
+     54,
      "yel"
     ]
    ]
@@ -138,13 +161,32 @@
   {
    "kind": "text",
    "from": "w:writes-0.2",
+   "to": "w:messages..end+0.1",
+   "zone": "center",
+   "opaque": true,
+   "lines": [
+    [
+     "4",
+     230,
+     "yel"
+    ],
+    [
+     "ready-to-edit messages",
+     66,
+     "white"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:messages..end+0.1",
    "to": "w:Then-0.05",
-   "zone": "low",
+   "zone": "under",
    "opaque": true,
    "lines": [
     [
      "4 ready-to-edit messages",
-     60,
+     54,
      "yel"
     ]
    ]
@@ -153,19 +195,19 @@
    "kind": "text",
    "from": "w:Then-0.05",
    "to": "w:Who-0.05",
-   "zone": "low",
+   "zone": "under",
    "opaque": true,
    "lines": [
     [
      "Add 1 real, specific detail",
-     58,
+     52,
      "yel"
     ]
    ]
   },
   {
    "kind": "cta",
-   "from": "end-3",
+   "from": "end-3.2",
    "to": "end",
    "lines": [
     "Don't Dear-Sir-or-Madam Kevin.",
@@ -181,14 +223,29 @@
    "gain": 0.8
   },
   {
+   "file": "../../../vid/lib/sfx/slide.mp3",
+   "at": "w:I#2-0.3",
+   "gain": 0.7
+  },
+  {
    "file": "../../../vid/lib/sfx/rimshot.mp3",
    "at": "w:selfie..end+0.05",
    "gain": 0.85
   },
   {
+   "file": "../../../vid/lib/sfx/slide.mp3",
+   "at": "w:Hope-0.35",
+   "gain": 0.7
+  },
+  {
    "file": "../../../vid/lib/sfx/ooh.mp3",
    "at": "w:all..end+0.05",
    "gain": 0.6
+  },
+  {
+   "file": "../../../vid/lib/sfx/slide.mp3",
+   "at": "w:So-0.1",
+   "gain": 0.7
   },
   {
    "file": "../../../vid/lib/sfx/enter.mp3",
@@ -197,8 +254,8 @@
   },
   {
    "file": "../../../vid/lib/sfx/enter.mp3",
-   "at": "w:messages..end+0.05",
-   "gain": 0.7
+   "at": "w:writes-0.2",
+   "gain": 0.75
   },
   {
    "file": "../../../vid/lib/sfx/rimshot.mp3",

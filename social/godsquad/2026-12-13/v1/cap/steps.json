@@ -1,0 +1,94 @@
+[
+{
+"t": 0.0,
+"js": "const c=document.querySelector('#cn'); c.value='none'; c.dispatchEvent(new Event('input'));"
+},
+{
+"t": 0.7,
+"tap": "h1"
+},
+{
+"t": 1.5,
+"js": "window.scrollTo({top: document.querySelector('label[for=ys]').getBoundingClientRect().top + scrollY - 40, behavior: 'smooth'})"
+},
+{
+"t": 2.7,
+"tap": "#tn"
+},
+{
+"t": 2.75,
+"js": "const e=document.querySelector('#tn'); e.value=''; e.focus(); e.dispatchEvent(new Event('input'));"
+},
+{
+"t": 2.8,
+"type": "Kevin",
+"delay": 110
+},
+{
+"t": 4.15,
+"tap": "#ys"
+},
+{
+"t": 4.2,
+"js": "const e=document.querySelector('#ys'); e.value=''; e.focus(); e.dispatchEvent(new Event('input'));"
+},
+{
+"t": 4.25,
+"type": "Ohio State",
+"delay": 85
+},
+{
+"t": 5.25,
+"tap": "#tf"
+},
+{
+"t": 5.3,
+"js": "const e=document.querySelector('#tf'); e.value=''; e.focus(); e.dispatchEvent(new Event('input'));"
+},
+{
+"t": 5.35,
+"type": "Goldman Sachs",
+"delay": 75
+},
+{
+"t": 6.3,
+"js": "document.activeElement.blur(); window.scrollTo({top: document.querySelector('#cn').getBoundingClientRect().top + scrollY - 150, behavior: 'smooth'})"
+},
+{
+"t": 6.9,
+"tap": "#cn"
+},
+{
+"t": 7.15,
+"js": "const c=document.querySelector('#cn'); c.value='alum'; c.dispatchEvent(new Event('input'));"
+},
+{
+"t": 7.9,
+"js": "window.scrollTo({top: document.querySelector('#out').getBoundingClientRect().top + scrollY - 10, behavior: 'smooth'})"
+},
+{
+"t": 9.1,
+"scroll": 300
+},
+{
+"t": 10.1,
+"scroll": 300
+},
+{
+"t": 10.9,
+"js": "window.scrollTo({top: document.querySelector('#sp').getBoundingClientRect().top + scrollY - 60, behavior: 'smooth'})"
+},
+{
+"t": 11.5,
+"tap": "#sp"
+},
+{
+"t": 11.55,
+"js": "const e=document.querySelector('#sp'); e.focus();"
+},
+{
+"t": 11.6,
+"type": "your club talk",
+"delay": 90
+}
+]

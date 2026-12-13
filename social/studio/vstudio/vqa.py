@@ -43,6 +43,11 @@ def check(p, expect_dur=None):
     fz = _filter_log(p, vf='freezedetect=n=0.002:d=1.6')
     frozen = re.findall(r'freeze_start: (\S+)', fz)
     ok('nothing frozen > 1.6 s', not frozen, frozen[:3])
+    # Captions changing over a frozen picture fooled the full-frame check (Dec 12 critic E1: capture still
+    # for 4.6 s). Check the middle picture band alone, where captions and cards rarely sit.
+    fzb = _filter_log(p, vf='crop=1080:640:0:640,freezedetect=n=0.003:d=1.8')
+    band = re.findall(r'freeze_start: (\S+)', fzb)
+    ok('picture band moves (no still > 1.8 s under captions)', not band, band[:3])
     sz = int(info['format']['size'])
     ok('file < 287 MB (TikTok)', sz < 287e6, f'{sz / 1e6:.1f} MB')
     res['_all_pass'] = all(x['pass'] for k, x in res.items() if not k.startswith('_'))

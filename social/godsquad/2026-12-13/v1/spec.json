@@ -5,42 +5,41 @@
   "file": "vo.mp3",
   "words": "words.json",
   "tighten": {
-   "max_gap": 0.3,
+   "max_gap": 3.0,
    "keep": 0.18
   }
  },
- "tail": 0.6,
+ "tail": 3.0,
  "music": {
   "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
-  "gain": 0.24
+  "gain": 0.35,
+  "duck_ratio": 5
  },
  "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
- "whoosh_gain": 0.4,
+ "whoosh_gain": 0.8,
  "script": "Zero replies. I wrote \"Dear Sir or Madam.\" To a guy named Kevin. I attached my resume. And a selfie. Hope this finds you well... it did not find him at all. So now I use the networking email generator on M and A Prep. Fill in your school and his firm. Pick how you're connected. It writes four ready-to-edit messages. Then add one real detail about him. Who are you emailing first? Me? Kevin.",
  "credits": {
-  "voice_est": 200,
-  "heygen_hook_est": 908,
-  "new_stills_est": 458
+  "voice": 196,
+  "heygen_hook": 757,
+  "new_stills": 612
  },
  "shots": [
   {
    "type": "clip",
-   "src": "../../../vid/lib/talk/coldemail-hook-heygen.mp4",
-   "at": 0,
-   "todo": "APOLLO: HeyGen <=4 s dorm hoodie Jake"
+   "src": "../../../vid/lib/talk/coldemail-hook-heygen-tight.mp4",
+   "at": 0
   },
   {
    "type": "still",
    "img": "../../../vid/lib/jake/cringe-laptop-email.jpg",
    "at": "w:To-0.05",
    "move": "punch",
-   "punch": "w:Kevin.",
-   "todo": "NEW nano-banana"
+   "punch": "w:Kevin.#1"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
-   "at": "w:attached-0.3",
+   "img": "../../../vid/lib/jake/send-proud-dorm.jpg",
+   "at": "w:I#2-0.25",
    "move": "push"
   },
   {
@@ -48,45 +47,38 @@
    "img": "../../../vid/lib/jake/facepalm-dorm-night.jpg",
    "at": "w:And-0.05",
    "move": "punch",
-   "punch": "w:selfie.",
-   "todo": "NEW nano-banana"
+   "punch": "w:selfie."
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/buffering-stare-4am.jpg",
-   "at": "w:Hope-0.05",
-   "move": "push",
+   "img": "../../../vid/lib/jake/empty-inbox-slump.jpg",
+   "at": "w:Hope-0.3",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
+   "at": "w:it-0.1",
+   "move": "punch",
    "punch": "w:all."
   },
   {
    "type": "clip",
-   "src": "cap/ne-landing.mp4",
-   "at": "w:So-0.05",
-   "todo": "screen recording starts on this line; tap ripple <=1.2 s"
-  },
-  {
-   "type": "clip",
-   "src": "cap/ne-fill.mp4",
-   "at": "w:Fill-0.05",
-   "todo": "type school + firm, pick 'They went to my school'"
-  },
-  {
-   "type": "clip",
-   "src": "cap/ne-messages.mp4",
-   "at": "w:writes-0.3",
-   "todo": "4 messages appear"
-  },
-  {
-   "type": "clip",
-   "src": "cap/ne-detail.mp4",
-   "at": "w:Then-0.05",
-   "todo": "type in 'One specific thing about them'"
+   "src": "cap/ne-framed.mp4",
+   "at": "w:So-0.05"
   },
   {
    "type": "still",
    "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
    "at": "w:Who-0.05",
    "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/hopeful-phone-sunrise.jpg",
+   "at": "w:Me?-0.05",
+   "move": "punch",
+   "punch": "w:Kevin.#2"
   }
  ],
  "cards": [
@@ -96,58 +88,97 @@
    "to": "w:To-0.05",
    "lines": [
     "0 replies.",
-    "I wrote Dear Sir or Madam."
+    "I wrote \"Dear Sir or Madam.\""
    ],
-   "y": 360
+   "y": 1185,
+   "hide_captions": true,
+   "note": "Jake & Kevin are fictional \u00b7 AI-generated"
   },
   {
    "kind": "text",
-   "from": "w:writes-0.3",
-   "to": "w:Then-0.05",
+   "from": "w:So-0.08",
+   "to": "w:Fill-0.05",
+   "zone": "low",
+   "opaque": true,
    "lines": [
     [
-     "4",
-     170,
-     "yel"
-    ],
-    [
-     "READY-TO-EDIT MESSAGES",
-     70,
+     "Networking email generator",
+     56,
      "white"
     ]
-   ],
-   "zone": "lower",
-   "opaque": true
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:Fill-0.05",
+   "to": "w:Pick-0.05",
+   "zone": "low",
+   "opaque": true,
+   "lines": [
+    [
+     "Your school + their firm",
+     60,
+     "yel"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:Pick-0.05",
+   "to": "w:writes-0.2",
+   "zone": "low",
+   "opaque": true,
+   "lines": [
+    [
+     "How you're connected",
+     60,
+     "yel"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:writes-0.2",
+   "to": "w:Then-0.05",
+   "zone": "low",
+   "opaque": true,
+   "lines": [
+    [
+     "4 ready-to-edit messages",
+     60,
+     "yel"
+    ]
+   ]
   },
   {
    "kind": "text",
    "from": "w:Then-0.05",
    "to": "w:Who-0.05",
+   "zone": "low",
+   "opaque": true,
    "lines": [
     [
-     "ADD 1 REAL DETAIL",
-     80,
+     "Add 1 real, specific detail",
+     58,
      "yel"
     ]
-   ],
-   "zone": "lower",
-   "opaque": true
+   ]
   },
   {
    "kind": "cta",
    "from": "end-3",
    "to": "end",
    "lines": [
+    "Don't Dear-Sir-or-Madam Kevin.",
     "mnaprep.com",
-    "free to start",
-    "link in bio"
+    "free to start \u00b7 link in bio"
    ]
   }
  ],
  "sfx": [
   {
    "file": "../../../vid/lib/sfx/scratch.mp3",
-   "at": "w:Kevin..end+0.05",
+   "at": "w:Kevin.#1.end+0.05",
    "gain": 0.8
   },
   {
@@ -159,6 +190,21 @@
    "file": "../../../vid/lib/sfx/ooh.mp3",
    "at": "w:all..end+0.05",
    "gain": 0.6
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:connected..end+0.05",
+   "gain": 0.7
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:messages..end+0.05",
+   "gain": 0.7
+  },
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:Kevin.#2.end+0.05",
+   "gain": 0.75
   }
  ],
  "captions": {
@@ -173,11 +219,13 @@
    ]
   ],
   "highlight": [
-   "Madam.",
+   "Madam.\"",
    "Kevin.",
    "selfie.",
+   "all.",
    "four",
-   "detail"
+   "detail",
+   "Kevin."
   ]
  }
 }

@@ -149,7 +149,7 @@ const [url, dir, steps, T, VH, scrollTo] = [process.argv[2], process.argv[3], JS
       if (s.js) await p.evaluate(s.js);
       if (s.answer) { const a = await p.evaluate(() => (typeof cur !== 'undefined' && cur) ? cur.a : null);
         if (a !== null) s.type = String(s.answer === 'wrong' ? a + 7 : a) + '\n'; }
-      if (s.type) { for (const ch of s.type) { if (ch === '\n') await p.keyboard.press('Enter'); else await p.keyboard.type(ch); await new Promise(r => setTimeout(r, 140)); } }
+      if (s.type) { for (const ch of s.type) { if (ch === '\n') await p.keyboard.press('Enter'); else await p.keyboard.type(ch); await new Promise(r => setTimeout(r, s.delay || 140)); } }
       if (s.scroll) await p.evaluate(dy => window.scrollBy({top: dy, behavior: 'smooth'}), s.scroll);
     } })();
   while (Date.now() - t0 < T * 1000) {
@@ -186,8 +186,10 @@ def rec(url, out, steps, t, vh=326, scroll_to=''):
     print(f'{len(stamps)} frames in {t:.1f} s = {len(stamps) / t:.1f} fps captured')
 
 
-def frame(src, out, wy=None, wh=None, url=None, fps=30):
-    """Place a recording into the framed layout (same chrome as pan --framed)."""
+def frame(src, out, wy=None, wh=None, url=None, fps=30, push=1.0):
+    """Place a recording into the framed layout (same chrome as pan --framed).
+    push > 1: slow zoom-in over the clip (e.g. 1.06) so the picture never sits still between taps
+    (Dec 12 critic E1: captions moving over a frozen capture still count as static)."""
     from PIL import Image, ImageDraw, ImageFont
     WY_, WH_ = wy or WY, wh or WH
     ov = Image.new('RGBA', (1080, 1920))
@@ -207,7 +209,8 @@ def frame(src, out, wy=None, wh=None, url=None, fps=30):
     ov.save(chrome)
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src],
                                capture_output=True, text=True).stdout)
-    vf = (f"[1:v]scale={WW}:-2,crop={WW}:min(ih\\,{WH_}):0:0[w];[0:v][w]overlay={WX}:{WY_}[b];[b][2:v]overlay=0:0,"
+    zw = f"'{WW}*(1+{push - 1:.4f}*t/{dur:.3f})'" if push > 1 else str(WW)
+    vf = (f"[1:v]scale=w={zw}:h=-2:eval=frame,crop={WW}:min(ih\\,{WH_}):(iw-{WW})/2:0[w];[0:v][w]overlay={WX}:{WY_}[b];[b][2:v]overlay=0:0,"
           f"drawbox=x={WX - 6}:y={WY_ - 6}:w={WW + 12}:h={WH_ + 12}:color=white@0.9:t=6,format=yuv420p")
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i',
                     f"gradients=s=1080x1920:c0={BG}:c1=0x1b2a66:x0=0:y0=0:x1=1080:y1=1920:speed=0.02:r={fps}",
@@ -243,7 +246,7 @@ if __name__ == '__main__':
     g.add_argument('--red', action='store_true'); g.add_argument('--green', action='store_true')
     r = sp.add_parser('rec'); r.add_argument('url'); r.add_argument('out'); r.add_argument('--steps', required=True)
     r.add_argument('--t', type=float, required=True); r.add_argument('--vh', type=int, default=326); r.add_argument('--scroll-to', default='')
-    fr = sp.add_parser('frame'); fr.add_argument('src'); fr.add_argument('out'); fr.add_argument('--wy', type=int); fr.add_argument('--wh', type=int); fr.add_argument('--url')
+    fr = sp.add_parser('frame'); fr.add_argument('src'); fr.add_argument('out'); fr.add_argument('--wy', type=int); fr.add_argument('--wh', type=int); fr.add_argument('--url'); fr.add_argument('--push', type=float, default=1.0)
     a = ap.parse_args()
     if a.cmd == 'shot':
         shot(a.url, a.out, [f"() => {{ {j} }}" for j in a.js])
@@ -252,6 +255,6 @@ if __name__ == '__main__':
     elif a.cmd == 'rec':
         rec(a.url, a.out, json.load(open(a.steps)), a.t, a.vh, a.scroll_to)
     elif a.cmd == 'frame':
-        frame(a.src, a.out, a.wy, a.wh, a.url)
+        frame(a.src, a.out, a.wy, a.wh, a.url, push=a.push)
     else:
         find(a.src, 'red' if a.red else 'green')

@@ -102,13 +102,15 @@ def caption(txt, hl, age, y=1250, size=92):
 
 
 # ---------------------------------------------------------------- cards
-def card_hook(age, lines, zone='lower', note=None, **_):
+def card_hook(age, lines, zone='lower', note=None, y=None, **_):
     """Frame-1 hook (also the thumbnail): 1-2 big lines, second one yellow."""
     img = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(img)
     # 'low' (APOLLO, Dec 11): a 1-line hook sits on the table/desk line instead of over the hands (critic C1, Dec 10)
     hgt = 150 + 130 * (len(lines) - 1)
     y0 = {'lower': 1030, 'top': 230, 'low': 1330 - 130 * (len(lines) - 1)}.get(zone, 1030)
+    if y is not None:   # explicit top of the box, placed under the chin from a face check (Dec 12 critic C1)
+        y0 = int(y)
     panel(img, (50, y0, 1030, y0 + hgt), 40, (0, 0, 0, 170), shadow=False)
     for k, ln in enumerate(lines):
         f = fit(d, ln, FONT, 90 if k else 82, 840)   # 840 + 20 px left: clear of the TikTok right rail (Dec 11)

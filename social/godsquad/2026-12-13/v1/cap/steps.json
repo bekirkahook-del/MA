@@ -9,7 +9,7 @@
 },
 {
 "t": 1.5,
-"js": "window.scrollTo({top: document.querySelector('label[for=ys]').getBoundingClientRect().top + scrollY - 40, behavior: 'smooth'})"
+"js": "(()=>{const y0=scrollY,y1=document.querySelector('label[for=ys]').getBoundingClientRect().top + scrollY - 40,n=24;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
 },
 {
 "t": 2.7,
@@ -52,7 +52,7 @@
 },
 {
 "t": 6.3,
-"js": "document.activeElement.blur(); window.scrollTo({top: document.querySelector('#cn').getBoundingClientRect().top + scrollY - 150, behavior: 'smooth'})"
+"js": "document.activeElement.blur(); (()=>{const y0=scrollY,y1=document.querySelector('#cn').getBoundingClientRect().top + scrollY - 150,n=24;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
 },
 {
 "t": 6.9,
@@ -64,19 +64,19 @@
 },
 {
 "t": 7.9,
-"js": "window.scrollTo({top: document.querySelector('#out').getBoundingClientRect().top + scrollY - 10, behavior: 'smooth'})"
+"js": "(()=>{const y0=scrollY,y1=document.querySelector('#out').getBoundingClientRect().top + scrollY - 10,n=24;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
 },
 {
 "t": 9.1,
-"scroll": 300
+"js": "(()=>{const y0=scrollY,y1=scrollY+300,n=24;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
 },
 {
 "t": 10.1,
-"scroll": 300
+"js": "(()=>{const y0=scrollY,y1=scrollY+300,n=24;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
 },
 {
 "t": 10.9,
-"js": "window.scrollTo({top: document.querySelector('#sp').getBoundingClientRect().top + scrollY - 60, behavior: 'smooth'})"
+"js": "(()=>{const y0=scrollY,y1=document.querySelector('#sp').getBoundingClientRect().top + scrollY - 60,n=24;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
 },
 {
 "t": 11.5,

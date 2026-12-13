@@ -69,16 +69,15 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
+   "img": "../../../vid/lib/jake/hopeful-phone-sunrise.jpg",
    "at": "w:Who-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/hopeful-phone-sunrise.jpg",
+   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
    "at": "w:Me?-0.05",
-   "move": "punch",
-   "punch": "w:Kevin.#2"
+   "move": "push"
   }
  ],
  "cards": [

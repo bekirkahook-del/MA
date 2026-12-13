@@ -1,15 +1,15 @@
 {
  "out": "/home/user/MA/social/godsquad/2026-12-13/v1/out/v1-cold-email.mp4",
- "duration": 33.33,
- "shots": 9,
- "rendered": 3,
- "cached": 6,
+ "duration": 33.63,
+ "shots": 10,
+ "rendered": 9,
+ "cached": 1,
  "timings_s": {
-  "voice": 0.3,
-  "shots": 99.4,
-  "composite": 51.5,
-  "audio+mux": 4.0,
-  "total": 162.1
+  "voice": 0.4,
+  "shots": 384.4,
+  "composite": 49.9,
+  "audio+mux": 3.6,
+  "total": 444.7
  },
  "qa": {
   "resolution 1080x1920": {
@@ -30,11 +30,11 @@
   },
   "length 7-90 s": {
    "pass": true,
-   "value": 33.25
+   "value": 33.55
   },
   "length matches timeline": {
    "pass": true,
-   "value": "33.25 vs 33.33"
+   "value": "33.55 vs 33.63"
   },
   "loudness -14 LUFS (+/-1)": {
    "pass": true,
@@ -58,14 +58,14 @@
   },
   "file < 287 MB (TikTok)": {
    "pass": true,
-   "value": "14.9 MB"
+   "value": "15.1 MB"
   },
   "_all_pass": true
  },
  "credits": {
   "voice": 196,
   "heygen_hook": 757,
-  "new_stills": 612
+  "new_stills": 918
  },
  "captions": [
   "0 replies.",

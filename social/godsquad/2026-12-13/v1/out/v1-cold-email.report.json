@@ -2,14 +2,14 @@
  "out": "/home/user/MA/social/godsquad/2026-12-13/v1/out/v1-cold-email.mp4",
  "duration": 33.63,
  "shots": 10,
- "rendered": 9,
- "cached": 1,
+ "rendered": 1,
+ "cached": 9,
  "timings_s": {
-  "voice": 0.4,
-  "shots": 384.4,
-  "composite": 49.9,
+  "voice": 0.2,
+  "shots": 9.9,
+  "composite": 49.4,
   "audio+mux": 3.6,
-  "total": 444.7
+  "total": 70.0
  },
  "qa": {
   "resolution 1080x1920": {
@@ -58,7 +58,7 @@
   },
   "file < 287 MB (TikTok)": {
    "pass": true,
-   "value": "15.1 MB"
+   "value": "15.3 MB"
   },
   "_all_pass": true
  },

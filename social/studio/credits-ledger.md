@@ -24,4 +24,4 @@ Balance check = 242,266 limit minus account_get_usage character_count.
 | 2026-12-11 | ATHENA v2 biggest movers: Liam voice 2 takes (199 + 204; video held, critic 85) | 403 | ~91,112 |
 | 2026-12-12 | APOLLO v1 mental-math ad: Liam voice 197; still dorm-panic-facecam 229; HeyGen hook 606 + HeyGen "around... a lot?" 454; fix round: still backpack-dig-dorm (non-facing) 229 (list prices; 50% MCP discount may apply when charged) | 1,715 | ~89,181 (V1 share ~2,887) |
 | 2026-12-12 | ATHENA v2 SEC tie: Liam voice 2 takes (209 + 228; video held, critic 87) | 437 | ~88,744 |
-| 2026-12-13 | APOLLO v1 cold-email ad: Liam voice 196; HeyGen hook 4.2 s 757 (50% MCP price); 4 new nano-banana stills (cringe-laptop-email, facepalm-dorm-night, send-proud-dorm, empty-inbox-slump) 4 x 153 = 611 (50% MCP price) | 1,564 | ~87,180 (V1 share 2,960) |
+| 2026-12-13 | APOLLO v1 cold-email ad: Liam voice 196; HeyGen hook 4.2 s 757 (50% MCP price); 6 new nano-banana stills (cringe-laptop-email, facepalm-dorm-night, send-proud-dorm, empty-inbox-slump; fix round: ghosted-stare-dorm, smug-typing-again) 6 x 153 = 916 (50% MCP price) | 1,869 | ~87,180 (V1 share 2,960) |

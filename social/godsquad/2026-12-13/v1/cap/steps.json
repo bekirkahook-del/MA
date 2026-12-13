@@ -1,28 +1,37 @@
 [
 {
 "t": 0.0,
-"js": "const c=document.querySelector('#cn'); c.value='none'; c.dispatchEvent(new Event('input'));"
+"js": "['#ys','#tf'].forEach(i=>{const e=document.querySelector(i);e.value='';e.dispatchEvent(new Event('input'))}); const c=document.querySelector('#cn'); c.value='none'; c.dispatchEvent(new Event('input'));"
 },
 {
-"t": 0.7,
-"tap": "h1"
+"t": 0.5,
+"tap": "#yn"
 },
 {
-"t": 1.5,
-"js": "(()=>{const y0=scrollY,y1=document.querySelector('label[for=ys]').getBoundingClientRect().top + scrollY - 40,n=24;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
+"t": 0.55,
+"js": "const e=document.querySelector('#yn'); e.value=''; e.focus(); e.dispatchEvent(new Event('input'));"
 },
 {
-"t": 2.7,
+"t": 0.6,
+"type": "Jake",
+"delay": 110
+},
+{
+"t": 1.7,
 "tap": "#tn"
 },
 {
-"t": 2.75,
+"t": 1.75,
 "js": "const e=document.querySelector('#tn'); e.value=''; e.focus(); e.dispatchEvent(new Event('input'));"
 },
 {
-"t": 2.8,
+"t": 1.8,
 "type": "Kevin",
 "delay": 110
+},
+{
+"t": 3.0,
+"js": "document.activeElement.blur();"
 },
 {
 "t": 4.15,
@@ -52,7 +61,7 @@
 },
 {
 "t": 6.3,
-"js": "document.activeElement.blur(); (()=>{const y0=scrollY,y1=document.querySelector('#cn').getBoundingClientRect().top + scrollY - 150,n=24;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
+"js": "document.activeElement.blur();(()=>{const y0=scrollY,y1=document.querySelector('#cn').getBoundingClientRect().top + scrollY - 200,n=24;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
 },
 {
 "t": 6.9,
@@ -68,11 +77,11 @@
 },
 {
 "t": 9.1,
-"js": "(()=>{const y0=scrollY,y1=scrollY+300,n=24;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
+"js": "(()=>{const y0=scrollY,y1=scrollY+330,n=24;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
 },
 {
 "t": 10.1,
-"js": "(()=>{const y0=scrollY,y1=scrollY+300,n=24;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
+"js": "(()=>{const y0=scrollY,y1=scrollY+330,n=24;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
 },
 {
 "t": 10.9,
@@ -84,7 +93,7 @@
 },
 {
 "t": 11.55,
-"js": "const e=document.querySelector('#sp'); e.focus();"
+"js": "document.querySelector('#sp').focus();"
 },
 {
 "t": 11.6,

@@ -102,7 +102,7 @@ def caption(txt, hl, age, y=1250, size=92):
 
 
 # ---------------------------------------------------------------- cards
-def card_hook(age, lines, zone='lower', note=None, y=None, **_):
+def card_hook(age, lines, zone='lower', note=None, y=None, sizes=None, **_):
     """Frame-1 hook (also the thumbnail): 1-2 big lines, second one yellow."""
     img = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(img)
@@ -111,7 +111,18 @@ def card_hook(age, lines, zone='lower', note=None, y=None, **_):
     y0 = {'lower': 1030, 'top': 230, 'low': 1330 - 130 * (len(lines) - 1)}.get(zone, 1030)
     if y is not None:   # explicit top of the box, placed under the chin from a face check (Dec 12 critic C1)
         y0 = int(y)
-    panel(img, (50, y0, 1030, y0 + hgt), 40, (0, 0, 0, 170), shadow=False)
+    if not sizes:
+        panel(img, (50, y0, 1030, y0 + hgt), 40, (0, 0, 0, 170), shadow=False)
+    if sizes:   # hero-size hook (Dec 13 critic: the number in the hook must be >= 140 px tall)
+        hgt = sum(int(z * 1.2) for z in sizes) + 50
+        panel(img, (50, y0, 1030, y0 + hgt), 40, (0, 0, 0, 170), shadow=False)
+        yy = y0 + 25
+        for k, (ln, z) in enumerate(zip(lines, sizes)):
+            yy += int(z * 0.6)
+            d.text((W / 2 - 20, yy), ln, font=fit(d, ln, FONT, z, 840), fill=YEL if k else WHITE, anchor='mm',
+                   stroke_width=7, stroke_fill=(0, 0, 0, 255))
+            yy += int(z * 0.6)
+        lines = []
     for k, ln in enumerate(lines):
         f = fit(d, ln, FONT, 90 if k else 82, 840)   # 840 + 20 px left: clear of the TikTok right rail (Dec 11)
         d.text((W / 2 - 20, y0 + 80 + 130 * k), ln, font=f, fill=YEL if k else WHITE, anchor='mm',
@@ -231,8 +242,8 @@ def card_text(age, lines, color=NAVY_PANEL, outline=WHITE, zone='lower', opaque=
     d = ImageDraw.Draw(img)
     hgt = sum(int(sz * 1.3) for _, sz, _ in lines) + 80
     # 'low' (APOLLO, Dec 11): under a framed site capture (window ends ~1175), captions move to the top zone
-    y0 = {'lower': 1040, 'center': 560, 'top': 240, 'low': 1195}[zone]
-    x0, x1 = (110, 950) if zone == 'low' else (80, 1000)   # 'low' chips clear the TikTok right rail (Dec 12 critic)
+    y0 = {'lower': 1040, 'center': 560, 'top': 240, 'low': 1195, 'under': 1385}[zone]
+    x0, x1 = (110, 950) if zone in ('low', 'under') else (80, 1000)   # 'low' chips clear the TikTok right rail (Dec 12 critic)
     panel(img, (x0, y0, x1, y0 + hgt), 40, rgb(color) + (255 if opaque else 232,), outline=rgb(outline) + (255,),
           width=6)
     y = y0 + 40

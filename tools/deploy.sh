@@ -18,6 +18,9 @@ trap 'git worktree remove --force "$W" 2>/dev/null || true' EXIT
 STAMP="$TODAY $(TZ=$TZE date +%T)"
 ( cd "$W"
   git merge -q --no-ff --no-edit origin/staging -m "Deploy: $Q queued change(s)"
+  # Dec 13, 2026: a bot commit on staging once deleted 4,249 files (4994f75b). Never ship a mass delete.
+  DEL=$(git diff --diff-filter=D --name-only origin/main HEAD | wc -l)
+  [ "$DEL" -gt 100 ] && { echo "Refusing deploy: it would delete $DEL files from the live site. Check staging."; exit 1; }
   mkdir -p "$(dirname "$LOG")"; echo "$STAMP" >> "$LOG"
   git add "$LOG"; git commit -q --amend --no-edit   # log line rides inside the deploy merge
   git push -q origin HEAD:main

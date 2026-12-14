@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T16:55:00Z",
+ "updated": "2026-12-14T16:51:00Z",
  "TICKER_DATE": "Nov 20",
  "TICKER": [
   [
@@ -118,8 +118,8 @@
    "Oracle earnings",
    "Oracle reports after the close; investors watch cloud revenue growth and data-center financing.",
    [
-    "Investors seek balm in tech earnings (Dec 11)",
-    "https://wabx.net/2026/12/11/investors-seek-balm-in-tech-earnings-after-rocky-week/"
+    "Newsquawk weekly US earnings, Dec 14-18",
+    "https://www.newsquawk.com/headlines/newsquawk-weekly-us-earnings-estimates-14-18th-december-2026-earnings-highlights-for-the-week-include-orcl-mu-nke"
    ]
   ],
   [
@@ -142,11 +142,20 @@
   ],
   [
    "Thu Dec 17",
-   "Micron earnings + Lutnick testimony",
-   "Micron reports; Commerce Secretary Howard Lutnick testifies to the Senate Banking Committee on export controls.",
+   "Micron + Nike earnings; ECB, BoE decisions",
+   "Micron and Nike report after the close; ECB, Bank of England, Norges Bank and Banxico announce rate decisions; US jobless claims.",
    [
-    "Investors seek balm in tech earnings (Dec 11)",
-    "https://wabx.net/2026/12/11/investors-seek-balm-in-tech-earnings-after-rocky-week/"
+    "Newsquawk weekly economic releases, Dec 14-18",
+    "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-13---18th-december-2026"
+   ]
+  ],
+  [
+   "Fri Dec 18",
+   "BoJ decision + quad witching",
+   "Bank of Japan policy announcement; quarterly options and futures expiry.",
+   [
+    "Newsquawk weekly economic releases, Dec 14-18",
+    "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-13---18th-december-2026"
    ]
   ]
  ],
@@ -185,14 +194,6 @@
   ],
   [
    "2026-12-16",
-   "NKE",
-   "Nike",
-   "AMC",
-   "$0.38",
-   ""
-  ],
-  [
-   "2026-12-16",
    "FDX",
    "FedEx",
    "",
@@ -213,6 +214,14 @@
    "Jabil",
    "BMO",
    "$4.09",
+   ""
+  ],
+  [
+   "2026-12-17",
+   "NKE",
+   "Nike",
+   "AMC",
+   "$0.38",
    ""
   ],
   [
@@ -306,8 +315,26 @@
    "https://www.atlas-stocks.com/calendar/earnings/next-week"
   ]
  ],
- "NEWS_DATE": "Dec 13, 2026",
+ "NEWS_DATE": "Dec 14, 2026",
  "NEWS": [
+  {
+   "k": "Markets",
+   "d": "Dec 14",
+   "h": "Week ahead: Oracle tonight, PPI Tuesday, retail sales Wednesday, ECB and BoE decisions Thursday",
+   "w": "Oracle reports after the close Dec 14. Tuesday brings US PPI for November; Wednesday brings US retail sales, flash PMIs and the Riksbank decision. Thursday has Micron and Nike earnings plus ECB, Bank of England, Norges Bank and Banxico decisions; Friday has the Bank of Japan decision and quad witching.",
+   "m": "Oracle is the first big test of whether tech earnings can steady a market that lost 3.2% in the S&P 500 last week.",
+   "a": "Interview point: explain how a rate hike abroad or at home changes a DCF discount rate and why that hits long-duration tech first.",
+   "s": [
+    [
+     "Newsquawk weekly economic releases, Dec 14-18",
+     "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-13---18th-december-2026"
+    ],
+    [
+     "Newsquawk weekly US earnings estimates, Dec 14-18",
+     "https://www.newsquawk.com/headlines/newsquawk-weekly-us-earnings-estimates-14-18th-december-2026-earnings-highlights-for-the-week-include-orcl-mu-nke"
+    ]
+   ]
+  },
   {
    "k": "Markets",
    "d": "Dec 11",
@@ -501,15 +528,15 @@
    "EV/EBITDA is the standard multiple for valuing a whole business in M&A."
   ],
   [
-   "Verizon cited about 9.5x Fidium's 2027 EBITDA after synergies. What are synergies?",
+   "The Fed hiked 25 bp to 4.00%-4.25% on Dec 9. What does a higher policy rate do to a DCF?",
    [
-    "Cost savings and extra revenue from combining",
-    "The purchase price",
-    "A breakup fee",
-    "Interest on debt"
+    "Raises the discount rate and lowers present value",
+    "Raises terminal cash flows",
+    "Has no effect",
+    "Lowers WACC"
    ],
    0,
-   "Synergies are the savings and added revenue a buyer expects from combining the businesses."
+   "A higher risk-free rate lifts the discount rate, so the present value of future cash flows falls, hitting long-duration growth stocks hardest."
   ]
  ],
  "DEALS_DATE": "Dec 12, 2026",

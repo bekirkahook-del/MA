@@ -69,3 +69,12 @@ Note 2026-12-11: 0 gs- posts (V1 83, V2 85, held). weekend-migration TikTok held
 | 2026-12-12 | holiday-return (Jake doc ep3) | FB reel | 12-11 23:04 | 26 | 0 | - | - | - | - | 2 |
 
 Note 2026-12-12: 0 gs- posts (V1 90, V2 87, held). holiday-return TikTok held as draft by ARGUS.
+| 2026-12-13 | interview-out-loud | TikTok | 12-12 00:15 | 160 | 3 | 0 | - | 0 | - | - |
+| 2026-12-13 | resume-walkthrough | TikTok | 12-12 18:03 | 314 | 6 | 0 | - | 0 | - | - |
+| 2026-12-13 | three-statements (v2) | TikTok | 12-12 21:02 | 181 | 2 | 0 | - | 0 | - | - |
+| 2026-12-13 | the-number (Jake doc ep4, KUBRICK) | TikTok | 12-12 23:02 | 72 | 2 | 0 | - | 0 | - | - |
+| 2026-12-13 | the-number (Jake doc ep4) | IG reel | 12-12 23:05 | 27 | 3 | 0 | 3 | 1 | - | 5.5 |
+| 2026-12-13 | the-number (Jake doc ep4) | FB reel | 12-12 23:04 | 98 | 0 | - | - | - | - | 3 |
+| 2026-12-13 | the-number (Jake doc ep4) | FB reel | 12-12 23:05 | 124 | 0 | - | - | - | - | 3 |
+
+Note 2026-12-13: 0 gs- posts (V1 82, V2 87, held). the-number was meant to be held by ARGUS (92) but published: hold blocked by a permission prompt.

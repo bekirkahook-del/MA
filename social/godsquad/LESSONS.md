@@ -1,5 +1,9 @@
 # God Squad lessons (newest first; HERMES writes, ZEUS reads)
 
+- 2026-12-13 HERMES: ElevenLabs left 85,357 (242,266 - 156,909), reset Dec 30 (16.7 days) -> allowance (85,357 - 15,000)/16.7 = ~4,216/day (V1 ~2,951, V2 ~1,265).
+  - Make more of X: not enough gs- data yet (0 posted). Context: TikTok one-fix interview tips keep winning: cold-email-fix 396, ebitda-explain 386, resume-walkthrough 314 vs doc ep4 72.
+  - Stop Y: not enough gs- data yet. Context: 8 of 8 squad videos held (81-90 vs bar 100), ~9,400 credits, 0 views.
+  - Try Z: not enough gs- data yet. Context: doc series IG falling each episode (ep1 1,878 -> ep2 1,393 -> ep3 214 -> ep4 27 at ~28 h); the series needs a new hook, not more parts.
 - 2026-12-12 HERMES: ElevenLabs left 88,744 (242,266 - 153,522), reset Dec 30 (17.7 days) -> allowance (88,744 - 15,000)/17.7 = ~4,169/day (V1 ~2,918, V2 ~1,251).
   - Make more of X: not enough gs- data yet (0 posted). Context: TikTok one-concept fix videos rising (ebitda-explain 369, cold-email-fix 352 in ~24-30 h; best TikTok week so far).
   - Stop Y: not enough gs- data yet. Context: 6 of 6 squad videos held (81-90 vs bar 100), ~7,080 credits, 0 views.

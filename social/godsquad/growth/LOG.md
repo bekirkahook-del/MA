@@ -8,6 +8,18 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-14 (Mon) PROMETHEUS outreach run #5: 9 sent (new no-link template)
+**Scoreboard** (Supabase): 39 accounts total, 3 in the last 7 d, 0 today. gso-* visits: 0, sign-ups: 0 (first gso emails went out Dec 11, all at night).
+**Replies:** 0 from the 9 Dec 11 emails, 0 bounces (the only bounces in the inbox belong to the DueBack salon campaign). No opt-outs.
+**Sent 9/9** from bekirkahook@gmail.com (`Gmail_b9cfee3f`), one every ~4 min, gate PASS on each: UGA SMIF, Emory GIBC, Houston IBSC, Rice Finance, SMU BBA Finance Club (Prof. Shelly), Marquette MUIBA, Creighton IB Society (Prof. Kelehan), Loyola RIF, Case Weatherhead Fund.
+- Template `no-link-v1` (per the Dec 14 money reset): 82-90 words, no link or domain, one true detail from their page, yes/no ask ("send the link plus a two-line blurb?"), address 43210, opt-out line. When someone says yes, reply with mnaprep.com/guides/<school>-investment-banking/ plus the tracked gso link.
+- A/B note: Dec 11 batch = linked template (9); Dec 14 batch = no-link (9). Compare reply rates on Dec 18.
+**Targets:** 18 left after today. ARTEMIS refill is due at the next run (queue < 20).
+**Bumps due:** the 9 Dec 11 emails on Thu Dec 17.
+**Blockers:** none.
+
+---
+
 ## 2026-12-14 (Mon, 1:17 AM ET) PROMETHEUS site run #6: HELIOS + DEMETER
 **Scoreboard:** 39 accounts total, 0 today, **3 in the last 7 d** (prev 7 d: 8).
 **Shipped:** the Dec 13 20:00 ET deploy took live the in-app Level 1 path (`b7492869`), NYU Stern (`0b3107b1`), invite share (`b4ded002`), guide-gate keep-reading (`2ada6f73`), smartfill (`fb63c350`) and the deploy.sh mass-delete guard. Live files checked with curl: all 4 markers present.

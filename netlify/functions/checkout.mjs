@@ -10,6 +10,25 @@ const PLANS = {
   season:   { name: "M&A Pro Season Pass (4 months)", amount: 2900 }, // one-time
 };
 
+// New-member deal (Bekir, Dec 14, 2026): $4.49 first month (then $9.99) or $44.90 first year (then $69.99).
+// Sent by newuser-offer-mail.mjs. Only for accounts under OFFER_DAYS old that never paid. Coupons are created on first use.
+const OFFER_DAYS = 30;
+const OFFER = {
+  monthly: { id: "MNA_NEW_M449", amount_off: 999 - 449, name: "New member: $4.49 first month" },
+  yearly:  { id: "MNA_NEW_Y4490", amount_off: 6999 - 4490, name: "New member: $44.90 first year" },
+};
+export function offerOk(user, bill, now = Date.now()) {
+  const age = (now - Date.parse((user && user.created_at) || 0)) / 864e5;
+  if (!(age >= 0 && age < OFFER_DAYS)) return false;
+  return !(bill && (bill.sub || bill.paid || bill.customer || bill.offerUsed));
+}
+async function ensureCoupon(c) {
+  try { await stripe("GET", `coupons/${c.id}`); return c.id; } catch (e) {}
+  try { await stripe("POST", "coupons", { id: c.id, amount_off: c.amount_off, currency: "usd", duration: "once", name: c.name }); }
+  catch (e) { if (!/already exists/i.test(String(e))) throw e; }
+  return c.id;
+}
+
 export default async (req) => {
   if (req.method !== "POST") return json(405, { error: "POST only" });
   if (!(process.env.STRIPE_SECRET_KEY || process.env.STripeSecretKey) || !(process.env.SUPABASE_SERVICE_ROLE_KEY_good || process.env.SUPABASE_SERVICE_ROLE_KEY)) return json(503, { error: "Payments aren't set up yet", code: "no_key" });
@@ -40,6 +59,11 @@ export default async (req) => {
   if (!P) return json(400, { error: "Unknown plan" });
 
   const bill = await getBilling(user.id);
+  let coupon = null;
+  if (reqBody.offer === "new" && OFFER[plan]) {
+    if (!offerOk(user, bill)) return json(409, { error: "This deal is only for new members who haven't had a paid plan. Regular prices still apply.", code: "offer_ineligible" });
+    try { coupon = await ensureCoupon(OFFER[plan]); } catch (e) { console.error("checkout coupon", String(e)); return json(502, { error: "Couldn't load the deal. Try again in a minute." }); }
+  }
   const price_data = { currency: "usd", unit_amount: P.amount, product_data: { name: P.name } };
   if (P.interval) price_data.recurring = { interval: P.interval };
   const params = {
@@ -48,12 +72,14 @@ export default async (req) => {
     client_reference_id: user.id,
     success_url: `${SITE}/?checkout=success`,
     cancel_url: `${SITE}/?checkout=cancel`,
-    allow_promotion_codes: "true",
+    ...(coupon ? { discounts: { 0: { coupon } } } : { allow_promotion_codes: "true" }),
     billing_address_collection: "auto",
-    custom_text: { submit: { message: P.interval
+    custom_text: { submit: { message: coupon
+      ? `New-member price for your first ${P.interval}, then it renews at $${(P.amount / 100).toFixed(2)} every ${P.interval} until you cancel. Cancel anytime in Settings. By subscribing you agree to the Terms (${SITE}/terms/) and Refund Policy (${SITE}/refund/).`
+      : P.interval
       ? `Renews automatically every ${P.interval} at the same price until you cancel. Cancel anytime in Settings. By subscribing you agree to the Terms (${SITE}/terms/) and Refund Policy (${SITE}/refund/).`
       : `One-time payment, no renewal. By paying you agree to the Terms (${SITE}/terms/) and Refund Policy (${SITE}/refund/).` } },
-    metadata: { uid: user.id, plan, ...(clubMeta || {}) },
+    metadata: { uid: user.id, plan, ...(clubMeta || {}), ...(coupon ? { offer: coupon } : {}) },
   };
   if (bill && bill.customer) params.customer = bill.customer;
   else { params.customer_email = user.email; if (!P.interval) params.customer_creation = "always"; }

@@ -110,7 +110,7 @@
   {
    "kind": "text",
    "from": "w:Change-0.05",
-   "to": "w:The-0.05",
+   "to": "w:breakdown-0.25",
    "zone": "under",
    "opaque": true,
    "lines": [
@@ -123,7 +123,7 @@
   },
   {
    "kind": "text",
-   "from": "w:The-0.05",
+   "from": "w:breakdown-0.25",
    "to": "w:EBITDA-0.05",
    "zone": "under",
    "opaque": true,

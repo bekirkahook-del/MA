@@ -343,7 +343,11 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
     cards = []
     for c in spec.get('cards', []):
         c = dict(c)
-        s_, e_ = clock(c.pop('from')), clock(c.pop('to'))
+        f_, t_ = c.pop('from'), c.pop('to')
+        s_, e_ = clock(f_), clock(t_)
+        if e_ <= s_:   # Dec 14: 'w:The' hit the first "the" (0.4 s); a card ending before it starts is always a wrong anchor
+            raise ValueError(f'card {c.get("lines")!r}: to {t_!r}={e_:.2f}s is not after from {f_!r}={s_:.2f}s '
+                             f'(an anchor word occurs earlier too: add #n)')
         kind = c.pop('kind')
         c.setdefault('zone', gfx.ZONE_DEFAULT[kind])
         cards.append((s_, e_, kind, c))

@@ -1,0 +1,98 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-14/v1/out/v1-lbo-drivers.mp4",
+ "duration": 33.95,
+ "shots": 8,
+ "rendered": 8,
+ "cached": 0,
+ "timings_s": {
+  "voice": 0.3,
+  "shots": 343.5,
+  "composite": 56.0,
+  "audio+mux": 4.1,
+  "total": 410.9
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 33.9
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "33.90 vs 33.95"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.2
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -3.6
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "12.9 MB"
+  },
+  "_all_pass": true
+ },
+ "credits": {
+  "voice": 198,
+  "heygen_hook": 454,
+  "new_still": 153
+ },
+ "captions": [
+  "Where did the LBO",
+  "returns come from?",
+  "I said,",
+  "\"vibes.\"",
+  "He nodded like",
+  "a doctor reading",
+  "bad X-rays.",
+  "So now I practice",
+  "on the LBO calculator",
+  "on M&A Prep.",
+  "Change any input,",
+  "and the returns",
+  "update live.",
+  "The breakdown shows",
+  "where the gain",
+  "came from:",
+  "EBITDA growth,",
+  "multiple expansion,",
+  "and paying down",
+  "debt.",
+  "3 drivers.",
+  "Not vibes.",
+  "Which one matters",
+  "most in your deal?",
+  "Comment PREP",
+  "for the course."
+ ]
+}

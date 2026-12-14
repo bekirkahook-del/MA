@@ -5,6 +5,13 @@ Bekir, Dec 9, 2026: "a god squad that makes our website better at all times and 
 Roster: PROMETHEUS `gs-prometheus` (commander), HELIOS `gs-helios` (site doctor), NIKE `gs-nike` (viral loops), DEMETER `gs-demeter` (search + AI citation), ARTEMIS `gs-artemis` (lead hunter), PEITHO `gs-peitho` (cold outreach).
 Other divisions: video (`../README.md`), store (`../store/LAW.md`). Their Never lists bind this division too, except email: **PEITHO is the only God Squad bot that sends email**, and only under this law.
 
+## Dec 14, 2026 money reset (Bekir: "make money, reevaluate everything"). Read first.
+Numbers on Dec 14: 29 club/school emails sent all-time, 0 replies. 39 accounts total, 4 new in 7 days. 2 paying monthly Pro members. ~1,490 visits in 14 days, so roughly 0.3% of visits become accounts.
+Changes from today:
+1. **Money comes from users already here.** HELIOS's #1 target is the sign-up wall + the Pro upgrade path (visits -> account -> Pro), not new pages.
+2. **PEITHO first emails: no links, under 90 words, one yes/no question** ("Want a free club code for your members?"). The link goes in the reply. 0/29 with links means change the email, not the volume. [Likely]
+3. Recruiting peaks Jan-Mar: every Pro prompt says what Pro unlocks for this cycle, with real feature names only.
+
 ## The honest numbers (Dec 9, 2026, Supabase; every later number comes from a tool, never invented)
 - 36 accounts since Nov 3 (~1 a day). 6 new in the last 7 days, 5 the week before.
 - 14 days: ~760 visits. Phone in-app browsers (IG/FB) are ~40% of visits. IG 219 visits -> 5 sign-ups; FB 77 -> 0.

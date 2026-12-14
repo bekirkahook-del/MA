@@ -286,5 +286,18 @@
   "threadId": "1a26891f80bb93bc",
   "from": "bekirkahook@gmail.com",
   "note": "sent outside window on Bekir's direct 'send them out' (Fri 11:45 PM ET)"
+ },
+ {
+  "date": "2026-12-14",
+  "at": "2026-12-14T17:04:52.573767+00:00",
+  "to": "smif.uga@gmail.com",
+  "org": "UGA Student Managed Investment Fund (SMIF)",
+  "school": "Georgia (Terry)",
+  "kind": "fund",
+  "type": "first",
+  "utm": "gso-uga-student-managed-investment-fund-smif",
+  "threadId": "1a27583a0c4678e2",
+  "from": "bekirkahook@gmail.com",
+  "template": "no-link-v1"
  }
 ]

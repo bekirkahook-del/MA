@@ -1,6 +1,7 @@
 # Daily TikTok run (@bluechipfinancial, via Metricool brand 7259200)
 
 ## JAKE SERIES = 1 EPISODE A DAY (Bekir, 2026-12-11: "1 of these vids a day keep the series going and make a storyline out of it"; BEATS THE VIDEO MIX BELOW)
+- **OPEN ON JAKE + COMMENT "PREP" (Bekir, Dec 14, 2026).** "people like to see the video start with a view of jake": frame 1 of every video is Jake's face, big and clear (vstudio shot `zoom: [1.8, 1.0, <face_y>, 1.3]` on the first talk/still shot, or a Jake close-up first shot); never open on scenery. "prompt people to interact, like comment prep for the course details": the end card says `Comment "PREP" for the course` + mnaprep.com, the caption has "Comment PREP for the IB interview course details (free to start).", and IG/FB firstCommentText answers it ("Commented PREP? Here are the course details: mnaprep.com/?utm_... (free to start)"). TikTok has no first comment via Metricool, so its caption carries the link. No emoji on video cards (the font draws them as boxes).
 - One nature-doc Jake episode every day, 6:00 PM ET, TikTok + IG Reel + FB Reel. It is one of the 2 daily videos; the other slot stays as the mix below says.
 - Episodes follow ONE storyline: `social/series/BIBLE.md` (season arc, running gags, status). Read it before writing an episode; update its status column after posting.
 - Each episode ends on a hook into the next (end card "Next episode: ..."), post text starts "Part N".

@@ -326,7 +326,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
             job['punch_rel'] = clock(s['punch']) - job['t0']
         files = [s.get('img'), s.get('src')] + ([os.path.join(s['set'], f) for f in sorted(os.listdir(s['set']))]
                                                if s.get('type') == 'puppet' else [])
-        key = _hash({k_: v for k_, v in job.items() if k_ not in ('id', 'vo')},
+        key = _hash({k_: v for k_, v in job.items() if k_ not in ('id', 'vo', 'zoom', 'cam_push', 'enter')},  # composite-only keys stay out of the cache key
                     files + ([vo] if s['type'] in ('puppet', 'talk') else []))
         job['out'] = os.path.join(cache, 'shots', f"{k:02d}-{s['type']}-{key}.mp4")
         plan.append(job)
@@ -423,6 +423,19 @@ def composite(plan, caps, cards, spec, out, total):
                 w2, h2 = int(W * sc), int(H * sc)
                 fr = fr.resize((w2, h2), Image.BILINEAR).crop(((w2 - W) // 2, (h2 - H) // 2,
                                                                 (w2 - W) // 2 + W, (h2 - H) // 2 + H))
+            # face open (Dec 14, Bekir: "people like to see the video start with a view of jake"): shot starts
+            # punched in on the face and eases out. zoom = [start_scale, end_scale, face_y_frac, seconds]
+            zm = j.get('zoom')
+            if zm:
+                z0, z1, fy, zs = zm
+                e = min(1.0, k / max(1, zs * FPS)); e = e * e * (3 - 2 * e)
+                sc = z0 + (z1 - z0) * e
+                if sc > 1.001:
+                    w2, h2 = int(W * sc), int(H * sc)
+                    big = fr.resize((w2, h2), Image.BICUBIC)
+                    cy = int(fy * h2 - fy * H)
+                    cx = (w2 - W) // 2
+                    fr = big.crop((cx, max(0, min(h2 - H, cy)), cx + W, max(0, min(h2 - H, cy)) + H))
             # living camera on talking shots: slow push + tiny breathing drift (a locked-off frame reads as fake)
             push = j.get('cam_push', 0.03 if j['type'] == 'talk' else 0)
             if push:

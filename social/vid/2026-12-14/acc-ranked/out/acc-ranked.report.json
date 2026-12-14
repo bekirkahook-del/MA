@@ -7,9 +7,9 @@
  "timings_s": {
   "voice": 0.2,
   "shots": 0.0,
-  "composite": 40.9,
-  "audio+mux": 2.3,
-  "total": 48.1
+  "composite": 42.9,
+  "audio+mux": 2.4,
+  "total": 50.2
  },
  "qa": {
   "resolution 1080x1920": {
@@ -58,7 +58,7 @@
   },
   "file < 287 MB (TikTok)": {
    "pass": true,
-   "value": "13.6 MB"
+   "value": "14.2 MB"
   },
   "_all_pass": true
  },

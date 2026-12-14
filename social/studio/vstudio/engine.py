@@ -90,7 +90,8 @@ def chunk_captions(words, cfg, total):
         cur.append(w)
         text = ' '.join(x[0] for x in cur)
         is_abbr = w[0].endswith('.') and (_norm(w[0]) in abbrev or w[0].count('.') > 1)
-        end_punct = (w[0][-1] in '.?!,:' and not is_abbr) or w[0].endswith('...')
+        bare = w[0].rstrip('"\'”’)]')   # 'Madam."' ends a sentence too (Dec 13 critic C4: orphan "To")
+        end_punct = (bool(bare) and bare[-1] in '.?!,:' and not is_abbr) or bare.endswith('...')
         nxt = ws[k + 1] if k + 1 < len(ws) else None
         gap = (nxt[1] - w[2]) if nxt else 9
         full = len(cur) >= 4 or len(text) > maxc or (len(cur) >= 3 and len(text) >= 14)
@@ -514,7 +515,12 @@ def mix_audio(spec, vo, D, cut_times, clock, out):
         filt += [f"[1:a]atrim=0:{D:.3f},volume={m.get('gain', 0.3)},afade=t=in:d=0.3,"
                  f"afade=t=out:st={max(0, D - 0.6):.3f}:d=0.6[mus]",
                  # duck ratio per spec (APOLLO, Dec 11 critic: ratio 6 left the gaps at about -49 dB, no audible bed)
-                 f"[mus][sc]sidechaincompress=threshold=0.03:ratio={m.get('duck_ratio', 6)}:attack=15:release=350[duck]"]
+                 f"[mus]asplit=2[mus1][mus2]",
+                 f"[mus1][sc]sidechaincompress=threshold=0.03:ratio={m.get('duck_ratio', 6)}:attack=15:release=350[duck0]",
+                 # floor: an unducked copy ~14 dB under the bed, so gaps between lines never fall silent
+                 # (Dec 13 critic: -41 to -51 dB holes; the duck never released in sub-second gaps)
+                 f"[mus2]volume={m.get('floor', 0.2)}[flo]",
+                 "[duck0][flo]amix=inputs=2:normalize=0[duck]"]
         labels.append('[duck]')
         n = 2
     else:

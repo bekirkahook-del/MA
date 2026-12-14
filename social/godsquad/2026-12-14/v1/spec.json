@@ -1,47 +1,42 @@
 {
  "title": "Jake got asked where LBO returns come from and said vibes",
  "out": "out/v1-lbo-drivers.mp4",
+ "script": "Where did the LBO returns come from? I said, \"vibes.\" He nodded like a doctor reading bad X-rays. So now I practice on the LBO calculator on M and A Prep. Change any input, and the returns update live. The breakdown shows where the gain came from: EBITDA growth, multiple expansion, and paying down debt. Three drivers. Not vibes. Which one matters most in your deal? Comment PREP for the course.",
  "voice": {
   "file": "vo.mp3",
   "words": "words.json",
   "tighten": {
-   "max_gap": 0.3,
+   "max_gap": 3.0,
    "keep": 0.18
   }
  },
- "tail": 0.6,
+ "tail": 3.3,
  "music": {
   "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
-  "gain": 0.24
+  "gain": 0.38,
+  "duck_ratio": 3,
+  "skip": 2.5,
+  "floor": 0.22
  },
  "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
- "whoosh_gain": 0.4,
- "script": "Where did the LBO returns come from? I said, \"vibes.\" He nodded like a doctor reading bad X-rays. So now I practice on the LBO calculator on M and A Prep. Change any input, and the returns update live. The breakdown shows where the gain came from: EBITDA growth, multiple expansion, and paying down debt. Three drivers. Not vibes. Which one matters most in your deal? Comment PREP for the course.",
+ "whoosh_gain": 0.8,
  "credits": {
-  "voice_est": 200,
-  "heygen_hook_est": 908,
-  "new_stills_est": 229
+  "voice": 198,
+  "heygen_hook": 454,
+  "new_still": 153
  },
  "shots": [
   {
    "type": "clip",
-   "src": "../../../vid/lib/talk/lbo-hook-heygen.mp4",
-   "at": 0,
-   "zoom": [
-    1.8,
-    1.0,
-    0.35,
-    1.3
-   ],
-   "todo": "APOLLO: HeyGen <=4 s from lib/jake/dorm-panic-facecam.jpg; face_y measured"
+   "src": "../../../vid/lib/talk/lbo-hook-heygen-tight.mp4",
+   "at": 0
   },
   {
    "type": "still",
    "img": "../../../vid/lib/jake/lbo-vibes-shrug.jpg",
    "at": "w:I-0.05",
    "move": "punch",
-   "punch": "w:vibes.",
-   "todo": "NEW nano-banana"
+   "punch": "w:\"vibes.\""
   },
   {
    "type": "still",
@@ -52,21 +47,8 @@
   },
   {
    "type": "clip",
-   "src": "cap/lbo-landing.mp4",
-   "at": "w:So-0.05",
-   "todo": "recording starts on this line"
-  },
-  {
-   "type": "clip",
-   "src": "cap/lbo-change.mp4",
-   "at": "w:Change-0.05",
-   "todo": "exit multiple 10x -> 12x, returns update live"
-  },
-  {
-   "type": "clip",
-   "src": "cap/lbo-breakdown.mp4",
-   "at": "w:breakdown-0.3",
-   "todo": "breakdown section push-in"
+   "src": "cap/lbo-framed.mp4",
+   "at": "w:So-0.05"
   },
   {
    "type": "still",
@@ -80,6 +62,18 @@
    "img": "../../../vid/lib/jake/send-proud-dorm-lit.jpg",
    "at": "w:Which-0.05",
    "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/hopeful-phone-sunrise.jpg",
+   "at": "w:Comment-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/smug-typing-again-blur.jpg",
+   "at": "end-3.2",
+   "move": "push"
   }
  ],
  "cards": [
@@ -88,55 +82,130 @@
    "from": 0,
    "to": "w:I-0.05",
    "lines": [
-    "PE asked 3 LBO drivers.",
-    "I said 0."
+    "Where do LBO",
+    "returns come from?"
    ],
-   "y": 360
+   "sizes": [
+    112,
+    112
+   ],
+   "y": 1185,
+   "hide_captions": true,
+   "note": "Jake is fictional \u00b7 AI-generated"
+  },
+  {
+   "kind": "text",
+   "from": "w:So-0.08",
+   "to": "w:Change-0.05",
+   "zone": "under",
+   "opaque": true,
+   "lines": [
+    [
+     "LBO calculator",
+     58,
+     "white"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:Change-0.05",
+   "to": "w:The-0.05",
+   "zone": "under",
+   "opaque": true,
+   "lines": [
+    [
+     "Exit 10x \u2192 12x: IRR 19.6% \u2192 24.8%",
+     46,
+     "yel"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:The-0.05",
+   "to": "w:EBITDA-0.05",
+   "zone": "under",
+   "opaque": true,
+   "lines": [
+    [
+     "Where the gain came from",
+     54,
+     "white"
+    ]
+   ]
   },
   {
    "kind": "text",
    "from": "w:EBITDA-0.05",
-   "to": "w:Three-0.05",
+   "to": "w:multiple-0.05",
+   "zone": "under",
+   "opaque": true,
    "lines": [
     [
-     "EBITDA GROWTH",
-     64,
-     "white"
-    ],
-    [
-     "MULTIPLE EXPANSION",
-     64,
-     "white"
-    ],
-    [
-     "DEBT PAYDOWN",
-     64,
+     "1 \u00b7 EBITDA growth",
+     58,
      "yel"
     ]
-   ],
-   "zone": "lower",
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:multiple-0.05",
+   "to": "w:paying-0.05",
+   "zone": "under",
    "opaque": true,
-   "pop_on": [
-    "w:EBITDA",
-    "w:multiple",
-    "w:paying"
+   "lines": [
+    [
+     "2 \u00b7 Multiple expansion",
+     58,
+     "yel"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:paying-0.05",
+   "to": "w:Three-0.05",
+   "zone": "under",
+   "opaque": true,
+   "lines": [
+    [
+     "3 \u00b7 Debt paydown",
+     58,
+     "yel"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:Three-0.05",
+   "to": "w:Which-0.05",
+   "zone": "under",
+   "opaque": true,
+   "lines": [
+    [
+     "3 drivers. Not vibes.",
+     62,
+     "yel"
+    ]
    ]
   },
   {
    "kind": "cta",
-   "from": "end-3",
+   "from": "end-3.2",
    "to": "end",
    "lines": [
     "Comment \"PREP\" for the course",
     "mnaprep.com",
-    "free to start"
+    "free to start \u00b7 link in bio"
    ]
   }
  ],
  "sfx": [
   {
    "file": "../../../vid/lib/sfx/scratch.mp3",
-   "at": "w:vibes..end+0.05",
+   "at": "w:\"vibes.\".end+0.05",
    "gain": 0.8
   },
   {
@@ -145,9 +214,39 @@
    "gain": 0.6
   },
   {
+   "file": "../../../vid/lib/sfx/slide.mp3",
+   "at": "w:So-0.1",
+   "gain": 0.7
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:live..end+0.05",
+   "gain": 0.7
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:EBITDA-0.05",
+   "gain": 0.6
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:multiple-0.05",
+   "gain": 0.6
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:paying-0.05",
+   "gain": 0.6
+  },
+  {
    "file": "../../../vid/lib/sfx/rimshot.mp3",
    "at": "w:vibes.#2.end+0.05",
    "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/slide.mp3",
+   "at": "w:Which-0.1",
+   "gain": 0.6
   }
  ],
  "captions": {
@@ -161,10 +260,14 @@
    ]
   ],
   "highlight": [
-   "vibes.",
+   "vibes.\"",
    "X-rays.",
    "live.",
+   "EBITDA",
+   "multiple",
    "debt.",
+   "vibes.",
+   "most",
    "PREP"
   ]
  }

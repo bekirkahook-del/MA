@@ -1,6 +1,20 @@
 # MASTER PLAN (Bekir, Dec 14, 2026: "make money", "make a master plan")
 Every God Squad bot, in every division and in dueback-app, reads this before its own law. Numbers from tools only.
 
+## The year, day by day: `social/godsquad/YEARPLAN.csv` (built by `python3 tools/yearplan.py`)
+Every bot reads TODAY's row (America/New_York date) right after this page: its endeavor's column is today's objective, `review` says if today is a weekly/month/quarter review. Targets are goals, not facts; a month-end review rewrites the next month when the numbers say so.
+| Phase | Dates | mnaprep target | DueBack target |
+|---|---|---|---|
+| P1 Prove the email | Dec 14-27 | 1% visit->account | first reply |
+| P2 First money | Dec 28-Jan 10 | 5 Pro | 1 trial |
+| P3 Recruiting push | Jan 11-31 | 10 Pro | 3 paid shops |
+| P4 Peak season | Feb 1-Mar 31 | 25 Pro | 10 paid shops |
+| P5 Spring offers | Apr 1-May 14 | 30 Pro (Jun 30) | 25 paid (Jun 30) |
+| P6 Summer build | May 15-Jul 31 | fall SEO pages ready | 2nd Ohio city |
+| P7 Back to school | Aug 1-Sep 30 | 60 Pro | 50 paid shops |
+| P8 Scale | Oct 1-Dec 13 2027 | 100 Pro | 80 paid shops |
+Store: passive until the Mar 31 Plutus kill gate. Videos: 2 a day, every one ends on a mnaprep CTA.
+
 ## Starting line (Dec 14)
 | Venture | Paying | Revenue | Cold emails -> real replies |
 |---|---|---|---|

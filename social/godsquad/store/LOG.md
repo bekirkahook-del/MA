@@ -5,6 +5,13 @@
 - TikTok ad account "BKSupplied": balance $0 and 0 pixels. Paid stays at $0 until it is funded and a pixel is connected to the Shopify store (TikTok channel app > Data sharing). Found Dec 9.
 - AfterShip Feed: no active subscription, so TikTok Shop performance reads fail. Found Dec 9.
 
+## 2026-12-14 - Manual run (Bekir: "we need sales"), 00:20 ET
+Scoreboard: Blue Chip still unreadable (Shopify connector = DueBack, trydueback.com; DueBack itself: $0, 0 orders, 134 sessions last 30 d). Public storefront: 17 products; the 3 slogan tees are now $26.99 with 7-8 images each (were $20, 1 image). mnaprep.com: 1,438 visits in 14 d (IG 260, FB 100), about 25x the store's traffic, and 0 links to the store.
+- IRIS (traffic bridge, staging `16b93e8b`): new `/shop/` page (12 products, noindex, live prices from the store's public products.json via `tools/shop_build.py`), "Shop" block on `/links/` (free Stock Pitch Lite + /shop/), store box above "More free guides" on 6 guides (stock pitch x2 -> Lite; recruiting timeline, freshman internships, cold email, coffee chat -> Internship Kit). Every link: utm_source=mnaprep, utm_medium=shop|links|guide, utm_campaign=<product>. Clicks fire funnel events `shop_click` + `shop_<product>` (Supabase visits.ev). `/links/` now loads hit.js (its visits were never counted). Ships in the 4 AM ET batch deploy.
+- Copy rule: card text = first sentence of the live listing; no new claims. Rerun `python3 tools/shop_build.py` after any price or product change (then stage + deploy).
+- Re-check Dec 21: `shop_click` count (Supabase visits data.ev), store sessions with utm_source=mnaprep once Shopify access is back. Keep if clicks > 0; if 0 clicks in 7 d, move the box higher in the guides.
+- Fix path for blocker 1: add a SECOND Shopify connector for bluechipfinancial (the way bekirkahook@ got its own Gmail connector), so DueBack keeps its token.
+
 ## 2026-12-13 - Run #5 (daily loop, 18:17 UTC)
 Recon: Shopify connector still on DueBack (blocker stands). Public storefront: 17 products. TikTok BKSupplied: balance $0, 0 pixels. No spend, no store writes. 4th straight blocked run.
 

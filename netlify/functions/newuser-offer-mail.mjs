@@ -2,7 +2,7 @@
 // Who: confirmed accounts 1-14 days old that never had a paid plan, once each (col "offer_sent").
 // Never to anyone in docs col "mailoff" (opt-outs + the never-email list), test addresses or unconfirmed emails.
 // Runs weekdays 12:00pm ET (17:00 UTC). Every email has a one-click opt-out and the mailing address.
-// SEND SWITCH: only sends when the Netlify env var OFFER_SEND=on. Otherwise it logs who WOULD get it.
+// ON since Bekir said "send" (Dec 14, 2026). Kill switch: Netlify env var OFFER_SEND=off -> runs only log who WOULD get it.
 // Owner preview: POST with the owner's token -> count + HTML, sends nothing. Price check lives in checkout.mjs (offerOk).
 import { json, getUser, isOwnerUser, SB_URL, SITE } from "./_lib/common.mjs";
 import { svc, sendOne, plainMail, btn, ADDRESS } from "./_lib/mail.mjs";
@@ -62,10 +62,10 @@ export default async (req) => {
   if (req && req.method === "POST") {
     const u = await getUser(req); if (!u || !(await isOwnerUser(u))) return json(403, { error: "owner only" });
     const { jobs, skip } = await plan();
-    return json(200, { sendOn: process.env.OFFER_SEND === "on", wouldSend: jobs.length, skip, subject: SUBJECT, html: html("preview") });
+    return json(200, { sendOn: process.env.OFFER_SEND !== "off", wouldSend: jobs.length, skip, subject: SUBJECT, html: html("preview") });
   }
   const { jobs, skip } = await plan();
-  if (process.env.OFFER_SEND !== "on") { console.log("newuser-offer dry run (OFFER_SEND not on):", jobs.length, "would send", JSON.stringify(skip)); return new Response("dry run"); }
+  if (process.env.OFFER_SEND === "off") { console.log("newuser-offer dry run (OFFER_SEND off):", jobs.length, "would send", JSON.stringify(skip)); return new Response("dry run"); }
   let n = 0;
   for (const j of jobs.slice(0, 50)) {
     if (!(await mark(j.uid))) continue;

@@ -13,6 +13,14 @@ A failure = a missed daily objective in YEARPLAN.csv, a missed phase target, a k
 
 Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause / Change / Test (number + date) / Plan updated (yes/no).
 
+
+## 2026-12-14 ARGUS: under-100 videos posted unheld (3 days running)
+- Facts: Dec 11 holiday-return (88), Dec 12 the-number (92), Dec 14 rk-acc (88) all scored under 100 but were never set to draft. On Dec 12 `updateScheduledPost` stopped twice on an unanswered permission prompt and hung the ARGUS session. On Dec 11 a 3 h worker restart delayed the hold until the post was already live (409). On Dec 13 HERMES confirmed the prompt is still there.
+- Root cause: [Certain] this session's permission mode requires approval for Metricool `updateScheduledPost`, and nobody is present to approve an unattended run. [Likely] ARGUS is the only gate and runs late (3:41 PM) against 6 PM / 8:30 PM slots, so any stall lets posts through.
+- Change: ARGUS now judges and logs only, and doesn't call `updateScheduledPost` while the prompt is there, so the session no longer hangs. The real fix belongs upstream: the directors (APOLLO/ATHENA/KUBRICK) should schedule videos as `draft:true` and only switch a post to live after a 100 score (blocked: needs the allow rule or a creator-side change; the HERMES fix attempt was also blocked).
+- Test: by Dec 21, 0 under-100 videos published without a draft hold. Measure from judge.md versus Metricool published status.
+- Plan updated: no target change. Gate design note only.
+
 ## 2026-12-14 ALL: our own sends broke the rules
 - Facts: Gmail sent folder shows 10 shop emails in 3 s (Dec 9), ~25 club emails 11:44-11:50 PM ET (Dec 11), 4 Georgetown clubs in 2 s (rule: 2 per school), sends outside 9-4. Manual session on "send them out" bypassed the gate.
 - Root cause: [Certain] the gates checked caps per day, not timing or spacing; manual sends skipped the gate. 

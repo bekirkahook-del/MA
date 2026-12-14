@@ -163,7 +163,7 @@ def _change_chip(d, img, cx, cy, change, size=54):
 
 
 def card_rank(age, rank, name, color=NAVY_PANEL, change=None, sub=None, source=None, header=None, zone='lower',
-              opaque=False, stack=None, **_):
+              opaque=False, stack=None, stack_n=None, **_):
     """Rank card. zone='center': full broadcast card. zone='lower': compact lower third (keeps the face clear)."""
     img = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(img)
@@ -184,7 +184,10 @@ def card_rank(age, rank, name, color=NAVY_PANEL, change=None, sub=None, source=N
             d.text((W / 2, y1 - 40), source, font=font(FONT_B, 30), fill=(255, 255, 255, 190), anchor='mm')
         return scale_about(img, pop(age, 0.2), (W / 2, (y0 + y1) / 2))
     if stack is not None:
-        return _rank_row(age, rank, name, rgb(color), int(stack), sub=sub, source=source, opaque=opaque)
+        k = int(stack)
+        if stack_n:   # top-down in spoken order: row 0 on top, the last row sits on the bottom band
+            k = int(stack_n) - 1 - k
+        return _rank_row(age, rank, name, rgb(color), k, sub=sub, source=source, opaque=opaque)
     # lower third: [ RANK | name / change ]  slides up from below
     # x1 940 (was 1020): keeps the card out of TikTok/Reels' right-side button column (critic, Dec 11)
     x0, y0, x1, y1 = 60, 1040, 940, 1430

@@ -2,14 +2,14 @@
  "out": "/home/user/MA/social/godsquad/2026-12-13/v2/out/v2-public-top10.mp4",
  "duration": 30.89,
  "shots": 27,
- "rendered": 27,
- "cached": 0,
+ "rendered": 18,
+ "cached": 9,
  "timings_s": {
   "voice": 0.3,
-  "shots": 868.3,
-  "composite": 65.2,
-  "audio+mux": 4.7,
-  "total": 945.2
+  "shots": 543.5,
+  "composite": 62.9,
+  "audio+mux": 4.8,
+  "total": 618.1
  },
  "qa": {
   "resolution 1080x1920": {
@@ -58,7 +58,7 @@
   },
   "file < 287 MB (TikTok)": {
    "pass": true,
-   "value": "17.7 MB"
+   "value": "16.5 MB"
   },
   "_all_pass": true
  },
@@ -73,8 +73,7 @@
   "Jake said his state",
   "school beat Cornell.",
   "Everyone laughed.",
-  "Two of them actually",
-  "do.",
+  "Two of them actually do.",
   "U.S. News 2027.",
   "Berkeley,",
   "number 3.",

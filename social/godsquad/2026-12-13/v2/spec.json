@@ -266,7 +266,8 @@
     0,
     0
    ],
-   "stack": 0
+   "stack": 0,
+   "stack_n": 3
   },
   {
    "kind": "rank",
@@ -282,7 +283,8 @@
     41,
     75
    ],
-   "stack": 1
+   "stack": 1,
+   "stack_n": 3
   },
   {
    "kind": "rank",
@@ -298,7 +300,8 @@
     87,
     0
    ],
-   "stack": 2
+   "stack": 2,
+   "stack_n": 3
   },
   {
    "kind": "rank",
@@ -314,7 +317,8 @@
     41,
     75
    ],
-   "stack": 0
+   "stack": 0,
+   "stack_n": 2
   },
   {
    "kind": "rank",
@@ -330,7 +334,8 @@
     45,
     75
    ],
-   "stack": 1
+   "stack": 1,
+   "stack_n": 2
   },
   {
    "kind": "rank",
@@ -346,7 +351,8 @@
     0,
     0
    ],
-   "stack": 0
+   "stack": 0,
+   "stack_n": 2
   },
   {
    "kind": "rank",
@@ -362,7 +368,8 @@
     5,
     12
    ],
-   "stack": 1
+   "stack": 1,
+   "stack_n": 2
   },
   {
    "kind": "cta",

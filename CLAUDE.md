@@ -10,6 +10,9 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 - **Bekir, Dec 9: "allow everything never ask."** Same as above, stronger: do it, don't ask. (Email sending from Gmail still gets the one "draft or send?" question; the safety rules above still hold.)
 - Older lines below that say "ask before a deploy / purchases / deletions" are replaced by this block.
 
+## Every failure -> reevaluate (Bekir, Dec 14, 2026)
+- **"every time u fail u reevaluate."** Any failure (missed YEARPLAN objective or target, kill rule, 0 results from 20+ tries, bot error, broken rule, wasted money) gets a reevaluation entry in `social/godsquad/REEVALUATIONS.md` the same run: facts, root cause, one change (in code/tests if possible), a 7-day test, plan update. Same failure twice = rethink the endeavor. Plan: `social/godsquad/MASTERPLAN.md` + today's row of `YEARPLAN.csv`.
+
 ## Repo and deploys
 - GitHub `bekirkahook-del/MA`, branch `main`. Netlify auto-deploys on push.
 - **Every production deploy costs 15 Netlify credits (plan: 1,000/month).**

@@ -1,6 +1,9 @@
 # MASTER PLAN (Bekir, Dec 14, 2026: "make money", "make a master plan")
 Every God Squad bot, in every division and in dueback-app, reads this before its own law. Numbers from tools only.
 
+## Every failure -> reevaluate (Bekir, Dec 14)
+Any failure (missed daily objective, missed target, kill rule, 0 results from 20+ tries, a bot run that errored, a broken rule, money with no return) runs the protocol in `social/godsquad/REEVALUATIONS.md` the same run: stop, facts, root cause, one change (in code if possible), a 7-day test, update the plan, log it. Same failure twice = rethink the endeavor, not the tactic.
+
 ## The year, day by day: `social/godsquad/YEARPLAN.csv` (built by `python3 tools/yearplan.py`)
 Every bot reads TODAY's row (America/New_York date) right after this page: its endeavor's column is today's objective, `review` says if today is a weekly/month/quarter review. Targets are goals, not facts; a month-end review rewrites the next month when the numbers say so.
 | Phase | Dates | mnaprep target | DueBack target |

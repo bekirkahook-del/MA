@@ -353,6 +353,15 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
         if c.pop('face_aware', False) and kind == 'rank' and c['zone'] == 'lower':
             c['y_shift'] = face_shift(shots, starts, s_)
         cards.append((s_, e_, kind, c))
+    # stacked rows that end together are one stack: give every row the same (largest) face shift, or they overlap
+    groups = {}
+    for s_, e_, kind, c in cards:
+        if kind == 'rank' and c.get('stack') is not None and 'y_shift' in c:
+            groups.setdefault(round(e_, 3), []).append(c)
+    for g in groups.values():
+        m = max(c['y_shift'] for c in g)
+        for c in g:
+            c['y_shift'] = m
     if plan_only:
         for s, e, txt, hl in caps:
             log(f'  cap {s:6.2f}-{e:6.2f}  {txt}  [{hl}]')
@@ -467,7 +476,7 @@ _OV = {}
 FACES = {}
 
 
-def face_shift(shots, starts, t, card_top=1040, margin=60, cap=280):
+def face_shift(shots, starts, t, card_top=1040, margin=140, cap=300):
     """face_aware cards (ATHENA, Dec 14): push a lower-third rank card below the chin of the still on screen when the
     card lands. Chin lines live in lib/jake/faces.json ({file: chin_y_fraction}); unknown stills -> no shift.
     The most common critic miss across 9 held videos was 'card covers Jake's chin/mouth' (C1)."""

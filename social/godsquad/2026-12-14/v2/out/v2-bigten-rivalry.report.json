@@ -1,0 +1,98 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-14/v2/out/v2-bigten-rivalry.mp4",
+ "duration": 27.59,
+ "shots": 25,
+ "rendered": 4,
+ "cached": 21,
+ "timings_s": {
+  "voice": 0.3,
+  "shots": 124.1,
+  "composite": 55.4,
+  "audio+mux": 4.4,
+  "total": 190.9
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 27.59
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "27.59 vs 27.59"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.1
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -3.0
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "16.3 MB"
+  },
+  "_all_pass": true
+ },
+ "credits": {
+  "voice": 188,
+  "stills_new": 458
+ },
+ "captions": [
+  "Jake said Ohio",
+  "State beats Michigan.",
+  "Then he checked.",
+  "U.S. News 2027,",
+  "Big Ten business schools.",
+  "Michigan,",
+  "tied 4th.",
+  "Indiana,",
+  "tied 6th.",
+  "USC,",
+  "11.",
+  "Long flight,",
+  "good grades.",
+  "Illinois,",
+  "tied 12th.",
+  "Ohio State",
+  "and Wisconsin,",
+  "tied 15th.",
+  "Michigan by",
+  "11 spots.",
+  "Ohio State fans",
+  "will call it",
+  "a rebuilding year.",
+  "Where's your Big Ten",
+  "school?",
+  "Comment PREP",
+  "for the course."
+ ]
+}

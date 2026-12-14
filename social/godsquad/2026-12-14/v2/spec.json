@@ -37,13 +37,13 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/ghosted-stare-dorm.jpg",
+   "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
    "at": "w:U.S.-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
+   "img": "../../../vid/lib/jake/send-proud-dorm-lit.jpg",
    "at": "w:Big-0.05",
    "move": "push"
   },
@@ -61,7 +61,7 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/smug-typing-again-blur.jpg",
+   "img": "../../../vid/lib/jake/send-proud-dorm.jpg",
    "at": "w:USC-0.05",
    "move": "push"
   },
@@ -122,13 +122,13 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
+   "img": "../../../vid/lib/jake/send-proud-dorm-lit.jpg",
    "at": "w:Comment-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/smug-typing-again-blur.jpg",
+   "img": "../../../vid/lib/jake/send-proud-dorm.jpg",
    "at": "w:beats-0.05",
    "move": "punch"
   },
@@ -146,7 +146,7 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/ghosted-stare-dorm.jpg",
+   "img": "../../../vid/lib/jake/cringe-laptop-email-lit.jpg",
    "at": "w:sixth-0.05",
    "move": "push"
   },
@@ -164,13 +164,13 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
+   "img": "../../../vid/lib/jake/facepalm-dorm-night-lit.jpg",
    "at": "w:twelfth-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/ghosted-stare-dorm.jpg",
+   "img": "../../../vid/lib/jake/empty-inbox-slump-lit.jpg",
    "at": "w:fifteenth-0.05",
    "move": "push"
   }
@@ -181,8 +181,8 @@
    "from": 0,
    "to": "w:Then-0.05",
    "lines": [
-    "Michigan T-4 vs Ohio State T-15?",
-    "Guess who's next."
+    "\"Ohio State beats Michigan.\"",
+    "Jake, before he checked"
    ],
    "zone": "top",
    "hide_captions": true,
@@ -335,6 +335,11 @@
      "11 spots apart",
      64,
      "white"
+    ],
+    [
+     "U.S. News 2027 via Poets&Quants \u00b7 ties share a rank",
+     30,
+     "white"
     ]
    ],
    "zone": "lower",
@@ -345,7 +350,7 @@
    "from": "w:Comment-0.05",
    "to": "end",
    "lines": [
-    "Comment \"PREP\"",
+    "Comment \"PREP\" for the course",
     "mnaprep.com"
    ]
   }
@@ -400,7 +405,12 @@
    "twelfth": "12th",
    "fifteenth": "15th"
   },
-  "phrases": [],
+  "phrases": [
+   [
+    "Big Ten",
+    "Big Ten"
+   ]
+  ],
   "highlight": [
    "checked",
    "grades",

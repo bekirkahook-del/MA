@@ -28,3 +28,4 @@ Balance check = 242,266 limit minus account_get_usage character_count.
 | 2026-12-13 | ATHENA v2 public top-10: Liam voice 229 + nano-banana 9:16 2K cheer still 229 (held, critic 87) | 458 | ~85,503 |
 | 2026-12-14 | ACC RANKED (Jake presenter): Liam voice 1 take 146; talk shots free (lips + LatentSync, ~62 min CPU); stills reused | 146 | |
 | 2026-12-14 | APOLLO v1 LBO-drivers ad: Liam voice 198; HeyGen hook 2.3 s 454 (50% MCP price); 1 new still lbo-vibes-shrug 153 (50% MCP price) | 805 | ~84,552 (V1 share 2,995) |
+| 2026-12-14 | ATHENA v2 Big Ten rivalry: Liam voice 188 + 2 nano-banana 9:16 2K stills 458 (held, critic 86) | 646 | ~83,754 |

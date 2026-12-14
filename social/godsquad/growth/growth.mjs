@@ -20,7 +20,7 @@ export const RULES = {
   maxBumps: 1,
   maxWords: 110,
   minGapMin: 4,         // minutes between any two sends (anti-burst)
-  address: '80 W 11th Ave, Columbus, OH 43085',
+  address: '80 W 11th Ave, Columbus, OH 43210',
 };
 // Bekir, Nov 29: never email these people (also in mailoff + outreach-suppressed.json).
 export const NEVER = ['tazetrick@gmail.com', 'arthurlouisperon@gmail.com', 'nicea777@outlook.com'];

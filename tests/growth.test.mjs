@@ -9,7 +9,7 @@ const link = 'mnaprep.com/?utm_source=email&utm_campaign=gso-osu-fin-club';
 const good = {
   to: 'club@osu.edu', org: 'OSU Finance Club', school: 'Ohio State', source: 'https://club.osu.edu/contact', type: 'first',
   subject: 'Free finance recruiting prep for OSU Finance Club',
-  body: `Hi team,\n\nI'm Bekir, a finance student at Ohio State. I built M&A Prep, free to start: 5-minute levels for IB and PE technicals. ${link}\n\nBekir Kahook\n${RULES.address}\n\nReply "no thanks" and I won't email again.`,
+  body: `Hi team,\n\nI'm Bekir, a finance student at Ohio State. I built M&A Prep, free to start: 5-minute levels for IB and PE technicals. Want a free code for your members?\n\nBekir Kahook\n${RULES.address}\n\nReply "no thanks" and I won't email again.`,
 };
 const empty = () => ({ sent: [], suppressed: [], oldSent: {} });
 
@@ -19,11 +19,20 @@ test('a clean email passes inside the window', () => {
 test('outside Mon-Fri 9-4 ET fails', () => {
   assert.equal(gate(good, empty(), closed).pass, false);
 });
-test('opt-out line, address and tracked link are required', () => {
+test('opt-out line and address are required; first emails carry no link', () => {
   const r = gate({ ...good, body: 'Hi, check mnaprep.com' }, empty(), open);
   assert.ok(r.fails.includes('missing opt-out line'));
   assert.ok(r.fails.includes('missing mailing address'));
+  assert.ok(r.fails.some(f => f.startsWith('first email must have no link')));
+});
+test('bumps need the tracked link', () => {
+  const st = { sent: [{ to: 'club@osu.edu', type: 'first', date: '2026-12-01' }], suppressed: [], oldSent: {} };
+  const r = gate({ ...good, type: 'bump' }, st, open);
   assert.ok(r.fails.some(f => f.startsWith('missing tracked link')));
+});
+test('no bursts: a send under 4 minutes after the last one fails', () => {
+  const st = { sent: [{ to: 'x@y.edu', type: 'first', date: '2026-12-01', at: new Date(open - 60e3).toISOString() }], suppressed: [], oldSent: {} };
+  assert.ok(gate(good, st, open).fails.some(f => f.startsWith('too soon')));
 });
 test('banned promises fail', () => {
   const r = gate({ ...good, body: good.body + ' No paywall and we guarantee an offer.' }, empty(), open);

@@ -10,7 +10,8 @@ Numbers on Dec 14: 29 club/school emails sent all-time, 0 replies. 39 accounts t
 Changes from today:
 1. **Money comes from users already here.** HELIOS's #1 target is the sign-up wall + the Pro upgrade path (visits -> account -> Pro), not new pages.
 2. **PEITHO first emails: no links, under 90 words, one yes/no question** ("Want a free club code for your members?"). The link goes in the reply. 0/29 with links means change the email, not the volume. [Likely]
-3. Recruiting peaks Jan-Mar: every Pro prompt says what Pro unlocks for this cycle, with real feature names only.
+3. **No bursts, ever.** Gmail shows Dec 11 sends at 11:44-11:50 PM ET, 25 in about 6 minutes, 4 to Georgetown in 2 seconds. That breaks the window, the 2-per-school rule, and looks like spam. `growth.mjs gate` now fails a send under 4 minutes after the last one (log `at` = ISO time on every send in state/sent.json) and fails any first email with a link.
+4. Recruiting peaks Jan-Mar: every Pro prompt says what Pro unlocks for this cycle, with real feature names only.
 
 ## The honest numbers (Dec 9, 2026, Supabase; every later number comes from a tool, never invented)
 - 36 accounts since Nov 3 (~1 a day). 6 new in the last 7 days, 5 the week before.

@@ -18,7 +18,8 @@ export const RULES = {
   perSchool: 2,         // two organizations per school, ever
   bumpAfterDays: 6,     // one bump, only if no reply, at least this many days after the first
   maxBumps: 1,
-  maxWords: 170,
+  maxWords: 110,
+  minGapMin: 4,         // minutes between any two sends (anti-burst)
   address: '80 W 11th Ave, Columbus, OH 43085',
 };
 // Bekir, Nov 29: never email these people (also in mailoff + outreach-suppressed.json).
@@ -98,7 +99,15 @@ export function gate(d, state = { sent: [], suppressed: [], oldSent: {} }, now =
   }
   if (!/no thanks|unsubscribe|won't email again|not email again/i.test(body)) fails.push('missing opt-out line');
   if (!body.includes(RULES.address)) fails.push('missing mailing address');
-  if (!/mnaprep\.com\/?\?utm_source=email&utm_campaign=gso-[a-z0-9-]+/.test(body)) fails.push('missing tracked link mnaprep.com/?utm_source=email&utm_campaign=gso-<slug>');
+  // Dec 14 money reset: 0 replies from 29 linked emails. First emails carry NO link or domain (spam filters);
+  // the tracked link goes only in a bump or a reply to someone who answered.
+  const hasLink = /https?:\/\/|www\.|\b[a-z0-9-]+\.(?:com|org|net|io|app|co)\b/i.test(body.replace(/[^\s@]+@[^\s@]+/g, ' ').replace(RULES.address, ''));
+  if (d.type !== 'bump' && hasLink) fails.push('first email must have no link or domain: ask a yes/no question, send the link when they reply');
+  if (d.type === 'bump' && !/mnaprep\.com\/?\?utm_source=email&utm_campaign=gso-[a-z0-9-]+/.test(body)) fails.push('missing tracked link mnaprep.com/?utm_source=email&utm_campaign=gso-<slug>');
+  if (d.type !== 'bump' && !/\?/.test(body)) fails.push('first email must end on a yes/no question');
+  // No bursts: Gmail flags 10 near-identical emails in 3 seconds. Log every send with "at" (ISO time).
+  const last = Math.max(0, ...state.sent.map(s => Date.parse(s.at || '') || 0));
+  if (last && now - last < RULES.minGapMin * 6e4) fails.push(`too soon: wait ${RULES.minGapMin} min between sends (log "at" on every send)`);
   const words = body.split(/\s+/).filter(Boolean).length;
   if (words > RULES.maxWords) fails.push(`too long (${words} words > ${RULES.maxWords})`);
   for (const b of BANNED) if (b.test(body) || b.test(d.subject || '')) fails.push('banned claim: ' + b.source);

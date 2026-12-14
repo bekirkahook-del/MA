@@ -48,7 +48,7 @@
   {
    "type": "clip",
    "src": "cap/lbo-framed.mp4",
-   "at": "w:So-0.05"
+   "at": "w:So+0.03"
   },
   {
    "type": "still",
@@ -65,15 +65,10 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/hopeful-phone-sunrise.jpg",
-   "at": "w:Comment-0.05",
-   "move": "push"
-  },
-  {
-   "type": "still",
    "img": "../../../vid/lib/jake/smug-typing-again-blur.jpg",
    "at": "end-3.2",
-   "move": "push"
+   "move": "push",
+   "cutout": false
   }
  ],
  "cards": [
@@ -82,7 +77,7 @@
    "from": 0,
    "to": "w:I-0.05",
    "lines": [
-    "Where do LBO",
+    "Where did the LBO",
     "returns come from?"
    ],
    "sizes": [
@@ -115,8 +110,8 @@
    "opaque": true,
    "lines": [
     [
-     "Exit 10x \u2192 12x: IRR 19.6% \u2192 24.8%",
-     46,
+     "IRR 19.6% \u2192 24.8%",
+     104,
      "yel"
     ]
    ]
@@ -143,8 +138,8 @@
    "opaque": true,
    "lines": [
     [
-     "1 \u00b7 EBITDA growth",
-     58,
+     "$469M \u00b7 EBITDA growth",
+     60,
      "yel"
     ]
    ]
@@ -157,8 +152,8 @@
    "opaque": true,
    "lines": [
     [
-     "2 \u00b7 Multiple expansion",
-     58,
+     "$294M \u00b7 Multiple expansion",
+     54,
      "yel"
     ]
    ]
@@ -171,22 +166,8 @@
    "opaque": true,
    "lines": [
     [
-     "3 \u00b7 Debt paydown",
-     58,
-     "yel"
-    ]
-   ]
-  },
-  {
-   "kind": "text",
-   "from": "w:Three-0.05",
-   "to": "w:Which-0.05",
-   "zone": "under",
-   "opaque": true,
-   "lines": [
-    [
-     "3 drivers. Not vibes.",
-     62,
+     "$253M \u00b7 Debt paydown",
+     60,
      "yel"
     ]
    ]

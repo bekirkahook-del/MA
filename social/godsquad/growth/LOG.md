@@ -3,10 +3,23 @@
 Every run adds one dated entry here: scoreboard, actions (old -> new), emails, blockers. Numbers only from tool results.
 
 ## BLOCKERS (things that need a login or account the bots can't make; work around them)
-- 2026-12-13 (still open since 2026-12-11): **staging isn't shipping.** The last deploy in `tools/bots/state/deploys.log` is 2026-12-08 22:37. No 4 AM batch has run since. Bots never deploy.
+- RESOLVED 2026-12-14: deploys run again (2026-12-13 20:00 ET in deploys.log, then `fc45ecca` "Deploy: 18 queued change(s)"). All growth fixes through `fb63c350` are live.
 - RESOLVED 2026-12-11: bekirkahook@gmail.com is connected as its own Gmail connector (tools `mcp__Gmail_b9cfee3f__*`). `mcp__Gmail__*` is bkwealthinc@ (store). Outreach must use the b9cfee3f tools.
 
 ---
+
+## 2026-12-14 (Mon, 1:17 AM ET) PROMETHEUS site run #6: HELIOS + DEMETER
+**Scoreboard:** 39 accounts total, 0 today, **3 in the last 7 d** (prev 7 d: 8).
+**Shipped:** the Dec 13 20:00 ET deploy took live the in-app Level 1 path (`b7492869`), NYU Stern (`0b3107b1`), invite share (`b4ded002`), guide-gate keep-reading (`2ada6f73`), smartfill (`fb63c350`) and the deploy.sh mass-delete guard. Live files checked with curl: all 4 markers present.
+**Re-check windows (3-7 days after Dec 13):** Dec 16-20. Since the deploy: 11 auto-guests, 9 guide_gate_shown, 1 lesson_open, 1 signup. Too early to judge.
+**HELIOS (own bug):** `sp_card_*` showed 0 since the deploy. `schoolplan.js` runs before `grow.js` defines `maEv`, so the event was dropped on every visit and the in-app Level 1 fix had no denominator. Fix (staging `e43b124a`): wait for `maEv` before firing. Playwright (iPhone 13 + IG UA) now logs `gate_auto_guest`, `sp_card_iab`. Same commit: `app.js` deal quiz returns early when the deal id is missing (new error "reading 'buyer' @app.js:2659", 1 since the deploy). Tests 217/0.
+- Lesson: any event fired from a script that loads before `grow.js` must queue until `maEv` exists (gate.js already does).
+**DEMETER (Mon): Michigan Ross IB page deepened** (staging `dc92e2fd`). Added "Where graduates go" plus its TOC link, all from Ross's own BBA employment data page and its Feb 2026 Class of 2025 release:
+- 98.2% (498/507) had an offer by Sept 30; median base $100,000; median signing bonus $10,000.
+- IB was 27.6% of accepted offers (median $110,000), finance 48.0% by function, financial services 45.6% by industry.
+- Bank hirers 2024-25 (full-time + intern): JPMorgan 14+10, BofA 13+7, Goldman 9+14, Citi 9+5, Guggenheim 6+6, Jefferies 6+4, Evercore 5+7.
+- Date set by hand (Nov 13 -> Dec 14), plain `seo_boost.py` (no `--bump`), toc check OK.
+**Next DEMETER:** Duke, Georgetown, Cornell, Indiana Kelley.
 
 ## 2026-12-13 (Sun, 1:17 AM ET) PROMETHEUS site run #5: HELIOS (incident)
 **Scoreboard:** 38 accounts total, 0 today, **3 in the last 7 d** (prev 7 d: 7). 1,463 visits in 14 d. No deploy since Dec 8.

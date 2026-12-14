@@ -3,7 +3,7 @@ import { json, SB_URL } from "./_lib/common.mjs";
 import { memLimit, clientIp } from "./_lib/security.mjs";
 
 const clip = (s, n) => String(s || "").slice(0, n);
-const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|embedly|curl|wget|python|monitor/i;
+const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|embedly|curl|wget|python|monitor|GoogleOther|Google-InspectionTool|Google-Extended|Google-Read-Aloud|AdsBot|Mediapartners/i;
 
 export default async (req, context) => {
   if (req.method !== "POST") return json(405, { error: "POST only" });
@@ -30,6 +30,7 @@ export default async (req, context) => {
     cc: clip(geo.country && geo.country.code, 4), country: clip(geo.country && geo.country.name, 40),
     region: clip(geo.subdivision && geo.subdivision.name, 40), city: clip(geo.city, 40),
     first: /^\d{4}-\d{2}-\d{2}$/.test(b.f || "") ? b.f : d, acct: !!b.a,
+    ua: clip(ua.replace(/\s+/g, " "), 160), // keep the browser string so the next traffic spike can be traced (Dec 12 bot burst had none)
     iab: b.iab === true, sw: Math.min(9999, Math.max(0, Math.round(+b.sw) || 0)), lang: clip(b.lang, 10).toLowerCase(),
   };
   const id = `${d}_${v}`, rowUrl = `${SB_URL}/rest/v1/docs`, q = `col=eq.visits&id=eq.${encodeURIComponent(id)}`;

@@ -128,7 +128,9 @@
        visible (its "Plan my path" twin stays hidden). Revert = drop the iab branch. */
     const iab=first&&/FBAN|FBAV|FB_IAB|FBIOS|Instagram|musical_ly|BytedanceWebview|TikTok|Snapchat|\bLine\/|Twitter|LinkedInApp/i.test(navigator.userAgent||"");
     if(first){cta.classList.add(iab?"sp-iabcta":"sp-hidecta");land.classList.add("sp-first");document.body.classList.add("sp-firstvisit")}
-    if(!window._spShown){window._spShown=1;ev(first?(iab?"sp_card_iab":"sp_card_first"):"sp_card_back")}
+    if(!window._spShown){window._spShown=1;const k=first?(iab?"sp_card_iab":"sp_card_first"):"sp_card_back";
+      /* Dec 14: this runs before grow.js defines maEv, so wait for it (the first version dropped every event) */
+      (function fire(n){if(window.maEv){try{maEv(k)}catch(e){}return}if(n<80)setTimeout(()=>fire(n+1),250)})(0)}
     const sch=d.querySelector("#spSch"),mini=d.querySelector("#spMini");
     const apply=()=>{S.profile=S.profile||{};const sc=sch.value.trim();if(sc)S.profile.school=sc.slice(0,80);S.profile.year=yr;
       S.plan=S.plan||{};S.plan.year=yr;S.plan.target=role;try{save()}catch(e){}};

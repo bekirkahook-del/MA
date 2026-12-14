@@ -2655,7 +2655,7 @@ function renderDeals(){const el=$("#deals");if(!el)return;const n=Object.keys(S.
     <div class="deal-body"><div class="deal-terms">${d.terms.map(t=>`<span>${esc(t)}</span>`).join("")}</div><p><b>What happened.</b> ${linkFirms(esc(d.what))}</p><p><b>Why.</b> ${esc(d.why)}</p><div class="ang"><b>Say it in an interview</b>${esc(d.say)}</div>${d.src?`<p class="deal-src">Source: ${d.src.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join(" · ")}</p>`:""}
     <div class="actions"><button class="btn sm" data-deal="${d.id}">Check yourself · 2 questions</button><button class="rel" data-act="int|M&A">Practice M&A questions →</button></div></div></details>`}).join("");
   el.querySelectorAll("[data-dt]").forEach(b=>b.onclick=()=>{dealTab=b.dataset.dt;renderDeals()});el.querySelectorAll("[data-ds]").forEach(b=>b.onclick=()=>{dealSort=b.dataset.ds;renderDeals()});
-  bindRel(el);el.querySelectorAll("[data-deal]").forEach(b=>b.onclick=()=>{const d=DEALS.find(x=>x.id===b.dataset.deal);
+  bindRel(el);el.querySelectorAll("[data-deal]").forEach(b=>b.onclick=()=>{const d=DEALS.find(x=>x.id===b.dataset.deal);if(!d)return;
     quiz({title:d.buyer+" → "+d.target,qs:d.q,noLog:true,onAnswer:(n,ok)=>{const q=d.q[n];logAnswer([`<span class="qctx">${esc(d.buyer)} → ${esc(d.target)}</span>${q[0]}`,q[1],q[2],q[3]],ok)},finish:c=>{S.deals=S.deals||{};const prev=S.deals[d.id]||0;S.deals[d.id]=Math.max(prev,c);save();questEvt("deal");render();renderDeals();return `<h2>${c} of 2</h2><p>${c>prev?`+${(c-prev)*5} XP`:"Your best run counts."}</p>`}})})}
 
 /* ---------- 7. modeling challenges ---------- */

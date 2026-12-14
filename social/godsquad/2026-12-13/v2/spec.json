@@ -30,7 +30,7 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/ghosted-stare-dorm.jpg",
+   "img": "../../../vid/lib/jake/cringe-laptop-email-lit.jpg",
    "at": "w:business-0.05",
    "move": "push"
   },
@@ -42,19 +42,19 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/send-proud-dorm-lit.jpg",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
    "at": "w:Cornell-0.05",
    "move": "punch"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "img": "../../../vid/lib/jake/facepalm-dorm-night-lit.jpg",
    "at": "w:Everyone-0.05",
-   "move": "push"
+   "move": "punch"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/facepalm-dorm-night-lit.jpg",
+   "img": "../../../vid/lib/jake/send-proud-dorm-lit.jpg",
    "at": "w:Two-0.05",
    "move": "punch",
    "punch": "w:do"
@@ -73,62 +73,62 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/panic-closeup-phone.jpg",
+   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
    "at": "w:Berkeley-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/ghosted-stare-dorm.jpg",
+   "img": "../../../vid/lib/jake/send-proud-dorm.jpg",
    "at": "w:three-0.05",
    "move": "punch"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
+   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
    "at": "w:Michigan-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "img": "../../../vid/lib/jake/smug-typing-again-blur.jpg",
    "at": "w:Michigan#2-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
    "at": "w:say-0.05",
    "move": "punch",
    "punch": "w:first"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/panic-closeup-phone.jpg",
+   "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
    "at": "w:Indiana-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/ghosted-stare-dorm.jpg",
+   "img": "../../../vid/lib/jake/send-proud-dorm.jpg",
    "at": "w:Texas-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
+   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
    "at": "w:all-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/send-proud-dorm-lit.jpg",
+   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
    "at": "w:sixth-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/facepalm-dorm-night-lit.jpg",
+   "img": "../../../vid/lib/jake/smug-typing-again-blur.jpg",
    "at": "w:Same-0.05",
    "move": "push"
   },
@@ -147,19 +147,19 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/ghosted-stare-dorm.jpg",
+   "img": "../../../vid/lib/jake/cringe-laptop-email-lit.jpg",
    "at": "w:Virginia-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
    "at": "w:Ohio-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "img": "../../../vid/lib/jake/send-proud-dorm-lit.jpg",
    "at": "w:Wisconsin-0.05",
    "move": "push"
   },
@@ -171,7 +171,7 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/send-proud-dorm-lit.jpg",
+   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
    "at": "w:list-0.05",
    "move": "push"
   },
@@ -424,6 +424,10 @@
    [
     "M and A Prep dot com",
     "mnaprep.com"
+   ],
+   [
+    "Two of them actually do",
+    "Two of them actually do"
    ]
   ],
   "highlight": [

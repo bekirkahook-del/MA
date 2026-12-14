@@ -8,7 +8,7 @@ const page = (msg) => new Response(`<!doctype html><meta name=viewport content="
 export default async (req) => {
   const q = new URL(req.url).searchParams, uid = q.get("u") || "", t = q.get("t") || "";
   const d = q.get("d") || ""; // deal emails carry the account's deal code instead of t
-const good = /^[0-9a-f-]{36}$/i.test(uid) && ((t.length === 32 && timingSafeEqual(Buffer.from(t), Buffer.from(unsubToken(uid)))) || (/^NEW[0-9A-F]{6}$/i.test(d) && await codeOwns(uid, d)));
+  const good = /^[0-9a-f-]{36}$/i.test(uid) && ((/^[0-9a-f]{32}$/i.test(t) && timingSafeEqual(Buffer.from(t), Buffer.from(unsubToken(uid)))) || (/^NEW[0-9A-F]{6}$/i.test(d) && await codeOwns(uid, d))); // hex-only so both buffers are 32 bytes (non-ASCII used to throw a 500)
   if (!good) return page("That unsubscribe link isn't valid. Reply to any of our emails and we'll take you off.");
   const r = await fetch(`${SB_URL}/rest/v1/docs?on_conflict=col,id`, { method: "POST", headers: { ...svc(), Prefer: "resolution=merge-duplicates,return=minimal" },
     body: JSON.stringify({ col: "mailoff", id: uid, uid: null, data: { promo: true, t: new Date().toISOString() }, updated_at: new Date().toISOString() }) });

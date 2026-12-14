@@ -7,11 +7,12 @@
 import { json, getUser, isOwnerUser, SB_URL, SITE } from "./_lib/common.mjs";
 import { svc, sendOne, plainMail, btn, ADDRESS } from "./_lib/mail.mjs";
 import { unsubUrl } from "./_lib/reviewmail.mjs";
+import { dealCode } from "./_lib/deal.mjs";
 
 export const config = { schedule: "0 17 * * 1-5" };
 
 const DAY = 864e5, MIN = 1, MAX = 14;
-const link = `${SITE}/?offer=new&utm_source=email&utm_campaign=newuser-offer#pro`;
+const link = uid => `${SITE}/?code=${dealCode(uid)}&utm_source=email&utm_campaign=newuser-offer#pro`;
 const foot = uid => `You're getting this because you made an M&amp;A Prep account. <a href="${unsubUrl(uid)}" style="color:#4A5672">Unsubscribe</a> · ${ADDRESS()}`;
 export const SUBJECT = "New-member deal: M&A Pro for $4.49";
 export const html = uid => plainMail("Your new-member deal: Pro for $4.49",
@@ -19,8 +20,9 @@ export const html = uid => plainMail("Your new-member deal: Pro for $4.49",
 <p style="margin:0 0 6px"><b>$4.49 for your first month</b> (then $9.99 a month), or</p>
 <p style="margin:0 0 14px"><b>$44.90 for your first year</b> (then $69.99 a year).</p>
 <p style="margin:0 0 12px">Pro adds AI grading on every mock interview answer, full Superday rounds, the whole interview bank and a weekly plan built on your weak spots. Learning stays free either way.</p>
-<p style="margin:0 0 18px">${btn(link, "Get the deal →")}</p>
-<p style="margin:0;font-size:13px;color:#4A5672">Plans renew at the regular price until you cancel. Cancel anytime in Settings. The deal is open for 14 days from this email, for accounts that haven't had a paid plan.</p>`, foot(uid));
+<p style="margin:0 0 12px">Your code: <b style="font-size:18px;letter-spacing:1px">${dealCode(uid)}</b> (it only works on your account).</p>
+<p style="margin:0 0 18px">${btn(link(uid), "Use my code →")}</p>
+<p style="margin:0;font-size:13px;color:#4A5672">Plans renew at the regular price until you cancel. Cancel anytime in Settings. The code works for 14 days from this email, on accounts that haven't had a paid plan.</p>`, foot(uid));
 
 async function users() {
   const out = [];

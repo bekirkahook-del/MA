@@ -19,7 +19,7 @@ export const RULES = {
   bumpAfterDays: 6,     // one bump, only if no reply, at least this many days after the first
   maxBumps: 1,
   maxWords: 170,
-  address: '80 W 11th Ave, Columbus, OH 43085',
+  address: '80 W 11th Ave, Columbus, OH 43210',
 };
 // Bekir, Nov 29: never email these people (also in mailoff + outreach-suppressed.json).
 export const NEVER = ['tazetrick@gmail.com', 'arthurlouisperon@gmail.com', 'nicea777@outlook.com'];

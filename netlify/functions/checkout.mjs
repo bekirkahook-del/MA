@@ -63,7 +63,7 @@ export default async (req) => {
   const bill = await getBilling(user.id);
   let coupon = null;
   if (reqBody.code && OFFER[plan]) {
-    if (!codeOk(user.id, reqBody.code)) return json(400, { error: "That code doesn't match your account. Use the code from your own email.", code: "offer_badcode" });
+    if (!(await codeOk(user.id, String(reqBody.code)))) return json(400, { error: "That code doesn't match your account. Use the code from your own email.", code: "offer_badcode" });
     if (!offerOk(user, bill)) return json(409, { error: "This deal is only for new members who haven't had a paid plan. Regular prices still apply.", code: "offer_ineligible" });
     try { coupon = await ensureCoupon(OFFER[plan]); } catch (e) { console.error("checkout coupon", String(e)); return json(502, { error: "Couldn't load the deal. Try again in a minute." }); }
   }

@@ -71,6 +71,7 @@
 .sp-card .sp-all{display:block;width:100%;margin-top:8px;font-size:14px}
 @media(max-width:520px){.sp-row{grid-template-columns:1fr}}
 .hl-cta.sp-hidecta{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hl-cta.sp-iabcta #landPlan{display:none!important}
 .sp-first .sp-card{margin-top:14px;border-color:var(--cobalt);box-shadow:0 14px 40px rgba(36,72,216,.14)}
 @media(max-width:700px){body.sp-firstvisit #tape{display:none!important}.sp-first .hl-land>p{display:none}.sp-first .hl-land h1{margin-bottom:4px}
   .ma-cn{flex-wrap:nowrap!important;justify-content:space-between!important;gap:8px!important;font-size:11.5px!important;padding-top:6px!important;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))!important}
@@ -121,7 +122,13 @@
     cta.after(d);
     /* first time on the site (no saved plan yet): building the plan IS the first screen. The card replaces the
        "Start Level 1 / Plan my path" buttons (its own button starts Level 1); returning guests keep the buttons. */
-    const first=!(S.plan&&S.plan.order);if(first){cta.classList.add("sp-hidecta");land.classList.add("sp-first");document.body.classList.add("sp-firstvisit")}
+    const first=!(S.plan&&S.plan.order);
+    /* Dec 10, 2026 (HELIOS): in Instagram/Facebook in-app browsers the card's "Save my plan" opens sign-up, and the only no-account
+       way into Level 1 was hidden (Dec 7-9: ~140 in-app first visits -> 2 lesson_open). There, keep the existing Start Level 1 button
+       visible (its "Plan my path" twin stays hidden). Revert = drop the iab branch. */
+    const iab=first&&/FBAN|FBAV|FB_IAB|FBIOS|Instagram|musical_ly|BytedanceWebview|TikTok|Snapchat|\bLine\/|Twitter|LinkedInApp/i.test(navigator.userAgent||"");
+    if(first){cta.classList.add(iab?"sp-iabcta":"sp-hidecta");land.classList.add("sp-first");document.body.classList.add("sp-firstvisit")}
+    if(!window._spShown){window._spShown=1;ev(first?(iab?"sp_card_iab":"sp_card_first"):"sp_card_back")}
     const sch=d.querySelector("#spSch"),mini=d.querySelector("#spMini");
     const apply=()=>{S.profile=S.profile||{};const sc=sch.value.trim();if(sc)S.profile.school=sc.slice(0,80);S.profile.year=yr;
       S.plan=S.plan||{};S.plan.year=yr;S.plan.target=role;try{save()}catch(e){}};

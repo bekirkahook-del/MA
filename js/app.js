@@ -3613,9 +3613,10 @@ const QUEST_POOL=[
  {id:"coffee",t:"Finish a voice coffee chat",n:1,ev:"coffee",tier:2}
 ];
 const qHash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
-function todayQuests(){const d=today();if(!S.quests||S.quests.d!==d){const h=qHash(d+(myId||""));const pick=tier=>{const opts=QUEST_POOL.filter(q=>q.tier===tier&&(!q.need||q.need())&&!(q.id==="daily"&&GS().hideDaily));return opts[(h>>>(tier*5))%opts.length]||opts[0]};
+function todayQuests(){const d=today();if(!S.quests||S.quests.d!==d||!Array.isArray(S.quests.ids)){const h=qHash(d+(myId||""));const pick=tier=>{const opts=QUEST_POOL.filter(q=>q.tier===tier&&(!q.need||q.need())&&!(q.id==="daily"&&GS().hideDaily));return opts.length?opts[(h>>>(tier*5))%opts.length]:null};
     const ids=[0,1,2].map(t=>pick(t)).filter(Boolean).map(q=>q.id);S.quests={d,ids,p:{},done:{},chest:0};
     if(S.daily&&today() in S.daily)S.quests.p.daily=1}
+  S.quests.p=S.quests.p||{};S.quests.done=S.quests.done||{};
   return S.quests.ids.map(id=>QUEST_POOL.find(q=>q.id===id)).filter(Boolean)}
 function questEvt(ev,val){try{const Q=todayQuests(),st=S.quests;const mx=QUEST_POOL.some(q=>q.ev===ev&&q.max);st.p[ev]=mx?Math.max(st.p[ev]||0,+val||0):(st.p[ev]||0)+(val===undefined?1:+val);
   S.questXP=S.questXP||{};let fresh=[];
@@ -3650,7 +3651,7 @@ function freezeCheck(){if(GS().autoFreeze===false||!(S.freezes>0))return;const y
     if(ok&&GS().autoNext){const nx=$("#nx");if(nx){nx.classList.add("auto");setTimeout(()=>{if(nx.isConnected&&!nx.disabled)nx.click()},1150)}}},0)}})}}
 
 /* keyboard answers */
-document.addEventListener("keydown",e=>{if(GS().keys===false||e.metaKey||e.ctrlKey||e.altKey||e.key.length!==1)return;const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable))return;
+document.addEventListener("keydown",e=>{if(GS().keys===false||e.metaKey||e.ctrlKey||e.altKey||!e.key||e.key.length!==1)return;const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable))return;
   const k=e.key.toLowerCase();let i="1234".indexOf(k);if(i<0)i="abcd".indexOf(k);if(i<0)return;
   const scope=!ov.hidden?panel:(document.querySelector('.view[data-view="home"]:not([hidden])')?$("#daily"):null);if(!scope)return;
   const opts=[...scope.querySelectorAll(".opt")].filter(o=>!o.disabled&&!o.closest("[hidden]"));if(!opts[i])return;e.preventDefault();opts[i].click()});

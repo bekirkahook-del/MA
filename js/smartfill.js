@@ -173,7 +173,7 @@
   function bullet(e) {
     let s = strip(e && e.d);
     if (!s) return { line: "", tip: "Write a few words about what you did first." };
-    s = s.replace(/^[-•*\s]+/, "").split(/(?<=[.;])\s+|\n+/).map((p) => noDot(p)).filter(Boolean).slice(0, 3).join("; ");
+    s = s.replace(/^[-•*\s]+/, "").replace(/([.;])\s+/g,"$1\n").split(/\n+/).map((p) => noDot(p)).filter(Boolean).slice(0, 3).join("; ");
     for (const [re, rep] of WEAK) if (re.test(s)) { const rest = s.replace(re, ""), g = rest.match(/^([A-Za-z]+ing)\b/); s = g && PAST[g[1].toLowerCase()] && !/^Helped/.test(rep) ? rest : rep + rest; break; }
     s = s.replace(/^([A-Za-z]+ing)\b/, (m) => ingToPast(m));
     s = s.replace(BUZZ, "").replace(FILLER, "").replace(/\s{2,}/g, " ").trim();

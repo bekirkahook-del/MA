@@ -121,10 +121,13 @@
         const w=document.createElement("div");w.className="gw-pw lock";par.insertBefore(w,mid);
         let n=mid;while(n&&n!==stopAt){const nx=n.nextSibling;w.appendChild(n);n=nx}
         const g=document.createElement("div");g.className="gw-gate";
-        g.innerHTML=`<div class="k">Free account</div><div class="h">Build your free plan to read the rest</div><p>30 seconds: pick your school and year, get your step-by-step plan, and keep reading. Free, no card.</p><a class="go" href="${href("gate")}" data-gate-up>Build my plan and keep reading →</a><button type="button" class="skip" data-gate-in>Already have an account? Sign in</button>`;
+        g.innerHTML=`<div class="k">Free to start</div><div class="h">Build your plan to read the rest</div><p>30 seconds: pick your school and year, get your step-by-step plan, and keep reading. No card needed.</p><a class="go" href="${href("gate")}" data-gate-up>Build my plan and keep reading →</a><button type="button" class="skip" data-gate-in>Already have an account? Sign in</button><button type="button" class="skip" data-gate-keep>Keep reading without an account</button>`;
         w.after(g);
         g.querySelector("a").addEventListener("click",e=>{e.preventDefault();ev("guide_gate_click");flush();openAuthLazy("up")});
-        g.querySelector(".skip").onclick=()=>{ev("guide_gate_signin");openAuthLazy("in")};
+        g.querySelector("[data-gate-in]").onclick=()=>{ev("guide_gate_signin");openAuthLazy("in")};
+        /* Dec 12, 2026 (HELIOS): the gate had no way past it (14 d: 115 shown, 2 clicks, 1 sign-up). Guests can now read on,
+           as the Nov 21 note above always promised; the sticky bar still asks them to sign up. Revert = drop data-gate-keep. */
+        g.querySelector("[data-gate-keep]").onclick=()=>{ev("guide_gate_keep");w.classList.remove("lock");g.remove();try{flush()}catch(e){}};
         try{const ld=document.createElement("script");ld.type="application/ld+json";ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Article","headline":document.title,"isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".gw-pw"}});document.head.appendChild(ld)}catch(e){}
         ev("guide_gate_shown")}
       else if(midEl){const mid=midEl;

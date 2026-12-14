@@ -95,9 +95,16 @@
       el.innerHTML=`<div class="rw-hl"><span class="label">Prestige ${pr?"★"+pr:""} · next ★${pr+1}</span><span class="rw-go">All rewards →</span></div><div class="rw-bar"><i style="width:${pct}%"></i></div><div class="rw-hm"><span><b>${(nxt-x).toLocaleString()} XP</b> to go</span><span>${pct}%</span></div><div class="rw-perks"><span class="rw-chip">🛡️ +1 Streak Shield</span><span class="rw-chip">★ Prestige star</span></div>`}}
   {const _rh=renderHome;renderHome=function(){_rh.apply(this,arguments);try{grant();homeCard()}catch(e){console.error(e)}}}
 
+  /* ---------- new-member deal (Dec 14, 2026): only with the account's code (?code= from the email, or typed in); the server checks it ---------- */
+  const setCode=c=>{c=String(c||"").trim().toUpperCase();if(!/^NEW[0-9A-F]{6}$/.test(c))return false;try{localStorage.setItem("maOffer",JSON.stringify({c,t:Date.now()+14*864e5}))}catch(e){}return true};
+  try{setCode(new URLSearchParams(location.search).get("code"))}catch(e){}
+  const dealCode=()=>{try{const o=JSON.parse(localStorage.getItem("maOffer")||"null");return o&&o.c&&o.t>Date.now()&&!(S.pro&&S.pro.paid)?o.c:""}catch(e){return""}};
+  const offerOn=()=>!!dealCode();
+  const offerOff=()=>{try{localStorage.removeItem("maOffer")}catch(e){}};
   /* ---------- redesigned Pro page ---------- */
   renderPro=function(){const el=$("#proPage");if(!el)return;const pro=isPro(),plan=S.pro&&S.pro.plan,r=myRank();
-    const plans=[["monthly","Monthly","$9.99","/month","Full Pro with 100 AI uses a day. Cancel whenever.",null],["yearly","Yearly","$69.99","/year","Works out to $5.83 a month. Covers a full recruiting cycle.","Save 42%"],["season","Season Pass","$29","one time","4 months of Pro for recruiting season. Never renews.",null],["max","Max","$19.99","/month","Heavy prep: 400 AI uses a day, 4x Pro.","Most AI"],["maxyearly","Max Yearly","$129.99","/year","Works out to $10.83 a month. Save 46%.",null]];
+    const deal=!pro&&offerOn();
+    const plans=[deal?["monthly","Monthly","$4.49","first month","New-member price. Then $9.99 a month. Cancel whenever.","New member deal"]:["monthly","Monthly","$9.99","/month","Full Pro with 100 AI uses a day. Cancel whenever.",null],deal?["yearly","Yearly","$44.90","first year","New-member price. Then $69.99 a year.","New member deal"]:["yearly","Yearly","$69.99","/year","Works out to $5.83 a month. Covers a full recruiting cycle.","Save 42%"],["season","Season Pass","$29","one time","4 months of Pro for recruiting season. Never renews.",null],["max","Max","$19.99","/month","Heavy prep: 400 AI uses a day, 4x Pro.","Most AI"],["maxyearly","Max Yearly","$129.99","/year","Works out to $10.83 a month. Save 46%.",null]];
     const rows=[["Every training track, all 1,000+ questions",1,1],["Daily question, Rapid Fire, weekly Gauntlet",1,1],["Profile, friends, clubs, leaderboards",1,1],["LBO and DCF builders, pay ladders, The Wire",1,1],["AI uses per day (all AI features combined)","1","100","400"],["AI-graded mock interviews","Within your 1 daily AI use",1],["AI feedback on Superday debriefs and case judging, plus mistake explanations","Limited",1],["AI resume review, plus networking email and profile drafts","1 a day each",1],["Interview bank","Basic + Intermediate","Every level"],["Final rounds (Superday)","Self-graded","AI-graded"],["Firm-style packs: EB, PE, RX, markets",0,1],["Weekly plan that targets your weak spots",0,1],["Graded modeling library (cell-by-cell)","5","All 52"],["Flashcards (every question, spaced repetition)",1,1],["Weak-concept report from your quizzes and cards",0,1],["Networking CRM with follow-up dates and email drafts",0,1],["AI banker coach: ask anything about recruiting",0,1],["Plan your path (full planner)","Sample only",1],["Recruiting: openings, calendar, applications","Sample only",1],["Cheat sheet (in the app)","Sample only",1],["Who viewed your profile","Count","Names"],["Pro League + profile banners",0,1]];
     const cell=v=>v===1?'<span class="yes">✓</span>':v===0?'<span class="no">–</span>':esc(v);
     const promise=[["📚","Learning stays free","Every track and question is free forever. Pro never locks lessons."],["🏆","Pro can't buy rank","Leaderboards are earned. Pro gives you reps, not points."],["🖱️","Cancel in one click","No emails, no calls, no guilt trip."]];
@@ -114,6 +121,7 @@
       <div class="pro3-chips"><span>$9.99 / month</span><span class="best">$69.99 / year · $5.83 a month</span><span>Max from $19.99 / month</span><span>$29 Season Pass · 4 months, never renews</span></div>
       <p class="pro3-terms">3-day free trial: no card, nothing to cancel. If you pick a plan, Monthly ($9.99), Yearly ($69.99), Max ($19.99 a month) and Max Yearly ($129.99) renew until you cancel in Settings. Season Pass never renews.</p>
       <button class="btn pro3-go" type="button" id="proTrial2">Start 3-day free trial</button></section>`}
+    ${deal?`<p class="note" style="margin:0 0 10px;text-align:center;font-size:15px"><b>Code ${esc(dealCode())} applied:</b> Pro for $4.49 your first month (then $9.99) or $44.90 your first year (then $69.99).</p>`:pro?"":`<p class="note" style="margin:0 0 10px;text-align:center;font-size:14px">Have a deal code? <input id="dealIn" maxlength="9" placeholder="NEW…" style="width:110px;text-transform:uppercase" aria-label="Deal code"> <button class="ghost outline" type="button" id="dealGo">Apply</button></p>`}
     <section><div class="sec-head"><h2>Simple, student pricing</h2></div>
      <div class="plans pro2-plans">${plans.map(([k,n,p,per,d,tag])=>`<div class="plan ${k==="yearly"?"best":""}">${tag?`<span class="plan-tag">${tag}</span>`:""}<div class="label">${n}</div><div class="price">${p}<span>${per}</span></div><p>${d}</p><button class="${k==="yearly"?"btn":"ghost outline"}" data-plan="${k}">${pro&&plan===k?"Current plan":"Choose "+n}</button></div>`).join("")}</div>
      <p class="note pay-fine" style="margin:10px 0 14px;text-align:center;font-size:13px">Monthly, Yearly, Max and Max Yearly plans renew automatically at the same price until you cancel. Cancel anytime in Settings. Season Pass is a one-time payment. By continuing you agree to the <a href="/terms/" target="_blank" rel="noopener">Terms</a>; see <a href="/refund/" target="_blank" rel="noopener">Refunds</a>. Prices in USD, taxes added where required.</p></section>
@@ -126,6 +134,7 @@
     <div id="reviews" class="reviews"></div>
     <div class="faq">${[["Can I cancel anytime?","Yes. One click in Settings. You keep Pro until the end of what you paid for."],["Will Pro charge extra for new content?","No. New tracks, packs and features are included as they launch."],["Does Pro help my leaderboard rank?","Never. Rankings are earned. Pro gets you reps and feedback, not points."],["Is the free version limited?","Every track, the daily question, Rapid Fire, the Gauntlet, friends, clubs and your profile stay free forever. AI features are capped at 1 use a day."]].map(([q,a])=>`<details><summary>${q}<span class="chev"></span></summary><p>${a}</p></details>`).join("")}</div>`;
     if($("#proTrial"))$("#proTrial").onclick=()=>startPlan("trial");
+    {const dg=$("#dealGo"),di=$("#dealIn");if(dg&&di){const go=()=>{if(setCode(di.value)){renderPro();toast("Code saved. The deal price shows at checkout.")}else toast("That doesn't look like a deal code")};dg.onclick=go;di.onkeydown=e=>{if(e.key==="Enter")go()}}}
     el.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>maCheckout(b.dataset.plan,b));
     $("#proLadder").onclick=()=>maRewards();
     $("#refBtn").onclick=async()=>{const A=window.MA_AUTH;if(!(A&&A.session)){toast("Make a free account first so your invites count");window.maOpenAuth&&maOpenAuth("up");return}
@@ -187,7 +196,8 @@
     if(!(window.MA_AUTH&&MA_AUTH.session)){toast("Create a free account first so Pro is tied to you");window.maOpenAuth&&maOpenAuth("up");return}
     const t=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent="Opening checkout…"}
     (n=>{try{window.maEv&&maEv(n)}catch(e){}})("checkout_start_"+String(plan||"x").replace(/[^a-z0-9_]/g,"").slice(0,20));
-    try{const r=await authed("checkout",{plan});if(r.j&&r.j.url){location.href=r.j.url;return}
+    try{const r=await authed("checkout",{plan,...(offerOn()&&(plan==="monthly"||plan==="yearly")?{code:dealCode()}:{})});if(r.j&&r.j.url){location.href=r.j.url;return}
+      if(r.j&&(r.j.code==="offer_ineligible"||r.j.code==="offer_badcode")){offerOff();try{renderPro()}catch(e){}}
       toast(r.status===503?"Payments are almost live. Start the free trial for now.":(r.j&&r.j.error)||"Couldn't open checkout. Try again.")}
     catch(e){toast("Couldn't open checkout. Try again.")}
     if(btn){btn.disabled=false;btn.textContent=t}};

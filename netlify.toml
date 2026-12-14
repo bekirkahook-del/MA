@@ -142,6 +142,103 @@
   status = 404
   force = true
 
+[[redirects]]
+  from = "/tools/feedbot/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/calcs_inject.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/excel_hub_build.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/guideidx.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/llms_build.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/seo_boost.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/templates_build.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/toc.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/dumplevel.mjs"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/qcoverage.mjs"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# Common typed URLs (audit Dec 12, 2026): send to the right place instead of a 404
+
+[[redirects]]
+  from = "/pricing"
+  to = "/#pro"
+  status = 302
+
+[[redirects]]
+  from = "/pro"
+  to = "/#pro"
+  status = 302
+
+[[redirects]]
+  from = "/upgrade"
+  to = "/#pro"
+  status = 302
+
+[[redirects]]
+  from = "/login"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/signin"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/signup"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/sign-up"
+  to = "/"
+  status = 302
+
 # bot code, bot state and the competitor gap crawler are internal (Dec 7, 2026)
 [[redirects]]
   from = "/tools/bots/*"

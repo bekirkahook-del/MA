@@ -63,6 +63,8 @@ def merge_phrases(words, phrases):
             seg = words[i:i + len(toks)]
             if len(seg) == len(toks) and [_norm(w[0]) for w in seg] == toks:
                 tail = seg[-1][0][-1] if seg[-1][0][-1] in '.,!?' and not rep[-1] in '.,!?' else ''
+                if tail == '.' and '.' in rep:   # "mnaprep.com." reads like a typo: drop the period after a URL
+                    tail = ''
                 out.append([rep + tail, seg[0][1], seg[-1][2]]); i += len(toks); break
         else:
             out.append(list(words[i])); i += 1
@@ -75,7 +77,10 @@ def chunk_captions(words, cfg, total):
     def _rep(w):
         core = w.rstrip('.,!?:')
         r = rep.get(_norm(core))
-        return r + w[len(core):] if r and not r[-1:] in '.,!?' else (r or w)
+        suf = w[len(core):]
+        if len(suf) > 1 and suf[0] == '.' and '.' in core:   # "S.M.U.?" -> "SMU?" (abbreviation dot + real punctuation)
+            suf = suf[1:]
+        return r + suf if r and not r[-1:] in '.,!?' else (r or w)
     ws = [[_rep(w), s, e] for w, s, e in ws]
     maxc = cfg.get('max_chars', 20)
     prefer = {_norm(x) for x in cfg.get('highlight', [])}

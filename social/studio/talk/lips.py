@@ -34,6 +34,9 @@ VOWELS = set('AA AE AH AO AW AY EH ER EY IH IY OW OY UH UW'.split())
 CLASSES = ['rest', 'closed', 'fv', 'th', 'round', 'wide', 'open', 'mid', 'sh', 'cons']
 LETTER = dict(a='AE', b='B', c='K', d='D', e='EH', f='F', g='G', h='HH', i='IH', j='JH', k='K', l='L', m='M', n='N',
               o='AA', p='P', q='K', r='R', s='S', t='T', u='AH', v='V', w='W', x='K S', y='IY', z='Z')
+NAME = dict(a='EY', e='IY', i='AY', o='OW', u='Y UW', y='W AY', h='EY CH', w='D AH B AH L Y UW', r='AA R',
+            b='B IY', c='S IY', d='D IY', g='JH IY', p='P IY', t='T IY', v='V IY', z='Z IY', j='JH EY', k='K EY',
+            f='EH F', l='EH L', m='EH M', n='EH N', s='EH S', x='EH K S', q='K Y UW')
 SPECIAL = {'st': 'saint', 'vs': 'versus', 'mr': 'mister', 'dr': 'doctor', 'ib': 'i b', 'pe': 'p e', 'mna': 'm n a'}
 _CMU = None
 
@@ -52,8 +55,14 @@ def phones(word):
     t = word.lower().replace('’', "'").strip(' .,!?:;"()…')
     if not t:
         return []
-    if re.fullmatch(r'(\w\.)+\w?', t + '.') and '.' in t:        # U.S. -> u s
-        t = ' '.join(t.replace('.', ' ').split())
+    poss = t.endswith("'s") and re.fullmatch(r'(\w\.)+', t[:-2])  # A.C.C.'s -> a c c + Z
+    if poss:
+        t = t[:-2].rstrip('.')
+    if re.fullmatch(r'(\w\.)+\w?', t + '.') and '.' in t:        # U.S. -> u s (letter names: "a" says EY)
+        out = []
+        for ch in t.replace('.', ''):
+            out += NAME.get(ch, LETTER.get(ch, '')).split()
+        return out + (['Z'] if poss else [])
     m = re.fullmatch(r'(\d+)(st|nd|rd|th)?', t)
     if m:
         t = num2words(int(m.group(1)), to='ordinal' if m.group(2) else 'cardinal')

@@ -1,0 +1,250 @@
+{
+ "title": "ACC business schools, ranked (U.S. News 2027)",
+ "source": "https://poetsandquants.com/2026/09/23/u-s-news-2027-best-undergrad-business-schools-ranking-wharton-reclaims-the-solo-crown/3/",
+ "out": "out/acc-ranked.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.3,
+   "keep": 0.18
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../2026-12-07/bigeast/music.mp3",
+  "gain": 0.28
+ },
+ "whoosh": "../../2026-12-07/bigeast/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "credits": {
+  "voice": 146,
+  "stills_reused": 0,
+  "talk_shots": 0
+ },
+ "shots": [
+  {
+   "type": "talk",
+   "img": "../../lib/puppet/b1/heygen_rest.png",
+   "at": 0
+  },
+  {
+   "type": "still",
+   "img": "../../2026-12-07/bigeast/stills/b4.png",
+   "at": "w:Georgia-0.05",
+   "move": "push"
+  },
+  {
+   "type": "talk",
+   "img": "../../lib/puppet/b1/heygen_rest.png",
+   "at": "w:Notre-0.05"
+  },
+  {
+   "type": "still",
+   "img": "../../2026-12-07/bigeast/stills/b4.png",
+   "at": "w:Virginia-0.05",
+   "move": "pan-right",
+   "cutout": false
+  },
+  {
+   "type": "talk",
+   "img": "../../lib/puppet/b1/heygen_rest.png",
+   "at": "w:Carolina-0.05"
+  },
+  {
+   "type": "still",
+   "img": "../../2026-12-07/bigeast/stills/b3.png",
+   "at": "w:Sorry-0.08",
+   "move": "punch",
+   "punch": "w:Duke",
+   "shake": 0.25
+  },
+  {
+   "type": "talk",
+   "img": "../../lib/puppet/b1/heygen_rest.png",
+   "at": "w:Atlantic-0.25"
+  },
+  {
+   "type": "still",
+   "img": "../../2026-12-07/bigeast/stills/b5.png",
+   "at": "w:Pacific-0.05",
+   "move": "punch",
+   "punch": "w:Berkeley",
+   "shake": 0.25
+  },
+  {
+   "type": "talk",
+   "img": "../../lib/puppet/b1/heygen_rest.png",
+   "at": "w:Virginia#2-0.05"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:Georgia-0.05",
+   "lines": [
+    "The ACC's #1 business school",
+    "isn't UNC. Guess which?"
+   ]
+  },
+  {
+   "kind": "rank",
+   "from": "w:Georgia-0.05",
+   "to": "w:Notre-0.05",
+   "rank": "#20",
+   "name": "Georgia Tech",
+   "color": [
+    0,
+    48,
+    87
+   ],
+   "change": "-1",
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "source": "U.S. News 2027 via Poets&Quants, Sept 2026",
+   "zone": "center"
+  },
+  {
+   "kind": "rank",
+   "from": "w:Notre-0.05",
+   "to": "w:Virginia-0.05",
+   "rank": "T-15",
+   "name": "Notre Dame",
+   "color": [
+    12,
+    35,
+    64
+   ],
+   "change": "-3",
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026",
+   "zone": "lower"
+  },
+  {
+   "kind": "rank",
+   "from": "w:Virginia-0.05",
+   "to": "w:Carolina-0.05",
+   "rank": "T-12",
+   "name": "Virginia",
+   "color": [
+    35,
+    45,
+    75
+   ],
+   "sub": "same as last year",
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026",
+   "zone": "center"
+  },
+  {
+   "kind": "rank",
+   "from": "w:Carolina-0.05",
+   "to": "w:Sorry-0.08",
+   "rank": "T-6",
+   "name": "North Carolina",
+   "color": [
+    19,
+    41,
+    75
+   ],
+   "change": "+2",
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026",
+   "zone": "lower"
+  },
+  {
+   "kind": "suspense",
+   "from": "w:Atlantic-0.25",
+   "to": "w:Pacific-0.05",
+   "l1": "#1 IN THE",
+   "l2": "ACC",
+   "zone": "lower"
+  },
+  {
+   "kind": "rank",
+   "zone": "center",
+   "from": "w:Berkeley-0.02",
+   "to": "w:Virginia#2-0.05",
+   "rank": "#3",
+   "name": "UC Berkeley",
+   "color": [
+    0,
+    50,
+    98
+   ],
+   "sub": "#3 in the whole U.S.",
+   "header": "U.S. NEWS 2027 · UNDERGRAD BUSINESS",
+   "source": "U.S. News 2027 via Poets&Quants, Sept 2026"
+  },
+  {
+   "kind": "text",
+   "from": "w:Virginia#2-0.05",
+   "to": "w:M-0.1",
+   "lines": [
+    [
+     "Biggest jumps:",
+     54,
+     "white"
+    ],
+    [
+     "Virginia Tech & SMU ▲12",
+     62,
+     "yel"
+    ],
+    [
+     "both now T-39 · Your school?",
+     44,
+     "grey"
+    ]
+   ],
+   "zone": "lower"
+  },
+  {
+   "kind": "cta",
+   "from": "w:M-0.1",
+   "to": "end+1"
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../2026-12-07/bigeast/sfx/rimshot.mp3",
+   "at": "w:Duke.end+0.05",
+   "gain": 0.85
+  },
+  {
+   "file": "../../2026-12-07/bigeast/sfx/scratch.mp3",
+   "at": "w:Pacific-0.3",
+   "gain": 0.7
+  },
+  {
+   "file": "../../2026-12-07/bigeast/sfx/enter.mp3",
+   "at": "w:Berkeley-0.02",
+   "gain": 0.9
+  }
+ ],
+ "captions": {
+  "replace": {
+   "A.C.C.'s": "ACC's",
+   "U.N.C.": "UNC",
+   "S.M.U.": "SMU",
+   "twenty": "20",
+   "fifteen": "15",
+   "twelve": "12",
+   "six": "6",
+   "three": "3"
+  },
+  "phrases": [
+   [
+    "M and A Prep dot com",
+    "mnaprep.com"
+   ]
+  ],
+  "highlight": [
+   "Duke",
+   "Pacific",
+   "Berkeley",
+   "UNC",
+   "business"
+  ]
+ }
+}

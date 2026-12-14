@@ -11,7 +11,7 @@ if [ ! -x "$VENV/bin/python" ]; then
   python3 -m venv "$VENV"
   "$VENV/bin/pip" install -q --upgrade pip
   "$VENV/bin/pip" install -q torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
-  "$VENV/bin/pip" install -q transformers librosa omegaconf tyro rich pykalman imageio imageio-ffmpeg \
+  "$VENV/bin/pip" install -q num2words cmudict transformers librosa omegaconf tyro rich pykalman imageio imageio-ffmpeg \
     scikit-image scipy pyyaml tqdm opencv-python-headless onnxruntime onnx einops matplotlib moviepy
 fi
 # System python deps vstudio/qa need (APOLLO 2026-12-10 lost time installing these by hand). HERMES fix.

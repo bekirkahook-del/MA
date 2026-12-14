@@ -1,15 +1,15 @@
 {
  "out": "/home/user/MA/social/godsquad/2026-12-14/v1/out/v1-lbo-drivers.mp4",
  "duration": 33.95,
- "shots": 8,
- "rendered": 0,
- "cached": 8,
+ "shots": 7,
+ "rendered": 4,
+ "cached": 3,
  "timings_s": {
   "voice": 0.3,
-  "shots": 0.0,
-  "composite": 55.1,
-  "audio+mux": 4.2,
-  "total": 67.4
+  "shots": 110.9,
+  "composite": 50.5,
+  "audio+mux": 4.3,
+  "total": 172.9
  },
  "qa": {
   "resolution 1080x1920": {
@@ -38,11 +38,11 @@
   },
   "loudness -14 LUFS (+/-1)": {
    "pass": true,
-   "value": -14.2
+   "value": -14.1
   },
   "true peak <= -1 dBTP": {
    "pass": true,
-   "value": -3.6
+   "value": -3.7
   },
   "no black frames": {
    "pass": true,
@@ -58,7 +58,7 @@
   },
   "file < 287 MB (TikTok)": {
    "pass": true,
-   "value": "13.1 MB"
+   "value": "13.0 MB"
   },
   "_all_pass": true
  },

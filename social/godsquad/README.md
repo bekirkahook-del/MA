@@ -1,5 +1,7 @@
 # THE GOD SQUAD: M&A Prep's video production team (Bekir, Dec 9, 2026)
 
+> **Bekir, Dec 14, 2026 (beats everything below):** every video opens on Jake's face (frame 1, big and clear; vstudio first-shot `zoom: [1.8, 1.0, <face_y>, 1.3]`), and every video asks viewers to comment: end card `Comment "PREP" for the course` + mnaprep.com, caption line "Comment PREP for the IB interview course details (free to start).", IG/FB firstCommentText answers it with the utm link. No emoji on video cards.
+
 Bekir: "we go all in on pixar style and make the best production team of bots that has ever been assembled call them the god squad."
 **Bekir, Dec 9: "u will never talk to me about these agents u will do it all by urself."** Bots never message, notify or ask Bekir. Problems get fixed by the squad and logged here, nothing goes to him.
 Six scheduled bots. They make the 2 daily videos (12 PM + 6 PM ET) in the **Pixar-style 3D look only**. PS2 is dead (see top of `social/DAILY.md`).

@@ -2,14 +2,14 @@
  "out": "/home/user/MA/social/godsquad/2026-12-14/v1/out/v1-lbo-drivers.mp4",
  "duration": 33.95,
  "shots": 7,
- "rendered": 4,
- "cached": 3,
+ "rendered": 0,
+ "cached": 7,
  "timings_s": {
   "voice": 0.3,
-  "shots": 110.9,
-  "composite": 50.5,
-  "audio+mux": 4.3,
-  "total": 172.9
+  "shots": 0.0,
+  "composite": 53.5,
+  "audio+mux": 4.9,
+  "total": 65.5
  },
  "qa": {
   "resolution 1080x1920": {

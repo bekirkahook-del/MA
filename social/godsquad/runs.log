@@ -48,3 +48,4 @@
 2026-12-14 00:05 ET STORE manual (sales push): shop bridge staged 16b93e8b (/shop/, /links/ Shop block, 6 guide boxes); ships in 4 AM batch
 2026-12-14 01:17 ET site#6: deploy resumed Dec 13 (all fixes live, recheck Dec 16-20); fixed dropped sp_card events + deal guard e43b124a; DEMETER Michigan Ross outcomes dc92e2fd; 3 accts/7d
 2026-12-14 03:5x ET ZEUS ok: v1 'Jake got asked where LBO returns come from and said vibes' (LBO calculator ad + 3-driver lesson, radar 86, hook 5/5, 11 AM); v2 'Jake said Ohio State beats Michigan and got roasted' (Big Ten U.S. News 2027, radar 72, hook 5/5, 5:20 PM because rk-acc holds 8:30 PM); open-on-Jake + Comment PREP rules in; allowance 4,279
+2026-12-14 04:09 ET STORE deploy ok: shop bridge live (1dfc5268, 15 credits); fixed growth.mjs staging conflict 4d75eaa4

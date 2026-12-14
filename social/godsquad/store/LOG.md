@@ -11,6 +11,7 @@ Scoreboard: Blue Chip still unreadable (Shopify connector = DueBack, trydueback.
 - Copy rule: card text = first sentence of the live listing; no new claims. Rerun `python3 tools/shop_build.py` after any price or product change (then stage + deploy).
 - Re-check Dec 21: `shop_click` count (Supabase visits data.ev), store sessions with utm_source=mnaprep once Shopify access is back. Keep if clicks > 0; if 0 clicks in 7 d, move the box higher in the guides.
 - Fix path for blocker 1: add a SECOND Shopify connector for bluechipfinancial (the way bekirkahook@ got its own Gmail connector), so DueBack keeps its token.
+- DEPLOYED 2026-12-14 04:06 ET (deploy 1 of 2, `1dfc5268`, 7 changes, 15 credits). First try stopped on a merge conflict in `social/godsquad/growth/growth.mjs` (staging had an older copy); staging took main's file (`4d75eaa4`), merge clean, 0 deletions. Live check 04:08 ET: /shop/ 200 with 12 cards, /links/ Shop block, store box on all 6 guides, store links 200.
 
 ## 2026-12-13 - Run #5 (daily loop, 18:17 UTC)
 Recon: Shopify connector still on DueBack (blocker stands). Public storefront: 17 products. TikTok BKSupplied: balance $0, 0 pixels. No spend, no store writes. 4th straight blocked run.

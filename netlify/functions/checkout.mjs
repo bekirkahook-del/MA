@@ -1,6 +1,7 @@
 // Starts a Stripe Checkout for a signed-in user. Prices live here, so no Stripe dashboard setup is needed.
 import { json, getUser, stripe, getBilling, SITE, hitLimit, tooMany, getClub, clubActive, getClubRec, clubCodeOk } from "./_lib/common.mjs";
 import { clubQuote } from "./_lib/clubprice.mjs";
+import { codeOk } from "./_lib/deal.mjs";
 
 const PLANS = {
   monthly:  { name: "M&A Pro (Monthly)",  amount: 999,  interval: "month" },
@@ -11,7 +12,8 @@ const PLANS = {
 };
 
 // New-member deal (Bekir, Dec 14, 2026): $4.49 first month (then $9.99) or $44.90 first year (then $69.99).
-// Sent by newuser-offer-mail.mjs. Only for accounts under OFFER_DAYS old that never paid. Coupons are created on first use.
+// Needs the account's own code (sent by newuser-offer-mail.mjs, see _lib/deal.mjs). Only for accounts under OFFER_DAYS old
+// that never paid. Coupons are created on first use.
 const OFFER_DAYS = 30;
 const OFFER = {
   monthly: { id: "MNA_NEW_M449", amount_off: 999 - 449, name: "New member: $4.49 first month" },
@@ -60,7 +62,8 @@ export default async (req) => {
 
   const bill = await getBilling(user.id);
   let coupon = null;
-  if (reqBody.offer === "new" && OFFER[plan]) {
+  if (reqBody.code && OFFER[plan]) {
+    if (!codeOk(user.id, reqBody.code)) return json(400, { error: "That code doesn't match your account. Use the code from your own email.", code: "offer_badcode" });
     if (!offerOk(user, bill)) return json(409, { error: "This deal is only for new members who haven't had a paid plan. Regular prices still apply.", code: "offer_ineligible" });
     try { coupon = await ensureCoupon(OFFER[plan]); } catch (e) { console.error("checkout coupon", String(e)); return json(502, { error: "Couldn't load the deal. Try again in a minute." }); }
   }

@@ -350,6 +350,8 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
                              f'(an anchor word occurs earlier too: add #n)')
         kind = c.pop('kind')
         c.setdefault('zone', gfx.ZONE_DEFAULT[kind])
+        if c.pop('face_aware', False) and kind == 'rank' and c['zone'] == 'lower':
+            c['y_shift'] = face_shift(shots, starts, s_)
         cards.append((s_, e_, kind, c))
     if plan_only:
         for s, e, txt, hl in caps:
@@ -462,6 +464,22 @@ def composite(plan, caps, cards, spec, out, total):
 
 
 _OV = {}
+FACES = {}
+
+
+def face_shift(shots, starts, t, card_top=1040, margin=60, cap=280):
+    """face_aware cards (ATHENA, Dec 14): push a lower-third rank card below the chin of the still on screen when the
+    card lands. Chin lines live in lib/jake/faces.json ({file: chin_y_fraction}); unknown stills -> no shift.
+    The most common critic miss across 9 held videos was 'card covers Jake's chin/mouth' (C1)."""
+    if not FACES:
+        fp = os.path.join(STUDIO, '..', 'vid', 'lib', 'jake', 'faces.json')
+        FACES.update(json.load(open(fp)) if os.path.exists(fp) else {'_': 0})
+    k = max(i for i, s0 in enumerate(starts) if s0 <= t + 1e-6)
+    img = os.path.basename(shots[k].get('img') or '')
+    chin = FACES.get(img)
+    if not chin:
+        return 0
+    return int(max(0, min(cap, chin * H + margin - card_top)))
 CAP_PREF = 'lower'   # spec captions.zone: 'top' keeps captions in one place when lower-third cards come and go
 
 

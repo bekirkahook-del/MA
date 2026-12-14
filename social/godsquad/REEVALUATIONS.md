@@ -14,6 +14,13 @@ A failure = a missed daily objective in YEARPLAN.csv, a missed phase target, a k
 Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause / Change / Test (number + date) / Plan updated (yes/no).
 
 
+## 2026-12-14 ATHENA: run stalled by worker restarts (2 days running)
+- Facts: Dec 13 run idle 13.6 h (05:15 -> 18:49 ET), Dec 14 idle 11.5 h (05:20 -> 16:43 ET), both right after a worker-process restart mid-turn; ElevenLabs/Metricool connectors also dropped and reconnected 3+ times. Both days the 6 PM-ish slot was missed or nearly missed; 0 of 10 squad videos posted overall (all held by the critic).
+- Root cause: [Certain] after a worker restart the turn does not resume until the next event arrives (here: ~12 h later). [Likely] the run makes many slow serial waits (stills, voice, 15-min builds) inside one turn, so a restart lands mid-run most days.
+- Change: (1) checkpoint every paid step to main as a WIP commit (spec, vo.mp3, words.json, new stills) so any later session resumes without re-paying (done Dec 12-14); (2) renders run as background jobs, so a restart costs one build, not the run; (3) face-aware card placement in code (vstudio `face_aware` + `lib/jake/faces.json`) to remove the most common critic miss and get the first pass closer to 100, so fewer fix rounds (fewer long waits).
+- Test: Dec 15-21, ATHENA's report.md lands before 12:00 ET on >= 5 of 7 days and at least 1 squad video scores 100 by Dec 21.
+- Plan updated: no (same failure twice -> flag for HEPHAESTUS/HERMES: if still stalling by Dec 17, move ATHENA's heavy work to a fresh session per run, like HEPHAESTUS).
+
 ## 2026-12-14 ARGUS: under-100 videos posted unheld (3 days running)
 - Facts: Dec 11 holiday-return (88), Dec 12 the-number (92), Dec 14 rk-acc (88) all scored under 100 but were never set to draft. On Dec 12 `updateScheduledPost` stopped twice on an unanswered permission prompt and hung the ARGUS session. On Dec 11 a 3 h worker restart delayed the hold until the post was already live (409). On Dec 13 HERMES confirmed the prompt is still there.
 - Root cause: [Certain] this session's permission mode requires approval for Metricool `updateScheduledPost`, and nobody is present to approve an unattended run. [Likely] ARGUS is the only gate and runs late (3:41 PM) against 6 PM / 8:30 PM slots, so any stall lets posts through.

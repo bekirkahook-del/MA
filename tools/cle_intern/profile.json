@@ -1,8 +1,8 @@
 {
   "gpa": 3.6,
   "year": "freshman",
-  "has_finance_club": false,
-  "has_excel_skill": false,
+  "has_finance_club": true,
+  "has_excel_skill": true,
   "has_prior_job": true,
   "apps_per_week": 5,
   "chats_per_week": 3,

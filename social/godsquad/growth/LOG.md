@@ -8,6 +8,16 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-15 (Tue) PROMETHEUS outreach run #6: 9 sent, ARTEMIS +25
+**Scoreboard** (Supabase): 39 accounts total, 3 in the last 7 d, 0 today. Visits with src=email or cmp gso-*: 9 all-time (was 3 on Dec 11).
+**Replies:** 0 from the 18 Dec 11 + Dec 14 emails. 0 bounces, 0 opt-outs.
+**Sent 9/9** from bekirkahook@ (`Gmail_b9cfee3f`), ~4.5 min apart, gate PASS on each, template `no-link-v2-resource` (84-89 words, no link, default ask per LAW: "Could I send you the link to add to your resource list for members?"): Minnesota Carlson career (Bocock), Xavier D'Artagnan Fund (Dr. Hyland), GVSU Seidman IPO, Nebraska Wall Street Scholars, Lehigh IMG, Holy Cross HCERC, Providence SLAM, Oregon UOIG, Cal Poly FMA.
+**ARTEMIS:** +25 verified targets (Georgia Tech, Texas A&M, Ole Miss, South Carolina, Kentucky, W&M, Tufts, Temple, Cincinnati, Missouri, TCU, JMU, Wofford, Richmond, Syracuse, Pitt, Drexel, GWU, Utah, Kent State, Samford, Furman, Butler, Maryland, Wake Forest). Gmail showed 16 older career-center contacts at those schools; they're logged as `legacy` in sent.json. Blocked: Wake Forest (that inbox was already emailed Nov 14), Maryland (2 orgs already). Dropped the Northeastern grad fund. Queue: 31 sendable.
+**Bumps due:** Thu Dec 17 (the 9 Dec 11 emails). The bump may carry the tracked link (gate allows links in bumps).
+**Blockers:** none.
+
+---
+
 ## 2026-12-14 (Mon) PROMETHEUS outreach run #5: 9 sent (new no-link template)
 **Scoreboard** (Supabase): 39 accounts total, 3 in the last 7 d, 0 today. gso-* visits: 0, sign-ups: 0 (first gso emails went out Dec 11, all at night).
 **Replies:** 0 from the 9 Dec 11 emails, 0 bounces (the only bounces in the inbox belong to the DueBack salon campaign). No opt-outs.

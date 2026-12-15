@@ -403,5 +403,18 @@
   "threadId": "1a275a314ddad74a",
   "from": "bekirkahook@gmail.com",
   "template": "no-link-v1"
+ },
+ {
+  "date": "2026-12-15",
+  "at": "2026-12-15T17:04:47.096752+00:00",
+  "to": "msbocock@umn.edu",
+  "org": "Carlson School Undergraduate Student Life & Career Design",
+  "school": "University of Minnesota (Carlson)",
+  "kind": "career",
+  "type": "first",
+  "utm": "gso-carlson-school-undergraduate-student-lif",
+  "threadId": "1a27aa9e024efaba",
+  "from": "bekirkahook@gmail.com",
+  "template": "no-link-v2-resource"
  }
 ]

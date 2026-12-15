@@ -41,3 +41,11 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Change: first emails no link, under ~100 words, one yes/no question, done-for-you offer; enforced in both gates. Store audits paused.
 - Test: reply rate > 0 within the next 40 DueBack firsts (target date Dec 22); else switch vertical to groomers + detailers (kill rule).
 - Plan updated: yes (MASTERPLAN.md, YEARPLAN.csv).
+
+## 2026-12-15 STORE: Blue Chip store went dark (402, unpaid)
+- Facts: bluechipfinancial.myshopify.com returns 402 "Store unavailable" on Dec 15; live Dec 9. No Shopify billing mail in the two connected Gmail inboxes (store owner inbox not connected).
+- Root cause: [Likely] Shopify plan bill not paid (trial ended / card failed); bills go to an inbox no bot reads.
+- Change: Poseidon's daily loop starts with a storefront status check (HTTP 200 vs 402) before any store work; 402 = stop all store spend and flag owner billing.
+- Test: Dec 22, storefront returns 200 and status check line present in store LOG each run.
+- Plan updated: store division blocked until billing fixed.
+- Side note: Gmail in:sent shows ~30 DueBack firsts Dec 15 00:09-00:11 UTC (7:09 PM ET Dec 14), seconds apart: breaks the 9-4 window and 4-min spacing from the Dec 14 entry. Gate was bypassed again; same failure twice -> rethink how DueBack sends are triggered.

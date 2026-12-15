@@ -57,3 +57,7 @@ Fixes applied (old -> new, undo = set old value back):
 - compareAtPrice removed on 4 products created Dec 1 that never sold at the "was" price (fake-discount risk): Stock Pitch Pro 19.00 -> none, Finance Internship Kit 18.00 -> none, Beginner Investing Playbook 9.00 -> none, Budget + Net Worth System 15.00 -> none.
 - Kept Starter Bundle compare-at 38.00: it equals the current prices of the items inside sold on their own (12+12+5+9+0).
 Open leaks for next runs: see `RECON-2026-12-09.md`.
+
+## 2026-12-15 billing check (manual session)
+- Blue Chip Financial (bluechipfinancial.myshopify.com): storefront returns HTTP 402 "This store is currently unavailable" = Shopify store frozen/unpaid. Was live Dec 9 (Hestia edits). All store work (ads, Iris, Hestia) is blocked until the Shopify bill is paid in admin > Settings > Billing. Only the owner can pay.
+- DueBack (trydueback.com, p07x-evnsb7-xu): Admin API answers, plan Basic, not a dev store, storefront 200. Paid and live.

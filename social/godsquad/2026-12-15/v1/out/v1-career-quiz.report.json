@@ -1,0 +1,99 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-15/v1/out/v1-career-quiz.mp4",
+ "duration": 28.61,
+ "shots": 8,
+ "rendered": 8,
+ "cached": 0,
+ "timings_s": {
+  "voice": 0.3,
+  "shots": 340.2,
+  "composite": 45.5,
+  "audio+mux": 3.8,
+  "total": 395.6
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 28.52
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "28.52 vs 28.61"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.0
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -3.4
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "13.8 MB"
+  },
+  "_all_pass": true
+ },
+ "credits": {
+  "voice": 182,
+  "heygen_hook": 606,
+  "new_still": 153
+ },
+ "captions": [
+  "My mom asked what",
+  "I want to do.",
+  "I said,",
+  "\"finance.\"",
+  "She said,",
+  "\"Doing what?\"",
+  "I said,",
+  "\"Finance...",
+  "harder.\"",
+  "My whole plan",
+  "was a LinkedIn",
+  "banner.",
+  "So I took",
+  "the career quiz",
+  "on M&A Prep.",
+  "8 quick questions",
+  "about how you like",
+  "to work.",
+  "You get your best",
+  "fit,",
+  "a runner-up,",
+  "and where to start.",
+  "It's just for fun.",
+  "Which is more than",
+  "my plan.",
+  "Comment PREP",
+  "for the course."
+ ]
+}

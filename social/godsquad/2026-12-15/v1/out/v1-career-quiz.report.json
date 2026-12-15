@@ -2,14 +2,14 @@
  "out": "/home/user/MA/social/godsquad/2026-12-15/v1/out/v1-career-quiz.mp4",
  "duration": 28.61,
  "shots": 8,
- "rendered": 8,
- "cached": 0,
+ "rendered": 5,
+ "cached": 3,
  "timings_s": {
-  "voice": 0.3,
-  "shots": 340.2,
-  "composite": 45.5,
-  "audio+mux": 3.8,
-  "total": 395.6
+  "voice": 0.2,
+  "shots": 38.1,
+  "composite": 47.4,
+  "audio+mux": 3.3,
+  "total": 94.8
  },
  "qa": {
   "resolution 1080x1920": {
@@ -58,7 +58,7 @@
   },
   "file < 287 MB (TikTok)": {
    "pass": true,
-   "value": "13.8 MB"
+   "value": "14.1 MB"
   },
   "_all_pass": true
  },

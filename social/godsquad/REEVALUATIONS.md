@@ -29,6 +29,13 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Test: by Dec 21, (guide_gate_click + guide_gate_keep) / guide_gate_shown >= 5% (now 0/27), and weekly sign-ups >= 5.
 - Plan updated: no (flag for Prometheus' outreach runs: email is now the only active channel besides search; check PEITHO's sent -> visits on Dec 18).
 
+## 2026-12-15 STORE: Blue Chip store went offline (HTTP 402)
+- Facts: Dec 15 18:17Z, bluechipfinancial.myshopify.com /, /products.json, /collections/all all return 402 "This store is currently unavailable" (verified with curl). Dec 14 18:17Z it served 17 products. 0 orders ever; Basic plan per LAW.md.
+- Root cause: [Likely] Shopify plan/billing lapsed or the store was paused/deactivated from the owner side; the squad has no billing or admin access to this store (connector is on DueBack). [Certain] store division has now failed for 6 straight runs and the store itself is down = same failure repeated, so the endeavor plan is wrong, not the tactics.
+- Change: store division goes to PROBE-ONLY: each run = 1 curl of the storefront + ad balance, 1 runs.log line, no agents dispatched, no assets made, no credits spent, until the store returns 200. All store-tied post scripts are frozen (no traffic sent to a dead store). Rethink of the whole column (offer/channel) parked in MASTERPLAN review until the store is back or the owner closes it for good.
+- Test: by Dec 22 either the store returns 200 (then resume normal loop and upload the 23 gallery images) or it stays 402 (then mark the store division DORMANT in MASTERPLAN.md and stop its two scheduled runs to save credits).
+- Plan updated: yes (LAW.md PROBE-ONLY rule).
+
 ## 2026-12-15 STORE (Poseidon): 5 daily runs in a row did nothing (Dec 10-14)
 - Facts: runs #2-#6 each found the Shopify connector on the DueBack store (p07x-evnsb7-xu), TikTok ad balance $0, 0 pixels. 0 store writes, 0 spend, 0 orders since Dec 9. The 23 gallery images built Dec 10 are still not uploaded. Public storefront unchanged at 17 products.
 - Root cause: [Certain] the shared Shopify connector was re-pointed to DueBack and the squad won't switch it (that would revoke DueBack's token). [Certain] the daily loop has no work path that doesn't go through Shopify Admin or paid ads, so every run re-checks the same blockers and stops. [Likely] the real bottleneck is traffic (28 sessions/week before the block), which needs no Shopify write at all.

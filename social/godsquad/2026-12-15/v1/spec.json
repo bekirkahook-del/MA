@@ -1,79 +1,80 @@
 {
  "title": "Jake got asked which finance job he wants and said finance",
+ "script": "My mom asked what I want to do. I said, \"finance.\" She said, \"Doing what?\" I said, \"Finance... harder.\" My whole plan was a LinkedIn banner. So I took the career quiz on M and A Prep. Eight quick questions about how you like to work. You get your best fit, a runner-up, and where to start. It's just for fun. Which is more than my plan. Comment PREP for the course.",
  "out": "out/v1-career-quiz.mp4",
  "voice": {
   "file": "vo.mp3",
   "words": "words.json",
   "tighten": {
-   "max_gap": 0.3,
+   "max_gap": 3.0,
    "keep": 0.18
   }
  },
- "tail": 0.6,
+ "tail": 3.3,
  "music": {
   "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
-  "gain": 0.24
+  "gain": 0.38,
+  "duck_ratio": 3,
+  "skip": 2.5,
+  "floor": 0.3
  },
  "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
- "whoosh_gain": 0.4,
- "script": "My mom asked what I want to do. I said, \"finance.\" She said, \"Doing what?\" I said, \"Finance... harder.\" My whole plan was a LinkedIn banner. So I took the career quiz on M and A Prep. Eight quick questions about how you like to work. You get your best fit, a runner-up, and where to start. It's just for fun. Which is more than my plan. Comment PREP for the course.",
+ "whoosh_gain": 0.8,
  "credits": {
-  "voice_est": 180,
-  "heygen_hook_est": 760,
-  "new_stills_est": 229
+  "voice": 182,
+  "heygen_hook": 606,
+  "new_still": 153
  },
  "shots": [
   {
    "type": "clip",
-   "src": "../../../vid/lib/talk/quiz-hook-heygen.mp4",
-   "at": 0,
-   "zoom": [
-    1.8,
-    1.0,
-    0.35,
-    1.3
-   ],
-   "todo": "HeyGen <=4 s from dorm-panic-facecam.jpg"
+   "src": "../../../vid/lib/talk/quiz-hook-heygen-tight.mp4",
+   "at": 0
   },
   {
    "type": "still",
    "img": "../../../vid/lib/jake/mom-call-sheepish.jpg",
    "at": "w:She-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cringe-laptop-email-lit.jpg",
+   "at": "w:I#3-0.05",
    "move": "punch",
-   "punch": "w:harder.",
-   "todo": "NEW nano-banana"
+   "punch": "w:harder.\""
   },
   {
    "type": "still",
    "img": "../../../vid/lib/jake/smug-typing-again.jpg",
-   "at": "w:whole-0.3",
+   "at": "w:My#2-0.05",
    "move": "punch",
    "punch": "w:banner."
   },
   {
    "type": "clip",
-   "src": "cap/quiz-landing.mp4",
-   "at": "w:So-0.05",
-   "todo": "recording starts on this line"
-  },
-  {
-   "type": "clip",
-   "src": "cap/quiz-answers.mp4",
-   "at": "w:Eight-0.05",
-   "todo": "tap 3 answers, ~1 per second"
-  },
-  {
-   "type": "clip",
-   "src": "cap/quiz-result.mp4",
-   "at": "w:get-0.3",
-   "todo": "See my result -> best fit, runner-up, where to start"
+   "src": "cap/quiz-framed.mp4",
+   "at": "w:So+0.03"
   },
   {
    "type": "still",
    "img": "../../../vid/lib/jake/facepalm-dorm-night-lit.jpg",
-   "at": "w:just-0.3",
+   "at": "w:It's-0.05",
    "move": "punch",
    "punch": "w:plan.#2"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/lbo-vibes-shrug.jpg",
+   "at": "w:Comment-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/smug-typing-again-blur.jpg",
+   "at": "end-3.2",
+   "move": "push",
+   "cutout": false
   }
  ],
  "cards": [
@@ -82,45 +83,102 @@
    "from": 0,
    "to": "w:She-0.05",
    "lines": [
-    "Finance, but which job?",
-    "8 questions."
+    "My mom asked what",
+    "I want to do."
    ],
-   "y": 360
+   "sizes": [
+    104,
+    104
+   ],
+   "y": 1185,
+   "hide_captions": true,
+   "note": "Jake is fictional \u00b7 AI-generated"
+  },
+  {
+   "kind": "text",
+   "from": "w:So+0.03",
+   "to": "w:Eight-0.05",
+   "zone": "under",
+   "opaque": true,
+   "lines": [
+    [
+     "Career quiz",
+     62,
+     "white"
+    ]
+   ]
   },
   {
    "kind": "text",
    "from": "w:Eight-0.05",
-   "to": "w:get-0.3",
+   "to": "w:You-0.05",
+   "zone": "under",
+   "opaque": true,
    "lines": [
     [
-     "8",
-     170,
+     "8 questions",
+     104,
      "yel"
-    ],
-    [
-     "QUICK QUESTIONS",
-     70,
-     "white"
     ]
-   ],
-   "zone": "lower",
-   "opaque": true
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:You-0.05",
+   "to": "w:runner-up,-0.05",
+   "zone": "under",
+   "opaque": true,
+   "lines": [
+    [
+     "Best fit: Investment banking",
+     50,
+     "yel"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:runner-up,-0.05",
+   "to": "w:where-0.05",
+   "zone": "under",
+   "opaque": true,
+   "lines": [
+    [
+     "Runner-up: Private equity",
+     54,
+     "yel"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:where-0.05",
+   "to": "w:It's-0.05",
+   "zone": "under",
+   "opaque": true,
+   "lines": [
+    [
+     "+ where to start",
+     62,
+     "yel"
+    ]
+   ]
   },
   {
    "kind": "cta",
-   "from": "end-3",
+   "from": "end-3.2",
    "to": "end",
    "lines": [
     "Comment \"PREP\" for the course",
     "mnaprep.com",
-    "free to start"
+    "free to start \u00b7 link in bio"
    ]
   }
  ],
  "sfx": [
   {
    "file": "../../../vid/lib/sfx/scratch.mp3",
-   "at": "w:harder..end+0.05",
+   "at": "w:harder.\".end+0.05",
    "gain": 0.8
   },
   {
@@ -129,8 +187,28 @@
    "gain": 0.85
   },
   {
+   "file": "../../../vid/lib/sfx/slide.mp3",
+   "at": "w:So-0.1",
+   "gain": 0.7
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:Eight-0.05",
+   "gain": 0.6
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:You-0.05",
+   "gain": 0.7
+  },
+  {
    "file": "../../../vid/lib/sfx/ooh.mp3",
    "at": "w:plan.#2.end+0.05",
+   "gain": 0.6
+  },
+  {
+   "file": "../../../vid/lib/sfx/slide.mp3",
+   "at": "w:Comment-0.1",
    "gain": 0.6
   }
  ],
@@ -145,10 +223,15 @@
    ]
   ],
   "highlight": [
-   "finance.",
-   "harder.",
+   "finance.\"",
+   "what?\"",
+   "harder.\"",
    "banner.",
+   "quiz",
+   "questions",
+   "fit,",
    "runner-up,",
+   "fun.",
    "PREP"
   ]
  }

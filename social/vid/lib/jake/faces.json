@@ -17,5 +17,10 @@
  "panic-closeup-phone.jpg": 0.62,
  "buffering-stare-4am.jpg": 0.8,
  "floor-deadpan-topdown.jpg": 0.42,
- "empty-inbox-slump-lit.jpg": 0.55
+ "empty-inbox-slump-lit.jpg": 0.55,
+ "_banned": {
+  "send-proud-dorm-lit.jpg": "Dec 13 partial blur patch leaves a hard-edged rectangle (Dec 14 critic C3)"
+ },
+ "mom-call-sheepish.jpg": 0.5,
+ "lbo-vibes-shrug.jpg": 0.5
 }

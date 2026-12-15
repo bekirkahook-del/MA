@@ -340,6 +340,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
     global CAP_PREF
     CAP_PREF = spec.get('captions', {}).get('zone', 'lower')
     _OV.clear()
+    lint(spec, words)
     cards = []
     for c in spec.get('cards', []):
         c = dict(c)
@@ -528,6 +529,28 @@ def overlay_at(sec, caps, cards):
         _OV.clear()
     _OV[key] = layer
     return layer
+
+
+def lint(spec, words):
+    """Pre-render checks for misses the blind critic kept finding (APOLLO reevaluation, Dec 15).
+    1. A hook card must say what the voice says (Dec 14 D1/F1: card "Where do" vs voice "Where did the").
+    2. No still from the _banned list in lib/jake/faces.json (stills with known artifacts)."""
+    nrm = lambda t: re.sub(r"[^a-z0-9 ]", "", t.lower().replace("-", " ")).split()
+    said = nrm(' '.join(w[0] for w in words))
+    for c in spec.get('cards', []):
+        if c.get('kind') == 'hook' and not c.get('lint_ok'):
+            txt = nrm(' '.join(x if isinstance(x, str) else x[0] for x in c.get('lines', [])))
+            if txt and ' '.join(txt) not in ' '.join(said):
+                raise ValueError(f'lint: hook card {c.get("lines")!r} is not said in the voice; match the words '
+                                 f'or set "lint_ok": true for a deliberate paraphrase')
+    try:
+        banned = json.load(open(os.path.join(STUDIO, '..', 'vid', 'lib', 'jake', 'faces.json'))).get('_banned', {})
+    except (OSError, ValueError):
+        banned = {}
+    for sh in spec.get('shots', []):
+        b = os.path.basename(sh.get('img', '') or '')
+        if b in banned:
+            raise ValueError(f'lint: still {b} is banned: {banned[b]}')
 
 
 def mix_audio(spec, vo, D, cut_times, clock, out):

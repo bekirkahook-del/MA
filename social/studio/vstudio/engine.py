@@ -543,6 +543,17 @@ def lint(spec, words):
             if txt and ' '.join(txt) not in ' '.join(said):
                 raise ValueError(f'lint: hook card {c.get("lines")!r} is not said in the voice; match the words '
                                  f'or set "lint_ok": true for a deliberate paraphrase')
+    # 3. Safe zone (Dec 15 critic C2): TikTok/Reels draw the username + caption over the bottom ~450 px.
+    #    Render each text/hook card once; nothing opaque may reach below y=1430 (the CTA card is exempt: own layout).
+    for c in spec.get('cards', []):
+        kind = c.get('kind')
+        if kind not in ('hook', 'text') or c.get('lint_ok'):
+            continue
+        params = {k: v for k, v in c.items() if k not in ('kind', 'from', 'to', 'hide_captions', 'face_aware', 'lint_ok')}
+        params.setdefault('zone', gfx.ZONE_DEFAULT[kind])
+        bb = gfx.CARDS[kind](1.0, **params).getchannel('A').point(lambda a: 255 if a > 40 else 0).getbbox()
+        if bb and bb[3] > 1430:
+            raise ValueError(f'lint: {kind} card {c.get("lines")!r} reaches y={bb[3]} (> 1430, the app UI band)')
     try:
         banned = json.load(open(os.path.join(STUDIO, '..', 'vid', 'lib', 'jake', 'faces.json'))).get('_banned', {})
     except (OSError, ValueError):

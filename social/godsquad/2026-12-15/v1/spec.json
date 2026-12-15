@@ -87,14 +87,12 @@
    "from": 0,
    "to": "w:I#2-0.05",
    "lines": [
-    "My mom asked what",
-    "I want to do."
+    "My mom asked what I want to do."
    ],
    "sizes": [
-    104,
-    104
+    66
    ],
-   "y": 1185,
+   "y": 1200,
    "hide_captions": true,
    "note": "Jake is fictional \u00b7 AI-generated"
   },
@@ -102,7 +100,7 @@
    "kind": "text",
    "from": "w:So+0.03",
    "to": "w:Eight-0.05",
-   "zone": "under",
+   "zone": "low",
    "opaque": true,
    "lines": [
     [
@@ -116,12 +114,12 @@
    "kind": "text",
    "from": "w:Eight-0.05",
    "to": "w:best-0.05",
-   "zone": "under",
+   "zone": "low",
    "opaque": true,
    "lines": [
     [
      "8 questions",
-     104,
+     90,
      "yel"
     ]
    ]
@@ -130,7 +128,7 @@
    "kind": "text",
    "from": "w:best-0.05",
    "to": "w:runner-up,-0.05",
-   "zone": "under",
+   "zone": "low",
    "opaque": true,
    "lines": [
     [
@@ -144,7 +142,7 @@
    "kind": "text",
    "from": "w:runner-up,-0.05",
    "to": "w:where-0.05",
-   "zone": "under",
+   "zone": "low",
    "opaque": true,
    "lines": [
     [
@@ -158,7 +156,7 @@
    "kind": "text",
    "from": "w:where-0.05",
    "to": "w:It's-0.05",
-   "zone": "under",
+   "zone": "low",
    "opaque": true,
    "lines": [
     [

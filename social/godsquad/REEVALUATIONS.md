@@ -14,6 +14,13 @@ A failure = a missed daily objective in YEARPLAN.csv, a missed phase target, a k
 Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause / Change / Test (number + date) / Plan updated (yes/no).
 
 
+## 2026-12-15 GROWTH (Prometheus): sign-ups fell to 3/week, 0.29% visit -> account (target 1%)
+- Facts: auth.users (no mailinator): 3 new accounts in the last 7 d vs 7 the week before. 1,049 visits in 7 d. Since the Dec 13 deploy, 0 lesson_open, 0 guide_gate_click, 0 invite opens. In-app (IG/FB ad) visits dropped from ~33/day (Dec 7-9) to ~1/day.
+- Root cause: [Likely] the paid IG/FB campaign (cmp 120256201273930558) stopped, and it brought most of the phone traffic and ~1/3 of sign-ups. [Certain] 4 of 6 site fixes sat on staging Dec 9-13 (no deploy), so the funnel didn't change that week. [Likely] remaining traffic is guide readers on desktop who bounce at the mid-article gate (27 shown, 0 clicks since the deploy).
+- Change: the growth runs now check the live funnel first, then work the biggest *current* source. With the ads off, that is guide readers: next HELIOS step is the guide gate's copy/position, measured on `guide_gate_click + guide_gate_keep` per `guide_gate_shown`. NIKE added the signed-in invite ask so the users we have can bring the next ones.
+- Test: by Dec 21, (guide_gate_click + guide_gate_keep) / guide_gate_shown >= 5% (now 0/27), and weekly sign-ups >= 5.
+- Plan updated: no (flag for Prometheus' outreach runs: email is now the only active channel besides search; check PEITHO's sent -> visits on Dec 18).
+
 ## 2026-12-15 STORE (Poseidon): 5 daily runs in a row did nothing (Dec 10-14)
 - Facts: runs #2-#6 each found the Shopify connector on the DueBack store (p07x-evnsb7-xu), TikTok ad balance $0, 0 pixels. 0 store writes, 0 spend, 0 orders since Dec 9. The 23 gallery images built Dec 10 are still not uploaded. Public storefront unchanged at 17 products.
 - Root cause: [Certain] the shared Shopify connector was re-pointed to DueBack and the squad won't switch it (that would revoke DueBack's token). [Certain] the daily loop has no work path that doesn't go through Shopify Admin or paid ads, so every run re-checks the same blockers and stops. [Likely] the real bottleneck is traffic (28 sessions/week before the block), which needs no Shopify write at all.

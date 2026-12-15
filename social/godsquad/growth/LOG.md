@@ -20,6 +20,16 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-15 (Tue, 1:17 AM ET) PROMETHEUS site run #7: HELIOS + NIKE
+**Scoreboard:** 39 accounts total, 0 today, **3 in the last 7 d** (prev 7 d: 7). 1,049 visits in 7 d -> **0.29% visit -> account** (YEARPLAN target 1%). Reevaluation filed in `../REEVALUATIONS.md`.
+**Since the Dec 13 20:00 deploy:** `sp_card_iab` 4, `sp_card_first` 1 (the event fix `e43b124a` went live Dec 14 04:06 and works), `guide_gate_shown` 27, `guide_gate_keep` 0, `guide_gate_click` 0, `lesson_open` 0, `invite_*` 0. In-app traffic fell to ~4 visits (the IG/FB ad looks paused; ig src went from ~33/day to 0). Re-check window Dec 16-20 stands, but the in-app sample will be too small to judge.
+**HELIOS:** no new site fix tonight; both funnel fixes are live and still collecting data.
+**NIKE (Tue): loop step = invite ask for signed-in players.** K = 0; 0 invite opens since the deploy. `grow.js` `onLevel()` returned right away for signed-in users, so the people who can actually invite were never asked.
+- Change (staging `d3bb62a6`): after a signed-in player's 1st and 3rd level clear, a small bottom card says "Level 1 cleared. Bring a friend? Every 3 friends who join and clear Level 1 gets you 7 days of Pro." (matches `refer.mjs`), with an Invite friends button that opens `maInvite`. Shown once per milestone, auto-hides after 20 s, skips if another popup (`.gw-ov`, `.pl-card` poll) is up and retries at the next clear. Events: `invite_nudge_shown` / `_click` / `_dismiss`.
+- Truth fix: the guest save popup said "Free forever. No card needed" -> "Free to start. No card needed".
+- Playwright (iPhone 13 + IG UA, faked session + 1 level): card shown, tap -> invite sheet opens (`invite_open_friends`), 0 errors. First pass collided with the poll popup; guarded and rechecked. Tests 219/0.
+**Re-check:** 3-7 days after the next deploy: invite_nudge_shown -> click rate, invite_open, refby rows.
+
 ## 2026-12-14 (Mon, 1:17 AM ET) PROMETHEUS site run #6: HELIOS + DEMETER
 **Scoreboard:** 39 accounts total, 0 today, **3 in the last 7 d** (prev 7 d: 8).
 **Shipped:** the Dec 13 20:00 ET deploy took live the in-app Level 1 path (`b7492869`), NYU Stern (`0b3107b1`), invite share (`b4ded002`), guide-gate keep-reading (`2ada6f73`), smartfill (`fb63c350`) and the deploy.sh mass-delete guard. Live files checked with curl: all 4 markers present.

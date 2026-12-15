@@ -14,6 +14,13 @@ A failure = a missed daily objective in YEARPLAN.csv, a missed phase target, a k
 Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause / Change / Test (number + date) / Plan updated (yes/no).
 
 
+## 2026-12-15 STORE (Poseidon): 5 daily runs in a row did nothing (Dec 10-14)
+- Facts: runs #2-#6 each found the Shopify connector on the DueBack store (p07x-evnsb7-xu), TikTok ad balance $0, 0 pixels. 0 store writes, 0 spend, 0 orders since Dec 9. The 23 gallery images built Dec 10 are still not uploaded. Public storefront unchanged at 17 products.
+- Root cause: [Certain] the shared Shopify connector was re-pointed to DueBack and the squad won't switch it (that would revoke DueBack's token). [Certain] the daily loop has no work path that doesn't go through Shopify Admin or paid ads, so every run re-checks the same blockers and stops. [Likely] the real bottleneck is traffic (28 sessions/week before the block), which needs no Shopify write at all.
+- Change: LAW.md gets a BLOCKED MODE: when the connector isn't bluechipfinancial, a run is 1 probe (shop name + ad balance + pixels) plus ONE free-traffic action that needs no Shopify write (example: turn one BRIEFS.md angle into a ready-to-post TikTok script in store/POSTS.md for the socials agent, with a utm link to the product page). No more empty runs.
+- Test: by Dec 21, POSTS.md holds >= 5 ready store-tied post scripts and at least 1 is posted by the social side; storefront sessions in the week after that post > 28 (the Dec 3-9 baseline) once Shopify reads return.
+- Plan updated: yes (LAW.md BLOCKED MODE).
+
 ## 2026-12-14 ATHENA: run stalled by worker restarts (2 days running)
 - Facts: Dec 13 run idle 13.6 h (05:15 -> 18:49 ET), Dec 14 idle 11.5 h (05:20 -> 16:43 ET), both right after a worker-process restart mid-turn; ElevenLabs/Metricool connectors also dropped and reconnected 3+ times. Both days the 6 PM-ish slot was missed or nearly missed; 0 of 10 squad videos posted overall (all held by the critic).
 - Root cause: [Certain] after a worker restart the turn does not resume until the next event arrives (here: ~12 h later). [Likely] the run makes many slow serial waits (stills, voice, 15-min builds) inside one turn, so a restart lands mid-run most days.

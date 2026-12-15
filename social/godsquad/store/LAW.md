@@ -47,3 +47,6 @@ Paid tools and credits (AI video/image credits, apps, subscriptions) are paid en
 5. Iris: free traffic actions (affiliates, Shop showcase, pins, cross-links).
 6. Ares: launch/adjust paid tests only if all gates pass.
 7. Write the run to LOG.md, add a line to `social/godsquad/runs.log`, commit, push (`social/` never triggers a site deploy).
+
+## BLOCKED MODE (Dec 15, 2026, from REEVALUATIONS.md)
+When the Shopify connector does not point at bluechipfinancial (or paid gates fail with nothing else to do): a run = 1 probe (shop name, ad balance, pixels) + ONE free-traffic action that needs no Shopify write (e.g. a ready-to-post TikTok script in `store/POSTS.md`, built from a BRIEFS.md angle, with a utm link to the product page; social rules in `social/DAILY.md` still apply). Never log an empty run again.

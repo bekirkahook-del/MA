@@ -1,0 +1,15 @@
+{
+  "name": "dealer-textback",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Missed-call and web-lead text-back bot for a car dealership (Twilio + Claude).",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "*"
+  }
+}

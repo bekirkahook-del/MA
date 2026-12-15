@@ -1,0 +1,18 @@
+{
+  "dealership": "Example Motors",
+  "city": "Columbus, OH",
+  "address": "123 Example Rd, Columbus, OH 43215",
+  "hours": "Mon-Fri 9am-8pm, Sat 9am-6pm, Sun closed",
+  "timezone": "America/New_York",
+  "salesLine": "+16145550100",
+  "managerPhone": "+16145550199",
+  "twilioNumber": "+16145550123",
+  "ringSeconds": 20,
+  "quietStart": 21,
+  "quietEnd": 8,
+  "facts": [
+    "We sell new and used cars and take trade-ins.",
+    "Test drives need a valid driver's license.",
+    "Financing is available; a finance manager confirms terms in person."
+  ]
+}

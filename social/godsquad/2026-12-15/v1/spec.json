@@ -35,21 +35,23 @@
    "type": "still",
    "img": "../../../vid/lib/jake/mom-call-sheepish.jpg",
    "at": "w:She-0.05",
-   "move": "push"
+   "move": "push",
+   "cutout": false
   },
   {
    "type": "still",
    "img": "../../../vid/lib/jake/cringe-laptop-email-lit.jpg",
    "at": "w:I#3-0.05",
-   "move": "punch",
-   "punch": "w:harder.\""
+   "move": "push",
+   "cutout": false
   },
   {
    "type": "still",
    "img": "../../../vid/lib/jake/smug-typing-again.jpg",
    "at": "w:My#2-0.05",
    "move": "punch",
-   "punch": "w:banner."
+   "punch": "w:banner.",
+   "cutout": false
   },
   {
    "type": "clip",
@@ -61,13 +63,15 @@
    "img": "../../../vid/lib/jake/facepalm-dorm-night-lit.jpg",
    "at": "w:It's-0.05",
    "move": "punch",
-   "punch": "w:plan.#2"
+   "punch": "w:plan.#2",
+   "cutout": false
   },
   {
    "type": "still",
    "img": "../../../vid/lib/jake/lbo-vibes-shrug.jpg",
    "at": "w:Comment-0.05",
-   "move": "push"
+   "move": "push",
+   "cutout": false
   },
   {
    "type": "still",
@@ -81,7 +85,7 @@
   {
    "kind": "hook",
    "from": 0,
-   "to": "w:She-0.05",
+   "to": "w:I#2-0.05",
    "lines": [
     "My mom asked what",
     "I want to do."
@@ -111,7 +115,7 @@
   {
    "kind": "text",
    "from": "w:Eight-0.05",
-   "to": "w:You-0.05",
+   "to": "w:best-0.05",
    "zone": "under",
    "opaque": true,
    "lines": [
@@ -124,7 +128,7 @@
   },
   {
    "kind": "text",
-   "from": "w:You-0.05",
+   "from": "w:best-0.05",
    "to": "w:runner-up,-0.05",
    "zone": "under",
    "opaque": true,
@@ -197,11 +201,6 @@
    "gain": 0.6
   },
   {
-   "file": "../../../vid/lib/sfx/enter.mp3",
-   "at": "w:You-0.05",
-   "gain": 0.7
-  },
-  {
    "file": "../../../vid/lib/sfx/ooh.mp3",
    "at": "w:plan.#2.end+0.05",
    "gain": 0.6
@@ -210,6 +209,11 @@
    "file": "../../../vid/lib/sfx/slide.mp3",
    "at": "w:Comment-0.1",
    "gain": 0.6
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:best-0.05",
+   "gain": 0.75
   }
  ],
  "captions": {

@@ -560,5 +560,18 @@
   "kind": "career",
   "type": "legacy",
   "note": "sent before the growth division (Gmail in:sent)"
+ },
+ {
+  "date": "2026-12-15",
+  "at": "2026-12-15T17:09:10.898094+00:00",
+  "to": "hylandd@xavier.edu",
+  "org": "D'Artagnan Capital Fund",
+  "school": "Xavier University",
+  "kind": "fund",
+  "type": "first",
+  "utm": "gso-d-artagnan-capital-fund",
+  "threadId": "1a27aade947d4cfd",
+  "from": "bekirkahook@gmail.com",
+  "template": "no-link-v2-resource"
  }
 ]

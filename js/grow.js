@@ -36,7 +36,7 @@
   addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});
   window.maEv=ev;
 
-  const css=`.gw-ov{position:fixed;inset:0;z-index:9998;background:rgba(10,16,32,.55);display:grid;place-items:center;padding:16px;animation:gwIn .2s ease}
+  const css=`.gw-inv{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9998;max-width:440px;margin:0 auto;background:var(--sheet,#fff);border:1px solid var(--rule,#D3D9E4);border-left:4px solid var(--cobalt,#2448D8);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.16);padding:12px 40px 12px 14px;font-size:14px;color:var(--ink,#13203B)}.gw-inv b{display:block;margin-bottom:2px}.gw-inv span{display:block;color:var(--ink-2,#4A5672);font-size:13.5px;margin-bottom:8px}.gw-inv .go{font:inherit;font-weight:700;font-size:14px;background:var(--cobalt,#2448D8);color:#fff;border:0;border-radius:999px;padding:7px 14px;cursor:pointer}.gw-inv .x{position:absolute;top:6px;right:8px;font-size:20px;background:none;border:0;color:var(--ink-2,#4A5672);cursor:pointer}.gw-ov{position:fixed;inset:0;z-index:9998;background:rgba(10,16,32,.55);display:grid;place-items:center;padding:16px;animation:gwIn .2s ease}
 .gw-box{position:relative;width:min(420px,100%);background:var(--sheet,#fff);color:var(--ink,#13203B);border-radius:6px;padding:26px 24px 20px;box-shadow:0 24px 60px rgba(0,0,0,.3);text-align:center}
 .gw-ic{font-size:40px;line-height:1}.gw-box h2{font-size:22px;margin:10px 0 6px}.gw-box p{font-size:15px;color:var(--ink-2,#4A5672);margin:0 0 14px;line-height:1.45}
 .gw-xp{display:inline-block;font-family:var(--mono,monospace);font-weight:700;color:#A97A1E;background:rgba(169,122,30,.12);border-radius:4px;padding:2px 8px}
@@ -198,7 +198,7 @@
     ov.innerHTML=`<div class="gw-box"><button class="gw-x" aria-label="Close">×</button><div class="gw-ic">${back?"👋":first?"🎉":"🔥"}</div>
       <h2>${back?"Welcome back!":first?"First level cleared!":"3 levels down. You're on a roll."}</h2>
       <p>You have <span class="gw-xp">${xp()} XP</span>, but it's only saved in this browser. Make a free account so you don't lose it.</p>
-      <ul class="gw-list"><li>Keep your XP, streak and levels on any device</li><li>Get ranked on the leaderboard and your school's board</li><li>Free forever. No card needed</li></ul>
+      <ul class="gw-list"><li>Keep your XP, streak and levels on any device</li><li>Get ranked on the leaderboard and your school's board</li><li>Free to start. No card needed</li></ul>
       <button class="gw-go" type="button">Save my progress (free)</button><button class="gw-no" type="button">Not now</button></div>`;
     const close=()=>{ov.remove();document.removeEventListener("keydown",esc)};const esc=e=>{if(e.key==="Escape"){ev("prompt_dismiss");close()}};
     ov.querySelector(".gw-go").onclick=()=>{ev("prompt_click");ev("prompt"+n+"_click");close();LS.set("ma-gw-from","prompt"+n);(window.maQuickJoin||window.maOpenAuth||(()=>{}))("up")};
@@ -206,7 +206,16 @@
     ov.addEventListener("click",e=>{if(e.target===ov){ev("prompt_dismiss");close()}});document.addEventListener("keydown",esc);
     document.body.appendChild(ov);ov.querySelector(".gw-go").focus();ev("prompt_shown");ev("prompt"+n+"_shown")}
   function onLevel(){ev("level_clear");const n=cleared();if(n===1&&!LS.get("ma-first-clear")){LS.set("ma-first-clear","1");ev("first_level")}
-    if(!guest())return;[1,3].forEach(k=>{if(n>=k&&!LS.get("ma-gw-p"+k)){LS.set("ma-gw-p"+k,"1");setTimeout(()=>popup(k),2200)}})}
+    if(!guest()){invNudge(n);return}[1,3].forEach(k=>{if(n>=k&&!LS.get("ma-gw-p"+k)){LS.set("ma-gw-p"+k,"1");setTimeout(()=>popup(k),2200)}})}
+  /* Dec 15, 2026 (NIKE): signed-in players got no invite ask at all (K = 0, 0 invite opens). After their 1st and 3rd level
+     clear, one small card offers the existing invite sheet. Reward copy matches refer.mjs (3 friends who clear Level 1 = 7 days of Pro). */
+  function invNudge(n){try{if(typeof window.maInvite!=="function"||document.querySelector(".gw-ov,.gw-inv,.pl-card"))return;
+    const k=[3,1].find(m=>n>=m&&!LS.get("ma-gw-inv"+m));if(!k)return;LS.set("ma-gw-inv"+k,"1");
+    setTimeout(()=>{if(document.querySelector(".gw-ov,.gw-inv,.pl-card")){try{localStorage.removeItem("ma-gw-inv"+k)}catch(e){};return}const c=document.createElement("div");c.className="gw-inv";c.setAttribute("role","status");
+      c.innerHTML=`<b>${k===1?"Level 1 cleared":"3 levels cleared"}. Bring a friend?</b><span>Every 3 friends who join and clear Level 1 gets you 7 days of Pro.</span><button type="button" class="go">Invite friends</button><button type="button" class="x" aria-label="Close">×</button>`;
+      c.querySelector(".go").onclick=()=>{ev("invite_nudge_click");c.remove();try{maInvite({mode:"friends"})}catch(e){}};
+      c.querySelector(".x").onclick=()=>{ev("invite_nudge_dismiss");c.remove()};
+      document.body.appendChild(c);ev("invite_nudge_shown");setTimeout(()=>{if(c.isConnected)c.remove()},20000)},2400)}catch(e){}}
   const hook=(t=0)=>{if(typeof window.questEvt==="function"&&!window.questEvt.__gw){const orig=window.questEvt;
       const w=function(k,v){const r=orig.apply(this,arguments);try{if(k==="level")onLevel();else if(k==="daily")onDaily();else if(k==="rfBest")onRapid(v)}catch(e){}return r};w.__gw=1;window.questEvt=w}
     else if(t<40)setTimeout(()=>hook(t+1),250)};

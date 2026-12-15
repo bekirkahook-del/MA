@@ -625,5 +625,18 @@
   "threadId": "1a27abd98802a091",
   "from": "bekirkahook@gmail.com",
   "template": "no-link-v2-resource"
+ },
+ {
+  "date": "2026-12-15",
+  "at": "2026-12-15T17:30:36.023245+00:00",
+  "to": "sdudley@friars.providence.edu",
+  "org": "PCSB Student-Led Asset Management (SLAM)",
+  "school": "Providence College",
+  "kind": "fund",
+  "type": "first",
+  "utm": "gso-pcsb-student-led-asset-management-slam",
+  "threadId": "1a27ac184c2eec9a",
+  "from": "bekirkahook@gmail.com",
+  "template": "no-link-v2-resource"
  }
 ]

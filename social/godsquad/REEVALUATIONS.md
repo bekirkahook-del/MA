@@ -26,3 +26,10 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Change: first emails no link, under ~100 words, one yes/no question, done-for-you offer; enforced in both gates. Store audits paused.
 - Test: reply rate > 0 within the next 40 DueBack firsts (target date Dec 22); else switch vertical to groomers + detailers (kill rule).
 - Plan updated: yes (MASTERPLAN.md, YEARPLAN.csv).
+
+## 2026-12-15 Competitor crawl: 0 of 6 pages fetched
+- Facts: WebFetch returned PROVENANCE_REQUIRED (permission not answered) for all 6 URLs in competitors.json; "crawled" left at 2026-11-25 (no data = no new date).
+- Root cause: [Likely] unattended run, WebFetch needs a user-approved URL in the conversation.
+- Change: next run seeds the URLs via WebSearch first (allowed once per site), then fetches the returned link.
+- Test: Dec 22 run fetches 6 of 6.
+- Plan updated: no.

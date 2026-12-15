@@ -1,0 +1,460 @@
+// Web Associates AI dashboard (vanilla JS, no build step).
+(function () {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const view = $("#view");
+  let status = null;
+  let pollTimer = null;
+
+  async function api(path, opts = {}) {
+    const res = await fetch(`/admin/api${path}`, {
+      method: opts.method || "GET",
+      headers: opts.body ? { "content-type": "application/json" } : {},
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+    });
+    if (res.status === 401 && path !== "/login") {
+      showLogin();
+      throw new Error("Login required");
+    }
+    const ct = res.headers.get("content-type") || "";
+    const data = ct.includes("json") ? await res.json() : await res.text();
+    if (!res.ok) throw new Error(data.error || `Error ${res.status}`);
+    return data;
+  }
+
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._t);
+    t._t = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+  async function copy(text, what = "Copied") {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast(`${what} ✓`);
+    } catch {
+      prompt("Copy this:", text);
+    }
+  }
+  const ago = (iso) => {
+    if (!iso) return "";
+    const s = (Date.now() - Date.parse(iso)) / 1000;
+    if (s < 60) return "just now";
+    if (s < 3600) return `${Math.floor(s / 60)}m ago`;
+    if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
+    return `${Math.floor(s / 86400)}d ago`;
+  };
+
+  // ------------------------------------------------------------ auth
+  function showLogin() {
+    $("#app").classList.add("hidden");
+    $("#login").classList.remove("hidden");
+    $("#login input").focus();
+  }
+  $("#login form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      await api("/login", { method: "POST", body: { password: e.target.password.value } });
+      $("#login").classList.add("hidden");
+      start();
+    } catch (err) {
+      $("#login .err").textContent = err.message;
+    }
+  });
+  $("#logout").addEventListener("click", async () => {
+    await api("/logout", { method: "POST" });
+    showLogin();
+  });
+
+  // ------------------------------------------------------------ drawer
+  function openDrawer(html) {
+    $("#drawer-body").innerHTML = html;
+    $("#drawer").classList.remove("hidden");
+    return $("#drawer-body");
+  }
+  function closeDrawer() {
+    $("#drawer").classList.add("hidden");
+    $("#drawer-body").innerHTML = "";
+  }
+  $("#drawer").addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeDrawer(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+
+  // ------------------------------------------------------------ routing
+  const tabs = { overview, prospects, clients, conversations, leads, offer };
+  async function route() {
+    clearInterval(pollTimer);
+    const tab = (location.hash.slice(1) || "overview").split("/")[0];
+    document.querySelectorAll("aside nav a").forEach((a) => a.classList.toggle("on", a.dataset.tab === tab));
+    view.innerHTML = `<div class="empty">Loading…</div>`;
+    try {
+      await (tabs[tab] || overview)();
+    } catch (err) {
+      if (err.message !== "Login required") view.innerHTML = `<div class="banner">${esc(err.message)}</div>`;
+    }
+  }
+  window.addEventListener("hashchange", route);
+
+  async function refreshStatus() {
+    status = await api("/status");
+    const ai = status.ai;
+    $("#ai-status").innerHTML = ai.enabled
+      ? `<span class="dot" style="background:var(--ok)"></span><b>Claude connected</b><br>${esc(ai.model)}`
+      : `<span class="dot" style="background:var(--warn)"></span><b>Demo mode</b><br>Claude isn't connected. Answers are basic. See “Offer &amp; setup”.`;
+    $("#n-prospects").textContent = status.stats.prospects || "";
+    $("#n-leads").textContent = status.stats.leads || "";
+  }
+
+  async function start() {
+    await refreshStatus();
+    $("#app").classList.remove("hidden");
+    route();
+  }
+
+  // ------------------------------------------------------------ overview
+  async function overview() {
+    await refreshStatus();
+    const s = status.stats;
+    view.innerHTML = `
+      <div class="page-head"><div><h1>Overview</h1><p>How your chatbots and outreach are doing.</p></div>
+        <div class="row"><a class="btn" href="#prospects">+ Add prospects</a><a class="btn primary" href="#clients">+ New client chatbot</a></div></div>
+      ${status.passwordIsDefault ? `<div class="banner">You're using the default admin password. Set <b>ADMIN_PASSWORD</b> in <code>.env</code> before putting this online.</div>` : ""}
+      ${!status.ai.enabled ? `<div class="banner blue"><b>Demo mode.</b> ${esc(status.ai.reason || "")} Everything works, but answers and pitches are basic until Claude is connected.</div>` : ""}
+      <div class="stats">
+        <div class="stat"><span>Conversations</span><b>${s.conversations}</b><small>${s.conversations7d} this week</small></div>
+        <div class="stat"><span>Leads captured</span><b>${s.leads}</b><small>${s.leads7d} this week</small></div>
+        <div class="stat"><span>Chat → lead rate</span><b>${s.conversionRate}%</b></div>
+        <div class="stat"><span>Answers rated helpful</span><b>${s.helpfulRate == null ? "–" : s.helpfulRate + "%"}</b></div>
+        <div class="stat"><span>Client chatbots</span><b>${s.bots}</b></div>
+        <div class="stat"><span>Pitches ready</span><b>${s.prospectsReady}</b><small>of ${s.prospects} prospects</small></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2>What visitors ask most</h2>${status.topQuestions.length ? `<div class="qs">${status.topQuestions.map((q) => `<div><span>${esc(q.q)}</span><b>${q.count}</b></div>`).join("")}</div>` : `<div class="empty">No conversations yet.</div>`}</div>
+        <div class="card"><h2>How the pipeline works</h2>
+          <ol style="margin:0;padding-left:18px;color:var(--muted);display:grid;gap:6px">
+            <li><b style="color:var(--ink)">Add prospects</b>: paste businesses (name, website, email).</li>
+            <li>No website? We <b style="color:var(--ink)">skip</b> it automatically.</li>
+            <li>Has a website: we read it, learn the business, and <b style="color:var(--ink)">rebuild it for free</b> with the AI chat installed.</li>
+            <li>You get a <b style="color:var(--ink)">specific, personal email draft</b> with the preview link. Review it and send it yourself.</li>
+            <li>They say yes → <b style="color:var(--ink)">convert</b> to a client and upsell the AI Receptionist.</li>
+          </ol></div>
+      </div>`;
+  }
+
+  // ------------------------------------------------------------ prospects
+  const STATUS = {
+    queued: ["", "Queued"],
+    crawling: ["blue", "Reading site"],
+    analyzing: ["blue", "Building site"],
+    ready: ["ok", "Ready"],
+    skipped: ["", "Skipped"],
+    error: ["bad", "Error"],
+  };
+  const EMAIL_STATUS = { draft: "", sent: "blue", replied: "warn", won: "ok", lost: "bad" };
+
+  async function prospects() {
+    const rows = await api("/prospects");
+    const working = rows.some((r) => ["queued", "crawling", "analyzing"].includes(r.status));
+    view.innerHTML = `
+      <div class="page-head"><div><h1>Prospects</h1><p>Free website + AI chat pitches. Nothing is emailed automatically: you review and send each one.</p></div></div>
+      <div class="card" style="margin-bottom:18px">
+        <h2>Add businesses</h2>
+        <form id="add-prospects">
+          <textarea name="lines" rows="4" placeholder="One per line: Business name, website, email, contact name&#10;Smile Dental, smiledental.com, hello@smiledental.com, Dr. Lee&#10;Joe's Plumbing, joesplumbing.net&#10;Corner Bakery (no website → skipped)"></textarea>
+          <div class="row" style="margin-top:10px;justify-content:space-between"><span class="sub" style="color:var(--muted);font-size:13px">Paste from a spreadsheet works too. Up to 500 at a time.</span><button class="btn primary">Build pitches</button></div>
+        </form>
+      </div>
+      ${rows.length ? `<div class="table"><table>
+        <thead><tr><th>Business</th><th>Status</th><th>What we found</th><th>Email</th><th></th></tr></thead>
+        <tbody>${rows.map((r) => {
+          const [cls, label] = STATUS[r.status] || ["", r.status];
+          const busy = ["crawling", "analyzing"].includes(r.status);
+          return `<tr class="click" data-id="${r.id}">
+            <td><b>${esc(r.businessName || "(unnamed)")}</b><div class="sub">${r.url ? esc(r.url.replace(/^https?:\/\//, "").replace(/\/$/, "")) : "no website"}</div></td>
+            <td><span class="pill ${cls}">${busy ? `<span class="spin"></span>` : ""}${label}</span><div class="sub">${esc(r.note || "")}</div></td>
+            <td>${r.status === "ready" ? `<div class="sub">${esc(r.industry)}</div>${r.siteIssues?.[0] ? `<div style="font-size:13px">⚠ ${esc(r.siteIssues[0])}</div>` : ""}` : ""}</td>
+            <td>${r.status === "ready" ? `<span class="pill ${EMAIL_STATUS[r.emailStatus] || ""}">${esc(r.emailStatus)}</span>${r.views ? `<div class="sub">👀 preview opened ${r.views}×</div>` : ""}` : ""}</td>
+            <td style="text-align:right">${r.status === "ready" ? `<a class="btn small" href="${esc(r.previewUrl)}" target="_blank" onclick="event.stopPropagation()">Preview ↗</a>` : ""}</td>
+          </tr>`;
+        }).join("")}</tbody></table></div>` : `<div class="card empty">No prospects yet. Paste a few businesses above.</div>`}`;
+
+    $("#add-prospects").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const lines = e.target.lines.value.trim();
+      if (!lines) return;
+      const btn = e.target.querySelector("button");
+      btn.disabled = true;
+      try {
+        const r = await api("/prospects", { method: "POST", body: { lines } });
+        toast(`${r.created} added`);
+        route();
+      } catch (err) {
+        toast(err.message);
+        btn.disabled = false;
+      }
+    });
+    view.querySelectorAll("tr[data-id]").forEach((tr) => tr.addEventListener("click", () => prospectDrawer(tr.dataset.id)));
+    if (working) pollTimer = setInterval(async () => {
+      if (!$("#drawer").classList.contains("hidden")) return;
+      const fresh = await api("/prospects");
+      if (JSON.stringify(fresh.map((x) => [x.status, x.note])) !== JSON.stringify(rows.map((x) => [x.status, x.note]))) route();
+    }, 3000);
+  }
+
+  async function prospectDrawer(id) {
+    const p = await api(`/prospects/${id}`);
+    const a = p.analysis;
+    const au = p.audit;
+    const body = openDrawer(`
+      <h2>${esc(p.businessName || "(unnamed)")}</h2>
+      <div class="sub" style="color:var(--muted)">${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url)}</a>` : "No website"} · ${esc(p.note || "")}</div>
+      ${p.status !== "ready" ? `<div class="row" style="margin-top:16px">${p.url ? `<button class="btn" data-act="retry">Try again</button>` : ""}<button class="btn danger" data-act="delete">Delete</button></div>` : `
+      <div class="row" style="margin:16px 0">
+        <a class="btn primary" href="${esc(p.previewUrl)}" target="_blank">Open free website ↗</a>
+        <button class="btn" data-act="copy-link">Copy preview link</button>
+        <button class="btn" data-act="convert">They said yes → make client</button>
+        <button class="btn danger" data-act="delete">Delete</button>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <h2>The business</h2>
+        <p style="margin:0">${esc(a.oneLiner)}</p>
+        <p class="sub" style="color:var(--muted);margin:6px 0 0">${esc(a.industry)}${a.location ? ` · ${esc(a.location)}` : ""}</p>
+        ${a.siteIssues?.length ? `<h2 style="margin-top:14px">Problems with their current site</h2><ul class="issues">${a.siteIssues.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}
+        <p style="font-size:12.5px;color:var(--muted);margin:12px 0 0">Audit: ${au.pagesFound} pages · ${au.https ? "HTTPS" : "no HTTPS"} · ${au.mobileViewportTag ? "mobile tag" : "no mobile tag"} · ${au.homepageLoadMs} ms · ${esc(au.platform)} · chat: ${au.hasLiveChat ? "yes" : "no"} · booking: ${au.hasOnlineBooking ? "yes" : "no"}</p>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><h2 style="margin:0">Email draft</h2>
+          <select data-act="status" style="width:auto">${Object.keys(EMAIL_STATUS).map((s) => `<option ${s === p.emailStatus ? "selected" : ""}>${s}</option>`).join("")}</select></div>
+        <label>To</label><input data-f="to" value="${esc(p.email?.to || "")}" placeholder="Their email address">
+        <label>Subject</label><input data-f="subject" value="${esc(p.email?.subject || "")}">
+        <label>Message</label><textarea data-f="body" rows="14">${esc(p.email?.body || "")}</textarea>
+        <div class="row" style="margin-top:12px">
+          <button class="btn" data-act="save">Save edits</button>
+          <button class="btn" data-act="copy-email">Copy email</button>
+          <a class="btn primary" data-act="mailto" href="#">Open in my email app ↗</a>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">Read it over before sending. When you've sent it, set the status to “sent” so you can track replies.</p>
+      </div>`}`);
+
+    const fields = () => ({
+      to: body.querySelector("[data-f=to]")?.value || "",
+      subject: body.querySelector("[data-f=subject]")?.value || "",
+      body: body.querySelector("[data-f=body]")?.value || "",
+    });
+    body.addEventListener("click", async (e) => {
+      const act = e.target.closest("[data-act]")?.dataset.act;
+      if (!act) return;
+      if (act === "copy-link") copy(p.previewUrl, "Preview link copied");
+      if (act === "copy-email") { const f = fields(); copy(`Subject: ${f.subject}\n\n${f.body}`, "Email copied"); }
+      if (act === "mailto") {
+        e.preventDefault();
+        const f = fields();
+        location.href = `mailto:${encodeURIComponent(f.to)}?subject=${encodeURIComponent(f.subject)}&body=${encodeURIComponent(f.body)}`;
+      }
+      if (act === "save") { await api(`/prospects/${id}`, { method: "PUT", body: { email: fields() } }); toast("Saved"); }
+      if (act === "convert") {
+        await api(`/prospects/${id}/convert`, { method: "POST" });
+        toast("Now a client chatbot");
+        closeDrawer();
+        location.hash = "#clients";
+      }
+      if (act === "retry") { await api(`/prospects/${id}/retry`, { method: "POST" }); closeDrawer(); route(); }
+      if (act === "delete" && confirm("Delete this prospect and its preview site?")) {
+        await api(`/prospects/${id}`, { method: "DELETE" });
+        closeDrawer();
+        route();
+      }
+    });
+    body.querySelector("[data-act=status]")?.addEventListener("change", async (e) => {
+      await api(`/prospects/${id}`, { method: "PUT", body: { emailStatus: e.target.value } });
+      toast(`Marked ${e.target.value}`);
+    });
+  }
+
+  // ------------------------------------------------------------ clients
+  async function clients() {
+    const bots = await api("/bots?kind=client");
+    view.innerHTML = `
+      <div class="page-head"><div><h1>Client chatbots</h1><p>Chatbots installed on paying clients' websites.</p></div></div>
+      <div class="card" style="margin-bottom:18px"><h2>New client chatbot</h2>
+        <form id="new-bot" class="row">
+          <input name="url" placeholder="Client website, e.g. smiledental.com" style="flex:2;min-width:220px" required>
+          <input name="name" placeholder="Business name (optional)" style="flex:1;min-width:160px">
+          <button class="btn primary">Build chatbot</button>
+        </form>
+        <p class="sub" style="color:var(--muted);font-size:13px;margin:8px 0 0">We read their whole site, train the assistant on it and write the greeting and buttons. Takes about a minute.</p>
+      </div>
+      ${bots.length ? `<div class="table"><table><thead><tr><th>Client</th><th>Knowledge</th><th>Conversations</th><th>Leads</th><th></th></tr></thead><tbody>
+        ${bots.map((b) => `<tr class="click" data-id="${b.id}">
+          <td><div class="row" style="gap:10px"><span style="width:14px;height:14px;border-radius:4px;background:${esc(b.color)}"></span><div><b>${esc(b.businessName)}</b><div class="sub">${esc(b.siteUrl)}</div></div></div></td>
+          <td>${b.pagesIndexed} pages<div class="sub">${ago(b.lastCrawledAt)}</div></td>
+          <td>${b.conversations}</td><td>${b.leads}</td>
+          <td style="text-align:right"><a class="btn small" href="/demo/${b.id}" target="_blank" onclick="event.stopPropagation()">Test ↗</a></td></tr>`).join("")}
+      </tbody></table></div>` : `<div class="card empty">No client chatbots yet.</div>`}`;
+
+    $("#new-bot").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector("button");
+      btn.disabled = true;
+      btn.textContent = "Reading their site…";
+      try {
+        const bot = await api("/bots", { method: "POST", body: { url: e.target.url.value, name: e.target.name.value } });
+        toast("Chatbot ready");
+        await route();
+        botDrawer(bot.id);
+      } catch (err) {
+        toast(err.message);
+        btn.disabled = false;
+        btn.textContent = "Build chatbot";
+      }
+    });
+    view.querySelectorAll("tr[data-id]").forEach((tr) => tr.addEventListener("click", () => botDrawer(tr.dataset.id)));
+  }
+
+  async function botDrawer(id) {
+    const b = await api(`/bots/${id}`);
+    const c = b.contact || {};
+    const body = openDrawer(`
+      <h2>${esc(b.businessName)}</h2>
+      <div class="sub" style="color:var(--muted)">${esc(b.siteUrl)} · ${b.pagesIndexed} pages learned ${ago(b.lastCrawledAt)}</div>
+      <div class="stats" style="margin-top:16px">
+        <div class="stat"><span>Conversations</span><b>${b.stats.conversations}</b></div>
+        <div class="stat"><span>Leads</span><b>${b.stats.leads}</b></div>
+        <div class="stat"><span>Lead rate</span><b>${b.stats.conversionRate}%</b></div>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <h2>Install on their website</h2>
+        <p style="margin:0 0 10px;color:var(--muted)">Paste this one line before <code>&lt;/body&gt;</code> (WordPress: “Insert Headers and Footers” plugin; Wix: Settings → Custom Code; Squarespace: Code Injection → Footer; Shopify: theme.liquid).</p>
+        <div class="code">${esc(b.snippet)}</div>
+        <div class="row" style="margin-top:10px"><button class="btn" data-act="copy-snippet">Copy snippet</button><a class="btn" href="${esc(b.demoUrl)}" target="_blank">Test it ↗</a><button class="btn" data-act="recrawl">Re-learn website</button></div>
+      </div>
+      <form class="card" id="bot-form">
+        <h2>Settings</h2>
+        <div class="grid2">
+          <div><label>Business name</label><input name="businessName" value="${esc(b.businessName)}"></div>
+          <div><label>Assistant name</label><input name="botName" value="${esc(b.botName)}"></div>
+        </div>
+        <label>Greeting</label><input name="greeting" value="${esc(b.greeting)}">
+        <label>Quick-reply buttons <small>one per line</small></label><textarea name="quickReplies" rows="3">${esc((b.quickReplies || []).join("\n"))}</textarea>
+        <label>What the assistant knows about the business <small>(auto-written; edit freely)</small></label><textarea name="summary" rows="5">${esc(b.summary)}</textarea>
+        <label>Extra instructions <small>e.g. “Always offer the free consultation.” “Never quote prices.”</small></label><textarea name="instructions" rows="3">${esc(b.instructions)}</textarea>
+        <div class="grid2">
+          <div><label>Phone</label><input name="phone" value="${esc(c.phone)}"></div>
+          <div><label>Email</label><input name="email" value="${esc(c.email)}"></div>
+          <div><label>Address</label><input name="address" value="${esc(c.address)}"></div>
+          <div><label>Hours</label><input name="hours" value="${esc(c.hours)}"></div>
+          <div><label>Booking link</label><input name="bookingUrl" value="${esc(c.bookingUrl)}"></div>
+          <div><label>Brand color</label><input name="color" type="color" value="${esc(b.color)}" style="height:42px;padding:4px"></div>
+          <div><label>Position</label><select name="position"><option ${b.position === "right" ? "selected" : ""}>right</option><option ${b.position === "left" ? "selected" : ""}>left</option></select></div>
+          <div><label>Allowed domains <small>comma separated; blank = any</small></label><input name="allowedOrigins" value="${esc((b.allowedOrigins || []).join(", "))}"></div>
+        </div>
+        <label><input type="checkbox" name="teaser" ${b.teaser ? "checked" : ""} style="width:auto"> Pop up a greeting after 6 seconds</label>
+        <label><input type="checkbox" name="leadCapture" ${b.leadCapture ? "checked" : ""} style="width:auto"> Capture leads (name, phone, email)</label>
+        <label><input type="checkbox" name="branding" ${b.branding ? "checked" : ""} style="width:auto"> Show “Powered by Web Associates”</label>
+        <div class="row" style="margin-top:16px;justify-content:space-between"><button class="btn primary">Save</button><button type="button" class="btn danger" data-act="delete">Delete chatbot</button></div>
+      </form>
+      ${b.topQuestions.length ? `<div class="card" style="margin-top:14px"><h2>Top questions</h2><div class="qs">${b.topQuestions.map((q) => `<div><span>${esc(q.q)}</span><b>${q.count}</b></div>`).join("")}</div></div>` : ""}
+      <div class="card" style="margin-top:14px"><h2>Pages it learned from</h2><div style="max-height:220px;overflow:auto;font-size:13px">${b.indexedPages.map((p) => `<div><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title || p.url)}</a></div>`).join("") || "None"}</div></div>`);
+
+    body.addEventListener("click", async (e) => {
+      const act = e.target.closest("[data-act]")?.dataset.act;
+      if (act === "copy-snippet") copy(b.snippet, "Snippet copied");
+      if (act === "recrawl") {
+        e.target.disabled = true;
+        e.target.textContent = "Reading…";
+        try {
+          const r = await api(`/bots/${id}/recrawl`, { method: "POST" });
+          toast(`Learned ${r.pagesIndexed} pages`);
+        } catch (err) { toast(err.message); }
+        e.target.disabled = false;
+        e.target.textContent = "Re-learn website";
+      }
+      if (act === "delete" && confirm(`Delete the ${b.businessName} chatbot and all its conversations?`)) {
+        await api(`/bots/${id}`, { method: "DELETE" });
+        closeDrawer();
+        route();
+      }
+    });
+    $("#bot-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = e.target;
+      await api(`/bots/${id}`, {
+        method: "PUT",
+        body: {
+          businessName: f.businessName.value,
+          botName: f.botName.value,
+          greeting: f.greeting.value,
+          quickReplies: f.quickReplies.value.split("\n").map((s) => s.trim()).filter(Boolean),
+          summary: f.summary.value,
+          instructions: f.instructions.value,
+          contact: { phone: f.phone.value, email: f.email.value, address: f.address.value, hours: f.hours.value, bookingUrl: f.bookingUrl.value },
+          color: f.color.value,
+          position: f.position.value,
+          allowedOrigins: f.allowedOrigins.value.split(",").map((s) => s.trim()).filter(Boolean),
+          teaser: f.teaser.checked,
+          leadCapture: f.leadCapture.checked,
+          branding: f.branding.checked,
+        },
+      });
+      toast("Saved. Live on their site now");
+    });
+  }
+
+  // ------------------------------------------------------------ conversations
+  async function conversations() {
+    const rows = await api("/conversations");
+    view.innerHTML = `
+      <div class="page-head"><div><h1>Conversations</h1><p>Every chat across all websites (latest 200).</p></div></div>
+      ${rows.length ? `<div class="table"><table><thead><tr><th>Website</th><th>First message</th><th>Messages</th><th>Lead</th><th>When</th></tr></thead><tbody>
+      ${rows.map((c, i) => `<tr class="click" data-i="${i}"><td><b>${esc(c.businessName)}</b><div class="sub">${esc((c.page?.url || "").replace(/^https?:\/\//, "").slice(0, 50))}</div></td>
+        <td>${esc(c.messages.find((m) => m.role === "user")?.text?.slice(0, 90) || "")}</td><td>${c.messages.length}</td>
+        <td>${c.leadId ? `<span class="pill ok">Lead</span>` : ""}</td><td>${ago(c.updatedAt)}</td></tr>`).join("")}
+      </tbody></table></div>` : `<div class="card empty">No conversations yet. Open a test page and say hi.</div>`}`;
+    view.querySelectorAll("tr[data-i]").forEach((tr) => tr.addEventListener("click", () => {
+      const c = rows[tr.dataset.i];
+      openDrawer(`<h2>${esc(c.businessName)}</h2><div class="sub" style="color:var(--muted)">${esc(c.page?.url || "")} · ${new Date(c.createdAt).toLocaleString()}</div>
+        <div class="chat">${c.messages.map((m) => `<div class="msg ${m.role}">${esc(m.text)}${m.rating ? ` ${m.rating === "up" ? "👍" : "👎"}` : ""}</div>`).join("")}</div>`);
+    }));
+  }
+
+  // ------------------------------------------------------------ leads
+  async function leads() {
+    const rows = await api("/leads");
+    view.innerHTML = `
+      <div class="page-head"><div><h1>Leads</h1><p>People who left their details through a chatbot.</p></div>
+        <a class="btn" href="/admin/api/leads?format=csv">Download CSV</a></div>
+      ${rows.length ? `<div class="table"><table><thead><tr><th>Who</th><th>For</th><th>Needs</th><th>Status</th><th>When</th></tr></thead><tbody>
+      ${rows.map((l) => `<tr><td><b>${esc(l.name)}</b><div class="sub">${l.phone ? `<a href="tel:${esc(l.phone)}">${esc(l.phone)}</a> ` : ""}${l.email ? `<a href="mailto:${esc(l.email)}">${esc(l.email)}</a>` : ""}</div></td>
+        <td>${esc(l.businessName)}<div class="sub">via ${esc(l.source)}</div></td><td>${esc(l.need)}</td>
+        <td><select data-lead="${l.id}" style="width:auto">${["new", "contacted", "won", "lost"].map((s) => `<option ${s === l.status ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+        <td>${ago(l.createdAt)}</td></tr>`).join("")}
+      </tbody></table></div>` : `<div class="card empty">No leads yet.</div>`}`;
+    view.querySelectorAll("select[data-lead]").forEach((s) => s.addEventListener("change", async () => {
+      await api(`/leads/${s.dataset.lead}`, { method: "PUT", body: { status: s.value } });
+      toast("Updated");
+    }));
+  }
+
+  // ------------------------------------------------------------ offer
+  async function offer() {
+    await refreshStatus();
+    const o = status.offer;
+    view.innerHTML = `
+      <div class="page-head"><div><h1>Offer &amp; setup</h1><p>What every pitch offers. Edit prices in <code>src/offer.js</code>.</p></div></div>
+      <div class="offer" style="margin-bottom:18px">
+        <div class="card"><div class="sub" style="color:var(--muted)">The hook</div><h2 style="margin:4px 0">${esc(o.free.name)}</h2><div class="price">${esc(o.free.price)}</div><ul>${o.free.includes.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>
+        ${o.tiers.map((t) => `<div class="card"><div class="sub" style="color:var(--muted)">Upsell</div><h2 style="margin:4px 0">${esc(t.name)}</h2><div class="price">${esc(t.price)}</div><ul>${t.includes.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}
+      </div>
+      <div class="card">
+        <h2>Setup</h2>
+        <p><b>Claude:</b> ${status.ai.enabled ? `connected (${esc(status.ai.model)})` : `not connected. Run <code>ant auth login</code> on this machine or set <code>ANTHROPIC_API_KEY</code> in <code>.env</code>, then restart.`}</p>
+        <p><b>Public address:</b> <code>${esc(status.publicUrl)}</code>. Install snippets and preview links use this; set <code>PUBLIC_URL</code> to your real domain when you deploy.</p>
+        <p><b>Lead alerts:</b> set <code>LEAD_WEBHOOK_URL</code> (Zapier, Make, or a Slack webhook) to get every lead instantly.</p>
+        <p style="margin-bottom:0"><b>Agency name in emails:</b> ${esc(status.agency.name)}${status.agency.sender ? `, signed by ${esc(status.agency.sender)}` : `. Set <code>AGENCY_SENDER_NAME</code> so drafts are signed with your name.`}</p>
+      </div>`;
+  }
+
+  // ------------------------------------------------------------ boot
+  api("/status").then(start).catch(() => showLogin());
+})();

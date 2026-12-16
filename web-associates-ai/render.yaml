@@ -20,8 +20,8 @@ services:
         value: "1"
       - key: PUBLIC_URL # your https address, e.g. https://web-associates-ai.onrender.com
         sync: false
-      - key: ADMIN_PASSWORD # a long password only you know
-        sync: false
+      - key: ADMIN_PASSWORD # Render generates a long random one; see it under the service's Environment tab
+        generateValue: true
       - key: ANTHROPIC_API_KEY # from console.anthropic.com > API keys
         sync: false
       - key: AGENCY_NAME

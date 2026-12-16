@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { db, newId, flushAll } from "./store.js";
+import { db, newId, flushAll, initStore, storeMode } from "./store.js";
 import { crawlSite, normalizeUrl } from "./crawler.js";
 import { buildChunks } from "./search.js";
 import { buildCatalog, catalogSummary, productBrief, formatPrice } from "./catalog.js";
@@ -428,11 +428,13 @@ function parseProspectLines(text) {
     .filter((r) => r.businessName || r.url);
 }
 
-// Resume prospects that were mid-flight when the server stopped.
-for (const p of db.all("prospects")) {
-  if (["queued", "crawling", "analyzing"].includes(p.status)) {
-    db.update("prospects", p.id, { status: "queued", note: "Waiting in line…" });
-    enqueueProspect(p.id);
+// Resume prospects that were mid-flight when the server stopped. Runs once the data is loaded.
+function resumeProspects() {
+  for (const p of db.all("prospects")) {
+    if (["queued", "crawling", "analyzing"].includes(p.status)) {
+      db.update("prospects", p.id, { status: "queued", note: "Waiting in line…" });
+      enqueueProspect(p.id);
+    }
   }
 }
 
@@ -1098,17 +1100,30 @@ const server = http.createServer((req, res) => {
 server.requestTimeout = 0; // chat streams can run long
 
 // Save pending data before exiting.
+let stopping = false;
 for (const sig of ["SIGINT", "SIGTERM"]) {
-  process.on(sig, () => {
-    flushAll();
+  process.on(sig, async () => {
+    if (stopping) return;
+    stopping = true;
+    server.close();
+    await flushAll();
     process.exit(0);
   });
 }
-process.on("exit", flushAll);
+process.on("exit", () => { if (storeMode() === "files") flushAll(); });
+
+try {
+  await initStore();
+} catch (err) {
+  console.error(`\n  Not starting: couldn't load data from the database (${err.message}). Check DATABASE_URL.\n`);
+  process.exit(1);
+}
+resumeProspects();
 server.listen(PORT, () => {
   const ai = aiStatus();
   console.log(`Web Associates AI running at ${PUBLIC_URL}`);
   console.log(`  Dashboard: ${PUBLIC_URL}/admin`);
   console.log(`  Claude:    ${ai.enabled ? `on (${ai.model})` : `OFF, demo mode (${ai.reason})`}`);
+  console.log(`  Data:      ${storeMode() === "database" ? "Supabase database" : "local files in data/"}`);
   if (isDefaultPassword(ADMIN_PASSWORD)) console.log("  WARNING: default ADMIN_PASSWORD: the dashboard only opens from this computer until you set one in .env.");
 });

@@ -86,7 +86,9 @@ Prices and wording live in `src/offer.js` (currently free site + **AI Receptioni
 
 ## Deploying
 
-**Render (set up for you):** `render.yaml` is a Render Blueprint. In Render choose **New → Blueprint**, pick this repo, set the Blueprint file path to `web-associates-ai/render.yaml`, and fill in the values it asks for (`PUBLIC_URL`, `ADMIN_PASSWORD`, `ANTHROPIC_API_KEY`, your name and address). It runs on the Starter plan with a 1 GB disk at `/var/data` for the data, and checks `/healthz`. After the first deploy, set `PUBLIC_URL` to the `https://….onrender.com` address Render gives you (or your own domain) and redeploy.
+**Render (set up for you):** `render.yaml` is a Render Blueprint on the **free plan**. In Render choose **New → Blueprint**, pick this repo and branch, set the Blueprint file path to `web-associates-ai/render.yaml`, and fill in what it asks for (`PUBLIC_URL`, `ADMIN_PASSWORD`, `ANTHROPIC_API_KEY`, `DATABASE_URL`, your name and address). Free servers sleep after 15 minutes without visitors; the first visit after that takes 30-60 seconds.
+
+**Data:** set `DATABASE_URL` and everything is saved in Postgres (Supabase) instead of `data/*.json`, in a private `web_associates.records` table that only the `wa_app` login can read. Without it, data is saved in local files (fine on your own computer, lost on free hosts that restart).
 
 Any other Node host works too (Railway, Fly.io, a VPS). Set `PUBLIC_URL` to your real `https://` address, since install snippets and preview links use it, and set a strong `ADMIN_PASSWORD`. Data lives in `data/*.json`: put it on a persistent disk and back it up. Don't set `ALLOW_LOCAL_CRAWL` in production.
 

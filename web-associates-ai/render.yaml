@@ -7,19 +7,15 @@ services:
     runtime: node
     rootDir: web-associates-ai
     branch: web-associates-ai-chatbot
-    plan: starter # always on, required for the data disk
+    plan: free # sleeps after 15 min idle; the first visit after that takes ~30-60 s. Data lives in Supabase.
     buildCommand: npm ci --omit=dev
     startCommand: npm start
     healthCheckPath: /healthz
-    disk:
-      name: data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: NODE_VERSION
         value: "24"
-      - key: DATA_DIR
-        value: /var/data
+      - key: DATABASE_URL # Supabase pooler connection string for the wa_app login
+        sync: false
       - key: TRUST_PROXY
         value: "1"
       - key: PUBLIC_URL # your https address, e.g. https://web-associates-ai.onrender.com

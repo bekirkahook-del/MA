@@ -47,14 +47,25 @@ export function buildChunks(pages, { size = 900, overlap = 150 } = {}) {
   return chunks;
 }
 
-export function search(chunks, query, k = 6) {
-  if (!chunks?.length) return [];
-  const q = [...new Set(tokenize(query))];
-  if (!q.length) return chunks.slice(0, Math.min(k, 3));
+// Tokenizing every chunk is the expensive part, so it's done once per knowledge base, not per message.
+const chunkIndex = new WeakMap();
+function indexChunks(chunks) {
+  let idx = chunkIndex.get(chunks);
+  if (idx) return idx;
   const docs = chunks.map((c) => tokenize(`${c.title} ${c.text}`));
   const avg = docs.reduce((s, d) => s + d.length, 0) / docs.length || 1;
   const df = new Map();
   for (const d of docs) for (const t of new Set(d)) df.set(t, (df.get(t) || 0) + 1);
+  idx = { docs, avg, df };
+  chunkIndex.set(chunks, idx);
+  return idx;
+}
+
+export function search(chunks, query, k = 6) {
+  if (!chunks?.length) return [];
+  const q = [...new Set(tokenize(query))];
+  if (!q.length) return chunks.slice(0, Math.min(k, 3));
+  const { docs, avg, df } = indexChunks(chunks);
   const N = docs.length;
   const k1 = 1.4;
   const b = 0.75;

@@ -129,6 +129,13 @@
         <div class="stat"><span>Client chatbots</span><b>${s.bots}</b></div>
         <div class="stat"><span>Pitches ready</span><b>${s.prospectsReady}</b><small>of ${s.prospects} prospects</small></div>
       </div>
+      ${s.productsRecommended ? `<h2 style="margin:6px 0 10px;font-size:15px">Sales from chat</h2><div class="stats">
+        <div class="stat"><span>Shopping conversations</span><b>${s.shoppingConversations}</b></div>
+        <div class="stat"><span>Products recommended</span><b>${s.productsRecommended}</b></div>
+        <div class="stat"><span>Product clicks</span><b>${s.productClicks}</b></div>
+        <div class="stat"><span>Added to cart from chat</span><b>${s.addToCarts}</b><small>${esc(s.cartValueText)} in carts</small></div>
+        <div class="stat"><span>Went to checkout</span><b>${s.checkoutClicks}</b></div>
+      </div>` : ""}
       <div class="grid2">
         <div class="card"><h2>What visitors ask most</h2>${status.topQuestions.length ? `<div class="qs">${status.topQuestions.map((q) => `<div><span>${esc(q.q)}</span><b>${q.count}</b></div>`).join("")}</div>` : `<div class="empty">No conversations yet.</div>`}</div>
         <div class="card"><h2>How the pipeline works</h2>
@@ -154,10 +161,15 @@
   const EMAIL_STATUS = { draft: "", sent: "blue", replied: "warn", won: "ok", lost: "bad" };
 
   async function prospects() {
-    const rows = await api("/prospects");
+    const [rows, st] = await Promise.all([api("/prospects"), api("/status")]);
     const working = rows.some((r) => ["queued", "crawling", "analyzing"].includes(r.status));
+    const sentToday = st.stats.sentToday || 0;
+    const limit = st.stats.dailySendLimit || 25;
+    const paceCls = sentToday >= limit ? "bad" : sentToday >= Math.ceil(limit * 0.8) ? "warn" : "ok";
     view.innerHTML = `
-      <div class="page-head"><div><h1>Prospects</h1><p>Free website + AI chat pitches. Nothing is emailed automatically: you review and send each one.</p></div></div>
+      <div class="page-head"><div><h1>Prospects</h1><p>Free website + AI chat pitches. Nothing is emailed automatically: you review and send each one.</p></div>
+        <span class="pill ${paceCls}" title="Emails marked sent today. Sending more than this from one address gets it blocked.">Sent today: ${sentToday} / ${limit}</span></div>
+      ${/^http:\/\/(localhost|127\.|\[::1\])/.test(st.publicUrl) ? `<div class="card" style="margin-bottom:18px;border-color:#fecaca;background:#fef2f2"><b style="color:#991b1b">Preview links won't open for prospects yet.</b> They point to ${esc(st.publicUrl)}, which is this computer. Put the app online and set <code>PUBLIC_URL</code> to its https address before sending pitches.</div>` : ""}
       <div class="card" style="margin-bottom:18px">
         <h2>Add businesses</h2>
         <form id="add-prospects">
@@ -234,7 +246,12 @@
           <button class="btn" data-act="copy-email">Copy email</button>
           <a class="btn primary" data-act="mailto" href="#">Open in my email app ↗</a>
         </div>
-        <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">Read it over before sending. When you've sent it, set the status to “sent” so you can track replies.</p>
+        <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">Read it over before sending. When you've sent it, set the status to “sent” so the daily limit and duplicate checks stay accurate.</p>
+      </div>
+      <div class="card" id="deliv" style="margin-top:14px">
+        <div class="row" style="justify-content:space-between"><h2 style="margin:0">Pre-send check</h2><span class="pill" data-verdict>Checking…</span></div>
+        <p style="font-size:12.5px;color:var(--muted);margin:6px 0 0">Checks the address, links, wording and your sending pace before you send. It sends nothing.</p>
+        <div data-results></div>
       </div>`}`);
 
     const fields = () => ({
@@ -242,15 +259,70 @@
       subject: body.querySelector("[data-f=subject]")?.value || "",
       body: body.querySelector("[data-f=body]")?.value || "",
     });
+    // ---- pre-send deliverability check
+    let lastCheck = null;
+    let checkSeq = 0;
+    const ICON = { block: "✕", warn: "!", ok: "✓" };
+    const CLS = { block: "bad", warn: "warn", ok: "ok" };
+    async function runCheck() {
+      const box = body.querySelector("#deliv");
+      if (!box) return null;
+      const seq = ++checkSeq;
+      let r;
+      try {
+        r = await api(`/prospects/${id}/check`, { method: "POST", body: fields() });
+      } catch (err) {
+        box.querySelector("[data-verdict]").textContent = "Check failed";
+        return null;
+      }
+      if (seq !== checkSeq) return lastCheck; // a newer check is on its way
+      lastCheck = r;
+      const v = box.querySelector("[data-verdict]");
+      v.className = `pill ${CLS[r.verdict]}`;
+      v.textContent = r.summary;
+      const problems = r.checks.filter((c) => c.level !== "ok");
+      const good = r.checks.filter((c) => c.level === "ok");
+      box.querySelector("[data-results]").innerHTML = `
+        ${r.fixedBody ? `<div class="row" style="margin-top:12px"><button class="btn primary" data-act="fix-links">Fix copied links</button><span class="sub" style="color:var(--muted)">Swaps Google/Outlook redirect links for the real addresses.</span></div>` : ""}
+        <ul class="checks">${problems.map((c) => `<li class="${CLS[c.level]}"><b>${ICON[c.level]}</b><span>${esc(c.message)}</span></li>`).join("")}</ul>
+        ${good.length ? `<details style="margin-top:8px"><summary class="sub" style="color:var(--muted);cursor:pointer">${good.length} passed</summary><ul class="checks">${good.map((c) => `<li class="ok"><b>✓</b><span>${esc(c.message)}</span></li>`).join("")}</ul></details>` : ""}`;
+      return r;
+    }
+    let checkTimer;
+    body.querySelectorAll("[data-f]").forEach((el) => el.addEventListener("input", () => {
+      clearTimeout(checkTimer);
+      checkTimer = setTimeout(runCheck, 600);
+    }));
+    runCheck();
+    // Before handing the draft to the email app, make sure the check is current and say so if it would get blocked.
+    async function okToSend() {
+      clearTimeout(checkTimer);
+      const r = await runCheck();
+      if (!r || r.verdict !== "block") return true;
+      const first = r.checks.find((c) => c.level === "block");
+      return confirm(`This email will likely be blocked or bounce:\n\n${first.message}\n\nOpen it anyway?`);
+    }
+
     body.addEventListener("click", async (e) => {
       const act = e.target.closest("[data-act]")?.dataset.act;
       if (!act) return;
       if (act === "copy-link") copy(p.previewUrl, "Preview link copied");
-      if (act === "copy-email") { const f = fields(); copy(`Subject: ${f.subject}\n\n${f.body}`, "Email copied"); }
+      if (act === "copy-email") {
+        if (!(await okToSend())) return;
+        const f = fields();
+        copy(`Subject: ${f.subject}\n\n${f.body}`, "Email copied");
+      }
       if (act === "mailto") {
         e.preventDefault();
+        if (!(await okToSend())) return;
         const f = fields();
         location.href = `mailto:${encodeURIComponent(f.to)}?subject=${encodeURIComponent(f.subject)}&body=${encodeURIComponent(f.body)}`;
+      }
+      if (act === "fix-links" && lastCheck?.fixedBody) {
+        body.querySelector("[data-f=body]").value = lastCheck.fixedBody;
+        await api(`/prospects/${id}`, { method: "PUT", body: { email: fields() } });
+        toast("Links fixed and saved");
+        runCheck();
       }
       if (act === "save") { await api(`/prospects/${id}`, { method: "PUT", body: { email: fields() } }); toast("Saved"); }
       if (act === "convert") {
@@ -267,8 +339,9 @@
       }
     });
     body.querySelector("[data-act=status]")?.addEventListener("change", async (e) => {
-      await api(`/prospects/${id}`, { method: "PUT", body: { emailStatus: e.target.value } });
+      await api(`/prospects/${id}`, { method: "PUT", body: { emailStatus: e.target.value, email: fields() } });
       toast(`Marked ${e.target.value}`);
+      runCheck(); // updates the sent-today count
     });
   }
 
@@ -288,7 +361,7 @@
       ${bots.length ? `<div class="table"><table><thead><tr><th>Client</th><th>Knowledge</th><th>Conversations</th><th>Leads</th><th></th></tr></thead><tbody>
         ${bots.map((b) => `<tr class="click" data-id="${b.id}">
           <td><div class="row" style="gap:10px"><span style="width:14px;height:14px;border-radius:4px;background:${esc(b.color)}"></span><div><b>${esc(b.businessName)}</b><div class="sub">${esc(b.siteUrl)}</div></div></div></td>
-          <td>${b.pagesIndexed} pages<div class="sub">${ago(b.lastCrawledAt)}</div></td>
+          <td>${b.pagesIndexed} pages${b.products ? ` · ${b.products} products` : ""}<div class="sub">${ago(b.lastCrawledAt)}</div></td>
           <td>${b.conversations}</td><td>${b.leads}</td>
           <td style="text-align:right"><a class="btn small" href="/demo/${b.id}" target="_blank" onclick="event.stopPropagation()">Test ↗</a></td></tr>`).join("")}
       </tbody></table></div>` : `<div class="card empty">No client chatbots yet.</div>`}`;
@@ -317,12 +390,20 @@
     const c = b.contact || {};
     const body = openDrawer(`
       <h2>${esc(b.businessName)}</h2>
-      <div class="sub" style="color:var(--muted)">${esc(b.siteUrl)} · ${b.pagesIndexed} pages learned ${ago(b.lastCrawledAt)}</div>
+      <div class="sub" style="color:var(--muted)">${esc(b.siteUrl)} · ${b.pagesIndexed} pages${b.catalog ? ` and ${b.catalog.count} products` : ""} learned ${ago(b.lastCrawledAt)}</div>
       <div class="stats" style="margin-top:16px">
         <div class="stat"><span>Conversations</span><b>${b.stats.conversations}</b></div>
         <div class="stat"><span>Leads</span><b>${b.stats.leads}</b></div>
         <div class="stat"><span>Lead rate</span><b>${b.stats.conversionRate}%</b></div>
+        ${b.catalog ? `<div class="stat"><span>Added to cart</span><b>${b.stats.addToCarts}</b><small>${esc(b.stats.cartValueText)}</small></div>` : ""}
       </div>
+      ${b.catalog ? `<div class="card" style="margin-bottom:14px">
+        <h2>Store catalog</h2>
+        <p style="margin:0 0 10px;color:var(--muted)">${esc(b.catalog.summary)} Source: ${esc({ "shopify-feed": "Shopify product feed", "woocommerce-api": "WooCommerce store", "page-data": "product data on their pages" }[b.catalog.source] || b.catalog.source)}, updated ${ago(b.catalog.updatedAt)}. Visitors can add to cart from the chat${b.catalog.source === "page-data" ? " page (opens the product)" : ""}.</p>
+        <div class="table"><table><thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Shown</th><th>Added</th></tr></thead><tbody>
+        ${b.catalog.topProducts.map((p) => `<tr><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a></td><td>${esc(p.price)}${p.was ? ` <s style="color:var(--muted)">${esc(p.was)}</s>` : ""}</td><td>${p.in_stock === false ? '<span class="pill">Sold out</span>' : p.in_stock === true ? "In stock" : "–"}</td><td>${p.shown}</td><td>${p.added}</td></tr>`).join("")}
+        </tbody></table></div>
+      </div>` : ""}
       <div class="card" style="margin-bottom:14px">
         <h2>Install on their website</h2>
         <p style="margin:0 0 10px;color:var(--muted)">Paste this one line before <code>&lt;/body&gt;</code> (WordPress: “Insert Headers and Footers” plugin; Wix: Settings → Custom Code; Squarespace: Code Injection → Footer; Shopify: theme.liquid).</p>
@@ -414,7 +495,7 @@
     view.querySelectorAll("tr[data-i]").forEach((tr) => tr.addEventListener("click", () => {
       const c = rows[tr.dataset.i];
       openDrawer(`<h2>${esc(c.businessName)}</h2><div class="sub" style="color:var(--muted)">${esc(c.page?.url || "")} · ${new Date(c.createdAt).toLocaleString()}</div>
-        <div class="chat">${c.messages.map((m) => `<div class="msg ${m.role}">${esc(m.text)}${m.rating ? ` ${m.rating === "up" ? "👍" : "👎"}` : ""}</div>`).join("")}</div>`);
+        <div class="chat">${c.messages.map((m) => `<div class="msg ${m.role}">${esc(m.text)}${m.products?.length ? `<div style="margin-top:6px;font-size:12.5px;opacity:.8">🛍 Showed: ${m.products.map((p) => esc(p.name)).join(", ")}</div>` : ""}${m.rating ? ` ${m.rating === "up" ? "👍" : "👎"}` : ""}</div>`).join("")}</div>${(c.events || []).length ? `<div style="margin-top:12px;color:var(--muted);font-size:13px"><b>Shopping activity:</b> ${c.events.map((e) => esc(e.text)).join(" · ")}</div>` : ""}`);
     }));
   }
 

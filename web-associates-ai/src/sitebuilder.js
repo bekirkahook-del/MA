@@ -1,6 +1,7 @@
 // Renders the free "revamped website" for a prospect from the analysis.
 // Output is a single self-contained HTML page with the AI chatbot installed.
 import { AGENCY } from "./offer.js";
+import { formatPrice } from "./catalog.js";
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -38,14 +39,16 @@ function prettyPhone(p) {
   return us.length === 10 ? `(${us.slice(0, 3)}) ${us.slice(3, 6)}-${us.slice(6)}` : String(p || "");
 }
 
-export function renderSite({ analysis, facts, botId, baseUrl, prospectId }) {
+export function renderSite({ analysis, facts, botId, baseUrl, prospectId, products = [] }) {
   const A = analysis;
   const brand = accessibleBrand(A.revamp.brandColorHex);
   const [r, g, b] = hexToRgb(brand);
   const c = { ...(A.contact || {}) };
   if (c.phone) c.phone = prettyPhone(c.phone);
   const phoneHref = c.phone ? `tel:${c.phone.replace(/[^\d+]/g, "")}` : "";
-  const ctaHref = c.bookingUrl || (phoneHref || "#contact");
+  // Stores send the main button to their products; service businesses to booking, then phone.
+  const isStore = products.some((p) => p.inStock !== false && p.image && p.price != null);
+  const ctaHref = isStore ? "#shop" : c.bookingUrl || phoneHref || "#contact";
   const logo = facts?.logo;
   const year = new Date().getFullYear();
 
@@ -61,6 +64,19 @@ export function renderSite({ analysis, facts, botId, baseUrl, prospectId }) {
 
   const faq = (A.revamp.faq || []).slice(0, 6).map(
     (f) => `<details class="reveal"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`,
+  ).join("");
+
+  // Online stores: show their real products (in stock, with photos), sale items first.
+  const featured = products
+    .filter((p) => p.inStock !== false && p.image && p.price != null)
+    .sort((a, b) => Boolean(b.compareAt) - Boolean(a.compareAt))
+    .slice(0, 8);
+  const shopCards = featured.map(
+    (p) => `<a class="prod reveal" href="${esc(p.url)}" target="_blank" rel="noopener">
+      <span class="pimg"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">${p.compareAt ? `<span class="sale">Sale</span>` : ""}</span>
+      <span class="pname">${esc(p.name)}</span>
+      <span class="pprice">${esc(formatPrice(p.price, p.currency))}${p.compareAt ? ` <s>${esc(formatPrice(p.compareAt, p.currency))}</s>` : ""}</span>
+    </a>`,
   ).join("");
 
   const contactRows = [
@@ -118,6 +134,13 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdro
 .trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;font-size:14px;color:var(--muted)}
 .trust b{color:var(--ink)}
 section{padding:84px 0}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.prod{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:#fff;border:1px solid rgba(15,23,42,.08);border-radius:18px;padding:12px;transition:transform .2s ease,box-shadow .2s ease}
+.prod:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(15,23,42,.08)}
+.pimg{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#f1f3f6}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.sale{position:absolute;top:10px;left:10px;background:#dc2626;color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.pname{font-weight:650;line-height:1.3}.pprice{font-weight:700}.pprice s{color:var(--muted);font-weight:500;margin-left:6px}
 .section-head{max-width:640px;margin-bottom:40px}
 .section-head h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;line-height:1.15;margin:10px 0}
 .section-head p{color:var(--muted);margin:0}
@@ -157,7 +180,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 ${prospectId ? `<div class="preview-bar">Free website preview made for ${esc(A.businessName)} by ${esc(AGENCY.name)}. It's yours to keep. Try the chat assistant in the corner.</div>` : ""}
 <header><div class="wrap nav">
   <a class="brand" href="#top">${logo ? `<img src="${esc(logo)}" alt="${esc(A.businessName)} logo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'dot',textContent:'${esc(A.businessName.charAt(0))}'}))">` : `<span class="dot" aria-hidden="true">${esc(A.businessName.charAt(0))}</span>`}<span>${esc(A.businessName)}</span></a>
-  <nav aria-label="Main"><a href="#services">Services</a>${diffs ? `<a href="#why">Why us</a>` : ""}${faq ? `<a href="#faq">FAQ</a>` : ""}<a href="#contact">Contact</a></nav>
+  <nav aria-label="Main">${shopCards ? `<a href="#shop">Shop</a>` : ""}<a href="#services">${shopCards ? "What we offer" : "Services"}</a>${diffs ? `<a href="#why">Why us</a>` : ""}${faq ? `<a href="#faq">FAQ</a>` : ""}<a href="#contact">Contact</a></nav>
   <a class="btn btn-primary" href="${esc(ctaHref)}">${esc(A.revamp.primaryCta)}</a>
 </div></header>
 
@@ -172,6 +195,11 @@ ${prospectId ? `<div class="preview-bar">Free website preview made for ${esc(A.b
   </div>
   <div class="trust">${c.phone ? `<span>📞 <b>${esc(c.phone)}</b></span>` : ""}${c.hours ? `<span>🕘 ${esc(c.hours)}</span>` : ""}<span>💬 Answers 24/7</span></div>
 </div></section>
+
+${shopCards ? `<section id="shop" class="soft"><div class="wrap">
+  <div class="section-head reveal"><span class="eyebrow">Shop</span><h2>Popular right now</h2><p>Not sure what you need? Ask our shopping assistant in the corner: it finds the right product and adds it to your cart.</p></div>
+  <div class="prods">${shopCards}</div>
+</div></section>` : ""}
 
 <section id="services"><div class="wrap">
   <div class="section-head reveal"><span class="eyebrow">What we do</span><h2>Services</h2><p>${esc(A.oneLiner)}</p></div>

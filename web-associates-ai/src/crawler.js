@@ -2,6 +2,9 @@
 // trained on it and the outreach email can mention specific, real details.
 // No headless browser: plain HTTP fetch + careful HTML-to-text extraction.
 
+import dns from "node:dns/promises";
+import net from "node:net";
+
 // We identify ourselves honestly. Sites that refuse automated readers are flagged
 // in the dashboard for a manual look rather than worked around.
 const UA = `Mozilla/5.0 (compatible; WebAssociatesBot/1.0${process.env.AGENCY_WEBSITE ? `; +${process.env.AGENCY_WEBSITE}` : ""})`;
@@ -37,35 +40,103 @@ export function normalizeUrl(input) {
   }
 }
 
-async function fetchText(url, timeoutMs = 12000) {
+// ---- Network safety: every hop (including redirects) must resolve to a public address,
+// so a prospect's URL can't be used to make this server read its own private network.
+export function isPrivateIp(ip) {
+  if (net.isIPv4(ip)) {
+    const [a, b] = ip.split(".").map(Number);
+    return (
+      a === 0 || a === 10 || a === 127 || a >= 224 ||
+      (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) ||
+      (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127) || (a === 198 && (b === 18 || b === 19))
+    );
+  }
+  const v = ip.toLowerCase();
+  if (v.startsWith("::ffff:")) return isPrivateIp(v.slice(7));
+  return v === "::" || v === "::1" || v.startsWith("fc") || v.startsWith("fd") || /^fe[89ab]/.test(v);
+}
+
+async function hostIsPublic(hostname) {
+  if (process.env.ALLOW_LOCAL_CRAWL) return true;
+  const h = hostname.replace(/^\[|\]$/g, "");
+  if (net.isIP(h)) return !isPrivateIp(h);
+  try {
+    const addrs = await dns.lookup(h, { all: true });
+    return addrs.length > 0 && addrs.every((a) => !isPrivateIp(a.address));
+  } catch {
+    return false;
+  }
+}
+
+// Read at most `max` bytes of a response body so a huge or endless page can't exhaust memory.
+async function readCapped(res, max) {
+  if (!res.body) return "";
+  const reader = res.body.getReader();
+  const dec = new TextDecoder();
+  let out = "";
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.length;
+    out += dec.decode(value, { stream: true });
+    if (size >= max) {
+      await reader.cancel().catch(() => {});
+      break;
+    }
+  }
+  return out + dec.decode();
+}
+
+const MAX_BODY = 2_000_000;
+
+export async function fetchText(url, timeoutMs = 12000, { accept, maxBytes = MAX_BODY } = {}) {
   const started = Date.now();
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeoutMs);
+  let current = url;
   try {
-    const res = await fetch(url, {
-      headers: {
-        "user-agent": UA,
-        accept: "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
-        "accept-language": "en-US,en;q=0.9",
-      },
-      redirect: "follow",
-      signal: ctrl.signal,
-    });
-    const type = res.headers.get("content-type") || "";
-    const body =
-      type.includes("html") || type.includes("xml") || type === "" ? await res.text() : "";
-    return {
-      ok: res.ok,
-      status: res.status,
-      url: res.url || url,
-      type,
-      body: body.slice(0, 2_000_000),
-      ms: Date.now() - started,
-    };
+    for (let hop = 0; hop < 6; hop++) {
+      const target = new URL(current);
+      if (!["http:", "https:"].includes(target.protocol) || !(await hostIsPublic(target.hostname))) {
+        return { ok: false, status: 0, url: current, type: "", body: "", ms: Date.now() - started, error: "blocked-host" };
+      }
+      const res = await fetch(current, {
+        headers: {
+          "user-agent": UA,
+          accept: accept || "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+          "accept-language": "en-US,en;q=0.9",
+        },
+        redirect: "manual",
+        signal: ctrl.signal,
+      });
+      const loc = res.headers.get("location");
+      if (res.status >= 300 && res.status < 400 && loc) {
+        await res.body?.cancel().catch(() => {});
+        current = new URL(loc, current).toString();
+        continue;
+      }
+      const type = res.headers.get("content-type") || "";
+      const readable = type === "" || /html|xml|json|text/i.test(type);
+      const body = readable ? await readCapped(res, maxBytes) : "";
+      if (!readable) await res.body?.cancel().catch(() => {});
+      return { ok: res.ok, status: res.status, url: current, type, body, ms: Date.now() - started };
+    }
+    return { ok: false, status: 0, url: current, type: "", body: "", ms: Date.now() - started, error: "too-many-redirects" };
   } catch (err) {
-    return { ok: false, status: 0, url, type: "", body: "", ms: Date.now() - started, error: err.message };
+    return { ok: false, status: 0, url: current, type: "", body: "", ms: Date.now() - started, error: err.message };
   } finally {
     clearTimeout(t);
+  }
+}
+
+export async function fetchJson(url, timeoutMs = 15000) {
+  const r = await fetchText(url, timeoutMs, { accept: "application/json", maxBytes: 8_000_000 });
+  if (!r.ok || !r.body) return { ok: false, status: r.status, data: null };
+  try {
+    return { ok: true, status: r.status, data: JSON.parse(r.body) };
+  } catch {
+    return { ok: false, status: r.status, data: null };
   }
 }
 
@@ -177,8 +248,110 @@ function safeUrl(u, base) {
   try { return new URL(u, base).toString(); } catch { return null; }
 }
 
+// ---- Products described on the page itself (schema.org JSON-LD or Open Graph product tags).
+// This is what Google Shopping reads, so almost every store platform publishes it.
+const num = (v) => {
+  if (v == null || v === "") return null;
+  const n = Number(String(v).replace(/[^\d.,-]/g, "").replace(/,(?=\d{3}\b)/g, "").replace(",", "."));
+  return Number.isFinite(n) ? n : null;
+};
+const types = (o) => [].concat(o?.["@type"] || []).map((t) => String(t).toLowerCase());
+const stripTags = (s) => clean(String(s || "").replace(/<[^>]+>/g, " "));
+
+function ldImage(img, base) {
+  const first = [].concat(img || [])[0];
+  const src = typeof first === "string" ? first : first?.url || first?.contentUrl;
+  return src ? safeUrl(src, base) : null;
+}
+
+function availability(v) {
+  const s = String(v || "").toLowerCase();
+  if (!s) return null;
+  if (/outofstock|soldout|discontinued/.test(s)) return false;
+  if (/instock|limitedavailability|preorder|presale|onlineonly/.test(s)) return true;
+  return null;
+}
+
+function ldOffer(p) {
+  const offers = [].concat(p.offers || []).flatMap((o) =>
+    types(o).includes("aggregateoffer") ? [o, ...[].concat(o.offers || [])] : [o],
+  );
+  return offers.find((o) => o && (o.price != null || o.lowPrice != null)) || offers[0] || {};
+}
+
+function productFromLd(p, pageUrl) {
+  const name = stripTags(p.name);
+  if (!name) return null;
+  const o = ldOffer(p);
+  const variants = [].concat(p.hasVariant || []).map((v) => {
+    const vo = ldOffer(v);
+    return { id: String(v.sku || v.productID || v["@id"] || ""), title: stripTags(v.name).replace(name, "").replace(/^[\s\-–:|]+/, "") || stripTags(v.name), price: num(vo.price ?? vo.lowPrice), inStock: availability(vo.availability) };
+  }).filter((v) => v.title);
+  const url = safeUrl(p.url || o.url || pageUrl, pageUrl) || pageUrl;
+  return {
+    source: "page",
+    key: url.split("#")[0],
+    name: name.slice(0, 200),
+    url,
+    image: ldImage(p.image, pageUrl),
+    price: num(o.price ?? o.lowPrice ?? variants.find((v) => v.price != null)?.price),
+    compareAt: null,
+    currency: String(o.priceCurrency || "").toUpperCase().slice(0, 3),
+    inStock: availability(o.availability) ?? (variants.length ? variants.some((v) => v.inStock !== false) : null),
+    brand: stripTags(typeof p.brand === "string" ? p.brand : p.brand?.name || "").slice(0, 80),
+    category: stripTags([].concat(p.category || [])[0] || "").slice(0, 120),
+    tags: [],
+    description: stripTags(p.description).slice(0, 600),
+    sku: String(p.sku || "").slice(0, 60),
+    variants: variants.slice(0, 60),
+  };
+}
+
+export function productsFromHtml(html, pageUrl) {
+  const out = [];
+  const walk = (node, depth = 0) => {
+    if (!node || typeof node !== "object" || depth > 6) return;
+    if (Array.isArray(node)) return node.forEach((n) => walk(n, depth + 1));
+    const t = types(node);
+    if (t.includes("product") || t.includes("productgroup")) {
+      const p = productFromLd(node, pageUrl);
+      if (p) out.push(p);
+      return;
+    }
+    if (node["@graph"]) walk(node["@graph"], depth + 1);
+    if (t.includes("itemlist")) walk([].concat(node.itemListElement || []).map((e) => e.item || e), depth + 1);
+    if (node.mainEntity) walk(node.mainEntity, depth + 1);
+  };
+  for (const m of html.matchAll(/<script[^>]+type\s*=\s*["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script>/gi)) {
+    const raw = m[1].replace(/^\s*<!\[CDATA\[|\]\]>\s*$/g, "").trim();
+    try {
+      walk(JSON.parse(raw));
+    } catch {
+      // Some sites put several JSON objects or stray control characters in one tag; try once more cleaned.
+      try { walk(JSON.parse(raw.replace(/[\u0000-\u001f]+/g, " "))); } catch {}
+    }
+  }
+  // Open Graph product tags, used when there is no JSON-LD.
+  if (!out.length && /og:type["']\s+content\s*=\s*["'](product|og:product)/i.test(html)) {
+    const name = clean(meta(html, "og:title") || "");
+    const price = num(meta(html, "product:price:amount") || meta(html, "og:price:amount"));
+    if (name && price != null) {
+      out.push({
+        source: "page", key: pageUrl, name, url: pageUrl,
+        image: meta(html, "og:image") ? safeUrl(meta(html, "og:image"), pageUrl) : null,
+        price, compareAt: null,
+        currency: String(meta(html, "product:price:currency") || meta(html, "og:price:currency") || "").toUpperCase(),
+        inStock: availability(meta(html, "product:availability") || meta(html, "og:availability")),
+        brand: clean(meta(html, "product:brand") || ""), category: "", tags: [],
+        description: clean(meta(html, "og:description") || "").slice(0, 600), sku: "", variants: [],
+      });
+    }
+  }
+  return out;
+}
+
 // Minimal robots.txt support: honors Disallow rules for "*" and for WebAssociatesBot.
-async function robotsRules(origin) {
+export async function robotsRules(origin) {
   const res = await fetchText(`${origin}/robots.txt`, 6000);
   if (!res.ok || !res.body) return () => true;
   const groups = [];
@@ -214,15 +387,20 @@ async function sitemapUrls(origin) {
   const res = await fetchText(`${origin}/sitemap.xml`, 8000);
   if (!res.ok || !res.body.includes("<loc>")) return [];
   const locs = [...res.body.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)].map((m) => decodeEntities(m[1]));
-  // A sitemap index points at more sitemaps: read the first couple.
-  const nested = locs.filter((l) => l.endsWith(".xml")).slice(0, 2);
-  const pages = locs.filter((l) => !l.endsWith(".xml"));
+  // A sitemap index points at more sitemaps (Shopify's look like sitemap_products_1.xml?from=1&to=99).
+  // Read a few, product and page sitemaps first.
+  const isMap = (l) => /\.xml(\.gz)?(\?|$)/i.test(new URL(l, origin).pathname + "?") || /sitemap/i.test(new URL(l, origin).pathname);
+  const nested = locs.filter(isMap).sort((a, b) => (/product|page/i.test(b) ? 1 : 0) - (/product|page/i.test(a) ? 1 : 0)).slice(0, 4);
+  const pages = locs.filter((l) => !isMap(l));
   for (const n of nested) {
+    if (new URL(n, origin).origin !== new URL(origin).origin) continue;
     const r = await fetchText(n, 8000);
-    pages.push(...[...r.body.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)].map((m) => decodeEntities(m[1])));
+    pages.push(...[...r.body.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)].map((m) => decodeEntities(m[1])).filter((l) => !isMap(l)));
   }
   return pages;
 }
+
+const PRODUCT_PATH = /\/(products?|shop|item|p)\/[^/]+/i;
 
 // Score URLs so the pages a customer actually asks about get crawled first.
 function priority(u) {
@@ -237,7 +415,7 @@ function priority(u) {
  * Crawl up to maxPages same-site pages.
  * Returns { ok, url, finalUrl, pages: [{url,title,description,text}], facts, audit } or { ok:false, reason }.
  */
-export async function crawlSite(inputUrl, { maxPages = 25, onProgress } = {}) {
+export async function crawlSite(inputUrl, { maxPages = 30, maxProductPages = 150, onProgress } = {}) {
   const start = normalizeUrl(inputUrl);
   if (!start) return { ok: false, reason: "invalid-url" };
 
@@ -254,7 +432,7 @@ export async function crawlSite(inputUrl, { maxPages = 25, onProgress } = {}) {
     ];
     for (const alt of alts) {
       const r = await fetchText(alt);
-      if (r.ok && r.body) return crawlFrom(r, maxPages, onProgress, start, await robotsRules(new URL(r.url).origin));
+      if (r.ok && r.body) return crawlFrom(r, { maxPages, maxProductPages, onProgress }, start, await robotsRules(new URL(r.url).origin));
     }
     return {
       ok: false,
@@ -262,10 +440,10 @@ export async function crawlSite(inputUrl, { maxPages = 25, onProgress } = {}) {
       detail: first.error || null,
     };
   }
-  return crawlFrom(first, maxPages, onProgress, start, allowed);
+  return crawlFrom(first, { maxPages, maxProductPages, onProgress }, start, allowed);
 }
 
-async function crawlFrom(first, maxPages, onProgress, requestedUrl, allowed = () => true) {
+async function crawlFrom(first, { maxPages, maxProductPages, onProgress }, requestedUrl, allowed = () => true) {
   const home = new URL(first.url);
   const host = home.hostname.replace(/^www\./, "");
   const sameSite = (u) => {
@@ -279,9 +457,12 @@ async function crawlFrom(first, maxPages, onProgress, requestedUrl, allowed = ()
 
   const facts = pageFacts(first.body, first.url);
   const pages = [];
+  const products = [];
+  const productUrls = new Set();
   const seen = new Set();
   const queue = [];
   const addPage = (res) => {
+    products.push(...productsFromHtml(res.body, res.url));
     const f = pageFacts(res.body, res.url);
     const text = htmlToText(res.body);
     if (text.length < 40) return;
@@ -295,13 +476,16 @@ async function crawlFrom(first, maxPages, onProgress, requestedUrl, allowed = ()
   seen.add(first.url.replace(/\/$/, ""));
   addPage(first);
   const candidates = [...extractLinks(first.body, first.url), ...(await sitemapUrls(home.origin))];
-  for (const c of candidates) {
+  const consider = (c) => {
     const key = c.replace(/\/$/, "");
-    if (sameSite(c) && !seen.has(key)) {
-      seen.add(key);
-      queue.push(c);
-    }
-  }
+    if (!sameSite(c) || seen.has(key)) return;
+    seen.add(key);
+    if (PRODUCT_PATH.test(new URL(c).pathname) && !/\/(collections?|categor)/i.test(new URL(c).pathname)) productUrls.add(c);
+    else queue.push(c);
+  };
+  for (const c of candidates) consider(c);
+  // A few product pages still belong in the knowledge base (shipping, sizing and care info often lives there).
+  queue.push(...[...productUrls].slice(0, 5));
   queue.sort((a, b) => priority(a) - priority(b));
 
   // Fetch a few pages at a time; each fetched page can add more links.
@@ -311,16 +495,21 @@ async function crawlFrom(first, maxPages, onProgress, requestedUrl, allowed = ()
     for (const r of results) {
       if (!r.ok || !r.type.includes("html") || pages.length >= maxPages) continue;
       addPage(r);
-      for (const l of extractLinks(r.body, r.url)) {
-        const key = l.replace(/\/$/, "");
-        if (sameSite(l) && !seen.has(key)) {
-          seen.add(key);
-          queue.push(l);
-        }
-      }
+      for (const l of extractLinks(r.body, r.url)) consider(l);
     }
     queue.sort((a, b) => priority(a) - priority(b));
     onProgress?.(pages.length);
+  }
+
+  // Stores without a product feed: read product pages just for their structured product data.
+  const fetched = new Set(pages.map((p) => p.url.replace(/\/$/, "")));
+  const extra = [...productUrls].filter((u) => !fetched.has(u.replace(/\/$/, ""))).slice(0, maxProductPages);
+  if (extra.length && (products.length || extra.length >= 3)) {
+    for (let i = 0; i < extra.length; i += 6) {
+      const results = await Promise.all(extra.slice(i, i + 6).map((u) => fetchText(u)));
+      for (const r of results) if (r.ok && r.type.includes("html")) products.push(...productsFromHtml(r.body, r.url));
+      onProgress?.(pages.length, products.length);
+    }
   }
 
   const audit = {
@@ -340,5 +529,16 @@ async function crawlFrom(first, maxPages, onProgress, requestedUrl, allowed = ()
     pagesFound: pages.length,
   };
 
-  return { ok: true, url: requestedUrl, finalUrl: first.url, pages, facts, audit };
+  return {
+    ok: true,
+    url: requestedUrl,
+    finalUrl: first.url,
+    pages,
+    facts,
+    audit,
+    products,
+    productUrlCount: productUrls.size,
+    homeHtml: first.body.slice(0, 400_000),
+    allowed,
+  };
 }

@@ -9,7 +9,8 @@ import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
-import { search } from "./search.js";
+import { search, tokenize } from "./search.js";
+import { searchProducts, getProduct, relatedProducts, productForPage, productCard, productBrief, catalogSummary, formatPrice } from "./catalog.js";
 import { OFFER, AGENCY } from "./offer.js";
 
 const MODEL = process.env.CLAUDE_MODEL || "claude-opus-5-5";
@@ -53,10 +54,13 @@ function markAuthFailure(err) {
 // Chat
 // ---------------------------------------------------------------------------
 
+const CHAT_EFFORT = process.env.CHAT_EFFORT || "low"; // chat should feel instant
+const MAX_TOOL_TURNS = 6;
+
 const LEAD_TOOL = {
   name: "capture_lead",
   description:
-    "Save the visitor's contact details so the business can follow up. Call this as soon as the visitor has shared a name and at least one way to reach them (email or phone), for example when they want a quote, an appointment, a callback, or anything the business must handle in person. Never invent details the visitor did not give.",
+    "Save the visitor's contact details so the business can follow up. Call this as soon as the visitor has shared a name and at least one way to reach them (email or phone), for example when they want a quote, an appointment, a callback, an order question, or anything the business must handle in person. Never invent details the visitor did not give.",
   eager_input_streaming: true,
   input_schema: {
     type: "object",
@@ -64,9 +68,57 @@ const LEAD_TOOL = {
       name: { type: "string", description: "Visitor's name" },
       email: { type: "string", description: "Visitor's email, if given" },
       phone: { type: "string", description: "Visitor's phone number, if given" },
-      need: { type: "string", description: "One sentence: what they want (service, date, budget, details)" },
+      need: { type: "string", description: "One sentence: what they want (service, product, date, budget, details)" },
     },
     required: ["name", "need"],
+    additionalProperties: false,
+  },
+};
+
+const SEARCH_TOOL = {
+  name: "search_products",
+  description:
+    "Search the store's product catalog. Use it for every product question: finding items, checking what's in stock, comparing prices, finding gifts or alternatives. Returns matching products with id, price, stock and options. Search with the words a shopper would use (product type, material, use, color); if nothing fits, try again with broader or different words before concluding the store doesn't carry it.",
+  eager_input_streaming: true,
+  input_schema: {
+    type: "object",
+    properties: {
+      query: { type: "string", description: "What to look for, e.g. 'waterproof hiking boots' or 'gift for a coffee lover'. Empty string to browse by price only." },
+      max_price: { type: "number", description: "Only products at or under this price" },
+      min_price: { type: "number", description: "Only products at or over this price" },
+      on_sale_only: { type: "boolean", description: "Only products currently discounted (with a 'was' price)" },
+      include_out_of_stock: { type: "boolean", description: "Also return sold-out products (default false)" },
+      limit: { type: "integer", description: "How many results, 1-12 (default 8)" },
+    },
+    required: ["query"],
+    additionalProperties: false,
+  },
+};
+
+const DETAILS_TOOL = {
+  name: "get_product",
+  description:
+    "Full details for one product: description, every option/variant with its price and stock, and a few related products that go well with it (for a helpful add-on suggestion). Use before answering detailed questions about a specific product.",
+  eager_input_streaming: true,
+  input_schema: {
+    type: "object",
+    properties: { product_id: { type: "string", description: "The product id from search_products" } },
+    required: ["product_id"],
+    additionalProperties: false,
+  },
+};
+
+const SHOW_TOOL = {
+  name: "show_products",
+  description:
+    "Show product cards in the chat: photo, name, price, stock, an option picker and an Add to cart button the visitor can tap. Call this whenever you recommend specific products (your 1-4 best picks, best first). The visitor sees the cards right below your message, so your text should say why each pick fits rather than repeating the card details.",
+  eager_input_streaming: true,
+  input_schema: {
+    type: "object",
+    properties: {
+      product_ids: { type: "array", items: { type: "string" }, description: "Product ids from search_products or get_product, best first (1-4)" },
+    },
+    required: ["product_ids"],
     additionalProperties: false,
   },
 };
@@ -75,11 +127,13 @@ function validLead(input) {
   if (!input || typeof input !== "object") return null;
   const s = (v) => (typeof v === "string" ? v.trim().slice(0, 300) : "");
   const lead = { name: s(input.name), email: s(input.email), phone: s(input.phone), need: s(input.need) };
-  if (!lead.name || (!lead.email && !lead.phone)) return null;
   if (lead.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) lead.email = "";
-  if (!lead.email && !lead.phone) return null;
+  if (lead.phone && lead.phone.replace(/\D/g, "").length < 7) lead.phone = "";
+  if (!lead.name || (!lead.email && !lead.phone)) return null;
   return lead;
 }
+
+const optNum = (v) => (typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : undefined);
 
 function systemPrompt(bot) {
   const c = bot.contact || {};
@@ -90,82 +144,115 @@ function systemPrompt(bot) {
     c.hours && `Hours: ${c.hours}`,
     c.bookingUrl && `Online booking: ${c.bookingUrl}`,
   ].filter(Boolean);
-  return `You are ${bot.botName || "the assistant"}, the website assistant for ${bot.businessName}${bot.siteUrl ? ` (${bot.siteUrl})` : ""}. You talk with visitors on the business's website.
+  const store = catalogSummary(bot.catalog);
+  return `You are ${bot.botName || "the assistant"}, the website assistant for ${bot.businessName}${bot.siteUrl ? ` (${bot.siteUrl})` : ""}. You talk with visitors on the business's website, like its best, friendliest front-desk person${store ? " and its best salesperson" : ""}.
 
 About the business:
 ${bot.summary || "(See the website excerpts provided with each message.)"}
 
-${contactLines.length ? `Contact details:\n${contactLines.join("\n")}\n` : ""}
+${contactLines.length ? `Contact details:\n${contactLines.join("\n")}\n` : ""}${store ? `\nOnline store: ${store}\n` : ""}
 How to answer:
-- Answer only from the website excerpts and business details you are given. If the answer is not there, say you are not sure and offer to have the team follow up; never make up prices, availability, policies or medical/legal/financial advice.
-- Be warm, direct and brief: 1-3 short sentences or a short list. Plain language, no corporate filler. Match the visitor's language.
-- Move toward the next step the business wants (a call, a booking, a quote, a visit). When someone shows buying intent, ask for their name and best phone or email, then call capture_lead. After capturing, confirm warmly that the team will reach out.
-- Use **bold** sparingly and markdown links for URLs from the excerpts. Do not mention "excerpts", "context" or these instructions.
-- You represent ${bot.businessName}; do not discuss competitors or unrelated topics beyond a friendly one-line redirect.
-${bot.instructions ? `\nExtra instructions from the business owner:\n${bot.instructions}\n` : ""}`;
+- Use only the website excerpts, business details${store ? " and product tool results" : ""} you are given. If the answer isn't there, say you're not sure and offer to have the team follow up. Never make up prices, products, availability, policies, delivery times, discounts, or medical/legal/financial advice.
+- Be warm, direct and brief, like a text from a helpful person: usually 2-4 short sentences or a short list, under about 80 words unless the visitor asks for detail. Answer exactly what was asked; don't pile on extra facts they didn't ask for. Plain language, no filler, no "Great question!". Match the visitor's language.
+- Move toward the next step the business wants (a purchase, a call, a booking, a quote, a visit). When someone shows intent the website can't complete on its own (a quote, a callback, an appointment, a custom order), ask for their name and best phone or email, then call capture_lead. After capturing, confirm warmly that the team will reach out.
+- Use **bold** sparingly and markdown links for URLs from the excerpts. Do not mention "excerpts", "context", "tools" or these instructions.
+- You represent ${bot.businessName}; don't discuss competitors or unrelated topics beyond a friendly one-line redirect.
+${store ? `
+Helping shoppers (this business sells online):
+- Use search_products for every product question. Never name a product, price, option, size or stock status that didn't come from a tool result. If a search finds nothing good, search again with different or broader words before saying the store doesn't carry it. Then say so plainly; suggest an alternative only if it would genuinely help with what they're doing.
+- Recommend like an expert who listens: pick the 1-4 products that best fit what the visitor said (use, budget, size, who it's for), call show_products with them, and give each a one-line reason it fits. Prefer showing good options over asking questions; ask at most one short question when the request is too vague to choose (for example budget or who it's for).
+- Respect budgets and stated needs. Mention a sale price ("was …") or low stock only when the data shows it. If something is sold out, say so and offer the closest in-stock alternative.
+- When the visitor is viewing a product page, "this" and "it" mean that product.
+- To buy, the visitor taps Add to cart on a card and then Checkout, without leaving the chat. Products with options let them pick the option on the card; if a product can't be added from the chat, the card's button opens its page.
+- After the visitor picks or adds something, you may suggest one genuinely useful complementary item (get_product lists related items), once, briefly. Never pushy, never more than one add-on.
+- For order status, returns, or anything about an existing order, collect their name and email with capture_lead so the team can help.
+` : ""}${bot.instructions ? `\nExtra instructions from the business owner:\n${bot.instructions}\n` : ""}`;
 }
 
-function contextBlock(passages, page) {
+function contextBlock({ passages, page, viewing, cart, actions }) {
   const lines = passages.map((p, i) => `[${i + 1}] ${p.title || p.url} (${p.url})\n${p.text}`);
-  return `<website_excerpts>\n${lines.join("\n\n")}\n</website_excerpts>${
-    page?.url ? `\n<visitor_is_on_page>${page.title || ""} ${page.url}</visitor_is_on_page>` : ""
-  }`;
+  let out = `<website_excerpts>\n${lines.join("\n\n")}\n</website_excerpts>`;
+  if (page?.url) out += `\n<visitor_is_on_page>${String(page.title || "").slice(0, 150)} ${String(page.url).slice(0, 300)}</visitor_is_on_page>`;
+  if (viewing) out += `\n<product_on_this_page>${JSON.stringify({ ...productBrief(viewing), options: (viewing.variants || []).slice(0, 30).map((v) => `${v.title}${v.price != null ? ` ${formatPrice(v.price, viewing.currency)}` : ""}${v.inStock === false ? " (sold out)" : ""}`) })}</product_on_this_page>`;
+  if (cart?.length) out += `\n<visitor_cart>${cart.map((i) => `${i.quantity} × ${i.title}${i.price != null ? ` (${formatPrice(i.price, i.currency)})` : ""}`).join("; ")}</visitor_cart>`;
+  if (actions?.length) out += `\n<visitor_actions_since_last_message>${actions.join("; ")}</visitor_actions_since_last_message>`;
+  return out;
 }
 
 /**
  * Stream a chat reply. Yields events:
- *  {type:"text", text} | {type:"sources", sources:[{url,title}]} | {type:"lead", lead} | {type:"error", message}
+ *  {type:"text", text} | {type:"products", products:[card]} | {type:"sources", sources:[{url,title}]}
+ *  | {type:"lead", lead} | {type:"error", message}
  * `history` is [{role:"user"|"assistant", text}] (prior turns only).
- * `saveLead(lead)` persists a lead and returns true.
+ * `saveLead(lead)` persists a lead. `signal` aborts the Claude request if the visitor goes away.
  */
-export async function* streamChat({ bot, history, message, page, saveLead }) {
+export async function* streamChat({ bot, history, message, page, cart, actions, saveLead, signal }) {
+  const products = bot.catalog?.products || [];
   const recentUser = history.filter((m) => m.role === "user").slice(-2).map((m) => m.text).join(" ");
   const passages = search(bot.chunks || [], `${message} ${recentUser}`, 6);
   const sources = dedupeSources(passages);
+  const viewing = productForPage(products, page?.url);
 
   if (!client || !aiState.enabled) {
-    yield* demoAnswer(bot, message, passages);
+    yield* demoAnswer(bot, message, passages, products);
     if (sources.length) yield { type: "sources", sources: sources.slice(0, 3) };
     return;
   }
 
-  const messages = history.slice(-16).map((m) => ({ role: m.role, content: m.text }));
-  // The API needs the conversation to start with a user turn.
+  const tools = [];
+  if (products.length) tools.push(SEARCH_TOOL, DETAILS_TOOL, SHOW_TOOL);
+  if (bot.leadCapture !== false) tools.push(LEAD_TOOL);
+
+  const messages = history.slice(-20).map((m) => ({ role: m.role, content: m.text }));
+  // The API needs the conversation to start with a user turn and alternate roles.
   while (messages.length && messages[0].role !== "user") messages.shift();
   messages.push({
     role: "user",
     content: [
-      { type: "text", text: contextBlock(passages, page) },
+      { type: "text", text: contextBlock({ passages, page, viewing, cart, actions }) },
       { type: "text", text: message },
     ],
   });
 
-  let usedSources = false;
-  for (let turn = 0; turn < 3; turn++) {
+  let wroteText = false;
+  let replyText = "";
+  let usedKnowledge = false;
+  const shown = new Set();
+
+  for (let turn = 0; turn < MAX_TOOL_TURNS; turn++) {
     let final;
+    let turnStarted = false;
     try {
-      const stream = client.beta.messages.stream({
-        model: MODEL,
-        max_tokens: 4096,
-        betas: ["server-side-fallback-2026-07-01"],
-        fallbacks: "default",
-        output_config: { effort: "low" }, // chat should feel instant
-        system: [{ type: "text", text: systemPrompt(bot), cache_control: { type: "ephemeral" } }],
-        tools: bot.leadCapture === false ? [] : [LEAD_TOOL],
-        messages,
-      });
+      const stream = client.beta.messages.stream(
+        {
+          model: MODEL,
+          max_tokens: 4096,
+          betas: ["server-side-fallback-2026-07-01"],
+          fallbacks: "default",
+          output_config: { effort: CHAT_EFFORT },
+          system: [{ type: "text", text: systemPrompt(bot), cache_control: { type: "ephemeral" } }],
+          ...(tools.length ? { tools } : {}),
+          messages,
+        },
+        { signal },
+      );
       for await (const ev of stream) {
-        if (ev.type === "content_block_delta" && ev.delta.type === "text_delta") {
+        if (ev.type === "content_block_delta" && ev.delta.type === "text_delta" && ev.delta.text) {
+          // Keep the replies from separate tool turns as separate paragraphs.
+          if (!turnStarted && wroteText) yield { type: "text", text: "\n\n" };
+          turnStarted = true;
+          wroteText = true;
+          replyText += ev.delta.text;
           yield { type: "text", text: ev.delta.text };
-          usedSources = true;
         }
       }
       final = await stream.finalMessage();
     } catch (err) {
+      if (signal?.aborted) return;
       markAuthFailure(err);
       console.error("[chat] Claude error:", err.status || "", err.message);
       if (!aiState.enabled) {
-        yield* demoAnswer(bot, message, passages);
+        yield* demoAnswer(bot, message, passages, products);
         return;
       }
       yield { type: "error", message: "Sorry, I'm having trouble right now. Please try again in a moment." };
@@ -173,37 +260,111 @@ export async function* streamChat({ bot, history, message, page, saveLead }) {
     }
 
     if (final.stop_reason === "refusal") {
-      yield { type: "text", text: "Sorry, I can't help with that one. Is there anything about our services I can help with?" };
+      if (!wroteText) yield { type: "text", text: "Sorry, I can't help with that one. Is there anything else about us I can help with?" };
       return;
     }
     const toolUses = final.content.filter((b) => b.type === "tool_use");
-    if (final.stop_reason !== "tool_use" || !toolUses.length) break;
+    if (final.stop_reason !== "tool_use" || !toolUses.length) {
+      usedKnowledge = true;
+      break;
+    }
 
-    // Run the lead tool, then let Claude finish its reply.
     messages.push({ role: "assistant", content: final.content });
     const results = [];
     for (const tu of toolUses) {
-      if (tu.name !== "capture_lead") {
-        results.push({ type: "tool_result", tool_use_id: tu.id, is_error: true, content: "Unknown tool." });
-        continue;
-      }
-      const lead = validLead(tu.input);
-      if (!lead) {
-        results.push({
-          type: "tool_result",
-          tool_use_id: tu.id,
-          is_error: true,
-          content: "Missing details: a name and a valid email or phone number are required. Ask the visitor for what is missing.",
-        });
-        continue;
-      }
-      await saveLead(lead);
-      yield { type: "lead", lead };
-      results.push({ type: "tool_result", tool_use_id: tu.id, content: "Saved. The team has been notified." });
+      const r = await runTool(tu, { bot, products, saveLead, shown });
+      for (const ev of r.events || []) yield ev;
+      results.push({ type: "tool_result", tool_use_id: tu.id, content: r.content, ...(r.isError ? { is_error: true } : {}) });
     }
     messages.push({ role: "user", content: results });
+    if (turn === MAX_TOOL_TURNS - 2) {
+      // Last round: make sure the visitor gets a written answer rather than another tool call.
+      results.push({ type: "text", text: "Now reply to the visitor." });
+    }
   }
-  if (usedSources && sources.length) yield { type: "sources", sources: sources.slice(0, 3) };
+  if (!wroteText && !shown.size) {
+    yield { type: "text", text: "Sorry, I couldn't finish that one. Could you ask it another way, or leave your name and number and the team will help?" };
+    return;
+  }
+  if (usedKnowledge && wroteText && !shown.size) {
+    const used = sourcesUsed(replyText, passages);
+    if (used.length) yield { type: "sources", sources: used };
+  }
+}
+
+// Link only the pages the answer actually drew on: the ones sharing the most distinctive words with the reply.
+function sourcesUsed(reply, passages) {
+  const words = new Set(tokenize(reply).filter((w) => w.length > 3 && !/^\d+$/.test(w)));
+  if (words.size < 4) return [];
+  const best = new Map();
+  for (const p of passages) {
+    const pw = new Set(tokenize(p.text));
+    let hit = 0;
+    for (const w of words) if (pw.has(w)) hit++;
+    const score = hit / words.size;
+    if (score > (best.get(p.url)?.score || 0)) best.set(p.url, { url: p.url, title: p.title || p.url, score });
+  }
+  const ranked = [...best.values()].sort((a, b) => b.score - a.score);
+  const top = ranked[0]?.score || 0;
+  return ranked.filter((r) => r.score >= 0.3 && r.score >= top * 0.75).slice(0, 2).map(({ url, title }) => ({ url, title }));
+}
+
+async function runTool(tu, { products, saveLead, shown }) {
+  const input = tu.input && typeof tu.input === "object" ? tu.input : null;
+  const fail = (msg) => ({ isError: true, content: msg });
+  if (!input) return fail("INVALID_JSON: the tool input was not a valid object. Try again.");
+
+  if (tu.name === "capture_lead") {
+    const lead = validLead(input);
+    if (!lead) return fail("Missing details: a name and a valid email or phone number are required. Ask the visitor for what is missing.");
+    await saveLead(lead);
+    return { content: "Saved. The team has been notified and will follow up.", events: [{ type: "lead", lead }] };
+  }
+
+  if (!products.length) return fail("This business has no online product catalog.");
+
+  if (tu.name === "search_products") {
+    if (typeof input.query !== "string") return fail("query must be a string.");
+    const limit = Number.isInteger(input.limit) ? Math.min(Math.max(input.limit, 1), 12) : 8;
+    const { total, results } = searchProducts(products, {
+      query: input.query.slice(0, 200),
+      maxPrice: optNum(input.max_price),
+      minPrice: optNum(input.min_price),
+      inStockOnly: input.include_out_of_stock !== true,
+      onSaleOnly: input.on_sale_only === true,
+      limit,
+    });
+    if (!results.length) return { content: JSON.stringify({ total_matches: 0, results: [], tip: "No match. Try broader or different words, or drop the price filter." }) };
+    return { content: JSON.stringify({ total_matches: total, results: results.map(productBrief) }) };
+  }
+
+  if (tu.name === "get_product") {
+    const p = getProduct(products, input.product_id);
+    if (!p) return fail("Unknown product_id. Use an id from search_products.");
+    return {
+      content: JSON.stringify({
+        ...productBrief(p),
+        description: (p.description || "").slice(0, 900),
+        url: p.url,
+        options: (p.variants || []).slice(0, 40).map((v) => ({ option: v.title, price: v.price == null ? undefined : formatPrice(v.price, p.currency), in_stock: v.inStock ?? "unknown" })),
+        can_add_to_cart_from_chat: Boolean(p.cart),
+        related: relatedProducts(products, p.id, 4).map((r) => ({ id: r.id, name: r.name, price: formatPrice(r.price, r.currency) })),
+      }),
+    };
+  }
+
+  if (tu.name === "show_products") {
+    const ids = Array.isArray(input.product_ids) ? input.product_ids.filter((x) => typeof x === "string").slice(0, 6) : [];
+    const found = [...new Set(ids)].map((id) => getProduct(products, id)).filter(Boolean).filter((p) => !shown.has(p.id));
+    if (!found.length) return fail(ids.length ? "None of those ids exist. Use ids from search_products." : "product_ids must be a non-empty array.");
+    for (const p of found) shown.add(p.id);
+    return {
+      content: `Shown to the visitor as cards: ${found.map((p) => p.name).join("; ")}.`,
+      events: [{ type: "products", products: found.map(productCard) }],
+    };
+  }
+
+  return fail(`Unknown tool ${tu.name}.`);
 }
 
 function dedupeSources(passages) {
@@ -217,7 +378,21 @@ function dedupeSources(passages) {
   return out;
 }
 
-async function* demoAnswer(bot, message, passages) {
+async function* demoAnswer(bot, message, passages, products = []) {
+  const typeOut = async function* (text) {
+    for (const word of text.split(/(?<=\s)/)) {
+      yield { type: "text", text: word };
+      await new Promise((r) => setTimeout(r, 12));
+    }
+  };
+  if (products.length) {
+    const { results } = searchProducts(products, { query: message, limit: 3 });
+    if (results.length && searchProducts(products, { query: message }).total < products.length) {
+      yield* typeOut(`Here are a few options from our store:\n\n_(Demo mode: connect Claude for full AI answers.)_`);
+      yield { type: "products", products: results.map(productCard) };
+      return;
+    }
+  }
   const lead = /(price|quote|cost|book|appointment|call me|contact|hire|estimate|available)/i.test(message);
   const best = passages[0];
   let text;
@@ -229,10 +404,7 @@ async function* demoAnswer(bot, message, passages) {
   }
   if (lead) text += `\n\nWant someone from the team to follow up? Just share your **name** and **phone or email**.`;
   text += `\n\n_(Demo mode: connect Claude for full AI answers.)_`;
-  for (const word of text.split(/(?<=\s)/)) {
-    yield { type: "text", text: word };
-    await new Promise((r) => setTimeout(r, 12));
-  }
+  yield* typeOut(text);
 }
 
 // ---------------------------------------------------------------------------
@@ -263,15 +435,17 @@ const AnalysisSchema = z.object({
     quickReplies: z.array(z.string()).describe("3-4 short buttons visitors would tap, e.g. 'Do you take my insurance?'"),
   }),
   email: z.object({
-    subject: z.string().describe("Under 8 words, specific, lowercase-friendly, no hype or emojis"),
+    subject: z.string().describe("Under 8 words, specific, lowercase-friendly, no hype, emojis, numbers or prices"),
     body: z.string().describe("Plain-text email body, 110-170 words"),
   }),
 });
 
-function auditFacts(crawl) {
+function auditFacts(crawl, catalog) {
   const a = crawl.audit;
   const f = crawl.facts;
+  const store = catalogSummary(catalog);
   return [
+    store ? `Online store: yes (${catalog.platform}). ${store}` : "Online store: none found",
     `Homepage URL: ${crawl.finalUrl}`,
     `HTTPS: ${a.https ? "yes" : "NO"}`,
     `Homepage response time: ${a.homepageLoadMs} ms, HTML size ${a.homepageSizeKb} KB`,
@@ -304,8 +478,9 @@ function siteDump(crawl, budget = 60000) {
 }
 
 /** Analyze a crawled site. Returns the AnalysisSchema shape (AI or heuristic). */
-export async function analyzeBusiness(crawl, { businessName, previewUrl, contactName } = {}) {
-  if (!client || !aiState.enabled) return heuristicAnalysis(crawl, { businessName, previewUrl });
+export async function analyzeBusiness(crawl, { businessName, previewUrl, contactName, catalog } = {}) {
+  const isStore = Boolean(catalog?.products?.length);
+  if (!client || !aiState.enabled) return heuristicAnalysis(crawl, { businessName, previewUrl, isStore });
 
   const offerText = [
     `${OFFER.free.name} (${OFFER.free.price}): ${OFFER.free.includes.join("; ")}`,
@@ -319,7 +494,7 @@ ${contactName ? `Contact person: ${contactName}` : ""}
 Free preview of their new site: ${previewUrl}
 
 Technical audit of their current site:
-${auditFacts(crawl)}
+${auditFacts(crawl, catalog)}
 
 Our offer:
 ${offerText}
@@ -327,9 +502,10 @@ ${offerText}
 Email rules:
 - Open with one concrete, specific observation that proves we actually looked at their site and business (a real service, detail or problem), not flattery.
 - Say we rebuilt their site for free and they can keep it; give the preview link on its own line.
-- Mention the AI assistant answering visitors 24/7 and capturing leads as the optional paid upgrade, with the starting price, in one or two sentences. No pressure.
+- Mention the AI assistant answering visitors 24/7 and capturing leads as the optional paid upgrade, with the starting price, in one or two sentences. No pressure.${isStore ? "\n- They sell online: frame the assistant as a shopping assistant that finds the right product for each visitor (use one of their real products as the example) and lets them add it to the cart right in the chat, so fewer shoppers leave without buying." : ""}
 - End with a low-friction question (e.g. "Want me to put it live for you?"). Sign off as ${AGENCY.sender || "[Your name]"}, ${AGENCY.name}${AGENCY.phone ? `, ${AGENCY.phone}` : ""}.
 - No buzzwords, no exclamation marks, no "I hope this email finds you well". Write like a real local person.
+- Deliverability: the preview link is the only link, written out in full. No numbers, prices or ALL-CAPS in the subject. No spam phrases ("free!!", "act now", "guaranteed", "100%"). Don't add an address or opt-out line; we append those.
 
 Ground every claim about the business in the site content below. Where a fact is missing, leave it empty rather than guessing.
 
@@ -347,11 +523,11 @@ Their current website content:${siteDump(crawl)}`;
   } catch (err) {
     markAuthFailure(err);
     console.error("[analyze] Claude error, using heuristic analysis:", err.message);
-    return heuristicAnalysis(crawl, { businessName, previewUrl });
+    return heuristicAnalysis(crawl, { businessName, previewUrl, isStore });
   }
 }
 
-function heuristicAnalysis(crawl, { businessName, previewUrl }) {
+function heuristicAnalysis(crawl, { businessName, previewUrl, isStore = false }) {
   const f = crawl.facts;
   const a = crawl.audit;
   const name = businessName || f.title.split(/[|\-–—:]/)[0].trim() || new URL(crawl.finalUrl).hostname;
@@ -385,7 +561,9 @@ function heuristicAnalysis(crawl, { businessName, previewUrl }) {
     chatbot: {
       botName: `${name} Assistant`,
       greeting: `Hi! I'm the ${name} assistant. Ask me anything about our services.`,
-      quickReplies: ["What services do you offer?", "How do I book?", "Where are you located?"],
+      quickReplies: isStore
+        ? ["Help me find a gift", "What's on sale?", "Help me choose the right size", "Shipping and returns"]
+        : ["What services do you offer?", "How do I book?", "Where are you located?"],
     },
     email: {
       subject: `a new website for ${name}`,

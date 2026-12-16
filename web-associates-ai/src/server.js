@@ -7,12 +7,15 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { db, newId } from "./store.js";
+import { db, newId, flushAll } from "./store.js";
 import { crawlSite, normalizeUrl } from "./crawler.js";
 import { buildChunks } from "./search.js";
+import { buildCatalog, catalogSummary, productBrief, formatPrice } from "./catalog.js";
 import { streamChat, analyzeBusiness, aiStatus } from "./ai.js";
 import { renderSite, accessibleBrand } from "./sitebuilder.js";
-import { OFFER, AGENCY } from "./offer.js";
+import { OFFER, AGENCY, withEmailFooter } from "./offer.js";
+import { handleSample } from "./dev-samples.js";
+import { checkDraft, unwrapLinks, DAILY_SEND_LIMIT } from "./deliverability.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(here, "..", "public");
@@ -95,8 +98,25 @@ function rateLimited(key, max, windowMs) {
 }
 setInterval(() => hits.clear(), 10 * 60 * 1000).unref();
 
+// Only trust X-Forwarded-For behind a reverse proxy you control (set TRUST_PROXY=1); otherwise anyone
+// could fake the header to dodge rate limits.
+const TRUST_PROXY = Boolean(process.env.TRUST_PROXY);
 function clientIp(req) {
-  return (req.headers["x-forwarded-for"] || "").split(",")[0].trim() || req.socket.remoteAddress || "?";
+  if (TRUST_PROXY) {
+    const fwd = String(req.headers["x-forwarded-for"] || "").split(",").map((x) => x.trim()).filter(Boolean);
+    if (fwd.length) return fwd[fwd.length - 1];
+  }
+  return req.socket.remoteAddress || "?";
+}
+
+// Per-bot daily message budget (separate from the short-window limiter, which is cleared every 10 minutes).
+const daily = new Map();
+function overDailyLimit(botId, limit) {
+  const key = `${botId}:${new Date().toISOString().slice(0, 10)}`;
+  const n = (daily.get(key) || 0) + 1;
+  daily.set(key, n);
+  if (daily.size > 5000) for (const k of daily.keys()) if (!k.endsWith(new Date().toISOString().slice(0, 10))) daily.delete(k);
+  return n > limit;
 }
 
 function isAdmin(req) {
@@ -125,11 +145,38 @@ function publicConfig(bot) {
     leadCapture: bot.leadCapture !== false,
     branding: bot.branding !== false,
     agency: AGENCY.name,
+    shop: shopConfig(bot),
+  };
+}
+
+// The visitor's current cart, as read by the widget from the store (Shopify /cart.js). Untrusted: trimmed hard.
+function sanitizeCart(cart) {
+  if (!Array.isArray(cart)) return [];
+  return cart.slice(0, 20).map((i) => ({
+    title: String(i?.title || "").slice(0, 120),
+    quantity: Math.min(Math.max(parseInt(i?.quantity, 10) || 1, 1), 999),
+    price: Number.isFinite(Number(i?.price)) ? Number(i.price) : null,
+    currency: String(i?.currency || "").slice(0, 3),
+  })).filter((i) => i.title);
+}
+
+function shopConfig(bot) {
+  const cat = bot.catalog;
+  if (!cat?.products?.length) return null;
+  let origin = "";
+  try { origin = new URL(bot.siteUrl).origin; } catch {}
+  const platform = cat.source === "shopify-feed" ? "shopify" : cat.source === "woocommerce-api" ? "woocommerce" : "other";
+  return {
+    platform,
+    origin,
+    currency: cat.currency || "",
+    cartUrl: origin ? `${origin}${platform === "woocommerce" ? "/cart/" : "/cart"}` : "",
+    checkoutUrl: origin ? `${origin}${platform === "woocommerce" ? "/checkout/" : "/checkout"}` : "",
   };
 }
 
 // ---------------------------------------------------------------- bots
-function makeBot({ name, url, analysis, crawl, kind = "client", prospectId = null }) {
+function makeBot({ name, url, analysis, crawl, catalog = null, kind = "client", prospectId = null }) {
   const host = crawl?.finalUrl ? new URL(crawl.finalUrl).hostname : "";
   const bot = {
     id: newId("bot"),
@@ -151,6 +198,7 @@ function makeBot({ name, url, analysis, crawl, kind = "client", prospectId = nul
     notifyEmail: "",
     allowedOrigins: host ? [host.replace(/^www\./, "")] : [],
     chunks: crawl?.ok ? buildChunks(crawl.pages) : [],
+    catalog: catalog?.products?.length ? catalog : null,
     pagesIndexed: crawl?.pages?.length || 0,
     lastCrawledAt: crawl?.ok ? new Date().toISOString() : null,
     dailyLimit: 1000,
@@ -162,16 +210,20 @@ function makeBot({ name, url, analysis, crawl, kind = "client", prospectId = nul
 async function createClientBot({ url, name }) {
   const crawl = url ? await crawlSite(url) : null;
   if (url && !crawl.ok) throw Object.assign(new Error(`Couldn't read that website (${crawl.reason}).`), { status: 422 });
-  const analysis = crawl ? await analyzeBusiness(crawl, { businessName: name, previewUrl: PUBLIC_URL }) : null;
-  return makeBot({ name, url, analysis, crawl, kind: "client" });
+  const catalog = crawl ? await buildCatalog(crawl) : null;
+  const analysis = crawl ? await analyzeBusiness(crawl, { businessName: name, previewUrl: PUBLIC_URL, catalog }) : null;
+  return makeBot({ name, url, analysis, crawl, catalog, kind: "client" });
 }
 
 async function recrawlBot(bot) {
   const crawl = await crawlSite(bot.siteUrl);
   if (!crawl.ok) throw Object.assign(new Error(`Couldn't read the website (${crawl.reason}).`), { status: 422 });
+  const catalog = await buildCatalog(crawl);
   db.update("bots", bot.id, {
     chunks: buildChunks(crawl.pages),
     pagesIndexed: crawl.pages.length,
+    // Keep the old catalog if the store's feed was briefly unavailable.
+    catalog: catalog.products.length ? catalog : bot.catalog || null,
     lastCrawledAt: new Date().toISOString(),
   });
 }
@@ -238,12 +290,12 @@ async function processProspect(id) {
   if (!p.url) return db.update("prospects", id, { status: "skipped", note: "No website: skipped." });
   db.update("prospects", id, { status: "crawling", note: "Reading their website…" });
   const crawl = await crawlSite(p.url, {
-    onProgress: (n) => db.update("prospects", id, { note: `Reading their website… ${n} pages` }),
+    onProgress: (n, nProducts) => db.update("prospects", id, { note: `Reading their website… ${n} pages${nProducts ? `, ${nProducts} products` : ""}` }),
   });
   if (!crawl.ok) {
     // Domain doesn't resolve / nothing answers → treat as "no website" and skip.
     // The site answered but refused us (403, 5xx…) → they DO have a site: flag it for a retry or a manual look.
-    const dead = crawl.reason === "unreachable" || crawl.reason === "invalid-url" || crawl.reason === "http-404";
+    const dead = ["unreachable", "invalid-url", "http-404", "http-410"].includes(crawl.reason);
     return db.update("prospects", id, {
       status: dead ? "skipped" : "error",
       note: dead
@@ -252,9 +304,10 @@ async function processProspect(id) {
     });
   }
   db.update("prospects", id, { status: "analyzing", note: "Studying the business and writing the new site…" });
+  const catalog = await buildCatalog(crawl);
   const previewUrl = `${PUBLIC_URL}/preview/${id}`;
-  const analysis = await analyzeBusiness(crawl, { businessName: p.businessName, previewUrl, contactName: p.contactName });
-  const bot = makeBot({ name: p.businessName, url: p.url, analysis, crawl, kind: "prospect", prospectId: id });
+  const analysis = await analyzeBusiness(crawl, { businessName: p.businessName, previewUrl, contactName: p.contactName, catalog });
+  const bot = makeBot({ name: p.businessName, url: p.url, analysis, crawl, catalog, kind: "prospect", prospectId: id });
   db.update("prospects", id, {
     status: "ready",
     note: analysis.source === "claude" ? "Ready to send." : "Ready (basic mode: connect Claude for a sharper pitch).",
@@ -263,11 +316,11 @@ async function processProspect(id) {
     previewUrl,
     analysis,
     facts: { logo: crawl.facts.logo, ogImage: crawl.facts.ogImage, emails: crawl.facts.emails, phones: crawl.facts.phones },
-    audit: crawl.audit,
+    audit: { ...crawl.audit, products: catalog.products.length, storePlatform: catalog.products.length ? catalog.platform : null },
     email: {
       to: p.email || crawl.facts.emails[0] || "",
       subject: analysis.email.subject,
-      body: analysis.email.body,
+      body: withEmailFooter(analysis.email.body),
     },
     readyAt: new Date().toISOString(),
   });
@@ -297,7 +350,7 @@ function parseProspectLines(text) {
 // Resume prospects that were mid-flight when the server stopped.
 for (const p of db.all("prospects")) {
   if (["queued", "crawling", "analyzing"].includes(p.status)) {
-    p.status = "queued";
+    db.update("prospects", p.id, { status: "queued", note: "Waiting in line…" });
     enqueueProspect(p.id);
   }
 }
@@ -309,7 +362,19 @@ function stats(botId) {
   const leads = db.find("leads", (l) => !botId || l.botId === botId);
   const msgs = convs.reduce((s, c) => s + c.messages.filter((m) => m.role === "user").length, 0);
   const rated = convs.flatMap((c) => c.messages.filter((m) => m.rating));
+  const events = convs.flatMap((c) => c.events || []);
+  const adds = events.filter((e) => e.type === "add_to_cart");
+  const cartValue = {};
+  for (const e of adds) if (e.price != null) cartValue[e.currency || "USD"] = Math.round(((cartValue[e.currency || "USD"] || 0) + e.price * (e.quantity || 1)) * 100) / 100;
+  const shopConvs = convs.filter((c) => c.messages.some((m) => m.products?.length));
   return {
+    productsRecommended: convs.reduce((n, c) => n + c.messages.reduce((k, m) => k + (m.products?.length || 0), 0), 0),
+    shoppingConversations: shopConvs.length,
+    productClicks: events.filter((e) => e.type === "product_click").length,
+    addToCarts: adds.length,
+    checkoutClicks: events.filter((e) => e.type === "checkout_click").length,
+    cartValue,
+    cartValueText: Object.entries(cartValue).map(([c, v]) => formatPrice(v, c)).join(" + ") || formatPrice(0, "USD"),
     conversations: convs.length,
     conversations7d: convs.filter((c) => Date.parse(c.createdAt) > since).length,
     visitorMessages: msgs,
@@ -320,6 +385,8 @@ function stats(botId) {
     bots: db.find("bots", (b) => b.kind === "client").length,
     prospects: db.all("prospects").length,
     prospectsReady: db.find("prospects", (p) => p.status === "ready").length,
+    sentToday: sentTodayCount(),
+    dailySendLimit: DAILY_SEND_LIMIT,
   };
 }
 
@@ -344,6 +411,7 @@ const botSummary = (b) => ({
   botName: b.botName,
   color: b.color,
   pagesIndexed: b.pagesIndexed,
+  products: b.catalog?.products?.length || 0,
   lastCrawledAt: b.lastCrawledAt,
   createdAt: b.createdAt,
   conversations: db.find("conversations", (c) => c.botId === b.id).length,
@@ -386,8 +454,7 @@ async function handle(req, res) {
     if (!message || !sessionId) return send(res, 400, { error: "message and sessionId are required" });
     const ip = clientIp(req);
     if (rateLimited(`ip:${ip}`, 20, 60_000)) return send(res, 429, { error: "You're sending messages too fast. Please wait a moment." });
-    const today = new Date().toISOString().slice(0, 10);
-    if (rateLimited(`bot:${bot.id}:${today}`, bot.dailyLimit || 1000, 864e5)) return send(res, 429, { error: "The assistant is busy. Please call or email us instead." });
+    if (overDailyLimit(bot.id, Number(bot.dailyLimit) || 1000)) return send(res, 429, { error: "The assistant is busy right now. Please call or email us instead." });
 
     let conv = db.find("conversations", (c) => c.botId === bot.id && c.sessionId === sessionId)[0];
     if (!conv) {
@@ -403,8 +470,20 @@ async function handle(req, res) {
         updatedAt: new Date().toISOString(),
       });
     }
-    const history = conv.messages.map((x) => ({ role: x.role, text: x.text }));
-    conv.messages.push({ role: "user", text: message, at: new Date().toISOString() });
+    if (conv.messages.length >= 200) return send(res, 429, { error: "This conversation is very long. Please start a new one with the ↻ button." });
+    // Earlier product cards are written into the history so "the second one" still makes sense later.
+    const history = conv.messages
+      .filter((x) => x.role === "user" || x.role === "assistant")
+      .map((x) => ({
+        role: x.role,
+        text: x.products?.length ? `${x.text}\n[Product cards shown: ${x.products.map((p) => `${p.name} (id ${p.id})`).join("; ")}]` : x.text,
+      }));
+    // What the visitor did since their last message (clicked, added to cart…), for context.
+    const actions = (conv.events || []).filter((e) => !e.seen).slice(-8).map((e) => e.text);
+    for (const e of conv.events || []) e.seen = true;
+    const cart = sanitizeCart(body.cart);
+    const page = { url: String(body.page?.url || "").slice(0, 500), title: String(body.page?.title || "").slice(0, 200) };
+    conv.messages.push({ role: "user", text: message, page: page.url, at: new Date().toISOString() });
     conv.updatedAt = new Date().toISOString();
     db.touch("conversations");
 
@@ -414,9 +493,13 @@ async function handle(req, res) {
       connection: "keep-alive",
       "x-accel-buffering": "no",
     });
-    const emit = (ev) => res.write(`data: ${JSON.stringify(ev)}\n\n`);
+    // Stop paying for an answer nobody will read if the visitor closes the page.
+    const abort = new AbortController();
+    res.on("close", () => { if (!res.writableEnded) abort.abort(); });
+    const emit = (ev) => { if (!res.destroyed) res.write(`data: ${JSON.stringify(ev)}\n\n`); };
     let reply = "";
     let sources = [];
+    const shownProducts = [];
     const msgId = newId("msg");
     emit({ type: "start", id: msgId });
     try {
@@ -424,11 +507,15 @@ async function handle(req, res) {
         bot,
         history,
         message,
-        page: body.page,
+        page,
+        cart,
+        actions,
+        signal: abort.signal,
         saveLead: (lead) => saveLead(bot, conv, lead, "chat"),
       })) {
         if (ev.type === "text") reply += ev.text;
         if (ev.type === "sources") sources = ev.sources;
+        if (ev.type === "products") shownProducts.push(...ev.products.map((p) => ({ id: p.id, name: p.name, price: p.price, currency: p.currency })));
         if (ev.type === "error") reply = reply || ev.message;
         emit(ev);
         if (res.destroyed) break;
@@ -437,8 +524,8 @@ async function handle(req, res) {
       console.error("[chat]", err);
       emit({ type: "error", message: "Something went wrong. Please try again." });
     }
-    if (reply) {
-      conv.messages.push({ id: msgId, role: "assistant", text: reply, sources, at: new Date().toISOString() });
+    if (reply || shownProducts.length) {
+      conv.messages.push({ id: msgId, role: "assistant", text: reply, sources, ...(shownProducts.length ? { products: shownProducts } : {}), at: new Date().toISOString() });
       conv.updatedAt = new Date().toISOString();
       db.touch("conversations");
     }
@@ -460,8 +547,32 @@ async function handle(req, res) {
     return send(res, 200, { ok: true });
   }
 
+  // Shopping events from the widget: product clicks, add-to-cart, checkout clicks.
+  if (p === "/api/event" && method === "POST") {
+    const body = await readJson(req, 10_000);
+    const bot = db.get("bots", String(body.botId || ""));
+    if (!bot) return send(res, 404, { error: "Unknown bot" });
+    if (!originAllowed(bot, req)) return send(res, 403, { error: "Origin not allowed" });
+    if (rateLimited(`event:${clientIp(req)}`, 60, 60_000)) return send(res, 429, { error: "Too many events" });
+    const type = String(body.type || "");
+    if (!["product_click", "add_to_cart", "checkout_click"].includes(type)) return send(res, 400, { error: "Unknown event" });
+    const conv = db.find("conversations", (c) => c.botId === bot.id && c.sessionId === String(body.sessionId || ""))[0];
+    if (!conv) return send(res, 404, { error: "Unknown conversation" });
+    const product = (bot.catalog?.products || []).find((x) => x.id === String(body.productId || ""));
+    const variant = product?.variants?.find((v) => v.id && v.id === String(body.variantId || ""));
+    const price = variant?.price ?? product?.price ?? null;
+    const quantity = Math.min(Math.max(parseInt(body.quantity, 10) || 1, 1), 99);
+    const name = product ? `${product.name}${variant?.title ? ` (${variant.title})` : ""}` : "a product";
+    const text = { product_click: `Opened ${name}`, add_to_cart: `Added ${name} to the cart`, checkout_click: "Went to checkout" }[type];
+    conv.events = (conv.events || []).slice(-99);
+    conv.events.push({ type, productId: product?.id || null, variantId: variant?.id || null, price, currency: product?.currency || bot.catalog?.currency || "", quantity, text, at: new Date().toISOString() });
+    conv.updatedAt = new Date().toISOString();
+    db.touch("conversations");
+    return send(res, 200, { ok: true });
+  }
+
   if (p === "/api/feedback" && method === "POST") {
-    const body = await readJson(req);
+    const body = await readJson(req, 10_000);
     const conv = db.find("conversations", (c) => c.botId === body.botId && c.sessionId === body.sessionId)[0];
     const msg = conv?.messages.find((x) => x.id === body.messageId);
     if (!msg) return send(res, 404, { error: "Not found" });
@@ -475,7 +586,8 @@ async function handle(req, res) {
     const pr = db.get("prospects", m[1]);
     if (!pr || pr.status !== "ready") return send(res, 404, "Preview not found", { "content-type": "text/html" });
     db.update("prospects", pr.id, { views: (pr.views || 0) + 1, lastViewedAt: new Date().toISOString() });
-    const html = renderSite({ analysis: pr.analysis, facts: pr.facts, botId: pr.botId, baseUrl: PUBLIC_URL, prospectId: pr.id });
+    const bot = db.get("bots", pr.botId);
+    const html = renderSite({ analysis: pr.analysis, facts: pr.facts, botId: pr.botId, baseUrl: PUBLIC_URL, prospectId: pr.id, products: bot?.catalog?.products || [] });
     return send(res, 200, html, { "content-type": "text/html; charset=utf-8" });
   }
   if ((m = p.match(/^\/demo\/([\w]+)$/))) {
@@ -489,6 +601,7 @@ async function handle(req, res) {
     if (!fs.existsSync(file)) return send(res, 404, "Not found");
     return send(res, 200, fs.readFileSync(file, "utf8"), { "content-type": "text/html; charset=utf-8" });
   }
+  if (process.env.ALLOW_LOCAL_CRAWL && (await handleSample(req, res, url))) return;
   if (p === "/" || p === "/admin" || p === "/admin/") return serveFile(res, "admin.html", { "cache-control": "no-store" });
   if (p === "/admin.js" || p === "/admin.css") return serveFile(res, p.slice(1), { "cache-control": "no-store" });
 
@@ -507,6 +620,22 @@ async function handle(req, res) {
   }
 
   return send(res, 404, "Not found");
+}
+
+// Times of emails marked sent, and the bodies sent in the last day (minus one prospect).
+function sendHistory(excludeId) {
+  const sent = db.find("prospects", (x) => x.sentAt);
+  const day = Date.now() - 24 * 3600 * 1000;
+  return {
+    sentTimes: sent.map((x) => Date.parse(x.sentAt)).filter(Number.isFinite),
+    otherBodies: sent.filter((x) => x.id !== excludeId && Date.parse(x.sentAt) > day && x.email?.body).map((x) => x.email.body),
+  };
+}
+
+function sentTodayCount() {
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+  return db.find("prospects", (x) => x.sentAt && Date.parse(x.sentAt) >= start.getTime()).length;
 }
 
 async function adminApi(req, res, p, method, url) {
@@ -540,9 +669,30 @@ async function adminApi(req, res, p, method, url) {
     const bot = db.get("bots", m[1]);
     if (!bot) return send(res, 404, { error: "Not found" });
     if (method === "GET") {
-      const { chunks, ...rest } = bot;
+      const { chunks, catalog, ...rest } = bot;
+      const shownCount = new Map();
+      const addedCount = new Map();
+      for (const c of db.find("conversations", (c) => c.botId === bot.id)) {
+        for (const m of c.messages) for (const x of m.products || []) shownCount.set(x.id, (shownCount.get(x.id) || 0) + 1);
+        for (const e of c.events || []) if (e.type === "add_to_cart" && e.productId) addedCount.set(e.productId, (addedCount.get(e.productId) || 0) + 1);
+      }
+      const products = catalog?.products || [];
       return send(res, 200, {
         ...rest,
+        catalog: catalog
+          ? {
+              platform: catalog.platform,
+              source: catalog.source,
+              currency: catalog.currency,
+              count: products.length,
+              summary: catalogSummary(catalog),
+              updatedAt: catalog.updatedAt,
+              topProducts: products
+                .map((p) => ({ ...productBrief(p), image: p.image, url: p.url, shown: shownCount.get(p.id) || 0, added: addedCount.get(p.id) || 0 }))
+                .sort((a, b) => b.added - a.added || b.shown - a.shown)
+                .slice(0, 12),
+            }
+          : null,
         snippet: `<script src="${PUBLIC_URL}/widget.js" data-bot="${bot.id}" async></script>`,
         demoUrl: `${PUBLIC_URL}/demo/${bot.id}`,
         stats: stats(bot.id),
@@ -554,6 +704,20 @@ async function adminApi(req, res, p, method, url) {
       const body = await readJson(req);
       const patch = {};
       for (const k of EDITABLE) if (k in body) patch[k] = body[k];
+      // Validate every field so a bad value can't break the widget or the AI prompt.
+      const str = (v, n) => String(v ?? "").slice(0, n);
+      for (const k of ["businessName", "botName", "avatar", "notifyEmail"]) if (k in patch) patch[k] = str(patch[k], 200);
+      if ("greeting" in patch) patch.greeting = str(patch.greeting, 500);
+      if ("summary" in patch) patch.summary = str(patch.summary, 6000);
+      if ("instructions" in patch) patch.instructions = str(patch.instructions, 4000);
+      if ("siteUrl" in patch) patch.siteUrl = patch.siteUrl ? normalizeUrl(patch.siteUrl) || bot.siteUrl : "";
+      if ("contact" in patch) {
+        const c = patch.contact && typeof patch.contact === "object" ? patch.contact : {};
+        patch.contact = Object.fromEntries(["phone", "email", "address", "hours", "bookingUrl"].map((k) => [k, str(c[k], 300)]));
+      }
+      if ("position" in patch) patch.position = patch.position === "left" ? "left" : "right";
+      for (const k of ["teaser", "leadCapture", "branding"]) if (k in patch) patch[k] = Boolean(patch[k]);
+      if ("dailyLimit" in patch) patch.dailyLimit = Math.min(Math.max(parseInt(patch.dailyLimit, 10) || 1000, 1), 100000);
       if (patch.color) patch.color = /^#[0-9a-f]{6}$/i.test(patch.color) ? patch.color : bot.color;
       if (patch.quickReplies) patch.quickReplies = [].concat(patch.quickReplies).map(String).filter(Boolean).slice(0, 6);
       if (patch.allowedOrigins) patch.allowedOrigins = [].concat(patch.allowedOrigins).map(String).map((s) => s.trim()).filter(Boolean);
@@ -641,6 +805,9 @@ async function adminApi(req, res, p, method, url) {
       const patch = {};
       if (body.email) patch.email = { ...pr.email, ...body.email };
       if (body.emailStatus) patch.emailStatus = ["draft", "sent", "replied", "won", "lost"].includes(body.emailStatus) ? body.emailStatus : pr.emailStatus;
+      // Remember when it went out, for the daily-limit and burst checks.
+      if (patch.emailStatus === "sent" && pr.emailStatus !== "sent") patch.sentAt = new Date().toISOString();
+      if (patch.emailStatus === "draft") patch.sentAt = null;
       db.update("prospects", pr.id, patch);
       return send(res, 200, { ok: true });
     }
@@ -653,10 +820,31 @@ async function adminApi(req, res, p, method, url) {
       return send(res, 200, { ok: true });
     }
   }
+  // Pre-send check: runs on the draft as it is in the editor (saved or not). Sends nothing.
+  if ((m = p.match(/^\/prospects\/([\w]+)\/check$/)) && method === "POST") {
+    const pr = db.get("prospects", m[1]);
+    if (!pr) return send(res, 404, { error: "Not found" });
+    const body = await readJson(req);
+    const draft = {
+      to: String(body.to ?? pr.email?.to ?? "").slice(0, 300),
+      subject: String(body.subject ?? pr.email?.subject ?? "").slice(0, 500),
+      body: String(body.body ?? pr.email?.body ?? "").slice(0, 20_000),
+    };
+    const result = await checkDraft(draft, {
+      publicUrl: PUBLIC_URL,
+      sender: AGENCY.sender,
+      ...sendHistory(pr.id),
+    });
+    const fixed = unwrapLinks(draft.body);
+    return send(res, 200, { ...result, fixedBody: fixed !== draft.body ? fixed : null });
+  }
   if ((m = p.match(/^\/prospects\/([\w]+)\/retry$/)) && method === "POST") {
     const pr = db.get("prospects", m[1]);
     if (!pr?.url) return send(res, 400, { error: "No website to retry" });
-    if (pr.botId) db.remove("bots", pr.botId);
+    if (pr.botId) {
+      db.remove("bots", pr.botId);
+      db.removeWhere("conversations", (c) => c.botId === pr.botId);
+    }
     db.update("prospects", pr.id, { status: "queued", note: "Waiting in line…", botId: null });
     enqueueProspect(pr.id);
     return send(res, 200, { ok: true });
@@ -693,6 +881,15 @@ const server = http.createServer((req, res) => {
   });
 });
 server.requestTimeout = 0; // chat streams can run long
+
+// Save pending data before exiting.
+for (const sig of ["SIGINT", "SIGTERM"]) {
+  process.on(sig, () => {
+    flushAll();
+    process.exit(0);
+  });
+}
+process.on("exit", flushAll);
 server.listen(PORT, () => {
   const ai = aiStatus();
   console.log(`Web Associates AI running at ${PUBLIC_URL}`);

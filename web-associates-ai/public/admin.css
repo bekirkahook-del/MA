@@ -80,3 +80,10 @@ td .sub{color:var(--muted);font-size:13px}
 .offer .card ul{padding-left:18px;margin:8px 0 0;color:var(--muted)}
 .offer .price{font-size:24px;font-weight:800}
 @media (max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto}.grid2{grid-template-columns:1fr}main{padding:20px}}
+
+.checks{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.checks li{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.45;padding:8px 10px;border-radius:10px;background:var(--bg)}
+.checks li b{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#fff;margin-top:1px}
+.checks li.bad{background:#fef2f2}.checks li.bad b{background:var(--bad)}
+.checks li.warn{background:#fffbeb}.checks li.warn b{background:var(--warn)}
+.checks li.ok b{background:var(--ok)}

@@ -28,17 +28,29 @@ function load(name) {
   return rows;
 }
 
+function write(name) {
+  timers.delete(name);
+  const file = path.join(DATA_DIR, `${name}.json`);
+  const tmp = `${file}.tmp`;
+  try {
+    fs.writeFileSync(tmp, JSON.stringify(collections.get(name)));
+    fs.renameSync(tmp, file);
+  } catch (err) {
+    console.error(`[store] could not save ${name}:`, err.message);
+  }
+}
+
 function persist(name) {
   clearTimeout(timers.get(name));
-  timers.set(
-    name,
-    setTimeout(() => {
-      const file = path.join(DATA_DIR, `${name}.json`);
-      const tmp = `${file}.tmp`;
-      fs.writeFileSync(tmp, JSON.stringify(collections.get(name), null, 1));
-      fs.renameSync(tmp, file);
-    }, 150),
-  );
+  timers.set(name, setTimeout(() => write(name), 150));
+}
+
+/** Write every pending change to disk now (called on shutdown). */
+export function flushAll() {
+  for (const [name, t] of timers) {
+    clearTimeout(t);
+    write(name);
+  }
 }
 
 export function newId(prefix) {

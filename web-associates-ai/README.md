@@ -8,8 +8,9 @@ An AI chat assistant that Web Associates installs on client websites, plus a pro
 |---|---|
 | **Chat widget** (`public/widget.js`) | One `<script>` line on any site (WordPress, Wix, Squarespace, Shopify, custom). Streams answers instantly, shows the source page for each answer, captures leads, has Call / Book / Callback buttons, a proactive greeting, 👍/👎 ratings, dark mode, full-screen on phones, keyboard and screen-reader support. Isolated in a shadow DOM, so it never breaks the client's styles. |
 | **Brain** (`src/ai.js`) | Claude answers **only from the client's own website** (crawled and indexed), stays on-brand, steers toward booking or a call, and saves a lead the moment a visitor shares a name plus phone or email. |
+| **Shopping assistant** (`src/catalog.js`) | For online stores, the assistant knows every product: name, price, sale price, sizes/colors and stock. Visitors describe what they need ("rain boots under $160", "a gift for my dad who camps") and get 1-4 picks as **product cards with photo, price and an Add to cart button**. On Shopify and WooCommerce sites the item goes **straight into the visitor's real cart without leaving the chat**, followed by a Checkout button. It knows which product page the visitor is on and what's already in their cart, suggests one genuinely useful add-on (boots → socks, not more boots), and is honest about sold-out sizes and things the store doesn't sell. Catalogs come from Shopify's product feed, WooCommerce's store API, or the product data on the store's own pages (Squarespace, Wix, BigCommerce, custom). |
 | **Prospect pipeline** | Paste a list of businesses. **No website → skipped.** Has a website → we read it, learn what they do, spot concrete problems (no mobile support, no online booking, 2019 copyright, missing Google description…), build a modern replacement site with the assistant installed, and draft a personal email with the preview link. **Nothing is ever emailed automatically**: you review, edit and send each one. |
-| **Dashboard** (`/admin`) | Prospects (status, problems found, email draft, "preview opened 3×" tracking), client chatbots (settings, install snippet, re-learn site), every conversation, leads (with CSV export), and the offer. |
+| **Dashboard** (`/admin`) | Prospects (status, problems found, email draft, "preview opened 3×" tracking), client chatbots (settings, install snippet, re-learn site, store catalog with which products get shown and added), every conversation with its shopping activity, leads (with CSV export), **sales from chat** (products recommended, product clicks, add-to-carts and their value, checkout clicks), and the offer. |
 
 ## Run it
 
@@ -46,6 +47,13 @@ When the client's site changes, click **Re-learn website**.
 1. **Prospects** → paste businesses, one per line: `Name, website, email, contact name`.
 2. Each row moves through *Reading site → Building site → Ready*. Businesses without a website are skipped. Sites that turn away automated readers are flagged for you to look at by hand: we don't work around them.
 3. Open a ready prospect: read the problems we found, open the free site, edit the email if needed, then **Open in my email app** (or copy). Mark it **sent**.
+   The **Pre-send check** under the draft re-runs as you type. It sends nothing. It flags what got earlier outreach blocked:
+   - recipient domains that don't exist or can't receive mail, school addresses, and no-reply addresses
+   - links copied out of Gmail/Outlook (Google redirect links), with a one-click **Fix copied links**
+   - localhost or `http` links, and link shorteners
+   - numbers, caps or spam phrases in the subject, unfilled placeholders, and a missing opt-out line or postal address
+   - sending pace: more than `DAILY_SEND_LIMIT` (default 25) marked sent today from one address, or bursts of 3 or more in 10 minutes
+   - near-identical copies of emails already sent today
 4. The table shows when they open the preview link. That's your cue to follow up.
 5. When they say yes: **They said yes → make client**. The preview's assistant becomes a real client chatbot. Install the snippet on their live site (or put the new site live for them).
 
@@ -61,14 +69,30 @@ Prices and wording live in `src/offer.js` (currently free site + **AI Receptioni
 | Setup | Client sets it up | Client sets it up | Client uploads content | **Done for them**: we read their site and install it |
 | Answers | From their help center | From their FAQ | From uploaded docs | From their **whole website**, with a link to the source page |
 | Leads | Add-ons / workflows | Separate flows | Basic | **Built into the conversation**, instant webhook alerts |
+| Selling | Separate product | Separate product | Basic | **Finds products, shows cards, adds to the real cart in the chat**, and reports the cart value it drove |
 | Website | Not included | Not included | Not included | **A free modern website** to go with it |
 
 ## Deploying
 
 Any Node host works (Render, Railway, Fly.io, a VPS). Set `PUBLIC_URL` to your real `https://` address, since install snippets and preview links use it, and set a strong `ADMIN_PASSWORD`. Data lives in `data/*.json`: put it on a persistent disk and back it up. Don't set `ALLOW_LOCAL_CRAWL` in production.
 
+If the server sits behind a reverse proxy or load balancer, set `TRUST_PROXY=1` so rate limits see visitors' real addresses (leave it unset otherwise). `CHAT_EFFORT` (default `low`) trades reply speed for depth.
+
 For lead alerts, set `LEAD_WEBHOOK_URL` to a Zapier/Make hook (text or email the client) or a Slack incoming webhook.
 
 ## Testing locally
 
-With `ALLOW_LOCAL_CRAWL=1` in `.env`, a fictional old-style dentist site is served at `/sample-business/`. Add `Bright Smile Family Dentistry, http://localhost:8787/sample-business/` as a prospect to run the whole pipeline without touching anyone's real site.
+With `ALLOW_LOCAL_CRAWL=1` in `.env`, three fictional sites are served so you can test without touching any real business:
+
+- `/sample-business/`: an old-style dentist site (service business). Add `Bright Smile Family Dentistry, http://localhost:8787/sample-business/` as a prospect.
+- `/sample-shop/`: "Trailhead Outfitters", a Shopify-style store with a product feed, sizes, sale prices, sold-out items and a working cart.
+- `/sample-store/`: "Copper Kettle Coffee", a store that only has product data on its pages.
+
+Checks (server running in dev mode):
+
+```
+ALLOW_LOCAL_CRAWL=1 node test/catalog-check.mjs   # crawl both stores, 24 product-search checks
+node test/ssrf-check.mjs                          # private network addresses are refused
+node test/deliverability-check.mjs                # pre-send check flags the patterns that got emails blocked
+node test/chat-check.mjs                          # real shopping conversation (uses Claude credits)
+```

@@ -5,6 +5,8 @@ export const AGENCY = {
   sender: process.env.AGENCY_SENDER_NAME || "",
   website: process.env.AGENCY_WEBSITE || "",
   phone: process.env.AGENCY_PHONE || "",
+  // Postal address for the email footer (US CAN-SPAM requires one in commercial email).
+  address: process.env.AGENCY_ADDRESS || "",
 };
 
 export const OFFER = {
@@ -41,3 +43,16 @@ export const OFFER = {
     },
   ],
 };
+
+// Adds the footer every cold email needs to stay deliverable and legal:
+// who it's from, a postal address and a one-line way to opt out.
+// Only adds the pieces the body doesn't already have.
+export function withEmailFooter(body) {
+  let text = String(body || "").replace(/\s+$/, "");
+  const lower = text.toLowerCase();
+  const lines = [];
+  if (AGENCY.website && !lower.includes(AGENCY.website.replace(/^https?:\/\//, "").toLowerCase())) lines.push(AGENCY.website);
+  if (AGENCY.address && !text.includes(AGENCY.address)) lines.push(AGENCY.address);
+  if (!/(not interested|unsubscribe|opt out|won't email again)/i.test(text)) lines.push(`Not interested? Reply "no" and I won't email again.`);
+  return lines.length ? `${text}\n${lines.join("\n")}` : text;
+}

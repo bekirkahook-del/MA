@@ -12,7 +12,7 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 **Scoreboard** (Supabase): 39 accounts total, 3 in the last 7 d, 0 today. src=email/gso visits: 9 all-time (no change).
 **Replies:** 0 from 27 gso emails (Dec 11/14/15). **2 bounces from Dec 15:** president@fmacalpoly.com (domain doesn't exist; ARTEMIS's source page was stale) and uoig@uoregon.edu (**550 5.7.0 Spam rejected** by uoregon.edu). Both marked `bounced: true`. Reevaluation filed.
 **Sent 9/9** (~4.5 min apart, gate PASS): Tufts TFG, UCSB Investment Connection, GT Finance Society, Texas A&M AIC (college template `no-link-v2-resource`); Licking Heights, Fairfield Union, Olentangy, Xenia, Clay HS DECA advisors (new HS variant: 5-minute lessons + internship-timeline tool, ask "send the link for DECA students curious about finance careers?").
-**Targets:** 31 sendable. **Bumps due:** Thu Dec 17 (9 from Dec 11).
+**Targets:** 23 sendable. **Bumps due:** Thu Dec 17 (9 from Dec 11).
 **Blockers:** none.
 
 ---

@@ -29,3 +29,7 @@ Hosted file: none. Post ids: none. Planned slot 12:00 PM ET was clear (TT carous
 
 ## Code improvements today
 engine: music `floor`; caption chunker ends a sentence on a closing quote; card guard (to must follow from).
+
+
+## Backlog post on Bekir's direct request (Dec 15, 7:30 PM ET)
+Bekir: "space these out for every 3 days post one". Final build re-hosted (Higgsfield 82af32c2...). Scheduled 2026-12-18 2:00 PM ET, AI labels on. Metricool: TikTok 470393664, IG Reel 470393713, FB Reel 470393761. Verified PENDING.

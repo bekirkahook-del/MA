@@ -37,3 +37,7 @@ Voice 192 + stills 229 x 3 = 687 + HeyGen 454 x 2 = 908, total **1,787** against
 - gfx: hook zone `low`, hook max 840 px, card_text zone `low` + `opaque`.
 - engine: `music.duck_ratio`, 0.6 s music tail; a `low` card also clears the lower caption band.
 Rows are in EVOLUTION.md.
+
+
+## Backlog post on Bekir's direct request (Dec 15, 7:30 PM ET)
+Bekir: "space these out for every 3 days post one". Final build re-hosted (Higgsfield d8c90dda...). Scheduled 2026-12-24 2:00 PM ET, AI labels on. Metricool: TikTok 470395095, IG Reel 470395134, FB Reel 470395190. Verified PENDING.

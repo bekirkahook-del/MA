@@ -30,3 +30,7 @@ Two days running, round 2 scored 83-90 on items the vstudio QA cannot see: stati
 
 ## Credits
 1,715 ElevenLabs credits (list), logged in credits-ledger.md.
+
+
+## Backlog post on Bekir's direct request (Dec 15, 7:30 PM ET)
+Bekir: "space these out for every 3 days post one". Final build re-hosted (Higgsfield 680b309e...). Scheduled 2026-12-21 2:00 PM ET, AI labels on. Metricool: TikTok 470394595, IG Reel 470394654, FB Reel 470394899. Verified PENDING.

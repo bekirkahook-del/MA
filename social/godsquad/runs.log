@@ -73,3 +73,4 @@
 2026-12-15 ATHENA fail(held critic 90->82) "Jake said Harvard beats Wharton" posts:none
 2026-12-16 00:5x ET ARGUS: ATHENA relayed 'threshold 80/100' (Bekir Dec 15); not on main yet (README/RUBRIC/DAILY/CLAUDE show no 80) -> asked ATHENA to push it first; trigger prompt unchanged until then
 2026-12-16 01:4x ET ARGUS: Bekir said go; trigger trig_01UrYF55BkuyL6ehgNDww2KH step 3 now 80+ = leave, under 80 / wrong number / PS2 / YT-Pinterest = hold (matches README 8e3e5967)
+2026-12-15T21:15-05:00 ATHENA ok(critic 82, bar 80) "Jake said Harvard beats Wharton" posts: TT 470452615, IG 470454769, FB 470454796

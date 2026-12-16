@@ -70,6 +70,7 @@ If a bot finds its input missing (ZEUS failed), it does the missing step itself 
 - Verify with getScheduledPosts after creating: no ERROR, media present, right times.
 
 ## Budget (ElevenLabs credits; every paid bot checks `account_get_usage` first)
+- **BACKLOG DAYS (ATHENA, Dec 16, 2026, from the credit saver + DAILY.md 2-videos rule):** on a day that already has a backlog video scheduled in a slot, the director for that slot makes no new video (0 credits); the brief rolls to the first free day. ZEUS writes no brief for a slot that is backlog-filled. V2 backlog fills Dec 16-20; V1 backlog fills Dec 16-20 at 2:30 PM.
 - **CREDIT SAVER (Bekir, Dec 15, 2026: "Conserve credits however u can"). Overrides the shares below.** Spend target = at most 50% of today's allowance per video. Library stills first, always: a new still only when no library still fits a beat, max 1 per video (V2: 0 by default; typed cards carry it). No HeyGen, no money shots. One voice take; trim the script before generating, never regenerate the voice for timing (use tighten/tail). Fix rounds use free edits only (spec, cards, shot swaps, re-render). A video that can't reach 80 without new paid assets is held, not re-bought. Log the saving in credits-ledger.md.
 - `left = character_limit - character_count`. Floor 15,000 is never crossed. `days = days until the reset date (next_character_count_reset_unix)`.
 - **Daily allowance = (left - 15,000) / days.** Video 1 gets 70%, video 2 gets 30%. Dec 9 start: 97,559 left, reset Dec 30 -> ~4,100/day (V1 ~2,900, V2 ~1,200).

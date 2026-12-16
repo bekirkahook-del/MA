@@ -85,3 +85,12 @@ Note 2026-12-13: 0 gs- posts (V1 82, V2 87, held). the-number was meant to be he
 | 2026-12-14 | kkr-resume (carousel) | TikTok | 12-13 21:02 | 128 | 3 | 0 | - | 0 | - | - |
 
 Note 2026-12-14: 0 gs- posts (V1 95, V2 86, held). No IG/FB reels posted Dec 13 UTC.
+| 2026-12-15 | jpmorgan-resume (carousel) | TikTok | 12-14 00:15 | 362 | 8 | 0 | - | 0 | - | - |
+| 2026-12-15 | pe-vs-ev-ebitda | TikTok | 12-14 01:20 | 168 | 3 | 0 | - | 0 | - | - |
+| 2026-12-15 | soph-timeline | TikTok | 12-14 16:25 | 145 | 1 | 0 | - | 0 | - | - |
+| 2026-12-15 | goldman-coffee-chat (carousel) | TikTok | 12-14 18:03 | 172 | 1 | 0 | - | 0 | - | - |
+| 2026-12-15 | 3-statements-link | TikTok | 12-14 20:15 | 115 | 1 | 0 | - | 0 | - | - |
+| 2026-12-15 | evercore-mistake (carousel) | TikTok | 12-14 21:04 | 139 | 1 | 0 | - | 0 | - | - |
+| 2026-12-15 | resume-walkthrough (v2) | TikTok | 12-14 23:10 | 220 | 3 | 0 | - | 0 | - | - |
+
+Note 2026-12-15: first gs- post (career-quiz, APOLLO, posted 19:40 ET Dec 15 by Bekir override, bar now 80) is under 24 h; scored next run. No IG/FB reels Dec 14 UTC.

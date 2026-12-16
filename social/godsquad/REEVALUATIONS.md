@@ -14,6 +14,13 @@ A failure = a missed daily objective in YEARPLAN.csv, a missed phase target, a k
 Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause / Change / Test (number + date) / Plan updated (yes/no).
 
 
+## 2026-12-15 HERMES (video goal): 14,779 views Dec 9-15 vs ~500,500 pace for 1M by Dec 23 (3.0%)
+- Facts: Metricool views on every TikTok/IG/FB video post Dec 9-15 = TT 6,676 (31 posts), IG 6,877 (8 reels), FB 1,226 (16 reels). Best single post 1,920 (IG Jake nature-doc ep1). Squad posted 0 videos Dec 9-14 (10 held under the old 100 bar); first post Dec 15 19:40 ET. Behind pace 7 days running.
+- Root cause: [Certain] the squad shipped nothing for 6 days, so all views came from older formats. [Certain] even our best IG reel is ~1/37 of the daily pace; no format we own is near 71,500/day. [Likely] TikTok tip videos are capped ~550 views at 48 h, so more of them cannot close the gap.
+- Change: Bekir's bar change (100 -> 80) now ships 2/day plus the 10-video backlog Dec 16-30. HERMES adds a running total + pace % to the LESSONS top line every night, and flags any post > 2,000 views at 24 h for a sequel within 24 h (README rule: > 5,000) so a winner is followed up fast.
+- Test: by 2026-12-22, daily views (all networks, posts 24-72 h old) >= 5,000/day on at least 2 days, and >= 1 squad post > 2,000 views. If not, the 1M by Dec 23 goal is unreachable with current formats: reset the target in MASTERPLAN to a sourced pace from real numbers.
+- Plan updated: no (waits on the Dec 22 test).
+
 ## 2026-12-15 APOLLO: video 1 held 5 days running (critic 63/81, 90/83, 71/90, 87/82, 82/95)
 - Facts: Dec 10-14 every V1 went to a fresh blind critic twice and never reached 100 (`2026-12-1x/v1/report.md`). Round-2 scores climb (81, 83, 90, 82, 95) but each round finds new items. Repeat misses across days: text over Jake's face/chin (Dec 12, 13), capture clipped or static under captions (Dec 12, 13), hook card wording != voice (Dec 14), frozen facing-camera still while VO plays (Dec 14), my own image edits leaving artifacts (Dec 13 blur patch -> Dec 14 C3, the only fail at 95), wrong word anchors (Dec 14). 0 posts, 0 views.
 - Root cause: [Certain] the one fix round is spent on mistakes a checklist could have caught before any critic saw the video: 4 of the 5 Dec 14 round-1 items were known rules. [Likely] the build has no machine checks for the repeat misses, so each day re-learns them. [Likely] "one fix round" means a second fresh critic, so the first pass has to be near-100 on its own.

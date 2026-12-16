@@ -650,7 +650,9 @@
   "utm": "gso-university-of-oregon-investment-group",
   "threadId": "1a27ac5714a19405",
   "from": "bekirkahook@gmail.com",
-  "template": "no-link-v2-resource"
+  "template": "no-link-v2-resource",
+  "bounced": true,
+  "bounceReason": "550 5.7.0 Spam rejected (uoregon.edu)"
  },
  {
   "date": "2026-12-15",
@@ -663,6 +665,21 @@
   "utm": "gso-cal-poly-financial-management-associatio",
   "threadId": "1a27ac95d77dca08",
   "from": "bekirkahook@gmail.com",
-  "template": "no-link-v2-resource"
+  "template": "no-link-v2-resource",
+  "bounced": true,
+  "bounceReason": "domain not found"
+ },
+ {
+  "date": "2026-12-16",
+  "at": "2026-12-16T17:04:25.339495+00:00",
+  "to": "tufts.invest@gmail.com",
+  "org": "Tufts Financial Group",
+  "school": "Tufts",
+  "kind": "club",
+  "type": "first",
+  "utm": "gso-tufts-financial-group",
+  "threadId": "1a27fcfe21146869",
+  "from": "bekirkahook@gmail.com",
+  "template": "no-link-v2-resource-hs"
  }
 ]

@@ -76,7 +76,7 @@ export default async (req) => {
     const p = partnerOf(reqBody.promo);
     if (!p) return json(400, { error: "That promo code isn't valid.", code: "promo_bad" });
     if (!p.plans.includes(plan)) return json(400, { error: "This code works on Pro Monthly only.", code: "promo_plan" });
-    if (isPartnerSelf(p, user.email)) return json(400, { error: "You can't use your own code.", code: "promo_self" });
+    if (await isPartnerSelf(p, user)) return json(400, { error: "You can't use your own code.", code: "promo_self" });
     if (!newCustomer(bill)) return json(409, { error: "This code is only for new members who haven't had a paid plan. Regular prices still apply.", code: "promo_ineligible" });
     try { coupon = await ensurePercentCoupon(p); } catch (e) { console.error("checkout partner coupon", String(e)); return json(502, { error: "Couldn't load the code. Try again in a minute." }); }
     partner = p;

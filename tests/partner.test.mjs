@@ -13,16 +13,16 @@ test("partner: arjun50 is 50% off, $2.50 to the partner, Pro Monthly only", () =
   assert.equal(PARTNERS.arjun50.coupon, "MNA_ARJUN50");
 });
 
-test("partner: the partner's own emails are blocked (Gmail dots and +tags folded)", () => {
+test("partner: the partner's own emails are blocked (Gmail dots and +tags folded)", async () => {
   process.env.ARJUN_EMAILS = "arjun.test@gmail.com, second@example.com";
   const p = partnerOf("arjun50");
-  assert.equal(isPartnerSelf(p, "arjuntest@gmail.com"), true);
-  assert.equal(isPartnerSelf(p, "arjun.test+promo@gmail.com"), true);
-  assert.equal(isPartnerSelf(p, "second@example.com"), true);
-  assert.equal(isPartnerSelf(p, "someone@else.com"), false);
-  assert.equal(isPartnerSelf(p, ""), false);
+  assert.equal(await isPartnerSelf(p, { email: "arjuntest@gmail.com" }), true);
+  assert.equal(await isPartnerSelf(p, { email: "arjun.test+promo@gmail.com" }), true);
+  assert.equal(await isPartnerSelf(p, { email: "second@example.com" }), true);
+  assert.equal(await isPartnerSelf(p, { email: "someone@else.com" }), false);
+  assert.equal(await isPartnerSelf(p, { email: "" }), false);
   delete process.env.ARJUN_EMAILS;
-  assert.equal(isPartnerSelf(p, "arjuntest@gmail.com"), false);
+  assert.equal(await isPartnerSelf(p, { email: "arjuntest@gmail.com" }), false);
 });
 
 test("partner: only brand-new customers qualify", () => {

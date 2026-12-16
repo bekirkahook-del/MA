@@ -1,0 +1,35 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { partnerOf, isPartnerSelf, newCustomer, PARTNERS } from "../netlify/functions/_lib/partner.mjs";
+
+test("partner: arjun50 is 50% off, $2.50 to the partner, Pro Monthly only", () => {
+  const p = partnerOf(" ARJUN50 ");
+  assert.equal(p.code, "arjun50");
+  assert.equal(p.percent, 50);
+  assert.equal(p.payCents, 250);
+  assert.deepEqual(p.plans, ["monthly"]);
+  assert.equal(partnerOf("arjun51"), null);
+  assert.equal(partnerOf("constructor"), null);
+  assert.equal(PARTNERS.arjun50.coupon, "MNA_ARJUN50");
+});
+
+test("partner: the partner's own emails are blocked (Gmail dots and +tags folded)", () => {
+  process.env.ARJUN_EMAILS = "arjun.test@gmail.com, second@example.com";
+  const p = partnerOf("arjun50");
+  assert.equal(isPartnerSelf(p, "arjuntest@gmail.com"), true);
+  assert.equal(isPartnerSelf(p, "arjun.test+promo@gmail.com"), true);
+  assert.equal(isPartnerSelf(p, "second@example.com"), true);
+  assert.equal(isPartnerSelf(p, "someone@else.com"), false);
+  assert.equal(isPartnerSelf(p, ""), false);
+  delete process.env.ARJUN_EMAILS;
+  assert.equal(isPartnerSelf(p, "arjuntest@gmail.com"), false);
+});
+
+test("partner: only brand-new customers qualify", () => {
+  assert.equal(newCustomer(null), true);
+  assert.equal(newCustomer({}), true);
+  assert.equal(newCustomer({ sub: "sub_1" }), false);
+  assert.equal(newCustomer({ customer: "cus_1" }), false);
+  assert.equal(newCustomer({ paid: true }), false);
+  assert.equal(newCustomer({ offerUsed: true }), false);
+});

@@ -13,3 +13,7 @@
 - Not wrong numbers and not PS2 style. No YouTube or Pinterest copies.
 
 Photo carousels today (10-K, cold emails, EBITDA, all no-GS) are not videos, so they were not scored.
+
+# ARGUS judge, 2026-12-16 (3:41 PM ET run)
+- The only video still queued is v2 gs-conference-champs (TikTok 470461239, IG 470461397, FB 470461481). Same media files, already judged 84, PASSED; nothing new to score.
+- Missing: no new God Squad or KUBRICK video was queued for today. The brief says only ONE new video fit under the 6-posts-per-network cap, and that slot is still empty at 3:41 PM. The remaining queued posts (cold emails, EBITDA) are photo carousels, not videos.

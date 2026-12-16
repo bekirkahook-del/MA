@@ -1,6 +1,6 @@
 // Stripe tells us when someone pays, renews or cancels. We record it in Supabase (col "billing", id = user id).
 import { json, stripe, setBilling, getBilling, billingByCustomer, founderCount, FOUNDER_CAP, rebuildProList, UUID, getClub, setClub, setMemberAccess, clubCodeOk, clubActive, getClubRec, clubMemberOk, SITE } from "./_lib/common.mjs";
-import { verifyStripeSignature } from "./_lib/security.mjs";
+import { verifyStripeSignature } from "@bekirkahook/shared";
 import { confirmedEmail, sendOne } from "./_lib/mail.mjs";
 
 const secret = () => (process.env.STRIPE_WEBHOOK_SECRET || process.env.STRIPESECRETWEBHOOKMNA || "").trim();

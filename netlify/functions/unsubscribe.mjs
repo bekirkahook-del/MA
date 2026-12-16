@@ -1,6 +1,6 @@
 // One-click unsubscribe (link in every email, plus the List-Unsubscribe header).
 import { getSub, putSub } from "./_lib/mail.mjs";
-import { safeEqual } from "./_lib/security.mjs";
+import { safeEqual } from "@bekirkahook/shared";
 
 const page = (msg) => new Response(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>M&amp;A Prep</title>
 <body style="font-family:Arial,sans-serif;background:#EEF1F5;color:#13203B;display:grid;place-items:center;min-height:90vh;margin:0">

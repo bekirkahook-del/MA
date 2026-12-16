@@ -119,6 +119,13 @@
       <p>Free gets you ready. Pro adds AI that grades every answer and tells you exactly what to fix, so you walk into your Superday having already done it 50 times.</p>
       ${pro?"":`<div class="pro2-cta"><button class="btn pro2-go" id="proTrial">Try Pro free for 3 days</button><span>No card needed · nothing to cancel</span></div>`}
     </section>
+    ${(()=>{const h=(S.superdays||[]).filter(x=>x.sim),offers=h.filter(x=>x.decision==="Offer").length,best=h.reduce((m,x)=>Math.max(m,x.overall||0),0),last=h.slice(-6);
+      const pts=last.map((x,k)=>{const w=last.length>1?k/(last.length-1):0.5;return [8+w*184,52-(x.overall||0)*4.6]});
+      const spark=pts.length>1?`<svg class="sd-spark" viewBox="0 0 200 60" width="200" height="60" role="img" aria-label="Your last ${last.length} Superday scores"><polyline fill="none" stroke="var(--cobalt)" stroke-width="2.5" points="${pts.map(q=>q.join(",")).join(" ")}"/>${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="var(--cobalt)"/>`).join("")}</svg>`:"";
+      return `<section class="pro-ns" aria-label="Your north star"><span class="label">Your north star</span><h2>Land the Superday offer</h2>
+      <p>Everything in Pro points at one result: an <b>Offer</b> from a full back-to-back Superday (4 or 6 interviewers, a follow-up from each, a closing round, then a panel decision). Practice it until the panel says yes.</p>
+      ${h.length?`<div class="pro-ns-stats"><div><b>${h.length}</b><span>Superdays run</span></div><div><b>${offers}</b><span>Offers</span></div><div><b>${best}/10</b><span>Best score</span></div></div>${spark}`:`<p class="note">You haven't run one yet. The first is free to try.</p>`}
+      <button class="btn" type="button" id="proNS">${h.length?"Run another Superday":"Start my first Superday"}</button></section>`})()}
     ${pro?"":`<section class="pro3-sum" aria-label="What Pro adds"><h3>Pro</h3>
       <ul><li>Everything in Free</li><li>AI grading on every answer</li><li>Deeper practice and full mock Superdays</li></ul>
       <div class="pro3-fb"><b>Example feedback</b><span>Missing: depreciation is non-cash, so add it back.</span><span>Strong answer: “Cash rises 2.50 from the tax shield.”</span></div>
@@ -138,6 +145,7 @@
     <div id="reviews" class="reviews"></div>
     <div class="faq">${[["Can I cancel anytime?","Yes. One click in Settings. You keep Pro until the end of what you paid for."],["Will Pro charge extra for new content?","No. New tracks, packs and features are included as they launch."],["Does Pro help my leaderboard rank?","Never. Rankings are earned. Pro gets you reps and feedback, not points."],["Is the free version limited?","Every track, the daily question, Rapid Fire, the Gauntlet, friends, clubs and your profile stay free forever. AI features are capped at 1 use a day."]].map(([q,a])=>`<details><summary>${q}<span class="chev"></span></summary><p>${a}</p></details>`).join("")}</div>`;
     if($("#proTrial"))$("#proTrial").onclick=()=>startPlan("trial");
+    {const nb=$("#proNS");if(nb)nb.onclick=()=>{try{window.maEv&&maEv("pro_northstar")}catch(e){}try{window.maSuperday?maSuperday():toast("Loading…")}catch(e){}}}
     {const dg=$("#dealGo"),di=$("#dealIn");if(dg&&di){const go=()=>{if(setCode(di.value)||setPromo(di.value)){renderPro();toast("Code saved. The deal price shows at checkout.")}else toast("That doesn't look like a deal code")};dg.onclick=go;di.onkeydown=e=>{if(e.key==="Enter")go()}}}
     el.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>maCheckout(b.dataset.plan,b));
     $("#proLadder").onclick=()=>maRewards();
@@ -310,6 +318,7 @@
 .rw-conf{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
 .rw-conf i{position:absolute;top:-20px;border-radius:2px;animation:rwFall linear forwards}
 @keyframes rwFall{to{transform:translate(var(--dx),110vh) rotate(var(--r));opacity:.9}}
+.pro-ns{border:1px solid var(--rule);border-radius:6px;padding:18px 18px 16px;margin:14px 0;background:var(--paper)}.pro-ns h2{margin:2px 0 6px}.pro-ns p{margin:6px 0}.pro-ns-stats{display:flex;gap:22px;flex-wrap:wrap;margin:10px 0 4px}.pro-ns-stats div{display:flex;flex-direction:column}.pro-ns-stats b{font-size:24px;line-height:1.1}.pro-ns-stats span{font-size:12.5px;color:var(--muted,#667)}.pro-ns .btn{margin-top:10px}
 .pro2-hero{position:relative;text-align:center;padding:36px 16px 28px;border-radius:6px;overflow:hidden;background:linear-gradient(160deg,var(--cobalt-soft),transparent 70%);border:1px solid var(--rule)}
 .pro2-glow{position:absolute;inset:-40% -10% auto;height:120%;background:radial-gradient(closest-side,color-mix(in srgb,var(--cobalt) 22%,transparent),transparent);pointer-events:none}
 .pro2-pill{position:relative;display:inline-flex;gap:6px;align-items:center;font-size:12.5px;font-weight:600;border:1px solid var(--rule);background:var(--sheet);border-radius:99px;padding:4px 12px}

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T16:10:00Z",
+ "updated": "2026-12-16T16:54:00Z",
  "TICKER_DATE": "Nov 20",
  "TICKER": [
   [
@@ -114,15 +114,6 @@
  },
  "CAL": [
   [
-   "Tue Dec 15",
-   "PPI + Empire State survey",
-   "Producer price index, core PPI and the Empire State manufacturing survey.",
-   [
-    "The week ahead (Finviz, Dec 10)",
-    "https://finviz.com/news/432447/the-week-ahead-inflation-data-final-triple-witching-of-2026"
-   ]
-  ],
-  [
    "Wed Dec 16",
    "Retail sales",
    "Monthly retail sales, industrial production and flash PMIs.",
@@ -151,30 +142,6 @@
   ]
  ],
  "EARN": [
-  [
-   "2026-12-15",
-   "GIS",
-   "General Mills",
-   "",
-   "$0.95",
-   ""
-  ],
-  [
-   "2026-12-15",
-   "HEI",
-   "Heico",
-   "AMC",
-   "$1.66",
-   ""
-  ],
-  [
-   "2026-12-15",
-   "NDSN",
-   "Nordson",
-   "AMC",
-   "$3.53",
-   ""
-  ],
   [
    "2026-12-16",
    "FDX",
@@ -259,7 +226,7 @@
    "2026-12-18",
    "CCL",
    "Carnival",
-   "AMC",
+   "BMO",
    "$0.22",
    ""
   ],
@@ -298,7 +265,7 @@
    "https://www.atlas-stocks.com/calendar/earnings/next-week"
   ]
  ],
- "NEWS_DATE": "Dec 15, 2026",
+ "NEWS_DATE": "Dec 16, 2026",
  "NEWS": [
   {
    "k": "Markets",

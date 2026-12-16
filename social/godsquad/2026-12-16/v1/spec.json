@@ -12,7 +12,9 @@
  "tail": 1.6,
  "music": {
   "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
-  "gain": 0.24
+  "gain": 0.24,
+  "skip": 2.5,
+  "floor": 0.3
  },
  "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
  "whoosh_gain": 0.4,
@@ -47,26 +49,22 @@
    "img": "../../../vid/lib/jake/professor-bold-dorm.jpg",
    "at": "w:My#2-0.05",
    "move": "punch",
-   "punch": "w:bold.",
-   "todo": "NEW nano-banana"
+   "punch": "w:bold."
   },
   {
    "type": "clip",
    "src": "cap/xl-landing.mp4",
-   "at": "w:So-0.05",
-   "todo": "recording: scroll to DCF card, tap Download .xlsx"
+   "at": "w:So-0.05"
   },
   {
    "type": "clip",
    "src": "cap/xl-dcf.mp4",
-   "at": "w:Five-0.05",
-   "todo": "DCF card text + chips"
+   "at": "w:Five-0.05"
   },
   {
    "type": "clip",
    "src": "cap/xl-cards.mp4",
-   "at": "w:Live-0.05",
-   "todo": "scroll 11 cards"
+   "at": "w:Live-0.05"
   }
  ],
  "cards": [
@@ -106,7 +104,8 @@
     ]
    ],
    "zone": "lower",
-   "opaque": true
+   "opaque": true,
+   "caps_free": true
   },
   {
    "kind": "text",
@@ -114,18 +113,14 @@
    "to": "w:Comment-0.05",
    "lines": [
     [
-     "11 TEMPLATES",
-     110,
+     "11 TEMPLATES, FREE",
+     68,
      "yel"
-    ],
-    [
-     "FREE, NO SIGN-UP",
-     64,
-     "white"
     ]
    ],
    "zone": "lower",
-   "opaque": true
+   "opaque": true,
+   "caps_free": true
   },
   {
    "kind": "cta",

@@ -507,8 +507,9 @@ def overlay_at(sec, caps, cards):
             age = sec - s
             state = int(age / 0.4) % 3 if kind == 'suspense' else (round(age * 30) if age < 0.25 else 'static')
             active.append(('card', k, state, age))
-            busy.add(params['zone'])
-            if params['zone'] in ('low', 'under'):   # a 'low' card fills the lower caption band too
+            if not params.get('caps_free'):   # APOLLO Dec 16: a chip that ends above the caption band (y 1250) leaves captions in place
+                busy.add(params['zone'])
+            if params['zone'] in ('low', 'under') and not params.get('caps_free'):   # a 'low' card fills the lower caption band too
                 busy.add('lower')
             hide |= bool(params.get('hide_captions')) or kind == 'cta'
     zone = None
@@ -558,6 +559,8 @@ def lint(spec, words):
         params = {k: v for k, v in c.items() if k not in ('kind', 'from', 'to', 'hide_captions', 'face_aware', 'lint_ok')}
         params.setdefault('zone', gfx.ZONE_DEFAULT[kind])
         bb = gfx.CARDS[kind](1.0, **params).getchannel('A').point(lambda a: 255 if a > 40 else 0).getbbox()
+        if bb and params.get('caps_free') and bb[3] > 1240:   # caps_free chips must clear the caption band (y 1250)
+            raise ValueError(f'lint: caps_free {kind} card {c.get("lines")!r} reaches y={bb[3]} (> 1240, captions start at 1250)')
         if bb and bb[3] > 1430:
             raise ValueError(f'lint: {kind} card {c.get("lines")!r} reaches y={bb[3]} (> 1430, the app UI band)')
     try:

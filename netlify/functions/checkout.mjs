@@ -2,6 +2,7 @@
 import { json, getUser, stripe, getBilling, SITE, hitLimit, tooMany, getClub, clubActive, getClubRec, clubCodeOk } from "./_lib/common.mjs";
 import { clubQuote } from "./_lib/clubprice.mjs";
 import { codeOk } from "./_lib/deal.mjs";
+import { partnerOf, isPartnerSelf, newCustomer } from "./_lib/partner.mjs";
 
 const PLANS = {
   monthly:  { name: "M&A Pro (Monthly)",  amount: 999,  interval: "month" },
@@ -29,6 +30,14 @@ async function ensureCoupon(c) {
   try { await stripe("POST", "coupons", { id: c.id, amount_off: c.amount_off, currency: "usd", duration: "once", name: c.name }); }
   catch (e) { if (!/already exists/i.test(String(e))) throw e; }
   return c.id;
+}
+
+// Partner percent-off coupon, first month only. Created on first use.
+async function ensurePercentCoupon(p) {
+  try { await stripe("GET", `coupons/${p.coupon}`); return p.coupon; } catch (e) {}
+  try { await stripe("POST", "coupons", { id: p.coupon, percent_off: p.percent, duration: "once", name: `${p.code}: ${p.percent}% off first month` }); }
+  catch (e) { if (!/already exists/i.test(String(e))) throw e; }
+  return p.coupon;
 }
 
 export default async (req) => {
@@ -61,8 +70,17 @@ export default async (req) => {
   if (!P) return json(400, { error: "Unknown plan" });
 
   const bill = await getBilling(user.id);
-  let coupon = null;
-  if (reqBody.code && OFFER[plan]) {
+  let coupon = null, partner = null;
+  if (reqBody.promo) {
+    // Partner code (Dec 16, 2026): e.g. arjun50 = 50% off the first month of Pro Monthly, new customers only, never for the partner's own account.
+    const p = partnerOf(reqBody.promo);
+    if (!p) return json(400, { error: "That promo code isn't valid.", code: "promo_bad" });
+    if (!p.plans.includes(plan)) return json(400, { error: "This code works on Pro Monthly only.", code: "promo_plan" });
+    if (await isPartnerSelf(p, user)) return json(400, { error: "You can't use your own code.", code: "promo_self" });
+    if (!newCustomer(bill)) return json(409, { error: "This code is only for new members who haven't had a paid plan. Regular prices still apply.", code: "promo_ineligible" });
+    try { coupon = await ensurePercentCoupon(p); } catch (e) { console.error("checkout partner coupon", String(e)); return json(502, { error: "Couldn't load the code. Try again in a minute." }); }
+    partner = p;
+  } else if (reqBody.code && OFFER[plan]) {
     if (!(await codeOk(user.id, String(reqBody.code)))) return json(400, { error: "That code doesn't match your account. Use the code from your own email.", code: "offer_badcode" });
     if (!offerOk(user, bill)) return json(409, { error: "This deal is only for new members who haven't had a paid plan. Regular prices still apply.", code: "offer_ineligible" });
     try { coupon = await ensureCoupon(OFFER[plan]); } catch (e) { console.error("checkout coupon", String(e)); return json(502, { error: "Couldn't load the deal. Try again in a minute." }); }
@@ -82,7 +100,7 @@ export default async (req) => {
       : P.interval
       ? `Renews automatically every ${P.interval} at the same price until you cancel. Cancel anytime in Settings. By subscribing you agree to the Terms (${SITE}/terms/) and Refund Policy (${SITE}/refund/).`
       : `One-time payment, no renewal. By paying you agree to the Terms (${SITE}/terms/) and Refund Policy (${SITE}/refund/).` } },
-    metadata: { uid: user.id, plan, ...(clubMeta || {}), ...(coupon ? { offer: coupon } : {}) },
+    metadata: { uid: user.id, plan, ...(clubMeta || {}), ...(coupon ? { offer: coupon } : {}), ...(partner ? { partner: partner.code } : {}) },
   };
   if (bill && bill.customer) params.customer = bill.customer;
   else { params.customer_email = user.email; if (!P.interval) params.customer_creation = "always"; }

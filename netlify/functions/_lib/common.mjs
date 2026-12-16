@@ -25,10 +25,10 @@ function enc(obj, prefix, out = []) {
   }
   return out;
 }
-export async function stripe(method, path, params) {
+export async function stripe(method, path, params, extraHeaders) {
   const r = await fetch(`https://api.stripe.com/v1/${path}`, {
     method,
-    headers: { Authorization: `Bearer ${(process.env.STRIPE_SECRET_KEY || process.env.STripeSecretKey)}`, "Content-Type": "application/x-www-form-urlencoded" },
+    headers: { Authorization: `Bearer ${(process.env.STRIPE_SECRET_KEY || process.env.STripeSecretKey)}`, "Content-Type": "application/x-www-form-urlencoded", ...(extraHeaders || {}) },
     body: params ? enc(params).join("&") : undefined,
   });
   const j = await r.json();

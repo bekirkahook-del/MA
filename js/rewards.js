@@ -101,6 +101,10 @@
   const dealCode=()=>{try{const o=JSON.parse(localStorage.getItem("maOffer")||"null");return o&&o.c&&o.t>Date.now()&&!(S.pro&&S.pro.paid)?o.c:""}catch(e){return""}};
   const offerOn=()=>!!dealCode();
   const offerOff=()=>{try{localStorage.removeItem("maOffer")}catch(e){}};
+  /* Partner codes (Dec 16, 2026): arjun50 = 50% off the first month of Pro Monthly. The server checks it again at checkout. */
+  const setPromo=c=>{c=String(c||"").trim().toLowerCase();if(c!=="arjun50")return false;try{localStorage.setItem("maPromo",JSON.stringify({c,t:Date.now()+14*864e5}))}catch(e){}return true};
+  try{setPromo(new URLSearchParams(location.search).get("promo"))}catch(e){}
+  const promoCode=()=>{try{const o=JSON.parse(localStorage.getItem("maPromo")||"null");return o&&o.c&&o.t>Date.now()&&!(S.pro&&S.pro.paid)?o.c:""}catch(e){return""}};
   /* ---------- redesigned Pro page ---------- */
   renderPro=function(){const el=$("#proPage");if(!el)return;const pro=isPro(),plan=S.pro&&S.pro.plan,r=myRank();
     const deal=!pro&&offerOn();
@@ -134,7 +138,7 @@
     <div id="reviews" class="reviews"></div>
     <div class="faq">${[["Can I cancel anytime?","Yes. One click in Settings. You keep Pro until the end of what you paid for."],["Will Pro charge extra for new content?","No. New tracks, packs and features are included as they launch."],["Does Pro help my leaderboard rank?","Never. Rankings are earned. Pro gets you reps and feedback, not points."],["Is the free version limited?","Every track, the daily question, Rapid Fire, the Gauntlet, friends, clubs and your profile stay free forever. AI features are capped at 1 use a day."]].map(([q,a])=>`<details><summary>${q}<span class="chev"></span></summary><p>${a}</p></details>`).join("")}</div>`;
     if($("#proTrial"))$("#proTrial").onclick=()=>startPlan("trial");
-    {const dg=$("#dealGo"),di=$("#dealIn");if(dg&&di){const go=()=>{if(setCode(di.value)){renderPro();toast("Code saved. The deal price shows at checkout.")}else toast("That doesn't look like a deal code")};dg.onclick=go;di.onkeydown=e=>{if(e.key==="Enter")go()}}}
+    {const dg=$("#dealGo"),di=$("#dealIn");if(dg&&di){const go=()=>{if(setCode(di.value)||setPromo(di.value)){renderPro();toast("Code saved. The deal price shows at checkout.")}else toast("That doesn't look like a deal code")};dg.onclick=go;di.onkeydown=e=>{if(e.key==="Enter")go()}}}
     el.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>maCheckout(b.dataset.plan,b));
     $("#proLadder").onclick=()=>maRewards();
     $("#refBtn").onclick=async()=>{const A=window.MA_AUTH;if(!(A&&A.session)){toast("Make a free account first so your invites count");window.maOpenAuth&&maOpenAuth("up");return}
@@ -196,8 +200,9 @@
     if(!(window.MA_AUTH&&MA_AUTH.session)){toast("Create a free account first so Pro is tied to you");window.maOpenAuth&&maOpenAuth("up");return}
     const t=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent="Opening checkout…"}
     (n=>{try{window.maEv&&maEv(n)}catch(e){}})("checkout_start_"+String(plan||"x").replace(/[^a-z0-9_]/g,"").slice(0,20));
-    try{const r=await authed("checkout",{plan,...(offerOn()&&(plan==="monthly"||plan==="yearly")?{code:dealCode()}:{})});if(r.j&&r.j.url){location.href=r.j.url;return}
+    try{const r=await authed("checkout",{plan,...(plan==="monthly"&&promoCode()?{promo:promoCode()}:offerOn()&&(plan==="monthly"||plan==="yearly")?{code:dealCode()}:{})});if(r.j&&r.j.url){location.href=r.j.url;return}
       if(r.j&&(r.j.code==="offer_ineligible"||r.j.code==="offer_badcode")){offerOff();try{renderPro()}catch(e){}}
+      if(r.j&&String(r.j.code||"").startsWith("promo_")){try{localStorage.removeItem("maPromo")}catch(e){}}
       toast(r.status===503?"Payments are almost live. Start the free trial for now.":(r.j&&r.j.error)||"Couldn't open checkout. Try again.")}
     catch(e){toast("Couldn't open checkout. Try again.")}
     if(btn){btn.disabled=false;btn.textContent=t}};

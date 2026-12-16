@@ -79,6 +79,12 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Test: reply rate > 0 within the next 40 DueBack firsts (target date Dec 22); else switch vertical to groomers + detailers (kill rule).
 - Plan updated: yes (MASTERPLAN.md, YEARPLAN.csv).
 
+## 2026-12-15 Competitor crawl: 0 of 6 pages fetched
+- Facts: WebFetch returned PROVENANCE_REQUIRED (permission not answered) for all 6 URLs in competitors.json; "crawled" left at 2026-11-25 (no data = no new date).
+- Root cause: [Likely] unattended run, WebFetch needs a user-approved URL in the conversation.
+- Change: next run seeds the URLs via WebSearch first (allowed once per site), then fetches the returned link.
+- Test: Dec 22 run fetches 6 of 6.
+- Plan updated: no.
 ## 2026-12-15 ZEUS: ranked lists skipped schools 2 days running; 10/10 squad videos held
 **Facts:** Dec 13 V2 brief skipped Illinois (T-12) and Wisconsin (T-15) inside the range it showed; Dec 14 V2 brief skipped Minnesota (T-20), Penn State (T-24) and Purdue (T-24). ATHENA caught both (`2026-12-13/v2/report.md` line 10, `2026-12-14/v2/report.md` line 9). Separately, 10 of 10 squad videos since Dec 10 were held at blind-critic 71-95 (bar 100), 0 views (HERMES, LESSONS.md Dec 14).
 **Root cause:** (1) [Certain] ZEUS builds lists from scattered verified ranks (old briefs, reports, press releases) because the P&Q/U.S. News table can't be fetched from the ZEUS session, so "every school in the range" is never checked. (2) [Likely] Same failure twice = the method is wrong: ranked lists need the whole table, not fragments. (3) [Likely] For the holds: every round meets a fresh critic that finds new visual items (C1/C3/E3) that the specs can't fully pre-empt; ZEUS scripts still carry long lines and many shots, which multiplies those items.

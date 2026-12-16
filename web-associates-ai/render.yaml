@@ -1,0 +1,44 @@
+# Render Blueprint for the Web Associates AI server.
+# In Render: New > Blueprint, pick this repo, set "Blueprint file path" to web-associates-ai/render.yaml.
+# Values marked sync: false are asked for in Render's form; type them there, never commit them.
+services:
+  - type: web
+    name: web-associates-ai
+    runtime: node
+    rootDir: web-associates-ai
+    branch: web-associates-ai-chatbot
+    plan: starter # always on, required for the data disk
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATA_DIR
+        value: /var/data
+      - key: TRUST_PROXY
+        value: "1"
+      - key: PUBLIC_URL # your https address, e.g. https://web-associates-ai.onrender.com
+        sync: false
+      - key: ADMIN_PASSWORD # a long password only you know
+        sync: false
+      - key: ANTHROPIC_API_KEY # from console.anthropic.com > API keys
+        sync: false
+      - key: AGENCY_NAME
+        value: Web Associates
+      - key: AGENCY_SENDER_NAME # your name, signs every email draft
+        sync: false
+      - key: AGENCY_ADDRESS # postal address for the email footer (CAN-SPAM)
+        sync: false
+      - key: AGENCY_WEBSITE
+        sync: false
+      - key: LEAD_WEBHOOK_URL
+        sync: false
+      - key: PAY_LINK_RECEPTIONIST
+        sync: false
+      - key: PAY_LINK_GROWTH
+        sync: false

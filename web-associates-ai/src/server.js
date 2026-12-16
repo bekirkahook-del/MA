@@ -511,6 +511,9 @@ async function handle(req, res) {
   const p = url.pathname;
   const method = req.method;
 
+  // Hosting health check: answers without touching data or the AI.
+  if (p === "/healthz") return send(res, 200, { ok: true });
+
   // ---- public widget API
   if (p === "/widget.js") {
     cors(req, res);

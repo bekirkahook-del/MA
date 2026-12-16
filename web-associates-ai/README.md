@@ -86,7 +86,9 @@ Prices and wording live in `src/offer.js` (currently free site + **AI Receptioni
 
 ## Deploying
 
-Any Node host works (Render, Railway, Fly.io, a VPS). Set `PUBLIC_URL` to your real `https://` address, since install snippets and preview links use it, and set a strong `ADMIN_PASSWORD`. Data lives in `data/*.json`: put it on a persistent disk and back it up. Don't set `ALLOW_LOCAL_CRAWL` in production.
+**Render (set up for you):** `render.yaml` is a Render Blueprint. In Render choose **New → Blueprint**, pick this repo, set the Blueprint file path to `web-associates-ai/render.yaml`, and fill in the values it asks for (`PUBLIC_URL`, `ADMIN_PASSWORD`, `ANTHROPIC_API_KEY`, your name and address). It runs on the Starter plan with a 1 GB disk at `/var/data` for the data, and checks `/healthz`. After the first deploy, set `PUBLIC_URL` to the `https://….onrender.com` address Render gives you (or your own domain) and redeploy.
+
+Any other Node host works too (Railway, Fly.io, a VPS). Set `PUBLIC_URL` to your real `https://` address, since install snippets and preview links use it, and set a strong `ADMIN_PASSWORD`. Data lives in `data/*.json`: put it on a persistent disk and back it up. Don't set `ALLOW_LOCAL_CRAWL` in production.
 
 If the server sits behind a reverse proxy or load balancer, set `TRUST_PROXY=1` so rate limits see visitors' real addresses (leave it unset otherwise). `CHAT_EFFORT` (default `low`) trades reply speed for depth.
 

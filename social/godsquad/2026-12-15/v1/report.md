@@ -25,3 +25,12 @@ Hosted (not scheduled): https://d2ol7oe51mr4n9.cloudfront.net/user_3LfYhuC0dMmIC
 
 ## Code today
 vstudio `lint()`: hook-card words must be in the voice; `_banned` stills; safe zone (no hook/text card below y 1430). Stills use `cutout: false`.
+
+## Posted on Bekir's direct request (Dec 15, 7:23 PM ET)
+Critic held it at 92; Bekir said "post on all social". Scheduled 7:40 PM ET via Metricool (AI labels on):
+| Network | Metricool id |
+|---|---|
+| TikTok | 470388555 |
+| IG Reel | 470389042 |
+| FB Reel | 470389104 |
+Verified with getScheduledPosts (all PENDING). YouTube skipped (rule: never post to his personal YouTube).

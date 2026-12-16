@@ -1,0 +1,75 @@
+[
+{
+"t": 0.2,
+"js": "(()=>{const y0=scrollY,y1=scrollY+45,n=60;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
+},
+{
+"t": 0.7,
+"tap": "#em"
+},
+{
+"t": 1.9,
+"tap": "#xm"
+},
+{
+"t": 2.4,
+"js": "(()=>{const y0=scrollY,y1=scrollY+45,n=60;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
+},
+{
+"t": 3.0,
+"tap": "#lev"
+},
+{
+"t": 4.35,
+"tap": "#xm"
+},
+{
+"t": 4.4,
+"js": "const e=document.querySelector('#xm'); e.value=''; e.focus(); e.dispatchEvent(new Event('input'));"
+},
+{
+"t": 4.45,
+"type": "12",
+"delay": 160
+},
+{
+"t": 5.3,
+"js": "document.activeElement.blur();(()=>{const y0=scrollY,y1=document.querySelector('#out').getBoundingClientRect().top + scrollY - 20,n=24;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
+},
+{
+"t": 6.4,
+"tap": "#out .kp .main"
+},
+{
+"t": 7.5,
+"tap": "#out .kp .main:nth-child(2)"
+},
+{
+"t": 8.4,
+"js": "(()=>{const y0=scrollY,y1=document.querySelector('#out .label').getBoundingClientRect().top + scrollY - 140,n=24;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
+},
+{
+"t": 9.9,
+"tap": "#out .label"
+},
+{
+"t": 10.6,
+"js": "(()=>{const y0=scrollY,y1=scrollY+40,n=60;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
+},
+{
+"t": 11.3,
+"tap": "#out .bars .bar:nth-child(1) .t"
+},
+{
+"t": 12.45,
+"tap": "#out .bars .bar:nth-child(2) .t"
+},
+{
+"t": 14.1,
+"tap": "#out .bars .bar:nth-child(3) .t"
+},
+{
+"t": 15.1,
+"tap": "#out .bars .bar:nth-child(3) span"
+}
+]

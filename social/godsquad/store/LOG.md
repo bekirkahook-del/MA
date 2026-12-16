@@ -1,6 +1,7 @@
 # God Squad STORE DIVISION log (newest on top). The division's only report.
 
 ## BLOCKERS (need a human login; squad cannot clear these)
+- STORE IS OFFLINE (found Dec 15 18:17Z): bluechipfinancial.myshopify.com returns HTTP 402 'This store is currently unavailable' on /, /products.json and /collections/all (it served 17 products on Dec 14). Shopify shows this for a paused/frozen/closed store, usually plan or billing. Needs the owner's Shopify login to reactivate. Nothing can sell until then.
 - Shopify connector now points at the DueBack store (p07x-evnsb7-xu), not bluechipfinancial. Store writes paused until it is reconnected to Blue Chip; switching would revoke DueBack's token, so the squad does not switch. Found Dec 10.
 - TikTok ad account "BKSupplied": balance $0 and 0 pixels. Paid stays at $0 until it is funded and a pixel is connected to the Shopify store (TikTok channel app > Data sharing). Found Dec 9.
 - AfterShip Feed: no active subscription, so TikTok Shop performance reads fail. Found Dec 9.
@@ -11,6 +12,15 @@ Scoreboard: Blue Chip still unreadable (Shopify connector = DueBack, trydueback.
 - Copy rule: card text = first sentence of the live listing; no new claims. Rerun `python3 tools/shop_build.py` after any price or product change (then stage + deploy).
 - Re-check Dec 21: `shop_click` count (Supabase visits data.ev), store sessions with utm_source=mnaprep once Shopify access is back. Keep if clicks > 0; if 0 clicks in 7 d, move the box higher in the guides.
 - Fix path for blocker 1: add a SECOND Shopify connector for bluechipfinancial (the way bekirkahook@ got its own Gmail connector), so DueBack keeps its token.
+- DEPLOYED 2026-12-14 04:06 ET (deploy 1 of 2, `1dfc5268`, 7 changes, 15 credits). First try stopped on a merge conflict in `social/godsquad/growth/growth.mjs` (staging had an older copy); staging took main's file (`4d75eaa4`), merge clean, 0 deletions. Live check 04:08 ET: /shop/ 200 with 12 cards, /links/ Shop block, store box on all 6 guides, store links 200.
+
+## 2026-12-15 - Run #7 (daily loop, 18:17 UTC, BLOCKED MODE)
+Recon: storefront DOWN, HTTP 402 "store unavailable" on every page (Dec 14: 17 products live). Shopify connector still on DueBack. TikTok BKSupplied: balance $0, 0 pixels.
+- No post script written: a TikTok post pointing at a dead store wastes the slot. BLOCKED MODE action replaced by this finding + reevaluation.
+- PLUTUS: nothing live, no spend.
+
+## 2026-12-14 - Run #6 (daily loop, 18:17 UTC)
+Recon: Shopify connector still on DueBack (blocker stands). Public storefront: 17 products. TikTok BKSupplied: balance $0, 0 pixels. No spend, no store writes. 5th straight blocked run.
 
 ## 2026-12-13 - Run #5 (daily loop, 18:17 UTC)
 Recon: Shopify connector still on DueBack (blocker stands). Public storefront: 17 products. TikTok BKSupplied: balance $0, 0 pixels. No spend, no store writes. 4th straight blocked run.

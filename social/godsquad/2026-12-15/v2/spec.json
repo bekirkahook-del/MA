@@ -1,0 +1,349 @@
+{
+ "title": "Jake said Harvard beats Wharton and got roasted",
+ "out": "out/v2-ivy-ranked.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.55,
+   "keep": 0.42
+  }
+ },
+ "tail": 0.8,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "script": "Jake said Harvard beats Wharton. Then he checked. Harvard doesn't even have an undergrad business school. U.S. News 2027, the Ivy League. Wharton, number one. Cornell, tied for sixth. That's it. That's the list. Princeton and Brown don't have a business school at all. They just have vibes. Shortest ranking we've ever made. Is your school on the real list? Comment PREP for the course.",
+ "credits": {
+  "voice": 193,
+  "stills_new": 229
+ },
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
+   "at": 0,
+   "move": "push",
+   "zoom": [
+    1.6,
+    1.0,
+    0.32,
+    1.2
+   ]
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
+   "at": "w:Wharton-0.05",
+   "move": "punch"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/jaw-drop-phone-dorm.jpg",
+   "at": "w:Then-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/frozen-finger-raised.jpg",
+   "at": "w:Harvard#2-0.05",
+   "move": "punch",
+   "punch": "w:school"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/facepalm-dorm-night-lit.jpg",
+   "at": "w:undergrad-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
+   "at": "w:U.S.-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cringe-laptop-email-lit.jpg",
+   "at": "w:2027-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
+   "at": "w:Ivy-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/jaw-drop-phone-dorm.jpg",
+   "at": "w:Wharton#2-0.05",
+   "move": "punch"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "at": "w:one-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cringe-laptop-email-lit.jpg",
+   "at": "w:Cornell-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/facepalm-dorm-night-lit.jpg",
+   "at": "w:sixth-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "at": "w:That's-0.05",
+   "move": "punch"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/empty-inbox-slump-lit.jpg",
+   "at": "w:That's#2-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
+   "at": "w:list-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/lbo-vibes-shrug.jpg",
+   "at": "w:Princeton-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/lbo-vibes-shrug.jpg",
+   "at": "w:They-0.05",
+   "move": "punch",
+   "punch": "w:vibes"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/frozen-finger-raised.jpg",
+   "at": "w:Shortest-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
+   "at": "w:Is-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/jaw-drop-phone-dorm.jpg",
+   "at": "w:real-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
+   "at": "w:Comment-0.05",
+   "move": "push"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:Then-0.05",
+   "lines": [
+    "Jake said Harvard",
+    "beats Wharton."
+   ],
+   "zone": "top",
+   "hide_captions": true,
+   "note": "Jake is fictional \u00b7 AI-generated"
+  },
+  {
+   "kind": "text",
+   "from": "w:Harvard#2-0.05",
+   "to": "w:U.S.-0.05",
+   "lines": [
+    [
+     "HARVARD",
+     100,
+     "yel"
+    ],
+    [
+     "MBA only \u00b7 no undergrad business school",
+     42,
+     "white"
+    ]
+   ],
+   "zone": "lower",
+   "opaque": true
+  },
+  {
+   "kind": "title",
+   "from": "w:U.S.-0.05",
+   "to": "w:Wharton#2-0.05",
+   "lines": [
+    [
+     "IVY LEAGUE",
+     130,
+     "yel"
+    ],
+    [
+     "BUSINESS SCHOOLS",
+     86,
+     "white"
+    ],
+    [
+     "RANKED",
+     120,
+     "white"
+    ]
+   ],
+   "source": "U.S. News 2027 \u00b7 only undergrad business programs are ranked",
+   "zone": "lower"
+  },
+  {
+   "kind": "rank",
+   "from": "w:Wharton#2-0.05",
+   "to": "w:Cornell-0.05",
+   "rank": "#1",
+   "name": "Penn (Wharton)",
+   "header": "U.S. NEWS 2027 \u00b7 UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026 \u00b7 ties share a rank",
+   "color": [
+    1,
+    31,
+    91
+   ],
+   "zone": "lower",
+   "opaque": true,
+   "face_aware": true
+  },
+  {
+   "kind": "rank",
+   "from": "w:Cornell-0.05",
+   "to": "w:That's-0.05",
+   "rank": "T-6",
+   "name": "Cornell (Dyson)",
+   "header": "U.S. NEWS 2027 \u00b7 UNDERGRAD BUSINESS",
+   "source": "via Poets&Quants, Sept 2026 \u00b7 ties share a rank",
+   "color": [
+    179,
+    27,
+    27
+   ],
+   "zone": "lower",
+   "opaque": true,
+   "face_aware": true
+  },
+  {
+   "kind": "text",
+   "from": "w:That's-0.05",
+   "to": "w:Princeton-0.05",
+   "lines": [
+    [
+     "2 OF 8 IVIES",
+     110,
+     "yel"
+    ],
+    [
+     "have an undergrad business program",
+     44,
+     "white"
+    ],
+    [
+     "Only Penn & Cornell are ranked \u00b7 U.S. News 2027",
+     30,
+     "white"
+    ]
+   ],
+   "zone": "lower",
+   "opaque": true
+  },
+  {
+   "kind": "text",
+   "from": "w:Princeton-0.05",
+   "to": "w:Shortest-0.05",
+   "lines": [
+    [
+     "PRINCETON \u00b7 BROWN",
+     84,
+     "yel"
+    ],
+    [
+     "no business school at all",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "lower",
+   "opaque": true
+  },
+  {
+   "kind": "cta",
+   "from": "w:Comment-0.05",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com"
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:school.end+0.05",
+   "gain": 0.8
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:Wharton#2-0.02",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:Cornell-0.02",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:vibes.end+0.05",
+   "gain": 0.6
+  },
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:made.end+0.05",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:one.end+0.05",
+   "gain": 0.7
+  }
+ ],
+ "captions": {
+  "replace": {
+   "sixth": "6th"
+  },
+  "phrases": [],
+  "highlight": [
+   "checked",
+   "one",
+   "sixth",
+   "vibes",
+   "PREP"
+  ],
+  "zone": "top"
+ }
+}

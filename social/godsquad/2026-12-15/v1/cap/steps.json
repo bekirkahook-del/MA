@@ -1,0 +1,90 @@
+[
+{
+"t": 0.0,
+"js": "Element.prototype.scrollIntoView=function(){};"
+},
+{
+"t": 0.5,
+"js": "(()=>{const y0=scrollY,y1=document.querySelectorAll('#qz .q')[0].getBoundingClientRect().top + scrollY - 20,n=12;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
+},
+{
+"t": 0.86,
+"tap": "#qz .opt[data-q=\"0\"][data-o=\"0\"]"
+},
+{
+"t": 1.18,
+"js": "(()=>{const y0=scrollY,y1=document.querySelectorAll('#qz .q')[1].getBoundingClientRect().top + scrollY - 20,n=12;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
+},
+{
+"t": 1.54,
+"tap": "#qz .opt[data-q=\"1\"][data-o=\"0\"]"
+},
+{
+"t": 1.86,
+"js": "(()=>{const y0=scrollY,y1=document.querySelectorAll('#qz .q')[2].getBoundingClientRect().top + scrollY - 20,n=12;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
+},
+{
+"t": 2.22,
+"tap": "#qz .opt[data-q=\"2\"][data-o=\"1\"]"
+},
+{
+"t": 2.54,
+"js": "(()=>{const y0=scrollY,y1=document.querySelectorAll('#qz .q')[3].getBoundingClientRect().top + scrollY - 20,n=12;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
+},
+{
+"t": 2.9,
+"tap": "#qz .opt[data-q=\"3\"][data-o=\"0\"]"
+},
+{
+"t": 3.22,
+"js": "(()=>{const y0=scrollY,y1=document.querySelectorAll('#qz .q')[4].getBoundingClientRect().top + scrollY - 20,n=12;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
+},
+{
+"t": 3.58,
+"tap": "#qz .opt[data-q=\"4\"][data-o=\"0\"]"
+},
+{
+"t": 3.9,
+"js": "(()=>{const y0=scrollY,y1=document.querySelectorAll('#qz .q')[5].getBoundingClientRect().top + scrollY - 20,n=12;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
+},
+{
+"t": 4.26,
+"tap": "#qz .opt[data-q=\"5\"][data-o=\"0\"]"
+},
+{
+"t": 4.58,
+"js": "(()=>{const y0=scrollY,y1=document.querySelectorAll('#qz .q')[6].getBoundingClientRect().top + scrollY - 20,n=12;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
+},
+{
+"t": 4.94,
+"tap": "#qz .opt[data-q=\"6\"][data-o=\"0\"]"
+},
+{
+"t": 5.26,
+"js": "(()=>{const y0=scrollY,y1=document.querySelectorAll('#qz .q')[7].getBoundingClientRect().top + scrollY - 20,n=12;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
+},
+{
+"t": 5.62,
+"tap": "#qz .opt[data-q=\"7\"][data-o=\"0\"]"
+},
+{
+"t": 5.75,
+"js": "(()=>{const y0=scrollY,y1=document.querySelector('#see').getBoundingClientRect().top + scrollY - 250,n=12;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
+},
+{
+"t": 6.15,
+"tap": "#see"
+},
+{
+"t": 6.45,
+"js": "(()=>{const y0=scrollY,y1=document.querySelector('#out').getBoundingClientRect().top + scrollY - 20,n=16;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
+},
+{
+"t": 7.6,
+"js": "(()=>{const y0=scrollY,y1=document.querySelector('#out').getBoundingClientRect().top + scrollY + 120,n=30;let k=0;const id=setInterval(()=>{k++;const e=k/n,q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;window.scrollTo(0,y0+(y1-y0)*q);if(k>=n)clearInterval(id)},25)})()"
+},
+{
+"t": 8.6,
+"tap": "#out ul.more li"
+}
+]

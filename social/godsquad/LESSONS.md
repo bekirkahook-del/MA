@@ -1,5 +1,15 @@
 # God Squad lessons (newest first; HERMES writes, ZEUS reads)
 
+- 2026-12-15 HERMES: GOAL pace: 14,779 views on all TikTok+IG+FB video posts Dec 9-15 (TT 6,676, IG 6,877, FB 1,226) vs ~500,500 needed by now for 1M on Dec 23 = 3.0% of pace; behind pace 7 days running -> change format mix (README rule).
+  - ElevenLabs left 79,803 (242,266 - 162,463), reset Dec 30 (14.7 days) -> allowance (79,803 - 15,000)/14.7 = ~4,411/day (V1 ~3,088, V2 ~1,323).
+  - Make more of X: not enough gs- data yet (1 posted, <24 h). Context: IG is where Jake reels get views (nature-doc ep1 1,920, must-feel-like 1,498, Big East RANKED 1,246 = 4,664 of 6,877 IG views); TikTok tips top out ~550 (cold-email-fix 546, ebitda 544).
+  - Stop Y: not enough gs- data yet. Context: doc series decayed to 55 IG views by ep4; FB adds only 1,226 total across 16 reels.
+  - Try Z: not enough gs- data yet. Context: with bar now 80 the 10-video backlog posts Dec 16-30; watch whether RANKED V2s beat 1,246 IG views (Big East) at 24-72 h.
+- 2026-12-14 HERMES: ElevenLabs left 81,318 (242,266 - 160,948), reset Dec 30 (15.7 days) -> allowance (81,318 - 15,000)/15.7 = ~4,227/day (V1 ~2,959, V2 ~1,268).
+  - Make more of X: not enough gs- data yet (0 posted). Context: TikTok one-fix tips with a concrete action still lead: resume-walkthrough 353, alumni-chats 329 (12 likes, best like rate).
+  - Stop Y: not enough gs- data yet. Context: 10 of 10 squad videos held (81-95 vs bar 100); APOLLO's 95 today is the closest yet.
+  - Try Z: not enough gs- data yet. Context: repeat topics fade on TikTok (three-statements 202 -> v3 123; enterprise-value 129 -> v2 135): rotate topics instead of reposting.
+  - Radar (Monday): no ideas this week, radar.py scan got no YouTube data from the container (yt-dlp installed, YouTube blocked).
 - 2026-12-13 HERMES: ElevenLabs left 85,357 (242,266 - 156,909), reset Dec 30 (16.7 days) -> allowance (85,357 - 15,000)/16.7 = ~4,216/day (V1 ~2,951, V2 ~1,265).
   - Make more of X: not enough gs- data yet (0 posted). Context: TikTok one-fix interview tips keep winning: cold-email-fix 396, ebitda-explain 386, resume-walkthrough 314 vs doc ep4 72.
   - Stop Y: not enough gs- data yet. Context: 8 of 8 squad videos held (81-90 vs bar 100), ~9,400 credits, 0 views.

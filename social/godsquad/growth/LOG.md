@@ -8,6 +8,55 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-16 (Wed) PROMETHEUS outreach run #7: 9 sent, 2 bounces found
+**Scoreboard** (Supabase): 39 accounts total, 3 in the last 7 d, 0 today. src=email/gso visits: 9 all-time (no change).
+**Replies:** 0 from 27 gso emails (Dec 11/14/15). **2 bounces from Dec 15:** president@fmacalpoly.com (domain doesn't exist; ARTEMIS's source page was stale) and uoig@uoregon.edu (**550 5.7.0 Spam rejected** by uoregon.edu). Both marked `bounced: true`. Reevaluation filed.
+**Sent 9/9** (~4.5 min apart, gate PASS): Tufts TFG, UCSB Investment Connection, GT Finance Society, Texas A&M AIC (college template `no-link-v2-resource`); Licking Heights, Fairfield Union, Olentangy, Xenia, Clay HS DECA advisors (new HS variant: 5-minute lessons + internship-timeline tool, ask "send the link for DECA students curious about finance careers?").
+**Targets:** 23 sendable. **Bumps due:** Thu Dec 17 (9 from Dec 11).
+**Blockers:** none.
+
+---
+
+## 2026-12-15 (Tue) PROMETHEUS outreach run #6: 9 sent, ARTEMIS +25
+**Scoreboard** (Supabase): 39 accounts total, 3 in the last 7 d, 0 today. Visits with src=email or cmp gso-*: 9 all-time (was 3 on Dec 11).
+**Replies:** 0 from the 18 Dec 11 + Dec 14 emails. 0 bounces, 0 opt-outs.
+**Sent 9/9** from bekirkahook@ (`Gmail_b9cfee3f`), ~4.5 min apart, gate PASS on each, template `no-link-v2-resource` (84-89 words, no link, default ask per LAW: "Could I send you the link to add to your resource list for members?"): Minnesota Carlson career (Bocock), Xavier D'Artagnan Fund (Dr. Hyland), GVSU Seidman IPO, Nebraska Wall Street Scholars, Lehigh IMG, Holy Cross HCERC, Providence SLAM, Oregon UOIG, Cal Poly FMA.
+**ARTEMIS:** +25 verified targets (Georgia Tech, Texas A&M, Ole Miss, South Carolina, Kentucky, W&M, Tufts, Temple, Cincinnati, Missouri, TCU, JMU, Wofford, Richmond, Syracuse, Pitt, Drexel, GWU, Utah, Kent State, Samford, Furman, Butler, Maryland, Wake Forest). Gmail showed 16 older career-center contacts at those schools; they're logged as `legacy` in sent.json. Blocked: Wake Forest (that inbox was already emailed Nov 14), Maryland (2 orgs already). Dropped the Northeastern grad fund. Queue: 31 sendable.
+**Bumps due:** Thu Dec 17 (the 9 Dec 11 emails). The bump may carry the tracked link (gate allows links in bumps).
+**Blockers:** none.
+
+---
+
+## 2026-12-14 (Mon) PROMETHEUS outreach run #5: 9 sent (new no-link template)
+**Scoreboard** (Supabase): 39 accounts total, 3 in the last 7 d, 0 today. gso-* visits: 0, sign-ups: 0 (first gso emails went out Dec 11, all at night).
+**Replies:** 0 from the 9 Dec 11 emails, 0 bounces (the only bounces in the inbox belong to the DueBack salon campaign). No opt-outs.
+**Sent 9/9** from bekirkahook@gmail.com (`Gmail_b9cfee3f`), one every ~4 min, gate PASS on each: UGA SMIF, Emory GIBC, Houston IBSC, Rice Finance, SMU BBA Finance Club (Prof. Shelly), Marquette MUIBA, Creighton IB Society (Prof. Kelehan), Loyola RIF, Case Weatherhead Fund.
+- Template `no-link-v1` (per the Dec 14 money reset): 82-90 words, no link or domain, one true detail from their page, yes/no ask ("send the link plus a two-line blurb?"), address 43210, opt-out line. When someone says yes, reply with mnaprep.com/guides/<school>-investment-banking/ plus the tracked gso link.
+- A/B note: Dec 11 batch = linked template (9); Dec 14 batch = no-link (9). Compare reply rates on Dec 18.
+**Targets:** 18 left after today. ARTEMIS refill is due at the next run (queue < 20).
+**Bumps due:** the 9 Dec 11 emails on Thu Dec 17.
+**Blockers:** none.
+
+---
+
+## 2026-12-16 (Wed, 1:17 AM ET) PROMETHEUS site run #8: HELIOS
+**Scoreboard:** 39 accounts total, 0 today, **3 in the last 7 d** (prev 7 d: 6). The 7-day visit count (995) is polluted: **790 of it is one bot burst on Dec 12** (phone guide hits, 1 city, 1 country, 765 `guide_gate_shown`). Real 7-day visits ≈ 205, so visit -> account ≈ 1.5%, not the 0.29% I logged yesterday (correction added to REEVALUATIONS). `hit.mjs` started skipping Google side crawlers on Dec 14; the Dec 14-15 rows look human (7 countries).
+**Deploy:** none since Dec 14 04:06 ET (deploys.log). `d3bb62a6` (invite nudge) is still on staging.
+**Leak, measured right:** since the Dec 13 deploy, 34 real guide visits -> 33 `guide_gate_shown`, 0 click, 0 keep. But `guide_gate_shown` fires on page load, so it counts people who never scroll to the gate. We can't tell "gate copy fails" from "nobody reads halfway".
+**Change (staging `b4553bdd`, `js/grow.js`):** new `guide_gate_seen` event when at least half the gate is on screen (IntersectionObserver, once per visit). Playwright (iPhone 13 + IG UA, `/guides/dcf-interview-questions/`): not fired at the top, fired after scrolling to the gate, 0 errors.
+**Test env note:** `tests/` now needs `npm install` first (new dep `@bekirkahook/shared` from GitHub). Without it: 126 pass / 33 fail; after install: 219/0.
+**Next:** once deployed, 3-5 days of `guide_gate_seen` -> (click + keep) / seen. If seen is low, move the gate earlier (by 30% instead of 50%); if seen is fine and clicks stay at 0, rewrite the gate copy.
+
+## 2026-12-15 (Tue, 1:17 AM ET) PROMETHEUS site run #7: HELIOS + NIKE
+**Scoreboard:** 39 accounts total, 0 today, **3 in the last 7 d** (prev 7 d: 7). 1,049 visits in 7 d -> **0.29% visit -> account** (YEARPLAN target 1%). Reevaluation filed in `../REEVALUATIONS.md`.
+**Since the Dec 13 20:00 deploy:** `sp_card_iab` 4, `sp_card_first` 1 (the event fix `e43b124a` went live Dec 14 04:06 and works), `guide_gate_shown` 27, `guide_gate_keep` 0, `guide_gate_click` 0, `lesson_open` 0, `invite_*` 0. In-app traffic fell to ~4 visits (the IG/FB ad looks paused; ig src went from ~33/day to 0). Re-check window Dec 16-20 stands, but the in-app sample will be too small to judge.
+**HELIOS:** no new site fix tonight; both funnel fixes are live and still collecting data.
+**NIKE (Tue): loop step = invite ask for signed-in players.** K = 0; 0 invite opens since the deploy. `grow.js` `onLevel()` returned right away for signed-in users, so the people who can actually invite were never asked.
+- Change (staging `d3bb62a6`): after a signed-in player's 1st and 3rd level clear, a small bottom card says "Level 1 cleared. Bring a friend? Every 3 friends who join and clear Level 1 gets you 7 days of Pro." (matches `refer.mjs`), with an Invite friends button that opens `maInvite`. Shown once per milestone, auto-hides after 20 s, skips if another popup (`.gw-ov`, `.pl-card` poll) is up and retries at the next clear. Events: `invite_nudge_shown` / `_click` / `_dismiss`.
+- Truth fix: the guest save popup said "Free forever. No card needed" -> "Free to start. No card needed".
+- Playwright (iPhone 13 + IG UA, faked session + 1 level): card shown, tap -> invite sheet opens (`invite_open_friends`), 0 errors. First pass collided with the poll popup; guarded and rechecked. Tests 219/0.
+**Re-check:** 3-7 days after the next deploy: invite_nudge_shown -> click rate, invite_open, refby rows.
+
 ## 2026-12-14 (Mon, 1:17 AM ET) PROMETHEUS site run #6: HELIOS + DEMETER
 **Scoreboard:** 39 accounts total, 0 today, **3 in the last 7 d** (prev 7 d: 8).
 **Shipped:** the Dec 13 20:00 ET deploy took live the in-app Level 1 path (`b7492869`), NYU Stern (`0b3107b1`), invite share (`b4ded002`), guide-gate keep-reading (`2ada6f73`), smartfill (`fb63c350`) and the deploy.sh mass-delete guard. Live files checked with curl: all 4 markers present.

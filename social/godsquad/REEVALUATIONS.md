@@ -13,6 +13,58 @@ A failure = a missed daily objective in YEARPLAN.csv, a missed phase target, a k
 
 Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause / Change / Test (number + date) / Plan updated (yes/no).
 
+
+## 2026-12-15 HERMES (video goal): 14,779 views Dec 9-15 vs ~500,500 pace for 1M by Dec 23 (3.0%)
+- Facts: Metricool views on every TikTok/IG/FB video post Dec 9-15 = TT 6,676 (31 posts), IG 6,877 (8 reels), FB 1,226 (16 reels). Best single post 1,920 (IG Jake nature-doc ep1). Squad posted 0 videos Dec 9-14 (10 held under the old 100 bar); first post Dec 15 19:40 ET. Behind pace 7 days running.
+- Root cause: [Certain] the squad shipped nothing for 6 days, so all views came from older formats. [Certain] even our best IG reel is ~1/37 of the daily pace; no format we own is near 71,500/day. [Likely] TikTok tip videos are capped ~550 views at 48 h, so more of them cannot close the gap.
+- Change: Bekir's bar change (100 -> 80) now ships 2/day plus the 10-video backlog Dec 16-30. HERMES adds a running total + pace % to the LESSONS top line every night, and flags any post > 2,000 views at 24 h for a sequel within 24 h (README rule: > 5,000) so a winner is followed up fast.
+- Test: by 2026-12-22, daily views (all networks, posts 24-72 h old) >= 5,000/day on at least 2 days, and >= 1 squad post > 2,000 views. If not, the 1M by Dec 23 goal is unreachable with current formats: reset the target in MASTERPLAN to a sourced pace from real numbers.
+- Plan updated: no (waits on the Dec 22 test).
+
+## 2026-12-15 APOLLO: video 1 held 5 days running (critic 63/81, 90/83, 71/90, 87/82, 82/95)
+- Facts: Dec 10-14 every V1 went to a fresh blind critic twice and never reached 100 (`2026-12-1x/v1/report.md`). Round-2 scores climb (81, 83, 90, 82, 95) but each round finds new items. Repeat misses across days: text over Jake's face/chin (Dec 12, 13), capture clipped or static under captions (Dec 12, 13), hook card wording != voice (Dec 14), frozen facing-camera still while VO plays (Dec 14), my own image edits leaving artifacts (Dec 13 blur patch -> Dec 14 C3, the only fail at 95), wrong word anchors (Dec 14). 0 posts, 0 views.
+- Root cause: [Certain] the one fix round is spent on mistakes a checklist could have caught before any critic saw the video: 4 of the 5 Dec 14 round-1 items were known rules. [Likely] the build has no machine checks for the repeat misses, so each day re-learns them. [Likely] "one fix round" means a second fresh critic, so the first pass has to be near-100 on its own.
+- Change: (1) vstudio build now runs a **lint** before rendering and fails on: hook-card text that doesn't match the opening voice words, a still on the `_banned` list in `lib/jake/faces.json` (artifacts: send-proud-dorm-lit), and a card `to` before `from` (anchor guard, Dec 14). (2) APOLLO runs a **pre-critic** pass (same rubric, frames only) and fixes everything it finds BEFORE the official blind critic, so the official round 1 meets a cleaned video and the fix round is left for fresh-eye items. (3) Never patch stills with partial blurs; regenerate or crop.
+- Test: by 2026-12-21, >= 1 APOLLO video scores 100 and posts; official round-1 scores average >= 92 (Dec 10-14 average 78.6).
+- Plan updated: no (same failure 5x -> if no 100 by Dec 18, rethink V1 format: fewer shots, 1 still + the capture + end card, ~20 s, so there is less surface for critic items).
+- Day 6 (Dec 15) result: lint + pre-critic raised official round 1 to 95 (was avg 78.6), round 2 92. Still held. New lint rule added (safe zone). Remaining misses were a fix-induced regression (hook text shrank) and script punctuation. Next: hook-size lint (>= 80 px) and script lines written as they will read in captions.
+
+## 2026-12-15 GROWTH (Prometheus): sign-ups fell to 3/week, 0.29% visit -> account (target 1%)
+- **Correction 2026-12-16:** 790 of the 1,049 visits were a one-city bot burst on Dec 12. Real conversion was about 3 / ~210 ≈ 1.4%. The sign-up drop (7 -> 3/week) and the dead in-app ad traffic still stand. New rule for the growth runs: before computing any rate, drop days where one city is more than 50% of visits.
+- Facts: auth.users (no mailinator): 3 new accounts in the last 7 d vs 7 the week before. 1,049 visits in 7 d. Since the Dec 13 deploy, 0 lesson_open, 0 guide_gate_click, 0 invite opens. In-app (IG/FB ad) visits dropped from ~33/day (Dec 7-9) to ~1/day.
+- Root cause: [Likely] the paid IG/FB campaign (cmp 120256201273930558) stopped, and it brought most of the phone traffic and ~1/3 of sign-ups. [Certain] 4 of 6 site fixes sat on staging Dec 9-13 (no deploy), so the funnel didn't change that week. [Likely] remaining traffic is guide readers on desktop who bounce at the mid-article gate (27 shown, 0 clicks since the deploy).
+- Change: the growth runs now check the live funnel first, then work the biggest *current* source. With the ads off, that is guide readers: next HELIOS step is the guide gate's copy/position, measured on `guide_gate_click + guide_gate_keep` per `guide_gate_shown`. NIKE added the signed-in invite ask so the users we have can bring the next ones.
+- Test: by Dec 21, (guide_gate_click + guide_gate_keep) / guide_gate_shown >= 5% (now 0/27), and weekly sign-ups >= 5.
+- Plan updated: no (flag for Prometheus' outreach runs: email is now the only active channel besides search; check PEITHO's sent -> visits on Dec 18).
+
+## 2026-12-15 STORE: Blue Chip store went offline (HTTP 402)
+- Facts: Dec 15 18:17Z, bluechipfinancial.myshopify.com /, /products.json, /collections/all all return 402 "This store is currently unavailable" (verified with curl). Dec 14 18:17Z it served 17 products. 0 orders ever; Basic plan per LAW.md.
+- Root cause: [Likely] Shopify plan/billing lapsed or the store was paused/deactivated from the owner side; the squad has no billing or admin access to this store (connector is on DueBack). [Certain] store division has now failed for 6 straight runs and the store itself is down = same failure repeated, so the endeavor plan is wrong, not the tactics.
+- Change: store division goes to PROBE-ONLY: each run = 1 curl of the storefront + ad balance, 1 runs.log line, no agents dispatched, no assets made, no credits spent, until the store returns 200. All store-tied post scripts are frozen (no traffic sent to a dead store). Rethink of the whole column (offer/channel) parked in MASTERPLAN review until the store is back or the owner closes it for good.
+- Test: by Dec 22 either the store returns 200 (then resume normal loop and upload the 23 gallery images) or it stays 402 (then mark the store division DORMANT in MASTERPLAN.md and stop its two scheduled runs to save credits).
+- Plan updated: yes (LAW.md PROBE-ONLY rule).
+
+## 2026-12-15 STORE (Poseidon): 5 daily runs in a row did nothing (Dec 10-14)
+- Facts: runs #2-#6 each found the Shopify connector on the DueBack store (p07x-evnsb7-xu), TikTok ad balance $0, 0 pixels. 0 store writes, 0 spend, 0 orders since Dec 9. The 23 gallery images built Dec 10 are still not uploaded. Public storefront unchanged at 17 products.
+- Root cause: [Certain] the shared Shopify connector was re-pointed to DueBack and the squad won't switch it (that would revoke DueBack's token). [Certain] the daily loop has no work path that doesn't go through Shopify Admin or paid ads, so every run re-checks the same blockers and stops. [Likely] the real bottleneck is traffic (28 sessions/week before the block), which needs no Shopify write at all.
+- Change: LAW.md gets a BLOCKED MODE: when the connector isn't bluechipfinancial, a run is 1 probe (shop name + ad balance + pixels) plus ONE free-traffic action that needs no Shopify write (example: turn one BRIEFS.md angle into a ready-to-post TikTok script in store/POSTS.md for the socials agent, with a utm link to the product page). No more empty runs.
+- Test: by Dec 21, POSTS.md holds >= 5 ready store-tied post scripts and at least 1 is posted by the social side; storefront sessions in the week after that post > 28 (the Dec 3-9 baseline) once Shopify reads return.
+- Plan updated: yes (LAW.md BLOCKED MODE).
+
+## 2026-12-14 ATHENA: run stalled by worker restarts (2 days running)
+- Facts: Dec 13 run idle 13.6 h (05:15 -> 18:49 ET), Dec 14 idle 11.5 h (05:20 -> 16:43 ET), both right after a worker-process restart mid-turn; ElevenLabs/Metricool connectors also dropped and reconnected 3+ times. Both days the 6 PM-ish slot was missed or nearly missed; 0 of 10 squad videos posted overall (all held by the critic).
+- Root cause: [Certain] after a worker restart the turn does not resume until the next event arrives (here: ~12 h later). [Likely] the run makes many slow serial waits (stills, voice, 15-min builds) inside one turn, so a restart lands mid-run most days.
+- Change: (1) checkpoint every paid step to main as a WIP commit (spec, vo.mp3, words.json, new stills) so any later session resumes without re-paying (done Dec 12-14); (2) renders run as background jobs, so a restart costs one build, not the run; (3) face-aware card placement in code (vstudio `face_aware` + `lib/jake/faces.json`) to remove the most common critic miss and get the first pass closer to 100, so fewer fix rounds (fewer long waits).
+- Test: Dec 15-21, ATHENA's report.md lands before 12:00 ET on >= 5 of 7 days and at least 1 squad video scores 100 by Dec 21.
+- Plan updated: no (same failure twice -> flag for HEPHAESTUS/HERMES: if still stalling by Dec 17, move ATHENA's heavy work to a fresh session per run, like HEPHAESTUS).
+
+## 2026-12-14 ARGUS: under-100 videos posted unheld (3 days running)
+- Facts: Dec 11 holiday-return (88), Dec 12 the-number (92), Dec 14 rk-acc (88) all scored under 100 but were never set to draft. On Dec 12 `updateScheduledPost` stopped twice on an unanswered permission prompt and hung the ARGUS session. On Dec 11 a 3 h worker restart delayed the hold until the post was already live (409). On Dec 13 HERMES confirmed the prompt is still there.
+- Root cause: [Certain] this session's permission mode requires approval for Metricool `updateScheduledPost`, and nobody is present to approve an unattended run. [Likely] ARGUS is the only gate and runs late (3:41 PM) against 6 PM / 8:30 PM slots, so any stall lets posts through.
+- Change: ARGUS now judges and logs only, and doesn't call `updateScheduledPost` while the prompt is there, so the session no longer hangs. The real fix belongs upstream: the directors (APOLLO/ATHENA/KUBRICK) should schedule videos as `draft:true` and only switch a post to live after a 100 score (blocked: needs the allow rule or a creator-side change; the HERMES fix attempt was also blocked).
+- Test: by Dec 21, 0 under-100 videos published without a draft hold. Measure from judge.md versus Metricool published status.
+- Plan updated: no target change. Gate design note only.
+
 ## 2026-12-14 ALL: our own sends broke the rules
 - Facts: Gmail sent folder shows 10 shop emails in 3 s (Dec 9), ~25 club emails 11:44-11:50 PM ET (Dec 11), 4 Georgetown clubs in 2 s (rule: 2 per school), sends outside 9-4. Manual session on "send them out" bypassed the gate.
 - Root cause: [Certain] the gates checked caps per day, not timing or spacing; manual sends skipped the gate. 
@@ -33,3 +85,23 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Change: next run seeds the URLs via WebSearch first (allowed once per site), then fetches the returned link.
 - Test: Dec 22 run fetches 6 of 6.
 - Plan updated: no.
+## 2026-12-15 ZEUS: ranked lists skipped schools 2 days running; 10/10 squad videos held
+**Facts:** Dec 13 V2 brief skipped Illinois (T-12) and Wisconsin (T-15) inside the range it showed; Dec 14 V2 brief skipped Minnesota (T-20), Penn State (T-24) and Purdue (T-24). ATHENA caught both (`2026-12-13/v2/report.md` line 10, `2026-12-14/v2/report.md` line 9). Separately, 10 of 10 squad videos since Dec 10 were held at blind-critic 71-95 (bar 100), 0 views (HERMES, LESSONS.md Dec 14).
+**Root cause:** (1) [Certain] ZEUS builds lists from scattered verified ranks (old briefs, reports, press releases) because the P&Q/U.S. News table can't be fetched from the ZEUS session, so "every school in the range" is never checked. (2) [Likely] Same failure twice = the method is wrong: ranked lists need the whole table, not fragments. (3) [Likely] For the holds: every round meets a fresh critic that finds new visual items (C1/C3/E3) that the specs can't fully pre-empt; ZEUS scripts still carry long lines and many shots, which multiplies those items.
+**Change:** (1) New data file `social/data/usnews-2027-ug-business.json` holds every rank we have verified plus `complete_through` (the last rank where we know every school). ZEUS writes a ranked list **only from this file and only through `complete_through`**, or uses a list that is complete by definition (e.g. today's Ivy list: 2 of 8 Ivies have an undergrad business program). ATHENA's next run that can read the table adds every row it sees and raises `complete_through`. (2) ZEUS scripts get shorter: <=70 words, <=8 shots, 3 jokes on 3 fresh reactions, one demo action per line.
+**Test:** by 2026-12-22: 0 ranked-list corrections by ATHENA in 7 briefs, and >=1 squad video posted (critic 80+).
+**Plan updated:** no (MASTERPLAN target unchanged; method change only).
+
+## 2026-12-15 ATHENA: 6/6 V2 runs held (71-90), fix round made Dec 15 worse (90 -> 82); 3rd worker-restart stall
+**Facts:** V2 critic scores Dec 10-15: 85, 85, 87, 87, 86, 82 (final rounds). 0 posts, 2,610 credits spent on held videos. Dec 15 round 2 scored lower than round 1 because the new critic flagged outfit/room drift and clip reuse across library stills. Runs Dec 13, 14, 15 each stalled 11-14 h on worker restarts.
+**Root cause:** [Likely] The Jake library is not one consistent set (two hoodie colours, three rooms) and is thin per emotion, so every edit forces reuse and drift; a blind critic at bar 100 always finds C3/reuse items, and each fix round swaps one defect for another. [Certain] Card copy can drift from the exact fact when shortened ("have a program" vs "are ranked"). [Likely] Long runs in one home session die on worker restarts.
+**Change:** (1) Card copy must quote the fact field verbatim from the brief (no paraphrase of ranking claims). (2) V2 builds use only stills tagged in one set (same hoodie + room) in `lib/jake/faces.json` (add `set` tag next run; untagged = not used), max 1 reuse per video, CTA shot must match the ending mood. (3) Same failure 6x = rethink: next run proposes to ZEUS a cards-first V2 format (typed graphics carry the video, Jake in <=3 shots from one set) instead of 10-shot Jake stories.
+**Test:** by 2026-12-22: >=1 V2 posted at critic 80+, and no critic C3/reuse defect in 3 of the next 5 V2 runs.
+**Plan updated:** yes, V2 format proposal to ZEUS next run.
+
+## 2026-12-16 PEITHO: 1 of 9 Dec 15 emails spam-rejected by the server, 1 dead domain; 0 replies from 27
+- Facts: uoig@uoregon.edu returned "550 5.7.0 Spam rejected" (Dec 15, 12:34 PM ET). president@fmacalpoly.com: domain not found. 0 replies from 27 gso firsts (Dec 11 linked x9, Dec 14 no-link x9, Dec 15 no-link + resource ask x9).
+- Root cause: [Likely] near-identical bodies across a batch (same middle and closing sentence), which receiving filters score as bulk; [Certain] ARTEMIS verifies an email appears on a page but not that the domain still resolves.
+- Change: (1) ARTEMIS adds a DNS MX check (`node -e "require('dns').promises.resolveMx(domain)"`) before saving a target; no MX = reject. (2) PEITHO varies the middle sentence per email (rotate 3 phrasings) and keeps the opener specific. (3) If a 2nd spam rejection lands within 7 days, pause first emails for 3 days and switch to bumps/replies only.
+- Test: by Dec 23, 0 more spam rejections and 0 dead-domain bounces in the next 27 sends; reply rate > 0 by then or switch the ask to an offer (e.g. a free 15-min technicals session for the club).
+- Plan updated: no target change; method change only.

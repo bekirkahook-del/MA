@@ -30,3 +30,7 @@ Hosted file: none (not uploaded). Post ids: none. Planned slot was 12:00 PM ET (
 
 ## Code improvements today
 vqa picture-band freeze check; sitecap `frame --push` + typing `delay`; JS-stepped scrolls; gfx hook `y`/`sizes`, `under` chip zone; engine `music.skip`.
+
+
+## Backlog post on Bekir's direct request (Dec 15, 7:30 PM ET)
+Bekir: "space these out for every 3 days post one". Final build re-hosted (Higgsfield 11b6ba8a...). Scheduled 2026-12-27 2:00 PM ET, AI labels on. Metricool: TikTok 470395231, IG Reel 470395375, FB Reel 470396393. Verified PENDING.

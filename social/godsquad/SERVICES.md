@@ -22,3 +22,5 @@ Rotation log (never the same service 2 days running):
 - 2026-12-12: Mental math test
 - 2026-12-13: Networking email generator
 - 2026-12-14: LBO calculator
+- 2026-12-15: Finance career quiz
+- 2026-12-16: Excel templates (DCF)

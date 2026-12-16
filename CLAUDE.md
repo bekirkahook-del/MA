@@ -66,7 +66,7 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 - **No more PS2-style videos, ever** ("they are horrible"). The blocky low-poly engine (`social/studio/ps2/`, `social/gen/jake/`) and the "PS2 skit bot" scheduled task (turned off Dec 9) are retired. Character videos only in the Pixar-style 3D look. Full rule at the top of `social/DAILY.md`.
 
 ## God Squad (Bekir, Dec 9, 2026)
-- **"The God Squad"** = 6 scheduled bots that make the 2 daily Pixar-style videos: ZEUS (3:47 AM writers' room), APOLLO (4:37 AM video 1, Jake story, ~12 PM), ATHENA (5:07 AM video 2, RANKED/market, ~6 PM), ARGUS (10:41 AM blind judge, holds anything under 100), HERMES (9:53 PM numbers + lessons), HEPHAESTUS (Sun 1:23 PM code upgrade). Playbook: `social/godsquad/README.md`. Credit rule: daily allowance = (left - 15,000) / days to reset.
+- **"The God Squad"** = 6 scheduled bots that make the 2 daily Pixar-style videos: ZEUS (3:47 AM writers' room), APOLLO (4:37 AM video 1, Jake story, ~12 PM), ATHENA (5:07 AM video 2, RANKED/market, ~6 PM), ARGUS (10:41 AM blind judge, holds anything under 80), HERMES (9:53 PM numbers + lessons), HEPHAESTUS (Sun 1:23 PM code upgrade). Playbook: `social/godsquad/README.md`. Credit rule: daily allowance = (left - 15,000) / days to reset.
 - **Bekir, Dec 9: "u will never talk to me about these agents u will do it all by urself."** Never report God Squad runs, problems or fixes to Bekir. Bots send no notifications and no summaries to him; they log to `social/godsquad/` and fix things themselves (later Claude sessions included).
 
 ## Never email (Bekir, Nov 29, 2026)
@@ -95,3 +95,6 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 ## Graphify code graph (Dec 9, 2026)
 - Both repos (`bekirkahook-del/MA`, `bekirkahook-del/dueback-app`) are indexed in Graphify workspace `m-a-workspace`, plus a joined "Full Mission" graph. Use the Graphify tools first for code structure (where is X, who calls X, what breaks if I change X, which tests cover X) instead of grep or reading big files: `graphify_find`, `query_graph`, `graphify_callers`, `graphify_impact`, `graphify_tests_for`. Use grep only for literal strings/config.
 - `recall` before editing (pass the file paths); `remember` any new durable rule or gotcha. README.md holds the code map (the only doc Graphify indexes on the free plan): keep it updated when files move.
+
+## Critic pass mark is 80 (Bekir, Dec 15, 2026)
+- **"80"**: a God Squad video posts when the blind critic gives 80/100 or more (one fix round; still under 80 = hold, log why). Replaces every older "must give 100" / "under 100 = hold" line. APOLLO trigger updated the same day.

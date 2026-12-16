@@ -163,7 +163,7 @@ def _change_chip(d, img, cx, cy, change, size=54):
 
 
 def card_rank(age, rank, name, color=NAVY_PANEL, change=None, sub=None, source=None, header=None, zone='lower',
-              opaque=False, stack=None, stack_n=None, **_):
+              opaque=False, stack=None, stack_n=None, y_shift=0, **_):
     """Rank card. zone='center': full broadcast card. zone='lower': compact lower third (keeps the face clear)."""
     img = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(img)
@@ -187,10 +187,10 @@ def card_rank(age, rank, name, color=NAVY_PANEL, change=None, sub=None, source=N
         k = int(stack)
         if stack_n:   # top-down in spoken order: row 0 on top, the last row sits on the bottom band
             k = int(stack_n) - 1 - k
-        return _rank_row(age, rank, name, rgb(color), k, sub=sub, source=source, opaque=opaque)
+        return _rank_row(age, rank, name, rgb(color), k, sub=sub, source=source, opaque=opaque, y_shift=y_shift)
     # lower third: [ RANK | name / change ]  slides up from below
     # x1 940 (was 1020): keeps the card out of TikTok/Reels' right-side button column (critic, Dec 11)
-    x0, y0, x1, y1 = 60, 1040, 940, 1430
+    x0, y0, x1, y1 = 60, 1040 + int(y_shift), 940, 1430 + int(y_shift)   # y_shift: engine face_aware (below the chin)
     slide = (1 - min(1, age / 0.16)) ** 3 * 260
     lay = Image.new('RGBA', (W, H))
     panel(lay, (x0, y0, x1, y1), 44, col + (255 if opaque else 245,), outline=WHITE, width=7)
@@ -216,12 +216,12 @@ def card_rank(age, rank, name, color=NAVY_PANEL, change=None, sub=None, source=N
     return fade(img, min(1, age / 0.08))
 
 
-def _rank_row(age, rank, name, col, k, sub=None, source=None, opaque=True):
+def _rank_row(age, rank, name, col, k, sub=None, source=None, opaque=True, y_shift=0):
     """Stacked compact rank row (ATHENA, Dec 12): `stack: 0, 1, 2` on lower rank cards piles rows upward from the
     bottom band so tied schools end on screen together (row 0 lowest). 200 px tall, clear of the right button column."""
     img = Image.new('RGBA', (W, H))
     x0, x1 = 60, 940
-    y1 = 1430 - 254 * k
+    y1 = 1430 + int(y_shift) - 254 * k
     y0 = y1 - 240   # 240 px rows, rank >= 140 px tall (critic Dec 12: 120 px read small)
     slide = (1 - min(1, age / 0.16)) ** 3 * 200
     lay = Image.new('RGBA', (W, H))

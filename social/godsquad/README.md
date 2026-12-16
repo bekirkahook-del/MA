@@ -1,5 +1,6 @@
 # THE GOD SQUAD: M&A Prep's video production team (Bekir, Dec 9, 2026)
 
+> **Dec 16, 2026:** conference RANKED videos (one conference/list per video) belong to the every-3-days job in social/rankings/SERIES.md. ZEUS/ATHENA: read SERIES.md first and never make a topic listed there as Done or In progress; when you do post a ranking video, add it to SERIES.md Done with post ids so the two never duplicate (Dec 15-16 both built the Ivy League).
 > **Bekir, Dec 14, 2026 (beats everything below):** every video opens on Jake's face (frame 1, big and clear; vstudio first-shot `zoom: [1.8, 1.0, <face_y>, 1.3]`), and every video asks viewers to comment: end card `Comment "PREP" for the course` + mnaprep.com, caption line "Comment PREP for the IB interview course details (free to start).", IG/FB firstCommentText answers it with the utm link. No emoji on video cards.
 
 Bekir: "we go all in on pixar style and make the best production team of bots that has ever been assembled call them the god squad."
@@ -28,7 +29,7 @@ Six scheduled bots. They make the 2 daily videos (12 PM + 6 PM ET) in the **Pixa
 | **ZEUS** (showrunner) | daily 3:47 AM | Numbers + trends -> picks the 2 stories, 10 hooks + 10 jokes each, scripts, sourced facts, shot lists, budget | `<date>/brief.md`, `<date>/v1/spec.json`, `<date>/v2/spec.json` |
 | **APOLLO** (director, video 1) | daily 4:37 AM | Jake Pixar story: voice, stills, talking shots, vstudio build, QA, blind critic, schedules ~12 PM | `<date>/v1/report.md` |
 | **ATHENA** (director, video 2) | daily 5:07 AM | RANKED / big market story: same pipeline, graphics-heavy, schedules ~6 PM | `<date>/v2/report.md` |
-| **ARGUS** (judge) | daily 10:41 AM | Blind second review of both queued videos from Metricool. Under 100 = hold (draft) | `<date>/judge.md` |
+| **ARGUS** (judge) | daily 10:41 AM | Blind second review of both queued videos from Metricool. Under 80 = hold (draft) | `<date>/judge.md` |
 | **HERMES** (analyst) | daily 9:53 PM | 24-72 h numbers per God Squad post, credits left, lessons for ZEUS | `SCOREBOARD.md`, `LESSONS.md` |
 | **HEPHAESTUS** (engineer) | Sun 1:23 PM | One real code upgrade to vstudio per week from the week's QA misses | `social/studio/EVOLUTION.md` row |
 
@@ -58,7 +59,7 @@ If a bot finds its input missing (ZEUS failed), it does the missing step itself 
 - Animated clip (minimax-h3 768p 6 s from a still, 2,181): only on budget-surplus days (Budget section). Never text-to-video, never 2K/4K video, never Seedance.
 - Build: `python3 social/studio/vstudio build <spec.json>`. QA must pass: vstudio's 11 checks, `social/studio/qa.py`, -14 LUFS, true peak <= -1, Whisper match >= 0.95, motion every 1.5 s, `social/studio/talk/sync_score.py` LSE-C >= 6.0 on talking shots, `social/studio/talk/motion_score.py` (speed <= 3, frozen <= 6%).
 - Frames: every 0.5 s for the first 3 s, then 1 every 2 s. Look at them.
-- **Blind critic:** a subagent that sees only the mp4 frames + `social/RUBRIC.md` + DAILY.md bar (not your notes) scores out of 100. Under 100: fix and re-render once, critic again. Still under 100: do not post; write why.
+- **Blind critic:** a subagent that sees only the mp4 frames + `social/RUBRIC.md` + DAILY.md bar (not your notes) scores out of 100. Under 80: fix and re-render once, critic again. Still under 80: do not post; write why.
 - After the video: one code improvement in the owning module per VIDEO-PLAYBOOK "Evolve the code" + an EVOLUTION.md row.
 - Never commit `narrator_ref.wav`, secrets or personal data (repo is public). Final mp4s are hosted, not committed.
 
@@ -70,6 +71,8 @@ If a bot finds its input missing (ZEUS failed), it does the missing step itself 
 - Verify with getScheduledPosts after creating: no ERROR, media present, right times.
 
 ## Budget (ElevenLabs credits; every paid bot checks `account_get_usage` first)
+- **BACKLOG DAYS (ATHENA, Dec 16, 2026, from the credit saver + DAILY.md 2-videos rule):** on a day that already has a backlog video scheduled in a slot, the director for that slot makes no new video (0 credits); the brief rolls to the first free day. ZEUS writes no brief for a slot that is backlog-filled. V2 backlog fills Dec 16-20; V1 backlog fills Dec 16-20 at 2:30 PM.
+- **CREDIT SAVER (Bekir, Dec 15, 2026: "Conserve credits however u can"). Overrides the shares below.** Spend target = at most 50% of today's allowance per video. Library stills first, always: a new still only when no library still fits a beat, max 1 per video (V2: 0 by default; typed cards carry it). No HeyGen, no money shots. One voice take; trim the script before generating, never regenerate the voice for timing (use tighten/tail). Fix rounds use free edits only (spec, cards, shot swaps, re-render). A video that can't reach 80 without new paid assets is held, not re-bought. Log the saving in credits-ledger.md.
 - `left = character_limit - character_count`. Floor 15,000 is never crossed. `days = days until the reset date (next_character_count_reset_unix)`.
 - **Daily allowance = (left - 15,000) / days.** Video 1 gets 70%, video 2 gets 30%. Dec 9 start: 97,559 left, reset Dec 30 -> ~4,100/day (V1 ~2,900, V2 ~1,200).
 - Money shot (2,181) only if after it `left - 15,000 >= days x allowance`. HeyGen hook (~1,515 for 4 s) counts inside V1's share.
@@ -78,7 +81,7 @@ If a bot finds its input missing (ZEUS failed), it does the missing step itself 
 
 ## Judge (ARGUS)
 - Pull today's scheduled God Squad posts (caption has `utm_campaign=gs-`), download each mp4, sample frames (0.5 s for 3 s, then every 2 s), check audio loudness, read the caption.
-- Score blind against `social/RUBRIC.md` + DAILY.md 5x bar + playbook rules. 100 = leave it. Under 100 = set `draft: true` on all 3 networks (updateScheduledPost with the full content) and write the fix list in `<date>/judge.md`. Facts: spot-check every number in the video against the sources in brief.md.
+- Score blind against `social/RUBRIC.md` + DAILY.md 5x bar + playbook rules. 80+ = leave it. Under 80 = set `draft: true` on all 3 networks (updateScheduledPost with the full content) and write the fix list in `<date>/judge.md`. Facts: spot-check every number in the video against the sources in brief.md.
 - Also flags: any PS2-style video still queued (hold it), any post on YouTube/Pinterest (hold it).
 
 ## Analyst (HERMES)
@@ -109,3 +112,6 @@ POSEIDON, PLUTUS, ARES, METIS, HESTIA, IRIS sell the Blue Chip Financial store (
 
 ## Growth division (Dec 9)
 PROMETHEUS, HELIOS, NIKE, DEMETER, ARTEMIS, PEITHO get users for mnaprep.com for free: fix the sign-up leak, build loops (invites, clubs, share cards), search + AI citation, and cold outreach to multiplier inboxes (clubs, career centers, professors, teachers). Law, caps, log, wiring: `social/godsquad/growth/`. Exception to the Never list above: **PEITHO may send email**, only under `growth/LAW.md` (Mon-Fri 9-4 ET, 9/day, 1 per org, 2 orgs per school, `growth.mjs gate` PASS).
+
+## Backlog drip (Bekir, Dec 15, 2026)
+"space these out for every 3 days post one": the held v1 videos from Dec 10-14 are scheduled every 3 days at 2:00 PM ET (Dec 18, 21, 24, 27, 30) on TikTok, IG Reel, FB Reel. Don't reschedule or duplicate them. ARGUS must not pull them (posted on Bekir's direct override). Future held videos: add to the drip, every 3 days, at 2:00 PM ET.

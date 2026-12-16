@@ -1,4 +1,4 @@
-# ATHENA v2 report, Dec 12, 2026: HELD (not posted)
+# ATHENA v2 report, Dec 12, 2026: POSTED as backlog Dec 16-20 at 9:20/9:30 PM ET (bar now 80; ids in runs.log)
 
 **Video:** "Jake got told 3 SEC schools are tied at 24" (`gs-sec-tie`), 35.4 s, 1080x1920. Planned slot 9:20 PM (KUBRICK owns 6 PM).
 **Status:** not scheduled. Blind critic 81 -> fix round -> 87. Rule: under 100 after one fix round = do not post.

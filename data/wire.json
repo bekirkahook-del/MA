@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T16:55:00Z",
+ "updated": "2026-12-16T16:54:00Z",
  "TICKER_DATE": "Nov 20",
  "TICKER": [
   [
@@ -109,28 +109,10 @@
   ]
  ],
  "RECAP": {
-  "d": "Dec 11",
-  "t": "Dec 11 close (The Company Chronicle, Vista P Global): Dow 48,993.88, down 154.71 points (0.31%); S&P 500 7,066.17, up 0.28%; Nasdaq Composite 23,587.96, up 1.09%. Chips rebounded (semiconductor index up about 4.2%, Micron +6.6%, Broadcom +8.7%) while WTI crude fell about 6% to near $77, dragging Exxon and Chevron. For the week the Dow lost 3.5%, S&P 500 3.2% and Nasdaq 2.5%."
+  "d": "Dec 14",
+  "t": "Dec 14 close (AP): Dow 48,499.55, down 494.33 points (1.0%); S&P 500 6,984.58, down 1.2%; Nasdaq Composite 23,308.75, down 1.2%; Russell 2000 2,620.58, down 1.0%. Doubts over AI data-center financing and talk of more Fed hikes drove tech and banks lower; only utilities and consumer discretionary rose. The VIX rose 5.9% to 24.61 and the 10-year yield eased 2 bp to 4.86% (etf.net)."
  },
  "CAL": [
-  [
-   "Mon Dec 14",
-   "Oracle earnings",
-   "Oracle reports after the close; investors watch cloud revenue growth and data-center financing.",
-   [
-    "Investors seek balm in tech earnings (Dec 11)",
-    "https://wabx.net/2026/12/11/investors-seek-balm-in-tech-earnings-after-rocky-week/"
-   ]
-  ],
-  [
-   "Tue Dec 15",
-   "PPI + Empire State survey",
-   "Producer price index, core PPI and the Empire State manufacturing survey.",
-   [
-    "The week ahead (Finviz, Dec 10)",
-    "https://finviz.com/news/432447/the-week-ahead-inflation-data-final-triple-witching-of-2026"
-   ]
-  ],
   [
    "Wed Dec 16",
    "Retail sales",
@@ -142,55 +124,24 @@
   ],
   [
    "Thu Dec 17",
-   "Micron earnings + Lutnick testimony",
-   "Micron reports; Commerce Secretary Howard Lutnick testifies to the Senate Banking Committee on export controls.",
+   "Micron + Nike earnings; ECB, BoE decisions",
+   "Micron and Nike report after the close; ECB, Bank of England, Norges Bank and Banxico announce rate decisions; US jobless claims.",
    [
-    "Investors seek balm in tech earnings (Dec 11)",
-    "https://wabx.net/2026/12/11/investors-seek-balm-in-tech-earnings-after-rocky-week/"
+    "Newsquawk weekly economic releases, Dec 14-18",
+    "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-13---18th-december-2026"
+   ]
+  ],
+  [
+   "Fri Dec 18",
+   "BoJ decision + quad witching",
+   "Bank of Japan policy announcement; quarterly options and futures expiry.",
+   [
+    "Newsquawk weekly economic releases, Dec 14-18",
+    "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-13---18th-december-2026"
    ]
   ]
  ],
  "EARN": [
-  [
-   "2026-12-14",
-   "ORCL",
-   "Oracle",
-   "AMC",
-   "$1.93",
-   ""
-  ],
-  [
-   "2026-12-15",
-   "GIS",
-   "General Mills",
-   "",
-   "$0.95",
-   ""
-  ],
-  [
-   "2026-12-15",
-   "HEI",
-   "Heico",
-   "AMC",
-   "$1.66",
-   ""
-  ],
-  [
-   "2026-12-15",
-   "NDSN",
-   "Nordson",
-   "AMC",
-   "$3.53",
-   ""
-  ],
-  [
-   "2026-12-16",
-   "NKE",
-   "Nike",
-   "AMC",
-   "$0.38",
-   ""
-  ],
   [
    "2026-12-16",
    "FDX",
@@ -213,6 +164,14 @@
    "Jabil",
    "BMO",
    "$4.09",
+   ""
+  ],
+  [
+   "2026-12-17",
+   "NKE",
+   "Nike",
+   "AMC",
+   "$0.38",
    ""
   ],
   [
@@ -267,7 +226,7 @@
    "2026-12-18",
    "CCL",
    "Carnival",
-   "AMC",
+   "BMO",
    "$0.22",
    ""
   ],
@@ -306,8 +265,44 @@
    "https://www.atlas-stocks.com/calendar/earnings/next-week"
   ]
  ],
- "NEWS_DATE": "Dec 13, 2026",
+ "NEWS_DATE": "Dec 16, 2026",
  "NEWS": [
+  {
+   "k": "Markets",
+   "d": "Dec 14",
+   "h": "Stocks slide 1% as AI financing doubts and Fed hike talk hit tech and banks; Oracle jumps after hours",
+   "w": "The S&P 500 fell 1.2% to 6,984.58, the Dow lost 494.33 points to 48,499.55 and the Nasdaq dropped 1.2% to 23,308.75. Communications (-1.9%) and technology (-1.8%) led declines; only utilities (+0.8%) and consumer discretionary (+0.1%) rose. Regional banks (KRE) fell for an 11th straight session. St. Louis Fed's Musalem said he sees a few more hikes. After the close Oracle reported fiscal Q2 revenue up 38% to $22.1B vs $21.32B expected, with cloud infrastructure up 146%, but free cash flow of -$24.4B and backlog down to $638B from $664B; the stock was about 4% higher after hours.",
+   "m": "The market is pricing two things at once: AI spending that must be financed, and a Fed that is still hiking (target 4.00%-4.25% since Dec 9).",
+   "a": "Interview point: explain why negative free cash flow from data-center capex makes an AI company sensitive to higher rates and credit spreads.",
+   "s": [
+    [
+     "Stock Market Today Dec 14 (etf.net)",
+     "https://etf.net/news/stocks-fall-on-ai-bank-worries-2026-12-14"
+    ],
+    [
+     "How major US stock indexes fared Monday 12/14/2026 (AP via KRMG)",
+     "https://krmg.com/2026/12/14/how-major-us-stock-indexes-fared-monday-12-14-2026/"
+    ]
+   ]
+  },
+  {
+   "k": "Markets",
+   "d": "Dec 14",
+   "h": "Week ahead: Oracle tonight, PPI Tuesday, retail sales Wednesday, ECB and BoE decisions Thursday",
+   "w": "Oracle reports after the close Dec 14. Tuesday brings US PPI for November; Wednesday brings US retail sales, flash PMIs and the Riksbank decision. Thursday has Micron and Nike earnings plus ECB, Bank of England, Norges Bank and Banxico decisions; Friday has the Bank of Japan decision and quad witching.",
+   "m": "Oracle is the first big test of whether tech earnings can steady a market that lost 3.2% in the S&P 500 last week.",
+   "a": "Interview point: explain how a rate hike abroad or at home changes a DCF discount rate and why that hits long-duration tech first.",
+   "s": [
+    [
+     "Newsquawk weekly economic releases, Dec 14-18",
+     "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-13---18th-december-2026"
+    ],
+    [
+     "Newsquawk weekly US earnings estimates, Dec 14-18",
+     "https://www.newsquawk.com/headlines/newsquawk-weekly-us-earnings-estimates-14-18th-december-2026-earnings-highlights-for-the-week-include-orcl-mu-nke"
+    ]
+   ]
+  },
   {
    "k": "Markets",
    "d": "Dec 11",
@@ -479,15 +474,26 @@
  ],
  "NEWS_QUIZ": [
   [
-   "The Dow fell 154.71 points to 48,993.88 on Dec 11 while the Nasdaq rose 1.09%. Which index is price-weighted?",
+   "The S&P 500 fell 1.2% to 6,984.58 on Dec 14 as AI financing worries returned. Why do higher rates hit long-duration tech first?",
    [
-    "Dow Jones Industrial Average",
-    "Nasdaq Composite",
-    "S&P 500",
-    "All three"
+    "Their cash flows are far in the future, so a higher discount rate cuts present value more",
+    "They pay larger dividends",
+    "They hold more debt maturing soon",
+    "They are not in the S&P 500"
    ],
    0,
-   "The Dow is price-weighted, so high-priced stocks move it most; the S&P 500 and Nasdaq are market-cap weighted."
+   "Growth firms earn most cash flow later, so a higher discount rate shrinks their DCF value the most."
+  ],
+  [
+   "Oracle reported free cash flow of -$24.4B while revenue rose 38%. What does that mean?",
+   [
+    "It spent far more on capex than it generated from operations",
+    "It paid a big dividend",
+    "It lost customers",
+    "Revenue was restated"
+   ],
+   0,
+   "Free cash flow is operating cash flow minus capex; heavy data-center build-outs can push it deeply negative."
   ],
   [
    "Samsung is paying $14.5B for Modexus at 21.83x EBITDA. What does that multiple compare?",
@@ -499,17 +505,6 @@
    ],
    0,
    "EV/EBITDA is the standard multiple for valuing a whole business in M&A."
-  ],
-  [
-   "Verizon cited about 9.5x Fidium's 2027 EBITDA after synergies. What are synergies?",
-   [
-    "Cost savings and extra revenue from combining",
-    "The purchase price",
-    "A breakup fee",
-    "Interest on debt"
-   ],
-   0,
-   "Synergies are the savings and added revenue a buyer expects from combining the businesses."
   ]
  ],
  "DEALS_DATE": "Dec 12, 2026",

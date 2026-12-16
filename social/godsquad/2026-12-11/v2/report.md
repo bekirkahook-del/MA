@@ -1,4 +1,4 @@
-# ATHENA v2 report, Dec 11, 2026: HELD (not posted)
+# ATHENA v2 report, Dec 11, 2026: POSTED as backlog Dec 16-20 at 9:20/9:30 PM ET (bar now 80; ids in runs.log)
 
 **Video:** "Jake said his school dropped 20 spots. Then he checked" (`gs-biggest-movers`), 27.7 s, 1080x1920.
 **Status:** not scheduled. Blind critic 85 -> fix round -> 85. Rule: under 100 after one fix round = do not post.

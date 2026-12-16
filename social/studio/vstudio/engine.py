@@ -90,7 +90,8 @@ def chunk_captions(words, cfg, total):
         cur.append(w)
         text = ' '.join(x[0] for x in cur)
         is_abbr = w[0].endswith('.') and (_norm(w[0]) in abbrev or w[0].count('.') > 1)
-        end_punct = (w[0][-1] in '.?!,:' and not is_abbr) or w[0].endswith('...')
+        bare = w[0].rstrip('"\'”’)]')   # 'Madam."' ends a sentence too (Dec 13 critic C4: orphan "To")
+        end_punct = (bool(bare) and bare[-1] in '.?!,:' and not is_abbr) or bare.endswith('...')
         nxt = ws[k + 1] if k + 1 < len(ws) else None
         gap = (nxt[1] - w[2]) if nxt else 9
         full = len(cur) >= 4 or len(text) > maxc or (len(cur) >= 3 and len(text) >= 14)
@@ -298,6 +299,12 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
     FPS = spec.get('fps', 30)
     vo, words, vo_dur = voice.prepare(spec['voice'], cache)
     total = vo_dur + spec.get('tail', 0.5)
+    # length gate before any render (ATHENA, Dec 15): pause tightening took a 27 s voice to 22.5 s and qa.py E2
+    # (25-60 s) failed only after a 10-min build. Fail here in seconds instead; loosen voice.tighten or add tail.
+    lo, hi = spec.get('length', [25, 60])
+    if not (lo <= total <= hi):
+        raise ValueError(f'length gate: timeline is {total:.1f}s, outside {lo}-{hi}s (qa.py E2). '
+                         f'Loosen voice.tighten (max_gap/keep), add tail, or set "length" for a deliberate format.')
     clock = Clock(words, total)
     T['voice'] = round(time.time() - t0, 1)
 
@@ -339,13 +346,29 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
     global CAP_PREF
     CAP_PREF = spec.get('captions', {}).get('zone', 'lower')
     _OV.clear()
+    lint(spec, words)
     cards = []
     for c in spec.get('cards', []):
         c = dict(c)
-        s_, e_ = clock(c.pop('from')), clock(c.pop('to'))
+        f_, t_ = c.pop('from'), c.pop('to')
+        s_, e_ = clock(f_), clock(t_)
+        if e_ <= s_:   # Dec 14: 'w:The' hit the first "the" (0.4 s); a card ending before it starts is always a wrong anchor
+            raise ValueError(f'card {c.get("lines")!r}: to {t_!r}={e_:.2f}s is not after from {f_!r}={s_:.2f}s '
+                             f'(an anchor word occurs earlier too: add #n)')
         kind = c.pop('kind')
         c.setdefault('zone', gfx.ZONE_DEFAULT[kind])
+        if c.pop('face_aware', False) and kind == 'rank' and c['zone'] == 'lower':
+            c['y_shift'] = face_shift(shots, starts, s_)
         cards.append((s_, e_, kind, c))
+    # stacked rows that end together are one stack: give every row the same (largest) face shift, or they overlap
+    groups = {}
+    for s_, e_, kind, c in cards:
+        if kind == 'rank' and c.get('stack') is not None and 'y_shift' in c:
+            groups.setdefault(round(e_, 3), []).append(c)
+    for g in groups.values():
+        m = max(c['y_shift'] for c in g)
+        for c in g:
+            c['y_shift'] = m
     if plan_only:
         for s, e, txt, hl in caps:
             log(f'  cap {s:6.2f}-{e:6.2f}  {txt}  [{hl}]')
@@ -457,6 +480,22 @@ def composite(plan, caps, cards, spec, out, total):
 
 
 _OV = {}
+FACES = {}
+
+
+def face_shift(shots, starts, t, card_top=1040, margin=140, cap=300):
+    """face_aware cards (ATHENA, Dec 14): push a lower-third rank card below the chin of the still on screen when the
+    card lands. Chin lines live in lib/jake/faces.json ({file: chin_y_fraction}); unknown stills -> no shift.
+    The most common critic miss across 9 held videos was 'card covers Jake's chin/mouth' (C1)."""
+    if not FACES:
+        fp = os.path.join(STUDIO, '..', 'vid', 'lib', 'jake', 'faces.json')
+        FACES.update(json.load(open(fp)) if os.path.exists(fp) else {'_': 0})
+    k = max(i for i, s0 in enumerate(starts) if s0 <= t + 1e-6)
+    img = os.path.basename(shots[k].get('img') or '')
+    chin = FACES.get(img)
+    if not chin:
+        return 0
+    return int(max(0, min(cap, chin * H + margin - card_top)))
 CAP_PREF = 'lower'   # spec captions.zone: 'top' keeps captions in one place when lower-third cards come and go
 
 
@@ -468,8 +507,9 @@ def overlay_at(sec, caps, cards):
             age = sec - s
             state = int(age / 0.4) % 3 if kind == 'suspense' else (round(age * 30) if age < 0.25 else 'static')
             active.append(('card', k, state, age))
-            busy.add(params['zone'])
-            if params['zone'] in ('low', 'under'):   # a 'low' card fills the lower caption band too
+            if not params.get('caps_free'):   # APOLLO Dec 16: a chip that ends above the caption band (y 1250) leaves captions in place
+                busy.add(params['zone'])
+            if params['zone'] in ('low', 'under') and not params.get('caps_free'):   # a 'low' card fills the lower caption band too
                 busy.add('lower')
             hide |= bool(params.get('hide_captions')) or kind == 'cta'
     zone = None
@@ -498,6 +538,41 @@ def overlay_at(sec, caps, cards):
     return layer
 
 
+def lint(spec, words):
+    """Pre-render checks for misses the blind critic kept finding (APOLLO reevaluation, Dec 15).
+    1. A hook card must say what the voice says (Dec 14 D1/F1: card "Where do" vs voice "Where did the").
+    2. No still from the _banned list in lib/jake/faces.json (stills with known artifacts)."""
+    nrm = lambda t: re.sub(r"[^a-z0-9 ]", "", t.lower().replace("-", " ")).split()
+    said = nrm(' '.join(w[0] for w in words))
+    for c in spec.get('cards', []):
+        if c.get('kind') == 'hook' and not c.get('lint_ok'):
+            txt = nrm(' '.join(x if isinstance(x, str) else x[0] for x in c.get('lines', [])))
+            if txt and ' '.join(txt) not in ' '.join(said):
+                raise ValueError(f'lint: hook card {c.get("lines")!r} is not said in the voice; match the words '
+                                 f'or set "lint_ok": true for a deliberate paraphrase')
+    # 3. Safe zone (Dec 15 critic C2): TikTok/Reels draw the username + caption over the bottom ~450 px.
+    #    Render each text/hook card once; nothing opaque may reach below y=1430 (the CTA card is exempt: own layout).
+    for c in spec.get('cards', []):
+        kind = c.get('kind')
+        if kind not in ('hook', 'text') or c.get('lint_ok'):
+            continue
+        params = {k: v for k, v in c.items() if k not in ('kind', 'from', 'to', 'hide_captions', 'face_aware', 'lint_ok')}
+        params.setdefault('zone', gfx.ZONE_DEFAULT[kind])
+        bb = gfx.CARDS[kind](1.0, **params).getchannel('A').point(lambda a: 255 if a > 40 else 0).getbbox()
+        if bb and params.get('caps_free') and bb[3] > 1240:   # caps_free chips must clear the caption band (y 1250)
+            raise ValueError(f'lint: caps_free {kind} card {c.get("lines")!r} reaches y={bb[3]} (> 1240, captions start at 1250)')
+        if bb and bb[3] > 1430:
+            raise ValueError(f'lint: {kind} card {c.get("lines")!r} reaches y={bb[3]} (> 1430, the app UI band)')
+    try:
+        banned = json.load(open(os.path.join(STUDIO, '..', 'vid', 'lib', 'jake', 'faces.json'))).get('_banned', {})
+    except (OSError, ValueError):
+        banned = {}
+    for sh in spec.get('shots', []):
+        b = os.path.basename(sh.get('img', '') or '')
+        if b in banned:
+            raise ValueError(f'lint: still {b} is banned: {banned[b]}')
+
+
 def mix_audio(spec, vo, D, cut_times, clock, out):
     sfx = []
     if spec.get('whoosh'):
@@ -514,7 +589,12 @@ def mix_audio(spec, vo, D, cut_times, clock, out):
         filt += [f"[1:a]atrim=0:{D:.3f},volume={m.get('gain', 0.3)},afade=t=in:d=0.3,"
                  f"afade=t=out:st={max(0, D - 0.6):.3f}:d=0.6[mus]",
                  # duck ratio per spec (APOLLO, Dec 11 critic: ratio 6 left the gaps at about -49 dB, no audible bed)
-                 f"[mus][sc]sidechaincompress=threshold=0.03:ratio={m.get('duck_ratio', 6)}:attack=15:release=350[duck]"]
+                 f"[mus]asplit=2[mus1][mus2]",
+                 f"[mus1][sc]sidechaincompress=threshold=0.03:ratio={m.get('duck_ratio', 6)}:attack=15:release=350[duck0]",
+                 # floor: an unducked copy ~14 dB under the bed, so gaps between lines never fall silent
+                 # (Dec 13 critic: -41 to -51 dB holes; the duck never released in sub-second gaps)
+                 f"[mus2]volume={m.get('floor', 0.2)}[flo]",
+                 "[duck0][flo]amix=inputs=2:normalize=0[duck]"]
         labels.append('[duck]')
         n = 2
     else:

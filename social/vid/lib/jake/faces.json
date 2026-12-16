@@ -1,0 +1,28 @@
+{
+ "_note": "chin line of Jake's face as a fraction of image height (vstudio face_aware cards sit below it). Add a row for every new still.",
+ "smug-typing-again.jpg": 0.5,
+ "smug-typing-again-blur.jpg": 0.47,
+ "cheer-dorm-fistpump.jpg": 0.52,
+ "send-proud-dorm-lit.jpg": 0.52,
+ "send-proud-dorm.jpg": 0.52,
+ "closing-laptop-friday.jpg": 0.42,
+ "eye-twitch-fake-smile.jpg": 0.62,
+ "dozing-phone-glow.jpg": 0.55,
+ "facepalm-dorm-night-lit.jpg": 0.52,
+ "ghosted-stare-dorm.jpg": 0.5,
+ "jaw-drop-phone-dorm.jpg": 0.57,
+ "foamfinger-slump-dorm.jpg": 0.47,
+ "library-phone-shock-v2.jpg": 0.45,
+ "cringe-laptop-email-lit.jpg": 0.45,
+ "panic-closeup-phone.jpg": 0.62,
+ "buffering-stare-4am.jpg": 0.8,
+ "floor-deadpan-topdown.jpg": 0.42,
+ "empty-inbox-slump-lit.jpg": 0.55,
+ "_banned": {
+  "send-proud-dorm-lit.jpg": "Dec 13 partial blur patch leaves a hard-edged rectangle (Dec 14 critic C3)"
+ },
+ "mom-call-sheepish.jpg": 0.5,
+ "lbo-vibes-shrug.jpg": 0.5,
+ "frozen-finger-raised.jpg": 0.55,
+ "professor-bold-dorm.jpg": 0.38
+}

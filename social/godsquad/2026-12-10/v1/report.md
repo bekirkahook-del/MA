@@ -42,3 +42,7 @@ Rows are in EVOLUTION.md.
 
 ## Next
 The video is fixable for a later slot. Tomorrow's APOLLO must rotate to a different service (rule: never the same service 2 days running). Reuse these stills and fixes.
+
+
+## Backlog post on Bekir's direct request (Dec 15, 7:30 PM ET)
+Bekir: "space these out for every 3 days post one". Final build re-hosted (Higgsfield 8ef21a96...). Scheduled 2026-12-30 2:00 PM ET, AI labels on. Metricool: TikTok 470396443, IG Reel 470396488, FB Reel 470396518. Verified PENDING.

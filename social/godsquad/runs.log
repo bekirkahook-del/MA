@@ -48,3 +48,44 @@
 2026-12-14 00:05 ET STORE manual (sales push): shop bridge staged 16b93e8b (/shop/, /links/ Shop block, 6 guide boxes); ships in 4 AM batch
 2026-12-14 01:17 ET site#6: deploy resumed Dec 13 (all fixes live, recheck Dec 16-20); fixed dropped sp_card events + deal guard e43b124a; DEMETER Michigan Ross outcomes dc92e2fd; 3 accts/7d
 2026-12-14 03:5x ET ZEUS ok: v1 'Jake got asked where LBO returns come from and said vibes' (LBO calculator ad + 3-driver lesson, radar 86, hook 5/5, 11 AM); v2 'Jake said Ohio State beats Michigan and got roasted' (Big Ten U.S. News 2027, radar 72, hook 5/5, 5:20 PM because rk-acc holds 8:30 PM); open-on-Jake + Comment PREP rules in; allowance 4,279
+2026-12-14 04:09 ET STORE deploy ok: shop bridge live (1dfc5268, 15 credits); fixed growth.mjs staging conflict 4d75eaa4
+2026-12-14 05:05 ET APOLLO held: v1 'Jake got asked where LBO returns come from and said vibes' critic 82 -> 95 (only C3: blur patch on send-proud-dorm-lit); no post ids; 805 cr; +music floor, quote-aware caption chunks, card anchor guard
+2026-12-14 08:41ET ARGUS: rk-acc 88 (no in-video AI label, 5s static tail) -> hold NOT applied (Metricool update needs permission); APOLLO self-held 95; ATHENA v2 not queued yet
+2026-12-14 12:39 ET growth outreach #5: 9 sent (no-link v1), 0 replies to Dec 11 batch, 18 targets left
+2026-12-14 18:17Z POSEIDON ok run#6: blocked (Shopify on DueBack), $0 ad balance, 0 pixels, 17 products public
+2026-12-14 15:41ET ARGUS: no new videos (rk-acc 88 still unheld, posts 8:30 PM); ATHENA v2 missing; reevaluation logged
+2026-12-14 17:4x ET ATHENA fail(held): 'Jake said Ohio State beats Michigan and got roasted' built + QA pass (ZEUS list fixed: cut at #15, Minnesota/Penn State/Purdue were skipped), critic 82 -> 86 (<100, not posted); worker restart stalled 11.5 h; 646 credits; 2 new lib stills; vstudio face_aware cards; post ids none
+2026-12-15 01:13Z PLUTUS ok check: nothing live ($0 ad balance, 0 pixels as of 18:17Z Dec 14); reevaluation logged for 5 blocked store runs (BLOCKED MODE added to LAW.md)
+2026-12-14 21:5x ET HERMES ok: 0 gs- posts (V1 95, V2 86 held; 10/10 held); best TikTok resume-walkthrough 353 / alumni-chats 329; ElevenLabs left 81,318; radar: installed yt-dlp, scan still empty (YouTube blocked); health: ARGUS holds still blocked by Metricool permission prompt (rk-acc 88 published), ATHENA lost 11.5 h to worker restart again
+2026-12-15 01:17 ET site#7: 3 accts/7d (prev 7), 0.29% visit->acct; NIKE signed-in invite nudge staging d3bb62a6; reevaluation filed; IG ad traffic ~0
+2026-12-15 03:5x ET ZEUS ok: v1 'Jake got asked which finance job he wants and said finance' (career quiz ad, radar 86, hook 5/5, 11 AM); v2 'Jake said Harvard beats Wharton and got roasted' (Ivy League, 2 of 8 ranked, radar 72, hook 5/5, 9:20 PM); reevaluation filed (lists skipped schools 2x) -> social/data/usnews-2027-ug-business.json; allowance 4,295
+2026-12-15 05:03 ET APOLLO held: v1 'Jake got asked which finance job he wants and said finance' pre-critic 95 -> official 95 -> 92 (hook text too small after safe-zone fix; caption punctuation); no post ids; 941 cr; +vstudio lint (hook text, banned stills, safe zone); reevaluation filed
+2026-12-15 08:41ET ARGUS: 0 videos queued (APOLLO self-held 92; ATHENA v2 9:20 PM not yet; no KUBRICK)
+2026-12-15 12:39 ET growth outreach #6: 9 sent (no-link v2), 0 replies (18 out), ARTEMIS +25, queue 31
+2026-12-15 18:17Z POSEIDON FAIL run#7: storefront DOWN (HTTP 402 store unavailable); $0 ad balance, 0 pixels; switched to PROBE-ONLY, reevaluation logged
+2026-12-15 15:41ET ARGUS: 0 videos queued PM (ATHENA v2 not scheduled, no KUBRICK); nothing held
+2026-12-15T19:24-05:00 APOLLO v1 career-quiz POSTED by Bekir override (critic 92): TT 470388555, IG 470389042, FB 470389104 @19:40 ET
+2026-12-15T19:32-05:00 BACKLOG 2026-12-14 v1 -> 2026-12-18 14:00 ET by Bekir request: TT 470393664, IG 470393713, FB 470393761
+2026-12-15T19:32-05:00 BACKLOG 2026-12-12 v1 -> 2026-12-21 14:00 ET by Bekir request: TT 470394595, IG 470394654, FB 470394899
+2026-12-15T19:32-05:00 BACKLOG 2026-12-11 v1 -> 2026-12-24 14:00 ET by Bekir request: TT 470395095, IG 470395134, FB 470395190
+2026-12-15T19:32-05:00 BACKLOG 2026-12-13 v1 -> 2026-12-27 14:00 ET by Bekir request: TT 470395231, IG 470395375, FB 470396393
+2026-12-15T19:32-05:00 BACKLOG 2026-12-10 v1 -> 2026-12-30 14:00 ET by Bekir request: TT 470396443, IG 470396488, FB 470396518
+2026-12-15 ATHENA fail(held critic 90->82) "Jake said Harvard beats Wharton" posts:none
+2026-12-16 00:5x ET ARGUS: ATHENA relayed 'threshold 80/100' (Bekir Dec 15); not on main yet (README/RUBRIC/DAILY/CLAUDE show no 80) -> asked ATHENA to push it first; trigger prompt unchanged until then
+2026-12-16 01:4x ET ARGUS: Bekir said go; trigger trig_01UrYF55BkuyL6ehgNDww2KH step 3 now 80+ = leave, under 80 / wrong number / PS2 / YT-Pinterest = hold (matches README 8e3e5967)
+2026-12-15T21:15-05:00 ATHENA ok(critic 82, bar 80) "Jake said Harvard beats Wharton" posts: TT 470452615, IG 470454769, FB 470454796
+2026-12-15T20:55-05:00 BACKLOG v2 (bar now 80) by Bekir request; captions fact-corrected to match final cuts. 2026-12-10 conference-champs (85) -> 12-16: TT 470461239, IG 470461397, FB 470461481
+2026-12-15T20:55-05:00 BACKLOG 2026-12-11 biggest-movers (85, UTSA cut) -> 12-17: TT 470461539, IG 470461646, FB 470461682
+2026-12-15T20:55-05:00 BACKLOG 2026-12-12 sec-tie (87) -> 12-18: TT 470461732, IG 470461908, FB 470462030
+2026-12-15T20:55-05:00 BACKLOG 2026-12-13 public-top10 (87, +Illinois/Wisconsin) -> 12-19: TT 470462058, IG 470462156, FB 470462216
+2026-12-15T20:55-05:00 BACKLOG 2026-12-14 bigten-rivalry (86, list stops at #15) -> 12-20: TT 470462292, IG 470462469, FB 470462490 (all TT 9:20 PM, IG/FB 9:30 PM ET)
+2026-12-15T21:00-05:00 BACKLOG v1 moved up to 1/day at 2:30 PM ET by Bekir request (new ids): 12-16 lbo-drivers TT 470463160 IG 470463227 FB 470463281; 12-17 mental-math TT 470463363 IG 470463403 FB 470463454; 12-18 recruiting-timeline TT 470463541 IG 470463598 FB 470463684; 12-19 cold-email TT 470463811 IG 470463928 FB 470464076; 12-20 superday-test TT 470464198 IG 470464420 FB 470464449
+2026-12-15 21:5x ET HERMES ok: goal pace 14,779 views Dec 9-15 (3.0% of 1M pace) -> reevaluation filed; 1st gs- post (career-quiz 19:40 ET) <24 h, scored next run; best TikTok jpmorgan-resume 362 (new), alumni-chats 481 total; ElevenLabs left 79,803, allowance ~4,411/day; health: ARGUS prompt already at bar 80, POSEIDON storefront 402 (reevaluated by store), no new bot fix needed
+2026-12-16 01:17 ET site#8: 3 accts/7d (prev 6); Dec 12 bot burst (790 visits) found, real conv ~1.5%; guide_gate_seen event staging b4553bdd
+2026-12-16 03:5x ET ZEUS ok: v1 'Jake got told his DCF had one tab named final final v3' (Excel/DCF template ad, radar 86, hook 5/5, ~400 cr, schedule on next day under the 6/day cap); v2 'Jake said his state wins and got roasted' (8 states with a top-10 school, radar 86, hook 5/5, 5:45 PM, ~160 cr); credit-saver: no HeyGen, 1 new still total
+2026-12-16 05:15 ET ATHENA deferred: v2 'Jake said his state wins and got roasted' -> Dec 21 (V2 backlog fills 9:20 PM Dec 16-20; 2-videos/day + credit saver); 0 cr; ZEUS: no V2 briefs Dec 17-20
+2026-12-16 08:4x ET ARGUS: v1 lbo-drivers 88 passed, v2 conference-champs 84 passed (80 bar); no holds needed
+2026-12-16 11:25 ET APOLLO ok: 'Jake got told his DCF had one tab named final final v3' critic r1 85 (r2 polish 75, posted r1) -> Thu 12-17 11:00 ET: TT 471434063, IG 471435058, FB 471435124; 328 cr
+2026-12-16 12:39 ET growth outreach #7: 9 sent (4 college, 5 HS), 0 replies/27, 2 bounces (1 spam-reject), reevaluation filed
+2026-12-16 18:17Z POSEIDON probe-only: storefront still 402 (unavailable), ad balance $0; no work (PROBE-ONLY until 200; DORMANT check Dec 22)
+2026-12-16 15:4x ET ARGUS: no new videos; conference-champs 84 still passed; the one open video slot for today is still empty

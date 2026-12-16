@@ -5,11 +5,11 @@
   "file": "vo.mp3",
   "words": "words.json",
   "tighten": {
-   "max_gap": 0.3,
-   "keep": 0.18
+   "max_gap": 0.36,
+   "keep": 0.24
   }
  },
- "tail": 1.6,
+ "tail": 0.8,
  "music": {
   "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
   "gain": 0.24,
@@ -39,9 +39,9 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
+   "img": "../../../vid/lib/jake/facepalm-dorm-night.jpg",
    "at": "w:One-0.05",
-   "move": "punch",
+   "move": "push",
    "punch": "w:v3."
   },
   {
@@ -76,7 +76,8 @@
     "My first DCF said the company",
     "was worth negative a billion."
    ],
-   "y": 360
+   "y": 360,
+   "hide_captions": true
   },
   {
    "kind": "text",
@@ -85,12 +86,13 @@
    "lines": [
     [
      "final_final_v3.xlsx",
-     72,
+     64,
      "white"
     ]
    ],
    "zone": "lower",
-   "opaque": true
+   "opaque": true,
+   "caps_free": true
   },
   {
    "kind": "text",
@@ -124,7 +126,7 @@
   },
   {
    "kind": "cta",
-   "from": "end-3",
+   "from": "w:Comment-0.05",
    "to": "end",
    "lines": [
     "Comment \"PREP\" for the course",

@@ -1,15 +1,15 @@
 {
  "out": "/home/user/MA/social/godsquad/2026-12-16/v1/out/v1-dcf-template.mp4",
- "duration": 25.49,
+ "duration": 25.17,
  "shots": 6,
- "rendered": 3,
- "cached": 3,
+ "rendered": 6,
+ "cached": 0,
  "timings_s": {
   "voice": 0.2,
-  "shots": 16.1,
-  "composite": 37.7,
+  "shots": 134.6,
+  "composite": 35.4,
   "audio+mux": 2.6,
-  "total": 61.4
+  "total": 177.5
  },
  "qa": {
   "resolution 1080x1920": {
@@ -30,11 +30,11 @@
   },
   "length 7-90 s": {
    "pass": true,
-   "value": 25.49
+   "value": 25.15
   },
   "length matches timeline": {
    "pass": true,
-   "value": "25.49 vs 25.49"
+   "value": "25.15 vs 25.17"
   },
   "loudness -14 LUFS (+/-1)": {
    "pass": true,
@@ -42,7 +42,7 @@
   },
   "true peak <= -1 dBTP": {
    "pass": true,
-   "value": -2.9
+   "value": -3.0
   },
   "no black frames": {
    "pass": true,
@@ -58,7 +58,7 @@
   },
   "file < 287 MB (TikTok)": {
    "pass": true,
-   "value": "9.8 MB"
+   "value": "9.6 MB"
   },
   "_all_pass": true
  },

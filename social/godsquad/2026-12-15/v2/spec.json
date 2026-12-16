@@ -26,11 +26,17 @@
    "type": "still",
    "img": "../../../vid/lib/jake/smug-typing-again.jpg",
    "at": 0,
-   "move": "push"
+   "move": "push",
+   "zoom": [
+    1.6,
+    1.0,
+    0.32,
+    1.2
+   ]
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/send-proud-dorm.jpg",
+   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
    "at": "w:Wharton-0.05",
    "move": "punch"
   },
@@ -61,37 +67,43 @@
   },
   {
    "type": "still",
+   "img": "../../../vid/lib/jake/cringe-laptop-email-lit.jpg",
+   "at": "w:2027-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
    "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
    "at": "w:Ivy-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
+   "img": "../../../vid/lib/jake/jaw-drop-phone-dorm.jpg",
    "at": "w:Wharton#2-0.05",
    "move": "punch"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/send-proud-dorm.jpg",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
    "at": "w:one-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "img": "../../../vid/lib/jake/cringe-laptop-email-lit.jpg",
    "at": "w:Cornell-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/cringe-laptop-email-lit.jpg",
+   "img": "../../../vid/lib/jake/facepalm-dorm-night-lit.jpg",
    "at": "w:sixth-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/jaw-drop-phone-dorm.jpg",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
    "at": "w:That's-0.05",
    "move": "punch"
   },
@@ -104,6 +116,12 @@
   {
    "type": "still",
    "img": "../../../vid/lib/jake/dozing-phone-glow.jpg",
+   "at": "w:list-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/lbo-vibes-shrug.jpg",
    "at": "w:Princeton-0.05",
    "move": "push"
   },
@@ -116,38 +134,26 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
+   "img": "../../../vid/lib/jake/frozen-finger-raised.jpg",
    "at": "w:Shortest-0.05",
    "move": "push"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/facepalm-dorm-night-lit.jpg",
+   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
    "at": "w:Is-0.05",
-   "move": "push"
-  },
-  {
-   "type": "still",
-   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
-   "at": "w:Comment-0.05",
-   "move": "push"
-  },
-  {
-   "type": "still",
-   "img": "../../../vid/lib/jake/cringe-laptop-email-lit.jpg",
-   "at": "w:2027-0.05",
-   "move": "push"
-  },
-  {
-   "type": "still",
-   "img": "../../../vid/lib/jake/foamfinger-slump-dorm.jpg",
-   "at": "w:list-0.05",
    "move": "push"
   },
   {
    "type": "still",
    "img": "../../../vid/lib/jake/jaw-drop-phone-dorm.jpg",
    "at": "w:real-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/closing-laptop-friday.jpg",
+   "at": "w:Comment-0.05",
    "move": "push"
   }
  ],
@@ -163,6 +169,25 @@
    "zone": "top",
    "hide_captions": true,
    "note": "Jake is fictional \u00b7 AI-generated"
+  },
+  {
+   "kind": "text",
+   "from": "w:Harvard#2-0.05",
+   "to": "w:U.S.-0.05",
+   "lines": [
+    [
+     "HARVARD",
+     100,
+     "yel"
+    ],
+    [
+     "MBA only \u00b7 no undergrad business school",
+     42,
+     "white"
+    ]
+   ],
+   "zone": "lower",
+   "opaque": true
   },
   {
    "kind": "title",
@@ -238,7 +263,7 @@
      "white"
     ],
     [
-     "U.S. News 2027 via Poets&Quants",
+     "Only Penn & Cornell are ranked \u00b7 U.S. News 2027",
      30,
      "white"
     ]
@@ -300,6 +325,11 @@
    "file": "../../../vid/lib/sfx/rimshot.mp3",
    "at": "w:made.end+0.05",
    "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:one.end+0.05",
+   "gain": 0.7
   }
  ],
  "captions": {

@@ -28,7 +28,7 @@ Six scheduled bots. They make the 2 daily videos (12 PM + 6 PM ET) in the **Pixa
 | **ZEUS** (showrunner) | daily 3:47 AM | Numbers + trends -> picks the 2 stories, 10 hooks + 10 jokes each, scripts, sourced facts, shot lists, budget | `<date>/brief.md`, `<date>/v1/spec.json`, `<date>/v2/spec.json` |
 | **APOLLO** (director, video 1) | daily 4:37 AM | Jake Pixar story: voice, stills, talking shots, vstudio build, QA, blind critic, schedules ~12 PM | `<date>/v1/report.md` |
 | **ATHENA** (director, video 2) | daily 5:07 AM | RANKED / big market story: same pipeline, graphics-heavy, schedules ~6 PM | `<date>/v2/report.md` |
-| **ARGUS** (judge) | daily 10:41 AM | Blind second review of both queued videos from Metricool. Under 100 = hold (draft) | `<date>/judge.md` |
+| **ARGUS** (judge) | daily 10:41 AM | Blind second review of both queued videos from Metricool. Under 80 = hold (draft) | `<date>/judge.md` |
 | **HERMES** (analyst) | daily 9:53 PM | 24-72 h numbers per God Squad post, credits left, lessons for ZEUS | `SCOREBOARD.md`, `LESSONS.md` |
 | **HEPHAESTUS** (engineer) | Sun 1:23 PM | One real code upgrade to vstudio per week from the week's QA misses | `social/studio/EVOLUTION.md` row |
 
@@ -58,7 +58,7 @@ If a bot finds its input missing (ZEUS failed), it does the missing step itself 
 - Animated clip (minimax-h3 768p 6 s from a still, 2,181): only on budget-surplus days (Budget section). Never text-to-video, never 2K/4K video, never Seedance.
 - Build: `python3 social/studio/vstudio build <spec.json>`. QA must pass: vstudio's 11 checks, `social/studio/qa.py`, -14 LUFS, true peak <= -1, Whisper match >= 0.95, motion every 1.5 s, `social/studio/talk/sync_score.py` LSE-C >= 6.0 on talking shots, `social/studio/talk/motion_score.py` (speed <= 3, frozen <= 6%).
 - Frames: every 0.5 s for the first 3 s, then 1 every 2 s. Look at them.
-- **Blind critic:** a subagent that sees only the mp4 frames + `social/RUBRIC.md` + DAILY.md bar (not your notes) scores out of 100. Under 100: fix and re-render once, critic again. Still under 100: do not post; write why.
+- **Blind critic:** a subagent that sees only the mp4 frames + `social/RUBRIC.md` + DAILY.md bar (not your notes) scores out of 100. Under 80: fix and re-render once, critic again. Still under 80: do not post; write why.
 - After the video: one code improvement in the owning module per VIDEO-PLAYBOOK "Evolve the code" + an EVOLUTION.md row.
 - Never commit `narrator_ref.wav`, secrets or personal data (repo is public). Final mp4s are hosted, not committed.
 
@@ -78,7 +78,7 @@ If a bot finds its input missing (ZEUS failed), it does the missing step itself 
 
 ## Judge (ARGUS)
 - Pull today's scheduled God Squad posts (caption has `utm_campaign=gs-`), download each mp4, sample frames (0.5 s for 3 s, then every 2 s), check audio loudness, read the caption.
-- Score blind against `social/RUBRIC.md` + DAILY.md 5x bar + playbook rules. 100 = leave it. Under 100 = set `draft: true` on all 3 networks (updateScheduledPost with the full content) and write the fix list in `<date>/judge.md`. Facts: spot-check every number in the video against the sources in brief.md.
+- Score blind against `social/RUBRIC.md` + DAILY.md 5x bar + playbook rules. 80+ = leave it. Under 80 = set `draft: true` on all 3 networks (updateScheduledPost with the full content) and write the fix list in `<date>/judge.md`. Facts: spot-check every number in the video against the sources in brief.md.
 - Also flags: any PS2-style video still queued (hold it), any post on YouTube/Pinterest (hold it).
 
 ## Analyst (HERMES)

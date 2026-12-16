@@ -29,7 +29,7 @@ Goal: each day has **10 posts total, from 12:00pm to 11:00pm ET: 4 Blue Chip ran
   5. Captions: word-timed to the voice, safe zone, one highlight word, zero overlaps.
   6. Sound: SFX on every cut and reveal; music ducked under voice; -14 LUFS, true peak <= -1 dBTP.
   7. Check: frames every 0.5 s through the first 3 s, every 1 s after (was every 2 s). Fix and recheck until clean.
-  8. Blind second review: a fresh reviewer agent scores the final file on RUBRIC.md without seeing the build notes. Both scores must be 100.
+  8. Blind second review: a fresh reviewer agent scores the final file on RUBRIC.md without seeing the build notes. Both scores must be 80 or more (Bekir, Dec 15, 2026: "80").
   9. Truth: every number sourced on screen, checked twice against the source.
   10. Humor (Bekir, 2026-12-07: "we need to use humor too"): every video has at least 2 real joke beats (setup, then punchline on a cut or SFX). Jake: comedy of moments students live through (the 2am model crash, the "quick question" from the VP, the coffee chat that goes sideways). RANKED: one light roast line per school (rivalries, campus clichés), never about real people, race, religion, looks or money troubles. Jokes never change a number or invent a quote. Test: would a finance student send it to a friend?
   11. Voice: ElevenLabs only (Bekir, 2026-12-07: "we use eleven labs"). Default voice "Tyler – Clear US YouTube Creator Voice" (voice_id rPMkKgdwgIwqv4fXgR6N, in our workspace). Voice is NOT the problem; visuals and humor are.

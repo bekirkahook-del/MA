@@ -1,5 +1,6 @@
 # THE GOD SQUAD: M&A Prep's video production team (Bekir, Dec 9, 2026)
 
+> **Dec 16, 2026:** conference RANKED videos (one conference/list per video) belong to the every-3-days job in social/rankings/SERIES.md. ZEUS/ATHENA: read SERIES.md first and never make a topic listed there as Done or In progress; when you do post a ranking video, add it to SERIES.md Done with post ids so the two never duplicate (Dec 15-16 both built the Ivy League).
 > **Bekir, Dec 14, 2026 (beats everything below):** every video opens on Jake's face (frame 1, big and clear; vstudio first-shot `zoom: [1.8, 1.0, <face_y>, 1.3]`), and every video asks viewers to comment: end card `Comment "PREP" for the course` + mnaprep.com, caption line "Comment PREP for the IB interview course details (free to start).", IG/FB firstCommentText answers it with the utm link. No emoji on video cards.
 
 Bekir: "we go all in on pixar style and make the best production team of bots that has ever been assembled call them the god squad."

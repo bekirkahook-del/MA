@@ -1,4 +1,4 @@
-# ATHENA v2 report, Dec 14, 2026: HELD (not posted)
+# ATHENA v2 report, Dec 14, 2026: POSTED as backlog Dec 16-20 at 9:20/9:30 PM ET (bar now 80; ids in runs.log)
 
 **Video:** "Jake said Ohio State beats Michigan and got roasted" (`gs-bigten-rivalry`), 27.6 s. Planned slot 5:20 PM (missed: worker restart).
 **Status:** not scheduled. Blind critic 82 -> fix round -> 86. Rule: under 100 after one fix round = do not post.

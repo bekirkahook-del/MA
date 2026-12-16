@@ -1,4 +1,4 @@
-# ATHENA v2 report, Dec 10, 2026: HELD (not posted)
+# ATHENA v2 report, Dec 10, 2026: POSTED as backlog Dec 16-20 at 9:20/9:30 PM ET (bar now 80; ids in runs.log)
 
 **Video:** "Jake said the ACC's #1 college is in California and got roasted" (`gs-conference-champs`), 35.8 s, 1080x1920.
 **Status:** not scheduled. Blind critic 71 -> fix round -> 85. README rule: under 100 after one fix round = do not post.

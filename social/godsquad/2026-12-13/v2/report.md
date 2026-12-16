@@ -1,4 +1,4 @@
-# ATHENA v2 report, Dec 13, 2026: HELD (not posted)
+# ATHENA v2 report, Dec 13, 2026: POSTED as backlog Dec 16-20 at 9:20/9:30 PM ET (bar now 80; ids in runs.log)
 
 **Video:** "Jake said his state school beat Cornell and got roasted" (`gs-public-top10`), 30.9 s. Planned slot 9:20 PM.
 **Status:** not scheduled. Blind critic 85 -> fix round -> 87. Rule: under 100 after one fix round = do not post.

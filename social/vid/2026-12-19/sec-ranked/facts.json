@@ -1,0 +1,25 @@
+{
+ "status": "script draft, voice NOT recorded (record on build day, 1 take, Liam TX3LPaxmHKxFdv7VOQHJ)",
+ "pulled": "2026-12-16 by KUBRICK",
+ "source": "https://poetsandquants.com/2026/09/23/u-s-news-2027-best-undergrad-business-schools-ranking-wharton-reclaims-the-solo-crown/3/",
+ "hook": "The SEC has 1 top-10 business school. Guess which?  (copygate 5/5)",
+ "rows_2027_vs_2026": {
+  "Texas-Austin (McCombs)": ["T-6", "6"],
+  "Florida (Warrington)": ["T-24", "24"],
+  "Georgia (Terry)": ["T-24", "19"],
+  "Texas A&M (Mays)": ["T-24", "24"],
+  "Tennessee (Haslam)": ["T-39", "37"],
+  "Alabama (Culverhouse)": ["T-50", "51"],
+  "South Carolina (Darla Moore)": ["T-50", "41"],
+  "Arkansas (Walton)": ["T-58", "41"],
+  "Auburn (Harbert)": ["T-58", "51"],
+  "Kentucky (Gatton)": ["T-58", "64"],
+  "Oklahoma (Price)": ["72", "51"],
+  "Missouri (Trulaske)": ["83", "64"],
+  "LSU (Ourso)": ["T-116", "88"],
+  "Ole Miss": ["T-116", "109"],
+  "Mississippi State": ["129", "unranked"],
+  "Vanderbilt": ["not on the list", "-"]
+ },
+ "verify_on_build_day": "Re-read the table before recording: confirm Texas T-6 (tie), Georgia 19 -> 24, Vanderbilt absent. Ties = 'T-'."
+}

@@ -11,6 +11,6 @@ Rules
 - Post 8:30 PM ET (9:20 PM if 8:30 is taken) on TikTok + Instagram REEL + Facebook REEL (Metricool brand 7259200), video hosted at a commit-pinned raw.githubusercontent.com URL. Keep "Source:" on screen.
 - Skip if a RANKED video for the same conference already posted.
 
-Done: Big Ten (Nov), Big 12 (Nov 26), old Pac-12 (Nov 28), Big East (Dec 8), ACC (Dec 14 8:30 PM ET, Jake presenter: TikTok 467020363, IG Reel 467020519, FB Reel 467021579; graphics draft 466893133 stays held)
-In progress: none (next: Ivy League, due Dec 17)
-Queue (next first): Ivy League, SEC, Big Ten 2.0 (biggest movers), Mountain West, Patriot League, Atlantic 10, American, Big Ten vs SEC head-to-head, Top 5 public schools, Top 5 private, Best value (in-state tuition vs rank)
+Done: Big Ten (Nov), Big 12 (Nov 26), old Pac-12 (Nov 28), Big East (Dec 8), ACC (Dec 14 8:30 PM ET, Jake presenter: TikTok 467020363, IG Reel 467020519, FB Reel 467021579; graphics draft 466893133 stays held), Ivy League (Dec 15 9:20/9:30 PM ET by ATHENA v2, Wharton #1 + Cornell T-6, 6 Ivies not on the list: TikTok 470452615, IG Reel 470454769, FB Reel 470454796; KUBRICK's Dec 16 Ivy build skipped as a duplicate)
+In progress: SEC (script drafted + data pulled Dec 16: social/vid/2026-12-19/sec-ranked/; due Dec 19, 8:30 PM ET)
+Queue (next first): SEC, Big Ten 2.0 (biggest movers), Mountain West, Patriot League, Atlantic 10, American, Big Ten vs SEC head-to-head, Top 5 public schools, Top 5 private, Best value (in-state tuition vs rank)

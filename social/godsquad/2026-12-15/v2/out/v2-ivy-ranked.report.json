@@ -2,14 +2,14 @@
  "out": "/home/user/MA/social/godsquad/2026-12-15/v2/out/v2-ivy-ranked.mp4",
  "duration": 25.32,
  "shots": 21,
- "rendered": 19,
- "cached": 2,
+ "rendered": 10,
+ "cached": 11,
  "timings_s": {
-  "voice": 0.2,
-  "shots": 578.4,
-  "composite": 44.0,
-  "audio+mux": 3.0,
-  "total": 631.2
+  "voice": 0.3,
+  "shots": 305.5,
+  "composite": 47.9,
+  "audio+mux": 3.5,
+  "total": 363.2
  },
  "qa": {
   "resolution 1080x1920": {
@@ -42,7 +42,7 @@
   },
   "true peak <= -1 dBTP": {
    "pass": true,
-   "value": -2.9
+   "value": -2.8
   },
   "no black frames": {
    "pass": true,
@@ -58,7 +58,7 @@
   },
   "file < 287 MB (TikTok)": {
    "pass": true,
-   "value": "15.3 MB"
+   "value": "16.1 MB"
   },
   "_all_pass": true
  },

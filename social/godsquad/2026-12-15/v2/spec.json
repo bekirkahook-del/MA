@@ -5,11 +5,11 @@
   "file": "vo.mp3",
   "words": "words.json",
   "tighten": {
-   "max_gap": 0.3,
-   "keep": 0.18
+   "max_gap": 0.55,
+   "keep": 0.42
   }
  },
- "tail": 0.25,
+ "tail": 0.8,
  "music": {
   "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
   "gain": 0.24

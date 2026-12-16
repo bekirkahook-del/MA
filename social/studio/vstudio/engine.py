@@ -299,6 +299,12 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
     FPS = spec.get('fps', 30)
     vo, words, vo_dur = voice.prepare(spec['voice'], cache)
     total = vo_dur + spec.get('tail', 0.5)
+    # length gate before any render (ATHENA, Dec 15): pause tightening took a 27 s voice to 22.5 s and qa.py E2
+    # (25-60 s) failed only after a 10-min build. Fail here in seconds instead; loosen voice.tighten or add tail.
+    lo, hi = spec.get('length', [25, 60])
+    if not (lo <= total <= hi):
+        raise ValueError(f'length gate: timeline is {total:.1f}s, outside {lo}-{hi}s (qa.py E2). '
+                         f'Loosen voice.tighten (max_gap/keep), add tail, or set "length" for a deliberate format.')
     clock = Clock(words, total)
     T['voice'] = round(time.time() - t0, 1)
 

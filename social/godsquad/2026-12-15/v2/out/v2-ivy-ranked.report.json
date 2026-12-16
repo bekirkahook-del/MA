@@ -1,0 +1,96 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-15/v2/out/v2-ivy-ranked.mp4",
+ "duration": 22.61,
+ "shots": 21,
+ "rendered": 21,
+ "cached": 0,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 659.8,
+  "composite": 40.7,
+  "audio+mux": 3.1,
+  "total": 708.9
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 22.51
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "22.51 vs 22.61"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.0
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -3.0
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "14.1 MB"
+  },
+  "_all_pass": true
+ },
+ "credits": {
+  "voice": 193,
+  "stills_new": 229
+ },
+ "captions": [
+  "Jake said Harvard",
+  "beats Wharton.",
+  "Then he checked.",
+  "Harvard doesn't even",
+  "have an undergrad",
+  "business school.",
+  "U.S. News 2027,",
+  "the Ivy League.",
+  "Wharton,",
+  "number one.",
+  "Cornell,",
+  "tied for 6th.",
+  "That's it.",
+  "That's the list.",
+  "Princeton and Brown",
+  "don't have a business",
+  "school at all.",
+  "They just have",
+  "vibes.",
+  "Shortest ranking we've",
+  "ever made.",
+  "Is your school",
+  "on the real list?",
+  "Comment PREP",
+  "for the course."
+ ]
+}

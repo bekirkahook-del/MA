@@ -1,8 +1,8 @@
-# Post Quality Rubric: 100/100 or it doesn't post
+# Post Quality Rubric: 80/100 or it doesn't post (was 100 until Bekir, Dec 15, 2026)
 
 Bekir, Nov 25: "Quality check big time every day before post. 100/100 only."
 
-Every item is **pass/fail** (full points or zero). A post publishes only at **100/100**.
+Every item is **pass/fail** (full points or zero). A post publishes at **80/100 or higher** (Bekir, Dec 15, 2026: "Threshold is now 80/100").
 Anything less: fix it and re-score. If it can't be fixed before its slot, set it to draft (`draft:true`) and say so in the daily summary. Never "round up".
 
 Run the pre-flight bots first (`fix.py`, `copygate.py`, `slots.py`, see DAILY.md), then `python3 social/studio/qa.py <file>`: it checks the measurable items (marked 🤖) automatically. Score the rest by looking at the contact sheet and the post text.

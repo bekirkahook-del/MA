@@ -70,6 +70,7 @@ If a bot finds its input missing (ZEUS failed), it does the missing step itself 
 - Verify with getScheduledPosts after creating: no ERROR, media present, right times.
 
 ## Budget (ElevenLabs credits; every paid bot checks `account_get_usage` first)
+- **CREDIT SAVER (Bekir, Dec 15, 2026: "Conserve credits however u can"). Overrides the shares below.** Spend target = at most 50% of today's allowance per video. Library stills first, always: a new still only when no library still fits a beat, max 1 per video (V2: 0 by default; typed cards carry it). No HeyGen, no money shots. One voice take; trim the script before generating, never regenerate the voice for timing (use tighten/tail). Fix rounds use free edits only (spec, cards, shot swaps, re-render). A video that can't reach 80 without new paid assets is held, not re-bought. Log the saving in credits-ledger.md.
 - `left = character_limit - character_count`. Floor 15,000 is never crossed. `days = days until the reset date (next_character_count_reset_unix)`.
 - **Daily allowance = (left - 15,000) / days.** Video 1 gets 70%, video 2 gets 30%. Dec 9 start: 97,559 left, reset Dec 30 -> ~4,100/day (V1 ~2,900, V2 ~1,200).
 - Money shot (2,181) only if after it `left - 15,000 >= days x allowance`. HeyGen hook (~1,515 for 4 s) counts inside V1's share.

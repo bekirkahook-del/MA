@@ -1,5 +1,12 @@
 # Daily TikTok run (@bluechipfinancial, via Metricool brand 7259200)
 
+## THRESHOLD = 80/100 (Bekir, Dec 15, 2026: "Threshold is now 80/100")
+Every bar below that says 100/100 (RUBRIC, 5x bar, blind critic, ARGUS judge) is now 80/100. A post or video scoring 80+ publishes; under 80 gets one fix round, then holds.
+
+## CONSERVE CREDITS (Bekir, Dec 15, 2026: "Conserve credits however u can")
+Library assets first, max 1 new AI still per video, no HeyGen/money shots, one voice take, fix rounds with free edits only. Details: social/godsquad/README.md "CREDIT SAVER".
+
+
 ## JAKE SERIES = 1 EPISODE A DAY (Bekir, 2026-12-11: "1 of these vids a day keep the series going and make a storyline out of it"; BEATS THE VIDEO MIX BELOW)
 - **OPEN ON JAKE + COMMENT "PREP" (Bekir, Dec 14, 2026).** "people like to see the video start with a view of jake": frame 1 of every video is Jake's face, big and clear (vstudio shot `zoom: [1.8, 1.0, <face_y>, 1.3]` on the first talk/still shot, or a Jake close-up first shot); never open on scenery. "prompt people to interact, like comment prep for the course details": the end card says `Comment "PREP" for the course` + mnaprep.com, the caption has "Comment PREP for the IB interview course details (free to start).", and IG/FB firstCommentText answers it ("Commented PREP? Here are the course details: mnaprep.com/?utm_... (free to start)"). TikTok has no first comment via Metricool, so its caption carries the link. No emoji on video cards (the font draws them as boxes).
 - One nature-doc Jake episode every day, 6:00 PM ET, TikTok + IG Reel + FB Reel. It is one of the 2 daily videos; the other slot stays as the mix below says.
@@ -18,10 +25,10 @@ Goal: each day has **10 posts total, from 12:00pm to 11:00pm ET: 4 Blue Chip ran
 
 
 ## 2 VIDEOS A DAY, 5X QUALITY (Bekir, 2026-12-07: "lets do 2 vids from now on but double the video quality" / "or quintuple"; BEATS EVERY COUNT AND QUALITY RULE BELOW)
-- **Videos = exactly 2 a day, held to the 5x bar below.** (Bekir, 2026-12-07: "keep the slides and quizzes".) Slides and quizzes stay: they fill the other 4 slots so each platform still gets 6 posts a day (2:00, 4:00, 8:00, 10:00 PM ET), at the normal 100/100 RUBRIC bar. Route quizzes and tiered interview Qs mainly to TikTok, where they win; on IG/FB prefer RANKED/explainer carousels. Replaces the 3-4/day, 10/day and 5/day rules below; the 6/day count stays.
+- **Videos = exactly 2 a day, held to the 5x bar below.** (Bekir, 2026-12-07: "keep the slides and quizzes".) Slides and quizzes stay: they fill the other 4 slots so each platform still gets 6 posts a day (2:00, 4:00, 8:00, 10:00 PM ET), at the normal 80/100 RUBRIC bar. Route quizzes and tiered interview Qs mainly to TikTok, where they win; on IG/FB prefer RANKED/explainer carousels. Replaces the 3-4/day, 10/day and 5/day rules below; the 6/day count stays.
 - **Formats: winners only** (see `winners.md`): video 1 = Jake character story (a moment students live through), video 2 = RANKED schools or a big live market/deal story. Max 1 test format a week.
 - **Video slots: 12:00 PM and 6:00 PM ET.** Routing from the platform scoreboard: Jake + RANKED -> TikTok, IG Reel, FB Reel; market news -> also YouTube Short.
-- **The 5x bar** (on top of RUBRIC.md 100/100; every item pass/fail):
+- **The 5x bar** (on top of RUBRIC.md 80/100; every item pass/fail):
   1. Hook: write 5 hooks, keep the best; copygate hook score 5/5 (was 4/5). Cold open with the payoff shot in under 1.5 s.
   2. Script: read aloud at length; cut every line that doesn't move the story. Target 25-40 s.
   3. Voice: 2 takes per line, keep the best; Whisper match >= 0.95 (was 0.85); no line chopped mid-phrase.
@@ -55,7 +62,7 @@ Goal: each day has **10 posts total, from 12:00pm to 11:00pm ET: 4 Blue Chip ran
 - **Every caption link carries tags** so sign-ups can be traced to posts: `mnaprep.com/?utm_source=tiktok|instagram|facebook&utm_campaign=<topic-slug>` (1-3 lowercase words joined by hyphens, e.g. `dcf`, `superday-mistakes`). The sign-up wall reads the topic and shows "From the video: <topic>". Full policy: Project doc `claude/policy-ps2-only-nov28.md`.
 
 ## POST COUNT: EXACTLY 6 A DAY PER PLATFORM (Bekir, 2026-11-28: "Cap is 6 and minimum is 6")
-Every day, each platform (TikTok, Instagram and the rest) gets exactly 6 posts: 6 is both the minimum and the maximum. This overrides every other count in this file, the daily run prompts ("max 4 TikToks", "3-4 posts"), QUALITY-NOTES.md and the socials playbook. Fill any day under 6; never schedule more than 6. The 100/100 gate still applies: if a post fails and can't be fixed, replace it with another 100/100 post rather than posting filler, and report any day that still ends under 6.
+Every day, each platform (TikTok, Instagram and the rest) gets exactly 6 posts: 6 is both the minimum and the maximum. This overrides every other count in this file, the daily run prompts ("max 4 TikToks", "3-4 posts"), QUALITY-NOTES.md and the socials playbook. Fill any day under 6; never schedule more than 6. The 80/100 gate still applies: if a post fails and can't be fixed, replace it with another 80+ post rather than posting filler, and report any day that still ends under 6.
 
 ## PRE-FLIGHT BOTS: run BEFORE scheduling (Nov 28, fix the gate's top fails up front)
 Most Nov 27-28 gate fails were the same 5 things: no mnaprep.com/first comment (F2), posts < 2 h apart (F3), quiet audio (D2), dark first frame (B1), unsourced "most people" claims (A2). Run these on every post before it goes to Metricool:

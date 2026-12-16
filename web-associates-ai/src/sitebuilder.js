@@ -1,6 +1,6 @@
 // Renders the free "revamped website" for a prospect from the analysis.
 // Output is a single self-contained HTML page with the AI chatbot installed.
-import { AGENCY } from "./offer.js";
+import { AGENCY, OFFER } from "./offer.js";
 import { formatPrice } from "./catalog.js";
 import { buildSeoKit } from "./seo.js";
 
@@ -42,6 +42,45 @@ function prettyPhone(p) {
 
 // siteUrl: the address the site will live at (their domain), used for canonical/schema.
 // preview: served from our server as a preview, so it must stay out of search results.
+// The offer section on previews: the prospect picks a plan and tells us to put the site live.
+function claimSection({ A, prospectId, baseUrl }) {
+  const plans = [OFFER.free, ...OFFER.tiers];
+  const card = (p, i) => `<label class="plan"><input type="radio" name="plan" value="${esc(p.id)}"${i === 1 ? " checked" : ""}>
+    ${i === 1 ? `<span class="tag">Most popular</span>` : ""}<b>${esc(p.name)}</b><div class="pr">${esc(p.price)}</div>
+    <ul>${p.includes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></label>`;
+  return `<section id="claim" class="claim"><div class="wrap">
+  <span class="eyebrow" style="color:#9ec1ff">Your new website</span>
+  <h2>Keep this site. It's free.</h2>
+  <p class="sub">${esc(OFFER.hook)} Pick what you'd like and we'll put it live on your domain. Add the AI assistant now or any time later.</p>
+  <form id="claim-form" novalidate>
+    <div class="plans">${plans.map(card).join("")}</div>
+    <div class="fields">
+      <input type="text" name="name" placeholder="Your name" autocomplete="name" required maxlength="120">
+      <input type="email" name="email" placeholder="Email" autocomplete="email" maxlength="200">
+      <input type="tel" name="phone" placeholder="Phone" autocomplete="tel" maxlength="40">
+    </div>
+    <textarea name="note" maxlength="1000" placeholder="Anything to change before it goes live? (optional)"></textarea>
+    <button class="btn btn-primary" type="submit">Put it live for ${esc(A.businessName)} →</button>
+    <div class="err" role="alert"></div>
+    <p class="fine">No payment needed for the free site. We'll confirm everything with you before anything goes live.</p>
+  </form>
+</div></section>
+<script>
+(function(){var f=document.getElementById('claim-form');if(!f)return;
+f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),err=f.querySelector('.err'),b=f.querySelector('button[type=submit]');
+var body={prospectId:${JSON.stringify(prospectId)},plan:d.get('plan'),name:d.get('name'),email:d.get('email'),phone:d.get('phone'),note:d.get('note')};
+if(!String(body.name||'').trim()||!(String(body.email||'').trim()||String(body.phone||'').trim())){err.textContent='Please add your name and an email or phone.';return}
+b.disabled=true;err.textContent='';
+fetch(${JSON.stringify(`${baseUrl}/api/claim`)},{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
+.then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong');return j})})
+.then(function(j){var box=document.createElement('div');box.className='done';
+box.innerHTML='<h3 style="margin:0 0 6px;font-size:22px">Thank you! We\u2019ll be in touch within one business day.</h3><p class="sub">We\u2019ll confirm the details and put your new site live.</p>';
+if(j.payLink){var a=document.createElement('a');a.className='btn btn-primary';a.href=j.payLink;a.target='_blank';a.rel='noopener';a.textContent='Start '+j.planName+' now \u2192';box.appendChild(a)}
+f.replaceWith(box)})
+.catch(function(x){err.textContent=x.message;b.disabled=false})})})();
+</script>`;
+}
+
 export function renderSite({ analysis, facts, botId, baseUrl, prospectId, products = [], siteUrl, preview = true }) {
   const A = analysis;
   const brand = accessibleBrand(A.revamp.brandColorHex);
@@ -161,6 +200,17 @@ details p{margin:0 0 16px;color:var(--muted)}
 .ask{margin-top:22px}
 footer{padding:40px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:84px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.claim{background:#0d1321;color:#fff;padding:80px 0;margin-top:84px;scroll-margin-top:72px}
+.claim h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin:8px 0 10px}.claim .sub{color:#b8c1d6;max-width:640px;margin:0}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:30px 0}
+.plan{position:relative;display:block;border:1.5px solid #2a3348;border-radius:var(--radius);padding:22px;cursor:pointer;background:#141b2b;transition:border-color .2s}
+.plan:hover{border-color:#4a5672}.plan input{position:absolute;opacity:0}.plan:has(input:checked){border-color:var(--brand);box-shadow:0 0 0 3px rgba(var(--brand-rgb),.35)}
+.plan b{display:block;font-size:18px}.plan .pr{font-size:26px;font-weight:800;margin:6px 0 10px}.plan ul{margin:0;padding-left:18px;color:#b8c1d6;font-size:14px}.plan li{margin:4px 0}
+.plan .tag{position:absolute;top:-11px;right:16px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.claim form .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.claim input[type=text],.claim input[type=email],.claim input[type=tel],.claim textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #2a3348;background:#0f1522;color:#fff;font:inherit;font-size:16px}
+.claim textarea{margin-top:12px;min-height:84px;resize:vertical}.claim .btn{margin-top:16px}.claim .fine{color:#8f98ab;font-size:13px;margin-top:10px}
+.claim .done{background:#141b2b;border:1px solid #2a3348;border-radius:var(--radius);padding:26px}.claim .err{color:#fca5a5;min-height:20px;margin-top:8px}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
@@ -170,7 +220,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-${preview && prospectId ? `<div class="preview-bar">Free website preview made for ${esc(A.businessName)} by ${esc(AGENCY.name)}. It's yours to keep. Try the chat assistant in the corner.</div>` : ""}
+${preview && prospectId ? `<div class="preview-bar">Free website preview made for ${esc(A.businessName)} by ${esc(AGENCY.name)}. It's yours to keep. <a href="#claim">Claim it free →</a></div>` : ""}
 <header><div class="wrap nav">
   <a class="brand" href="#top">${logo ? `<img src="${esc(logo)}" alt="${esc(A.businessName)} logo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'dot',textContent:'${esc(A.businessName.charAt(0))}'}))">` : `<span class="dot" aria-hidden="true">${esc(A.businessName.charAt(0))}</span>`}<span>${esc(A.businessName)}</span></a>
   <nav aria-label="Main">${shopCards ? `<a href="#shop">Shop</a>` : ""}<a href="#services">${shopCards ? "What we offer" : "Services"}</a>${diffs ? `<a href="#why">Why us</a>` : ""}${faq ? `<a href="#faq">FAQ</a>` : ""}<a href="#contact">Contact</a></nav>
@@ -217,7 +267,7 @@ ${faq ? `<section id="faq"><div class="wrap" style="max-width:820px">
   </div>
 </div></section>
 </main>
-
+${preview && prospectId ? claimSection({ A, prospectId, baseUrl }) : ""}
 <footer><div class="wrap"><span>© ${year} ${esc(A.businessName)}</span><span>Website by ${esc(AGENCY.name)}</span></div></footer>
 
 <script>

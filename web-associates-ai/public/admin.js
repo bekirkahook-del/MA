@@ -130,6 +130,7 @@
         <div class="row"><a class="btn" href="#prospects">+ Add prospects</a><a class="btn primary" href="#clients">+ New client chatbot</a></div></div>
       ${status.passwordIsDefault ? `<div class="banner">You're using the default admin password. Set <b>ADMIN_PASSWORD</b> in <code>.env</code> before putting this online.</div>` : ""}
       ${!status.ai.enabled ? `<div class="banner blue"><b>Demo mode.</b> ${esc(status.ai.reason || "")} Everything works, but answers and pitches are basic until Claude is connected.</div>` : ""}
+      ${revenueBlock(status.revenue)}
       <div class="stats">
         <div class="stat"><span>Conversations</span><b>${s.conversations}</b><small>${s.conversations7d} this week</small></div>
         <div class="stat"><span>Leads captured</span><b>${s.leads}</b><small>${s.leads7d} this week</small></div>
@@ -158,6 +159,32 @@
       </div>`;
   }
 
+  const usd = (n) => "$" + Math.round(n || 0).toLocaleString("en-US");
+  // Money first: what's coming in, what's about to, and the next things to do about it.
+  function revenueBlock(r) {
+    if (!r) return "";
+    const pl = r.pipeline;
+    const todo = [
+      ...r.openClaims.map((c) => `<li><a href="#prospects" data-open-prospect="${esc(c.id)}"><b>${esc(c.businessName)}</b> claimed their site (${esc(c.plan)})</a>: call ${esc(c.name)} and put it live.</li>`),
+      ...r.followupsDue.map((f) => `<li><a href="#prospects" data-open-prospect="${esc(f.id)}"><b>${esc(f.businessName)}</b>: follow-up ${f.n} is due</a>${f.views ? ` · opened the preview ${f.views}×` : ""}</li>`),
+    ];
+    return `<div class="stats">
+        <div class="stat money"><span>Monthly revenue</span><b>${usd(r.mrr)}</b><small>${r.payingClients} paying client${r.payingClients === 1 ? "" : "s"} · ${usd(r.arr)}/yr</small></div>
+        <div class="stat"><span>Claimed, not live yet</span><b>${r.openClaims.length}</b><small>${r.claimMrr ? `+${usd(r.claimMrr)}/mo if they all pay` : "free sites"}</small></div>
+        <div class="stat"><span>Pitches sent</span><b>${pl.sent}</b><small>${pl.drafts} drafts ready</small></div>
+        <div class="stat"><span>Preview opened</span><b>${pl.openRate == null ? "–" : pl.openRate + "%"}</b><small>${pl.opened} of ${pl.sent} sent</small></div>
+        <div class="stat"><span>Claimed or won</span><b>${pl.claimRate == null ? "–" : pl.claimRate + "%"}</b><small>${pl.claimed} claimed · ${pl.won} won</small></div>
+      </div>
+      ${todo.length ? `<div class="card" style="margin-bottom:18px"><h2>Do these today</h2><ul class="todo">${todo.join("")}</ul></div>` : ""}`;
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-open-prospect]");
+    if (!a) return;
+    e.preventDefault();
+    location.hash = "#prospects";
+    setTimeout(() => prospectDrawer(a.dataset.openProspect), 50);
+  });
+
   // ------------------------------------------------------------ prospects
   const STATUS = {
     queued: ["", "Queued"],
@@ -167,7 +194,7 @@
     skipped: ["", "Skipped"],
     error: ["bad", "Error"],
   };
-  const EMAIL_STATUS = { draft: "", sent: "blue", replied: "warn", won: "ok", lost: "bad" };
+  const EMAIL_STATUS = { draft: "", sent: "blue", replied: "warn", claimed: "ok", won: "ok", lost: "bad" };
 
   async function prospects() {
     const [rows, st] = await Promise.all([api("/prospects"), api("/status")]);
@@ -268,6 +295,14 @@
         <button class="btn" data-act="convert">They said yes → make client</button>
         <button class="btn danger" data-act="delete">Delete</button>
       </div>
+      ${p.claim ? `<div class="card claim-card" style="margin-bottom:14px">
+        <h2>🎉 They claimed the site</h2>
+        <p style="margin:0"><b>${esc(p.claim.name)}</b> picked <b>${esc(p.claim.planName)}</b> ${ago(p.claim.at)}.</p>
+        <p style="margin:6px 0 0">${p.claim.phone ? `📞 <a href="tel:${esc(p.claim.phone)}">${esc(p.claim.phone)}</a> ` : ""}${p.claim.email ? `✉️ <a href="mailto:${esc(p.claim.email)}">${esc(p.claim.email)}</a>` : ""}</p>
+        ${p.claim.note ? `<p style="margin:8px 0 0;color:var(--muted)">“${esc(p.claim.note)}”</p>` : ""}
+        <p class="sub" style="color:var(--muted);margin:10px 0 0">Call them today while it's fresh. When it's live, press “They said yes → make client” and their plan carries over.</p>
+      </div>` : ""}
+      <div class="card" id="followup" style="margin-bottom:14px;display:none"></div>
       <div class="card" style="margin-bottom:14px">
         <h2>The business</h2>
         <p style="margin:0">${esc(a.oneLiner)}</p>
@@ -296,6 +331,7 @@
       </div>`}`);
 
     if (p.status === "ready") seoCard(body.querySelector("#seo-card"), "prospects", id);
+    if (p.status === "ready") followupCard(body.querySelector("#followup"), id);
     const fields = () => ({
       to: body.querySelector("[data-f=to]")?.value || "",
       subject: body.querySelector("[data-f=subject]")?.value || "",
@@ -389,6 +425,46 @@
     });
   }
 
+  // The next nudge for someone who got the pitch and went quiet. Drafted here, sent by you.
+  async function followupCard(box, id) {
+    if (!box) return;
+    let f;
+    try { f = await api(`/prospects/${id}/followup`); } catch { return; }
+    const sent = f.sent || [];
+    if (!f.due) {
+      if (!sent.length && !f.dueAt) return;
+      box.style.display = "";
+      box.innerHTML = `<h2>Follow-ups</h2>${sent.map((x) => `<p class="sub" style="margin:0;color:var(--muted)">Follow-up ${x.n} sent ${ago(x.sentAt)}</p>`).join("")}
+        ${f.dueAt ? `<p class="sub" style="margin:6px 0 0;color:var(--muted)">Follow-up ${f.n} is due ${new Date(f.dueAt).toLocaleDateString()}.</p>` : ""}`;
+      return;
+    }
+    box.style.display = "";
+    box.innerHTML = `<div class="row" style="justify-content:space-between"><h2 style="margin:0">Follow-up ${f.n} is due</h2><span class="pill blue">${f.n === 1 ? "Gentle nudge" : "Last note"}</span></div>
+      <label>Subject</label><input data-ff="subject" value="${esc(f.subject)}">
+      <label>Message</label><textarea data-ff="body" rows="9">${esc(f.body)}</textarea>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" data-fa="copy">Copy</button>
+        <a class="btn primary" data-fa="mailto" href="#">Open in my email app ↗</a>
+        <button class="btn" data-fa="sent">I sent it</button>
+      </div>
+      <p class="sub" style="color:var(--muted);margin:10px 0 0">Reply in the same thread as your first email if you can, so it lands with the pitch. Two follow-ups max, then we stop.</p>`;
+    const v = (k) => box.querySelector(`[data-ff=${k}]`).value;
+    box.addEventListener("click", async (e) => {
+      const act = e.target.closest("[data-fa]")?.dataset.fa;
+      if (!act) return;
+      if (act === "copy") copy(`Subject: ${v("subject")}\n\n${v("body")}`, "Follow-up copied");
+      if (act === "mailto") {
+        e.preventDefault();
+        location.href = `mailto:${encodeURIComponent(f.to)}?subject=${encodeURIComponent(v("subject"))}&body=${encodeURIComponent(v("body"))}`;
+      }
+      if (act === "sent") {
+        await api(`/prospects/${id}/followup`, { method: "POST", body: { subject: v("subject") } });
+        toast(`Follow-up ${f.n} marked sent`);
+        followupCard(box, id);
+      }
+    });
+  }
+
   // ------------------------------------------------------------ clients
   async function clients() {
     const bots = await api("/bots?kind=client");
@@ -402,9 +478,10 @@
         </form>
         <p class="sub" style="color:var(--muted);font-size:13px;margin:8px 0 0">We read their whole site, train the assistant on it and write the greeting and buttons. Takes about a minute.</p>
       </div>
-      ${bots.length ? `<div class="table"><table><thead><tr><th>Client</th><th>Knowledge</th><th>Conversations</th><th>Leads</th><th></th></tr></thead><tbody>
+      ${bots.length ? `<div class="table"><table><thead><tr><th>Client</th><th>Plan</th><th>Knowledge</th><th>Conversations</th><th>Leads</th><th></th></tr></thead><tbody>
         ${bots.map((b) => `<tr class="click" data-id="${b.id}">
           <td><div class="row" style="gap:10px"><span style="width:14px;height:14px;border-radius:4px;background:${esc(b.color)}"></span><div><b>${esc(b.businessName)}</b><div class="sub">${esc(b.siteUrl)}</div></div></div></td>
+          <td>${b.planName ? `${esc(b.planName)}<div class="sub">${b.billing === "paused" ? "paused" : b.billing === "trial" ? "trial" : usd(b.monthly) + "/mo"}</div>` : `<span class="sub">Not set</span>`}</td>
           <td>${b.pagesIndexed} pages${b.products ? ` · ${b.products} products` : ""}<div class="sub">${ago(b.lastCrawledAt)}</div></td>
           <td>${b.conversations}</td><td>${b.leads}</td>
           <td style="text-align:right"><a class="btn small" href="/demo/${b.id}" target="_blank" onclick="event.stopPropagation()">Test ↗</a></td></tr>`).join("")}
@@ -430,6 +507,7 @@
   }
 
   async function botDrawer(id) {
+    if (!status) await refreshStatus(); // plan list comes from the offer
     const b = await api(`/bots/${id}`);
     const c = b.contact || {};
     const body = openDrawer(`
@@ -447,6 +525,23 @@
         <div class="table"><table><thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Shown</th><th>Added</th></tr></thead><tbody>
         ${b.catalog.topProducts.map((p) => `<tr><td><a href="${href(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a></td><td>${esc(p.price)}${p.was ? ` <s style="color:var(--muted)">${esc(p.was)}</s>` : ""}</td><td>${p.in_stock === false ? '<span class="pill">Sold out</span>' : p.in_stock === true ? "In stock" : "–"}</td><td>${p.shown}</td><td>${p.added}</td></tr>`).join("")}
         </tbody></table></div>
+      </div>` : ""}
+      ${b.kind === "client" ? `<form class="card" id="billing-form" style="margin-bottom:14px">
+        <h2>Plan and billing</h2>
+        <div class="grid2">
+          <div><label>Plan</label><select name="plan">${(status?.offer?.tiers || []).map((t) => `<option value="${esc(t.id)}" ${t.id === (b.plan || "receptionist") ? "selected" : ""}>${esc(t.name)} (${esc(t.price)})</option>`).join("")}</select></div>
+          <div><label>Custom price/mo <small>blank = plan price</small></label><input name="monthly" type="number" min="0" step="1" value="${b.monthly || ""}"></div>
+          <div><label>Status</label><select name="billing">${["active", "trial", "paused"].map((x) => `<option ${x === (b.billing || "active") ? "selected" : ""}>${x}</option>`).join("")}</select></div>
+          <div><label>Client since</label><input name="clientSince" type="date" value="${esc(b.clientSince || "")}"></div>
+          <div><label>Contact name</label><input name="contactName" value="${esc(b.contactName || "")}"></div>
+          <div><label>Lead alerts and reports go to</label><input name="notifyEmail" type="email" value="${esc(b.notifyEmail || "")}"></div>
+        </div>
+        <div class="row" style="margin-top:12px"><button class="btn primary">Save plan</button></div>
+      </form>
+      <div class="card" id="report-card" style="margin-bottom:14px">
+        <div class="row" style="justify-content:space-between"><h2 style="margin:0">Monthly report</h2><input type="month" data-r="month" style="width:auto"></div>
+        <p class="sub" style="color:var(--muted);margin:6px 0 0">The email that shows them what they're paying for: chats, leads, after-hours help, top questions. Send it on the 1st; clients who see results keep paying.</p>
+        <div data-r="out"></div>
       </div>` : ""}
       <div class="card" style="margin-bottom:14px">
         <h2>Install on their website</h2>
@@ -484,6 +579,41 @@
       <div class="card" style="margin-top:14px"><h2>Pages it learned from</h2><div style="max-height:220px;overflow:auto;font-size:13px">${b.indexedPages.map((p) => `<div><a href="${href(p.url)}" target="_blank" rel="noopener">${esc(p.title || p.url)}</a></div>`).join("") || "None"}</div></div>`);
 
     seoCard(body.querySelector("#seo-card"), "bots", id);
+    if (b.kind === "client") {
+      body.querySelector("#billing-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        await api(`/bots/${id}`, { method: "PUT", body: {
+          plan: f.plan.value, monthly: f.monthly.value ? Number(f.monthly.value) : 0, billing: f.billing.value,
+          clientSince: f.clientSince.value, contactName: f.contactName.value, notifyEmail: f.notifyEmail.value,
+        } });
+        toast("Plan saved");
+      });
+      const rc = body.querySelector("#report-card");
+      const monthIn = rc.querySelector("[data-r=month]");
+      const last = new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1);
+      monthIn.value = `${last.getFullYear()}-${String(last.getMonth() + 1).padStart(2, "0")}`;
+      const loadReport = async () => {
+        const r = await api(`/bots/${id}/report?month=${encodeURIComponent(monthIn.value)}`);
+        const n = r.numbers;
+        rc.querySelector("[data-r=out]").innerHTML = `
+          ${n.conversations ? "" : `<div class="banner" style="margin:12px 0 0">No chats this month. Before sending, open their site and check the chat bubble shows up (the snippet may be missing).</div>`}
+          <div class="stats" style="margin-top:12px"><div class="stat"><span>Chats</span><b>${n.conversations}</b></div><div class="stat"><span>Leads</span><b>${n.leads}</b></div><div class="stat"><span>After hours</span><b>${n.afterHours}</b></div></div>
+          <label>To</label><input data-rf="to" value="${esc(r.to)}">
+          <label>Subject</label><input data-rf="subject" value="${esc(r.subject)}">
+          <label>Message</label><textarea data-rf="body" rows="12">${esc(r.body)}</textarea>
+          <div class="row" style="margin-top:12px"><button class="btn" data-ra="copy">Copy</button><a class="btn primary" data-ra="mailto" href="#">Open in my email app ↗</a></div>`;
+      };
+      monthIn.addEventListener("change", loadReport);
+      rc.addEventListener("click", (e) => {
+        const act = e.target.closest("[data-ra]")?.dataset.ra;
+        if (!act) return;
+        const v = (k) => rc.querySelector(`[data-rf=${k}]`).value;
+        if (act === "copy") copy(`Subject: ${v("subject")}\n\n${v("body")}`, "Report copied");
+        if (act === "mailto") { e.preventDefault(); location.href = `mailto:${encodeURIComponent(v("to"))}?subject=${encodeURIComponent(v("subject"))}&body=${encodeURIComponent(v("body"))}`; }
+      });
+      loadReport();
+    }
     body.addEventListener("click", async (e) => {
       const act = e.target.closest("[data-act]")?.dataset.act;
       if (act === "copy-snippet") copy(b.snippet, "Snippet copied");

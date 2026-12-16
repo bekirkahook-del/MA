@@ -12,6 +12,7 @@ export const AGENCY = {
 export const OFFER = {
   hook: "We rebuilt your website for free. It's yours to keep, no strings attached.",
   free: {
+    id: "free",
     name: "Free website refresh",
     price: "$0",
     includes: [
@@ -22,8 +23,12 @@ export const OFFER = {
   },
   tiers: [
     {
+      id: "receptionist",
       name: "AI Receptionist",
       price: "$149/mo",
+      monthly: 149,
+      // Optional checkout link (Stripe Payment Link or similar) shown after a prospect claims this plan.
+      payLink: process.env.PAY_LINK_RECEPTIONIST || "",
       includes: [
         "24/7 AI chat trained on your website, answering in seconds",
         "Captures name, phone and email from every serious visitor",
@@ -32,8 +37,11 @@ export const OFFER = {
       ],
     },
     {
+      id: "growth",
       name: "Growth",
       price: "$299/mo",
+      monthly: 299,
+      payLink: process.env.PAY_LINK_GROWTH || "",
       includes: [
         "Everything in AI Receptionist",
         "Monthly site updates and new pages on request",
@@ -56,3 +64,6 @@ export function withEmailFooter(body) {
   if (!/(not interested|unsubscribe|opt out|won't email again)/i.test(text)) lines.push(`Not interested? Reply "no" and I won't email again.`);
   return lines.length ? `${text}\n${lines.join("\n")}` : text;
 }
+
+export const PLANS = [OFFER.free, ...OFFER.tiers];
+export const planById = (id) => PLANS.find((p) => p.id === id) || null;

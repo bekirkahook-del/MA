@@ -13,11 +13,12 @@ import { buildChunks } from "./search.js";
 import { buildCatalog, catalogSummary, productBrief, formatPrice } from "./catalog.js";
 import { streamChat, analyzeBusiness, aiStatus } from "./ai.js";
 import { renderSite, accessibleBrand } from "./sitebuilder.js";
-import { OFFER, AGENCY, withEmailFooter } from "./offer.js";
+import { OFFER, AGENCY, withEmailFooter, planById } from "./offer.js";
 import { handleSample } from "./dev-samples.js";
 import { checkDraft, unwrapLinks, DAILY_SEND_LIMIT } from "./deliverability.js";
 import { auditSeo, applyLocation, buildSeoKit } from "./seo.js";
 import { isDefaultPassword, adminAllowed, startupProblem, safeWebUrl } from "./security.js";
+import { nextFollowup, followupDraft, monthlyReport, revenueSummary, planPrice } from "./sales.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(here, "..", "public");
@@ -320,6 +321,16 @@ async function saveLead(bot, conv, lead, source) {
 }
 
 // ---------------------------------------------------------------- prospects
+const EMAIL_STATUSES = ["draft", "sent", "replied", "claimed", "won", "lost"];
+
+// A prospect said yes on their preview page: record it and ping the agency right away.
+function notifyAgency(text, data) {
+  const hook = process.env.AGENCY_WEBHOOK_URL || process.env.LEAD_WEBHOOK_URL;
+  if (!hook) return;
+  fetch(hook, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, ...data }) })
+    .catch((e) => console.error("[agency webhook]", e.message));
+}
+
 const prospectQueue = [];
 let activeJobs = 0;
 const MAX_JOBS = 2;
@@ -486,9 +497,13 @@ const botSummary = (b) => ({
   createdAt: b.createdAt,
   conversations: db.find("conversations", (c) => c.botId === b.id).length,
   leads: db.find("leads", (l) => l.botId === b.id).length,
+  plan: b.plan || "",
+  planName: planById(b.plan)?.name || "",
+  billing: b.billing || "",
+  monthly: planPrice(b),
 });
 
-const EDITABLE = ["businessName", "botName", "greeting", "quickReplies", "summary", "instructions", "contact", "color", "position", "teaser", "leadCapture", "branding", "allowedOrigins", "siteUrl", "dailyLimit", "notifyEmail", "avatar"];
+const EDITABLE = ["businessName", "botName", "greeting", "quickReplies", "summary", "instructions", "contact", "color", "position", "teaser", "leadCapture", "branding", "allowedOrigins", "siteUrl", "dailyLimit", "notifyEmail", "avatar", "plan", "monthly", "billing", "contactName", "clientSince"];
 
 // ---------------------------------------------------------------- routes
 async function handle(req, res) {
@@ -601,6 +616,22 @@ async function handle(req, res) {
     }
     emit({ type: "done" });
     return res.end();
+  }
+
+  if (p === "/api/claim" && method === "POST") {
+    const body = await readJson(req);
+    const pr = db.get("prospects", String(body.prospectId || ""));
+    if (!pr || pr.status !== "ready") return send(res, 404, { error: "This preview isn't available any more." });
+    if (rateLimited(`claim:${clientIp(req)}`, 5, 600_000)) return send(res, 429, { error: "Too many submissions. Please try again later." });
+    const s = (v, n = 300) => String(v || "").trim().slice(0, n);
+    const plan = planById(s(body.plan, 40)) || planById("free");
+    const claim = { plan: plan.id, planName: plan.name, name: s(body.name, 120), email: s(body.email, 200), phone: s(body.phone, 40), note: s(body.note, 1000), at: new Date().toISOString() };
+    if (!claim.name || (!claim.email && !claim.phone)) return send(res, 400, { error: "Please add your name and an email or phone." });
+    if (claim.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(claim.email)) return send(res, 400, { error: "That email address doesn't look right." });
+    db.update("prospects", pr.id, { claim, emailStatus: ["won", "lost"].includes(pr.emailStatus) ? pr.emailStatus : "claimed" });
+    notifyAgency(`🎉 ${pr.businessName} claimed their site (${plan.name}): ${claim.name} · ${claim.phone} ${claim.email}${claim.note ? ` · "${claim.note}"` : ""}`, { type: "claim", prospectId: pr.id, businessName: pr.businessName, claim });
+    const payLink = plan.payLink ? safeWebUrl(plan.payLink) : "";
+    return send(res, 200, { ok: true, planName: plan.name, payLink: payLink || null });
   }
 
   if (p === "/api/lead" && method === "POST") {
@@ -720,11 +751,17 @@ function seoSource(kind, id) {
 }
 
 // Times of emails marked sent, and the bodies sent in the last day (minus one prospect).
+// Every email marked sent: pitches and follow-ups.
+function allSendTimes() {
+  return db.all("prospects").flatMap((x) => [x.sentAt, ...(x.followups || []).map((f) => f.sentAt)])
+    .map((t) => Date.parse(t || "")).filter(Number.isFinite);
+}
+
 function sendHistory(excludeId) {
   const sent = db.find("prospects", (x) => x.sentAt);
   const day = Date.now() - 24 * 3600 * 1000;
   return {
-    sentTimes: sent.map((x) => Date.parse(x.sentAt)).filter(Number.isFinite),
+    sentTimes: allSendTimes(),
     otherBodies: sent.filter((x) => x.id !== excludeId && Date.parse(x.sentAt) > day && x.email?.body).map((x) => x.email.body),
   };
 }
@@ -732,7 +769,7 @@ function sendHistory(excludeId) {
 function sentTodayCount() {
   const start = new Date();
   start.setHours(0, 0, 0, 0);
-  return db.find("prospects", (x) => x.sentAt && Date.parse(x.sentAt) >= start.getTime()).length;
+  return allSendTimes().filter((t) => t >= start.getTime()).length;
 }
 
 async function adminApi(req, res, p, method, url) {
@@ -746,6 +783,7 @@ async function adminApi(req, res, p, method, url) {
       offer: OFFER,
       passwordIsDefault: isDefaultPassword(ADMIN_PASSWORD),
       stats: stats(),
+      revenue: revenueSummary(db.all("bots"), db.all("prospects")),
       topQuestions: topQuestions(null, 8),
     });
   }
@@ -818,6 +856,11 @@ async function adminApi(req, res, p, method, url) {
       if (patch.color) patch.color = /^#[0-9a-f]{6}$/i.test(patch.color) ? patch.color : bot.color;
       if (patch.quickReplies) patch.quickReplies = [].concat(patch.quickReplies).map(String).filter(Boolean).slice(0, 6);
       if (patch.allowedOrigins) patch.allowedOrigins = [].concat(patch.allowedOrigins).map(String).map((s) => s.trim()).filter(Boolean);
+      if ("plan" in patch) patch.plan = planById(String(patch.plan)) ? String(patch.plan) : bot.plan || "receptionist";
+      if ("monthly" in patch) patch.monthly = Math.min(Math.max(Number(patch.monthly) || 0, 0), 100000);
+      if ("billing" in patch) patch.billing = ["active", "trial", "paused"].includes(patch.billing) ? patch.billing : "active";
+      if ("contactName" in patch) patch.contactName = str(patch.contactName, 120);
+      if ("clientSince" in patch) patch.clientSince = /^\d{4}-\d{2}-\d{2}$/.test(String(patch.clientSince)) ? patch.clientSince : bot.clientSince || "";
       if (patch.kind === undefined && body.kind === "client") patch.kind = "client"; // convert prospect → client
       db.update("bots", bot.id, patch);
       return send(res, 200, { ok: true });
@@ -901,10 +944,10 @@ async function adminApi(req, res, p, method, url) {
       const body = await readJson(req);
       const patch = {};
       if (body.email) patch.email = { ...pr.email, ...body.email };
-      if (body.emailStatus) patch.emailStatus = ["draft", "sent", "replied", "won", "lost"].includes(body.emailStatus) ? body.emailStatus : pr.emailStatus;
+      if (body.emailStatus) patch.emailStatus = EMAIL_STATUSES.includes(body.emailStatus) ? body.emailStatus : pr.emailStatus;
       // Remember when it went out, for the daily-limit and burst checks.
       if (patch.emailStatus === "sent" && pr.emailStatus !== "sent") patch.sentAt = new Date().toISOString();
-      if (patch.emailStatus === "draft") patch.sentAt = null;
+      if (patch.emailStatus === "draft") { patch.sentAt = null; patch.followups = []; }
       db.update("prospects", pr.id, patch);
       return send(res, 200, { ok: true });
     }
@@ -934,6 +977,39 @@ async function adminApi(req, res, p, method, url) {
     });
     const fixed = unwrapLinks(draft.body);
     return send(res, 200, { ...result, fixedBody: fixed !== draft.body ? fixed : null });
+  }
+  // Follow-up: the next short nudge for a prospect who got the pitch but hasn't answered. Draft only.
+  if ((m = p.match(/^\/prospects\/([\w]+)\/followup$/))) {
+    const pr = db.get("prospects", m[1]);
+    if (!pr) return send(res, 404, { error: "Not found" });
+    const next = nextFollowup(pr);
+    if (method === "GET") {
+      if (!next) return send(res, 200, { due: false, next: null, sent: pr.followups || [] });
+      const draft = followupDraft(pr, next.n);
+      return send(res, 200, { ...next, to: pr.email?.to || "", ...draft, body: withEmailFooter(draft.body), sent: pr.followups || [] });
+    }
+    if (method === "POST") {
+      // The user sent it from their own email: record it so the next one is timed from now.
+      if (!next?.due) return send(res, 409, { error: "No follow-up is due for this prospect yet." });
+      const body = await readJson(req);
+      const entry = { n: next.n, sentAt: new Date().toISOString(), subject: String(body.subject || "").slice(0, 300) };
+      db.update("prospects", pr.id, { followups: [...(pr.followups || []), entry] });
+      return send(res, 200, { ok: true, followup: entry, next: nextFollowup(db.get("prospects", pr.id)) });
+    }
+  }
+  // Monthly value report for a client: the email that shows what they're paying for. Draft only.
+  if ((m = p.match(/^\/bots\/([\w]+)\/report$/)) && method === "GET") {
+    const bot = db.get("bots", m[1]);
+    if (!bot) return send(res, 404, { error: "Not found" });
+    const report = monthlyReport(bot, {
+      conversations: db.find("conversations", (c) => c.botId === bot.id),
+      leads: db.find("leads", (l) => l.botId === bot.id),
+      month: url.searchParams.get("month") || "",
+    });
+    return send(res, 200, { ...report, to: bot.notifyEmail || bot.contact?.email || "" });
+  }
+  if (p === "/revenue" && method === "GET") {
+    return send(res, 200, revenueSummary(db.all("bots"), db.all("prospects")));
   }
   // SEO: audit of their current site + the kit their new site ships with. Files download one by one.
   if ((m = p.match(/^\/(prospects|bots)\/([\w]+)\/seo(?:\/([\w.-]+))?$/)) && method === "GET") {
@@ -979,7 +1055,17 @@ async function adminApi(req, res, p, method, url) {
   if ((m = p.match(/^\/prospects\/([\w]+)\/convert$/)) && method === "POST") {
     const pr = db.get("prospects", m[1]);
     if (!pr?.botId) return send(res, 400, { error: "Nothing to convert yet" });
-    db.update("bots", pr.botId, { kind: "client" });
+    // Carry over what they picked on the claim form, so billing and reports are right from day one.
+    const plan = planById(pr.claim?.plan)?.monthly ? pr.claim.plan : "receptionist";
+    const bot = db.get("bots", pr.botId);
+    db.update("bots", pr.botId, {
+      kind: "client",
+      plan: bot?.plan || plan,
+      billing: bot?.billing || "active",
+      contactName: bot?.contactName || pr.claim?.name || pr.contactName || "",
+      notifyEmail: bot?.notifyEmail || pr.claim?.email || pr.email?.to || "",
+      clientSince: bot?.clientSince || new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10), // local date
+    });
     db.update("prospects", pr.id, { emailStatus: "won" });
     return send(res, 200, { ok: true, botId: pr.botId });
   }

@@ -57,7 +57,15 @@ When the client's site changes, click **Re-learn website**.
    The **SEO** card scores their current site (0-100) the way we audit our own sites: HTTPS, title and meta description, H1, mobile tag, canonical, social cards, business structured data, FAQ data, sitemap.xml, robots.txt (including whether it blocks AI search), llms.txt, alt text, thin pages, speed. The pitch email mentions the biggest gap in plain words.
    The new site ships with the same SEO kit as ours: a "Name | Service in City" title, a meta description under 160 characters, canonical URL, social cards, structured data (the specific business type like `Dentist` or `Store`, with address, hours, services, FAQ and products), plus downloadable `robots.txt` (welcomes Google and AI search), `sitemap.xml`, `llms.txt` and the finished `index.html`. Preview pages are `noindex` so they never compete with the client's real site.
 4. The table shows when they open the preview link. That's your cue to follow up.
-5. When they say yes: **They said yes → make client**. The preview's assistant becomes a real client chatbot. Install the snippet on their live site (or put the new site live for them).
+   **Follow-ups** are drafted for you: the first 3 days after the pitch, the last 4 days after that, then we stop. The first one changes depending on whether they opened the preview; the last names their biggest SEO gap. The **Overview** lists who's due, people who opened the preview first. Send it yourself and press **I sent it** (it counts toward the daily limit).
+5. Every preview ends with a **"Keep this site. It's free."** section: the prospect picks the free site, AI Receptionist or Growth and leaves their name, email or phone. You get a 🎉 card on the prospect, a "Do these today" item on the Overview, and a message on `AGENCY_WEBHOOK_URL` (or `LEAD_WEBHOOK_URL`). Set `PAY_LINK_RECEPTIONIST` / `PAY_LINK_GROWTH` to a Stripe Payment Link and they can start paying on the spot. The site you hand over (the downloaded `index.html`) never includes this section.
+6. When they say yes: **They said yes → make client**. The preview's assistant becomes a real client chatbot, with the plan, contact name and email from their claim. Install the snippet on their live site (or put the new site live for them).
+
+## Keeping clients (and the money coming in)
+
+- **Overview** opens with monthly revenue (MRR and per year), claims waiting to go live, and the pipeline: pitches sent, preview opened, claimed or won.
+- Each client has **Plan and billing**: plan, an optional custom price, active / trial / paused, client since, and where lead alerts and reports go. Paused and trial clients don't count toward revenue.
+- Each client has a **Monthly report** draft: chats, questions answered, how many came in after hours, the leads by name, cart adds, top questions, questions the assistant is getting better at, and their SEO score. Clients on the base plan get a one-line Growth upsell. If a month had no chats, it warns you to check the snippet before sending. Send it on the 1st: clients who see what they're paying for keep paying.
 
 Prices and wording live in `src/offer.js` (currently free site + **AI Receptionist $149/mo** or **Growth $299/mo**; these are placeholders, set your own).
 
@@ -100,5 +108,6 @@ node test/ssrf-check.mjs                          # private network addresses ar
 node test/deliverability-check.mjs                # pre-send check flags the patterns that got emails blocked
 ALLOW_LOCAL_CRAWL=1 node test/seo-check.mjs       # SEO audit and kit (server running)
 node test/review-fixes-check.mjs                  # regressions from the PR review (password, links, crawl crashes, lead save)
+node test/sales-check.mjs                         # follow-up timing and wording, monthly reports, revenue, claim offer
 node test/chat-check.mjs                          # real shopping conversation (uses Claude credits)
 ```

@@ -2,7 +2,7 @@
 import { json, stripe, setBilling, getBilling, billingByCustomer, founderCount, FOUNDER_CAP, rebuildProList, UUID, getClub, setClub, setMemberAccess, clubCodeOk, clubActive, getClubRec, clubMemberOk, SITE } from "./_lib/common.mjs";
 import { verifyStripeSignature } from "@bekirkahook/shared";
 import { confirmedEmail, sendOne } from "./_lib/mail.mjs";
-import { partnerOf, recordSale, voidSale } from "./_lib/partner.mjs";
+import { partnerOf, recordSale, voidSale, payoutPartner } from "./_lib/partner.mjs";
 
 const secret = () => (process.env.STRIPE_WEBHOOK_SECRET || process.env.STRIPESECRETWEBHOOKMNA || "").trim();
 const PLANS = new Set(["monthly", "yearly", "founding", "season", "max", "maxyearly"]);
@@ -84,7 +84,7 @@ export default async (req) => {
       }
       // Partner code (e.g. arjun50): one ledger row per paid signup. Nothing is paid out here; a throw makes Stripe retry, and the row is write-once.
       const pc = partnerOf(o.metadata && o.metadata.partner);
-      if (pc && o.payment_status === "paid") await recordSale(pc, uid, o);
+      if (pc && o.payment_status === "paid") { await recordSale(pc, uid, o); await payoutPartner(pc).catch((e) => console.error("partner payout", String(e))); }
     } else if (ev.type === "charge.refunded" || ev.type === "charge.dispute.created") {
       // Money went back: a full refund or a dispute ends Pro now. Partial refunds keep access.
       const full = ev.type === "charge.dispute.created" || (o.refunded === true && o.amount_refunded >= o.amount);

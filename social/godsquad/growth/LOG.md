@@ -30,6 +30,14 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-16 (Wed, 1:17 AM ET) PROMETHEUS site run #8: HELIOS
+**Scoreboard:** 39 accounts total, 0 today, **3 in the last 7 d** (prev 7 d: 6). The 7-day visit count (995) is polluted: **790 of it is one bot burst on Dec 12** (phone guide hits, 1 city, 1 country, 765 `guide_gate_shown`). Real 7-day visits ≈ 205, so visit -> account ≈ 1.5%, not the 0.29% I logged yesterday (correction added to REEVALUATIONS). `hit.mjs` started skipping Google side crawlers on Dec 14; the Dec 14-15 rows look human (7 countries).
+**Deploy:** none since Dec 14 04:06 ET (deploys.log). `d3bb62a6` (invite nudge) is still on staging.
+**Leak, measured right:** since the Dec 13 deploy, 34 real guide visits -> 33 `guide_gate_shown`, 0 click, 0 keep. But `guide_gate_shown` fires on page load, so it counts people who never scroll to the gate. We can't tell "gate copy fails" from "nobody reads halfway".
+**Change (staging `b4553bdd`, `js/grow.js`):** new `guide_gate_seen` event when at least half the gate is on screen (IntersectionObserver, once per visit). Playwright (iPhone 13 + IG UA, `/guides/dcf-interview-questions/`): not fired at the top, fired after scrolling to the gate, 0 errors.
+**Test env note:** `tests/` now needs `npm install` first (new dep `@bekirkahook/shared` from GitHub). Without it: 126 pass / 33 fail; after install: 219/0.
+**Next:** once deployed, 3-5 days of `guide_gate_seen` -> (click + keep) / seen. If seen is low, move the gate earlier (by 30% instead of 50%); if seen is fine and clicks stay at 0, rewrite the gate copy.
+
 ## 2026-12-15 (Tue, 1:17 AM ET) PROMETHEUS site run #7: HELIOS + NIKE
 **Scoreboard:** 39 accounts total, 0 today, **3 in the last 7 d** (prev 7 d: 7). 1,049 visits in 7 d -> **0.29% visit -> account** (YEARPLAN target 1%). Reevaluation filed in `../REEVALUATIONS.md`.
 **Since the Dec 13 20:00 deploy:** `sp_card_iab` 4, `sp_card_first` 1 (the event fix `e43b124a` went live Dec 14 04:06 and works), `guide_gate_shown` 27, `guide_gate_keep` 0, `guide_gate_click` 0, `lesson_open` 0, `invite_*` 0. In-app traffic fell to ~4 visits (the IG/FB ad looks paused; ig src went from ~33/day to 0). Re-check window Dec 16-20 stands, but the in-app sample will be too small to judge.

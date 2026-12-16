@@ -31,3 +31,4 @@ Balance check = 242,266 limit minus account_get_usage character_count.
 | 2026-12-14 | ATHENA v2 Big Ten rivalry: Liam voice 188 + 2 nano-banana 9:16 2K stills 458 (held, critic 86) | 646 | ~83,754 |
 | 2026-12-15 | APOLLO v1 career-quiz ad: Liam voice 182; HeyGen hook 3.05 s 606; 1 new still mom-call-sheepish 153 (50% MCP price) | 941 | ~80,377 (V1 share 3,006) |
 | 2026-12-15 | ATHENA v2 Ivy ranked: Liam voice 193 + 1 nano-banana 9:16 2K still 229 (held, critic 90 -> 82) | 422 | ~79,955 |
+| 2026-12-16 | APOLLO v1 DCF template ad: Liam voice 175; 1 new still professor-bold-dorm 153 (50% MCP price, 305 listed); 0 HeyGen | 328 | ~79,475 (V1 cap 1,570) |

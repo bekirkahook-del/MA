@@ -141,7 +141,9 @@ function checkSubject(subject, add) {
 function checkBody(body, add, { sender }) {
   const b = String(body || "");
   if (!b.trim()) return add("block", "body-missing", "The message is empty.");
-  const placeholder = b.match(/\[(your name|name|company|first name|business)\]|\{\{[^}]*\}\}|<[A-Z_ ]{3,}>|\bXXX\b/i);
+  // Template markers only: [Your name], {{first_name}}, <FIRST_NAME>, XXX. Real HTML tags like <div> are not placeholders.
+  const placeholder = b.match(/\[(your name|name|company|first name|business)\]|\{\{[^}]*\}\}|\bXXX\b/i)
+    || b.match(/<[A-Z][A-Z_ ]*_[A-Z_ ]*>|<(NAME|COMPANY|BUSINESS|CITY|FIRSTNAME)>/);
   if (placeholder) add("block", "body-placeholder", `There's an unfilled placeholder: ${placeholder[0]}.`);
 
   const words = b.split(/\s+/).filter(Boolean).length;

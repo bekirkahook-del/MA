@@ -23,6 +23,7 @@
   var state = load() || { sessionId: uid(), messages: [], open: false, teaserSeen: false, leadDone: false };
   var cfg = null;
   var busy = false;
+  var inflight = null; // AbortController of the reply being streamed, so reset can cancel it
   var unread = 0;
 
   function uid() {
@@ -49,6 +50,12 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  // Undo esc(): md() escapes the whole message first, so URLs inside it arrive as entities.
+  function unesc(s) {
+    return String(s).replace(/&(amp|lt|gt|quot|#39);/g, function (_, e) {
+      return { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" }[e];
+    });
+  }
   function safeHref(u) {
     try {
       var x = new URL(u, location.href);
@@ -66,12 +73,12 @@
       function hold(html) { links.push(html); return "\u0000" + (links.length - 1) + "\u0000"; }
       t = t
         .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, text, href) {
-          return hold('<a href="' + esc(safeHref(href.replace(/&amp;/g, "&"))) + '" target="_blank" rel="noopener">' + text + "</a>");
+          return hold('<a href="' + esc(safeHref(unesc(href))) + '" target="_blank" rel="noopener">' + text + "</a>");
         })
         .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, function (_, pre, href) {
           var clean = href.replace(/[.,;:!?]+$/, "");
           var tail = href.slice(clean.length);
-          return pre + hold('<a href="' + esc(safeHref(clean.replace(/&amp;/g, "&"))) + '" target="_blank" rel="noopener">' + clean.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") + "</a>") + tail;
+          return pre + hold('<a href="' + esc(safeHref(unesc(clean))) + '" target="_blank" rel="noopener">' + clean.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") + "</a>") + tail;
         })
         .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
         .replace(/(^|[^*\w])[*_]([^*_\n]+)[*_](?=[^*\w]|$)/g, "$1<em>$2</em>")
@@ -595,6 +602,9 @@ textarea.t{flex:1;border:0;outline:0;resize:none;font-size:15px;max-height:120px
     badge.style.display = unread ? "flex" : "none";
   }
   function reset() {
+    // Stop any reply still streaming: it belongs to the old conversation.
+    if (inflight) { try { inflight.abort(); } catch (e) {} inflight = null; }
+    busy = false;
     state = { sessionId: uid(), messages: [], open: true, teaserSeen: true, leadDone: false };
     save();
     render();
@@ -646,6 +656,11 @@ textarea.t{flex:1;border:0;outline:0;resize:none;font-size:15px;max-height:120px
     scroll();
 
     var msg = { role: "assistant", text: "", sources: [], id: null, products: [] };
+    var convo = state; // the conversation this reply belongs to
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    inflight = ctrl;
+    var started = false; // the server began a reply
+    var finished = false; // set when the server's "done" event arrives
     var view = null;
     var pending = "";
     var raf = null;
@@ -662,7 +677,8 @@ textarea.t{flex:1;border:0;outline:0;resize:none;font-size:15px;max-height:120px
         return fetch(API + "/api/chat", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ botId: BOT, sessionId: state.sessionId, message: text, page: { url: location.href, title: document.title }, cart: cart || undefined }),
+          body: JSON.stringify({ botId: BOT, sessionId: convo.sessionId, message: text, page: { url: location.href, title: document.title }, cart: cart || undefined }),
+          signal: ctrl ? ctrl.signal : undefined,
         });
       })
       .then(function (res) {
@@ -684,7 +700,7 @@ textarea.t{flex:1;border:0;outline:0;resize:none;font-size:15px;max-height:120px
               if (!line) return;
               var ev;
               try { ev = JSON.parse(line.slice(6)); } catch (e) { return; }
-              if (ev.type === "start") msg.id = ev.id;
+              if (ev.type === "start") { msg.id = ev.id; started = true; }
               else if (ev.type === "text") { msg.text += ev.text; if (!raf) raf = requestAnimationFrame(flush); }
               else if (ev.type === "sources") msg.sources = ev.sources;
               else if (ev.type === "products" && ev.products && ev.products.length) {
@@ -698,7 +714,8 @@ textarea.t{flex:1;border:0;outline:0;resize:none;font-size:15px;max-height:120px
                 scroll();
               }
               else if (ev.type === "error") { msg.text = msg.text || ev.message; if (!raf) raf = requestAnimationFrame(flush); }
-              else if (ev.type === "lead") { state.leadDone = true; }
+              else if (ev.type === "lead") { convo.leadDone = true; }
+              else if (ev.type === "done") { finished = true; }
             });
             return pump();
           });
@@ -706,10 +723,24 @@ textarea.t{flex:1;border:0;outline:0;resize:none;font-size:15px;max-height:120px
         return pump();
       })
       .catch(function (err) {
+        if (convo !== state) return; // reset while streaming: nothing to report
         msg.text = msg.text || (err && err.message) || "Sorry, something went wrong.";
         msg.id = null;
       })
       .then(function () {
+        if (inflight === ctrl) inflight = null;
+        // The visitor started a new chat while this reply was streaming: drop it.
+        if (convo !== state) {
+          if (raf) cancelAnimationFrame(raf);
+          typingRow.remove();
+          return;
+        }
+        // Stream ended without the server's "done": the connection dropped mid-reply.
+        if (started && !finished) {
+          msg.incomplete = true;
+          msg.id = null; // can't rate a reply the server never finished
+          msg.text = (msg.text ? msg.text + "\n\n" : "") + "_The connection dropped before this reply finished. Please send your message again._";
+        }
         if (raf) cancelAnimationFrame(raf);
         flush();
         view.col.appendChild(metaRow(msg));

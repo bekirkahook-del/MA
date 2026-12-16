@@ -16,12 +16,22 @@ import { renderSite, accessibleBrand } from "./sitebuilder.js";
 import { OFFER, AGENCY, withEmailFooter } from "./offer.js";
 import { handleSample } from "./dev-samples.js";
 import { checkDraft, unwrapLinks, DAILY_SEND_LIMIT } from "./deliverability.js";
+import { auditSeo, applyLocation, buildSeoKit } from "./seo.js";
+import { isDefaultPassword, adminAllowed, startupProblem, safeWebUrl } from "./security.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(here, "..", "public");
 const PORT = Number(process.env.PORT || 8787);
 const PUBLIC_URL = (process.env.PUBLIC_URL || `http://localhost:${PORT}`).replace(/\/$/, "");
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "change-me";
+{
+  // Refuse to run on a public address with a default admin password.
+  const problem = startupProblem({ password: ADMIN_PASSWORD, publicUrl: PUBLIC_URL });
+  if (problem) {
+    console.error(`\n  Not starting: ${problem}\n`);
+    process.exit(1);
+  }
+}
 const ADMIN_TOKEN = crypto.createHash("sha256").update(`wa-admin:${ADMIN_PASSWORD}`).digest("hex");
 
 // ---------------------------------------------------------------- helpers
@@ -120,6 +130,8 @@ function overDailyLimit(botId, limit) {
 }
 
 function isAdmin(req) {
+  // With the default password the cookie value is guessable, so only this machine may use it.
+  if (!adminAllowed({ password: ADMIN_PASSWORD, req })) return false;
   const cookie = req.headers.cookie || "";
   const m = cookie.match(/(?:^|;\s*)wa_admin=([a-f0-9]{64})/);
   if (!m) return false;
@@ -211,8 +223,41 @@ async function createClientBot({ url, name }) {
   const crawl = url ? await crawlSite(url) : null;
   if (url && !crawl.ok) throw Object.assign(new Error(`Couldn't read that website (${crawl.reason}).`), { status: 422 });
   const catalog = crawl ? await buildCatalog(crawl) : null;
+  if (crawl) crawl.seo = await safeSeoAudit(crawl);
   const analysis = crawl ? await analyzeBusiness(crawl, { businessName: name, previewUrl: PUBLIC_URL, catalog }) : null;
-  return makeBot({ name, url, analysis, crawl, catalog, kind: "client" });
+  const bot = makeBot({ name, url, analysis, crawl, catalog, kind: "client" });
+  if (crawl && analysis) db.update("bots", bot.id, { seo: seoRecord(crawl, analysis) });
+  return db.get("bots", bot.id);
+}
+
+async function safeSeoAudit(crawl) {
+  try {
+    return await auditSeo(crawl);
+  } catch (err) {
+    console.error("[seo] audit failed:", err.message);
+    return null;
+  }
+}
+
+// What the SEO tab needs later without re-running the AI analysis.
+function seoRecord(crawl, analysis) {
+  const A = analysis;
+  return {
+    audit: applyLocation(crawl.seo, crawl, A.location),
+    analysis: {
+      businessName: A.businessName, industry: A.industry, location: A.location, oneLiner: A.oneLiner,
+      summaryForChatbot: A.summaryForChatbot, services: A.services, contact: A.contact, revamp: { faq: A.revamp?.faq || [] },
+    },
+    facts: { logo: crawl.facts.logo, ogImage: crawl.facts.ogImage, socials: crawl.facts.socials || [] },
+  };
+}
+
+function siteRoot(u) {
+  try {
+    return `${new URL(u).origin}/`;
+  } catch {
+    return "";
+  }
 }
 
 async function recrawlBot(bot) {
@@ -226,6 +271,22 @@ async function recrawlBot(bot) {
     catalog: catalog.products.length ? catalog : bot.catalog || null,
     lastCrawledAt: new Date().toISOString(),
   });
+  // Refresh the SEO audit too; the business facts behind the kit stay as analyzed.
+  crawl.seo = await safeSeoAudit(crawl);
+  if (!crawl.seo) return;
+  if (bot.seo?.analysis) {
+    db.update("bots", bot.id, { seo: { ...bot.seo, audit: applyLocation(crawl.seo, crawl, bot.seo.analysis.location), facts: { ...bot.seo.facts, socials: crawl.facts.socials || [] } } });
+  } else {
+    // Bots made before the SEO tab existed: build the kit from what the bot already knows.
+    const summary = bot.summary || "";
+    db.update("bots", bot.id, {
+      seo: seoRecord(crawl, {
+        businessName: bot.businessName, industry: "", location: "",
+        oneLiner: summary.split(/(?<=\.)\s/)[0] || `${bot.businessName}.`,
+        summaryForChatbot: summary, services: [], contact: bot.contact, revamp: { faq: [] },
+      }),
+    });
+  }
 }
 
 // ---------------------------------------------------------------- leads
@@ -305,6 +366,7 @@ async function processProspect(id) {
   }
   db.update("prospects", id, { status: "analyzing", note: "Studying the business and writing the new site…" });
   const catalog = await buildCatalog(crawl);
+  crawl.seo = await safeSeoAudit(crawl);
   const previewUrl = `${PUBLIC_URL}/preview/${id}`;
   const analysis = await analyzeBusiness(crawl, { businessName: p.businessName, previewUrl, contactName: p.contactName, catalog });
   const bot = makeBot({ name: p.businessName, url: p.url, analysis, crawl, catalog, kind: "prospect", prospectId: id });
@@ -315,15 +377,23 @@ async function processProspect(id) {
     botId: bot.id,
     previewUrl,
     analysis,
-    facts: { logo: crawl.facts.logo, ogImage: crawl.facts.ogImage, emails: crawl.facts.emails, phones: crawl.facts.phones },
+    facts: { logo: crawl.facts.logo, ogImage: crawl.facts.ogImage, emails: crawl.facts.emails, phones: crawl.facts.phones, socials: crawl.facts.socials || [] },
+    seo: applyLocation(crawl.seo, crawl, analysis.location),
     audit: { ...crawl.audit, products: catalog.products.length, storePlatform: catalog.products.length ? catalog.platform : null },
     email: {
-      to: p.email || crawl.facts.emails[0] || "",
+      // On a retry p.email is the previous draft object; keep the address that was in it.
+      to: previousAddress(p.email) || crawl.facts.emails[0] || "",
       subject: analysis.email.subject,
       body: withEmailFooter(analysis.email.body),
     },
     readyAt: new Date().toISOString(),
   });
+}
+
+function previousAddress(email) {
+  let v = email;
+  for (let i = 0; i < 5 && v && typeof v === "object"; i++) v = v.to;
+  return typeof v === "string" ? v : "";
 }
 
 function parseProspectLines(text) {
@@ -587,13 +657,13 @@ async function handle(req, res) {
     if (!pr || pr.status !== "ready") return send(res, 404, "Preview not found", { "content-type": "text/html" });
     db.update("prospects", pr.id, { views: (pr.views || 0) + 1, lastViewedAt: new Date().toISOString() });
     const bot = db.get("bots", pr.botId);
-    const html = renderSite({ analysis: pr.analysis, facts: pr.facts, botId: pr.botId, baseUrl: PUBLIC_URL, prospectId: pr.id, products: bot?.catalog?.products || [] });
-    return send(res, 200, html, { "content-type": "text/html; charset=utf-8" });
+    const html = renderSite({ analysis: pr.analysis, facts: pr.facts, botId: pr.botId, baseUrl: PUBLIC_URL, prospectId: pr.id, products: bot?.catalog?.products || [], siteUrl: siteRoot(pr.url), preview: true });
+    return send(res, 200, html, { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex, nofollow" });
   }
   if ((m = p.match(/^\/demo\/([\w]+)$/))) {
     const bot = db.get("bots", m[1]);
     if (!bot) return send(res, 404, "Not found");
-    return send(res, 200, demoPage(bot), { "content-type": "text/html; charset=utf-8" });
+    return send(res, 200, demoPage(bot), { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex, nofollow" });
   }
   // Dev only: a fictional old-style business site to test the crawler and pipeline against.
   if (process.env.ALLOW_LOCAL_CRAWL && (m = p.match(/^\/sample-business\/([\w-]+\.html)?$/))) {
@@ -609,6 +679,9 @@ async function handle(req, res) {
   if (p === "/admin/api/login" && method === "POST") {
     const body = await readJson(req);
     if (rateLimited(`login:${clientIp(req)}`, 10, 600_000)) return send(res, 429, { error: "Too many attempts" });
+    if (!adminAllowed({ password: ADMIN_PASSWORD, req })) {
+      return send(res, 403, { error: "The admin password is still the default. Set ADMIN_PASSWORD in .env; until then the dashboard only opens on the computer running the server." });
+    }
     const given = crypto.createHash("sha256").update(`wa-admin:${String(body.password || "")}`).digest("hex");
     if (!crypto.timingSafeEqual(Buffer.from(given), Buffer.from(ADMIN_TOKEN))) return send(res, 401, { error: "Wrong password" });
     const secure = PUBLIC_URL.startsWith("https") ? "; Secure" : "";
@@ -620,6 +693,30 @@ async function handle(req, res) {
   }
 
   return send(res, 404, "Not found");
+}
+
+// Everything the SEO tab needs for a prospect (rebuilt site) or a client bot (their own site).
+function seoSource(kind, id) {
+  if (kind === "prospects") {
+    const pr = db.get("prospects", id);
+    if (!pr?.analysis) return null;
+    const bot = pr.botId ? db.get("bots", pr.botId) : null;
+    const products = bot?.catalog?.products || [];
+    const siteUrl = siteRoot(pr.url);
+    return {
+      audit: pr.seo || null,
+      analysis: pr.analysis,
+      facts: pr.facts,
+      products,
+      siteUrl,
+      updated: pr.readyAt,
+      // The finished site, ready to put live on their domain: indexable, canonical to their domain.
+      html: () => renderSite({ analysis: pr.analysis, facts: pr.facts, botId: pr.botId, baseUrl: PUBLIC_URL, prospectId: pr.id, products, siteUrl, preview: false }),
+    };
+  }
+  const bot = db.get("bots", id);
+  if (!bot?.seo?.analysis) return null;
+  return { audit: bot.seo.audit, analysis: bot.seo.analysis, facts: bot.seo.facts, products: bot.catalog?.products || [], siteUrl: siteRoot(bot.siteUrl), updated: bot.lastCrawledAt };
 }
 
 // Times of emails marked sent, and the bodies sent in the last day (minus one prospect).
@@ -647,7 +744,7 @@ async function adminApi(req, res, p, method, url) {
       publicUrl: PUBLIC_URL,
       agency: AGENCY,
       offer: OFFER,
-      passwordIsDefault: ADMIN_PASSWORD === "change-me",
+      passwordIsDefault: isDefaultPassword(ADMIN_PASSWORD),
       stats: stats(),
       topQuestions: topQuestions(null, 8),
     });
@@ -838,6 +935,35 @@ async function adminApi(req, res, p, method, url) {
     const fixed = unwrapLinks(draft.body);
     return send(res, 200, { ...result, fixedBody: fixed !== draft.body ? fixed : null });
   }
+  // SEO: audit of their current site + the kit their new site ships with. Files download one by one.
+  if ((m = p.match(/^\/(prospects|bots)\/([\w]+)\/seo(?:\/([\w.-]+))?$/)) && method === "GET") {
+    const src = seoSource(m[1], m[2]);
+    if (!src) return send(res, 404, { error: m[1] === "bots" ? "No SEO data yet: re-read the website first." : "Not ready yet" });
+    const kit = buildSeoKit({ analysis: src.analysis, facts: src.facts, products: src.products, siteUrl: src.siteUrl, updated: src.updated });
+    const file = m[3];
+    if (!file) {
+      return send(res, 200, {
+        audit: src.audit,
+        siteUrl: kit.url,
+        title: kit.title,
+        description: kit.description,
+        schemaType: kit.schemaType,
+        schemaTag: kit.schemaTag,
+        headTags: kit.head,
+        files: src.html ? ["index.html", "robots.txt", "sitemap.xml", "llms.txt"] : ["robots.txt", "sitemap.xml", "llms.txt", "schema.html"],
+      });
+    }
+    const files = {
+      "robots.txt": [kit.robotsTxt, "text/plain"],
+      "sitemap.xml": [kit.sitemapXml, "application/xml"],
+      "llms.txt": [kit.llmsTxt, "text/plain"],
+      "schema.html": [`${kit.head}\n${kit.schemaTag}\n`, "text/plain"],
+      ...(src.html ? { "index.html": [src.html(), "text/html"] } : {}),
+    };
+    const f = files[file];
+    if (!f) return send(res, 404, { error: "Unknown file" });
+    return send(res, 200, f[0], { "content-type": `${f[1]}; charset=utf-8`, "content-disposition": `attachment; filename="${file}"` });
+  }
   if ((m = p.match(/^\/prospects\/([\w]+)\/retry$/)) && method === "POST") {
     const pr = db.get("prospects", m[1]);
     if (!pr?.url) return send(res, 400, { error: "No website to retry" });
@@ -895,5 +1021,5 @@ server.listen(PORT, () => {
   console.log(`Web Associates AI running at ${PUBLIC_URL}`);
   console.log(`  Dashboard: ${PUBLIC_URL}/admin`);
   console.log(`  Claude:    ${ai.enabled ? `on (${ai.model})` : `OFF, demo mode (${ai.reason})`}`);
-  if (ADMIN_PASSWORD === "change-me") console.log("  WARNING: set ADMIN_PASSWORD in .env before going live.");
+  if (isDefaultPassword(ADMIN_PASSWORD)) console.log("  WARNING: default ADMIN_PASSWORD: the dashboard only opens from this computer until you set one in .env.");
 });

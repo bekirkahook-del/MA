@@ -141,10 +141,14 @@ export async function fetchJson(url, timeoutMs = 15000) {
 }
 
 const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", hellip: "…", copy: "©", reg: "®", trade: "™" };
+// Out-of-range or surrogate code points (e.g. "&#99999999;") would throw; keep the entity text instead.
+function codePoint(n, original) {
+  return Number.isInteger(n) && n >= 0 && n <= 0x10ffff && !(n >= 0xd800 && n <= 0xdfff) ? String.fromCodePoint(n) : original;
+}
 export function decodeEntities(s) {
   return String(s)
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&#(\d+);/g, (m, n) => codePoint(Number(n), m))
+    .replace(/&#x([0-9a-f]+);/gi, (m, n) => codePoint(parseInt(n, 16), m))
     .replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m);
 }
 
@@ -221,9 +225,29 @@ function pageFacts(html, url) {
   const socials = extractLinks(html, url).filter((l) =>
     /(facebook|instagram|linkedin|twitter|x\.com|tiktok|youtube|yelp|google\.com\/maps|g\.page)/i.test(l),
   );
+  // SEO signals: canonical, robots meta, structured data types, social cards.
+  const canonical = html.match(/<link\b[^>]*rel\s*=\s*["']?canonical["']?[^>]*>/i)?.[0];
+  const robotsMeta = (meta(html, "robots") || "").toLowerCase();
+  const schemaTypes = new Set();
+  for (const m of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const walk = (o) => {
+        if (!o || typeof o !== "object") return;
+        if (Array.isArray(o)) return o.forEach(walk);
+        for (const t of [].concat(o["@type"] || [])) schemaTypes.add(String(t));
+        if (o["@graph"]) walk(o["@graph"]);
+      };
+      walk(JSON.parse(m[1].trim()));
+    } catch {}
+  }
   return {
     title,
     description,
+    canonical: canonical ? safeUrl(attr(canonical, "href"), url) : null,
+    noindex: /noindex/.test(robotsMeta),
+    schemaTypes: [...schemaTypes],
+    hasOgTags: Boolean(meta(html, "og:title") || meta(html, "og:image")),
+    lang: html.match(/<html\b[^>]*\blang\s*=\s*["']?([\w-]+)/i)?.[1] || "",
     h1s,
     h2s,
     emails,
@@ -386,16 +410,22 @@ export async function robotsRules(origin) {
 async function sitemapUrls(origin) {
   const res = await fetchText(`${origin}/sitemap.xml`, 8000);
   if (!res.ok || !res.body.includes("<loc>")) return [];
-  const locs = [...res.body.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)].map((m) => decodeEntities(m[1]));
+  // Malformed <loc> entries are dropped instead of throwing and failing the whole crawl.
+  const locsOf = (xml) => [...String(xml || "").matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)]
+    .map((m) => safeUrl(decodeEntities(m[1]), origin)).filter(Boolean);
+  const locs = locsOf(res.body);
   // A sitemap index points at more sitemaps (Shopify's look like sitemap_products_1.xml?from=1&to=99).
   // Read a few, product and page sitemaps first.
-  const isMap = (l) => /\.xml(\.gz)?(\?|$)/i.test(new URL(l, origin).pathname + "?") || /sitemap/i.test(new URL(l, origin).pathname);
+  const isMap = (l) => {
+    const path = new URL(l).pathname;
+    return /\.xml(\.gz)?$/i.test(path) || /sitemap/i.test(path);
+  };
   const nested = locs.filter(isMap).sort((a, b) => (/product|page/i.test(b) ? 1 : 0) - (/product|page/i.test(a) ? 1 : 0)).slice(0, 4);
   const pages = locs.filter((l) => !isMap(l));
   for (const n of nested) {
-    if (new URL(n, origin).origin !== new URL(origin).origin) continue;
+    if (new URL(n).origin !== new URL(origin).origin) continue;
     const r = await fetchText(n, 8000);
-    pages.push(...[...r.body.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)].map((m) => decodeEntities(m[1])).filter((l) => !isMap(l)));
+    if (r.ok) pages.push(...locsOf(r.body).filter((l) => !isMap(l)));
   }
   return pages;
 }
@@ -466,7 +496,14 @@ async function crawlFrom(first, { maxPages, maxProductPages, onProgress }, reque
     const f = pageFacts(res.body, res.url);
     const text = htmlToText(res.body);
     if (text.length < 40) return;
-    pages.push({ url: res.url, title: f.title, description: f.description, text: text.slice(0, 40000) });
+    pages.push({
+      url: res.url, title: f.title, description: f.description, text: text.slice(0, 40000),
+      seo: {
+        h1Count: f.h1s.length, canonical: f.canonical, noindex: f.noindex, schemaTypes: f.schemaTypes,
+        imageCount: f.imageCount, imagesWithoutAlt: f.imagesWithoutAlt, words: text.split(/\s+/).length,
+        hasOgTags: f.hasOgTags, loadMs: res.ms || null,
+      },
+    });
     for (const e of f.emails) if (!facts.emails.includes(e)) facts.emails.push(e);
     for (const p of f.phones) if (!facts.phones.includes(p)) facts.phones.push(p);
     if (!facts.hasBookingLink && f.hasBookingLink) facts.hasBookingLink = true;

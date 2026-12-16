@@ -170,6 +170,16 @@ function fromPages(pageProducts, currencyHint) {
  * Build the catalog for a crawled site.
  * Returns { platform, currency, products, source, updatedAt } (products may be empty for service businesses).
  */
+function webUrl(u, base) {
+  if (!u) return "";
+  try {
+    const x = new URL(String(u), base);
+    return x.protocol === "https:" || x.protocol === "http:" ? x.toString() : "";
+  } catch {
+    return "";
+  }
+}
+
 export async function buildCatalog(crawl) {
   const origin = new URL(crawl.finalUrl).origin;
   const allowed = crawl.allowed || (() => true);
@@ -200,6 +210,12 @@ export async function buildCatalog(crawl) {
 
   const currency = products.find((p) => p.currency)?.currency || pageCurrency || "";
   for (const p of products) if (!p.currency) p.currency = currency;
+  // Store data is untrusted: only keep plain web links (no javascript:, data: and so on).
+  products = products.filter((p) => {
+    p.url = webUrl(p.url, origin);
+    p.image = webUrl(p.image, origin) || null;
+    return Boolean(p.url);
+  });
   return { platform: platform || (products.length ? "custom" : null), currency, products, source, updatedAt: new Date().toISOString() };
 }
 

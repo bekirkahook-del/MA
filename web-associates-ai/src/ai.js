@@ -3,6 +3,7 @@
 //  - analyzeBusiness: reads a crawled site and produces the revamp + pitch content
 // If Claude credentials are missing, both fall back to a non-AI "demo mode"
 // so the product still runs end to end for testing.
+import { seoSummaryLines } from "./seo.js";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -309,7 +310,7 @@ function sourcesUsed(reply, passages) {
   return ranked.filter((r) => r.score >= 0.3 && r.score >= top * 0.75).slice(0, 2).map(({ url, title }) => ({ url, title }));
 }
 
-async function runTool(tu, { products, saveLead, shown }) {
+export async function runTool(tu, { products, saveLead, shown }) {
   const input = tu.input && typeof tu.input === "object" ? tu.input : null;
   const fail = (msg) => ({ isError: true, content: msg });
   if (!input) return fail("INVALID_JSON: the tool input was not a valid object. Try again.");
@@ -317,7 +318,13 @@ async function runTool(tu, { products, saveLead, shown }) {
   if (tu.name === "capture_lead") {
     const lead = validLead(input);
     if (!lead) return fail("Missing details: a name and a valid email or phone number are required. Ask the visitor for what is missing.");
-    await saveLead(lead);
+    try {
+      await saveLead(lead);
+    } catch (err) {
+      // Don't break the whole reply: tell the model so it can give the visitor another way to reach the team.
+      console.error("[chat] saving lead failed:", err.message);
+      return fail("Saving the details failed on our side. Apologize briefly and give the visitor the business's phone or email (from the business info) so they can reach the team directly.");
+    }
     return { content: "Saved. The team has been notified and will follow up.", events: [{ type: "lead", lead }] };
   }
 
@@ -460,6 +467,7 @@ function auditFacts(crawl, catalog) {
     `Online booking link: ${a.hasOnlineBooking ? "yes" : "no"}`,
     `Emails found: ${f.emails.join(", ") || "none"}; phones found: ${f.phones.join(", ") || "none"}`,
     `Pages crawled: ${a.pagesFound}`,
+    ...seoSummaryLines(crawl.seo),
     `Today's date: ${new Date().toISOString().slice(0, 10)}`,
   ].join("\n");
 }
@@ -502,6 +510,7 @@ ${offerText}
 Email rules:
 - Open with one concrete, specific observation that proves we actually looked at their site and business (a real service, detail or problem), not flattery.
 - Say we rebuilt their site for free and they can keep it; give the preview link on its own line.
+- If the audit shows real SEO gaps (no business structured data, missing title or description, no sitemap, blocked from search), mention the single biggest one in plain words and that the new site fixes it ("so you show up when people search for a dentist in Springfield"). No jargon, no score.
 - Mention the AI assistant answering visitors 24/7 and capturing leads as the optional paid upgrade, with the starting price, in one or two sentences. No pressure.${isStore ? "\n- They sell online: frame the assistant as a shopping assistant that finds the right product for each visitor (use one of their real products as the example) and lets them add it to the cart right in the chat, so fewer shoppers leave without buying." : ""}
 - End with a low-friction question (e.g. "Want me to put it live for you?"). Sign off as ${AGENCY.sender || "[Your name]"}, ${AGENCY.name}${AGENCY.phone ? `, ${AGENCY.phone}` : ""}.
 - No buzzwords, no exclamation marks, no "I hope this email finds you well". Write like a real local person.

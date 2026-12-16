@@ -2,6 +2,7 @@
 // Output is a single self-contained HTML page with the AI chatbot installed.
 import { AGENCY } from "./offer.js";
 import { formatPrice } from "./catalog.js";
+import { buildSeoKit } from "./seo.js";
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -39,7 +40,9 @@ function prettyPhone(p) {
   return us.length === 10 ? `(${us.slice(0, 3)}) ${us.slice(3, 6)}-${us.slice(6)}` : String(p || "");
 }
 
-export function renderSite({ analysis, facts, botId, baseUrl, prospectId, products = [] }) {
+// siteUrl: the address the site will live at (their domain), used for canonical/schema.
+// preview: served from our server as a preview, so it must stay out of search results.
+export function renderSite({ analysis, facts, botId, baseUrl, prospectId, products = [], siteUrl, preview = true }) {
   const A = analysis;
   const brand = accessibleBrand(A.revamp.brandColorHex);
   const [r, g, b] = hexToRgb(brand);
@@ -51,6 +54,9 @@ export function renderSite({ analysis, facts, botId, baseUrl, prospectId, produc
   const ctaHref = isStore ? "#shop" : c.bookingUrl || phoneHref || "#contact";
   const logo = facts?.logo;
   const year = new Date().getFullYear();
+  const kit = buildSeoKit({ analysis: A, facts, products, siteUrl: siteUrl || `${baseUrl}/preview/${prospectId}` });
+  // A preview on our domain would compete with their real site in Google: keep it out of the index.
+  const seoHead = preview ? kit.head.replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, nofollow">') : kit.head;
 
   const services = (A.services || []).slice(0, 8).map(
     (s, i) => `<article class="card reveal">
@@ -91,22 +97,9 @@ export function renderSite({ analysis, facts, botId, baseUrl, prospectId, produc
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(A.businessName)}${A.location ? ` | ${esc(A.industry)} in ${esc(A.location)}` : ""}</title>
-<meta name="description" content="${esc(A.oneLiner)}">
+${seoHead}
 <meta name="theme-color" content="${brand}">
-<meta property="og:title" content="${esc(A.businessName)}">
-<meta property="og:description" content="${esc(A.oneLiner)}">
-${facts?.ogImage ? `<meta property="og:image" content="${esc(facts.ogImage)}">` : ""}
-<script type="application/ld+json">${JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: A.businessName,
-    description: A.oneLiner,
-    telephone: c.phone || undefined,
-    email: c.email || undefined,
-    address: c.address || undefined,
-    openingHours: c.hours || undefined,
-  }).replace(/</g, "\\u003c")}</script>
+${kit.schemaTag}
 <style>
 :root{--brand:${brand};--brand-rgb:${r},${g},${b};--ink:#0d1321;--muted:#5b6475;--bg:#ffffff;--soft:#f5f7fb;--line:#e6e9f0;--radius:18px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -177,7 +170,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-${prospectId ? `<div class="preview-bar">Free website preview made for ${esc(A.businessName)} by ${esc(AGENCY.name)}. It's yours to keep. Try the chat assistant in the corner.</div>` : ""}
+${preview && prospectId ? `<div class="preview-bar">Free website preview made for ${esc(A.businessName)} by ${esc(AGENCY.name)}. It's yours to keep. Try the chat assistant in the corner.</div>` : ""}
 <header><div class="wrap nav">
   <a class="brand" href="#top">${logo ? `<img src="${esc(logo)}" alt="${esc(A.businessName)} logo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'dot',textContent:'${esc(A.businessName.charAt(0))}'}))">` : `<span class="dot" aria-hidden="true">${esc(A.businessName.charAt(0))}</span>`}<span>${esc(A.businessName)}</span></a>
   <nav aria-label="Main">${shopCards ? `<a href="#shop">Shop</a>` : ""}<a href="#services">${shopCards ? "What we offer" : "Services"}</a>${diffs ? `<a href="#why">Why us</a>` : ""}${faq ? `<a href="#faq">FAQ</a>` : ""}<a href="#contact">Contact</a></nav>

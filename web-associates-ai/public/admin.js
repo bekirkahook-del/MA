@@ -3,6 +3,15 @@
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  // Links built from crawled or stored data: only http(s), anything else (javascript:, data:...) becomes "#".
+  const href = (u) => {
+    try {
+      const x = new URL(String(u || ""), location.href);
+      return esc(x.protocol === "https:" || x.protocol === "http:" ? x.href : "#");
+    } catch {
+      return "#";
+    }
+  };
   const view = $("#view");
   let status = null;
   let pollTimer = null;
@@ -187,7 +196,7 @@
             <td><span class="pill ${cls}">${busy ? `<span class="spin"></span>` : ""}${label}</span><div class="sub">${esc(r.note || "")}</div></td>
             <td>${r.status === "ready" ? `<div class="sub">${esc(r.industry)}</div>${r.siteIssues?.[0] ? `<div style="font-size:13px">⚠ ${esc(r.siteIssues[0])}</div>` : ""}` : ""}</td>
             <td>${r.status === "ready" ? `<span class="pill ${EMAIL_STATUS[r.emailStatus] || ""}">${esc(r.emailStatus)}</span>${r.views ? `<div class="sub">👀 preview opened ${r.views}×</div>` : ""}` : ""}</td>
-            <td style="text-align:right">${r.status === "ready" ? `<a class="btn small" href="${esc(r.previewUrl)}" target="_blank" onclick="event.stopPropagation()">Preview ↗</a>` : ""}</td>
+            <td style="text-align:right">${r.status === "ready" ? `<a class="btn small" href="${href(r.previewUrl)}" target="_blank" onclick="event.stopPropagation()">Preview ↗</a>` : ""}</td>
           </tr>`;
         }).join("")}</tbody></table></div>` : `<div class="card empty">No prospects yet. Paste a few businesses above.</div>`}`;
 
@@ -214,16 +223,47 @@
     }, 3000);
   }
 
+  // ---- SEO card (prospects: their old site vs the new one; clients: their live site)
+  async function seoCard(box, kind, id) {
+    if (!box) return;
+    let d;
+    try {
+      d = await api(`/${kind}/${id}/seo`);
+    } catch (err) {
+      box.innerHTML = `<h2>SEO</h2><p class="sub" style="color:var(--muted);margin:0">${esc(err.message)}</p>`;
+      return;
+    }
+    const a = d.audit;
+    const cls = !a ? "" : a.score >= 85 ? "ok" : a.score >= 65 ? "warn" : "bad";
+    const L = { bad: "bad", warn: "warn", ok: "ok" };
+    const I = { bad: "✕", warn: "!", ok: "✓" };
+    const isProspect = kind === "prospects";
+    box.innerHTML = `
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">SEO</h2>${a ? `<span class="pill ${cls}">${isProspect ? "Current site" : "Live site"}: ${a.score}/100 · ${esc(a.grade)}</span>` : ""}</div>
+      ${a ? `<p class="sub" style="color:var(--muted);margin:6px 0 0">Checked ${a.pagesChecked} pages of ${esc(d.siteUrl)}${isProspect ? ". The new site fixes all of these." : "."}</p>
+      <ul class="checks">${a.issues.map((c) => `<li class="${L[c.level]}"><b>${I[c.level]}</b><span>${esc(c.message)}</span></li>`).join("") || `<li class="ok"><b>✓</b><span>No problems found.</span></li>`}</ul>
+      ${a.passed.length ? `<details style="margin-top:8px"><summary class="sub" style="color:var(--muted);cursor:pointer">${a.passed.length} passed</summary><ul class="checks">${a.passed.map((c) => `<li class="ok"><b>✓</b><span>${esc(c.message)}</span></li>`).join("")}</ul></details>` : ""}` : ""}
+      <h2 style="margin-top:16px">${isProspect ? "What the new site ships with" : "SEO kit for their site"}</h2>
+      <div class="seo-serp"><div class="u">${esc(d.siteUrl)}</div><div class="t">${esc(d.title)}</div><div class="d">${esc(d.description)}</div></div>
+      <p class="sub" style="color:var(--muted);margin:8px 0 0">Structured data: <b>${esc(d.schemaType)}</b>${isProspect ? " + FAQ" : ""}, canonical URL, social cards, a robots.txt that welcomes Google and AI search, sitemap.xml and llms.txt.${isProspect ? "" : " Paste the tags into the &lt;head&gt; of their homepage and upload the three files to their site root."}</p>
+      <div class="row" style="margin-top:10px">
+        ${isProspect ? "" : `<button class="btn" data-seo="copy-tags">Copy head tags</button>`}
+        ${d.files.map((f) => `<a class="btn" href="/admin/api/${kind}/${id}/seo/${f}" download="${f}">${f === "index.html" ? "Download site (index.html)" : f === "schema.html" ? "Download head tags" : esc(f)}</a>`).join("")}
+      </div>
+      <p class="sub" style="color:var(--muted);margin:8px 0 0">After it's live: submit ${esc(d.siteUrl)}sitemap.xml in Google Search Console and Bing Webmaster Tools, and make sure their Google Business Profile matches the name, address and phone.</p>`;
+    box.querySelector("[data-seo=copy-tags]")?.addEventListener("click", () => copy(`${d.headTags}\n${d.schemaTag}`, "Head tags copied"));
+  }
+
   async function prospectDrawer(id) {
     const p = await api(`/prospects/${id}`);
     const a = p.analysis;
     const au = p.audit;
     const body = openDrawer(`
       <h2>${esc(p.businessName || "(unnamed)")}</h2>
-      <div class="sub" style="color:var(--muted)">${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url)}</a>` : "No website"} · ${esc(p.note || "")}</div>
+      <div class="sub" style="color:var(--muted)">${p.url ? `<a href="${href(p.url)}" target="_blank" rel="noopener">${esc(p.url)}</a>` : "No website"} · ${esc(p.note || "")}</div>
       ${p.status !== "ready" ? `<div class="row" style="margin-top:16px">${p.url ? `<button class="btn" data-act="retry">Try again</button>` : ""}<button class="btn danger" data-act="delete">Delete</button></div>` : `
       <div class="row" style="margin:16px 0">
-        <a class="btn primary" href="${esc(p.previewUrl)}" target="_blank">Open free website ↗</a>
+        <a class="btn primary" href="${href(p.previewUrl)}" target="_blank">Open free website ↗</a>
         <button class="btn" data-act="copy-link">Copy preview link</button>
         <button class="btn" data-act="convert">They said yes → make client</button>
         <button class="btn danger" data-act="delete">Delete</button>
@@ -235,6 +275,7 @@
         ${a.siteIssues?.length ? `<h2 style="margin-top:14px">Problems with their current site</h2><ul class="issues">${a.siteIssues.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}
         <p style="font-size:12.5px;color:var(--muted);margin:12px 0 0">Audit: ${au.pagesFound} pages · ${au.https ? "HTTPS" : "no HTTPS"} · ${au.mobileViewportTag ? "mobile tag" : "no mobile tag"} · ${au.homepageLoadMs} ms · ${esc(au.platform)} · chat: ${au.hasLiveChat ? "yes" : "no"} · booking: ${au.hasOnlineBooking ? "yes" : "no"}</p>
       </div>
+      <div class="card" id="seo-card" style="margin-bottom:14px"><h2>SEO</h2><p class="sub" style="color:var(--muted);margin:0">Loading…</p></div>
       <div class="card">
         <div class="row" style="justify-content:space-between"><h2 style="margin:0">Email draft</h2>
           <select data-act="status" style="width:auto">${Object.keys(EMAIL_STATUS).map((s) => `<option ${s === p.emailStatus ? "selected" : ""}>${s}</option>`).join("")}</select></div>
@@ -254,6 +295,7 @@
         <div data-results></div>
       </div>`}`);
 
+    if (p.status === "ready") seoCard(body.querySelector("#seo-card"), "prospects", id);
     const fields = () => ({
       to: body.querySelector("[data-f=to]")?.value || "",
       subject: body.querySelector("[data-f=subject]")?.value || "",
@@ -298,7 +340,9 @@
     async function okToSend() {
       clearTimeout(checkTimer);
       const r = await runCheck();
-      if (!r || r.verdict !== "block") return true;
+      // Fail closed: if the check couldn't run, say so instead of quietly letting the draft through.
+      if (!r) return confirm("The pre-send check couldn't run, so this email hasn't been checked for problems that get it blocked.\n\nOpen it anyway?");
+      if (r.verdict !== "block") return true;
       const first = r.checks.find((c) => c.level === "block");
       return confirm(`This email will likely be blocked or bounce:\n\n${first.message}\n\nOpen it anyway?`);
     }
@@ -401,14 +445,14 @@
         <h2>Store catalog</h2>
         <p style="margin:0 0 10px;color:var(--muted)">${esc(b.catalog.summary)} Source: ${esc({ "shopify-feed": "Shopify product feed", "woocommerce-api": "WooCommerce store", "page-data": "product data on their pages" }[b.catalog.source] || b.catalog.source)}, updated ${ago(b.catalog.updatedAt)}. Visitors can add to cart from the chat${b.catalog.source === "page-data" ? " page (opens the product)" : ""}.</p>
         <div class="table"><table><thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Shown</th><th>Added</th></tr></thead><tbody>
-        ${b.catalog.topProducts.map((p) => `<tr><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a></td><td>${esc(p.price)}${p.was ? ` <s style="color:var(--muted)">${esc(p.was)}</s>` : ""}</td><td>${p.in_stock === false ? '<span class="pill">Sold out</span>' : p.in_stock === true ? "In stock" : "–"}</td><td>${p.shown}</td><td>${p.added}</td></tr>`).join("")}
+        ${b.catalog.topProducts.map((p) => `<tr><td><a href="${href(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a></td><td>${esc(p.price)}${p.was ? ` <s style="color:var(--muted)">${esc(p.was)}</s>` : ""}</td><td>${p.in_stock === false ? '<span class="pill">Sold out</span>' : p.in_stock === true ? "In stock" : "–"}</td><td>${p.shown}</td><td>${p.added}</td></tr>`).join("")}
         </tbody></table></div>
       </div>` : ""}
       <div class="card" style="margin-bottom:14px">
         <h2>Install on their website</h2>
         <p style="margin:0 0 10px;color:var(--muted)">Paste this one line before <code>&lt;/body&gt;</code> (WordPress: “Insert Headers and Footers” plugin; Wix: Settings → Custom Code; Squarespace: Code Injection → Footer; Shopify: theme.liquid).</p>
         <div class="code">${esc(b.snippet)}</div>
-        <div class="row" style="margin-top:10px"><button class="btn" data-act="copy-snippet">Copy snippet</button><a class="btn" href="${esc(b.demoUrl)}" target="_blank">Test it ↗</a><button class="btn" data-act="recrawl">Re-learn website</button></div>
+        <div class="row" style="margin-top:10px"><button class="btn" data-act="copy-snippet">Copy snippet</button><a class="btn" href="${href(b.demoUrl)}" target="_blank">Test it ↗</a><button class="btn" data-act="recrawl">Re-learn website</button></div>
       </div>
       <form class="card" id="bot-form">
         <h2>Settings</h2>
@@ -435,9 +479,11 @@
         <label><input type="checkbox" name="branding" ${b.branding ? "checked" : ""} style="width:auto"> Show “Powered by Web Associates”</label>
         <div class="row" style="margin-top:16px;justify-content:space-between"><button class="btn primary">Save</button><button type="button" class="btn danger" data-act="delete">Delete chatbot</button></div>
       </form>
+      ${b.siteUrl ? `<div class="card" id="seo-card" style="margin-top:14px"><h2>SEO</h2><p class="sub" style="color:var(--muted);margin:0">Loading…</p></div>` : ""}
       ${b.topQuestions.length ? `<div class="card" style="margin-top:14px"><h2>Top questions</h2><div class="qs">${b.topQuestions.map((q) => `<div><span>${esc(q.q)}</span><b>${q.count}</b></div>`).join("")}</div></div>` : ""}
-      <div class="card" style="margin-top:14px"><h2>Pages it learned from</h2><div style="max-height:220px;overflow:auto;font-size:13px">${b.indexedPages.map((p) => `<div><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title || p.url)}</a></div>`).join("") || "None"}</div></div>`);
+      <div class="card" style="margin-top:14px"><h2>Pages it learned from</h2><div style="max-height:220px;overflow:auto;font-size:13px">${b.indexedPages.map((p) => `<div><a href="${href(p.url)}" target="_blank" rel="noopener">${esc(p.title || p.url)}</a></div>`).join("") || "None"}</div></div>`);
 
+    seoCard(body.querySelector("#seo-card"), "bots", id);
     body.addEventListener("click", async (e) => {
       const act = e.target.closest("[data-act]")?.dataset.act;
       if (act === "copy-snippet") copy(b.snippet, "Snippet copied");
@@ -447,6 +493,7 @@
         try {
           const r = await api(`/bots/${id}/recrawl`, { method: "POST" });
           toast(`Learned ${r.pagesIndexed} pages`);
+          seoCard(body.querySelector("#seo-card"), "bots", id);
         } catch (err) { toast(err.message); }
         e.target.disabled = false;
         e.target.textContent = "Re-learn website";

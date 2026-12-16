@@ -23,7 +23,7 @@ copy .env.example .env
 npm start
 ```
 
-Open http://localhost:8787/admin and sign in with `ADMIN_PASSWORD` from `.env` (default `change-me`: change it).
+Open http://localhost:8787/admin and sign in with `ADMIN_PASSWORD` from `.env`. While it's still the default (`change-me`), the dashboard only opens from the computer running the server, and the server refuses to start if `PUBLIC_URL` is a public address.
 
 **Connect Claude** (without it the app runs in a basic demo mode): run `ant auth login` once on the machine (browser sign-in to a Claude Console account), **or** put `ANTHROPIC_API_KEY=sk-ant-...` in `.env`. Restart. The dashboard's sidebar shows "Claude connected".
 
@@ -54,12 +54,16 @@ When the client's site changes, click **Re-learn website**.
    - numbers, caps or spam phrases in the subject, unfilled placeholders, and a missing opt-out line or postal address
    - sending pace: more than `DAILY_SEND_LIMIT` (default 25) marked sent today from one address, or bursts of 3 or more in 10 minutes
    - near-identical copies of emails already sent today
+   The **SEO** card scores their current site (0-100) the way we audit our own sites: HTTPS, title and meta description, H1, mobile tag, canonical, social cards, business structured data, FAQ data, sitemap.xml, robots.txt (including whether it blocks AI search), llms.txt, alt text, thin pages, speed. The pitch email mentions the biggest gap in plain words.
+   The new site ships with the same SEO kit as ours: a "Name | Service in City" title, a meta description under 160 characters, canonical URL, social cards, structured data (the specific business type like `Dentist` or `Store`, with address, hours, services, FAQ and products), plus downloadable `robots.txt` (welcomes Google and AI search), `sitemap.xml`, `llms.txt` and the finished `index.html`. Preview pages are `noindex` so they never compete with the client's real site.
 4. The table shows when they open the preview link. That's your cue to follow up.
 5. When they say yes: **They said yes → make client**. The preview's assistant becomes a real client chatbot. Install the snippet on their live site (or put the new site live for them).
 
 Prices and wording live in `src/offer.js` (currently free site + **AI Receptionist $149/mo** or **Growth $299/mo**; these are placeholders, set your own).
 
 **Before sending cold email:** follow CAN-SPAM (US) and your local rules. Use your real name and business address, an honest subject line, and honor every "not interested" right away. Send personally and in small batches, not as a mass blast.
+
+**Clients get SEO too.** Each client chatbot has an SEO card: an audit of their live site (refreshed on **Re-learn website**) and a kit to install: head tags and structured data to paste into their homepage, plus `robots.txt`, `sitemap.xml` and `llms.txt` for their site root.
 
 ## Why this beats the off-the-shelf bots
 
@@ -94,5 +98,7 @@ Checks (server running in dev mode):
 ALLOW_LOCAL_CRAWL=1 node test/catalog-check.mjs   # crawl both stores, 24 product-search checks
 node test/ssrf-check.mjs                          # private network addresses are refused
 node test/deliverability-check.mjs                # pre-send check flags the patterns that got emails blocked
+ALLOW_LOCAL_CRAWL=1 node test/seo-check.mjs       # SEO audit and kit (server running)
+node test/review-fixes-check.mjs                  # regressions from the PR review (password, links, crawl crashes, lead save)
 node test/chat-check.mjs                          # real shopping conversation (uses Claude credits)
 ```

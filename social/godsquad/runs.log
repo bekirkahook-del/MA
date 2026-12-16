@@ -71,3 +71,4 @@
 2026-12-15T19:32-05:00 BACKLOG 2026-12-13 v1 -> 2026-12-27 14:00 ET by Bekir request: TT 470395231, IG 470395375, FB 470396393
 2026-12-15T19:32-05:00 BACKLOG 2026-12-10 v1 -> 2026-12-30 14:00 ET by Bekir request: TT 470396443, IG 470396488, FB 470396518
 2026-12-15 ATHENA fail(held critic 90->82) "Jake said Harvard beats Wharton" posts:none
+2026-12-16 00:5x ET ARGUS: ATHENA relayed 'threshold 80/100' (Bekir Dec 15); not on main yet (README/RUBRIC/DAILY/CLAUDE show no 80) -> asked ATHENA to push it first; trigger prompt unchanged until then

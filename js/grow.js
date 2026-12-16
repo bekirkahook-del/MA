@@ -129,7 +129,9 @@
            as the Nov 21 note above always promised; the sticky bar still asks them to sign up. Revert = drop data-gate-keep. */
         g.querySelector("[data-gate-keep]").onclick=()=>{ev("guide_gate_keep");w.classList.remove("lock");g.remove();try{flush()}catch(e){}};
         try{const ld=document.createElement("script");ld.type="application/ld+json";ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Article","headline":document.title,"isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".gw-pw"}});document.head.appendChild(ld)}catch(e){}
-        ev("guide_gate_shown")}
+        ev("guide_gate_shown");
+        /* Dec 16, 2026 (HELIOS): guide_gate_shown fires on page load, so it counts readers who never reach the gate. Count real sightings too. */
+        try{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();ev("guide_gate_seen")}},{threshold:.5});io.observe(g)}catch(e){}}
       else if(midEl){const mid=midEl;
         /* school guides ("...from Ohio State"): offer this guide as a step-by-step plan for that school, straight into the
            guest plan preview on the homepage (no account needed to see it) */

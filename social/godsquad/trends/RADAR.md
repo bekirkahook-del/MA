@@ -1,32 +1,38 @@
 # Trend Radar 2026-12-17
 
-Catch it while it climbs. NEW/RISING = make it within 48 h. PEAKING = today or skip. FADING = never.
-Score = that topic's size inside each source (0-100), summed, x1.5 per extra source. Velocity = today vs the last 3 days.
-Every number in a video still needs its own source URL in brief.md. The radar says what's hot, not what's true.
-History: 0 day(s) so far. Until day 3 most topics read NEW; trust RISING more once history builds.
+Calls each topic's spot on its S-curve. EARLY = growth speeding up, ride now. LAST CALL = still growing but slowing, the peak is close: make it today or skip. PEAK/FADING = too late.
+Growth = how fast the topic's buzz grows per day (+15%/day or more counts as growing). Built from 2-hourly samples + daily history where a source gives it.
+The radar says what's hot, never what's true: every number in a video still needs its own source URL in brief.md.
+Samples so far: 1. Topics without daily history read NEW until there are 3+ samples (6 h).
 
-## ZEUS: top picks for today (core audience, still climbing)
-1. **Barclays** (NEW, 3x, news-name) - "Barclays bulks up UK investment bank with Investec broking deal"
-2. **wall street journal** (NEW, 3x, autocomplete)
-3. **finance internships** (NEW, 3x, autocomplete)
+## ZEUS: ride now (core audience, before the peak)
+1. **Quant Ranks EVERY Finance Job** (NEW, youtube, 1 sample) - "10.4x this channel's normal views/hour, 47 h old" https://youtube.com/watch?v=29Zv3Tz7t10
+2. **Goldman Sachs' Top 2 Stocks for 2027 (Neither Is an AI Play)** (NEW, youtube, 1 sample) - "12.2x this channel's normal views/hour, 22 h old" https://youtube.com/watch?v=R0YfVZfrObA
+3. **Would You Take 60¢ on Your Bonus? 💰 | Billions** (NEW, youtube, 1 sample) - "3.2x this channel's normal views/hour, 21 h old" https://youtube.com/watch?v=P9ynYSYYhYQ
 
-## Live board
-| Stage | Topic | Velocity | Score | Fit | Sources | Use by | Source URL |
+## ZEUS: last call (peak is close)
+None.
+
+## Board
+| Stage | Topic | Growth | Call | Fit | Sources | Based on | Source URL |
 |---|---|---|---|---|---|---|---|
-| NEW | Barclays | 3x | 61 | core | news-name | 48h | https://news.google.com/search?q=Barclays |
-| NEW | wall street journal | 3x | 50 | core | autocomplete | 48h | https://www.google.com/search?q=wall%20street%20journal |
-| NEW | finance internships | 3x | 50 | core | autocomplete | 48h | https://www.google.com/search?q=finance%20internships |
-| NEW | private equity meaning | 3x | 50 | core | autocomplete | 48h | https://www.google.com/search?q=private%20equity%20meaning |
-| NEW | finance major salary | 3x | 50 | core | autocomplete | 48h | https://www.google.com/search?q=finance%20major%20salary |
-| NEW | superday reps | 3x | 50 | core | autocomplete | 48h | https://www.google.com/search?q=superday%20reps |
-| NEW | investment banking salary | 3x | 50 | core | autocomplete | 48h | https://www.google.com/search?q=investment%20banking%20salary |
-| NEW | Investec | 3x | 45 | core | news-name | 48h | https://news.google.com/search?q=Investec |
-| NEW | wall street predictions nvidia 2027 | 3x | 45 | core | autocomplete | 48h | https://www.google.com/search?q=wall%20street%20predictions%20nvidia%202027 |
-| NEW | finance internships summer 2027 | 3x | 45 | core | autocomplete | 48h | https://www.google.com/search?q=finance%20internships%20summer%202027 |
-| NEW | private equity firms | 3x | 45 | core | autocomplete | 48h | https://www.google.com/search?q=private%20equity%20firms |
-| NEW | superday interview | 3x | 45 | core | autocomplete | 48h | https://www.google.com/search?q=superday%20interview |
+| NEW | Quant Ranks EVERY Finance Job | +0%/day | watch / ride | core | youtube | 1 sample | https://youtube.com/watch?v=29Zv3Tz7t10 |
+| NEW | Goldman Sachs' Top 2 Stocks for 2027 (Neither Is an AI Play) | +0%/day | watch / ride | core | youtube | 1 sample | https://youtube.com/watch?v=R0YfVZfrObA |
+| NEW | Would You Take 60¢ on Your Bonus? 💰 / Billions | +0%/day | watch / ride | core | youtube | 1 sample | https://youtube.com/watch?v=P9ynYSYYhYQ |
+| NEW | Wall Street Legend Explains Why AI Will KILL the Stock Market / Jordi  | +0%/day | watch / ride | core | youtube | 1 sample | https://youtube.com/watch?v=autUSEEnYHk |
+| NEW | Bank Stocks Just Plunged 12 Days in a Row—While Profits Hit $84.8 Bill | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=hysS84M8iNo |
+| NEW | Gas Plunged 15.6%—So Why Did Wholesale Inflation Just Shock the Federa | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=oStA-VuT9JE |
+| NEW | Daily Stock Market News(17 Dec 2026):US-China chip deal, Fitch's 2027  | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=GphFqT5lbtU |
+| NEW | Sizing Downside Risks to AI Earnings Boom in 2027 | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=Fs9VVTVB6cc |
+| NEW | Graham Capital on Macro Investing, AI, and Market Volatility | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=lEKlw3C6aBE |
+| NEW | Life After Financial Independence: 10 Years Later / Brad Barrett | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=ms4gyRvzUJo |
+| NEW | Never Invest Without a Big Four Auditor 🚩 | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=0VmwN2nWicM |
+| NEW | Learn Business Analyst Full Course / Business Analyst Tutorial For Beg | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=81_JDOk75Pc |
+| NEW | The TRUTH About Why Crypto Is Under Siege: Encryption, Quantum Computi | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=CvklFO3ze5k |
+| NEW | Pre-Market Fly By for Thursday, December 17th: Breaking Stock Market N | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=DEvzwKUPrZ0 |
+| NEW | Peter Thiel Just Bet $161M On AI Chip Stocks | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=2Ld-t5Tl4ac |
 
-## Fading (do not chase)
+## Too late (peaked or fading: do not chase)
 
-Signals: google-trends 1, news-volume 10, news-name 15, autocomplete 73, ticker 15.
-All sources answered.
+Sources that answered: autocomplete, google-trends, stocktwits, yahoo-trending, bluesky, hackernews, youtube, wikipedia, mastodon. Signals: autocomplete 73, news-volume 7, google-trends 10, stocktwits 20, ticker 15, bluesky 10, youtube 77, hackernews 1, wikipedia 6, mastodon 12.
+Skipped: google-news: 429

@@ -29,6 +29,7 @@ Built by Bekir Kahook, finance student at Ohio State.
 | Excel templates | `tools/templates_build.py`, `tools/excel_hub_build.py` | `templates/*.xlsx` |
 | Bots (checks) | `tools/bots/run.mjs`, `tools/bots/ops.mjs` (`outreachWindow()`, `deployCap()`) | `tools/bots/*.mjs`, state in `tools/bots/state/` |
 | Gap finder | `tools/gaps/run.mjs` | `tools/bots/state/gaps/GAPS.md` |
+| Trend radar (rising topics for ZEUS) | `social/godsquad/trends/radar.mjs` (+ vidIQ inbox) | `social/godsquad/trends/RADAR.md` |
 | God Squad (agents) | `social/godsquad/README.md`, `growth/growth.mjs`, `store/plutus.mjs` | `tests/godsquad.test.mjs`, `tests/growth.test.mjs` |
 | Deploy | `tools/deploy.sh`, `tools/queue.sh`, `netlify.toml` | `staging` branch -> `main` |
 | Tests | `tests/*.test.mjs` (`tests/helpers.mjs`) | the modules above |

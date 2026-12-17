@@ -1,0 +1,732 @@
+[
+ {
+  "source": "google-trends",
+  "topic": "bears playoff tickets",
+  "score": 200,
+  "url": "https://trends.google.com/trending?geo=US",
+  "note": "Chicago Bears tickets for potential NFL playoff home games on sale Thursday"
+ },
+ {
+  "source": "news-volume",
+  "topic": "private equity",
+  "score": 100,
+  "url": "https://news.google.com/search?q=private%20equity"
+ },
+ {
+  "source": "news-volume",
+  "topic": "Goldman Sachs",
+  "score": 100,
+  "url": "https://news.google.com/search?q=Goldman%20Sachs"
+ },
+ {
+  "source": "news-volume",
+  "topic": "merger acquisition",
+  "score": 100,
+  "url": "https://news.google.com/search?q=merger%20acquisition"
+ },
+ {
+  "source": "news-volume",
+  "topic": "investment banking",
+  "score": 99,
+  "url": "https://news.google.com/search?q=investment%20banking"
+ },
+ {
+  "source": "news-volume",
+  "topic": "Wall Street bonus",
+  "score": 14,
+  "url": "https://news.google.com/search?q=Wall%20Street%20bonus"
+ },
+ {
+  "source": "news-volume",
+  "topic": "Wall Street layoffs",
+  "score": 14,
+  "url": "https://news.google.com/search?q=Wall%20Street%20layoffs"
+ },
+ {
+  "source": "news-volume",
+  "topic": "finance internship",
+  "score": 27,
+  "url": "https://news.google.com/search?q=finance%20internship"
+ },
+ {
+  "source": "news-volume",
+  "topic": "hedge fund",
+  "score": 79,
+  "url": "https://news.google.com/search?q=hedge%20fund"
+ },
+ {
+  "source": "news-volume",
+  "topic": "JPMorgan",
+  "score": 100,
+  "url": "https://news.google.com/search?q=JPMorgan"
+ },
+ {
+  "source": "news-volume",
+  "topic": "IPO",
+  "score": 100,
+  "url": "https://news.google.com/search?q=IPO"
+ },
+ {
+  "source": "news-name",
+  "topic": "Goldman Sachs",
+  "score": 45,
+  "url": "https://news.google.com/search?q=Goldman%20Sachs",
+  "note": "How Fast Will Power Capacity for US Data Centers Grow?",
+  "fitHint": 1
+ },
+ {
+  "source": "news-name",
+  "topic": "JPMorgan",
+  "score": 35,
+  "url": "https://news.google.com/search?q=JPMorgan",
+  "note": "JPMorgan cuts S&P 500 target for 2027 as Goldman Sachs raises recession risk",
+  "fitHint": 1
+ },
+ {
+  "source": "news-name",
+  "topic": "Barclays",
+  "score": 23,
+  "url": "https://news.google.com/search?q=Barclays",
+  "note": "Barclays bulks up UK investment bank with Investec broking deal",
+  "fitHint": 1
+ },
+ {
+  "source": "news-name",
+  "topic": "Investec",
+  "score": 17,
+  "url": "https://news.google.com/search?q=Investec",
+  "note": "Barclays bulks up UK investment bank with Investec broking deal",
+  "fitHint": 1
+ },
+ {
+  "source": "news-name",
+  "topic": "Citi",
+  "score": 13,
+  "url": "https://news.google.com/search?q=Citi",
+  "note": "Citigroup boosts Asia leadership, Japan banking with hires from rivals",
+  "fitHint": 0.5
+ },
+ {
+  "source": "news-name",
+  "topic": "Wall Street",
+  "score": 12,
+  "url": "https://news.google.com/search?q=Wall%20Street",
+  "note": "Goldman Sachs Warns Wall Street's Growing Pains Are Becoming Increasingly Painful",
+  "fitHint": 1
+ },
+ {
+  "source": "news-name",
+  "topic": "Anthropic",
+  "score": 12,
+  "url": "https://news.google.com/search?q=Anthropic",
+  "note": "Anthropic in talks for $17 billion financing to buy Nvidia chips, source says",
+  "fitHint": 0.5
+ },
+ {
+  "source": "news-name",
+  "topic": "Acquisition",
+  "score": 12,
+  "url": "https://news.google.com/search?q=Acquisition",
+  "note": "Rocket Lab Completes Acquisition of Iridium Communications Inc. for $27.00 in Cash and 0.4000 Shares Per Share",
+  "fitHint": 1
+ },
+ {
+  "source": "news-name",
+  "topic": "JPMorgan Chase",
+  "score": 12,
+  "url": "https://news.google.com/search?q=JPMorgan%20Chase",
+  "note": "JPMorgan Chase and Mercury Now Hold 74% of Startup Deposits Tracked by Kruze Consulting",
+  "fitHint": 1
+ },
+ {
+  "source": "news-name",
+  "topic": "Price Target",
+  "score": 11,
+  "url": "https://news.google.com/search?q=Price%20Target",
+  "note": "Goldman Sachs Adjusts Price Target on Nucor to $339 From $336",
+  "fitHint": 1
+ },
+ {
+  "source": "news-name",
+  "topic": "SpaceX",
+  "score": 10,
+  "url": "https://news.google.com/search?q=SpaceX",
+  "note": "SpaceX says Goldman Sachs is waiving Musk's lockup so he can send stock to Trump Accounts",
+  "fitHint": 1
+ },
+ {
+  "source": "news-name",
+  "topic": "Musk",
+  "score": 9,
+  "url": "https://news.google.com/search?q=Musk",
+  "note": "SpaceX says Goldman Sachs is waiving Musk's lockup so he can send stock to Trump Accounts",
+  "fitHint": 1
+ },
+ {
+  "source": "news-name",
+  "topic": "Target",
+  "score": 8,
+  "url": "https://news.google.com/search?q=Target",
+  "note": "Goldman Sachs Adjusts Price Target on Nucor to $339 From $336",
+  "fitHint": 1
+ },
+ {
+  "source": "news-name",
+  "topic": "America",
+  "score": 8,
+  "url": "https://news.google.com/search?q=America",
+  "note": "Bank of America (BAC): Truist Financial Maintains “Buy” Rating Despite Modest Price Target Cut to $57",
+  "fitHint": 0.5
+ },
+ {
+  "source": "news-name",
+  "topic": "OpenAI",
+  "score": 8,
+  "url": "https://news.google.com/search?q=OpenAI",
+  "note": "ChatGPT-maker OpenAI wants more money from banks like JPMorgan and Goldman Sachs before its IPO, but some",
+  "fitHint": 1
+ },
+ {
+  "source": "autocomplete",
+  "topic": "wall street journal",
+  "score": 10,
+  "url": "https://www.google.com/search?q=wall%20street%20journal"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "wall street predictions nvidia 2027",
+  "score": 9,
+  "url": "https://www.google.com/search?q=wall%20street%20predictions%20nvidia%202027"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "wall street movie",
+  "score": 8,
+  "url": "https://www.google.com/search?q=wall%20street%20movie"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "wall street journal login",
+  "score": 7,
+  "url": "https://www.google.com/search?q=wall%20street%20journal%20login"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "wall street journal subscription",
+  "score": 6,
+  "url": "https://www.google.com/search?q=wall%20street%20journal%20subscription"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "wall street today",
+  "score": 5,
+  "url": "https://www.google.com/search?q=wall%20street%20today"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "wall street prep",
+  "score": 4,
+  "url": "https://www.google.com/search?q=wall%20street%20prep"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "wall street oasis",
+  "score": 3,
+  "url": "https://www.google.com/search?q=wall%20street%20oasis"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "wall street grill",
+  "score": 2,
+  "url": "https://www.google.com/search?q=wall%20street%20grill"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "finance internships",
+  "score": 10,
+  "url": "https://www.google.com/search?q=finance%20internships"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "finance internships summer 2027",
+  "score": 9,
+  "url": "https://www.google.com/search?q=finance%20internships%20summer%202027"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "finance internships near me",
+  "score": 8,
+  "url": "https://www.google.com/search?q=finance%20internships%20near%20me"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "finance internships 2027",
+  "score": 7,
+  "url": "https://www.google.com/search?q=finance%20internships%202027"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "finance internships for high school students",
+  "score": 6,
+  "url": "https://www.google.com/search?q=finance%20internships%20for%20high%20school%20students"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "finance internships nyc",
+  "score": 5,
+  "url": "https://www.google.com/search?q=finance%20internships%20nyc"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "finance internships chicago",
+  "score": 4,
+  "url": "https://www.google.com/search?q=finance%20internships%20chicago"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "finance internships summer 2027 chicago",
+  "score": 3,
+  "url": "https://www.google.com/search?q=finance%20internships%20summer%202027%20chicago"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "finance internships summer 2027 nyc",
+  "score": 2,
+  "url": "https://www.google.com/search?q=finance%20internships%20summer%202027%20nyc"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "finance internships summer 2026",
+  "score": 1,
+  "url": "https://www.google.com/search?q=finance%20internships%20summer%202026"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "private equity meaning",
+  "score": 10,
+  "url": "https://www.google.com/search?q=private%20equity%20meaning"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "private equity firms",
+  "score": 9,
+  "url": "https://www.google.com/search?q=private%20equity%20firms"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "private equity salary",
+  "score": 8,
+  "url": "https://www.google.com/search?q=private%20equity%20salary"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "private equity vet",
+  "score": 7,
+  "url": "https://www.google.com/search?q=private%20equity%20vet"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "private equity vs venture capital",
+  "score": 6,
+  "url": "https://www.google.com/search?q=private%20equity%20vs%20venture%20capital"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "private equity jobs",
+  "score": 5,
+  "url": "https://www.google.com/search?q=private%20equity%20jobs"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "private equity news",
+  "score": 4,
+  "url": "https://www.google.com/search?q=private%20equity%20news"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "private equity youth sports",
+  "score": 3,
+  "url": "https://www.google.com/search?q=private%20equity%20youth%20sports"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "private equity funds",
+  "score": 2,
+  "url": "https://www.google.com/search?q=private%20equity%20funds"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "ib interview questions",
+  "score": 10,
+  "url": "https://www.google.com/search?q=ib%20interview%20questions"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "ib interview prep",
+  "score": 9,
+  "url": "https://www.google.com/search?q=ib%20interview%20prep"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "ib interview guide",
+  "score": 8,
+  "url": "https://www.google.com/search?q=ib%20interview%20guide"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "ib interview technical questions",
+  "score": 7,
+  "url": "https://www.google.com/search?q=ib%20interview%20technical%20questions"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "ib interview cheat sheet",
+  "score": 6,
+  "url": "https://www.google.com/search?q=ib%20interview%20cheat%20sheet"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "ib interview questions and answers",
+  "score": 5,
+  "url": "https://www.google.com/search?q=ib%20interview%20questions%20and%20answers"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "ib interview process",
+  "score": 4,
+  "url": "https://www.google.com/search?q=ib%20interview%20process"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "ib interview questions fig",
+  "score": 3,
+  "url": "https://www.google.com/search?q=ib%20interview%20questions%20fig"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "ib interview date 2026",
+  "score": 2,
+  "url": "https://www.google.com/search?q=ib%20interview%20date%202026"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "finance major salary",
+  "score": 10,
+  "url": "https://www.google.com/search?q=finance%20major%20salary"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "finance major jobs",
+  "score": 9,
+  "url": "https://www.google.com/search?q=finance%20major%20jobs"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "finance major requirements",
+  "score": 8,
+  "url": "https://www.google.com/search?q=finance%20major%20requirements"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "finance major uf",
+  "score": 7,
+  "url": "https://www.google.com/search?q=finance%20major%20uf"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "finance major requirements fsu",
+  "score": 6,
+  "url": "https://www.google.com/search?q=finance%20major%20requirements%20fsu"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "finance major requirements iu",
+  "score": 5,
+  "url": "https://www.google.com/search?q=finance%20major%20requirements%20iu"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "finance major classes",
+  "score": 4,
+  "url": "https://www.google.com/search?q=finance%20major%20classes"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "finance major degree",
+  "score": 3,
+  "url": "https://www.google.com/search?q=finance%20major%20degree"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "finance major average salary",
+  "score": 2,
+  "url": "https://www.google.com/search?q=finance%20major%20average%20salary"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "superday reps",
+  "score": 10,
+  "url": "https://www.google.com/search?q=superday%20reps"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "superday interview",
+  "score": 9,
+  "url": "https://www.google.com/search?q=superday%20interview"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "superday express",
+  "score": 8,
+  "url": "https://www.google.com/search?q=superday%20express"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "superday pizza",
+  "score": 7,
+  "url": "https://www.google.com/search?q=superday%20pizza"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "superday ai",
+  "score": 6,
+  "url": "https://www.google.com/search?q=superday%20ai"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "superday meaning",
+  "score": 5,
+  "url": "https://www.google.com/search?q=superday%20meaning"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "superday reps discord",
+  "score": 4,
+  "url": "https://www.google.com/search?q=superday%20reps%20discord"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "superday finance",
+  "score": 3,
+  "url": "https://www.google.com/search?q=superday%20finance"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "superday portable washing machine",
+  "score": 2,
+  "url": "https://www.google.com/search?q=superday%20portable%20washing%20machine"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "ipod",
+  "score": 10,
+  "url": "https://www.google.com/search?q=ipod"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "ipod nano",
+  "score": 9,
+  "url": "https://www.google.com/search?q=ipod%20nano"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "ipod touch",
+  "score": 8,
+  "url": "https://www.google.com/search?q=ipod%20touch"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "ipogo",
+  "score": 7,
+  "url": "https://www.google.com/search?q=ipogo"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "ipo meaning",
+  "score": 6,
+  "url": "https://www.google.com/search?q=ipo%20meaning"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "ipostal1",
+  "score": 5,
+  "url": "https://www.google.com/search?q=ipostal1"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "ipod shuffle",
+  "score": 4,
+  "url": "https://www.google.com/search?q=ipod%20shuffle"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "airpods",
+  "score": 3,
+  "url": "https://www.google.com/search?q=airpods"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "ipoolgo",
+  "score": 2,
+  "url": "https://www.google.com/search?q=ipoolgo"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "investment banking salary",
+  "score": 10,
+  "url": "https://www.google.com/search?q=investment%20banking%20salary"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "investment banking jobs",
+  "score": 9,
+  "url": "https://www.google.com/search?q=investment%20banking%20jobs"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "investment banking analyst",
+  "score": 8,
+  "url": "https://www.google.com/search?q=investment%20banking%20analyst"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "investment banking analyst salary",
+  "score": 7,
+  "url": "https://www.google.com/search?q=investment%20banking%20analyst%20salary"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "investment banking news",
+  "score": 6,
+  "url": "https://www.google.com/search?q=investment%20banking%20news"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "investment banking companies",
+  "score": 5,
+  "url": "https://www.google.com/search?q=investment%20banking%20companies"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "investment banking internships",
+  "score": 4,
+  "url": "https://www.google.com/search?q=investment%20banking%20internships"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "investment banking hours",
+  "score": 3,
+  "url": "https://www.google.com/search?q=investment%20banking%20hours"
+ },
+ {
+  "source": "autocomplete",
+  "topic": "investment banking associate salary",
+  "score": 2,
+  "url": "https://www.google.com/search?q=investment%20banking%20associate%20salary"
+ },
+ {
+  "source": "ticker",
+  "topic": "$MRNA",
+  "score": 15,
+  "url": "https://finance.yahoo.com/quote/MRNA",
+  "fitHint": 0.5
+ },
+ {
+  "source": "ticker",
+  "topic": "$WOLF",
+  "score": 14,
+  "url": "https://finance.yahoo.com/quote/WOLF",
+  "fitHint": 0.5
+ },
+ {
+  "source": "ticker",
+  "topic": "$NVDA",
+  "score": 13,
+  "url": "https://finance.yahoo.com/quote/NVDA",
+  "fitHint": 0.5
+ },
+ {
+  "source": "ticker",
+  "topic": "$CIFR",
+  "score": 12,
+  "url": "https://finance.yahoo.com/quote/CIFR",
+  "fitHint": 0.5
+ },
+ {
+  "source": "ticker",
+  "topic": "$TE",
+  "score": 11,
+  "url": "https://finance.yahoo.com/quote/TE",
+  "fitHint": 0.5
+ },
+ {
+  "source": "ticker",
+  "topic": "$MRK",
+  "score": 10,
+  "url": "https://finance.yahoo.com/quote/MRK",
+  "fitHint": 0.5
+ },
+ {
+  "source": "ticker",
+  "topic": "$META",
+  "score": 9,
+  "url": "https://finance.yahoo.com/quote/META",
+  "fitHint": 0.5
+ },
+ {
+  "source": "ticker",
+  "topic": "$KMX",
+  "score": 8,
+  "url": "https://finance.yahoo.com/quote/KMX",
+  "fitHint": 0.5
+ },
+ {
+  "source": "ticker",
+  "topic": "$MU",
+  "score": 7,
+  "url": "https://finance.yahoo.com/quote/MU",
+  "fitHint": 0.5
+ },
+ {
+  "source": "ticker",
+  "topic": "$OCC",
+  "score": 6,
+  "url": "https://finance.yahoo.com/quote/OCC",
+  "fitHint": 0.5
+ },
+ {
+  "source": "ticker",
+  "topic": "$WIMI",
+  "score": 5,
+  "url": "https://finance.yahoo.com/quote/WIMI",
+  "fitHint": 0.5
+ },
+ {
+  "source": "ticker",
+  "topic": "$MRVL",
+  "score": 4,
+  "url": "https://finance.yahoo.com/quote/MRVL",
+  "fitHint": 0.5
+ },
+ {
+  "source": "ticker",
+  "topic": "$PLTR",
+  "score": 3,
+  "url": "https://finance.yahoo.com/quote/PLTR",
+  "fitHint": 0.5
+ },
+ {
+  "source": "ticker",
+  "topic": "$AGLT",
+  "score": 2,
+  "url": "https://finance.yahoo.com/quote/AGLT",
+  "fitHint": 0.5
+ },
+ {
+  "source": "ticker",
+  "topic": "$AVGO",
+  "score": 1,
+  "url": "https://finance.yahoo.com/quote/AVGO",
+  "fitHint": 0.5
+ }
+]

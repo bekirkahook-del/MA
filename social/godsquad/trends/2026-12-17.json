@@ -1,0 +1,475 @@
+{
+ "date": "2026-12-17",
+ "topics": {
+  "private equity": {
+   "score": 100,
+   "fit": 1,
+   "label": "private equity"
+  },
+  "goldman sachs": {
+   "score": 330,
+   "fit": 1,
+   "label": "Goldman Sachs"
+  },
+  "merger acquisition": {
+   "score": 100,
+   "fit": 1,
+   "label": "merger acquisition"
+  },
+  "investment banking": {
+   "score": 99,
+   "fit": 1,
+   "label": "investment banking"
+  },
+  "wall street bonus": {
+   "score": 14,
+   "fit": 1,
+   "label": "Wall Street bonus"
+  },
+  "wall street layoffs": {
+   "score": 14,
+   "fit": 1,
+   "label": "Wall Street layoffs"
+  },
+  "finance internship": {
+   "score": 27,
+   "fit": 1,
+   "label": "finance internship"
+  },
+  "hedge fund": {
+   "score": 79,
+   "fit": 1,
+   "label": "hedge fund"
+  },
+  "jpmorgan": {
+   "score": 290,
+   "fit": 1,
+   "label": "JPMorgan"
+  },
+  "ipo": {
+   "score": 100,
+   "fit": 1,
+   "label": "IPO"
+  },
+  "barclays": {
+   "score": 61,
+   "fit": 1,
+   "label": "Barclays"
+  },
+  "investec": {
+   "score": 45,
+   "fit": 1,
+   "label": "Investec"
+  },
+  "citi": {
+   "score": 35,
+   "fit": 0.5,
+   "label": "Citi"
+  },
+  "wall street": {
+   "score": 32,
+   "fit": 1,
+   "label": "Wall Street"
+  },
+  "anthropic": {
+   "score": 32,
+   "fit": 0.5,
+   "label": "Anthropic"
+  },
+  "acquisition": {
+   "score": 32,
+   "fit": 1,
+   "label": "Acquisition"
+  },
+  "jpmorgan chase": {
+   "score": 32,
+   "fit": 1,
+   "label": "JPMorgan Chase"
+  },
+  "price target": {
+   "score": 29,
+   "fit": 1,
+   "label": "Price Target"
+  },
+  "spacex": {
+   "score": 27,
+   "fit": 1,
+   "label": "SpaceX"
+  },
+  "musk": {
+   "score": 24,
+   "fit": 1,
+   "label": "Musk"
+  },
+  "target": {
+   "score": 21,
+   "fit": 1,
+   "label": "Target"
+  },
+  "america": {
+   "score": 21,
+   "fit": 0.5,
+   "label": "America"
+  },
+  "openai": {
+   "score": 21,
+   "fit": 1,
+   "label": "OpenAI"
+  },
+  "wall street journal": {
+   "score": 50,
+   "fit": 1,
+   "label": "wall street journal"
+  },
+  "wall street predictions nvidia 2027": {
+   "score": 45,
+   "fit": 1,
+   "label": "wall street predictions nvidia 2027"
+  },
+  "wall street movie": {
+   "score": 40,
+   "fit": 1,
+   "label": "wall street movie"
+  },
+  "wall street journal login": {
+   "score": 35,
+   "fit": 1,
+   "label": "wall street journal login"
+  },
+  "wall street journal subscription": {
+   "score": 30,
+   "fit": 1,
+   "label": "wall street journal subscription"
+  },
+  "wall street today": {
+   "score": 25,
+   "fit": 1,
+   "label": "wall street today"
+  },
+  "wall street prep": {
+   "score": 20,
+   "fit": 1,
+   "label": "wall street prep"
+  },
+  "wall street oasis": {
+   "score": 15,
+   "fit": 1,
+   "label": "wall street oasis"
+  },
+  "wall street grill": {
+   "score": 10,
+   "fit": 1,
+   "label": "wall street grill"
+  },
+  "finance internships": {
+   "score": 50,
+   "fit": 1,
+   "label": "finance internships"
+  },
+  "finance internships summer 2027": {
+   "score": 45,
+   "fit": 1,
+   "label": "finance internships summer 2027"
+  },
+  "finance internships near me": {
+   "score": 40,
+   "fit": 1,
+   "label": "finance internships near me"
+  },
+  "finance internships 2027": {
+   "score": 35,
+   "fit": 1,
+   "label": "finance internships 2027"
+  },
+  "finance internships high school students": {
+   "score": 30,
+   "fit": 1,
+   "label": "finance internships for high school students"
+  },
+  "finance internships nyc": {
+   "score": 25,
+   "fit": 1,
+   "label": "finance internships nyc"
+  },
+  "finance internships chicago": {
+   "score": 20,
+   "fit": 1,
+   "label": "finance internships chicago"
+  },
+  "finance internships summer 2027 chicago": {
+   "score": 15,
+   "fit": 1,
+   "label": "finance internships summer 2027 chicago"
+  },
+  "finance internships summer 2027 nyc": {
+   "score": 10,
+   "fit": 1,
+   "label": "finance internships summer 2027 nyc"
+  },
+  "finance internships summer 2026": {
+   "score": 5,
+   "fit": 1,
+   "label": "finance internships summer 2026"
+  },
+  "private equity meaning": {
+   "score": 50,
+   "fit": 1,
+   "label": "private equity meaning"
+  },
+  "private equity firms": {
+   "score": 45,
+   "fit": 1,
+   "label": "private equity firms"
+  },
+  "private equity salary": {
+   "score": 40,
+   "fit": 1,
+   "label": "private equity salary"
+  },
+  "private equity vet": {
+   "score": 35,
+   "fit": 1,
+   "label": "private equity vet"
+  },
+  "private equity venture capital": {
+   "score": 30,
+   "fit": 1,
+   "label": "private equity vs venture capital"
+  },
+  "private equity jobs": {
+   "score": 25,
+   "fit": 1,
+   "label": "private equity jobs"
+  },
+  "private equity news": {
+   "score": 20,
+   "fit": 1,
+   "label": "private equity news"
+  },
+  "private equity youth sports": {
+   "score": 15,
+   "fit": 1,
+   "label": "private equity youth sports"
+  },
+  "private equity funds": {
+   "score": 10,
+   "fit": 1,
+   "label": "private equity funds"
+  },
+  "finance major salary": {
+   "score": 50,
+   "fit": 1,
+   "label": "finance major salary"
+  },
+  "finance major jobs": {
+   "score": 45,
+   "fit": 0.5,
+   "label": "finance major jobs"
+  },
+  "finance major requirements": {
+   "score": 40,
+   "fit": 0.5,
+   "label": "finance major requirements"
+  },
+  "finance major uf": {
+   "score": 35,
+   "fit": 0.5,
+   "label": "finance major uf"
+  },
+  "finance major requirements fsu": {
+   "score": 30,
+   "fit": 0.5,
+   "label": "finance major requirements fsu"
+  },
+  "finance major requirements iu": {
+   "score": 25,
+   "fit": 0.5,
+   "label": "finance major requirements iu"
+  },
+  "finance major classes": {
+   "score": 20,
+   "fit": 0.5,
+   "label": "finance major classes"
+  },
+  "finance major degree": {
+   "score": 15,
+   "fit": 0.5,
+   "label": "finance major degree"
+  },
+  "finance major average salary": {
+   "score": 10,
+   "fit": 1,
+   "label": "finance major average salary"
+  },
+  "superday reps": {
+   "score": 50,
+   "fit": 1,
+   "label": "superday reps"
+  },
+  "superday interview": {
+   "score": 45,
+   "fit": 1,
+   "label": "superday interview"
+  },
+  "superday express": {
+   "score": 40,
+   "fit": 1,
+   "label": "superday express"
+  },
+  "superday pizza": {
+   "score": 35,
+   "fit": 1,
+   "label": "superday pizza"
+  },
+  "superday ai": {
+   "score": 30,
+   "fit": 1,
+   "label": "superday ai"
+  },
+  "superday meaning": {
+   "score": 25,
+   "fit": 1,
+   "label": "superday meaning"
+  },
+  "superday reps discord": {
+   "score": 20,
+   "fit": 1,
+   "label": "superday reps discord"
+  },
+  "superday finance": {
+   "score": 15,
+   "fit": 1,
+   "label": "superday finance"
+  },
+  "superday portable washing machine": {
+   "score": 10,
+   "fit": 1,
+   "label": "superday portable washing machine"
+  },
+  "ipo meaning": {
+   "score": 30,
+   "fit": 1,
+   "label": "ipo meaning"
+  },
+  "investment banking salary": {
+   "score": 50,
+   "fit": 1,
+   "label": "investment banking salary"
+  },
+  "investment banking jobs": {
+   "score": 45,
+   "fit": 1,
+   "label": "investment banking jobs"
+  },
+  "investment banking analyst": {
+   "score": 40,
+   "fit": 1,
+   "label": "investment banking analyst"
+  },
+  "investment banking analyst salary": {
+   "score": 35,
+   "fit": 1,
+   "label": "investment banking analyst salary"
+  },
+  "investment banking news": {
+   "score": 30,
+   "fit": 1,
+   "label": "investment banking news"
+  },
+  "investment banking companies": {
+   "score": 25,
+   "fit": 1,
+   "label": "investment banking companies"
+  },
+  "investment banking internships": {
+   "score": 20,
+   "fit": 1,
+   "label": "investment banking internships"
+  },
+  "investment banking hours": {
+   "score": 15,
+   "fit": 1,
+   "label": "investment banking hours"
+  },
+  "investment banking associate salary": {
+   "score": 10,
+   "fit": 1,
+   "label": "investment banking associate salary"
+  },
+  "$mrna": {
+   "score": 60,
+   "fit": 0.5,
+   "label": "$MRNA"
+  },
+  "$wolf": {
+   "score": 56,
+   "fit": 0.5,
+   "label": "$WOLF"
+  },
+  "$nvda": {
+   "score": 52,
+   "fit": 0.5,
+   "label": "$NVDA"
+  },
+  "$cifr": {
+   "score": 48,
+   "fit": 0.5,
+   "label": "$CIFR"
+  },
+  "$te": {
+   "score": 44,
+   "fit": 0.5,
+   "label": "$TE"
+  },
+  "$mrk": {
+   "score": 40,
+   "fit": 0.5,
+   "label": "$MRK"
+  },
+  "$meta": {
+   "score": 36,
+   "fit": 0.5,
+   "label": "$META"
+  },
+  "$kmx": {
+   "score": 32,
+   "fit": 0.5,
+   "label": "$KMX"
+  },
+  "$mu": {
+   "score": 28,
+   "fit": 0.5,
+   "label": "$MU"
+  },
+  "$occ": {
+   "score": 24,
+   "fit": 0.5,
+   "label": "$OCC"
+  },
+  "$wimi": {
+   "score": 20,
+   "fit": 0.5,
+   "label": "$WIMI"
+  },
+  "$mrvl": {
+   "score": 16,
+   "fit": 0.5,
+   "label": "$MRVL"
+  },
+  "$pltr": {
+   "score": 12,
+   "fit": 0.5,
+   "label": "$PLTR"
+  },
+  "$aglt": {
+   "score": 8,
+   "fit": 0.5,
+   "label": "$AGLT"
+  },
+  "$avgo": {
+   "score": 4,
+   "fit": 0.5,
+   "label": "$AVGO"
+  }
+ }
+}

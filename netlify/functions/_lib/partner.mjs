@@ -15,6 +15,7 @@ import { canon } from "./identity.mjs";
 
 export const PARTNERS = {
   arjun50: { name: "Arjun", plans: ["monthly"], percent: 50, coupon: "MNA_ARJUN50", payCents: 250, holdDays: 7, ownerEnv: "ARJUN_EMAILS" },
+  kenzo50: { name: "Kenzo", plans: ["monthly"], percent: 50, coupon: "MNA_KENZO50", payCents: 250, holdDays: 7, ownerEnv: "KENZO_EMAILS" },
 };
 export const partnerOf = (c) => {
   const k = String(c || "").trim().toLowerCase();

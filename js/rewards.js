@@ -101,8 +101,8 @@
   const dealCode=()=>{try{const o=JSON.parse(localStorage.getItem("maOffer")||"null");return o&&o.c&&o.t>Date.now()&&!(S.pro&&S.pro.paid)?o.c:""}catch(e){return""}};
   const offerOn=()=>!!dealCode();
   const offerOff=()=>{try{localStorage.removeItem("maOffer")}catch(e){}};
-  /* Partner codes (Dec 16, 2026): arjun50 = 50% off the first month of Pro Monthly. The server checks it again at checkout. */
-  const setPromo=c=>{c=String(c||"").trim().toLowerCase();if(c!=="arjun50")return false;try{localStorage.setItem("maPromo",JSON.stringify({c,t:Date.now()+14*864e5}))}catch(e){}return true};
+  /* Partner codes (Dec 16, 2026): arjun50, kenzo50 = 50% off the first month of Pro Monthly. The server checks it again at checkout. */
+  const setPromo=c=>{c=String(c||"").trim().toLowerCase();if(c!=="arjun50"&&c!=="kenzo50")return false;try{localStorage.setItem("maPromo",JSON.stringify({c,t:Date.now()+14*864e5}))}catch(e){}return true};
   try{setPromo(new URLSearchParams(location.search).get("promo"))}catch(e){}
   const promoCode=()=>{try{const o=JSON.parse(localStorage.getItem("maPromo")||"null");return o&&o.c&&o.t>Date.now()&&!(S.pro&&S.pro.paid)?o.c:""}catch(e){return""}};
   /* ---------- redesigned Pro page ---------- */

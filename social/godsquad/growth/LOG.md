@@ -208,3 +208,9 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 **Next**
 - Site run (1:17 AM ET): HELIOS takes the wall leak (77%).
 - Outreach run (Thu 12:03 PM ET): ARTEMIS builds the first target list, PEITHO sends first gated batch.
+
+## 2026-12-17 Guide gate button now opens the plan, not a bare sign-up form
+- Facts (Supabase, last 14 d): signup 10, of which signup_from_plan 8. guide_gate_click 3, no guide sign-ups. Accounts (auth.users, no mailinator): week of Dec 7 = 4, week of Dec 14 = 0 so far.
+- Cause [Likely]: the gate button says "Build my plan and keep reading" but called openAuthLazy("up"), a sign-up form with no plan. The plan flow is what converts.
+- Change (js/grow.js, staged): the button follows its link to the plan (school guides open /?plan=<school>), same as the sticky bar and end box. Revert = restore preventDefault + openAuthLazy("up").
+- Test: 7 days after deploy, guide sign-ups (signup_c_<guide slug>, signup_from_guide) > 0 and guide_gate_click / guide_gate_seen not lower.

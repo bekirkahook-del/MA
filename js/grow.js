@@ -123,7 +123,12 @@
         const g=document.createElement("div");g.className="gw-gate";
         g.innerHTML=`<div class="k">Free to start</div><div class="h">Build your plan to read the rest</div><p>30 seconds: pick your school and year, get your step-by-step plan, and keep reading. No card needed.</p><a class="go" href="${href("gate")}" data-gate-up>Build my plan and keep reading →</a><button type="button" class="skip" data-gate-in>Already have an account? Sign in</button><button type="button" class="skip" data-gate-keep>Keep reading without an account</button>`;
         w.after(g);
-        g.querySelector("a").addEventListener("click",e=>{e.preventDefault();ev("guide_gate_click");flush();openAuthLazy("up")});
+        /* Dec 17, 2026: the button says "Build my plan" but opened a bare sign-up form (14 d: 3 clicks, 0 guide sign-ups),
+           while 8 of 10 sign-ups came from the plan flow (signup_from_plan). Now it goes to the plan, like the bar and end box;
+           school guides open that school's plan. Revert = restore e.preventDefault();openAuthLazy("up"). */
+        {const h1g=(document.querySelector("h1")||{}).textContent||"",smg=h1g.match(/\b(?:from|at)\s+(.{2,60}?)\s*$/i),a=g.querySelector("a");
+          if(smg)a.href=`/?plan=${encodeURIComponent(smg[1].trim())}&utm_source=guide&utm_campaign=${encodeURIComponent(slug)}&cta=gate`;
+          a.addEventListener("click",()=>{ev("guide_gate_click");flush()})}
         g.querySelector("[data-gate-in]").onclick=()=>{ev("guide_gate_signin");openAuthLazy("in")};
         /* Dec 12, 2026 (HELIOS): the gate had no way past it (14 d: 115 shown, 2 clicks, 1 sign-up). Guests can now read on,
            as the Nov 21 note above always promised; the sticky bar still asks them to sign up. Revert = drop data-gate-keep. */

@@ -17,3 +17,7 @@
 - Misses: 0-3 s six frames of the same still, only the caption changes (-4); "Jake said his school" is told in third person, while the caption title says it as if Jake himself said it (fine); stray person on the right edge of the Drexel shot (~12 s) (-3); St. John's floor shot held about 4 s (-3); end card is a still (-3).
 
 Photo carousels (Apollo resume, 3 statements, EV vs equity, recruiting timeline) are not videos, so they were not scored. No YouTube or Pinterest copies.
+
+# ARGUS judge, 2026-12-17 (3:41 PM ET run)
+- The only video still queued is gs-biggest-movers (TikTok 470461539, IG 470461646, FB 470461682). Same media files as this morning, already judged 83, PASSED; nothing new to score.
+- No 6 PM KUBRICK episode is queued today. The brief's backlog plan (README "BACKLOG DAYS") fills only 11 AM, 2:30 PM and 9:20 PM, so this matches the plan. The remaining posts (3 statements, EV vs equity) are photo carousels.

@@ -39,6 +39,23 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-17 (Thu, 1:17 AM ET) PROMETHEUS site run #9: HELIOS + DEMETER
+**Scoreboard:** 39 accounts total, 0 today, **1 in the last 7 d** (prev 7 d: 5). Real visits are collapsing: Dec 13-16 = 24 / 39 / 13 / 17 a day (Dec 12's 816 was a bot burst). Second week in a row of falling sign-ups, so this goes to REEVALUATIONS as a rethink.
+**Deploys:** Dec 16 16:50, 18:02 and Dec 17 00:41 ET. Everything is live: invite nudge `d3bb62a6`, guide_gate_seen `b4553bdd`, Michigan Ross.
+**Re-check (fixes shipped Dec 13, window Dec 16-20):**
+- In-app Level 1 (`b7492869`): since the deploy, `sp_card_iab` 9 + `sp_card_first` 6 -> `lesson_open` 2. The old baseline was ~1.4% lesson_open per in-app visit. The sample is tiny, but nothing points worse. **Keep.**
+- Guide gate keep-reading (`2ada6f73`): 38 shown, 0 click, 0 keep; `guide_gate_seen` only live since Dec 16, so no read yet. Keep, re-read Dec 20.
+- Invite nudge: 1 level_clear since the deploy, 0 nudges seen yet.
+- Errors: 1 "reading 'buyer'" @app.js:2659, but the live app.js has the guard (curl-checked), so that browser ran a cached old copy. Rest is host-app noise.
+**HELIOS:** no new site fix. With ~15 real visits a day, funnel tweaks can't move sign-ups; traffic is the bottleneck.
+**DEMETER (Thu): Duke IB page deepened** (staging `52188111`). Added "Where graduates go" plus its TOC link, all from the Duke Career Center's Senior Outcomes 2025 PDF:
+- 74% employed full-time, 21% continuing education, 96% employed/enrolled/military/volunteer (90.2% knowledge rate).
+- Finance is the #1 industry at 20% (tech 14%, consulting 11%).
+- Bank of America and Goldman Sachs are in the class's top 10 employers; 646 employers in total.
+- Says plainly that Duke has no undergrad business school.
+- Date Nov 13 -> Dec 17 by hand, plain `seo_boost.py`, toc OK, llms.txt +2 guides (other people's new guides), tests 239/0.
+**Next DEMETER:** Georgetown, Cornell, Indiana Kelley.
+
 ## 2026-12-16 (Wed, 1:17 AM ET) PROMETHEUS site run #8: HELIOS
 **Scoreboard:** 39 accounts total, 0 today, **3 in the last 7 d** (prev 7 d: 6). The 7-day visit count (995) is polluted: **790 of it is one bot burst on Dec 12** (phone guide hits, 1 city, 1 country, 765 `guide_gate_shown`). Real 7-day visits ≈ 205, so visit -> account ≈ 1.5%, not the 0.29% I logged yesterday (correction added to REEVALUATIONS). `hit.mjs` started skipping Google side crawlers on Dec 14; the Dec 14-15 rows look human (7 countries).
 **Deploy:** none since Dec 14 04:06 ET (deploys.log). `d3bb62a6` (invite nudge) is still on staging.

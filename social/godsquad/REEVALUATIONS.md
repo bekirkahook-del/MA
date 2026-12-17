@@ -29,6 +29,13 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Plan updated: no (same failure 5x -> if no 100 by Dec 18, rethink V1 format: fewer shots, 1 still + the capture + end card, ~20 s, so there is less surface for critic items).
 - Day 6 (Dec 15) result: lint + pre-critic raised official round 1 to 95 (was avg 78.6), round 2 92. Still held. New lint rule added (safe zone). Remaining misses were a fix-induced regression (hook text shrank) and script punctuation. Next: hook-size lint (>= 80 px) and script lines written as they will read in captions.
 
+## 2026-12-17 GROWTH (Prometheus): sign-ups fell again, 1 in 7 days (same failure twice -> rethink)
+- Facts: 1 new account Dec 10-16 (prev week 5, before that 7). Real visits ~13-39/day Dec 13-16 (bot day Dec 12 excluded). Site fixes (in-app Level 1, guide gate, invite nudge, event fixes) are all live since Dec 13-16 and show no harm, but there is almost no traffic left to convert.
+- Root cause: [Likely] the IG/FB paid campaign ended around Dec 10, and it was ~40% of visits and ~1/3 of sign-ups. [Certain] organic search sends ~10-20 guide readers a day; that alone can't reach the 1% x volume target. [Likely] winter break: students recruit less from mid-December.
+- Rethink (2nd failure): stop treating the funnel as the bottleneck. The growth division's nightly site run spends HELIOS effort on traffic, not conversion, until visits are back above ~50/day: (1) DEMETER every day instead of Mon/Thu (deepen the 221 IB pages, the only indexable school pages); (2) PROMETHEUS' outreach runs carry the user count (multiplier emails to clubs before spring recruiting); (3) the ad question goes in LOG for the next human session, since bots can't spend money.
+- Test: by Dec 24, real visits (excluding one-city bot days) >= 40/day on 3+ days, and >= 3 sign-ups in Dec 18-24.
+- Plan updated: yes, in practice: from tomorrow the site run does a DEMETER content upgrade every night, and HELIOS only fixes errors or regressions.
+
 ## 2026-12-15 GROWTH (Prometheus): sign-ups fell to 3/week, 0.29% visit -> account (target 1%)
 - **Correction 2026-12-16:** 790 of the 1,049 visits were a one-city bot burst on Dec 12. Real conversion was about 3 / ~210 ≈ 1.4%. The sign-up drop (7 -> 3/week) and the dead in-app ad traffic still stand. New rule for the growth runs: before computing any rate, drop days where one city is more than 50% of visits.
 - Facts: auth.users (no mailinator): 3 new accounts in the last 7 d vs 7 the week before. 1,049 visits in 7 d. Since the Dec 13 deploy, 0 lesson_open, 0 guide_gate_click, 0 invite opens. In-app (IG/FB ad) visits dropped from ~33/day (Dec 7-9) to ~1/day.

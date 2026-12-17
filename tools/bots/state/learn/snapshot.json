@@ -1,5 +1,5 @@
 {
-  "pulled": "2026-12-16",
+  "pulled": "2026-12-17",
   "note": "Anonymous aggregates from Supabase (docs: feedback + data/users progress). No user ids, emails or free text. Refresh with the SQL in tools/bots/state/learn/README.md.",
   "users": 42,
   "withAnyLevel": 23,
@@ -199,7 +199,7 @@
     "level_clear": 196,
     "lesson_open": 152,
     "lesson_done": 112,
-    "guide_gate_shown": 1285,
+    "guide_gate_shown": 1295,
     "auth_open": 72,
     "p_plan_shown": 46,
     "gate_plan_saved": 38,
@@ -217,12 +217,12 @@
     "bar_dismiss": 5,
     "prompt_shown": 10,
     "prompt_dismiss": 7,
-    "tool_wall_shown": 51,
+    "tool_wall_shown": 57,
     "signup_open_guide": 4,
     "plan_teaser": 8,
     "since": "2026-11-04",
     "gate_shown": 198,
-    "guide_bar_shown": 294
+    "guide_bar_shown": 313
   },
   "billing": {
     "docs": 20,

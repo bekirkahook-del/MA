@@ -105,3 +105,10 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Change: (1) ARTEMIS adds a DNS MX check (`node -e "require('dns').promises.resolveMx(domain)"`) before saving a target; no MX = reject. (2) PEITHO varies the middle sentence per email (rotate 3 phrasings) and keeps the opener specific. (3) If a 2nd spam rejection lands within 7 days, pause first emails for 3 days and switch to bumps/replies only.
 - Test: by Dec 23, 0 more spam rejections and 0 dead-domain bounces in the next 27 sends; reply rate > 0 by then or switch the ask to an offer (e.g. a free 15-min technicals session for the club).
 - Plan updated: no target change; method change only.
+
+## 2026-12-17 PEITHO: Gmail "reached a limit for sending mail" bounced about 35 outreach emails (Dec 15 to 16)
+- Facts: Dec 17 morning inbox scan shows about 35 Mail Delivery Subsystem bounces on sent outreach threads (3 on Dec 15, about 31 on Dec 16, 1 on Dec 17), text "You have reached a limit for sending mail. Your message was not sent." 0 real replies since Dec 4.
+- Root cause: [Likely] the Gmail account hit its sending cap or was throttled after sends beyond the 9/day gate (or a burst of near-identical bodies); [Guessing] some retries counted twice. The send loop did not stop on the first limit bounce.
+- Change: (1) PEITHO stops the whole batch on the first "limit for sending mail" error or bounce, logs it, and sends nothing more that day. (2) Before each send run PEITHO counts Sent threads from the last 24h and refuses if over 9. (3) Bounced targets are re-queued, not marked sent, so no club is skipped.
+- Test: by Dec 24, 0 sending-limit bounces and Sent count per ET day <= 9 on every weekday.
+- Plan updated: no target change; method change only.

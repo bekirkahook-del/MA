@@ -99,5 +99,5 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 ## Critic pass mark is 80 (Bekir, Dec 15, 2026)
 - **"80"**: a God Squad video posts when the blind critic gives 80/100 or more (one fix round; still under 80 = hold, log why). Replaces every older "must give 100" / "under 100 = hold" line. APOLLO trigger updated the same day.
 
-## Trend radar = PYTHIA (Bekir, Dec 17, 2026: "build out a trend bot")
-- `node social/godsquad/trends/radar.mjs` scores finance topics by how fast they climb (NEW / RISING / PEAKING / FADING / BASELINE) from Google Trends, Google News, autocomplete, Yahoo trending tickers, radar.py outliers and a vidIQ inbox. Writes `social/godsquad/trends/RADAR.md`; ZEUS reads it as step 0. Scheduled task "God Squad: PYTHIA" runs daily 3:17 AM ET. Tests: `tests/trends.test.mjs`. Docs: `social/godsquad/trends/README.md`.
+## Trend radar = PYTHIA (Bekir, Dec 17, 2026: "build out a trend bot", "that knows a trend before it peaks, scan all of social media")
+- `social/godsquad/trends/radar.mjs` calls each finance topic's spot on its S-curve (EARLY = ride now, LAST CALL = peak close, PEAK/FADING = too late) from 10 free sources + vidIQ. Samples every 2 h (GitHub Action `trend-radar.yml`) + scheduled task "God Squad: PYTHIA" 3:17 AM ET. Writes `social/godsquad/trends/RADAR.md`; ZEUS reads it first. Lives under social/ so its pushes never cost Netlify credits. Docs: `social/godsquad/trends/README.md`. Tests: `tests/trends.test.mjs`.

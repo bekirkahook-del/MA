@@ -1,6 +1,6 @@
 # THE GOD SQUAD: M&A Prep's video production team (Bekir, Dec 9, 2026)
 
-> **Dec 17, 2026 (ZEUS, step 0 of every run):** read `social/godsquad/trends/RADAR.md` first (PYTHIA writes it at 3:17 AM; if it isn't today's, run `node social/godsquad/trends/radar.mjs`). A core pick that is NEW or RISING and fits a proven format gets one of the 2 videos; say which in brief.md and add "trend used: <topic>" (or "none") to your runs.log line. Section "Trend radar" below.
+> **Dec 17, 2026 (ZEUS, step 0 of every run):** read `social/godsquad/trends/RADAR.md` first (PYTHIA writes it at 3:17 AM, samples every 2 h; if it is over 6 h old, run `node social/godsquad/trends/radar.mjs`). A core EARLY (or LAST CALL, if it posts before the called peak) pick that fits a proven format gets one of the 2 videos; say which in brief.md and add "trend used: <topic>" (or "none") to your runs.log line. Section "Trend radar" below.
 
 > **Dec 16, 2026:** conference RANKED videos (one conference/list per video) belong to the every-3-days job in social/rankings/SERIES.md. ZEUS/ATHENA: read SERIES.md first and never make a topic listed there as Done or In progress; when you do post a ranking video, add it to SERIES.md Done with post ids so the two never duplicate (Dec 15-16 both built the Ivy League).
 > **Bekir, Dec 14, 2026 (beats everything below):** every video opens on Jake's face (frame 1, big and clear; vstudio first-shot `zoom: [1.8, 1.0, <face_y>, 1.3]`), and every video asks viewers to comment: end card `Comment "PREP" for the course` + mnaprep.com, caption line "Comment PREP for the IB interview course details (free to start).", IG/FB firstCommentText answers it with the utm link. No emoji on video cards.
@@ -46,10 +46,10 @@ If a bot finds its input missing (ZEUS failed), it does the missing step itself 
 4. `social/godsquad/LESSONS.md` (newest first) and `social/winners.md` banner.
 5. `social/studio/vstudio/README.md` + example spec `social/vid/2026-12-07/bigeast/liam/spec.json`.
 
-## Trend radar (Bekir, Dec 17, 2026: "build out a trend bot")
-- `node social/godsquad/trends/radar.mjs` scores every finance topic by **how fast it is climbing**, not how big it is. Stages: NEW, RISING (make within 48 h), PEAKING (today or skip), FADING (never), BASELINE (our own search words; only count when they spike).
-- Sources: Google Trends daily US, Google News (10 finance-career searches + names in 3+ headlines), Google autocomplete, Yahoo trending tickers, `social/radar/<date>.json` (radar.py YouTube outliers), and `trends/inbox/<date>.json` (vidIQ: TikTok sounds, X posts, IG/TikTok outliers, written by the 3:17 AM run).
-- **ZEUS reads `trends/RADAR.md` first.** If a core pick is NEW or RISING and fits a format with proven numbers, ride it in one of the 2 videos (the radar says what's hot, never what's true: every number still needs its own source URL). Velocity is only real from day 3 of history (started Dec 17).
+## Trend radar (Bekir, Dec 17, 2026: "a trend bot that knows a trend before it peaks, scan all of social media")
+- `social/godsquad/trends/RADAR.md` calls each finance topic's spot on its S-curve: **EARLY** (growth speeding up: ride now), **LAST CALL** (growing but slowing, peak close: today or never), **PEAK/FADING** (too late). Full docs: `social/godsquad/trends/README.md`.
+- 10 free sources (Google Trends/News/autocomplete, Wikipedia, Mastodon, Bluesky, StockTwits, Yahoo, Hacker News, ~75 YouTube finance channels) sampled every 2 h by a GitHub Action, plus vidIQ (TikTok, IG, X) at 3:17 AM.
+- **ZEUS:** use a core EARLY pick first, a LAST CALL pick only if the video posts within its "peak in ~X h". The radar says what's hot, never what's true: every number still needs its own source URL.
 
 ## Story rules (ZEUS writes, directors check)
 - **Video 1 = Jake story**, Pixar 3D, a sequel or remix of a top-6 post (DAILY.md list) unless LESSONS.md names a newer winner. Real student pain in second 1, one real fix with an action or a number, 2+ real joke beats (write 10, keep the best 2-3).

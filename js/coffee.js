@@ -234,10 +234,10 @@ Judge: intro (clear, short story of who they are and why this field), questions 
 Transcript:
 ${transcript()}
 
-Return ONLY JSON: {"score": integer 1-10, "verdict": one short sentence, "parts": {"intro": 1-10, "questions": 1-10, "listening": 1-10, "tone": 1-10, "close": 1-10}, "strengths": [1-3 short strings], "improve": [1-3 short, specific fixes], "best_question": the student's best question quoted exactly, or "", "try_asking": [2 better questions they could ask next time, tailored to this banker], "thank_you": a short thank-you email (about 70 words) from the student that mentions one specific thing ${p.first} said}`;
+Return ONLY JSON: {"score": integer 1-10, "verdict": one short sentence, "refer": "yes", "maybe" or "no" (after this call, would the banker pass the student's resume along or refer them? "yes" only for a call that earned it), "refer_why": one short sentence on why, "parts": {"intro": 1-10, "questions": 1-10, "listening": 1-10, "tone": 1-10, "close": 1-10}, "strengths": [1-3 short strings], "improve": [1-3 short, specific fixes], "best_question": the student's best question quoted exactly, or "", "try_asking": [2 better questions they could ask next time, tailored to this banker], "thank_you": a short thank-you email (about 70 words) from the student that mentions one specific thing ${p.first} said}`;
     try{const r=await SAMPLE.json(prompt,{modelTier:"default"});r.score=Math.max(1,Math.min(10,Math.round(+r.score||0)));chat.grade=r;
       const prevBest=(S.coffee||[]).reduce((m,h)=>Math.max(m,h.sc||0),0);
-      const entry={t:Date.now(),sc:r.score,m:p.mood,rp:Math.round(chat.peak)};
+      r.refer=["yes","maybe","no"].includes(String(r.refer||"").toLowerCase())?String(r.refer).toLowerCase():"";const entry={t:Date.now(),sc:r.score,m:p.mood,rp:Math.round(chat.peak),rf:r.refer||undefined};
       S.coffee=(S.coffee||[]).concat([entry]).slice(-30);
       r._xp=window.coffeeXP(entry);r._best=r.score>prevBest&&prevBest>0;r._first=prevBest===0;
       if(typeof save==="function")save();
@@ -252,7 +252,7 @@ Return ONLY JSON: {"score": integer 1-10, "verdict": one short sentence, "parts"
     const L=[["intro","Your intro"],["questions","Your questions"],["listening","Listening &amp; follow-ups"],["tone","Tone &amp; respect for time"],["close","The close"]];
     const chips=`<div class="cc-xp">${r._xp?`<span class="cc-chip">+${r._xp} XP</span>`:""}${r._best?`<span class="cc-chip g">New personal best</span>`:r._first?`<span class="cc-chip g">First call done</span>`:""}<span class="cc-chip">Peak rapport ${Math.round(chat.peak)}</span></div>`;
     return `<div class="grade"><div class="score" style="border-color:${col};color:${col}"><div>${sc}<small>/10</small></div></div><div>
-      <h4>${esc2(r.verdict||"")}</h4>${chips}
+      <h4>${esc2(r.verdict||"")}</h4>${r.refer?`<p class="note" style="margin:4px 0 8px"><b style="color:${r.refer==="yes"?"#30a46c":r.refer==="maybe"?"#f5a524":"#e5484d"}">Would they refer you? ${r.refer==="yes"?"Yes":r.refer==="maybe"?"Maybe":"Not yet"}.</b> ${esc2(r.refer_why||"")}</p>`:""}${chips}
       <div class="cc-rows">${L.map(([k,n])=>`<div class="cc-row"><span>${n}</span><b>${Math.max(0,Math.min(10,Math.round(+P[k]||0)))}/10</b></div>`).join("")}</div>
       <div class="label">What worked</div><ul>${(r.strengths||[]).map(s=>`<li>${esc2(s)}</li>`).join("")}</ul>
       <div class="label">Fix next time</div><ul>${(r.improve||[]).map(s=>`<li>${esc2(s)}</li>`).join("")}</ul>

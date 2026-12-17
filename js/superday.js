@@ -108,6 +108,8 @@
     if(resume){firm=resume.firm;R=resume.n===6?FULL:ROLES;qs=resume.qs.map(t=>typeof t==="object"?t:MOCK_QS.find(x=>x.q===t)).filter(Boolean);log=resume.log;i=resume.i;phase=resume.phase;clock=resume.clock;cq=resume.cq||null;if(qs.length!==R.length){S.sdDraft=null;save();start();return}}
     else{firm=opt.firm;clock=opt.clock;R=opt.n===6?FULL:ROLES;const prev=(S.sdSeen||[]).slice(-40);
       qs=R.map((ro,j)=>{const cats=ro.cats||[pc||"M&A"];return pick(x=>cats.includes(x.c)&&(ro.r==="Managing Director"||ro.r==="Director"||x.d>=(j===0?1:2)),prev)||pick(x=>cats.includes(x.c),prev)||pick(()=>true)});
+      /* firm named: the technical rounds use that firm's interview style (recruitcore.js) */
+      if(firm&&window.maFirmStyle)try{qs=maFirmStyle.qs(firm,R,qs,prev)}catch(e){}
       /* the MD asks "why this firm" when a firm is named; the director (full day) asks for their resume walk-through */
       const md=R.findIndex(ro=>ro.r==="Managing Director");if(firm&&md>=0)qs[md]=whyFirm(firm);
       const di=R.findIndex(ro=>ro.r==="Director");if(di>=0&&walkQ&&BG)qs[di]=walkQ;
@@ -148,7 +150,7 @@ Return JSON: {"score": integer 1-10, "note": "one sentence verdict", "missed": [
       $("#sdNext").onclick=async()=>{if(window.dictateStop)dictateStop();const v=$("#sdA").value.trim();if(v.split(/\s+/).length<4){toast("Give a real answer first");return}
         clearInterval(tick);L.secs+=Math.round((Date.now()-t0)/1000);
         if(!phase){L.a=v;draw(true);
-          try{const r=await ai(`You are ${R[i].who} at ${firm||"an investment bank"} running one part of a ${goal()} Superday. Your style: ${R[i].style}.
+          try{const r=await ai(`You are ${R[i].who} at ${firm||"an investment bank"} running one part of a ${goal()} Superday. Your style: ${R[i].style}.${firm&&window.maFirmStyle?maFirmStyle.voice(firm):""}
 You asked: "${q.q}". Strong answers cover: ${(q.k||[]).join("; ")}.
 ${BG?`Candidate background (from their resume/profile): ${BG}\n`:""}The candidate answered: """${v.slice(0,1500)}"""
 First react to the answer in ONE short spoken sentence (max 22 words), like a real banker: say plainly what was right and what was off or missing. Be honest; don't gush. If it was wrong, say so.

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T16:54:00Z",
+ "updated": "2026-12-17T16:55:00Z",
  "TICKER_DATE": "Nov 20",
  "TICKER": [
   [
@@ -109,19 +109,10 @@
   ]
  ],
  "RECAP": {
-  "d": "Dec 14",
-  "t": "Dec 14 close (AP): Dow 48,499.55, down 494.33 points (1.0%); S&P 500 6,984.58, down 1.2%; Nasdaq Composite 23,308.75, down 1.2%; Russell 2000 2,620.58, down 1.0%. Doubts over AI data-center financing and talk of more Fed hikes drove tech and banks lower; only utilities and consumer discretionary rose. The VIX rose 5.9% to 24.61 and the 10-year yield eased 2 bp to 4.86% (etf.net)."
+  "d": "Dec 16",
+  "t": "Dec 16 close: S&P 500 6,974.08, up 1.17%; Dow 47,916.42, up 202.91 points (0.43%); Nasdaq Composite 23,448.50, up 1.48%; Russell 2000 2,606.77, up 0.82%. Tech led (up 2.99% in the S&P) with Micron up 7.9% after an $8.5B Apple chip-manufacturing deal and AMD up 9.3%. The VIX fell to 23.77 and the 10-year yield rose to about 4.90%. November retail sales were flat, as expected (portfolio-terminal, Eurasia Business News)."
  },
  "CAL": [
-  [
-   "Wed Dec 16",
-   "Retail sales",
-   "Monthly retail sales, industrial production and flash PMIs.",
-   [
-    "The week ahead (Finviz, Dec 10)",
-    "https://finviz.com/news/432447/the-week-ahead-inflation-data-final-triple-witching-of-2026"
-   ]
-  ],
   [
    "Thu Dec 17",
    "Micron + Nike earnings; ECB, BoE decisions",
@@ -139,33 +130,27 @@
     "Newsquawk weekly economic releases, Dec 14-18",
     "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-13---18th-december-2026"
    ]
+  ],
+  [
+   "Wed Dec 23",
+   "PCE inflation + Q3 GDP",
+   "US PCE inflation and Q3 GDP land Dec 23 (the page names no consensus numbers).",
+   [
+    "Thrive in Markets calendar, week of Dec 21",
+    "https://thriveinmarkets.com/calendar/2026-12-21/"
+   ]
+  ],
+  [
+   "Fri Dec 25",
+   "Christmas Day: US markets closed",
+   "US markets are closed for Christmas.",
+   [
+    "Thrive in Markets calendar, week of Dec 21",
+    "https://thriveinmarkets.com/calendar/2026-12-21/"
+   ]
   ]
  ],
  "EARN": [
-  [
-   "2026-12-16",
-   "FDX",
-   "FedEx",
-   "",
-   "$5.27",
-   ""
-  ],
-  [
-   "2026-12-16",
-   "LEN",
-   "Lennar",
-   "AMC",
-   "$1.50",
-   ""
-  ],
-  [
-   "2026-12-16",
-   "JBL",
-   "Jabil",
-   "BMO",
-   "$4.09",
-   ""
-  ],
   [
    "2026-12-17",
    "NKE",
@@ -265,8 +250,58 @@
    "https://www.atlas-stocks.com/calendar/earnings/next-week"
   ]
  ],
- "NEWS_DATE": "Dec 16, 2026",
+ "NEWS_DATE": "Dec 17, 2026",
  "NEWS": [
+  {
+   "k": "Markets",
+   "d": "Dec 16",
+   "h": "Tech rebound lifts S&P 500 1.2% as Micron and AMD surge; 10-year yield edges to 4.90%",
+   "w": "The S&P 500 rose 1.17% to 6,974.08, the Dow added 202.91 points to 47,916.42 and the Nasdaq gained 1.48% to 23,448.50, snapping a five-day Dow losing streak. Tech rose 2.99%: Micron +7.9% on an $8.5B Apple deal to make memory chips in the US, AMD +9.3%, Nvidia +3.4%. The Russell 2000 closed at 2,606.77 (+0.82%), the VIX fell to 23.77 and the 10-year yield rose about 6 bp to roughly 4.90%. November retail sales were flat, as expected. The S&P 500 is still 10.8% below its Oct 6 record of 7,818.93.",
+   "m": "One day of chip-led buying did not change the rate backdrop: yields are rising while the Fed signals more hikes.",
+   "a": "Interview point: explain why a supply deal like Apple-Micron moves a supplier's stock more than the whole index.",
+   "s": [
+    [
+     "Stock Market Close Dec 16, 2026 (portfolio-terminal)",
+     "https://portfolio-terminal.com/markets/stock-market-close/december-16-2026"
+    ],
+    [
+     "Wall Street rebounds as tech rallies (Eurasia Business News)",
+     "https://eurasiabusinessnews.com/2026/12/17/stock-market-at-close-december-16-2026-nasdaq-jumps-1-5-as-micron-apple-deal-sparks-tech-rebound/"
+    ]
+   ]
+  },
+  {
+   "k": "Markets",
+   "d": "Dec 15",
+   "h": "Dow drops 786 points for a fifth straight loss as hot wholesale inflation raises January hike odds",
+   "w": "The Dow fell 786.04 points (1.62%) to 47,713.51, the S&P 500 lost 1.30% to 6,893.46 and the Nasdaq slid 0.87% to 23,106.43; all 11 S&P sectors closed lower. Energy fell 2.4% as oil dropped to a four-month low. November producer prices dipped, but core prices rose more than expected. CME FedWatch put the odds of a January Fed hike at 82.7%. Oracle rose 9.9% on a stronger revenue forecast but could not lift other tech names, and the Dow turned negative for 2026.",
+   "m": "Core PPI hotter than forecast kept the hiking narrative alive even as headline prices fell.",
+   "a": "Interview point: distinguish headline from core inflation and say which one the Fed reacts to.",
+   "s": [
+    [
+     "Dow drops 786 points as energy shares weigh despite Oracle rally (Honolulu Star-Advertiser)",
+     "https://www.staradvertiser.com/2026/12/15/breaking-news/dow-drops-786-points-as-energy-shares-weigh-despite-oracle-rally/"
+    ],
+    [
+     "Stocks stumble again as Dow, Nasdaq turn red for 2026 (Finviz)",
+     "https://finviz.com/news/433929/stocks-stumble-again-as-dow-nasdaq-turn-red-for-2026"
+    ]
+   ]
+  },
+  {
+   "k": "M&A",
+   "d": "Dec 15",
+   "h": "AstraZeneca agrees $10.1B Rhythm deal; Advent-led group and Haveli strike PE deals",
+   "w": "AstraZeneca agreed to buy Rhythm Pharmaceuticals for $10.1B. Advent, GIM and WCAS agreed to buy Trimble's Transportation & Logistics business for $2.2B, and Haveli Investments agreed to take Tecsys private for about $620M (C$897M). Union Pacific's $85B Norfolk Southern deal remains in regulatory review after the regulator accepted 54 condition requests.",
+   "m": "Sponsors are still active in carve-outs and small take-privates even as rates rise.",
+   "a": "Interview point: explain why PE firms favor carve-outs of non-core divisions.",
+   "s": [
+    [
+     "Top M&A in the Americas, December 2026 (Acquisitions News)",
+     "https://www.acquisitionsnews.com/top-mergers-and-acquisitions/americas-december-2026"
+    ]
+   ]
+  },
   {
    "k": "Markets",
    "d": "Dec 14",
@@ -474,41 +509,144 @@
  ],
  "NEWS_QUIZ": [
   [
-   "The S&P 500 fell 1.2% to 6,984.58 on Dec 14 as AI financing worries returned. Why do higher rates hit long-duration tech first?",
+   "The Dow fell 786 points on Dec 15 as core producer prices rose more than expected. Why does hot core inflation matter to the Fed?",
    [
-    "Their cash flows are far in the future, so a higher discount rate cuts present value more",
-    "They pay larger dividends",
-    "They hold more debt maturing soon",
-    "They are not in the S&P 500"
+    "It raises the odds of more rate hikes",
+    "It lowers bond yields",
+    "It ends quantitative tightening",
+    "It cuts corporate tax rates"
    ],
    0,
-   "Growth firms earn most cash flow later, so a higher discount rate shrinks their DCF value the most."
+   "Sticky core inflation pushes the Fed toward tighter policy; markets priced 82.7% odds of a January hike."
   ],
   [
-   "Oracle reported free cash flow of -$24.4B while revenue rose 38%. What does that mean?",
+   "Haveli Investments agreed to take Tecsys private for about $620M. What is a take-private?",
    [
-    "It spent far more on capex than it generated from operations",
-    "It paid a big dividend",
-    "It lost customers",
-    "Revenue was restated"
+    "A buyer acquires a public company and delists it",
+    "A company issues new shares",
+    "A company splits in two",
+    "A bank lends to a public firm"
    ],
    0,
-   "Free cash flow is operating cash flow minus capex; heavy data-center build-outs can push it deeply negative."
+   "A take-private buys all public shares, usually with PE capital, and removes the company from the stock exchange."
   ],
   [
-   "Samsung is paying $14.5B for Modexus at 21.83x EBITDA. What does that multiple compare?",
+   "Advent, GIM and WCAS agreed to buy Trimble's Transportation & Logistics unit for $2.2B. What is this kind of deal called?",
    [
-    "Enterprise value to EBITDA",
-    "Price to book",
-    "Debt to equity",
-    "Dividend yield"
+    "A carve-out",
+    "A stock split",
+    "An IPO",
+    "A spin-off of shares to holders"
    ],
    0,
-   "EV/EBITDA is the standard multiple for valuing a whole business in M&A."
+   "A carve-out is the sale of a division from a parent company to a buyer."
   ]
  ],
- "DEALS_DATE": "Dec 12, 2026",
+ "DEALS_DATE": "Dec 17, 2026",
  "DEALS": [
+  {
+   "id": "d73",
+   "buyer": "AstraZeneca",
+   "target": "Rhythm Pharmaceuticals",
+   "value": "$10.1B",
+   "usd": 10.1,
+   "date": "Dec 15, 2026",
+   "terms": [
+    "$10.1 billion deal value",
+    "Status: agreed"
+   ],
+   "what": "AstraZeneca agreed to acquire Rhythm Pharmaceuticals for $10.1 billion.",
+   "why": "Sources read this run give only the headline terms; no strategic rationale was stated.",
+   "say": "\"AstraZeneca is buying Rhythm for $10.1B, a strategic pharma deal.\"",
+   "src": [
+    [
+     "Top M&A in the Americas, December 2026 (Acquisitions News)",
+     "https://www.acquisitionsnews.com/top-mergers-and-acquisitions/americas-december-2026"
+    ]
+   ],
+   "q": [
+    [
+     "A $10B+ deal like this sits in which size tier of this feed?",
+     [
+      "High (over $10B)",
+      "Low (under $2B)",
+      "Mid ($2-10B)",
+      "None"
+     ],
+     0,
+     "Deals at or above $10B are the high tier."
+    ]
+   ]
+  },
+  {
+   "id": "d72",
+   "buyer": "Advent, GIM and WCAS",
+   "target": "Trimble Transportation & Logistics",
+   "value": "$2.2B",
+   "usd": 2.2,
+   "date": "Dec 15, 2026",
+   "terms": [
+    "$2.2 billion deal value",
+    "Status: agreed",
+    "Buyers are PE firms; the target is a division of Trimble"
+   ],
+   "what": "Advent, GIM and WCAS agreed to buy the Transportation & Logistics business of Trimble for $2.2 billion.",
+   "why": "Sources read this run give only the headline terms; no strategic rationale was stated.",
+   "say": "\"A PE consortium is carving the Transportation & Logistics unit out of Trimble for $2.2B.\"",
+   "src": [
+    [
+     "Top M&A in the Americas, December 2026 (Acquisitions News)",
+     "https://www.acquisitionsnews.com/top-mergers-and-acquisitions/americas-december-2026"
+    ]
+   ],
+   "q": [
+    [
+     "Why do PE firms buy carve-outs?",
+     [
+      "Parents sell non-core divisions, often at attractive prices",
+      "They avoid all debt",
+      "They must be public",
+      "They pay no fees"
+     ],
+     0,
+     "Carve-outs let sponsors buy a focused business a parent no longer wants."
+    ]
+   ]
+  },
+  {
+   "id": "d71",
+   "buyer": "Haveli Investments",
+   "target": "Tecsys",
+   "value": "$620M (C$897M)",
+   "usd": 0.62,
+   "date": "Dec 15, 2026",
+   "terms": [
+    "About $620 million (C$897 million)",
+    "Take-private agreed"
+   ],
+   "what": "Haveli Investments agreed to take Tecsys private for about $620 million.",
+   "why": "Sources read this run give only the headline terms; no strategic rationale was stated.",
+   "say": "\"Haveli is taking Tecsys private at roughly C$897M.\"",
+   "src": [
+    [
+     "Top M&A in the Americas, December 2026 (Acquisitions News)",
+     "https://www.acquisitionsnews.com/top-mergers-and-acquisitions/americas-december-2026"
+    ]
+   ],
+   "q": [
+    [
+     "What does a take-private do to a company's listing?",
+     [
+      "Removes it from the exchange",
+      "Adds it to an index",
+      "Doubles its float",
+      "Splits the stock"
+     ],
+     0,
+     "After a take-private the shares no longer trade publicly."
+    ]
+   ]
+  },
   {
    "id": "d70",
    "buyer": "Samsung",
@@ -654,41 +792,6 @@
      ],
      0,
      "A strategic buyer is an operating company, as opposed to a financial sponsor."
-    ]
-   ]
-  },
-  {
-   "id": "d66",
-   "buyer": "MidOcean Energy",
-   "target": "Santos (stake increase)",
-   "value": "A$3.4B (US$2.3B) proposal",
-   "usd": 2.3,
-   "date": "Dec 1, 2026",
-   "terms": [
-    "A$3.4 billion (about US$2.3 billion) offer to raise its stake in Santos",
-    "Set out in a letter of intent, not a signed deal",
-    "MidOcean is a Saudi- and US-backed LNG investor"
-   ],
-   "what": "MidOcean Energy made an offer worth A$3.4 billion to increase its holding in Australian gas producer Santos, according to a letter of intent reported by Reuters on Dec. 1.",
-   "why": "Reuters tied it to the Iran war lifting demand for LNG supply from outside the Middle East.",
-   "say": "\"This is a proposal in a letter of intent, so it is not a signed deal yet, and the price is for a bigger stake, not the whole company.\"",
-   "src": [
-    [
-     "Reuters via Boursorama (Dec 1)",
-     "https://www.boursorama.com/bourse/actualites/offres-du-jour-fusions-et-acquisitions-af9bd1f718dfd1419e54c9a02cb40843"
-    ]
-   ],
-   "q": [
-    [
-     "MidOcean's Santos offer is in a letter of intent. What does that mean?",
-     [
-      "It is a non-binding proposal, not a signed deal",
-      "The deal is closed",
-      "Regulators approved it",
-      "It is an all-stock merger"
-     ],
-     0,
-     "A letter of intent sets out a proposal, but it does not bind either side."
     ]
    ]
   },
@@ -843,43 +946,6 @@
    ]
   },
   {
-   "id": "d60",
-   "buyer": "Brookfield",
-   "target": "PGP Glass (from Blackstone)",
-   "value": "$1.7B",
-   "usd": 1.7,
-   "date": "Nov 23, 2026",
-   "terms": [
-    "$1.7 billion transaction",
-    "Funded by Brookfield Capital Partners and Brookfield Business Corporation",
-    "PGP runs 13 furnaces at three sites in India and Sri Lanka",
-    "Overseas markets are more than 70% of sales",
-    "Closing expected in Q1 2027, subject to approvals"
-   ],
-   "what": "Brookfield agreed to acquire PGP Glass, a specialty glass packaging maker, from funds managed by Blackstone Private Equity in a $1.7 billion transaction.",
-   "why": "PGP serves cosmetics, fragrance, specialty food and beverage and pharmaceutical brands in more than 70 countries, with furnace capacity above 1,800 tonnes a day.",
-   "say": "\"Blackstone is exiting a portfolio company to another financial sponsor, so this is a sponsor-to-sponsor sale rather than a sale to a strategic buyer.\"",
-   "src": [
-    [
-     "Buyout Desk (Nov 23, updated Nov 26)",
-     "https://www.buyoutdesk.com/deals/brookfield-agrees-to-acquire-pgp-glass-from-blackstone-for-2026-11-23"
-    ]
-   ],
-   "q": [
-    [
-     "Brookfield is buying PGP Glass from Blackstone. What type of deal is it?",
-     [
-      "A sponsor-to-sponsor sale",
-      "A public tender offer",
-      "A spin-off",
-      "A merger of equals"
-     ],
-     0,
-     "Both buyer and seller are financial investors, so it is a secondary buyout."
-    ]
-   ]
-  },
-  {
    "id": "d59",
    "buyer": "Dan Daviau (CEO)",
    "target": "Canaccord Genuity Group",
@@ -1030,48 +1096,6 @@
      ],
      0,
      "In an all-cash deal the target's holders receive a set price per share, so the buyer's stock price does not change their payout."
-    ]
-   ]
-  },
-  {
-   "id": "d51",
-   "buyer": "CrowdStrike",
-   "target": "Zscaler",
-   "value": "$43.9B (all stock)",
-   "usd": 43.9,
-   "date": "Nov 23, 2026",
-   "terms": [
-    "1.135 CrowdStrike shares per Zscaler share",
-    "About $260.41 per Zscaler share, a 34% premium to the last close",
-    "CrowdStrike holders would own about 84% of the combined company",
-    "Expected to close in the second half of CrowdStrike's fiscal 2028",
-    "Subject to regulatory approval",
-    "CEO George Kurtz leads; Zscaler CEO Jay Chaudhry joins the CrowdStrike board"
-   ],
-   "what": "CrowdStrike agreed to buy network security provider Zscaler for about $43.9 billion in an all-stock deal announced Monday, Nov 23. It is CrowdStrike's biggest acquisition to date and one of the largest cybersecurity deals on record.",
-   "why": "CrowdStrike secures devices and Zscaler secures networks, so the deal gives CrowdStrike a broader product set to sell to the same customers. CNBC reported analysts see it closing a gap with market leader Palo Alto Networks.",
-   "say": "\"It's an all-stock deal, so Zscaler holders take CrowdStrike shares at a fixed exchange ratio and the value they get moves with CrowdStrike's stock until closing.\"",
-   "src": [
-    [
-     "CNBC (Nov 23)",
-     "https://www.cnbc.com/2026/11/23/crowdstrike-zscaler-aquisition-ai-cyberattacks.html"
-    ],
-    [
-     "Reuters via CNBC (Nov 23)",
-     "https://www.cnbc.com/2026/11/23/crowdstrike-to-buy-zscaler.html"
-    ]
-   ],
-   "q": [
-    [
-     "CrowdStrike pays 1.135 of its shares for each Zscaler share. What happens to the value Zscaler holders receive if CrowdStrike's stock falls before closing?",
-     [
-      "It falls too, because the ratio is fixed",
-      "It stays the same",
-      "It rises",
-      "It is converted to cash at the announced price"
-     ],
-     0,
-     "With a fixed exchange ratio the number of shares is set, so the dollar value moves with the buyer's share price."
     ]
    ]
   }

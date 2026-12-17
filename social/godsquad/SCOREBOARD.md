@@ -94,3 +94,21 @@ Note 2026-12-14: 0 gs- posts (V1 95, V2 86, held). No IG/FB reels posted Dec 13 
 | 2026-12-15 | resume-walkthrough (v2) | TikTok | 12-14 23:10 | 220 | 3 | 0 | - | 0 | - | - |
 
 Note 2026-12-15: first gs- post (career-quiz, APOLLO, posted 19:40 ET Dec 15 by Bekir override, bar now 80) is under 24 h; scored next run. No IG/FB reels Dec 14 UTC.
+| 2026-12-16 | **gs-career-quiz (APOLLO V1, critic 92)** | TikTok | 12-16 00:40 | 148 | 4 | 0 | - | 0 | - | - |
+| 2026-12-16 | **gs-career-quiz** | IG reel | 12-16 00:41 | 160 | 5 | 1 | 4 | 1 | - | 5.8 |
+| 2026-12-16 | **gs-career-quiz** | FB reel | 12-16 00:40 | 5 | 0 | - | - | - | - | 5 |
+| 2026-12-16 | **gs-career-quiz** | FB reel | 12-16 00:41 | 5 | 0 | - | - | - | - | 2 |
+| 2026-12-16 | **gs-ivy-ranked (ATHENA V2, critic 82)** | TikTok | 12-16 02:20 | 256 | 11 | 0 | - | 0 | - | - |
+| 2026-12-16 | **gs-ivy-ranked** | IG reel | 12-16 02:31 | 1305 | 5 | 0 | 3 | 1 | - | 11.4 |
+| 2026-12-16 | **gs-ivy-ranked** | FB reel | 12-16 02:30 | 10 | 0 | - | - | - | - | 1 |
+| 2026-12-16 | **gs-ivy-ranked** | FB reel | 12-16 02:31 | 93 | 0 | - | - | - | - | 4 |
+| 2026-12-16 | rk-acc (RANKED, ARGUS 88) | TikTok | 12-15 01:30 | 77 | 3 | 0 | - | 0 | - | - |
+| 2026-12-16 | rk-acc | IG reel | 12-15 01:31 | 513 | 4 | 0 | 4 | 2 | - | 8.7 |
+| 2026-12-16 | rk-acc | FB reel | 12-15 01:30 | 33 | 0 | - | - | - | - | 3 |
+| 2026-12-16 | rk-acc | FB reel | 12-15 01:31 | 65 | 0 | - | - | - | - | 3 |
+| 2026-12-16 | kkr-nontarget (carousel) | TikTok | 12-15 00:15 | 96 | 0 | 0 | - | 0 | - | - |
+| 2026-12-16 | walkthrough (v3) | TikTok | 12-15 18:32 | 200 | 3 | 0 | - | 0 | - | - |
+| 2026-12-16 | ev (v3) | TikTok | 12-15 20:45 | 123 | 1 | 0 | - | 0 | - | - |
+| 2026-12-16 | coldemail (v2) | TikTok | 12-16 00:31 | 115 | 0 | 0 | - | 0 | - | - |
+
+Note 2026-12-16: FIRST 2 gs- posts with data (bold). Totals: gs-ivy-ranked 1,664 views, gs-career-quiz 318.

@@ -1,5 +1,9 @@
 # God Squad lessons (newest first; HERMES writes, ZEUS reads)
 
+- 2026-12-16 HERMES: ElevenLabs left 79,323 (242,266 - 162,943), reset Dec 30 (13.7 days) -> allowance (79,323 - 15,000)/13.7 = ~4,699/day (V1 ~3,289, V2 ~1,410).
+  - Make more of X: not enough data yet (2 gs- posts). Early read: RANKED V2 beat the ad V1 5x (gs-ivy-ranked 1,664 total, IG 1,305 / 11.4 s vs gs-career-quiz 318, IG 160 / 5.8 s).
+  - Stop Y: not enough data yet. Context: FB copies of gs- posts got 5-93 views each; duplicates (2 FB copies per video) keep splitting views.
+  - Try Z: not enough data yet. Context: rk-acc (no gs- tag) 513 IG vs gs-ivy 1,305 IG: the "guess which" hook + surprise fact (only 2 of 8 Ivies ranked) worked better than a plain list.
 - 2026-12-15 HERMES: GOAL pace: 14,779 views on all TikTok+IG+FB video posts Dec 9-15 (TT 6,676, IG 6,877, FB 1,226) vs ~500,500 needed by now for 1M on Dec 23 = 3.0% of pace; behind pace 7 days running -> change format mix (README rule).
   - ElevenLabs left 79,803 (242,266 - 162,463), reset Dec 30 (14.7 days) -> allowance (79,803 - 15,000)/14.7 = ~4,411/day (V1 ~3,088, V2 ~1,323).
   - Make more of X: not enough gs- data yet (1 posted, <24 h). Context: IG is where Jake reels get views (nature-doc ep1 1,920, must-feel-like 1,498, Big East RANKED 1,246 = 4,664 of 6,877 IG views); TikTok tips top out ~550 (cold-email-fix 546, ebitda 544).

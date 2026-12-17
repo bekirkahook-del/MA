@@ -33,7 +33,7 @@
 .sdo-dot{width:8px;height:8px;border-radius:50%;background:#9aa5be}.sdo-st.on .sdo-dot{background:#3ad07a;animation:sdoP 1.2s infinite}@keyframes sdoP{50%{opacity:.35}}
 .sdo-bar button{margin-left:auto;font:600 12px/1 system-ui,sans-serif;background:rgba(8,14,30,.6);color:#fff;border:0;border-radius:5px;padding:6px 9px;cursor:pointer}.sdo-bar button+button{margin-left:0}
 .sdo-ring{position:absolute;inset:0;border-radius:8px;box-shadow:inset 0 0 0 3px #3ad07a;opacity:0;transition:opacity .2s;pointer-events:none}.sdo-stage.talk .sdo-ring{opacity:1}
-.sdo-cc{border:1px solid var(--rule);border-radius:8px;background:var(--paper);display:flex;flex-direction:column;min-height:0;max-height:100%;overflow:hidden}
+.sdo-cc{border:1px solid var(--rule);border-radius:8px;background:var(--paper);display:flex;flex-direction:column;min-height:0;max-height:100%;overflow:hidden;contain:size}
 .sdo-cch{font:700 10.5px/1 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;color:var(--brass);padding:10px 12px 8px;border-bottom:1px solid var(--rule)}
 .sdo-ccl{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:10px;font-size:14.5px;line-height:1.45;color:var(--ink)}
 .sdo-ln b{display:block;font-size:11.5px;letter-spacing:.04em;color:var(--ink-2);margin-bottom:2px}.sdo-ln.you b{color:var(--cobalt,#2448D8)}
@@ -46,7 +46,7 @@
 .sdo-bob{animation:sdoBob .42s ease-in-out infinite alternate}@keyframes sdoBob{to{transform:translateY(4px)}}
 .sdo-door{transform-box:fill-box;transform-origin:0 50%;animation:sdoOpen .5s ease-in calc(var(--d,1.6s) - .1s) forwards}@keyframes sdoOpen{to{transform:scaleX(.08)}}
 .sdo-hallt{text-align:center}.sdo-hallt b{display:block;font-size:18px;color:var(--ink)}.sdo-hallt span{font-size:13.5px;color:var(--ink-2)}
-@media(max-width:720px){.sdo{grid-template-columns:1fr}.sdo-cc{max-height:170px}.sdo-where{display:none}.sdo-bar{left:6px;right:6px;bottom:6px}.sdo-bar button,.sdo-st{padding:4px 7px;font-size:11px}}
+@media(max-width:720px){.sdo{grid-template-columns:1fr}.sdo-cc{contain:none;max-height:170px}.sdo-where{display:none}.sdo-bar{left:6px;right:6px;bottom:6px}.sdo-bar button,.sdo-st{padding:4px 7px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.sdo-walk,.sdo-bob,.sdo-door{animation:none}}`;
   const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 

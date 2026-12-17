@@ -33,3 +33,14 @@ test("partner: only brand-new customers qualify", () => {
   assert.equal(newCustomer({ paid: true }), false);
   assert.equal(newCustomer({ offerUsed: true }), false);
 });
+
+test("kenzo50: 50% off monthly, $2.50 payout, own coupon", async () => {
+  const { partnerOf } = await import("../netlify/functions/_lib/partner.mjs");
+  const p = partnerOf(" KENZO50 ");
+  const a = partnerOf("arjun50");
+  assert.equal(p.percent, 50);
+  assert.equal(p.payCents, 250);
+  assert.equal(p.coupon, "MNA_KENZO50");
+  assert.deepEqual(p.plans, ["monthly"]);
+  assert.notEqual(p.coupon, a.coupon);
+});

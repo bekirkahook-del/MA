@@ -4,7 +4,7 @@
   # Every production deploy costs 15 Netlify credits. Skip the deploy when a push only changes
   # things visitors never load: news data (read straight from GitHub), social/, notes (*.md),
   # guide source scripts, database setup, tests and the YouTube/Discord tooling.
-  ignore = '''[ -n "$BRANCH" ] && [ "$BRANCH" != "main" ] && exit 0; C=$(git diff --name-only "$CACHED_COMMIT_REF" "$COMMIT_REF" 2>/dev/null); [ -n "$C" ] && ! printf '%s\n' "$C" | grep -qvE '^(data/wire\.json|social/|guides/_src/|supabase/|tests/)|\.md$' '''
+  ignore = '''[ -n "$BRANCH" ] && [ "$BRANCH" != "main" ] && exit 0; C=$(git diff --name-only "$CACHED_COMMIT_REF" "$COMMIT_REF" 2>/dev/null); [ -n "$C" ] && ! printf '%s\n' "$C" | grep -qvE '^(data/wire\.json|social/|guides/_src/|supabase/|tests/|\.github/)|\.md$' '''
 
 # ---------------------------------------------------------------------------------------------------------------
 # Security headers for every page (added Nov 17, 2026).
@@ -75,6 +75,17 @@
 [[redirects]]
   from = "/discord"
   to = "https://discord.gg/aEF6fN8b8C"
+  status = 302
+
+# Dec 17, 2026: short, tagged bio links so social traffic stops landing in "direct" (TikTok strips its referrer).
+[[redirects]]
+  from = "/tt"
+  to = "/?utm_source=tiktok&utm_campaign=bio"
+  status = 302
+
+[[redirects]]
+  from = "/ig"
+  to = "/?utm_source=instagram&utm_campaign=bio"
   status = 302
 
 [[redirects]]

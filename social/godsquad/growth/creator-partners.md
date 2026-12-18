@@ -40,3 +40,9 @@ No posting schedule or contract. If you're in, reply and I'll set up {code}.
 
 Bekir
 M&A Prep
+
+## Campus ambassadors (self-serve, Dec 18, 2026)
+- Students apply at mnaprep.com/ambassadors/ (linked from the School league card). Same terms as creator codes.
+- Applications land in Supabase `docs` with `col='ambassador_apps'` (status "new"). Nothing is created automatically.
+- To approve: `python tools/add_partner.py <code> "<Name>"`, deploy, then add the ambassador's account uid to the partner record so /partner/ works, set status to "approved", and email them their code (email needs Bekir's yes).
+- Events: amb_view, amb_apply.

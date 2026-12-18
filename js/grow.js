@@ -89,8 +89,12 @@
       const hit=/(^|\.)(google|bing|duckduckgo|yahoo|ecosia|brave|yandex|baidu|startpage|qwant|chatgpt|openai|perplexity|claude|gemini|copilot|you)\.[a-z.]+(\/|$)/i.test(r.replace(/^https?:\/\//,""))
         ||/^(chatgpt|chatgpt\.com|openai|perplexity|claude|gemini|copilot)$/.test(u)||/Googlebot|bingbot|DuckDuckBot|GPTBot|OAI-SearchBot|PerplexityBot|ClaudeBot/i.test(navigator.userAgent||"");
       if(hit)SS.set("ma-tw-search","1");return hit}catch(e){return false}};
+    /* Dec 18, 2026 (Bekir: "unlock the tools for everyone, not just Google"): the wall is off for every visitor.
+       Tools sell the plan through the plan box, sticky bar and end CTA instead. fromSearch() still tags search arrivals.
+       Revert = set TOOL_WALL back to true. */
+    const TOOL_WALL=false;
     if(fromSearch())ev("tool_wall_skip_search");
-    else if(!authTok()||!onb()){const css=document.createElement("style");css.textContent=`body.tw-on main,body.tw-on .wrap{filter:blur(3px);pointer-events:none;user-select:none}
+    if(TOOL_WALL&&!fromSearch()&&(!authTok()||!onb())){const css=document.createElement("style");css.textContent=`body.tw-on main,body.tw-on .wrap{filter:blur(3px);pointer-events:none;user-select:none}
 .tw-ov{position:fixed;inset:0;z-index:9990;display:grid;place-items:center;padding:16px;background:rgba(10,16,32,.45)}
 .tw-box{max-width:420px;width:100%;box-sizing:border-box;background:#fff;color:#13203B;border-radius:8px;padding:26px 22px;text-align:center;box-shadow:0 30px 80px rgba(10,20,60,.35);font-family:system-ui,-apple-system,sans-serif;border-top:4px solid #2448D8}
 .tw-box .k{font-size:11.5px;letter-spacing:.12em;font-weight:700;color:#2448D8;text-transform:uppercase}.tw-box h2{font-size:23px;margin:8px 0 6px}.tw-box p{font-size:15px;color:#4A5672;margin:0 0 16px}

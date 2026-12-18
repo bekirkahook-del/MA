@@ -112,3 +112,14 @@ Note 2026-12-15: first gs- post (career-quiz, APOLLO, posted 19:40 ET Dec 15 by 
 | 2026-12-16 | coldemail (v2) | TikTok | 12-16 00:31 | 115 | 0 | 0 | - | 0 | - | - |
 
 Note 2026-12-16: FIRST 2 gs- posts with data (bold). Totals: gs-ivy-ranked 1,664 views, gs-career-quiz 318.
+| 2026-12-17 | **gs-lbo-drivers (APOLLO V1 backlog, ARGUS 88)** | TikTok | 12-16 19:31 | 151 | 6 | 0 | - | 0 | - | - |
+| 2026-12-17 | **gs-lbo-drivers** | IG reel | 12-16 19:32 | 123 | 5 | 0 | 3 | 1 | - | 4.3 |
+| 2026-12-17 | **gs-lbo-drivers** | FB reel | 12-16 19:31 | 25 | 0 | - | - | - | - | 2 |
+| 2026-12-17 | **gs-lbo-drivers** | FB reel | 12-16 19:32 | 83 | 0 | - | - | - | - | 1 |
+| 2026-12-17 | reading-10k | TikTok | 12-16 17:12 | 94 | 1 | 0 | - | 0 | - | - |
+| 2026-12-17 | cold-emails | TikTok | 12-16 21:02 | 185 | 3 | 0 | - | 0 | - | - |
+| 2026-12-17 | ebitda-basics | TikTok | 12-16 23:04 | 144 | 3 | 0 | - | 0 | - | - |
+| 2026-12-17 | gs-ivy-ranked (update ~48 h) | all | 12-16 02:20 | 1823 | 22 | 0 | 3 | 1 | - | 11.2 |
+| 2026-12-17 | gs-career-quiz (update ~48 h) | all | 12-16 00:40 | 358 | 11 | 1 | 4 | 3 | - | 6.3 |
+
+Note 2026-12-17: 3 gs- posts with data. gs-conference-champs (9:20 PM Dec 16) under 24 h at run time, next run.

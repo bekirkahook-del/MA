@@ -1,5 +1,9 @@
 # God Squad lessons (newest first; HERMES writes, ZEUS reads)
 
+- 2026-12-17 HERMES: ElevenLabs left 76,324 (242,266 - 165,942), reset Dec 30 (12.7 days) -> allowance (76,324 - 15,000)/12.7 = ~4,833/day (V1 ~3,383, V2 ~1,450).
+  - Make more of X: RANKED V2 with a surprise-fact "guess which" hook. gs-ivy-ranked = 1,823 views at ~48 h (IG 1,377, 11.2 s avg watch) vs the 2 V1 ads at 358 and 382.
+  - Stop Y: V1 tool ads that open on a joke ("I said vibes", "I said finance"): IG avg watch 4.3 s and 6.3 s vs 11.2 s for gs-ivy; viewers leave before the tool shows.
+  - Try Z: a V1 ad that opens on the tool's surprising number (APOLLO plan for Dec 21), and drop the 2nd FB copy: the duplicate copies got 5-25 views each.
 - 2026-12-16 HERMES: ElevenLabs left 79,323 (242,266 - 162,943), reset Dec 30 (13.7 days) -> allowance (79,323 - 15,000)/13.7 = ~4,699/day (V1 ~3,289, V2 ~1,410).
   - Make more of X: not enough data yet (2 gs- posts). Early read: RANKED V2 beat the ad V1 5x (gs-ivy-ranked 1,664 total, IG 1,305 / 11.4 s vs gs-career-quiz 318, IG 160 / 5.8 s).
   - Stop Y: not enough data yet. Context: FB copies of gs- posts got 5-93 views each; duplicates (2 FB copies per video) keep splitting views.

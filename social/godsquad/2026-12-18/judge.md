@@ -12,3 +12,6 @@
 - Misses: 0-3 s same phone close-up, only the light changes (-4); floor shot (~10 s, ~26 s) held with Jake facing camera, mouth closed while the voice reads (-4); 3-card stack covers Jake's face about 4 s (~13-17 s) (-3); end card is a still (-2).
 
 Photo carousels (3 statements, EV vs equity, analyst job) are not videos, so they were not scored. No YouTube or Pinterest copies.
+
+# ARGUS judge, 2026-12-18 (3:41 PM ET run)
+- The only video still queued is gs-sec-tie (TikTok 470461732, IG 470461908, FB 470462030). Same media files as this morning, already judged 83, PASSED; nothing new to score. The rest of the queue is photo carousels (EV vs equity, analyst job).

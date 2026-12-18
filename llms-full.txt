@@ -1430,6 +1430,51 @@ Start training free →
 
 ---
 
+# Free investment banking interview prep: what each site gives you free
+URL: https://mnaprep.com/guides/free-investment-banking-interview-prep/
+What you get free vs. paid at Breaking Into Wall Street, Wall Street Prep, CFI, Wall Street Oasis, Mergers & Inquisitions, Rareliquid and M&A Prep, with prices checked Dec 2026.
+
+M&A Prep › Guides
+Free investment banking interview prep: what each site gives you free
+Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
+Short answer: you can prepare for investment banking interviews without paying. Most big prep brands give away articles, a few videos or templates, and charge $197-$1,497 for their courses. M&A Prep's core training (practice questions, levels, guides and tools) is free, with an optional paid Pro tier.
+We run M&A Prep, so read this with that in mind. Everything below comes from each site's own public pages, checked on Dec 18, 2026. Prices change; check the site before you buy.
+## Free vs. paid, site by site
+Site | Free | Main paid options (listed price) |
+Breaking Into Wall Street | Video tutorials, knowledge base, emailed modeling tutorials | IB Interview Guide $197; Core Financial Modeling $297; Premium $497; Platinum $497/yr or $1,497 lifetime |
+Mergers & Inquisitions | 641+ articles, a 57-page "Banker Blueprint" download, YouTube | Sells the Breaking Into Wall Street courses |
+Wall Street Prep | 7 modeling lessons, sample videos, Excel templates, articles | Premium Package $499 |
+Corporate Finance Institute | Free account: course intro videos, Careers in Finance course, templates | Self-Study $372.75/yr; Full-Immersion $592.90/yr (annual billing) |
+Wall Street Oasis | Public forum threads | IB Interview Course $197; Elite Modeling Package $497 |
+Rareliquid | ~6-hour IB recruiting masterclass, 17 Excel models, newsletter, YouTube, resume check | 1-on-1 coaching, price not published |
+M&A Prep | Learning levels, technical and behavioral practice questions, mental math and brain teasers, 200+ school recruiting guides, LBO calculator and other tools, cheat sheets | Optional Pro tier (Superday simulator, internship alerts) |
+## A free prep plan that covers the interview
+- Accounting: how the three statements link, and the 'depreciation goes up by $10' walk-through. Guide.
+- Valuation: walk through a DCF, enterprise value and comps. Guide.
+- M&A and LBOs: accretion/dilution and a paper LBO. Guide.
+- Fit: 'tell me about yourself' and 'why banking'. Guide.
+- Practice out loud and under time, then a full mock. Superday guide.
+## When paying for a course makes sense
+Paid courses are most useful for financial modeling in Excel (full 3-statement models, detailed LBOs), which some PE interviews and on-the-job work require. For first-round and Superday technical questions, free material plus lots of practice usually covers it.
+Start the free practice: Level 1 takes 5 minutes, no card needed.
+Start Level 1 free →
+## Common questions
+Can I prepare for investment banking interviews for free?
+Yes. Free guides, practice questions and mock interviews cover the accounting, valuation, M&A, LBO and fit questions banks ask. Paid courses mainly add in-depth Excel modeling.
+How much do investment banking prep courses cost?
+From the sites' own pages (checked Dec 18, 2026): $197 for the BIWS and WSO interview courses, $499 for Wall Street Prep's Premium Package, and $372.75-592.90 a year at CFI.
+Is M&A Prep free?
+The core training, practice questions, guides and tools are free. An optional Pro tier adds a Superday simulator and internship alerts.
+## Sources
+- Breaking Into Wall Street: courses · checked Dec 18, 2026
+- Mergers & Inquisitions · checked Dec 18, 2026
+- Wall Street Prep: Premium Package · checked Dec 18, 2026
+- Corporate Finance Institute: pricing · checked Dec 18, 2026
+- Wall Street Oasis: courses · checked Dec 18, 2026
+- Rareliquid · checked Dec 18, 2026
+
+---
+
 # Goldman Sachs investment banking interview guide
 URL: https://mnaprep.com/guides/goldman-sachs-investment-banking-interview/
 How the Goldman Sachs investment banking summer analyst interview works: each round, what interviewers focus on, the questions to practice.
@@ -2171,6 +2216,57 @@ Start training free →
 
 ---
 
+# Investment banking internship salary (2026 summer analyst pay)
+URL: https://mnaprep.com/guides/investment-banking-internship-salary/
+What 2026 investment banking summer analysts are paid: about $110,000 annualized at large banks, around $30-45 an hour at some middle-market banks, from the banks' own job postings.
+
+M&A Prep › Guides
+Investment banking internship salary (2026 summer analyst pay)
+Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
+Short answer: at large US investment banks, a 2026 summer analyst is paid at an annualized rate of about $110,000 (roughly $52.89 an hour). That is the same base as a first-year full-time analyst. Some middle-market and regional banks post lower rates, around $30-45 an hour.
+Every number below comes from a bank's own 2026 job posting (US pay-transparency laws make banks list pay). Bonuses are not part of intern pay.
+## 2026 summer analyst pay by bank
+Bank (New York) | Posted 2026 pay | About per year |
+Morgan Stanley | $52.89 / hour | ~$110,000* |
+Barclays | $110,000 annualized base | $110,000 |
+Solomon Partners | $110,000 annualized rate | $110,000 |
+Santander CIB | $52.88 / hour | ~$110,000* |
+TD Securities | $30-45 / hour | ~$62,000-94,000* |
+Intrepid (MUFG middle market) | $33 / hour (typical) | ~$69,000* |
+*Our math: hourly rate × 40 hours × 52 weeks. Interns are paid only for the weeks of the program, and paid hours and overtime rules vary by bank.
+## Intern pay vs. full-time analyst pay
+The intern rate matches the first-year base. J.P. Morgan's 2026 full-time IB analyst posting lists $110,000 in New York, Boston, Chicago, San Francisco and Los Angeles, and Citi's lists $110,000 inside a $110,000-135,000 range. Full-time analysts also earn a year-end bonus, which interns don't. BBVA's 2026 full-time analyst range in New York is $90,000-100,000, so smaller and non-US banks can sit below the big-bank number.
+See every level after analyst on our investment banking pay chart.
+## Housing and relocation
+Banks don't publish housing stipends in their postings, and Santander's 2026 posting says it offers no relocation help. Figures you see online are self-reported, so ask the recruiter once you have an offer.
+## What matters more than the pay
+- The return offer. Banks use the summer to decide who gets a full-time offer, so treat it as a long interview.
+- The group. Pay is nearly identical across big banks; the deals and people you work with aren't.
+- Getting the offer at all. Summer analyst interviews test accounting, valuation and fit. Practice those first.
+Summer analyst interviews test accounting, valuation and fit. Practice those questions free, 5 minutes at a time.
+Start Level 1 free →
+## Common questions
+How much do investment banking interns make in 2026?
+At large US banks, about $110,000 annualized (around $52.89 an hour) per the banks' own 2026 postings. Some middle-market banks post $30-45 an hour.
+Do investment banking interns get a bonus?
+No. Interns are paid the posted base rate for the program; the year-end bonus starts once you're a full-time analyst.
+How much does a summer actually pay?
+Multiply the hourly rate by your paid hours and the weeks in your program. At $52.89 an hour, each 40-hour week is about $2,116 before tax. Paid hours and overtime rules vary by bank.
+Is intern pay the same as first-year analyst pay?
+The base rate is the same at large banks ($110,000 in 2026 postings from J.P. Morgan and Citi), but analysts also earn a bonus.
+## Sources
+- Morgan Stanley Campus: 2026 IB Summer Analyst Program posting · checked Dec 18, 2026
+- Barclays 2026 Banking Summer Internship (NYC) posting, via Wesleyan Career Center · checked Dec 18, 2026
+- Solomon Partners 2026 IB Summer Analyst posting, via Simplify · checked Dec 18, 2026
+- Santander CIB 2026 IB Summer Analyst posting, via EduFacts · checked Dec 18, 2026
+- Intrepid (MUFG) 2026 IB Summer Analyst posting, LinkedIn · checked Dec 18, 2026
+- TD Securities 2026 IB Summer Analyst posting (repost) · checked Dec 18, 2026
+- J.P. Morgan 2026 IB Full-Time Analyst posting, via Tech:NYC jobs · checked Dec 18, 2026
+- Citi 2026 IB Full-Time Analyst posting, via Tech:NYC jobs · checked Dec 18, 2026
+- BBVA 2026 CIB USA Analyst posting, via Built In · checked Dec 18, 2026
+
+---
+
 # Investment banking interview questions, with what a strong answer covers
 URL: https://mnaprep.com/guides/investment-banking-interview-questions/
 The most common investment banking interview questions: fit, accounting, enterprise value, valuation and M&A.
@@ -2306,6 +2402,58 @@ A strong answer covers
 - Buyer's earnings yield (6.7%) is above target's (4%)
 - Synergies could offset the dilution
 - Using cash or debt could make it accretive
+
+---
+
+# Investment banking recruiting in sophomore year: the January 2027 plan for summer 2028
+URL: https://mnaprep.com/guides/investment-banking-recruiting-sophomore-year/
+If you want a summer 2028 investment banking internship, recruiting runs through your sophomore winter and spring. What's open now, what's reported, and a week-by-week January plan.
+
+M&A Prep › Guides
+Investment banking recruiting in sophomore year: the January 2027 plan for summer 2028
+Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
+Short answer: if you're a sophomore aiming for a summer 2028 investment banking internship, recruiting is happening now. Tufts' career center reports that a majority of large banks now recruit during the winter and spring of sophomore year, with some deadlines as early as December or January, about 18 months before the internship.
+Below: what career offices and news outlets have reported, the sophomore programs we could confirm, and a January plan. Bank dates change every year, so always check each bank's own careers page.
+## How early recruiting runs now
+- Sophomore winter and spring. Tufts Career Center (Dec 7, 2026): firms are taking applications from current sophomores for summer 2028, with deadlines as early as December or January.
+- Boutiques can go first. Yale's career office (Sep 2026) says some boutique banks opened summer 2028 applications as early as September or October 2026.
+- Not every bank opens at once. In December 2025, eFinancialCareers reported that Goldman Sachs and JPMorgan had no 2027 internships open yet, while Perella Weinberg and Raine were open and Rothschild's deadline was January 1.
+- Goldman's last two openings were mid-August. Goldman opened summer 2026 applications on Aug 15, 2025 (eFinancialCareers), and opportunities starting in 2027 on Aug 15, 2026 (Northeastern Career Design).
+## Sophomore programs to know
+Program | What we could confirm |
+Citi Early Identification | For US sophomores. Three weeks, in December or March; applications open in November (December session) and February (March session). |
+Morgan Stanley Early Insights | Two-week virtual series in January; the 2025 cycle's deadline was Nov 15, 2024. Check for the current cycle. |
+Goldman Sachs Emerging Leaders Series | For sophomores; the 2026-27 cycle closed Oct 4, 2026 (reported by FE Training). Watch for next year's. |
+Early-insight programs are often a path into the summer analyst process. Many banks run them; these are the ones we could confirm from a public source.
+## A January plan, week by week
+- Week 1: Lists. Pick 20-30 banks across bulge bracket, elite boutique and middle market. Check each careers page for summer 2028 or sophomore programs and note deadlines. Our recruiting timeline calculator helps.
+- Week 2: Resume and story. One page, finance-format resume. Draft your "why banking" answer.
+- Week 3: Networking. Email alumni at target banks (email generator, networking guide). Aim for a few calls a week.
+- Week 4: Technicals. Accounting first, then valuation. Accounting and DCF questions. Practice daily, out loud.
+## What the JPMorgan memo was (and wasn't)
+In June 2025 JPMorgan told incoming US analysts it would let go of anyone who accepted a job at another firm before joining or within their first 18 months (Fortune). That targets analysts lining up future private equity jobs, not students accepting internship offers. The same month, Apollo and General Atlantic said they would not interview for their 2027 associate classes that year (Banking Dive).
+Sophomore interviews test accounting, valuation and fit. Start practicing now, 5 minutes a day, free.
+Start Level 1 free →
+## Common questions
+When should sophomores apply for investment banking internships?
+Now, for summer 2028. Tufts Career Center reports most large banks recruit during the winter and spring of sophomore year, with some deadlines in December or January.
+Do all banks open applications at the same time?
+No. Some boutiques opened in September or October 2026 (Yale career office), and in past cycles banks like Perella Weinberg and Raine opened before Goldman Sachs and JPMorgan (eFinancialCareers).
+What are sophomore early-insight programs?
+Short programs for sophomores, such as Citi Early Identification and Morgan Stanley Early Insights, that introduce the bank and often feed into internship recruiting.
+Is it too late if I'm starting in January?
+No. Many large banks recruit through sophomore spring. Use January to set your list, resume, networking and technicals.
+## Sources
+- Tufts Career Center: Early recruiting cycle for summer 2028 finance internships · Dec 7, 2026
+- Yale OCS: Investment banking summer internship overview for sophomores · Sep 28, 2026
+- eFinancialCareers: Which bank internships are open for 2027 · Dec 12, 2025
+- eFinancialCareers: Goldman Sachs 2026 internships · Aug 15, 2025
+- Northeastern Career Design: Goldman Sachs applications open Aug 15 · Jul 29, 2026
+- Citi: Early career programs and pre-internships · checked Dec 18, 2026
+- Bentley Career Edge: Morgan Stanley 2025 Early Insights · Oct 22, 2024
+- FE Training: US investment banking insight programs 2026-2027 · Nov 5, 2026
+- Fortune: JPMorgan analysts who accept roles within 18 months · Jun 6, 2025
+- Banking Dive: Apollo, General Atlantic pause 2027 recruiting · Jun 12, 2025
 
 ---
 
@@ -3449,6 +3597,53 @@ Start training free →
 
 ---
 
+# Private equity salary by level (2025 survey data)
+URL: https://mnaprep.com/guides/private-equity-salary/
+Private equity pay by level from Heidrick & Struggles' 2025 North America survey: associates average $161k-204k base and $230k-384k total cash, depending on fund size.
+
+M&A Prep › Guides
+Private equity salary by level (2025 survey data)
+Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
+Short answer: a private equity associate in North America averages about $161,000-204,000 in base salary and $230,000-384,000 in total cash (base plus bonus), depending on fund size. Pay climbs steeply with level, and above associate most of the long-term money is carried interest.
+Figures are averages (means) from Heidrick & Struggles' 2025 North America Private Equity Investment Professional Compensation Survey (656 respondents, published Nov 19, 2025). Base is for 2025; bonus and total cash are 2024, the latest shown.
+## Pay at mid-size funds ($500m-749m)
+Level | 2025 base | 2024 total cash | Carry (current fund) |
+Associate / senior associate | $161k | $230k | $836k |
+Vice president | $223k | $380k | $1.79m |
+Principal | $319k | $516k | $4.21m |
+Partner / MD | $676k | $1.10m | $10.5m |
+94 firms in this fund-size group. Only 25 associates answered, and the report doesn't explain how carry value is calculated, so treat carry as a rough guide. Managing partners in this group averaged $1.14m base.
+## Pay at the largest funds ($10bn+)
+Level | 2025 base | 2024 total cash | Carry (current fund) |
+Associate / senior associate | $204k | $384k | not shown |
+Vice president | $284k | $595k | $3.82m |
+Principal | $364k | $816k | $9.70m |
+Partner / MD | $1.18m | $1.85m | $37.1m |
+43 firms in this group; only 5 associates answered, so associate figures here are thin.
+## How private equity pay works
+- Base salary is fixed and rises with level.
+- Bonus is paid yearly. Three-quarters of the survey's respondents said theirs is discretionary rather than formula-based.
+- Carried interest is a share of the fund's profits, paid years later and only if the fund does well. It's why senior PE pay can dwarf banking pay.
+- Raises: half of respondents reported a 2025 base raise of 10% or less.
+## Private equity vs. investment banking pay
+Most PE associates join after two or three years as an investment banking analyst, where 2026 first-year base pay is $110,000 at large banks (see our internship and analyst pay guide and IB pay chart). The jump to PE is mostly in bonus and, later, carry. Getting there runs through PE interviews: LBOs, paper LBOs and case studies.
+PE interviews test LBOs, paper LBOs and case studies. Practice them free, 5 minutes at a time.
+Start Level 1 free →
+## Common questions
+How much does a private equity associate make?
+In Heidrick & Struggles' 2025 North America survey, associates averaged $161k base and $230k total cash at $500m-749m funds, and $204k base and $384k total cash at $10bn+ funds.
+What is carried interest?
+A share of the fund's profits paid to the investment team, usually years later and only if the fund performs. It makes up most of senior PE pay.
+Do private equity bonuses follow a formula?
+Usually not. Three-quarters of respondents to the 2025 Heidrick & Struggles survey said their bonus is discretionary.
+Do bigger funds pay more?
+Yes. In the same survey, total cash for vice presidents averaged $380k at $500m-749m funds and $595k at $10bn+ funds.
+## Sources
+- Heidrick & Struggles, 2025 North America Private Equity Investment Professional Compensation Survey (report page) · published Nov 19, 2025
+- Same survey, full PDF (tables on pp. 16 and 23) · checked Dec 18, 2026
+
+---
+
 # Private equity vs. hedge funds: what's the difference?
 URL: https://mnaprep.com/guides/private-equity-vs-hedge-fund/
 A simple comparison of private equity and hedge funds: what they invest in, how they make money, the work you do, and how recruiting and interviews differ.
@@ -3922,7 +4117,7 @@ Terminal value in a DCF: the perpetuity growth and exit multiple methods, a work
 
 M&A Prep › Guides
 How to calculate terminal value in a DCF
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
 Terminal value is what a company is worth at the end of your forecast, for all the years after it.
 You can't forecast cash flows forever, so a DCF projects about 5–10 years and then sums up everything after that in one number. It is often the biggest part of the value, so interviewers ask about it a lot.
 ### Short answer
@@ -3967,6 +4162,12 @@ One point of WACC or g moves the value by roughly 15–30%. That's why DCFs come
 - Mixing up levered and unlevered. Unlevered FCF goes with WACC and gives enterprise value. An EV/EBITDA multiple also gives enterprise value.
 - Mid-year convention mismatch. If cash flows use mid-year discounting, the perpetuity TV is usually discounted with a mid-year factor too, but an exit-multiple TV is not.
 Interview tip: name both methods, give both formulas, and say you cross-check them with the implied multiple and implied growth rate. Then mention TV is often well over half of the DCF value. See how to walk through a DCF for the full answer.
+## Mid-year convention and sanity checks
+Mid-year convention. Many DCFs assume cash arrives in the middle of each year, so year 1 is discounted 0.5 years, year 2 1.5 years, and so on. With the perpetuity growth method, keep the terminal value on the same mid-year timing as the final year's cash flow. With the exit multiple method, discount the terminal value a full N years, because the multiple values the company at the end of year N. Say which convention you used if asked.
+- Growth must stay below WACC. If g is close to WACC, the denominator shrinks toward zero and the value explodes. If g is above WACC, the formula breaks.
+- Long-term growth should be modest. A company can't grow faster than the overall economy forever, so g is usually set near long-run inflation or economic growth, not near recent revenue growth.
+- Check the implied numbers. Convert a perpetuity growth value into the EV/EBITDA it implies, and an exit multiple into the growth rate it implies. If either looks out of line with comparable companies, revisit the inputs.
+- Watch the share of value. Terminal value is often a large share of the total. If almost all the value sits in it, the forecast years are doing little work and the result rests on g or the multiple.
 ## Common questions
 What is terminal value in a DCF?
 The value of all cash flows after the forecast period, calculated as one number at the end of the forecast and then discounted back to today.
@@ -4114,7 +4315,7 @@ What WACC (weighted average cost of capital) means, the formula, a worked exampl
 
 M&A Prep › Guides
 WACC explained simply
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
 WACC is the average return a company has to pay the people who fund it: its lenders (debt) and its owners (equity). It's weighted by how much of each the company uses.
 In a DCF, WACC is the discount rate. A higher WACC means future cash is worth less today.
 ### Short answer
@@ -4168,6 +4369,15 @@ If a company has more cash than debt, debt weight is near zero and WACC is basic
 - Using the current mix when the company is moving to a different target mix. Use the long-run target.
 - Using a risk-free rate in a different currency than the cash flows.
 - Treating WACC as fixed. If the capital structure changes a lot, WACC changes too.
+## Which tax rate, and where beta comes from
+### Marginal vs. effective tax rate
+The tax rate in WACC adjusts the cost of debt for the interest deduction, so it should be the rate the company saves on its next dollar of interest: usually the marginal (statutory) rate. The effective rate (taxes paid ÷ pre-tax income) can be distorted by credits, losses carried forward or foreign income. Use the effective rate only if you expect it to last, and say why.
+### Industry beta approach
+- Pick comparable public companies.
+- Unlever each one's beta using its own debt-to-equity ratio and tax rate.
+- Take the median or average unlevered beta.
+- Relever it at the target company's capital structure.
+This is useful when the company is private or its own beta is noisy. The step-by-step math is in the unlevering section above.
 ## Common questions
 How do you calculate the cost of equity?
 Usually with CAPM: risk-free rate + beta × equity risk premium.
@@ -4841,218 +5051,3 @@ What if I don't have a finance background?
 Not having a finance background is fine. Focus on what sparked the interest and what you've done since to learn, like clubs, self-study and networking. Effort is the proof.
 Write your answer, then get feedback on it in M&A Prep's interview practice. Free to start.
 Practice your answer →
-
----
-
-# Investment banking internship salary (2026 summer analyst pay)
-URL: https://mnaprep.com/guides/investment-banking-internship-salary/
-What 2026 investment banking summer analysts are paid: about $110,000 annualized at large banks, around $30-45 an hour at some middle-market banks, from the banks' own job postings.
-
-M&A Prep › Guides
-Investment banking internship salary (2026 summer analyst pay)
-Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
-Short answer: at large US investment banks, a 2026 summer analyst is paid at an annualized rate of about $110,000 (roughly $52.89 an hour). That is the same base as a first-year full-time analyst. Some middle-market and regional banks post lower rates, around $30-45 an hour.
-Every number below comes from a bank's own 2026 job posting (US pay-transparency laws make banks list pay). Bonuses are not part of intern pay.
-2026 summer analyst pay by bank
- | Bank (New York) | Posted 2026 pay | About per year
- | Morgan Stanley | $52.89 / hour | ~$110,000*
- | Barclays | $110,000 annualized base | $110,000
- | Solomon Partners | $110,000 annualized rate | $110,000
- | Santander CIB | $52.88 / hour | ~$110,000*
- | TD Securities | $30-45 / hour | ~$62,000-94,000*
- | Intrepid (MUFG middle market) | $33 / hour (typical) | ~$69,000*
-*Our math: hourly rate × 40 hours × 52 weeks. Interns are paid only for the weeks of the program, and paid hours and overtime rules vary by bank.
-Intern pay vs. full-time analyst pay
-The intern rate matches the first-year base. J.P. Morgan's 2026 full-time IB analyst posting lists $110,000 in New York, Boston, Chicago, San Francisco and Los Angeles, and Citi's lists $110,000 inside a $110,000-135,000 range. Full-time analysts also earn a year-end bonus, which interns don't. BBVA's 2026 full-time analyst range in New York is $90,000-100,000, so smaller and non-US banks can sit below the big-bank number.
-See every level after analyst on our investment banking pay chart.
-Housing and relocation
-Banks don't publish housing stipends in their postings, and Santander's 2026 posting says it offers no relocation help. Figures you see online are self-reported, so ask the recruiter once you have an offer.
-What matters more than the pay
-The return offer. Banks use the summer to decide who gets a full-time offer, so treat it as a long interview.
-The group. Pay is nearly identical across big banks; the deals and people you work with aren't.
-Getting the offer at all. Summer analyst interviews test accounting, valuation and fit. Practice those first.
-Summer analyst interviews test accounting, valuation and fit. Practice those questions free, 5 minutes at a time.
-Start Level 1 free →
-Common questions
-How much do investment banking interns make in 2026?
-At large US banks, about $110,000 annualized (around $52.89 an hour) per the banks' own 2026 postings. Some middle-market banks post $30-45 an hour.
-Do investment banking interns get a bonus?
-No. Interns are paid the posted base rate for the program; the year-end bonus starts once you're a full-time analyst.
-How much does a summer actually pay?
-Multiply the hourly rate by your paid hours and the weeks in your program. At $52.89 an hour, each 40-hour week is about $2,116 before tax. Paid hours and overtime rules vary by bank.
-Is intern pay the same as first-year analyst pay?
-The base rate is the same at large banks ($110,000 in 2026 postings from J.P. Morgan and Citi), but analysts also earn a bonus.
-Sources
-Morgan Stanley Campus: 2026 IB Summer Analyst Program posting · checked Dec 18, 2026
-Barclays 2026 Banking Summer Internship (NYC) posting, via Wesleyan Career Center · checked Dec 18, 2026
-Solomon Partners 2026 IB Summer Analyst posting, via Simplify · checked Dec 18, 2026
-Santander CIB 2026 IB Summer Analyst posting, via EduFacts · checked Dec 18, 2026
-Intrepid (MUFG) 2026 IB Summer Analyst posting, LinkedIn · checked Dec 18, 2026
-TD Securities 2026 IB Summer Analyst posting (repost) · checked Dec 18, 2026
-J.P. Morgan 2026 IB Full-Time Analyst posting, via Tech:NYC jobs · checked Dec 18, 2026
-Citi 2026 IB Full-Time Analyst posting, via Tech:NYC jobs · checked Dec 18, 2026
-BBVA 2026 CIB USA Analyst posting, via Built In · checked Dec 18, 2026
-More free guides
-Investment banking pay by level (chart)
-The IB recruiting timeline, year by year
-How to get into investment banking
-The investment banking Superday
-
----
-
-# Private equity salary by level (2025 survey data)
-URL: https://mnaprep.com/guides/private-equity-salary/
-Private equity pay by level from Heidrick & Struggles' 2025 North America survey: associates average $161k-204k base and $230k-384k total cash, depending on fund size.
-
-M&A Prep › Guides
-Private equity salary by level (2025 survey data)
-Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
-Short answer: a private equity associate in North America averages about $161,000-204,000 in base salary and $230,000-384,000 in total cash (base plus bonus), depending on fund size. Pay climbs steeply with level, and above associate most of the long-term money is carried interest.
-Figures are averages (means) from Heidrick & Struggles' 2025 North America Private Equity Investment Professional Compensation Survey (656 respondents, published Nov 19, 2025). Base is for 2025; bonus and total cash are 2024, the latest shown.
-Pay at mid-size funds ($500m-749m)
- | Level | 2025 base | 2024 total cash | Carry (current fund)
- | Associate / senior associate | $161k | $230k | $836k
- | Vice president | $223k | $380k | $1.79m
- | Principal | $319k | $516k | $4.21m
- | Partner / MD | $676k | $1.10m | $10.5m
-94 firms in this fund-size group. Only 25 associates answered, and the report doesn't explain how carry value is calculated, so treat carry as a rough guide. Managing partners in this group averaged $1.14m base.
-Pay at the largest funds ($10bn+)
- | Level | 2025 base | 2024 total cash | Carry (current fund)
- | Associate / senior associate | $204k | $384k | not shown
- | Vice president | $284k | $595k | $3.82m
- | Principal | $364k | $816k | $9.70m
- | Partner / MD | $1.18m | $1.85m | $37.1m
-43 firms in this group; only 5 associates answered, so associate figures here are thin.
-How private equity pay works
-Base salary is fixed and rises with level.
-Bonus is paid yearly. Three-quarters of the survey's respondents said theirs is discretionary rather than formula-based.
-Carried interest is a share of the fund's profits, paid years later and only if the fund does well. It's why senior PE pay can dwarf banking pay.
-Raises: half of respondents reported a 2025 base raise of 10% or less.
-Private equity vs. investment banking pay
-Most PE associates join after two or three years as an investment banking analyst, where 2026 first-year base pay is $110,000 at large banks (see our internship and analyst pay guide and IB pay chart). The jump to PE is mostly in bonus and, later, carry. Getting there runs through PE interviews: LBOs, paper LBOs and case studies.
-PE interviews test LBOs, paper LBOs and case studies. Practice them free, 5 minutes at a time.
-Start Level 1 free →
-Common questions
-How much does a private equity associate make?
-In Heidrick & Struggles' 2025 North America survey, associates averaged $161k base and $230k total cash at $500m-749m funds, and $204k base and $384k total cash at $10bn+ funds.
-What is carried interest?
-A share of the fund's profits paid to the investment team, usually years later and only if the fund performs. It makes up most of senior PE pay.
-Do private equity bonuses follow a formula?
-Usually not. Three-quarters of respondents to the 2025 Heidrick & Struggles survey said their bonus is discretionary.
-Do bigger funds pay more?
-Yes. In the same survey, total cash for vice presidents averaged $380k at $500m-749m funds and $595k at $10bn+ funds.
-Sources
-Heidrick & Struggles, 2025 North America Private Equity Investment Professional Compensation Survey (report page) · published Nov 19, 2025
-Same survey, full PDF (tables on pp. 16 and 23) · checked Dec 18, 2026
-More free guides
-Private equity interview questions
-LBO interview questions and a paper LBO
-Private equity vs. investment banking
-Free LBO calculator
-
----
-
-# Free investment banking interview prep: what each site gives you free
-URL: https://mnaprep.com/guides/free-investment-banking-interview-prep/
-What you get free vs. paid at Breaking Into Wall Street, Wall Street Prep, CFI, Wall Street Oasis, Mergers & Inquisitions, Rareliquid and M&A Prep, with prices checked Dec 2026.
-
-M&A Prep › Guides
-Free investment banking interview prep: what each site gives you free
-Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
-Short answer: you can prepare for investment banking interviews without paying. Most big prep brands give away articles, a few videos or templates, and charge $197-$1,497 for their courses. M&A Prep's core training (practice questions, levels, guides and tools) is free, with an optional paid Pro tier.
-We run M&A Prep, so read this with that in mind. Everything below comes from each site's own public pages, checked on Dec 18, 2026. Prices change; check the site before you buy.
-Free vs. paid, site by site
- | Site | Free | Main paid options (listed price)
- | Breaking Into Wall Street | Video tutorials, knowledge base, emailed modeling tutorials | IB Interview Guide $197; Core Financial Modeling $297; Premium $497; Platinum $497/yr or $1,497 lifetime
- | Mergers & Inquisitions | 641+ articles, a 57-page "Banker Blueprint" download, YouTube | Sells the Breaking Into Wall Street courses
- | Wall Street Prep | 7 modeling lessons, sample videos, Excel templates, articles | Premium Package $499
- | Corporate Finance Institute | Free account: course intro videos, Careers in Finance course, templates | Self-Study $372.75/yr; Full-Immersion $592.90/yr (annual billing)
- | Wall Street Oasis | Public forum threads | IB Interview Course $197; Elite Modeling Package $497
- | Rareliquid | ~6-hour IB recruiting masterclass, 17 Excel models, newsletter, YouTube, resume check | 1-on-1 coaching, price not published
- | M&A Prep | Learning levels, technical and behavioral practice questions, mental math and brain teasers, 200+ school recruiting guides, LBO calculator and other tools, cheat sheets | Optional Pro tier (Superday simulator, internship alerts)
-A free prep plan that covers the interview
-Accounting: how the three statements link, and the 'depreciation goes up by $10' walk-through. Guide.
-Valuation: walk through a DCF, enterprise value and comps. Guide.
-M&A and LBOs: accretion/dilution and a paper LBO. Guide.
-Fit: 'tell me about yourself' and 'why banking'. Guide.
-Practice out loud and under time, then a full mock. Superday guide.
-When paying for a course makes sense
-Paid courses are most useful for financial modeling in Excel (full 3-statement models, detailed LBOs), which some PE interviews and on-the-job work require. For first-round and Superday technical questions, free material plus lots of practice usually covers it.
-Start the free practice: Level 1 takes 5 minutes, no card needed.
-Start Level 1 free →
-Common questions
-Can I prepare for investment banking interviews for free?
-Yes. Free guides, practice questions and mock interviews cover the accounting, valuation, M&A, LBO and fit questions banks ask. Paid courses mainly add in-depth Excel modeling.
-How much do investment banking prep courses cost?
-From the sites' own pages (checked Dec 18, 2026): $197 for the BIWS and WSO interview courses, $499 for Wall Street Prep's Premium Package, and $372.75-592.90 a year at CFI.
-Is M&A Prep free?
-The core training, practice questions, guides and tools are free. An optional Pro tier adds a Superday simulator and internship alerts.
-Sources
-Breaking Into Wall Street: courses · checked Dec 18, 2026
-Mergers & Inquisitions · checked Dec 18, 2026
-Wall Street Prep: Premium Package · checked Dec 18, 2026
-Corporate Finance Institute: pricing · checked Dec 18, 2026
-Wall Street Oasis: courses · checked Dec 18, 2026
-Rareliquid · checked Dec 18, 2026
-More free guides
-Investment banking interview questions
-How to get into investment banking
-Superday readiness test
-Investment banking internship salary
-
----
-
-# Investment banking recruiting in sophomore year: the January 2027 plan for summer 2028
-URL: https://mnaprep.com/guides/investment-banking-recruiting-sophomore-year/
-If you want a summer 2028 investment banking internship, recruiting runs through your sophomore winter and spring. What's open now, what's reported, and a week-by-week January plan.
-
-M&A Prep › Guides
-Investment banking recruiting in sophomore year: the January 2027 plan for summer 2028
-Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
-Short answer: if you're a sophomore aiming for a summer 2028 investment banking internship, recruiting is happening now. Tufts' career center reports that a majority of large banks now recruit during the winter and spring of sophomore year, with some deadlines as early as December or January, about 18 months before the internship.
-Below: what career offices and news outlets have reported, the sophomore programs we could confirm, and a January plan. Bank dates change every year, so always check each bank's own careers page.
-How early recruiting runs now
-Sophomore winter and spring. Tufts Career Center (Dec 7, 2026): firms are taking applications from current sophomores for summer 2028, with deadlines as early as December or January.
-Boutiques can go first. Yale's career office (Sep 2026) says some boutique banks opened summer 2028 applications as early as September or October 2026.
-Not every bank opens at once. In December 2025, eFinancialCareers reported that Goldman Sachs and JPMorgan had no 2027 internships open yet, while Perella Weinberg and Raine were open and Rothschild's deadline was January 1.
-Goldman's last two openings were mid-August. Goldman opened summer 2026 applications on Aug 15, 2025 (eFinancialCareers), and opportunities starting in 2027 on Aug 15, 2026 (Northeastern Career Design).
-Sophomore programs to know
- | Program | What we could confirm
- | Citi Early Identification | For US sophomores. Three weeks, in December or March; applications open in November (December session) and February (March session).
- | Morgan Stanley Early Insights | Two-week virtual series in January; the 2025 cycle's deadline was Nov 15, 2024. Check for the current cycle.
- | Goldman Sachs Emerging Leaders Series | For sophomores; the 2026-27 cycle closed Oct 4, 2026 (reported by FE Training). Watch for next year's.
-Early-insight programs are often a path into the summer analyst process. Many banks run them; these are the ones we could confirm from a public source.
-A January plan, week by week
-Week 1: Lists. Pick 20-30 banks across bulge bracket, elite boutique and middle market. Check each careers page for summer 2028 or sophomore programs and note deadlines. Our recruiting timeline calculator helps.
-Week 2: Resume and story. One page, finance-format resume. Draft your "why banking" answer.
-Week 3: Networking. Email alumni at target banks (email generator, networking guide). Aim for a few calls a week.
-Week 4: Technicals. Accounting first, then valuation. Accounting and DCF questions. Practice daily, out loud.
-What the JPMorgan memo was (and wasn't)
-In June 2025 JPMorgan told incoming US analysts it would let go of anyone who accepted a job at another firm before joining or within their first 18 months (Fortune). That targets analysts lining up future private equity jobs, not students accepting internship offers. The same month, Apollo and General Atlantic said they would not interview for their 2027 associate classes that year (Banking Dive).
-Sophomore interviews test accounting, valuation and fit. Start practicing now, 5 minutes a day, free.
-Start Level 1 free →
-Common questions
-When should sophomores apply for investment banking internships?
-Now, for summer 2028. Tufts Career Center reports most large banks recruit during the winter and spring of sophomore year, with some deadlines in December or January.
-Do all banks open applications at the same time?
-No. Some boutiques opened in September or October 2026 (Yale career office), and in past cycles banks like Perella Weinberg and Raine opened before Goldman Sachs and JPMorgan (eFinancialCareers).
-What are sophomore early-insight programs?
-Short programs for sophomores, such as Citi Early Identification and Morgan Stanley Early Insights, that introduce the bank and often feed into internship recruiting.
-Is it too late if I'm starting in January?
-No. Many large banks recruit through sophomore spring. Use January to set your list, resume, networking and technicals.
-Sources
-Tufts Career Center: Early recruiting cycle for summer 2028 finance internships · Dec 7, 2026
-Yale OCS: Investment banking summer internship overview for sophomores · Sep 28, 2026
-eFinancialCareers: Which bank internships are open for 2027 · Dec 12, 2025
-eFinancialCareers: Goldman Sachs 2026 internships · Aug 15, 2025
-Northeastern Career Design: Goldman Sachs applications open Aug 15 · Jul 29, 2026
-Citi: Early career programs and pre-internships · checked Dec 18, 2026
-Bentley Career Edge: Morgan Stanley 2025 Early Insights · Oct 22, 2024
-FE Training: US investment banking insight programs 2026-2027 · Nov 5, 2026
-Fortune: JPMorgan analysts who accept roles within 18 months · Jun 6, 2025
-Banking Dive: Apollo, General Atlantic pause 2027 recruiting · Jun 12, 2025
-More free guides
-The IB recruiting timeline, year by year
-Finance internships for freshmen
-Investment banking internship salary
-How to get into investment banking

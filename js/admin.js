@@ -391,12 +391,14 @@
      ${acctSection(N,cut)}
      <div class="mx-kpis">${kpi("People",people(cur).toLocaleString(),chg(people(cur),people(prevCmp)),spark(days.map(d=>d[3])))}${kpi("New people",fresh(cur).toLocaleString(),chg(fresh(cur),fresh(prevCmp)),spark(days.map(d=>d[2])))}${kpi(CACHE.acc?"New accounts":"New accounts (est.)",newAccts,chg(newAccts,prevAccts))}${kpi("Paying Pro",pro)}${kpi("Est. monthly revenue","$"+mrr.toFixed(0))}</div>
      <p class="ms-hint" style="margin-top:6px">${range} · % change vs ${N===1?"yesterday up to this time":"the "+N+" days before"}</p>
+     <div id="msPulse"></div>
      ${facts.length?`<div class="ms-sec"><h3>Key facts <small>${range}</small></h3><div class="mx-facts">${facts.join("")}</div></div>`:""}
      <div class="ms-sec"><h3>Traffic over time <small>last ${CN} days vs the ${CN} before · ET · hover or tap the chart</small></h3>
       <div class="ms-top" style="margin:12px 0 6px"><div class="ms-seg ms-mseg" role="group" aria-label="Chart metric">${Object.entries(MET).map(([k,l])=>`<button type="button" data-m="${k}" aria-pressed="${k===METRIC}">${l}</button>`).join("")}</div></div>
       ${LC.html}
       <div class="ms-leg"><span>${MET[METRIC]}</span><span class="pv">Previous ${CN} days</span></div></div>
      <div class="ms-sec"><h3>When people visit <small>average visits per weekday × hour, ET · ${N} days · darker = busier</small></h3>${HM.html}<p class="ms-hint">Busiest slot: <b>${HM.best}</b> · busiest day: <b>${HM.bestDay}</b>. Post on social just before these.</p></div>
+     <div id="msPro"></div>
      ${H.funnel}
      <div class="ms-grid2">
       <div class="ms-sec"><h3>Where they come from <small>${N} days · tap to filter</small></h3>${donut(srcsU,"visits")}${rows(srcsU,0,"src")}</div>
@@ -452,6 +454,8 @@
     body.querySelectorAll("[data-fk]").forEach(r=>{const go=()=>{const k=r.dataset.fk,v=r.dataset.fv;FILT[k]=FILT[k]===v?"":v;draw()};r.onclick=go;r.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
     body.querySelectorAll("[data-clr]").forEach(b=>b.onclick=()=>{FILT[b.dataset.clr]="";draw()});
     LC.bind(document.getElementById("msLine"));
+    /* Dec 18, 2026: js/statspro.js draws the advanced sections (alerts, forecast, web vitals, retention, source quality) */
+    try{document.dispatchEvent(new CustomEvent("ma-stats-drawn",{detail:{V0,V,cur,prev,N,cut,C:CACHE,FILT,h:{esc,rows,donut,srcName,pct,tally,PAGE_NAME,hr,etHour,dayStr}}}))}catch(e){}
     if(sp0)sp0.scrollTop=sc0;
     if(!matchMedia("(prefers-reduced-motion:reduce)").matches)body.querySelectorAll(".ms-tile b").forEach(b=>{const tn=b.firstChild;if(!tn||tn.nodeType!==3||!/^\d[\d,]*$/.test(tn.nodeValue))return;const to=+tn.nodeValue.replace(/,/g,""),com=tn.nodeValue.includes(","),t0=performance.now();if(to<2)return;const tk=t=>{const k=Math.min(1,(t-t0)/600),v=Math.round(to*(1-Math.pow(1-k,3)));tn.nodeValue=com?v.toLocaleString():String(v);if(k<1)requestAnimationFrame(tk)};requestAnimationFrame(tk)});
     document.getElementById("msRefresh").onclick=openStats;
@@ -474,4 +478,6 @@
       const csv=[cols.join(",")].concat(cur.map(v=>cols.map(c=>`"${String(v[c]??"").replace(/"/g,'""')}"`).join(","))).join("\n");
       const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=`mnaprep-visits-${N}d-${today}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}}
   window.maStats=()=>owner&&openStats();
+  /* quiet reload for auto-refresh: no "Loading…" flash, keeps range, filters and scroll */
+  window.__maStatsReload=async()=>{if(!owner||!document.getElementById("msBody"))return false;try{CACHE=await load();draw();return true}catch(e){return false}};
 })();

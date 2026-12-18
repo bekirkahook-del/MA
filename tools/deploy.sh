@@ -4,7 +4,11 @@
 # The count comes from main itself (Deploy: merge commits + tools/bots/state/deploys.log on main),
 # so it is right no matter which machine or branch runs this. The log line is committed inside the deploy.
 set -e
-LOG=tools/bots/state/deploys.log; TZE=America/New_York; TODAY=$(TZ=$TZE date +%F)
+LOG=tools/bots/state/deploys.log; TZE=America/New_York
+# ET clock via node (Dec 18, 2026): Git Bash on Windows ignores TZ=America/New_York and prints UTC, which logged two
+# Dec 17 evening deploys as Dec 18 and made the cap refuse a real first deploy. `date` is only the fallback.
+etnow(){ node -e 'const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),g=t=>p.find(x=>x.type===t).value;console.log(g("year")+"-"+g("month")+"-"+g("day")+" "+g("hour")+":"+g("minute")+":"+g("second"))' 2>/dev/null || TZ=$TZE date '+%F %T'; }
+TODAY=$(etnow | cut -d' ' -f1)
 git fetch -q origin main staging
 N_GIT=$(TZ=$TZE git log origin/main --merges --grep='^Deploy:' --date=format-local:%F --format=%ad | grep -c "^$TODAY" || true)
 N_LOG=$(git show "origin/main:$LOG" 2>/dev/null | grep -c "^$TODAY" || true)
@@ -15,7 +19,7 @@ Q=$(git rev-list --count origin/main..origin/staging)
 # Build the deploy in a throwaway worktree so the current checkout is never touched.
 W=$(mktemp -d); git worktree add -q --detach "$W" origin/main
 trap 'git worktree remove --force "$W" 2>/dev/null || true' EXIT
-STAMP="$TODAY $(TZ=$TZE date +%T)"
+STAMP=$(etnow)
 ( cd "$W"
   git merge -q --no-ff --no-edit origin/staging -m "Deploy: $Q queued change(s)"
   # Dec 13, 2026: a bot commit on staging once deleted 4,249 files (4994f75b). Never ship a mass delete.

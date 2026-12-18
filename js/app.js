@@ -3613,7 +3613,7 @@ const QUEST_POOL=[
  {id:"coffee",t:"Finish a voice coffee chat",n:1,ev:"coffee",tier:2}
 ];
 const qHash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
-function todayQuests(){const d=today();if(!S.quests||S.quests.d!==d||!Array.isArray(S.quests.ids)){const h=qHash(d+(myId||""));const pick=tier=>{const opts=QUEST_POOL.filter(q=>q.tier===tier&&(!q.need||q.need())&&!(q.id==="daily"&&GS().hideDaily));return opts.length?opts[(h>>>(tier*5))%opts.length]:null};
+function todayQuests(){const d=today();if(!S.quests||S.quests.d!==d||!Array.isArray(S.quests.ids)||!S.quests.p||!S.quests.done){const h=qHash(d+(myId||""));const pick=tier=>{const opts=QUEST_POOL.filter(q=>q.tier===tier&&(!q.need||q.need())&&!(q.id==="daily"&&GS().hideDaily));return opts.length?opts[(h>>>(tier*5))%opts.length]:null};
     const ids=[0,1,2].map(t=>pick(t)).filter(Boolean).map(q=>q.id);S.quests={d,ids,p:{},done:{},chest:0};
     if(S.daily&&today() in S.daily)S.quests.p.daily=1}
   S.quests.p=S.quests.p||{};S.quests.done=S.quests.done||{};

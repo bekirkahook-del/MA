@@ -46,6 +46,11 @@ export default async (req, context) => {
     if (Array.isArray(b.err)) { const e = cur.err || []; for (const m of b.err.slice(0, 3)) { const c = clip(m, 140); if (e.length < 5 && !e.includes(c)) e.push(c); } cur.err = e; }
     if (b.perf && typeof b.perf === "object" && !cur.perf) { const pf = {}; for (const k of ["ttfb", "dcl", "load", "lcp"]) { const x = Math.round(+b.perf[k]); if (x > 0 && x < 120000) pf[k] = x; } if (Object.keys(pf).length) cur.perf = pf; }
     if (b.iab === true) cur.iab = true;
+    if (b.vit && typeof b.vit === "object") { // Core Web Vitals sent when the page closes: keep the worst INP/CLS seen today, first FCP
+      const vt = cur.vit || {};
+      for (const [k, mx] of [["fcp", 60000], ["inp", 60000], ["cls", 10000]]) { const x = Math.round(+b.vit[k]); if (!(x >= 0 && x <= mx)) continue; if (k === "cls" && !(x > 0 || b.vit.fcp)) continue; vt[k] = k === "fcp" ? (vt.fcp || x) : Math.max(vt[k] || 0, x); }
+      if (Object.keys(vt).length) cur.vit = vt;
+    }
     if (!cur.sw && +b.sw > 0) cur.sw = Math.min(9999, Math.round(+b.sw));
     if (!cur.lang && b.lang) cur.lang = clip(b.lang, 10).toLowerCase();
     return cur;
@@ -83,6 +88,10 @@ export default async (req, context) => {
     if (!n) return json(200, { ok: true });
     const ok = await mutate((cur) => { if (dup(cur)) return null; const tm = cur.time || {}; for (const [k, s] of Object.entries(add)) tm[k] = Math.min(86400, (tm[k] || 0) + s); cur.time = tm; return meta(cur); });
     if (!ok) console.error("time write failed", id);
+    return json(ok ? 200 : 502, ok ? { ok: true } : { error: "failed" });
+  }
+  if (b.vit && typeof b.vit === "object") { // vitals-only payload (page closing)
+    const ok = await mutate((cur) => (dup(cur) ? null : meta(cur)));
     return json(ok ? 200 : 502, ok ? { ok: true } : { error: "failed" });
   }
   // page-view: create today's row, or (if an event got there first) fill in whatever it was missing, e.g. the source

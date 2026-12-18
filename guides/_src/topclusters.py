@@ -548,7 +548,9 @@ def main():
             raise SystemExit(f"{g['slug']} already exists and was not made by this script; pick another slug")
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(build(g, css, T), encoding="utf-8")
-    print(f"built {len(GUIDES)} guides; parents linked {link_parents(T)}; index cards {wire_index(T)}; "
+    import subprocess
+    subprocess.run([sys.executable, str(ROOT / "tools" / "guides_hub.py")], check=True)  # /guides/ hub lists every guide by path
+    print(f"built {len(GUIDES)} guides; parents linked {link_parents(T)}; "
           f"sitemap rows {wire_sitemap()}; feed items {wire_feed(T)}")
 
 

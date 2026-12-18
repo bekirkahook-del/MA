@@ -142,6 +142,7 @@ Core training, guides and tools are free. Start at https://mnaprep.com/ ; about 
 
 
 
+
 ## Free Excel templates
 All listed at https://mnaprep.com/tools/excel-templates/ . Free .xlsx files with live formulas, no sign-up.
 - [DCF model](https://mnaprep.com/templates/dcf-model-template.xlsx): 5-year build from revenue to unlevered free cash flow, terminal value, enterprise value and value per share.

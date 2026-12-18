@@ -131,7 +131,7 @@
          content for Google), and "Keep reading" always unlocks it, so nothing is truly blocked. */
       /* Nov 22, 2026 (Bekir): every logged-out reader hits the wall at the halfway point; the A/B test is over. */
       const gate="g";
-      const isGuide=/^\/guides\//.test(location.pathname);
+      const isGuide=/^\/guides\/[^/]+\//.test(location.pathname); /* articles only, never the /guides/ hub (Dec 18, 2026) */
       /* halfway point: the middle section heading, or for short guides (under 2 sections) the middle content block */
       const midEl=(()=>{if(hs.length>=2){const par0=hs[0].parentNode,all=[...par0.children],moreH=all.find(n=>n.tagName==="H2"&&/more free guides/i.test(n.textContent)),
           body=moreH?all.slice(0,all.indexOf(moreH)):all,tot=body.reduce((a,n)=>a+n.textContent.length,0)||1;let acc=0,best=null,bd=9;

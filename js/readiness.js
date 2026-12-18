@@ -90,11 +90,11 @@
     <div class="label" style="margin-top:14px">Your next ${fx.length} fixes</div>
     ${pro?fx.map((f,k)=>`<div class="rd-fix"><b>${esc(f.text)} <small style="color:#30a46c">+${f.gain} pts max</small></b><span>${esc(f.why)}</span><button class="btn sm" data-fx="${k}">Go</button></div>`).join("")
       :`<p class="note">${fx.length} fixes are ranked for you, by how many points each one adds. They unlock with your score.</p>`}
-    <div class="actions"><button class="${pro?"btn":"ghost"}" id="rdSd">${pro?`Run a Superday in ${esc(firm)} style`:"Take the readiness test"}</button><button class="ghost" id="rdBack">All firms</button>${manual?`<button class="ghost" id="rdDel">Remove</button>`:""}</div>`);
+    <div class="actions"><button class="${pro?"btn":"ghost"}" id="rdSd">${pro?`Run a Superday in ${esc(firm)} style`:"Take the readiness test"}</button>${pro&&sc.total>=50&&window.maShareScore?`<button class="ghost" id="rdShare">Share my score</button>`:""}<button class="ghost" id="rdBack">All firms</button>${manual?`<button class="ghost" id="rdDel">Remove</button>`:""}</div>`);
     panel.classList.add("wide");
     panel.querySelectorAll("[data-fx]").forEach(b=>b.onclick=()=>{const f=fx[+b.dataset.fx];go(f.act,f.arg)});
     {const u=$("#rdUnlock");if(u)u.onclick=()=>unlock(firm)}
-    $("#rdSd").onclick=()=>go("superday",firm);$("#rdBack").onclick=home;
+    $("#rdSd").onclick=()=>go("superday",firm);{const sh=$("#rdShare");if(sh)sh.onclick=()=>maShareScore({firm,score:sc.total})}$("#rdBack").onclick=home;
     const d=$("#rdDel");if(d)d.onclick=()=>{S.rdTargets=(S.rdTargets||[]).filter(f=>!R.sameFirm(f,firm));save();home()};}
 
   window.maReadiness=firm=>firm?detail(firm):home();

@@ -60,6 +60,14 @@
       if(window.shareCard&&navigator.canShare&&navigator.canShare({files:[f]})){const r=await shareCard({kicker:"Interview challenge",big:s+"/3",title:`${tr.name} · Level ${i+1}`,sub:"Can you beat my score? 5 minutes, free.",path,short:"",file:"mnaprep-challenge.png",text});if(r==="shared")ev("ch_share_card");return}}catch(e){}
     try{if(navigator.share){await navigator.share({text,url});ev("ch_share_link");return}}catch(e){if(e&&e.name==="AbortError")return}
     try{await navigator.clipboard.writeText(text);ev("ch_share_copy");if(typeof toast==="function")toast("Challenge link copied. Paste it in a chat.")}catch(e){try{prompt("Copy your challenge link:",url)}catch(_){}}}
+  /* Offer Readiness share (Pro sees the score): "I'm 72/100 ready for Evercore", with the sharer's ref link. Used by readiness.js. */
+  window.maShareScore=async function(o){ev("rd_share");const code=await refCode();
+    const path=`/?utm_source=readiness_share${code?"&ref="+code:""}`,url="https://mnaprep.com"+path;
+    const text=`My Offer Readiness for ${o.firm}: ${o.score}/100 on M&A Prep. How ready are you? ${url}`;
+    try{const f=new File([new Blob(["x"])],"x.png",{type:"image/png"});
+      if(window.shareCard&&navigator.canShare&&navigator.canShare({files:[f]})){const r=await shareCard({kicker:"Offer readiness",big:String(o.score),title:`Ready for ${o.firm}`,sub:"How ready are you? Free to start.",path,short:"",file:"mnaprep-readiness.png",text});if(r==="shared")ev("rd_share_card");return}}catch(e){}
+    try{if(navigator.share){await navigator.share({text,url});ev("rd_share_link");return}}catch(e){if(e&&e.name==="AbortError")return}
+    try{await navigator.clipboard.writeText(text);ev("rd_share_copy");if(typeof toast==="function")toast("Copied. Paste it anywhere.")}catch(e){try{prompt("Copy this:",text)}catch(_){}}};
   function onLevelDone(){const key=cur;if(!key)return;const mm=/^(.+)-(\d+)$/.exec(key);if(!mm)return;
     const tr=trk(mm[1]),i=+mm[2];if(!tr||!tr.levels[i])return;const s=(S.best&&S.best[key])||0;
     let res="";const c=JSON.parse(SSg("ma-ch")||"null");

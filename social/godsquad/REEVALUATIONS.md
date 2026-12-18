@@ -126,3 +126,10 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Change: all senders off: daily-venture-engine paused, dueback-outreach-day2 off (one-time), cloud OUTREACH run, Free-to-Pro nudge, Club outreach daily + drafter, Roundup-author pitcher, Abandoned checkout nudge disabled. Nothing deleted. Windows Task Scheduler and Claude hooks clean.
 - 7-day test: zero sends from bkwealthinc@gmail.com outside a single approved sender through Dec 25.
 - Plan update: before any sender is re-enabled, it must count in:sent newer_than:1d across ALL tasks (cap 9) and space sends >= 3 min.
+
+## 2026-12-18: Deploy cap counted yesterday's deploys as today
+- Facts: deploys.log on main had "2026-12-18 04:25:45" and "2026-12-18 04:34:21", but the matching Deploy merges (32d2b9b, 2ad7d1e) were Dec 17 11:25 PM and 11:34 PM ET. At 1:45 AM ET Dec 18, tools/deploy.sh would have refused Bekir's "deploy it now" (cap 2/2) with 0 real deploys that day.
+- Root cause: deploy.sh stamped the log with `TZ=America/New_York date`; Git Bash on Windows ignores named TZ zones and prints UTC. The script's git worktree checkout also fails on Windows (file names with ":" under tools/bots/obsidian/).
+- Change: deploy.sh now reads the ET clock through node Intl (date is only the fallback); the two bad log lines were corrected to Dec 17. Shipped inside deploy 0acbb52.
+- 7-day test: every new deploys.log line through Dec 25 matches the ET time of its Deploy: merge commit.
+- Plan update: none; tooling fix only.

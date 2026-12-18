@@ -341,3 +341,6 @@ One hub: **mnaprep.com/links** (every profile + the site + Discord). Short links
 
 ## TikTok photo posts must be JPG (2026-11-11)
 TikTok rejects PNG carousels ("image/png type is not allowed"). Always convert slides to .jpg (quality 90+) before scheduling TikTok photo posts.
+
+## January 2027 theme
+From Jan 1 to Jan 31, pick topics from social/godsquad/growth/january-2027.md and follow its fact rules.

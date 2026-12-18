@@ -19,15 +19,15 @@
     f.onsubmit=async e=>{e.preventDefault();const email=f.email.value.trim();if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)){m.textContent="Please enter a valid email.";return}
       b.disabled=true;b.textContent="Signing up…";
       try{const r=await fetch("/.netlify/functions/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,hp:f.hp.value,src})});const j=await r.json().catch(()=>({}));
-        if(r.ok){try{localStorage.setItem("ma-sub","1")}catch(x){}d.innerHTML=`<div class="em-k">You're in ✓</div><div class="em-h">${o.doneH||"See you Sunday."}</div><p class="em-p" style="margin:0">${j.already?"You were already on the list.":"Check your inbox for a welcome email (and your spam folder, just in case)."}</p>`}
+        if(r.ok){try{localStorage.setItem("ma-sub","1")}catch(x){}ev("em_signup");ev("em_signup_"+String(src).split(":")[0]);d.innerHTML=`<div class="em-k">You're in ✓</div><div class="em-h">${o.doneH||"See you Sunday."}</div><p class="em-p" style="margin:0">${j.already?"You were already on the list.":"Check your inbox for a welcome email (and your spam folder, just in case)."}</p>`}
         else{m.textContent=j.error||"Something went wrong. Try again.";b.disabled=false;b.textContent=o.btn||"Get it free"}}
       catch(x){m.textContent="Couldn't connect. Try again.";b.disabled=false;b.textContent=o.btn||"Get it free"}};
     return d}
   window.maEmailBox=(src,o)=>{if(!document.getElementById("emCss")){const st=document.createElement("style");st.id="emCss";st.textContent=css;document.head.appendChild(st)}return box(src,o)};
   const TOOLS={"#res":{src:"cheatsheet:superday",k:"Free · Cheat sheet",h:"Get the 50-question cheat sheet",p:"We'll email you the PDF (short answers you can say out loud), then one curveball every Sunday. Unsubscribe anytime.",btn:"Email it to me",doneH:"Cheat sheet on its way."},
-    "#out":{src:"alerts:timeline",k:"Free · Every Sunday",h:"Get told when applications open",p:"Each Sunday: which internship applications just opened or close soon, plus one interview question. Unsubscribe anytime.",btn:"Notify me",doneH:"You're on the list."}};
+    "#out":{top:1,src:"alerts:timeline",k:"Free · Every Sunday",h:"Get told when applications open",p:"Each Sunday: which internship applications just opened or close soon, plus one interview question. Unsubscribe anytime.",btn:"Notify me",doneH:"You're on the list."}};
   function toolBox(){for(const sel of Object.keys(TOOLS)){const el=document.querySelector("main "+sel);if(!el)continue;const o=TOOLS[sel];
-      const put=()=>{if(el.textContent.trim().length<3||document.getElementById("emBox"))return;const b=window.maEmailBox(o.src,o);b.style.margin="18px 0";el.after(b)};
+      const put=()=>{if(el.textContent.trim().length<3||document.getElementById("emBox"))return;const b=window.maEmailBox(o.src,o);b.style.margin="18px 0";if(o.top)el.before(b);else el.after(b);try{const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){ev("em_tool_shown");io.disconnect()}});io.observe(b)}catch(x){}};
       new MutationObserver(put).observe(el,{childList:true,subtree:true});put()}}
   /* Cheat-sheet slide-in on guide pages: once per session, after ~45% scroll or 30s, never again for 7 days if closed. */
   function slideIn(slug){

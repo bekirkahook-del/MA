@@ -36,14 +36,37 @@ const GUIDES = [
   ["valuation-multiples", "Valuation multiples explained"],
   ["non-target-investment-banking", "Breaking in from a non-target school"],
 ];
+
+// "Applications open now" (Dec 18, 2026): the alerts sign-up promises openings every Sunday, so the email carries them.
+// From The Wire's APP_OPEN rows: [firm, role, track, status, opened (YYYY-MM-DD), label, closes (YYYY-MM-DD), note].
+// Only rows still open on Sunday: newly opened in the last 14 days, and closing in the next 14. Empty if the Wire can't be read.
+const WIRE_URL = "https://raw.githubusercontent.com/bekirkahook-del/MA/main/data/wire.json";
+export async function openingsHtml(now = new Date(), u = (p) => "https://mnaprep.com/" + p) {
+  let rows = [];
+  try { const w = await fetch(WIRE_URL + "?t=" + now.getTime()).then(r => r.json()); rows = (w && w.APP_OPEN) || []; } catch (e) { return ""; }
+  const day = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || "") ? new Date(s + "T12:00:00Z").getTime() : NaN;
+  const t = now.getTime(), D = 864e5, e = (s) => String(s ?? "").replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
+  const live = rows.filter(a => a[3] === "open" && !(day(a[6]) < t - D));
+  const fresh = live.filter(a => day(a[4]) >= t - 14 * D).sort((a, b) => day(b[4]) - day(a[4])).slice(0, 6);
+  const closing = live.filter(a => day(a[6]) >= t - D && day(a[6]) <= t + 14 * D && !fresh.includes(a)).sort((a, b) => day(a[6]) - day(b[6])).slice(0, 6);
+  if (!fresh.length && !closing.length) return "";
+  const fmt = (s) => new Date(s + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  const li = (a, what) => `<li><b>${e(a[0])}</b>, ${e(a[1])} <span style="color:#4A5672">(${what})</span></li>`;
+  return `<p style="margin-top:0;font-size:12px;letter-spacing:.1em;color:#1E7F4F;font-weight:bold">APPLICATIONS OPEN NOW</p>
+${fresh.length ? `<p style="margin:6px 0 4px"><b>Just opened</b></p><ul style="padding-left:20px;margin:0 0 10px">${fresh.map(a => li(a, "opened " + fmt(a[4]))).join("")}</ul>` : ""}
+${closing.length ? `<p style="margin:6px 0 4px"><b>Closing soon</b></p><ul style="padding-left:20px;margin:0 0 10px">${closing.map(a => li(a, "closes " + fmt(a[6]))).join("")}</ul>` : ""}
+<p style="font-size:13.5px;color:#4A5672">Dates as posted by each firm; always check the firm's careers page before you apply. <a href="${u("#recruit")}" style="color:#2448D8">See every open application →</a></p>
+<hr style="border:0;border-top:1px solid #D3D9E4;margin:22px 0">`;
+}
 export async function weekly(now = new Date()) {
   let brief = { html: "", subjectBit: "" }; try { brief = await marketBrief(now); } catch (e) { console.error("brief", e); }
   const w = Math.floor((now.getTime() / 864e5 - 3) / 7); // changes every Sunday
   const [q, a] = CURVE[w % CURVE.length], tip = TIPS[w % TIPS.length], [slug, title] = GUIDES[w % GUIDES.length];
   const u = (p) => { const [path, hash] = p.split("#"); return `https://mnaprep.com/${path}${path.includes("?") ? "&" : "?"}utm_source=email&utm_campaign=weekly-${w}${hash ? "#" + hash : ""}`; };
   const btn = (href, text) => `<a href="${href}" style="display:inline-block;background:#2448D8;color:#fff;text-decoration:none;font-weight:bold;border-radius:10px;padding:11px 18px">${text}</a>`;
+  let opens = ""; try { opens = await openingsHtml(now, u); } catch (e) { console.error("openings", e); }
   const subject = `Your Sunday brief${brief.subjectBit} + this week's curveball`;
-  const body = `${brief.html ? brief.html + '<hr style="border:0;border-top:1px solid #D3D9E4;margin:22px 0">' : ""}<p style="margin-top:0;font-size:12px;letter-spacing:.1em;color:#C33;font-weight:bold">CURVEBALL OF THE WEEK</p>
+  const body = `${opens}${brief.html ? brief.html + '<hr style="border:0;border-top:1px solid #D3D9E4;margin:22px 0">' : ""}<p style="margin-top:0;font-size:12px;letter-spacing:.1em;color:#C33;font-weight:bold">CURVEBALL OF THE WEEK</p>
 <p style="font-size:20px;font-weight:bold;line-height:1.3;margin:6px 0 16px">${q}</p>
 <p style="color:#4A5672">No calculator. Think about it, then scroll down for the answer.</p>
 <hr style="border:0;border-top:1px solid #D3D9E4;margin:20px 0">

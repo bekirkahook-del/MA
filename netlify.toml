@@ -88,6 +88,12 @@
   to = "/?utm_source=instagram&utm_campaign=bio"
   status = 302
 
+# Dec 17, 2026: the one link every video says out loud and shows on its end card. Lands straight in Level 1 (js/iabstart.js, l1=1).
+[[redirects]]
+  from = "/play"
+  to = "/?utm_source=video&utm_campaign=play&l1=1"
+  status = 302
+
 [[redirects]]
   from = "/math"
   to = "/tools/mental-math-test/"

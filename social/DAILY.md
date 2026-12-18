@@ -1,5 +1,13 @@
 # Daily TikTok run (@bluechipfinancial, via Metricool brand 7259200)
 
+## EVERY VIDEO SENDS PEOPLE TO mnaprep.com/play (Bekir, Dec 17, 2026: "do both"; BEATS older CTA lines, keeps Comment PREP)
+Why: videos pull ~1,000+ TikTok views a day but almost no trackable site visits, while the bio link converts ~25% of its visitors (Supabase, last 30 d). mnaprep.com/play opens Level 1 straight away (no form) and tags the visit `utm_source=video&utm_campaign=play`.
+- **Spoken line:** the last spoken line of every video (Jake or narrator) ends with the site hook, short and natural, e.g. "Try Level 1 free, five minutes: mnaprep dot com slash play." Count it in the script length; no extra voice take.
+- **End card:** `mnaprep.com/play` big, with "Level 1 · 5 min · free to start" under it. Keep `Comment "PREP" for the course` above it. No QR on TikTok.
+- **Caption:** the site line becomes "Play Level 1 free: mnaprep.com/play (link in bio)" instead of the old utm link line. IG/FB firstCommentText = `mnaprep.com/play`.
+- **Profile bios** (TikTok, IG, FB): link = `mnaprep.com/play` when the bio is next edited (bios can't be changed through Metricool).
+- Truth rules unchanged: "free to start", never "free" alone. HERMES: report `utm_campaign=play` visits and sign-ups nightly in LESSONS.md.
+
 ## THRESHOLD = 80/100 (Bekir, Dec 15, 2026: "Threshold is now 80/100")
 Every bar below that says 100/100 (RUBRIC, 5x bar, blind critic, ARGUS judge) is now 80/100. A post or video scoring 80+ publishes; under 80 gets one fix round, then holds.
 

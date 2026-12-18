@@ -1,5 +1,13 @@
 # THE GOD SQUAD: M&A Prep's video production team (Bekir, Dec 9, 2026)
 
+## EVERY VIDEO SENDS PEOPLE TO mnaprep.com/play (Bekir, Dec 17, 2026: "do both"; BEATS older CTA lines, keeps Comment PREP)
+Why: videos pull ~1,000+ TikTok views a day but almost no trackable site visits, while the bio link converts ~25% of its visitors (Supabase, last 30 d). mnaprep.com/play opens Level 1 straight away (no form) and tags the visit `utm_source=video&utm_campaign=play`.
+- **Spoken line:** the last spoken line of every video (Jake or narrator) ends with the site hook, short and natural, e.g. "Try Level 1 free, five minutes: mnaprep dot com slash play." Count it in the script length; no extra voice take.
+- **End card:** `mnaprep.com/play` big, with "Level 1 · 5 min · free to start" under it. Keep `Comment "PREP" for the course` above it. No QR on TikTok.
+- **Caption:** the site line becomes "Play Level 1 free: mnaprep.com/play (link in bio)" instead of the old utm link line. IG/FB firstCommentText = `mnaprep.com/play`.
+- **Profile bios** (TikTok, IG, FB): link = `mnaprep.com/play` when the bio is next edited (bios can't be changed through Metricool).
+- Truth rules unchanged: "free to start", never "free" alone. HERMES: report `utm_campaign=play` visits and sign-ups nightly in LESSONS.md.
+
 > **Dec 17, 2026 (ZEUS, step 0 of every run):** read `social/godsquad/trends/RADAR.md` first (PYTHIA writes it at 3:17 AM, samples every 2 h; if it is over 6 h old, run `node social/godsquad/trends/radar.mjs`). A core EARLY (or LAST CALL, if it posts before the called peak) pick that fits a proven format gets one of the 2 videos; say which in brief.md and add "trend used: <topic>" (or "none") to your runs.log line. Section "Trend radar" below.
 
 > **Dec 16, 2026:** conference RANKED videos (one conference/list per video) belong to the every-3-days job in social/rankings/SERIES.md. ZEUS/ATHENA: read SERIES.md first and never make a topic listed there as Done or In progress; when you do post a ranking video, add it to SERIES.md Done with post ids so the two never duplicate (Dec 15-16 both built the Ivy League).

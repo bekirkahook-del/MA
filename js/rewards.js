@@ -104,8 +104,12 @@
   /* Partner codes (Dec 16, 2026): arjun50, kenzo50 = 50% off the first month of Pro Monthly. The server checks it again at checkout. */
   /* tools/add_partner.py adds new codes here and in netlify/functions/_lib/partner.mjs */
   const PARTNER_CODES=["arjun50","kenzo50"];
-  const setPromo=c=>{c=String(c||"").trim().toLowerCase();if(!PARTNER_CODES.includes(c))return false;try{localStorage.setItem("maPromo",JSON.stringify({c,t:Date.now()+14*864e5}))}catch(e){}return true};
-  try{setPromo(new URLSearchParams(location.search).get("promo"))}catch(e){}
+  const savePromo=c=>{try{localStorage.setItem("maPromo",JSON.stringify({c,t:Date.now()+14*864e5}))}catch(e){}};
+  /* Built-in codes save at once; creator and ambassador codes added on /partner/admin/ are checked with the server first (Dec 18, 2026). */
+  const setPromo=c=>{c=String(c||"").trim().toLowerCase();if(!PARTNER_CODES.includes(c))return false;savePromo(c);return true};
+  const checkPromo=async c=>{c=String(c||"").trim().toLowerCase();if(PARTNER_CODES.includes(c)){savePromo(c);return true}if(!/^[a-z][a-z0-9]{2,13}$/.test(c))return false;
+    try{const j=await fetch("/.netlify/functions/promo-check?code="+encodeURIComponent(c)).then(r=>r.json());if(j&&j.ok){savePromo(j.code);return true}}catch(e){}return false};
+  try{const pq=new URLSearchParams(location.search).get("promo");if(pq&&!setPromo(pq))checkPromo(pq).then(ok=>{if(ok)try{window.maEv&&maEv("promo_land");renderPro()}catch(e){}})}catch(e){}
   const promoCode=()=>{try{const o=JSON.parse(localStorage.getItem("maPromo")||"null");return o&&o.c&&o.t>Date.now()&&!(S.pro&&S.pro.paid)?o.c:""}catch(e){return""}};
   /* ---------- redesigned Pro page ---------- */
   renderPro=function(){const el=$("#proPage");if(!el)return;const pro=isPro(),plan=S.pro&&S.pro.plan,r=myRank();
@@ -148,7 +152,7 @@
     <div class="faq">${[["Can I cancel anytime?","Yes. One click in Settings. You keep Pro until the end of what you paid for."],["Will Pro charge extra for new content?","No. New tracks, packs and features are included as they launch."],["Does Pro help my leaderboard rank?","Never. Rankings are earned. Pro gets you reps and feedback, not points."],["Is the free version limited?","Every track, the daily question, Rapid Fire, the Gauntlet, friends, clubs and your profile stay free forever. AI features are capped at 1 use a day."]].map(([q,a])=>`<details><summary>${q}<span class="chev"></span></summary><p>${a}</p></details>`).join("")}</div>`;
     if($("#proTrial"))$("#proTrial").onclick=()=>startPlan("trial");
     {const nb=$("#proNS");if(nb)nb.onclick=()=>{try{window.maEv&&maEv("pro_northstar")}catch(e){}try{window.maSuperday?maSuperday():toast("Loading…")}catch(e){}}}
-    {const dg=$("#dealGo"),di=$("#dealIn");if(dg&&di){const go=()=>{if(setCode(di.value)||setPromo(di.value)){renderPro();toast("Code saved. The deal price shows at checkout.")}else toast("That doesn't look like a deal code")};dg.onclick=go;di.onkeydown=e=>{if(e.key==="Enter")go()}}}
+    {const dg=$("#dealGo"),di=$("#dealIn");if(dg&&di){const go=async()=>{if(setCode(di.value)||await checkPromo(di.value)){renderPro();toast("Code saved. The deal price shows at checkout.")}else toast("That doesn't look like a deal code")};dg.onclick=go;di.onkeydown=e=>{if(e.key==="Enter")go()}}}
     el.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>maCheckout(b.dataset.plan,b));
     $("#proLadder").onclick=()=>maRewards();
     $("#refBtn").onclick=async()=>{const A=window.MA_AUTH;if(!(A&&A.session)){toast("Make a free account first so your invites count");window.maOpenAuth&&maOpenAuth("up");return}

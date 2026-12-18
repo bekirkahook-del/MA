@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partner admin | M&amp;A Prep</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#13203B"><link rel="icon" href="/favicon-512.png"><link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--paper:#EEF1F5;--sheet:#fff;--ink:#13203B;--ink-2:#4A5672;--rule:#D3D9E4;--cobalt:#2448D8;--good:#0B7A4B;--warn:#9A5B00;--bad:#B3261E}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 'IBM Plex Sans',system-ui,sans-serif}
+.w{max-width:880px;margin:0 auto;padding:28px 16px 70px}.crumb{font-size:14px;color:var(--ink-2)}.crumb a{color:var(--ink-2)}
+h1{font:800 32px/1.1 Archivo,sans-serif;margin:10px 0 6px}h2{font:700 18px Archivo,sans-serif;margin:0 0 10px}
+.sub{color:var(--ink-2);margin:0 0 20px;max-width:640px}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:18px;margin:0 0 16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 16px}
+.tile{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:14px}
+.tile b{display:block;font:800 28px/1.1 Archivo,sans-serif}.tile span{font-size:13px;color:var(--ink-2)}
+.btn{display:inline-block;background:var(--cobalt);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:700 15px 'IBM Plex Sans',sans-serif;cursor:pointer;text-decoration:none}
+.btn.alt{background:#fff;color:var(--cobalt);border:1px solid var(--cobalt)}.btn:disabled{opacity:.5;cursor:default}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;background:#E3E8F3;color:var(--ink-2)}
+.pill.good{background:#DDF3E8;color:var(--good)}.pill.warn{background:#FFF0D6;color:var(--warn)}.pill.bad{background:#FBE0DE;color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--rule)}th{color:var(--ink-2);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.code{font:700 15px ui-monospace,Menlo,monospace;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;word-break:break-all}
+.note{font-size:13px;color:var(--ink-2)}.hide{display:none}ol{padding-left:20px;margin:6px 0}
+</style><style>input,select,textarea{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)}
+.app{border-top:1px solid var(--rule);padding:14px 0}.app:first-child{border-top:0}.app p{margin:4px 0}.app .row{margin-top:8px}.err{color:var(--bad);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}</style></head><body><div class="w">
+<p class="crumb"><a href="/">M&amp;A Prep</a> › <a href="/partner/">Partners</a> › Admin</p>
+<h1>Creators &amp; ambassadors</h1>
+<p class="sub">Approve a code here and it works at checkout right away. No deploy needed. Welcome emails go out only when you click a button that says so.</p>
+<div id="msg" class="card hide"></div>
+<div id="app" class="hide">
+  <div class="card"><h2>Ambassador applications <span class="pill" id="nNew">0 new</span></h2><div id="apps"></div><p class="note" id="noApps">No applications yet. The form is at <a href="/ambassadors/">mnaprep.com/ambassadors/</a>.</p></div>
+  <div class="card"><h2>Add a creator who said yes</h2>
+    <div class="grid"><input id="aName" placeholder="Name" maxlength="60"><input id="aEmail" type="email" placeholder="Their email" maxlength="200"><input id="aCode" placeholder="Code, e.g. jamari50" maxlength="14">
+    <select id="aKind"><option value="creator">Creator</option><option value="ambassador">Ambassador</option></select></div>
+    <div class="row" style="margin-top:10px"><label class="note"><input type="checkbox" id="aSend" checked> Email them their code and dashboard link</label><button class="btn" id="aGo">Create code</button></div>
+    <p class="err" id="aErr"></p></div>
+  <div class="card"><h2>All codes</h2>
+    <table><thead><tr><th>Code</th><th>Who</th><th>Signed in</th><th>Payouts</th><th>Paid signups</th><th>Earned</th><th></th></tr></thead><tbody id="codes"></tbody></table></div>
+</div></div>
+<script src="/vendor/supabase.js"></script>
+<script>
+(function(){
+var SB_URL="https://nbakxpnhcfzdosbzbupd.supabase.co",SB_KEY="sb_publishable_-2q58P2-fXrY-q1y4GQ8jw_58OrzsDu";
+var $=function(i){return document.getElementById(i)};
+var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+var usd=function(c){return "$"+((c||0)/100).toFixed(2)};
+function el(tag,txt,cls){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function msg(t,link){var m=$("msg");m.innerHTML="";m.appendChild(el("p",t));if(link){var a=el("a",link[0],"btn");a.href=link[1];m.appendChild(a)}m.classList.remove("hide")}
+async function api(body){var s=(await sb.auth.getSession()).data.session;if(!s)return{status:401,j:{}};
+  var r=await fetch("/.netlify/functions/partner-admin",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token},body:JSON.stringify(body)});
+  return{status:r.status,j:await r.json().catch(function(){return{}})}}
+function suggest(name){var f=String(name||"").toLowerCase().split(/\s+/)[0].replace(/[^a-z0-9]/g,"");return f.length>=2?(f+"50").slice(0,14):""}
+function drawApps(apps){var box=$("apps");box.innerHTML="";var n=0;
+  apps.forEach(function(a){if(a.status==="new")n++;var d=el("div",null,"app");
+    var h=el("p");h.appendChild(el("b",a.name));h.appendChild(document.createTextNode(" · "+a.school+" '"+String(a.grad||"").slice(2)+" · "+a.email+" "));
+    var st=el("span",a.status==="approved"?"Approved: "+a.code+(a.mailed?" (emailed)":" (email failed)"):a.status==="rejected"?"Rejected":"New","pill "+(a.status==="approved"?"good":a.status==="rejected"?"bad":"warn"));h.appendChild(st);d.appendChild(h);
+    d.appendChild(el("p",a.plan,"note"));
+    if(a.status==="new"){var row=el("div",null,"row"),ci=el("input");ci.value=(a.code||suggest(a.name));ci.maxLength=14;ci.setAttribute("aria-label","Code");
+      var ok=el("button","Approve + email code","btn"),no=el("button","Reject","btn alt"),er=el("span","","err");
+      ok.onclick=async function(){ok.disabled=true;var r=await api({action:"approve",app:a.id,code:ci.value});ok.disabled=false;if(r.j.ok){load()}else er.textContent=r.j.error||"Failed"};
+      no.onclick=async function(){if(!confirm("Reject "+a.name+"? No email is sent."))return;var r=await api({action:"reject",app:a.id});if(r.j.ok)load();else er.textContent=r.j.error||"Failed"};
+      row.appendChild(ci);row.appendChild(ok);row.appendChild(no);row.appendChild(er);d.appendChild(row)}
+    box.appendChild(d)});
+  $("nNew").textContent=n+" new";$("noApps").classList.toggle("hide",apps.length>0)}
+function drawCodes(ps){var tb=$("codes");tb.innerHTML="";
+  ps.sort(function(a,b){return (b.signups||0)-(a.signups||0)}).forEach(function(p){var tr=el("tr");
+    [p.code+(p.active?"":" (off)"),p.name+" · "+p.kind,p.static?"-":p.linked?"Yes":"Not yet",p.static?"-":p.payouts?"Set up":"Not yet",p.static?"-":String(p.signups||0),p.static?"-":usd(p.earnedCents)].forEach(function(v){tr.appendChild(el("td",v))});
+    var td=el("td");if(!p.static){var b=el("button",p.active?"Turn off":"Turn on","btn alt");b.style.padding="5px 10px";b.onclick=async function(){if(p.active&&!confirm("Turn off "+p.code+"? New checkouts stop accepting it; money already owed still pays out."))return;var r=await api({action:p.active?"deactivate":"reactivate",code:p.code});if(r.j.ok)load();else alert(r.j.error||"Failed")};td.appendChild(b)}
+    tr.appendChild(td);tb.appendChild(tr)})}
+async function load(){var r=await api({action:"list"});
+  if(r.status===401){msg("Sign in to M&A Prep with the owner account first.",["Sign in","/"]);return}
+  if(r.status===403){msg("This page is for the site owner only.",["Back to M&A Prep","/"]);return}
+  if(!r.j.ok){msg(r.j.error||"Couldn't load. Try again.");return}
+  $("msg").classList.add("hide");drawApps(r.j.apps||[]);drawCodes(r.j.partners||[]);$("app").classList.remove("hide")}
+$("aName").oninput=function(){if(!$("aCode").dataset.touched)$("aCode").value=suggest(this.value)};$("aCode").oninput=function(){this.dataset.touched=1};
+$("aGo").onclick=async function(){var b=this;$("aErr").textContent="";b.disabled=true;
+  var r=await api({action:"add",name:$("aName").value,email:$("aEmail").value,code:$("aCode").value,kind:$("aKind").value,send:$("aSend").checked});b.disabled=false;
+  if(r.j.ok){$("aName").value=$("aEmail").value=$("aCode").value="";delete $("aCode").dataset.touched;if(r.j.mailError)$("aErr").textContent="Code created, but the email failed: "+r.j.mailError;load()}else $("aErr").textContent=r.j.error||"Failed"};
+load();
+})();
+</script></body></html>

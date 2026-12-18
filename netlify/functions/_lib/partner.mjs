@@ -26,12 +26,50 @@ export const holdDays = (p) => {
   const e = process.env.PARTNER_HOLD_DAYS;
   return e !== undefined && e !== "" && Number.isFinite(Number(e)) ? Math.max(0, Number(e)) : p.holdDays;
 };
-// Which partner (if any) does this site account belong to?
+// ---- codes added without a deploy (Dec 18, 2026) ----
+// Creator and campus-ambassador codes approved on /partner/admin/ live in their partner_owner record:
+// {active:true, name, kind:"creator"|"ambassador", emails:[...canon], uids:[...], acct?}. They all get the standard terms below.
+export const DB_TERMS = { plans: ["monthly"], percent: 50, payCents: 250, holdDays: 7 };
+export const codeOk = (c) => /^[a-z][a-z0-9]{2,13}$/.test(c || "");
+export function fromRec(code, rec, any = false) {
+  if (!rec || !rec.name || (!rec.active && !any)) return null;
+  return { code, name: rec.name, ...DB_TERMS, coupon: `MNA_${code.toUpperCase()}`, ownerEnv: "", emails: rec.emails || [], kind: rec.kind || "creator", active: !!rec.active };
+}
+// Static code, else an active database code. any=true also returns deactivated ones (payouts and late webhooks still settle).
+export async function findPartner(c, any = false) {
+  const k = String(c || "").trim().toLowerCase();
+  const s = partnerOf(k); if (s) return s;
+  if (!codeOk(k)) return null;
+  return fromRec(k, await getPartnerRec(k), any);
+}
+async function recsWhere(q) {
+  const r = await fetch(`${SB_URL}/rest/v1/docs?col=eq.partner_owner${q}&select=id,data&limit=1000`, { headers: svc(), signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error("partner list failed: " + r.status);
+  return r.json();
+}
+export const listPartnerRecs = () => recsWhere("");
+// Every code that can have money moving: static ones plus every database one, active or not.
+export async function allPartnerCodes() {
+  const db = (await listPartnerRecs().catch(() => [])).filter((r) => r.data && r.data.name && !Object.hasOwn(PARTNERS, r.id)).map((r) => r.id);
+  return [...Object.keys(PARTNERS), ...db];
+}
+// Which partner (if any) does this site account belong to? A confirmed account whose email was approved is linked on first visit.
 export async function partnerForUser(user) {
   if (!user || !user.id) return null;
   for (const code of Object.keys(PARTNERS)) {
     const rec = await getPartnerRec(code);
     if (rec && Array.isArray(rec.uids) && rec.uids.includes(user.id)) return partnerOf(code);
+  }
+  const mine = await recsWhere(`&data->uids=cs.${encodeURIComponent(JSON.stringify([user.id]))}`).catch(() => []);
+  for (const r of mine) { const p = fromRec(r.id, r.data); if (p) return p; }
+  const em = canon(user.email);
+  if (!em || !(user.email_confirmed_at || user.confirmed_at)) return null;
+  const byMail = await recsWhere(`&data->emails=cs.${encodeURIComponent(JSON.stringify([em]))}`).catch(() => []);
+  for (const r of byMail) {
+    const p = fromRec(r.id, r.data); if (!p) continue;
+    const uids = Array.isArray(r.data.uids) ? r.data.uids : [];
+    await savePartnerRec(r.id, { ...r.data, uids: [...new Set([...uids, user.id])], linkedAt: r.data.linkedAt || new Date().toISOString() });
+    return p;
   }
   return null;
 }
@@ -46,7 +84,7 @@ async function putDoc(col, id, data) {
 export const savePartnerRec = (code, rec) => putDoc("partner_owner", code, rec);
 
 // The partner's own accounts can never use their own code. Emails (env, Gmail dots and +tags folded) or site account ids (record).
-const owners = (p) => String(process.env[p.ownerEnv] || "").split(",").map((s) => canon(s.trim())).filter(Boolean);
+const owners = (p) => [...String((p.ownerEnv && process.env[p.ownerEnv]) || "").split(","), ...(p.emails || [])].map((s) => canon(String(s).trim())).filter(Boolean);
 export async function isPartnerSelf(p, who) {
   if (!who) return false;
   if (who.email && owners(p).includes(canon(who.email))) return true;

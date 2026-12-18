@@ -61,5 +61,13 @@ On a yes: python tools/add_partner.py <code> "<Name>", run tests, deploy, and po
 ## Campus ambassadors (self-serve, Dec 18, 2026)
 - Students apply at mnaprep.com/ambassadors/ (linked from the School league card). Same terms as creator codes.
 - Applications land in Supabase `docs` with `col='ambassador_apps'` (status "new"). Nothing is created automatically.
-- To approve: `python tools/add_partner.py <code> "<Name>"`, deploy, then add the ambassador's account uid to the partner record so /partner/ works, set status to "approved", and email them their code (email needs Bekir's yes).
+- To approve: one click at mnaprep.com/partner/admin/ (owner sign-in). The code works at checkout immediately and the applicant is emailed their code + dashboard link.
 - Events: amb_view, amb_apply.
+
+## One-click codes (Dec 18, 2026)
+- Codes no longer need a code edit or deploy. /partner/admin/ (owner only) lists applications and every code with signups and earnings.
+- Creator says yes by email -> "Add a creator who said yes" (name, their email, code). Tick the box to email them the welcome.
+- Codes live in Supabase `docs` col `partner_owner` (`{active, name, kind, emails, uids, acct}`), standard terms: 50% off first month of Pro Monthly, $2.50 per new paying member, 7-day hold.
+- The partner's account links itself to the dashboard the first time they sign in with the approved email (confirmed accounts only).
+- Turning a code off stops new checkouts; money already owed still pays out. `tools/add_partner.py` still works for built-in codes but isn't needed.
+- Code check for the site: /.netlify/functions/promo-check?code=...; `?promo=<code>` links work for database codes.

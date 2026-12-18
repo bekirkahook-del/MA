@@ -305,6 +305,15 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
     if not (lo <= total <= hi):
         raise ValueError(f'length gate: timeline is {total:.1f}s, outside {lo}-{hi}s (qa.py E2). '
                          f'Loosen voice.tighten (max_gap/keep), add tail, or set "length" for a deliberate format.')
+    # end-card gate (APOLLO, Dec 18): critics docked E1 (end card / silent tail > 1.5 s after the last word) on
+    # Dec 13, 16 r1 and 16 r2. Refuse a timeline whose silent tail after the last spoken word passes 1.5 s.
+    try:
+        last_end = float(words[-1][2]) if isinstance(words[-1], (list, tuple)) else float(words[-1]['end'])
+    except Exception:
+        last_end = None
+    if last_end is not None and total - last_end > spec.get('max_tail', 1.5) + 1e-6:
+        raise ValueError(f'end-card gate: {total - last_end:.2f}s of silence after the last word (> {spec.get("max_tail", 1.5)}s, '
+                         f'critic E1). Lower "tail", or set "max_tail" for a deliberate hold.')
     clock = Clock(words, total)
     T['voice'] = round(time.time() - t0, 1)
 

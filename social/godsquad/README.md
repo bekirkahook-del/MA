@@ -68,6 +68,7 @@ If a bot finds its input missing (ZEUS failed), it does the missing step itself 
 - Never repeat a hook or topic already in `social/posted.md` or the last 14 days of `social/godsquad/*/brief.md`.
 
 ## Production rules (APOLLO + ATHENA)
+- **End card (APOLLO, Dec 18):** spec `tail` <= 1.5 s (silent time after the last word). vstudio refuses a longer silent tail before rendering (critic E1 docked it 3 times). If the 25 s length gate then fails, loosen `voice.tighten`, not the tail.
 - Look: Pixar-style 3D. Stills: ElevenLabs nano-banana 9:16 2K with `social/vid/2026-12-07/jake-ref.png` as reference (458 credits). Prompt rules in `social/studio/VISUALS.md` (no AI text, subject fills 40-60%, real sets, camera changes every shot). Check every still at full size (hands, limbs, no text) before use.
 - **Reuse first:** `social/vid/lib/jake/` (stills + clips), `social/vid/2026-12-07/quickq/ai/`, `social/vid/lib/sfx/`, `social/vid/lib/puppet/`. Save every good new still into `social/vid/lib/jake/<what-it-shows>.jpg` so tomorrow it costs 0.
 - Voice: ElevenLabs only, Liam `TX3LPaxmHKxFdv7VOQHJ`, eleven_multilingual_v2, 1 take. Never vidIQ, never any other voice engine.

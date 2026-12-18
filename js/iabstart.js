@@ -8,12 +8,14 @@
    Events: iab_l1_auto (opened), iab_l1_skip_<why> (not opened). Revert = remove the script tag in index.html. */
 (function(){
   try{
-    const ua=navigator.userAgent||"";
-    if(!/FBAN|FBAV|FB_IAB|FBIOS|Instagram|musical_ly|BytedanceWebview|TikTok|Snapchat/i.test(ua))return;
+    const ua=navigator.userAgent||"",play=/[?&]l1=1(&|$)/.test(location.search);
+    /* mnaprep.com/play (said in every video) opens Level 1 in any browser */
+    if(!play&&!/FBAN|FBAV|FB_IAB|FBIOS|Instagram|musical_ly|BytedanceWebview|TikTok|Snapchat/i.test(ua))return;
     if(location.pathname!=="/"||location.hash.length>1||/[?&](plan|ref|signup|invite)=/.test(location.search))return;
     if(localStorage.getItem("ma-iab-l1"))return;
     localStorage.setItem("ma-iab-l1","1");
   }catch(e){return}
+  try{if(/[?&]l1=1(&|$)/.test(location.search)){const q=new URLSearchParams(location.search);q.delete("l1");history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:""))}}catch(e){}
   const ev=n=>{(function fire(k){if(window.maEv){try{maEv(n)}catch(e){}return}if(k<40)setTimeout(()=>fire(k+1),250)})(0)};
   const fresh=()=>{try{if(typeof S==="undefined")return false;
     if(S.plan&&S.plan.order)return false;

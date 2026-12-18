@@ -27,6 +27,16 @@
   addEventListener("error",e=>onErr((e.message||"error")+" @"+String(e.filename||"").split("/").pop()+":"+(e.lineno||0)));
   addEventListener("unhandledrejection",e=>onErr("promise: "+((e.reason&&(e.reason.message||e.reason))||"rejected")));
   try{new PerformanceObserver(l=>{const a=l.getEntries();if(a.length)lcp=Math.round(a[a.length-1].startTime)}).observe({type:"largest-contentful-paint",buffered:true})}catch(e){}
+  /* Core Web Vitals the way Google scores them (Dec 18, 2026): first paint, layout shift (largest 5s session window), slowest
+     interaction. Sent once when the visitor leaves the page, so INP and CLS cover the whole visit. CLS is sent x1000. */
+  const VT={fcp:0,cls:0,inp:0};let vitSent=false;
+  try{new PerformanceObserver(l=>{l.getEntries().forEach(e=>{if(e.name==="first-contentful-paint")VT.fcp=Math.round(e.startTime)})}).observe({type:"paint",buffered:true})}catch(e){}
+  try{let sv=0,sf=0,sl=0;new PerformanceObserver(l=>{l.getEntries().forEach(e=>{if(e.hadRecentInput)return;
+    if(sv&&e.startTime-sl<1000&&e.startTime-sf<5000){sv+=e.value}else{sv=e.value;sf=e.startTime}sl=e.startTime;if(sv>VT.cls)VT.cls=sv})}).observe({type:"layout-shift",buffered:true})}catch(e){}
+  try{new PerformanceObserver(l=>{l.getEntries().forEach(e=>{if(e.interactionId&&e.duration>VT.inp)VT.inp=Math.round(e.duration)})}).observe({type:"event",buffered:true,durationThreshold:16})}catch(e){}
+  const sendVit=()=>{try{if(vitSent||notrack())return;const v=LS.get("ma-vid");if(!v||!(VT.fcp||VT.inp||VT.cls))return;vitSent=true;
+    const o={v,vit:{fcp:VT.fcp,cls:Math.round(VT.cls*1000),inp:VT.inp},p:location.pathname};window.maSend?window.maSend(o):fetch("/.netlify/functions/hit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o),keepalive:true}).catch(()=>{})}catch(e){}};
+  addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")sendVit()});addEventListener("pagehide",sendVit);
   const perf=()=>{try{if(perfSent)return null;const n=performance.getEntriesByType("navigation")[0];if(!n||!n.loadEventEnd)return null;perfSent=true;return {ttfb:Math.round(n.responseStart),dcl:Math.round(n.domContentLoadedEventEnd),load:Math.round(n.loadEventEnd),lcp}}catch(e){return null}};
   function ev(name){if(notrack())return;const v=vid();if(!v)return;evBuf[name]=(evBuf[name]||0)+1;clearTimeout(evT);evT=setTimeout(flush,2500)}
   function flush(){const v=LS.get("ma-vid");if(!v||!Object.keys(evBuf).length)return;const o={v,ev:evBuf,...ctx()};evBuf={};if(errs.length){o.err=errs.splice(0)}const pf=perf();if(pf)o.perf=pf;

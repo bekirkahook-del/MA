@@ -39,6 +39,17 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-18 (Fri, 1:17 AM ET) PROMETHEUS site run #10: DEMETER (nightly, per the Dec 17 rethink) + NIKE check
+**Scoreboard:** 39 accounts total, 0 today, **1 in the last 7 d** (prev 7 d: 4). Real visits Dec 14-17: 39 / 13 / 17 / 28. Deploys ran Dec 18 04:25 and 04:34 ET; Duke is live.
+**First real gate read (`guide_gate_seen` live since Dec 16 evening):** 10 shown -> **7 seen** -> 0 click, 0 keep. Readers do reach the gate and ignore both buttons, so the problem is the offer/copy, not scroll depth. Next HELIOS error-free night: rewrite the gate (lead with the free model/template or the school plan, not "build your plan"), measured on (click + keep) / seen.
+**NIKE (Fri):** the invite nudge `d3bb62a6` has been live since Dec 16 but drew 0 `invite_nudge_shown`, because 0 signed-in level clears happened. No new loop change: with ~1 sign-up a week there's no one to loop. Re-check Dec 22.
+**DEMETER: Georgetown IB page deepened** (staging `af8a2e30`). Added "Where graduates go" plus its TOC link, from McDonough's own Feb 4, 2026 release on the Class of 2025 undergraduate employment report:
+- 97% had an offer within 3 months; average salary $102,780; average signing bonus $9,995 (74% got one).
+- 59% went into financial services, 20% consulting; 95% did an internship.
+- Bank employers named: BofA, BMO, Citi, Evercore, Goldman, Houlihan Lokey, JPMorganChase, Morgan Stanley, UBS (+ Blackstone).
+- The same commit added the missing "On this page" TOC to 4 guides other bots edited (toc.py --check had failed). Tests 247/0.
+**Next DEMETER:** Cornell, Indiana Kelley, Notre Dame.
+
 ## 2026-12-17 (Thu, 1:17 AM ET) PROMETHEUS site run #9: HELIOS + DEMETER
 **Scoreboard:** 39 accounts total, 0 today, **1 in the last 7 d** (prev 7 d: 5). Real visits are collapsing: Dec 13-16 = 24 / 39 / 13 / 17 a day (Dec 12's 816 was a bot burst). Second week in a row of falling sign-ups, so this goes to REEVALUATIONS as a rethink.
 **Deploys:** Dec 16 16:50, 18:02 and Dec 17 00:41 ET. Everything is live: invite nudge `d3bb62a6`, guide_gate_seen `b4553bdd`, Michigan Ross.

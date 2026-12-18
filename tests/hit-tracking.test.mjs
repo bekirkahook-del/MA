@@ -26,5 +26,9 @@ const r2=[...rows.entries()].find(([k])=>k.endsWith(v2))[1].data;
 console.log(JSON.stringify({ev:r2.ev,last:r2.last,err:r2.err,perf:r2.perf,iab:r2.iab,sw:r2.sw,ets:Object.keys(r2.ets||{}).length}));
 const ok2=r2.ev.gate_shown===1&&r2.ev.gate_step_name===1&&r2.last==="learn > lessons"&&r2.err.length===1&&r2.perf.lcp===1200&&r2.iab===true&&r2.sw===390&&Object.keys(r2.ets).length===3;
 console.log(ok2?"PASS dedupe+meta":"FAIL dedupe+meta");
-const ok=ok2&&row.src==="tiktok"&&row.cmp==="dcf-explained"&&rows.size===2&&row.ev.gate_shown===3&&row.ev.gate_step_name===1&&row.ev.gate_leave===1&&row.time.home===10&&row.time.learn===10;
+// 4) Core Web Vitals: vitals-only payloads keep the worst INP/CLS and the first FCP; junk is ignored; a retry isn't applied twice
+const v3="vitals000111";await call({v:v3,p:"/"});await call({v:v3,vit:{fcp:900,cls:40,inp:120},n:"vv1"});await call({v:v3,vit:{fcp:1500,cls:12,inp:340},n:"vv2"});await call({v:v3,vit:{fcp:-5,cls:"x",inp:999999},n:"vv3"});
+const r3=[...rows.entries()].find(([k])=>k.endsWith(v3))[1].data;const ok3=r3.vit&&r3.vit.fcp===900&&r3.vit.cls===40&&r3.vit.inp===340;
+console.log(ok3?"PASS vitals":"FAIL vitals "+JSON.stringify(r3.vit));
+const ok=ok2&&ok3&&row.src==="tiktok"&&row.cmp==="dcf-explained"&&rows.size===3&&row.ev.gate_shown===3&&row.ev.gate_step_name===1&&row.ev.gate_leave===1&&row.time.home===10&&row.time.learn===10;
 console.log(ok?"PASS no events lost":"FAIL");process.exit(ok?0:1);

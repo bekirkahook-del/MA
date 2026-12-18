@@ -119,3 +119,10 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Change: (1) PEITHO stops the whole batch on the first "limit for sending mail" error or bounce, logs it, and sends nothing more that day. (2) Before each send run PEITHO counts Sent threads from the last 24h and refuses if over 9. (3) Bounced targets are re-queued, not marked sent, so no club is skipped.
 - Test: by Dec 24, 0 sending-limit bounces and Sent count per ET day <= 9 on every weekday.
 - Plan updated: no target change; method change only.
+
+## 2026-12-18: Gmail draft-send bursts from bkwealthinc@gmail.com
+- Facts: bursts Dec 15 7:11-7:14 PM + 7:26 PM ET (laptop task daily-venture-engine, session 82e13aef, draft -> send_message; laptop task dueback-outreach-day2, session d191c29a), Dec 16 1:39 PM ET (4 Pro nudges; drafts made by cloud task "Free-to-Pro nudge", sender not on laptop), Dec 16 3:10 PM ET (9 club-plan emails, cloud task "Club outreach daily + drafter", session cse_018SnaHvFtJd476EiwEPuiEF). Gmail daily send limit hit Dec 16 9:14 AM ET, so the Dec 16 sends bounced.
+- Root cause: several tasks (laptop + cloud) each send from the same Gmail with their own caps; no shared daily counter, and some send drafts back-to-back ~1/sec.
+- Change: all senders off: daily-venture-engine paused, dueback-outreach-day2 off (one-time), cloud OUTREACH run, Free-to-Pro nudge, Club outreach daily + drafter, Roundup-author pitcher, Abandoned checkout nudge disabled. Nothing deleted. Windows Task Scheduler and Claude hooks clean.
+- 7-day test: zero sends from bkwealthinc@gmail.com outside a single approved sender through Dec 25.
+- Plan update: before any sender is re-enabled, it must count in:sent newer_than:1d across ALL tasks (cap 9) and space sends >= 3 min.

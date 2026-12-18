@@ -23,7 +23,7 @@ Built by Bekir Kahook, finance student at Ohio State.
 | Market + deals | `js/companies.js`, `js/marketplus.js`, `js/montecarlo.js`, `js/dealsdb.js`, `js/wire.js` | `netlify/functions/ticker.mjs`, `history.mjs`, `logo.mjs`, `data/wire.json` |
 | Clubs + invites | `js/clubinv.js`, `js/clubmod.js`, `js/clubreward.js`, `js/invite.js`, `js/sharecard.js` | `netlify/functions/club.mjs`, `club-admin.mjs`, `club-reward.mjs`, `refer.mjs` |
 | Email | `netlify/functions/weekly-email.mjs`, `engage-mail.mjs`, `review-email.mjs`, `unsubscribe.mjs` | `_lib/` mail helpers |
-| Owner stats | `js/admin.js` (`#stats`) | `netlify/functions/stats.mjs`, `owner-accounts.mjs` |
+| Owner stats | `js/admin.js` (`#stats`) + `js/statspro.js` (alerts, pace, Core Web Vitals, retention, source quality) | `netlify/functions/stats.mjs`, `owner-accounts.mjs` |
 | Search | `js/search.js`, `js/guideidx.js` | built by `tools/guideidx.py` |
 | Guides (SEO) | `guides/`, `guides/_src/*.py` | `tools/toc.py`, `tools/seo_boost.py`, `tools/llms_build.py`, `tools/calcs_inject.py` + `js/calc.js` |
 | Excel templates | `tools/templates_build.py`, `tools/excel_hub_build.py` | `templates/*.xlsx` |

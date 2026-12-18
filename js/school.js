@@ -26,7 +26,7 @@
     const mine=key&&by[key],n=mine?mine.list.length:0;
     let html;
     if(!school){html=`<div class="sc-k">Your school</div><div class="sc-h">See who from your school is training</div><p class="sc-sub">Add your school in your profile to join its team on the leaderboard.</p>`}
-    else if(n<MIN){html=`<div class="sc-k">${esc(school)}</div><div class="sc-h">Be one of the first from ${esc(school)}</div><p class="sc-sub">Your school's team shows up on the leaderboard once ${MIN} students join. Invite your friends and start the rivalry.</p><div style="margin-top:14px"><button class="sc-btn" id="scInvite">Invite friends</button></div>`}
+    else if(n<MIN){html=`<div class="sc-k">School league</div><div class="sc-h">Put ${esc(school)} on the board</div><p class="sc-sub">Schools join the league at ${MIN} students. ${n?`${esc(school)} has <b>${n}</b>. ${MIN-n} more`:`Be one of the first ${MIN}`} and you're ranked against every other school.</p><div style="height:8px;border-radius:99px;background:var(--paper);border:1px solid var(--rule);margin:12px 0;overflow:hidden"><i style="display:block;height:100%;width:${Math.round(n/MIN*100)}%;background:var(--cobalt)"></i></div><button class="sc-btn" id="scInvite">Recruit classmates</button>`}
     else{const xp=mine.list.reduce((a,p)=>a+(+p.xp||0),0),rank=ranked.findIndex(s=>norm(s.name)===key)+1;
       const top=mine.list.slice().sort((a,b)=>(b.xp||0)-(a.xp||0)).slice(0,3);
       html=`<div class="sc-k">Your school</div><div class="sc-h"><b>${n}</b> students from ${esc(school)} are training on M&A Prep</div><p class="sc-sub">${rank===1?"Your school is #1 right now. Keep it there.":rank?`Your school is #${rank} of ${ranked.length} schools.`:""}</p>
@@ -34,9 +34,14 @@
         <div class="sc-top">${top.map((p,i)=>`<div><span>${["🥇","🥈","🥉"][i]} ${esc((()=>{try{return displayName(p.id)}catch(e){return"Student"}})())}</span><em>${(+p.xp||0).toLocaleString()} XP</em></div>`).join("")}</div>
         <button class="sc-btn" id="scInvite">Invite friends to your team</button>`}
     const sig=html;if(sig===last)return;last=sig;el.className="sc-card";el.innerHTML=html;
-    const b=document.getElementById("scInvite");if(b)b.onclick=async()=>{const url="https://mnaprep.com/?utm_source=invite";const text=`I'm training for finance interviews on M&A Prep. Join ${school||"our school"}'s team:`;
+    const b=document.getElementById("scInvite");if(b)b.onclick=async()=>{let code="";try{code=window.maRefCode?await maRefCode():""}catch(e){}const url="https://mnaprep.com/?utm_source=school_league"+(school?"&sch="+encodeURIComponent(school.slice(0,60)):"")+(code?"&ref="+code:"");try{window.maEv&&maEv("league_invite")}catch(e){}const text=`I'm training for finance interviews on M&A Prep. Help put ${school||"our school"} on the M&A Prep school league:`;
       try{if(navigator.share){await navigator.share({title:"M&A Prep",text,url});return}}catch(e){return}
       try{await navigator.clipboard.writeText(text+" "+url);b.textContent="Link copied ✓";setTimeout(()=>{b.textContent="Invite friends"},2000)}catch(e){}}}
+  /* league invite landing: ?sch=<school> fills an empty profile school (editable in the profile) */
+  try{const q=new URLSearchParams(location.search),sc=(q.get("sch")||"").trim().slice(0,60);if(sc){try{window.maEv&&maEv("league_land")}catch(e){}
+    const fill=(k)=>{if(typeof S==="undefined"||!S.profile){if(k<40)setTimeout(()=>fill(k+1),250);return}
+      if(!S.profile.school&&!(S.settings&&S.settings.noSchool)){S.profile.school=sc;try{save()}catch(e){}try{toast&&toast(`You're on the ${sc} team. Change it anytime in your profile.`)}catch(e){}}};fill(0);
+    q.delete("sch");try{history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:"")+location.hash)}catch(e){}}}catch(e){}
   setTimeout(draw,1500);setInterval(()=>{const p=document.querySelector('[data-pane="friends"]');if(p&&!p.hidden)draw()},4000);
   document.addEventListener("click",()=>setTimeout(draw,300));
 })();

@@ -61,6 +61,7 @@
     try{if(navigator.share){await navigator.share({text,url});ev("ch_share_link");return}}catch(e){if(e&&e.name==="AbortError")return}
     try{await navigator.clipboard.writeText(text);ev("ch_share_copy");if(typeof toast==="function")toast("Challenge link copied. Paste it in a chat.")}catch(e){try{prompt("Copy your challenge link:",url)}catch(_){}}}
   /* Offer Readiness share (Pro sees the score): "I'm 72/100 ready for Evercore", with the sharer's ref link. Used by readiness.js. */
+  window.maRefCode=refCode;
   window.maShareScore=async function(o){ev("rd_share");const code=await refCode();
     const path=`/?utm_source=readiness_share${code?"&ref="+code:""}`,url="https://mnaprep.com"+path;
     const text=`My Offer Readiness for ${o.firm}: ${o.score}/100 on M&A Prep. How ready are you? ${url}`;
@@ -81,6 +82,7 @@
       box.innerHTML=`${res?`<p class="ch-res">${res}</p>`:""}<p>${res?"Pass it on.":"Think a friend can beat "+stars(s)+"?"}</p><button type="button">Challenge a friend</button>`;
       box.querySelector("button").onclick=()=>share(key,s,tr,i);
       const act=p.querySelector(".actions");if(act&&act.parentNode)act.parentNode.insertBefore(box,act);else p.appendChild(box);
+      try{if(window.maLiAdd&&typeof clearedCount==="function"&&clearedCount(tr.id)===tr.levels.length)box.appendChild(maLiAdd("track",tr.id,null,"Add this track to LinkedIn"))}catch(e){}
       ev("ch_btn_shown")})()}
   const hook=(t=0)=>{if(has()&&typeof window.questEvt==="function"&&!window.questEvt.__ch){const orig=window.questEvt;
       const w=function(k){const r=orig.apply(this,arguments);try{if(k==="level")setTimeout(onLevelDone,250)}catch(e){}return r};

@@ -41,6 +41,23 @@ No posting schedule or contract. If you're in, reply and I'll set up {code}.
 Bekir
 M&A Prep
 
+## Sent Dec 18 (batch 1, from bekirkahook@gmail.com)
+jamari50, quantbryan50, maddox50, nocap50, steph50. Replies: none yet.
+
+## Batch 2 sent Dec 18
+| Who | Contact | Code offered |
+|---|---|---|
+| @financeforidiots (Will) | willrushing05@gmail.com | ffi50 |
+| Angie @angies_listt | angie@undercurrent.net | angie50 |
+| Becca Foggia @becca_foggia | rebeccafoggia@gmail.com | becca50 |
+| Rutgers LIBOR (club) | rulibor@gmail.com | libor50 + free club leaderboard |
+| UMass IB Club | IsenbergIBClub@gmail.com | umassib50 + club leaderboard |
+| Fordham IB Society | fordhamibs@gmail.com | fordhamibs50 + club leaderboard |
+| UChicago UIBG | uibguchicago@gmail.com | uibg50 + club leaderboard |
+| Triton IB (UCSD) | tib@ucsd.edu | tritonib50 + club leaderboard |
+
+Not emailed: personal student emails found only on LinkedIn (Owen Yin, Tabera Fall, Ananya Taggarse), inactive or management-run channels (Aaron Yao, maggy), DM-only (@arramalek, @thebizbish).
+On a yes: python tools/add_partner.py <code> "<Name>", run tests, deploy, and point them to mnaprep.com/partner/.
 ## Campus ambassadors (self-serve, Dec 18, 2026)
 - Students apply at mnaprep.com/ambassadors/ (linked from the School league card). Same terms as creator codes.
 - Applications land in Supabase `docs` with `col='ambassador_apps'` (status "new"). Nothing is created automatically.

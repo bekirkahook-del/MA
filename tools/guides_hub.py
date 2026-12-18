@@ -43,19 +43,25 @@ PATHS = [
         "fit": ["why-private-equity-answer"],
         "hired": ["private-equity-recruiting-timeline"]}),
     ("hf", "Hedge funds", "#7357F6", "Invest in public markets, betting on stocks rising or falling.", "what-is-a-hedge-fund", {
-        "job": ["what-is-a-hedge-fund", "private-equity-vs-hedge-fund"],
-        "tech": ["hedge-fund-interview-questions-stock-pitch", "how-to-pitch-a-stock-interview"]}),
+        "job": ["what-is-a-hedge-fund", "long-short-equity-explained", "private-equity-vs-hedge-fund"],
+        "tech": ["hedge-fund-interview-questions-stock-pitch", "how-to-pitch-a-stock-interview"],
+        "fit": ["why-hedge-funds-answer"]}),
     ("st", "Sales and trading", "#C98300", "Trade stocks, bonds and other assets for the bank's clients.", "sales-and-trading-interview-questions", {
         "job": ["investment-banking-vs-sales-and-trading"],
-        "tech": ["sales-and-trading-interview-questions", "mental-math-finance-interviews"]}),
+        "tech": ["sales-and-trading-interview-questions", "bond-math-interview-questions", "mental-math-finance-interviews"],
+        "fit": ["why-sales-and-trading-answer"]}),
     ("er", "Equity research", "#0E8FA8", "Study companies and publish stock ratings for investors.", "equity-research-interview-questions", {
-        "tech": ["equity-research-interview-questions", "how-to-pitch-a-stock-interview", "valuation-multiples"]}),
+        "job": ["equity-research-vs-investment-banking"],
+        "tech": ["equity-research-interview-questions", "how-to-pitch-a-stock-interview", "valuation-multiples"],
+        "fit": ["why-equity-research-answer"]}),
     ("co", "Consulting", "#D2477A", "Solve strategy and operations problems for company leaders.", "consulting-case-interview", {
         "job": ["investment-banking-vs-consulting"],
-        "tech": ["consulting-case-interview", "market-sizing-questions"]}),
+        "tech": ["consulting-case-interview", "profitability-case-interview", "market-sizing-questions"],
+        "fit": ["why-consulting-answer"]}),
     ("rx", "Restructuring", "#9A5B22", "Advise companies that can't pay their debts.", "what-is-restructuring-investment-banking", {
         "job": ["what-is-restructuring-investment-banking"],
-        "tech": ["restructuring-interview-questions"]}),
+        "tech": ["restructuring-interview-questions", "bankruptcy-recovery-waterfall"],
+        "fit": ["why-restructuring-answer"]}),
     ("cf", "Corporate finance", "#5B6B8C", "Manage a company's money from the inside.", "corporate-finance-vs-investment-banking", {
         "job": ["corporate-finance-vs-investment-banking", "corporate-finance-vs-corporate-banking", "corporate-banking-vs-investment-banking",
                 "corporate-finance-vs-m-and-a", "capital-allocation"]}),

@@ -4841,3 +4841,161 @@ What if I don't have a finance background?
 Not having a finance background is fine. Focus on what sparked the interest and what you've done since to learn, like clubs, self-study and networking. Effort is the proof.
 Write your answer, then get feedback on it in M&A Prep's interview practice. Free to start.
 Practice your answer →
+
+---
+
+# Investment banking internship salary (2026 summer analyst pay)
+URL: https://mnaprep.com/guides/investment-banking-internship-salary/
+What 2026 investment banking summer analysts are paid: about $110,000 annualized at large banks, around $30-45 an hour at some middle-market banks, from the banks' own job postings.
+
+M&A Prep › Guides
+Investment banking internship salary (2026 summer analyst pay)
+Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
+Short answer: at large US investment banks, a 2026 summer analyst is paid at an annualized rate of about $110,000 (roughly $52.89 an hour). That is the same base as a first-year full-time analyst. Some middle-market and regional banks post lower rates, around $30-45 an hour.
+Every number below comes from a bank's own 2026 job posting (US pay-transparency laws make banks list pay). Bonuses are not part of intern pay.
+2026 summer analyst pay by bank
+ | Bank (New York) | Posted 2026 pay | About per year
+ | Morgan Stanley | $52.89 / hour | ~$110,000*
+ | Barclays | $110,000 annualized base | $110,000
+ | Solomon Partners | $110,000 annualized rate | $110,000
+ | Santander CIB | $52.88 / hour | ~$110,000*
+ | TD Securities | $30-45 / hour | ~$62,000-94,000*
+ | Intrepid (MUFG middle market) | $33 / hour (typical) | ~$69,000*
+*Our math: hourly rate × 40 hours × 52 weeks. Interns are paid only for the weeks of the program, and paid hours and overtime rules vary by bank.
+Intern pay vs. full-time analyst pay
+The intern rate matches the first-year base. J.P. Morgan's 2026 full-time IB analyst posting lists $110,000 in New York, Boston, Chicago, San Francisco and Los Angeles, and Citi's lists $110,000 inside a $110,000-135,000 range. Full-time analysts also earn a year-end bonus, which interns don't. BBVA's 2026 full-time analyst range in New York is $90,000-100,000, so smaller and non-US banks can sit below the big-bank number.
+See every level after analyst on our investment banking pay chart.
+Housing and relocation
+Banks don't publish housing stipends in their postings, and Santander's 2026 posting says it offers no relocation help. Figures you see online are self-reported, so ask the recruiter once you have an offer.
+What matters more than the pay
+The return offer. Banks use the summer to decide who gets a full-time offer, so treat it as a long interview.
+The group. Pay is nearly identical across big banks; the deals and people you work with aren't.
+Getting the offer at all. Summer analyst interviews test accounting, valuation and fit. Practice those first.
+Summer analyst interviews test accounting, valuation and fit. Practice those questions free, 5 minutes at a time.
+Start Level 1 free →
+Common questions
+How much do investment banking interns make in 2026?
+At large US banks, about $110,000 annualized (around $52.89 an hour) per the banks' own 2026 postings. Some middle-market banks post $30-45 an hour.
+Do investment banking interns get a bonus?
+No. Interns are paid the posted base rate for the program; the year-end bonus starts once you're a full-time analyst.
+How much does a summer actually pay?
+Multiply the hourly rate by your paid hours and the weeks in your program. At $52.89 an hour, each 40-hour week is about $2,116 before tax. Paid hours and overtime rules vary by bank.
+Is intern pay the same as first-year analyst pay?
+The base rate is the same at large banks ($110,000 in 2026 postings from J.P. Morgan and Citi), but analysts also earn a bonus.
+Sources
+Morgan Stanley Campus: 2026 IB Summer Analyst Program posting · checked Dec 18, 2026
+Barclays 2026 Banking Summer Internship (NYC) posting, via Wesleyan Career Center · checked Dec 18, 2026
+Solomon Partners 2026 IB Summer Analyst posting, via Simplify · checked Dec 18, 2026
+Santander CIB 2026 IB Summer Analyst posting, via EduFacts · checked Dec 18, 2026
+Intrepid (MUFG) 2026 IB Summer Analyst posting, LinkedIn · checked Dec 18, 2026
+TD Securities 2026 IB Summer Analyst posting (repost) · checked Dec 18, 2026
+J.P. Morgan 2026 IB Full-Time Analyst posting, via Tech:NYC jobs · checked Dec 18, 2026
+Citi 2026 IB Full-Time Analyst posting, via Tech:NYC jobs · checked Dec 18, 2026
+BBVA 2026 CIB USA Analyst posting, via Built In · checked Dec 18, 2026
+More free guides
+Investment banking pay by level (chart)
+The IB recruiting timeline, year by year
+How to get into investment banking
+The investment banking Superday
+
+---
+
+# Private equity salary by level (2025 survey data)
+URL: https://mnaprep.com/guides/private-equity-salary/
+Private equity pay by level from Heidrick & Struggles' 2025 North America survey: associates average $161k-204k base and $230k-384k total cash, depending on fund size.
+
+M&A Prep › Guides
+Private equity salary by level (2025 survey data)
+Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
+Short answer: a private equity associate in North America averages about $161,000-204,000 in base salary and $230,000-384,000 in total cash (base plus bonus), depending on fund size. Pay climbs steeply with level, and above associate most of the long-term money is carried interest.
+Figures are averages (means) from Heidrick & Struggles' 2025 North America Private Equity Investment Professional Compensation Survey (656 respondents, published Nov 19, 2025). Base is for 2025; bonus and total cash are 2024, the latest shown.
+Pay at mid-size funds ($500m-749m)
+ | Level | 2025 base | 2024 total cash | Carry (current fund)
+ | Associate / senior associate | $161k | $230k | $836k
+ | Vice president | $223k | $380k | $1.79m
+ | Principal | $319k | $516k | $4.21m
+ | Partner / MD | $676k | $1.10m | $10.5m
+94 firms in this fund-size group. Only 25 associates answered, and the report doesn't explain how carry value is calculated, so treat carry as a rough guide. Managing partners in this group averaged $1.14m base.
+Pay at the largest funds ($10bn+)
+ | Level | 2025 base | 2024 total cash | Carry (current fund)
+ | Associate / senior associate | $204k | $384k | not shown
+ | Vice president | $284k | $595k | $3.82m
+ | Principal | $364k | $816k | $9.70m
+ | Partner / MD | $1.18m | $1.85m | $37.1m
+43 firms in this group; only 5 associates answered, so associate figures here are thin.
+How private equity pay works
+Base salary is fixed and rises with level.
+Bonus is paid yearly. Three-quarters of the survey's respondents said theirs is discretionary rather than formula-based.
+Carried interest is a share of the fund's profits, paid years later and only if the fund does well. It's why senior PE pay can dwarf banking pay.
+Raises: half of respondents reported a 2025 base raise of 10% or less.
+Private equity vs. investment banking pay
+Most PE associates join after two or three years as an investment banking analyst, where 2026 first-year base pay is $110,000 at large banks (see our internship and analyst pay guide and IB pay chart). The jump to PE is mostly in bonus and, later, carry. Getting there runs through PE interviews: LBOs, paper LBOs and case studies.
+PE interviews test LBOs, paper LBOs and case studies. Practice them free, 5 minutes at a time.
+Start Level 1 free →
+Common questions
+How much does a private equity associate make?
+In Heidrick & Struggles' 2025 North America survey, associates averaged $161k base and $230k total cash at $500m-749m funds, and $204k base and $384k total cash at $10bn+ funds.
+What is carried interest?
+A share of the fund's profits paid to the investment team, usually years later and only if the fund performs. It makes up most of senior PE pay.
+Do private equity bonuses follow a formula?
+Usually not. Three-quarters of respondents to the 2025 Heidrick & Struggles survey said their bonus is discretionary.
+Do bigger funds pay more?
+Yes. In the same survey, total cash for vice presidents averaged $380k at $500m-749m funds and $595k at $10bn+ funds.
+Sources
+Heidrick & Struggles, 2025 North America Private Equity Investment Professional Compensation Survey (report page) · published Nov 19, 2025
+Same survey, full PDF (tables on pp. 16 and 23) · checked Dec 18, 2026
+More free guides
+Private equity interview questions
+LBO interview questions and a paper LBO
+Private equity vs. investment banking
+Free LBO calculator
+
+---
+
+# Free investment banking interview prep: what each site gives you free
+URL: https://mnaprep.com/guides/free-investment-banking-interview-prep/
+What you get free vs. paid at Breaking Into Wall Street, Wall Street Prep, CFI, Wall Street Oasis, Mergers & Inquisitions, Rareliquid and M&A Prep, with prices checked Dec 2026.
+
+M&A Prep › Guides
+Free investment banking interview prep: what each site gives you free
+Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
+Short answer: you can prepare for investment banking interviews without paying. Most big prep brands give away articles, a few videos or templates, and charge $197-$1,497 for their courses. M&A Prep's core training (practice questions, levels, guides and tools) is free, with an optional paid Pro tier.
+We run M&A Prep, so read this with that in mind. Everything below comes from each site's own public pages, checked on Dec 18, 2026. Prices change; check the site before you buy.
+Free vs. paid, site by site
+ | Site | Free | Main paid options (listed price)
+ | Breaking Into Wall Street | Video tutorials, knowledge base, emailed modeling tutorials | IB Interview Guide $197; Core Financial Modeling $297; Premium $497; Platinum $497/yr or $1,497 lifetime
+ | Mergers & Inquisitions | 641+ articles, a 57-page "Banker Blueprint" download, YouTube | Sells the Breaking Into Wall Street courses
+ | Wall Street Prep | 7 modeling lessons, sample videos, Excel templates, articles | Premium Package $499
+ | Corporate Finance Institute | Free account: course intro videos, Careers in Finance course, templates | Self-Study $372.75/yr; Full-Immersion $592.90/yr (annual billing)
+ | Wall Street Oasis | Public forum threads | IB Interview Course $197; Elite Modeling Package $497
+ | Rareliquid | ~6-hour IB recruiting masterclass, 17 Excel models, newsletter, YouTube, resume check | 1-on-1 coaching, price not published
+ | M&A Prep | Learning levels, technical and behavioral practice questions, mental math and brain teasers, 200+ school recruiting guides, LBO calculator and other tools, cheat sheets | Optional Pro tier (Superday simulator, internship alerts)
+A free prep plan that covers the interview
+Accounting: how the three statements link, and the 'depreciation goes up by $10' walk-through. Guide.
+Valuation: walk through a DCF, enterprise value and comps. Guide.
+M&A and LBOs: accretion/dilution and a paper LBO. Guide.
+Fit: 'tell me about yourself' and 'why banking'. Guide.
+Practice out loud and under time, then a full mock. Superday guide.
+When paying for a course makes sense
+Paid courses are most useful for financial modeling in Excel (full 3-statement models, detailed LBOs), which some PE interviews and on-the-job work require. For first-round and Superday technical questions, free material plus lots of practice usually covers it.
+Start the free practice: Level 1 takes 5 minutes, no card needed.
+Start Level 1 free →
+Common questions
+Can I prepare for investment banking interviews for free?
+Yes. Free guides, practice questions and mock interviews cover the accounting, valuation, M&A, LBO and fit questions banks ask. Paid courses mainly add in-depth Excel modeling.
+How much do investment banking prep courses cost?
+From the sites' own pages (checked Dec 18, 2026): $197 for the BIWS and WSO interview courses, $499 for Wall Street Prep's Premium Package, and $372.75-592.90 a year at CFI.
+Is M&A Prep free?
+The core training, practice questions, guides and tools are free. An optional Pro tier adds a Superday simulator and internship alerts.
+Sources
+Breaking Into Wall Street: courses · checked Dec 18, 2026
+Mergers & Inquisitions · checked Dec 18, 2026
+Wall Street Prep: Premium Package · checked Dec 18, 2026
+Corporate Finance Institute: pricing · checked Dec 18, 2026
+Wall Street Oasis: courses · checked Dec 18, 2026
+Rareliquid · checked Dec 18, 2026
+More free guides
+Investment banking interview questions
+How to get into investment banking
+Superday readiness test
+Investment banking internship salary

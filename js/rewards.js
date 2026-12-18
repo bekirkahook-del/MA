@@ -101,9 +101,9 @@
   const dealCode=()=>{try{const o=JSON.parse(localStorage.getItem("maOffer")||"null");return o&&o.c&&o.t>Date.now()&&!(S.pro&&S.pro.paid)?o.c:""}catch(e){return""}};
   const offerOn=()=>!!dealCode();
   const offerOff=()=>{try{localStorage.removeItem("maOffer")}catch(e){}};
-  /* Partner codes (Dec 16, 2026): arjun50, kenzo50 = 50% off the first month of Pro Monthly. The server checks it again at checkout. */
+  /* Partner codes (Dec 16, 2026): arjun50, kenzo50, naram50 = 50% off the first month of Pro Monthly. The server checks it again at checkout. */
   /* tools/add_partner.py adds new codes here and in netlify/functions/_lib/partner.mjs */
-  const PARTNER_CODES=["arjun50","kenzo50"];
+  const PARTNER_CODES=["arjun50","kenzo50","naram50"];
   const setPromo=c=>{c=String(c||"").trim().toLowerCase();if(!PARTNER_CODES.includes(c))return false;try{localStorage.setItem("maPromo",JSON.stringify({c,t:Date.now()+14*864e5}))}catch(e){}return true};
   try{setPromo(new URLSearchParams(location.search).get("promo"))}catch(e){}
   const promoCode=()=>{try{const o=JSON.parse(localStorage.getItem("maPromo")||"null");return o&&o.c&&o.t>Date.now()&&!(S.pro&&S.pro.paid)?o.c:""}catch(e){return""}};

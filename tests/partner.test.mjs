@@ -44,3 +44,13 @@ test("kenzo50: 50% off monthly, $2.50 payout, own coupon", async () => {
   assert.deepEqual(p.plans, ["monthly"]);
   assert.notEqual(p.coupon, a.coupon);
 });
+
+test("naram50: 50% off monthly, $2.50 payout, own coupon", () => {
+  const p = partnerOf(" NARAM50 ");
+  assert.equal(p.percent, 50);
+  assert.equal(p.payCents, 250);
+  assert.equal(p.coupon, "MNA_NARAM50");
+  assert.deepEqual(p.plans, ["monthly"]);
+  const others = ["arjun50", "kenzo50"].map(c => partnerOf(c).coupon);
+  assert.ok(!others.includes(p.coupon));
+});

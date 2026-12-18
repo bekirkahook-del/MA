@@ -77,6 +77,17 @@
   to = "https://discord.gg/aEF6fN8b8C"
   status = 302
 
+# Dec 17, 2026: short, tagged bio links so social traffic stops landing in "direct" (TikTok strips its referrer).
+[[redirects]]
+  from = "/tt"
+  to = "/?utm_source=tiktok&utm_campaign=bio"
+  status = 302
+
+[[redirects]]
+  from = "/ig"
+  to = "/?utm_source=instagram&utm_campaign=bio"
+  status = 302
+
 [[redirects]]
   from = "/math"
   to = "/tools/mental-math-test/"

@@ -94,7 +94,7 @@
        <p>One tap with Google, or email + password. You're in right away.</p>
        ${up?`<ul class="auth-perks"><li>AI grading on mock interviews</li><li>Leaderboards, friends and school boards</li><li>Progress synced across devices</li></ul>`:""}
        <div id="auO" style="display:none;flex-direction:column;gap:8px"></div>
-       <label id="auNmL"${up?"":" hidden"}>Your name<input id="auNm" type="text" autocomplete="name" maxlength="40" placeholder="First and last name"></label>
+       <label id="auNmL" hidden>Your name<input id="auNm" type="text" autocomplete="name" maxlength="40" placeholder="First and last name"></label>
        ${REFBOX(!up)}
        <label>Email<input id="auE" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@school.edu" required></label>
        <label>Password<span style="position:relative;display:block"><input id="auP" type="password" autocomplete="${up?"new-password":"current-password"}" placeholder="6+ characters" required style="width:100%;box-sizing:border-box;padding-right:58px"><button type="button" id="auEye" class="auth-sw" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12.5px">Show</button></span></label>
@@ -117,7 +117,6 @@
       f.onsubmit=async ev=>{ev.preventDefault();const e=ei.value.trim(),p=pi.value;mev("auth_submit");email=e;
         if(!okEmail(e)){say("Enter a valid email.");ei.focus();return}
         if(p.length<6){say("Password needs at least 6 characters.");pi.focus();return}
-        if(up&&!cleanName(nmi.value)){say("Add your name.");nmi.focus();return}
         go.disabled=true;go.textContent="One sec…";say("");
         const done=t=>{say(t,true);mev(t.startsWith("Account")?"auth_new":"auth_in");try{window.gtag&&gtag("event",t.startsWith("Account")?"sign_up":"login",{method:"password"})}catch(_){}setTimeout(()=>ov.remove(),700)};
         try{
@@ -125,11 +124,14 @@
           if(!r.error){done("Signed in. Loading…");return}
           if(!/invalid login|invalid credentials/i.test(r.error.message||""))throw r.error;
           /* new account: a name is required */
+          /* Dec 17, 2026: the sign-up form no longer asks for a name up front (3 fields -> 2). New accounts give their name
+             right after, like Google sign-ups do (Make my plan page in the app, askName() elsewhere). Sign-in mode still asks,
+             since a failed sign-in there may just be a wrong password. Revert = restore the up-mode name check. */
           const n=cleanName(nmi.value);pendName=nmi.value;
-          if(!n){nmL.hidden=false;rfL.hidden=false;say("New here? Add your name to create your account. (Already have one? Check your password.)");nmi.focus();mev("auth_need_name");return}
-          try{localStorage.setItem(PNAME,n)}catch(_){}
+          if(!n&&!up){nmL.hidden=false;rfL.hidden=false;say("New here? Add your name to create your account. (Already have one? Check your password.)");nmi.focus();mev("auth_need_name");return}
+          if(n){try{localStorage.setItem(PNAME,n)}catch(_){}}
           saveRef(ov.querySelector("#auRef"));
-          r=await sb.auth.signUp({email:e,password:p,options:{emailRedirectTo:location.origin,data:{full_name:n,name:n}}});
+          r=await sb.auth.signUp({email:e,password:p,options:{emailRedirectTo:location.origin,data:n?{full_name:n,name:n}:{}}});
           if(r.error){if(/already|registered|exists/i.test(r.error.message))throw new Error("WRONGPW");throw r.error}
           if(r.data&&r.data.session){done("Account created. You're in!");fetch("/.netlify/functions/welcome",{method:"POST",headers:{Authorization:"Bearer "+r.data.session.access_token},keepalive:true}).catch(()=>{});return}
           throw new Error("WRONGPW")}

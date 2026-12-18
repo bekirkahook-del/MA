@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T16:55:00Z",
+ "updated": "2026-12-18T17:00:00Z",
  "TICKER_DATE": "Nov 20",
  "TICKER": [
   [
@@ -109,19 +109,10 @@
   ]
  ],
  "RECAP": {
-  "d": "Dec 16",
-  "t": "Dec 16 close: S&P 500 6,974.08, up 1.17%; Dow 47,916.42, up 202.91 points (0.43%); Nasdaq Composite 23,448.50, up 1.48%; Russell 2000 2,606.77, up 0.82%. Tech led (up 2.99% in the S&P) with Micron up 7.9% after an $8.5B Apple chip-manufacturing deal and AMD up 9.3%. The VIX fell to 23.77 and the 10-year yield rose to about 4.90%. November retail sales were flat, as expected (portfolio-terminal, Eurasia Business News)."
+  "d": "Dec 17",
+  "t": "Dec 17 close: S&P 500 7,196.60, up 3.2%; Dow 48,973.79, up 1,057.37 points (2.2%); Nasdaq Composite 24,420.18, up 4.1%; Russell 2000 2,667.86, up 2.3%. Technology rose 5.71% with Nvidia up 11.75%, Broadcom up 7.87% and Microsoft up 4.00%. The VIX fell to 20.38; the 10-year yield was about 4.97% at 3 p.m. (final figure not published) (portfolio-terminal, The Company Chronicle, ABC News/AP)."
  },
  "CAL": [
-  [
-   "Thu Dec 17",
-   "Micron + Nike earnings; ECB, BoE decisions",
-   "Micron and Nike report after the close; ECB, Bank of England, Norges Bank and Banxico announce rate decisions; US jobless claims.",
-   [
-    "Newsquawk weekly economic releases, Dec 14-18",
-    "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-13---18th-december-2026"
-   ]
-  ],
   [
    "Fri Dec 18",
    "BoJ decision + quad witching",
@@ -151,62 +142,6 @@
   ]
  ],
  "EARN": [
-  [
-   "2026-12-17",
-   "NKE",
-   "Nike",
-   "AMC",
-   "$0.38",
-   ""
-  ],
-  [
-   "2026-12-17",
-   "MU",
-   "Micron",
-   "AMC",
-   "$39.39",
-   ""
-  ],
-  [
-   "2026-12-17",
-   "ACN",
-   "Accenture",
-   "BMO",
-   "$3.99",
-   ""
-  ],
-  [
-   "2026-12-17",
-   "PAYX",
-   "Paychex",
-   "",
-   "$1.30",
-   ""
-  ],
-  [
-   "2026-12-17",
-   "CTAS",
-   "Cintas",
-   "BMO",
-   "$1.39",
-   ""
-  ],
-  [
-   "2026-12-17",
-   "FDS",
-   "FactSet",
-   "BMO",
-   "$5.04",
-   ""
-  ],
-  [
-   "2026-12-17",
-   "KMX",
-   "CarMax",
-   "BMO",
-   "$0.47",
-   ""
-  ],
   [
    "2026-12-18",
    "CCL",
@@ -250,8 +185,30 @@
    "https://www.atlas-stocks.com/calendar/earnings/next-week"
   ]
  ],
- "NEWS_DATE": "Dec 17, 2026",
+ "NEWS_DATE": "Dec 18, 2026",
  "NEWS": [
+  {
+   "k": "Markets",
+   "d": "Dec 17",
+   "h": "S&P 500 jumps 3.2%, Nasdaq 4.1% as chips surge; Dow adds 1,057 points",
+   "w": "The S&P 500 rose 222.52 points (3.2%) to 7,196.60, the Dow gained 1,057.37 points (2.2%) to 48,973.79, the Nasdaq Composite climbed 971.68 points (4.1%) to 24,420.18 and the Russell 2000 added 2.3% to 2,667.86. Technology rose 5.71%: Nvidia +11.75%, Broadcom +7.87%, Alphabet +5.23%, Microsoft +4.00%. Every sector finished higher; consumer staples was weakest at +0.34%. The VIX fell 14.26% to 20.38. Micron rose 7.24% ahead of its report, then headlines had it lower after hours despite record quarterly results. The S&P 500 is still 7.96% below its Oct 6 record of 7,818.93.",
+   "m": "A one-day, chip-led jump recovers part of the week's losses but leaves the index below its record, and the 10-year yield near 4.97% keeps the rate backdrop tight.",
+   "a": "Interview point: explain why the Nasdaq (+4.1%) outran the Dow (+2.2%) when chips lead a rally.",
+   "s": [
+    [
+     "Stock Market Close Dec 17, 2026 (portfolio-terminal)",
+     "https://portfolio-terminal.com/markets/stock-market-close"
+    ],
+    [
+     "Stocks close sharply higher (The Company Chronicle)",
+     "https://thecompanychronicle.com/story/stocks-close-sp500-up-3-2-percent-nasdaq-4-1-percent-chips-december-17-2026"
+    ],
+    [
+     "How major US stock indexes fared Thursday 12/17/2026 (ABC News/AP)",
+     "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-thursday-12172026-139020454"
+    ]
+   ]
+  },
   {
    "k": "Markets",
    "d": "Dec 16",
@@ -487,37 +444,19 @@
      "https://financeintime.com/news/2026/12/08/wall-street-s-tech-sell-off-meets-flat-treasury-yields-on-the-eve-of-the-fed"
     ]
    ]
-  },
-  {
-   "k": "Fed",
-   "d": "Dec 7",
-   "h": "Fed expected to hike a quarter point Wednesday; November CPI follows Thursday",
-   "w": "Futures imply a quarter-point hike on Dec 9, taking the target range from 3.75%-4.00% to 4.00%-4.25%, with readings of 92% to 97% last Friday. The new dot plot and Chair Kevin Warsh's 2:30 p.m. ET press conference are the key items. Markets now expect two more hikes in 2027, down from three before the jobs report. November CPI (Dec 10) is expected near 3.7% year over year headline and 2.9% core.",
-   "m": "Broadcom (Dec 9, after close) and Adobe report the same day; Broadcom fell 7.82% on Dec 4.",
-   "a": "Interview point: explain why a central bank would hike while payrolls fell 6,000.",
-   "s": [
-    [
-     "Regards of Wall Street, week ahead (Dec 7-11)",
-     "https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-7-2026"
-    ],
-    [
-     "HeyGoTrade weekly outlook (Dec 7)",
-     "https://www.heygotrade.com/en/news/weekly-economic-outlook-2026-12-07/"
-    ]
-   ]
   }
  ],
  "NEWS_QUIZ": [
   [
-   "The Dow fell 786 points on Dec 15 as core producer prices rose more than expected. Why does hot core inflation matter to the Fed?",
+   "The Nasdaq Composite rose 4.1% on Dec 17 while the Dow rose 2.2%. What best explains the gap?",
    [
-    "It raises the odds of more rate hikes",
-    "It lowers bond yields",
-    "It ends quantitative tightening",
-    "It cuts corporate tax rates"
+    "Technology and chip stocks led the rally and weigh more in the Nasdaq",
+    "The Dow holds only bank stocks",
+    "Bond yields fell sharply",
+    "The Fed cut rates"
    ],
    0,
-   "Sticky core inflation pushes the Fed toward tighter policy; markets priced 82.7% odds of a January hike."
+   "Nvidia (+11.75%) and other chip names drove the move; the tech-heavy Nasdaq weights them far more than the Dow does."
   ],
   [
    "Haveli Investments agreed to take Tecsys private for about $620M. What is a take-private?",
@@ -542,8 +481,78 @@
    "A carve-out is the sale of a division from a parent company to a buyer."
   ]
  ],
- "DEALS_DATE": "Dec 17, 2026",
+ "DEALS_DATE": "Dec 18, 2026",
  "DEALS": [
+  {
+   "id": "d75",
+   "buyer": "Nexans",
+   "target": "Viakable (from Xignux, Mexico)",
+   "value": "$4.4B",
+   "usd": 4.4,
+   "date": "Week of Dec 7, 2026",
+   "terms": [
+    "$4.4 billion (about EUR 4.1 billion)",
+    "About 65% of Viakable's sales are in the US",
+    "Funding: roughly EUR 2.1B rights issue and about EUR 2.0B new bonds"
+   ],
+   "what": "Nexans agreed to buy Viakable from the Xignux group for $4.4 billion.",
+   "why": "About 65% of Viakable's sales are in the US, raising North America to about 43% of the combined group's sales.",
+   "say": "\"Nexans is buying Viakable for $4.4B to push North America to about 43% of sales, funded by a rights issue and bonds.\"",
+   "src": [
+    [
+     "Top M&A deals this week, Dec 7-13, 2026 (Intellizence)",
+     "https://www.intellizence.com/insights/merger-and-acquisition/top-m-and-a-deals-this-week-dec-07-13-2026-samsung-verizon-tpg-and-cpp-nexans-and-clearlake/"
+    ]
+   ],
+   "q": [
+    [
+     "Which funding mix did Nexans plan for this deal?",
+     [
+      "A rights issue plus new bonds",
+      "All cash on hand",
+      "Seller financing only",
+      "Preferred stock only"
+     ],
+     0,
+     "The page lists roughly EUR 2.1B of rights issue and about EUR 2.0B of new bonds."
+    ]
+   ]
+  },
+  {
+   "id": "d74",
+   "buyer": "TPG and CPP Investments",
+   "target": "ParetoHealth (majority stake)",
+   "value": "$6.5B",
+   "usd": 6.5,
+   "date": "Week of Dec 7, 2026",
+   "terms": [
+    "About $6.5 billion (reported)",
+    "Majority stake",
+    "Buyers are PE and a pension investor"
+   ],
+   "what": "TPG and CPP Investments agreed to buy a majority stake in ParetoHealth for about $6.5 billion (reported).",
+   "why": "ParetoHealth helps employers with 50 to 1,000 staff self-fund health plans through a group captive; the new owners will provide capital to grow it.",
+   "say": "\"TPG and CPP are paying about $6.5B for a majority of ParetoHealth, a group-captive health plan business.\"",
+   "src": [
+    [
+     "Top M&A deals this week, Dec 7-13, 2026 (Intellizence)",
+     "https://www.intellizence.com/insights/merger-and-acquisition/top-m-and-a-deals-this-week-dec-07-13-2026-samsung-verizon-tpg-and-cpp-nexans-and-clearlake/"
+    ]
+   ],
+   "q": [
+    [
+     "What does ParetoHealth help employers do?",
+     [
+      "Self-fund health plans through a group captive",
+      "Underwrite auto insurance",
+      "Run payroll",
+      "Lease offices"
+     ],
+     0,
+     "It serves employers with 50 to 1,000 staff."
+    ]
+   ]
+  },
   {
    "id": "d73",
    "buyer": "AstraZeneca",
@@ -759,43 +768,6 @@
    ]
   },
   {
-   "id": "d67",
-   "buyer": "Core & Main",
-   "target": "Harrington Process Solutions (Bain Capital-backed)",
-   "value": "$2.05B",
-   "usd": 2.05,
-   "date": "Dec 3, 2026",
-   "terms": [
-    "$2.05 billion cash",
-    "About $1.25 billion of new debt",
-    "$750 million investment from CD&R",
-    "About $60 million run-rate EBITDA synergies",
-    "Expected close Q1 2027"
-   ],
-   "what": "Core & Main agreed to buy Harrington Process Solutions for $2.05 billion in cash from Bain Capital.",
-   "why": "Harrington supplies industrial fluid-handling products from 90+ locations, and about 70% of demand is recurring maintenance, repair and operations work.",
-   "say": "\"Bain bought Harrington from Nautic in 2023 and is exiting to a strategic, with about $60 million of run-rate EBITDA synergies expected.\"",
-   "src": [
-    [
-     "KFGO (Dec 3)",
-     "https://kfgo.com/2026/12/03/core-main-to-acquire-harrington-process-solutions-for-2-billion"
-    ]
-   ],
-   "q": [
-    [
-     "Bain sold Harrington to a strategic buyer. What is that exit called?",
-     [
-      "A sale to a strategic buyer",
-      "An IPO",
-      "A dividend recap",
-      "A SPAC merger"
-     ],
-     0,
-     "A strategic buyer is an operating company, as opposed to a financial sponsor."
-    ]
-   ]
-  },
-  {
    "id": "d65",
    "buyer": "Balchem",
    "target": "Everwell Health (RoundTable-backed)",
@@ -905,43 +877,6 @@
      ],
      0,
      "The offer is measured against the unaffected price, and the leak lifted the stock above it."
-    ]
-   ]
-  },
-  {
-   "id": "d62",
-   "buyer": "Clariant (with CD&R equity)",
-   "target": "Ashland",
-   "value": "$4.7B EV",
-   "usd": 4.7,
-   "date": "Nov 30, 2026",
-   "terms": [
-    "$74 per share in cash; enterprise value $4.7 billion",
-    "12.1x LTM Q3 2026 EBITDA before synergies, 8.4x fully synergized",
-    "About $170 million of run-rate synergies identified",
-    "CD&R invests about CHF 1.4-1.5 billion for a 30% stake in Clariant",
-    "Closing expected toward the end of 2027"
-   ],
-   "what": "Clariant agreed on Nov. 30 to buy 100% of Ashland for $74 per share in cash and to sell its Adsorbents business to Minerals Technologies for $957 million.",
-   "why": "The combination targets consumer-facing markets such as health and pharma, cosmetics and personal care, with pro forma LTM sales of about CHF 4.9 billion.",
-   "say": "\"Clariant is quoting 12.1x EBITDA, or 8.4x once the $170 million of synergies are counted, and a sponsor, CD&R, is funding part of it with a minority equity stake.\"",
-   "src": [
-    [
-     "Clariant press release (Nov 30)",
-     "https://www.clariant.com/en/Corporate/News/2026/11/Clariant-to-become-a-global-Consumer-Solutions-leader-through-the-acquisition-of-Ashland-and-the-div"
-    ]
-   ],
-   "q": [
-    [
-     "Why does Clariant quote 8.4x as well as 12.1x EBITDA?",
-     [
-      "The lower multiple assumes full run-rate synergies are achieved",
-      "It excludes Ashland's debt",
-      "It is the Fed-approved multiple",
-      "It is Ashland's own multiple"
-     ],
-     0,
-     "A fully synergized multiple shows the effective price if the expected cost savings are delivered."
     ]
    ]
   },

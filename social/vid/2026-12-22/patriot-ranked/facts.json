@@ -1,0 +1,18 @@
+{
+ "status": "script draft, voice NOT recorded (record on build day, 1 take, Liam TX3LPaxmHKxFdv7VOQHJ, eleven_multilingual_v2)",
+ "pulled": "2026-12-19 by KUBRICK (SEC skipped as duplicate; see SERIES.md)",
+ "source": "https://poetsandquants.com/2026/09/23/u-s-news-2027-best-undergrad-business-schools-ranking-wharton-reclaims-the-solo-crown/3/",
+ "hook": "The Patriot League's best business school isn't Lehigh. Guess which? (copygate: conflict + guess)",
+ "rows_2027_only": {
+  "Boston University (Questrom)": "T-33 (6 schools share 33)",
+  "American (Kogod)": "T-72 (11 schools share 72)",
+  "Lehigh": "T-101 (15 schools share 101)",
+  "Bucknell (Freeman)": "T-129",
+  "Loyola Maryland": "T-129"
+ },
+ "not_on_list": ["Army (West Point)", "Navy", "Colgate", "Holy Cross", "Lafayette"],
+ "membership_check": "Patriot League full members 2026-27: American, Army, Boston U, Bucknell, Colgate, Holy Cross, Lafayette, Lehigh, Loyola Maryland, Navy. Re-confirm on build day.",
+ "caution": "2026 (prior-year) ranks from the fetch tool were inconsistent between reads (e.g. Air Force 64 vs. not listed); do NOT use year-over-year moves unless read off the table by eye.",
+ "why_not_mountain_west": "Queue said Mountain West next, but in July 2026 Boise State, Colorado State, Fresno State, San Diego State and Utah State left for the rebuilt Pac-12. Remaining MW: Air Force T-83, then UNLV, New Mexico, Hawaii all T-129 = thin, and membership is easy to get wrong. Moved behind Patriot League.",
+ "verify_on_build_day": "Re-read the table: BU T-33, American T-72, Lehigh T-101, Bucknell + Loyola MD T-129; Army/Navy/Colgate/Holy Cross/Lafayette absent."
+}

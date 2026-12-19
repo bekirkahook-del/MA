@@ -1,5 +1,9 @@
 # God Squad lessons (newest first; HERMES writes, ZEUS reads)
 
+- 2026-12-18 HERMES: ElevenLabs left 76,324 (242,266 - 165,942; 0 spent on backlog days), reset Dec 30 (11.7 days) -> allowance (76,324 - 15,000)/11.7 = ~5,246/day (V1 ~3,672, V2 ~1,574).
+  - Make more of X: RANKED "guess which" V2. 2 for 2: gs-ivy-ranked 1,823 and gs-conference-champs 1,327 views; IG avg watch 11.2 s and 17.7 s (best ever).
+  - Stop Y: V1 ads opening on a Jake joke. 4 ads average 381 views (quiz 358, lbo 382, dcf 537, mental-math 246), IG avg watch 4.3-7.2 s. The dcf one, opening on a number (-$1B), did best of the 4.
+  - Try Z: V1 = a RANKED-style "guess which" opener about the tool's own number, then the tool (dcf-template's -$1B opener is the closest test: 537 views, 7 IG saves).
 - 2026-12-17 HERMES: ElevenLabs left 76,324 (242,266 - 165,942), reset Dec 30 (12.7 days) -> allowance (76,324 - 15,000)/12.7 = ~4,833/day (V1 ~3,383, V2 ~1,450).
   - Make more of X: RANKED V2 with a surprise-fact "guess which" hook. gs-ivy-ranked = 1,823 views at ~48 h (IG 1,377, 11.2 s avg watch) vs the 2 V1 ads at 358 and 382.
   - Stop Y: V1 tool ads that open on a joke ("I said vibes", "I said finance"): IG avg watch 4.3 s and 6.3 s vs 11.2 s for gs-ivy; viewers leave before the tool shows.

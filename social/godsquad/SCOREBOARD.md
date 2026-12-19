@@ -123,3 +123,19 @@ Note 2026-12-16: FIRST 2 gs- posts with data (bold). Totals: gs-ivy-ranked 1,664
 | 2026-12-17 | gs-career-quiz (update ~48 h) | all | 12-16 00:40 | 358 | 11 | 1 | 4 | 3 | - | 6.3 |
 
 Note 2026-12-17: 3 gs- posts with data. gs-conference-champs (9:20 PM Dec 16) under 24 h at run time, next run.
+| 2026-12-18 | **gs-conference-champs (ATHENA V2 backlog, ARGUS 84)** | TikTok | 12-17 02:20 | 133 | 2 | 0 | - | 0 | - | - |
+| 2026-12-18 | **gs-conference-champs** | IG reel | 12-17 02:31 | 1161 | 5 | 1 | 2 | 1 | - | 17.7 |
+| 2026-12-18 | **gs-conference-champs** | FB reel | 12-17 02:30 | 23 | 0 | - | - | - | - | 1 |
+| 2026-12-18 | **gs-conference-champs** | FB reel | 12-17 02:31 | 10 | 0 | - | - | - | - | 4 |
+| 2026-12-18 | **gs-dcf-template (APOLLO V1, critic 85)** | TikTok | 12-17 16:04 | 131 | 7 | 0 | - | 0 | - | - |
+| 2026-12-18 | **gs-dcf-template** | IG reel | 12-17 16:10 | 397 | 5 | 2 | 7 | 1 | - | 7.2 |
+| 2026-12-18 | **gs-dcf-template** | FB reel | 12-17 16:09 | 1 | 0 | - | - | - | - | 1 |
+| 2026-12-18 | **gs-dcf-template** | FB reel | 12-17 16:10 | 8 | 0 | - | - | - | - | 2 |
+| 2026-12-18 | **gs-mental-math (APOLLO V1 backlog, ARGUS 85)** | TikTok | 12-17 19:31 | 75 | 2 | 0 | - | 0 | - | - |
+| 2026-12-18 | **gs-mental-math** | IG reel | 12-17 19:32 | 131 | 2 | 0 | 3 | 1 | - | 7.0 |
+| 2026-12-18 | **gs-mental-math** | FB reel | 12-17 19:30 | 40 | 0 | - | - | - | - | 1 |
+| 2026-12-18 | **gs-mental-math** | FB reel | 12-17 19:32 | 0 | 0 | - | - | - | - | 0 |
+| 2026-12-18 | car-3-statements | TikTok | 12-17 21:04 | 120 | 3 | 0 | - | 0 | - | - |
+| 2026-12-18 | car-ev-equity | TikTok | 12-17 23:20 | 158 | 5 | 0 | - | 0 | - | - |
+
+Note 2026-12-18: totals gs-conference-champs 1,327, gs-dcf-template 537, gs-mental-math 246 (~31 h). 6 gs- posts with data so far.

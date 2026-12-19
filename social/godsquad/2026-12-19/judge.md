@@ -12,3 +12,6 @@
 - Misses: 0-3 s two stills only (-3); "and Virginia" is spoken but only the Illinois card is on screen (~20 s) (-4); 3-card stack holds ~4 s over the same desk shot (-3); "now say first" Michigan card is repeated over a new shot with no new info (-2); end card is a still (-2); title says "beat Cornell" while 3 of the 5 tie it (-2, the video itself says "two of them actually do").
 
 Photo carousels (3 statements, Why IB, stock pitch) are not videos, so they were not scored. No YouTube or Pinterest copies.
+
+# ARGUS judge, 2026-12-19 (3:41 PM ET run)
+- The only video still queued is gs-public-top10 (TikTok 470462058, IG 470462156, FB 470462216). Same media files as this morning, already judged 84, PASSED; nothing new to score. The rest of the queue is photo carousels (Why IB, stock pitch).

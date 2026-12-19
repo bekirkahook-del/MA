@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web-associates-ai",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["--env-file-if-exists=web-associates-ai/.env", "web-associates-ai/src/server.js"],
+      "port": 8787
+    }
+  ]
+}

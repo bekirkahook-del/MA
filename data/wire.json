@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T17:00:00Z",
+ "updated": "2026-12-19T17:00:30Z",
  "TICKER_DATE": "Nov 20",
  "TICKER": [
   [
@@ -109,17 +109,17 @@
   ]
  ],
  "RECAP": {
-  "d": "Dec 17",
-  "t": "Dec 17 close: S&P 500 7,196.60, up 3.2%; Dow 48,973.79, up 1,057.37 points (2.2%); Nasdaq Composite 24,420.18, up 4.1%; Russell 2000 2,667.86, up 2.3%. Technology rose 5.71% with Nvidia up 11.75%, Broadcom up 7.87% and Microsoft up 4.00%. The VIX fell to 20.38; the 10-year yield was about 4.97% at 3 p.m. (final figure not published) (portfolio-terminal, The Company Chronicle, ABC News/AP)."
+  "d": "Dec 18",
+  "t": "Dec 18 close: S&P 500 7,301.33, up 1.46%; Dow 49,574.63, up 1.23% (600.84 points); Nasdaq Composite 24,888.18, up 1.92%; Russell 2000 2,687.17, up 0.72%. The VIX fell 14.67% to 17.39; the 10-year yield was down about 1 bp at 4.98%. All 11 sectors rose. Micron fell 6.22% and Nike 6.65% after earnings (Closing Look, The Fed Up Report, StockTitan)."
  },
  "CAL": [
   [
-   "Fri Dec 18",
-   "BoJ decision + quad witching",
-   "Bank of Japan policy announcement; quarterly options and futures expiry.",
+   "Mon Dec 21",
+   "S&P 500 and Nasdaq-100 index changes take effect",
+   "Index changes take effect before the open on Monday, Dec 21 (Anthropic joins the Nasdaq-100 per Closing Look).",
    [
-    "Newsquawk weekly economic releases, Dec 14-18",
-    "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-13---18th-december-2026"
+    "Stock Market Today, Dec 18, 2026 (StockTitan)",
+    "https://www.stocktitan.net/articles/stock-market-today-live-december-18-2026"
    ]
   ],
   [
@@ -141,24 +141,7 @@
    ]
   ]
  ],
- "EARN": [
-  [
-   "2026-12-18",
-   "CCL",
-   "Carnival",
-   "BMO",
-   "$0.22",
-   ""
-  ],
-  [
-   "2026-12-18",
-   "DRI",
-   "Darden Restaurants",
-   "",
-   "$2.28",
-   ""
-  ]
- ],
+ "EARN": [],
  "EARN_SRC": [
   [
    "StockTi earnings calendar (Dec 14-18, read Dec 9)",
@@ -185,8 +168,58 @@
    "https://www.atlas-stocks.com/calendar/earnings/next-week"
   ]
  ],
- "NEWS_DATE": "Dec 18, 2026",
+ "NEWS_DATE": "Dec 19, 2026",
  "NEWS": [
+  {
+   "k": "Markets",
+   "d": "Dec 18",
+   "h": "S&P 500 rises 1.5% to 7,301 on quad-witching day; VIX drops to 17.39",
+   "w": "The S&P 500 gained 104.73 points (1.46%) to 7,301.33, the Dow added 600.84 points (1.23%) to 49,574.63, the Nasdaq Composite rose 468.00 points (1.92%) to 24,888.18 and the Russell 2000 gained 0.72% to 2,687.17. The VIX fell 14.67% to 17.39. All 11 sectors finished higher and 404 S&P 500 stocks advanced versus 97 decliners. Micron fell 6.22% after its record quarter and Nike fell 6.65% after fiscal Q2 revenue fell 11% to $11.0 billion; Nvidia rose 2.50%. The 10-year yield ended down about 1 bp at 4.98%.",
+   "m": "A third straight daily gain on broad buying and record quarterly options expiry pulls the S&P 500 closer to its Oct 6 record, while the 10-year near 5% keeps rates in focus.",
+   "a": "Interview point: explain quadruple witching and why volume and volatility spike on those days.",
+   "s": [
+    [
+     "Closing Look, Dec 18, 2026",
+     "https://closinglook.substack.com/p/friday-december-18-2026"
+    ],
+    [
+     "The Fed Up Report closing recap, Dec 18, 2026",
+     "https://daveweisberger.substack.com/p/the-fed-up-report-closing-recap-friday-faa"
+    ],
+    [
+     "Stock Market Today, Dec 18, 2026 (StockTitan)",
+     "https://www.stocktitan.net/articles/stock-market-today-live-december-18-2026"
+    ]
+   ]
+  },
+  {
+   "k": "Economy",
+   "d": "Dec 18",
+   "h": "Bank of Japan raises rate to 1.5%, a 31-year high",
+   "w": "The Bank of Japan raised its policy rate to 1.5%, a 31-year high, and Governor Kazuo Ueda signaled more tightening if wage and inflation trends hold (Closing Look). The same page put prediction-market odds of a 25 bp Fed hike at the Jan 27 FOMC meeting at about 82-84%.",
+   "m": "Japan tightening while the Fed leans toward more hikes means global rates are rising together, which pressures valuations and LBO financing costs.",
+   "a": "Interview point: say how higher rates raise the cost of debt in a leveraged buyout.",
+   "s": [
+    [
+     "Closing Look, Dec 18, 2026",
+     "https://closinglook.substack.com/p/friday-december-18-2026"
+    ]
+   ]
+  },
+  {
+   "k": "Fed",
+   "d": "Dec 17",
+   "h": "Cleveland Fed's Hammack expects a few more hikes in 2027",
+   "w": "Cleveland Fed President Beth Hammack wrote: \"Based on what I see today, I expect the Committee will need to raise rates a few more times in 2027,\" calling bringing inflation down her top priority. Governor Michelle Bowman warned that tighter policy could drive further declines in AI-related valuations.",
+   "m": "More hikes ahead keep the cost of capital high, which slows leveraged deals and weighs on high-multiple tech valuations.",
+   "a": "Interview point: link rate hikes to discount rates and DCF values.",
+   "s": [
+    [
+     "The Street live blog, Dec 17, 2026",
+     "https://pro.thestreet.com/stock-market-today/hammack-expects-a-few-more-hikes-in-2027-as-the-hawkish-tally-grows"
+    ]
+   ]
+  },
   {
    "k": "Markets",
    "d": "Dec 17",
@@ -394,80 +427,30 @@
      "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-fed-hikes-interest-rates-210421172.html"
     ]
    ]
-  },
-  {
-   "k": "Markets",
-   "d": "Dec 9",
-   "h": "Stocks end flat after the Fed hike: S&P 500 7,257.99, Nasdaq +0.2%",
-   "w": "The S&P 500 closed flat at 7,257.99, the Nasdaq Composite rose 0.2% to 24,063.38 and the Dow finished flat at 50,734.94. The S&P fell as much as 1.37% intraday before recovering, per 24/7 Wall St. Micron jumped after a buyback restriction tied to its CHIPS Act funding expired and Nvidia gained about 2%; Microsoft fell more than 3%. Lululemon dropped about 6% after hours on lower sales and a trimmed full-year outlook.",
-   "m": "Nasdaq 100 futures slid after the close, then pared losses, as traders weighed the 2027 hike path.",
-   "a": "Interview point: a flat close can hide a big intraday swing; explain what the 1.37% intraday drop and recovery says about positioning.",
-   "s": [
-    [
-     "Investing.com, Dec 9 close",
-     "https://www.investing.com/news/stock-market-news/us-stock-futures-dip-with-fed-rate-hike-nvidia-filing-in-focus-5075119"
-    ],
-    [
-     "24/7 Wall St., Dec 10",
-     "https://247wallst.com/investing/2026/12/10/stock-futures-tumbled-wednesday-night-after-the-feds-rate-hike/"
-    ],
-    [
-     "Yahoo Finance, Dec 9",
-     "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-fed-hikes-interest-rates-210421172.html"
-    ]
-   ]
-  },
-  {
-   "k": "Markets",
-   "d": "Dec 8",
-   "h": "Stocks rebound on Dec 8: S&P 500 +0.47% to 7,255.63, Nasdaq +0.85%, ahead of the Fed",
-   "w": "The S&P 500 gained 33.09 points to 7,255.63, the Nasdaq Composite rose 202.15 points to 24,028.19 and the Dow added 313.41 points to 50,734.02, per preliminary Reuters data. Tech led after recent declines tied to doubts about how long AI growth can last. Nvidia, down more than 16% over four sessions, was choppy while investors waited for its delayed 10-Q; Tesla fell after BNP Paribas cut it to underperform, a day after it ended merger talks with SpaceX.",
-   "m": "The Fed decision comes Wednesday; CME FedWatch priced a 25 basis point hike, and Thursday's CPI is the next test.",
-   "a": "Interview point: after a sharp tech selloff, explain why a rebound day doesn't prove the trend turned (one session, event risk still ahead).",
-   "s": [
-    [
-     "MarketScreener, Dec 8 close",
-     "https://www.marketscreener.com/news/wall-street-indexes-gain-as-tech-rebounds-investors-await-fed-decision-ce7850dadd80f326"
-    ]
-   ]
-  },
-  {
-   "k": "Markets",
-   "d": "Dec 7",
-   "h": "S&P 500 falls 1% to 7,222.54, Nasdaq 1.5%, on the eve of the Fed meeting",
-   "w": "The S&P 500 lost 74.53 points to 7,222.54, its second straight decline; the Nasdaq Composite fell 360.74 points to 23,826.04 and the Dow 340.18 points to 50,420.61. Treasury yields did not move (10-year 5.01%, 2-year 4.79%), so the selling came from stocks, not a rate repricing. Headlines from other outlets pointed to Tesla (down 10.4%) and chipmakers (down about 4%); no single cause was given in the page I read.",
-   "m": "The FOMC meets Dec 8-9; the decision and new projections come Wednesday at 2:00 p.m. ET.",
-   "a": "Interview point: when yields are flat but stocks fall, say what that tells you (equity-specific risk, not a rates move).",
-   "s": [
-    [
-     "Finance in Time, Dec 7 close",
-     "https://financeintime.com/news/2026/12/08/wall-street-s-tech-sell-off-meets-flat-treasury-yields-on-the-eve-of-the-fed"
-    ]
-   ]
   }
  ],
  "NEWS_QUIZ": [
   [
-   "The Nasdaq Composite rose 4.1% on Dec 17 while the Dow rose 2.2%. What best explains the gap?",
+   "The VIX fell 14.67% to 17.39 on Dec 18 while the S&P 500 rose 1.46%. What does a falling VIX signal?",
    [
-    "Technology and chip stocks led the rally and weigh more in the Nasdaq",
-    "The Dow holds only bank stocks",
-    "Bond yields fell sharply",
-    "The Fed cut rates"
+    "Lower expected near-term market volatility",
+    "Higher bond yields",
+    "A Fed rate cut",
+    "Rising oil prices"
    ],
    0,
-   "Nvidia (+11.75%) and other chip names drove the move; the tech-heavy Nasdaq weights them far more than the Dow does."
+   "The VIX measures expected 30-day S&P 500 volatility; it usually falls when stocks rally."
   ],
   [
-   "Haveli Investments agreed to take Tecsys private for about $620M. What is a take-private?",
+   "The Bank of Japan raised its rate to 1.5% on Dec 18. How do higher rates affect an LBO?",
    [
-    "A buyer acquires a public company and delists it",
-    "A company issues new shares",
-    "A company splits in two",
-    "A bank lends to a public firm"
+    "They raise debt costs and cut returns",
+    "They lower purchase prices automatically",
+    "They remove the need for debt",
+    "They cut the equity check to zero"
    ],
    0,
-   "A take-private buys all public shares, usually with PE capital, and removes the company from the stock exchange."
+   "LBOs rely on borrowed money, so higher interest costs reduce cash flow and returns."
   ],
   [
    "Advent, GIM and WCAS agreed to buy Trimble's Transportation & Logistics unit for $2.2B. What is this kind of deal called?",

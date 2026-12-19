@@ -39,6 +39,18 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-19 (Sat, 1:17 AM ET) PROMETHEUS site run #11: HELIOS (guide gate copy)
+**Scoreboard:** 39 accounts total, 0 today, **1 in the last 7 d** (prev 7 d: 3). Real visits Dec 15-18: 13 / 17 / 28 / 18. Deploys Dec 18 01:45 and 18:40 ET; Georgetown is live.
+**Re-check, in-app Level 1 (`b7492869` + event fix `e43b124a`):** since Dec 16 22:00, `sp_card_iab` 17 + `sp_card_first` 14 = 31 first-visit home views -> **`lesson_open` 8 (26%)**, against the pre-fix baseline of 2 lesson_open per ~140 in-app visits (~1.4%). Small sample, clearly up. **Keep.**
+**Leak (measured with `guide_gate_seen`):** since Dec 16 22:00, 13 shown -> 8 seen -> 0 click, 0 keep. Readers reach the gate and leave. The old "Keep reading without an account" was a small grey underlined link under the sign-in link, and the headline asked for a 30-second plan form.
+**Change (staging `99ff4382`, `js/grow.js`):**
+- Headline "Build your plan to read the rest" -> "Practice what you just read".
+- Body -> "Make an account to drill interview questions like these in 5-minute levels and save your progress. Or just keep reading."
+- Label "Free to start" -> "Free to start · no card".
+- Buttons: "Make my account →" (primary) and **"Keep reading" as an outlined button side by side** (was the underlined link). Sign-in link stays below.
+- Playwright (iPhone 13 + IG UA, `/guides/dcf-interview-questions/`): renders cleanly, Keep reading unlocks the text and removes the gate, 0 errors. Tests 248/0.
+**Re-check:** 3-7 days after the next deploy. Target (click + keep) / seen >= 15% (now 0/8); also guide-landing sign-ups. If clicks still stay at 0 once keep is clearly visible, the gate is costing us readers: take it out and keep only the bar.
+
 ## 2026-12-18 (Fri, 1:17 AM ET) PROMETHEUS site run #10: DEMETER (nightly, per the Dec 17 rethink) + NIKE check
 **Scoreboard:** 39 accounts total, 0 today, **1 in the last 7 d** (prev 7 d: 4). Real visits Dec 14-17: 39 / 13 / 17 / 28. Deploys ran Dec 18 04:25 and 04:34 ET; Duke is live.
 **First real gate read (`guide_gate_seen` live since Dec 16 evening):** 10 shown -> **7 seen** -> 0 click, 0 keep. Readers do reach the gate and ignore both buttons, so the problem is the offer/copy, not scroll depth. Next HELIOS error-free night: rewrite the gate (lead with the free model/template or the school plan, not "build your plan"), measured on (click + keep) / seen.

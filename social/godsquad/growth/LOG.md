@@ -39,6 +39,17 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-20 (Sun, 1:17 AM ET) PROMETHEUS site run #12: DEMETER (nightly)
+**Scoreboard:** 41 accounts total, **1 today**, 2 in the last 7 d (prev 7 d: 4). Real visits Dec 17-19: 28 / 18 / 9. No deploy since Dec 18 18:40 ET, so the gate rewrite `99ff4382` is still staged.
+**HELIOS:** held. The guide gate rewrite is staged and waiting for the next deploy, and there are no new error spikes.
+**DEMETER: Cornell IB page deepened** (staging `30fe9c51`). Added "Where graduates go" plus its TOC link, all from Cornell's own pages:
+- Dyson Class of 2025: 204/260 sought jobs, 93% had offers within 4 months; median base $100,000, median bonus $10,000.
+- 71% of employed Dyson grads went into financial services; IB/brokerage was the top finance function (33% of finance, median $110,000).
+- Dyson's named employers include BofA, Barclays, Citi, Goldman, Jefferies, JPMorgan, Morgan Stanley, Wells Fargo and Blackstone.
+- Nolan Class of 2025: 53% took finance jobs, 46% of those in IB. University-wide (Career Services): financial services is the #1 industry and JPMorgan Chase the #1 employer.
+- Date set by hand, plain seo_boost, toc OK, tests 248/0.
+**IB pages with sourced outcomes so far:** NYU Stern, Michigan Ross, Duke, Georgetown, Cornell (+ 8 earlier). **Next:** Indiana Kelley, Notre Dame, Northwestern.
+
 ## 2026-12-19 (Sat, 1:17 AM ET) PROMETHEUS site run #11: HELIOS (guide gate copy)
 **Scoreboard:** 39 accounts total, 0 today, **1 in the last 7 d** (prev 7 d: 3). Real visits Dec 15-18: 13 / 17 / 28 / 18. Deploys Dec 18 01:45 and 18:40 ET; Georgetown is live.
 **Re-check, in-app Level 1 (`b7492869` + event fix `e43b124a`):** since Dec 16 22:00, `sp_card_iab` 17 + `sp_card_first` 14 = 31 first-visit home views -> **`lesson_open` 8 (26%)**, against the pre-fix baseline of 2 lesson_open per ~140 in-app visits (~1.4%). Small sample, clearly up. **Keep.**

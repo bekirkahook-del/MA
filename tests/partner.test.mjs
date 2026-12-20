@@ -54,3 +54,9 @@ test("naram50: 50% off monthly, $2.50 payout, own coupon", () => {
   const others = ["arjun50", "kenzo50"].map(c => partnerOf(c).coupon);
   assert.ok(!others.includes(p.coupon));
 });
+
+test("jamari50: 50% off monthly, $2.50 payout, own coupon", async () => {
+  const { PARTNERS } = await import("../netlify/functions/_lib/partner.mjs");
+  const p = PARTNERS.jamari50;
+  assert.equal(p.percent, 50); assert.equal(p.payCents, 250); assert.equal(p.coupon, "MNA_JAMARI50"); assert.deepEqual(p.plans, ["monthly"]);
+});

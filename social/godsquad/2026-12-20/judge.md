@@ -12,3 +12,7 @@
 - Misses: 0-3 s same still (-4); USC card held over two shots (~10-12 s) with no new info (-2); foam-finger shot held ~4 s, Jake facing camera and still (-4); end card is a still (-2); light/time-of-day jumps between shots (-2); "Ohio State beats Michigan" hook leans on a rivalry claim the video then disproves, fine as a setup.
 
 Photo carousels (EV formula, LBO drivers, Rule of 72) are not videos, so they were not scored. No YouTube or Pinterest copies.
+
+# ARGUS judge, 2026-12-20 (3:41 PM ET run)
+- The only video still queued is gs-bigten-rivalry (TikTok 470462292, IG 470462469, FB 470462490). Same media files as this morning, already judged 84, PASSED; nothing new to score. The rest of the queue is photo carousels (LBO drivers, Rule of 72).
+- Note: Dec 20 is the last BACKLOG DAY (README). From Dec 21 the 2:30 PM and 9:20 PM slots need fresh APOLLO/ATHENA videos; tomorrow's runs will log any empty slot.

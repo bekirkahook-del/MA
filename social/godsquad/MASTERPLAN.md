@@ -55,5 +55,10 @@ Store: passive until the Mar 31 Plutus kill gate. Videos: 2 a day, every one end
 ## Money rules that don't change
 Max 2 deploys/day (4 AM batch), outreach Mon-Fri 9am-4pm ET, email caps (10 DueBack / 9 mnaprep), CAN-SPAM, no invented numbers, never email the "Never email" list, no paid spend without a Plutus PASS.
 
+## Verdicts
+| Date | mnaprep | DueBack | Verdict | What changed |
+|---|---|---|---|---|
+| 2026-12-20 | 41 accounts (+2 since Dec 14, prev week +4); real visits fell to ~10-40/day (Dec 12's 816 was a bot burst); ~124 visits Dec 14-19 -> 2 accounts (~1.6%, tiny sample); 2 paying Pro (flat). Club emails: 36 sent, 0 replies, 2 bounces. Creator emails (Dec 18, ~10): **1 yes** (Jamari Myers, 3.7K TikTok) | 0 real shops, $0. 14 gate-passed no-link firsts + 15 bumps, 0 replies (test closes Dec 22 at 40). A rogue laptop task blasted ~200 off-rule emails Dec 14-16 (now off). Twilio A2P approved Dec 17, SMS not live | **mnaprep: clubs -> creators.** Same failure twice on clubs (0/36) = stop club cold email; creators answered on the first batch. **DueBack: hold to Dec 22**, then groomers + detailers only if still 0 | jamari50 code staged (`effef833`); OUTREACH run re-enabled as creator-first (replies, then creator partners, clubs paused); nightly 4:03 AM batch deploy task added (staging had 4 commits stuck since Dec 18) |
+
 ## Review dates
 Dec 20, Jan 3, Jan 31: bots compare against this page and log the verdict in growth/LOG.md and dueback tools/godsquad/data/board.csv.

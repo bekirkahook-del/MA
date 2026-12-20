@@ -58,3 +58,6 @@ jamari50, quantbryan50, maddox50, nocap50, steph50. Replies: none yet.
 
 Not emailed: personal student emails found only on LinkedIn (Owen Yin, Tabera Fall, Ananya Taggarse), inactive or management-run channels (Aaron Yao, maggy), DM-only (@arramalek, @thebizbish).
 On a yes: python tools/add_partner.py <code> "<Name>", run tests, deploy, and point them to mnaprep.com/partner/.
+
+## Replies
+- 2026-12-19 Jamari Myers: yes. Account made Dec 20, comp Pro granted. `jamari50` staged Dec 20 (`effef833`), ships in the next batch deploy. Code + dashboard link NOT sent yet (send once live).

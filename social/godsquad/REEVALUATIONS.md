@@ -14,6 +14,13 @@ A failure = a missed daily objective in YEARPLAN.csv, a missed phase target, a k
 Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause / Change / Test (number + date) / Plan updated (yes/no).
 
 
+## 2026-12-20 WEEK-1 REVIEW (all): 0 new revenue; clubs 0/36 twice; staged work stuck 2 days
+- Facts: mnaprep 41 accounts (+2 this week vs +4), 2 paying Pro (flat), club emails 0 replies from 36 (Dec 11/14/15/16). Creator partner emails Dec 18: Jamari Myers said yes Dec 19, made an account Dec 20, got comp Pro, asked for his code + partner dashboard; a reply said "everything should be set up" but jamari50 was not a live code. DueBack 0 shops, 0 replies from 14 no-link firsts + 15 bumps. No deploy since Dec 18 18:40 ET: the 4 AM deploy was a one-shot task (Dec 14) and nothing replaced it, so the guide-gate rewrite sat on staging.
+- Root cause: [Confirmed] club officers don't answer cold email in finals week; creators do (they gain from a code). [Confirmed] no recurring deploy job. [Confirmed] the OUTREACH run was switched off Dec 16 during the blast cleanup and never turned back on, so nobody watches replies.
+- Change: jamari50 added (staging `effef833`, test). Recurring 4:03 AM ET batch deploy task. OUTREACH run back on as creator-first: replies first (Jamari: code + mnaprep.com/partner/ link once live), then creator partners from creator-partners.md; club cold email paused.
+- 7-day test (Dec 27): jamari50 live and Jamari has his code + dashboard; >= 2 more creator yeses; >= 1 checkout with a partner code.
+- Plan update: MASTERPLAN "Verdicts" table row 2026-12-20.
+
 ## 2026-12-15 HERMES (video goal): 14,779 views Dec 9-15 vs ~500,500 pace for 1M by Dec 23 (3.0%)
 - Facts: Metricool views on every TikTok/IG/FB video post Dec 9-15 = TT 6,676 (31 posts), IG 6,877 (8 reels), FB 1,226 (16 reels). Best single post 1,920 (IG Jake nature-doc ep1). Squad posted 0 videos Dec 9-14 (10 held under the old 100 bar); first post Dec 15 19:40 ET. Behind pace 7 days running.
 - Root cause: [Certain] the squad shipped nothing for 6 days, so all views came from older formats. [Certain] even our best IG reel is ~1/37 of the daily pace; no format we own is near 71,500/day. [Likely] TikTok tip videos are capped ~550 views at 48 h, so more of them cannot close the gap.

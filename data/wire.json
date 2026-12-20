@@ -1,3587 +1,3587 @@
 {
- "updated": "2026-12-19T17:00:30Z",
- "TICKER_DATE": "Nov 20",
- "TICKER": [
-  [
-   "DOW",
-   "48,147",
-   -1.93
+  "updated": "2026-12-20T16:53:53Z",
+  "TICKER_DATE": "Nov 20",
+  "TICKER": [
+    [
+      "DOW",
+      "48,147",
+      -1.93
+    ],
+    [
+      "S&P 500",
+      "6,910",
+      -3.7
+    ],
+    [
+      "NASDAQ",
+      "22,618",
+      -5.28
+    ],
+    [
+      "RUSSELL 2000",
+      "2,582",
+      -2.76
+    ],
+    [
+      "VIX",
+      "35.89",
+      26.2
+    ],
+    [
+      "10Y YIELD",
+      "4.91%",
+      null
+    ],
+    [
+      "WTI",
+      "$83.62",
+      1.43
+    ],
+    [
+      "GOLD",
+      "$3,539",
+      -3.98
+    ],
+    [
+      "SILVER",
+      "$41.08",
+      -7.39
+    ],
+    [
+      "BITCOIN",
+      "$56,433",
+      -4.03
+    ],
+    [
+      "AAPL",
+      "$342.56",
+      -1.9
+    ],
+    [
+      "MSFT",
+      "$484.52",
+      -2.77
+    ],
+    [
+      "NVDA",
+      "$125.53",
+      -14.01
+    ],
+    [
+      "AMZN",
+      "$246.82",
+      -4.1
+    ],
+    [
+      "GOOGL",
+      "$265.29",
+      -2.7
+    ],
+    [
+      "META",
+      "$560.84",
+      -5.93
+    ],
+    [
+      "TSLA",
+      "$345.82",
+      -7.64
+    ],
+    [
+      "JPM",
+      "$310.53",
+      -3.03
+    ],
+    [
+      "GS",
+      "$790.69",
+      -6.71
+    ],
+    [
+      "MS",
+      "$165.67",
+      -5.32
+    ],
+    [
+      "ANT",
+      "$88.91",
+      -8.5
+    ]
   ],
-  [
-   "S&P 500",
-   "6,910",
-   -3.7
+  "RECAP": {
+    "d": "Dec 18",
+    "t": "Dec 18 close: S&P 500 7,301.33, up 1.46%; Dow 49,574.63, up 1.23% (600.84 points); Nasdaq Composite 24,888.18, up 1.92%; Russell 2000 2,687.17, up 0.72%. The VIX fell 14.67% to 17.39; the 10-year yield was down about 1 bp at 4.98%. All 11 sectors rose. Micron fell 6.22% and Nike 6.65% after earnings (Closing Look, The Fed Up Report, StockTitan)."
+  },
+  "CAL": [
+    [
+      "Mon Dec 21",
+      "S&P 500 and Nasdaq-100 index changes take effect",
+      "Index changes take effect before the open on Monday, Dec 21 (Anthropic joins the Nasdaq-100 per Closing Look).",
+      [
+        "Stock Market Today, Dec 18, 2026 (StockTitan)",
+        "https://www.stocktitan.net/articles/stock-market-today-live-december-18-2026"
+      ]
+    ],
+    [
+      "Wed Dec 23",
+      "PCE inflation + Q3 GDP",
+      "US PCE inflation, the Fed's preferred gauge, is due Wednesday with Q3 GDP; a Reuters poll expects core PCE up 3.3% year over year through November.",
+      [
+        "Wall St Week Ahead (Kitco/Reuters, Dec 18)",
+        "https://www.kitco.com/news/off-the-wire/2026-12-18/wall-st-week-ahead-inflation-data-headlines-holiday-shortened-week"
+      ]
+    ],
+    [
+      "Fri Dec 25",
+      "Christmas Day: US markets closed",
+      "US markets are closed for Christmas.",
+      [
+        "Thrive in Markets calendar, week of Dec 21",
+        "https://thriveinmarkets.com/calendar/2026-12-21/"
+      ]
+    ]
   ],
-  [
-   "NASDAQ",
-   "22,618",
-   -5.28
+  "EARN": [],
+  "EARN_SRC": [
+    [
+      "StockTi earnings calendar (Dec 14-18, read Dec 9)",
+      "https://stockti.com/earnings-calendar/dec-14-18-2026"
+    ],
+    [
+      "StockTitan earnings calendar (week of Dec 7, read Dec 6)",
+      "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026"
+    ],
+    [
+      "TiltRadar earnings and macro calendar (Nov 30)",
+      "https://tiltradar.com/earnings"
+    ],
+    [
+      "FinancialMarkets.com, week's earnings (Nov 30)",
+      "https://www.financialmarkets.com/article/this-weeks-earnings-land-between-a-jobs-report-and-an-expected-fed-hike"
+    ],
+    [
+      "TheStreet earnings calendar (week of Nov 30)",
+      "https://pro.thestreet.com/earnings/week/2026-11-30"
+    ],
+    [
+      "Atlas Stocks, next week (Dec 14-18; lists Nike Dec 17, StockTi lists Dec 16)",
+      "https://www.atlas-stocks.com/calendar/earnings/next-week"
+    ]
   ],
-  [
-   "RUSSELL 2000",
-   "2,582",
-   -2.76
+  "NEWS_DATE": "Dec 20, 2026",
+  "NEWS": [
+    {
+      "k": "Markets",
+      "d": "Dec 18",
+      "h": "S&P 500 rises 1.5% to 7,301 on quad-witching day; VIX drops to 17.39",
+      "w": "The S&P 500 gained 104.73 points (1.46%) to 7,301.33, the Dow added 600.84 points (1.23%) to 49,574.63, the Nasdaq Composite rose 468.00 points (1.92%) to 24,888.18 and the Russell 2000 gained 0.72% to 2,687.17. The VIX fell 14.67% to 17.39. All 11 sectors finished higher and 404 S&P 500 stocks advanced versus 97 decliners. Micron fell 6.22% after its record quarter and Nike fell 6.65% after fiscal Q2 revenue fell 11% to $11.0 billion; Nvidia rose 2.50%. The 10-year yield ended down about 1 bp at 4.98%.",
+      "m": "A third straight daily gain on broad buying and record quarterly options expiry pulls the S&P 500 closer to its Oct 6 record, while the 10-year near 5% keeps rates in focus.",
+      "a": "Interview point: explain quadruple witching and why volume and volatility spike on those days.",
+      "s": [
+        [
+          "Closing Look, Dec 18, 2026",
+          "https://closinglook.substack.com/p/friday-december-18-2026"
+        ],
+        [
+          "The Fed Up Report closing recap, Dec 18, 2026",
+          "https://daveweisberger.substack.com/p/the-fed-up-report-closing-recap-friday-faa"
+        ],
+        [
+          "Stock Market Today, Dec 18, 2026 (StockTitan)",
+          "https://www.stocktitan.net/articles/stock-market-today-live-december-18-2026"
+        ]
+      ]
+    },
+    {
+      "k": "Economy",
+      "d": "Dec 18",
+      "h": "Bank of Japan raises rate to 1.5%, a 31-year high",
+      "w": "The Bank of Japan raised its policy rate to 1.5%, a 31-year high, and Governor Kazuo Ueda signaled more tightening if wage and inflation trends hold (Closing Look). The same page put prediction-market odds of a 25 bp Fed hike at the Jan 27 FOMC meeting at about 82-84%.",
+      "m": "Japan tightening while the Fed leans toward more hikes means global rates are rising together, which pressures valuations and LBO financing costs.",
+      "a": "Interview point: say how higher rates raise the cost of debt in a leveraged buyout.",
+      "s": [
+        [
+          "Closing Look, Dec 18, 2026",
+          "https://closinglook.substack.com/p/friday-december-18-2026"
+        ]
+      ]
+    },
+    {
+      "k": "Fed",
+      "d": "Dec 17",
+      "h": "Cleveland Fed's Hammack expects a few more hikes in 2027",
+      "w": "Cleveland Fed President Beth Hammack wrote: \"Based on what I see today, I expect the Committee will need to raise rates a few more times in 2027,\" calling bringing inflation down her top priority. Governor Michelle Bowman warned that tighter policy could drive further declines in AI-related valuations.",
+      "m": "More hikes ahead keep the cost of capital high, which slows leveraged deals and weighs on high-multiple tech valuations.",
+      "a": "Interview point: link rate hikes to discount rates and DCF values.",
+      "s": [
+        [
+          "The Street live blog, Dec 17, 2026",
+          "https://pro.thestreet.com/stock-market-today/hammack-expects-a-few-more-hikes-in-2027-as-the-hawkish-tally-grows"
+        ]
+      ]
+    },
+    {
+      "k": "Markets",
+      "d": "Dec 17",
+      "h": "S&P 500 jumps 3.2%, Nasdaq 4.1% as chips surge; Dow adds 1,057 points",
+      "w": "The S&P 500 rose 222.52 points (3.2%) to 7,196.60, the Dow gained 1,057.37 points (2.2%) to 48,973.79, the Nasdaq Composite climbed 971.68 points (4.1%) to 24,420.18 and the Russell 2000 added 2.3% to 2,667.86. Technology rose 5.71%: Nvidia +11.75%, Broadcom +7.87%, Alphabet +5.23%, Microsoft +4.00%. Every sector finished higher; consumer staples was weakest at +0.34%. The VIX fell 14.26% to 20.38. Micron rose 7.24% ahead of its report, then headlines had it lower after hours despite record quarterly results. The S&P 500 is still 7.96% below its Oct 6 record of 7,818.93.",
+      "m": "A one-day, chip-led jump recovers part of the week's losses but leaves the index below its record, and the 10-year yield near 4.97% keeps the rate backdrop tight.",
+      "a": "Interview point: explain why the Nasdaq (+4.1%) outran the Dow (+2.2%) when chips lead a rally.",
+      "s": [
+        [
+          "Stock Market Close Dec 17, 2026 (portfolio-terminal)",
+          "https://portfolio-terminal.com/markets/stock-market-close"
+        ],
+        [
+          "Stocks close sharply higher (The Company Chronicle)",
+          "https://thecompanychronicle.com/story/stocks-close-sp500-up-3-2-percent-nasdaq-4-1-percent-chips-december-17-2026"
+        ],
+        [
+          "How major US stock indexes fared Thursday 12/17/2026 (ABC News/AP)",
+          "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-thursday-12172026-139020454"
+        ]
+      ]
+    },
+    {
+      "k": "Markets",
+      "d": "Dec 16",
+      "h": "Tech rebound lifts S&P 500 1.2% as Micron and AMD surge; 10-year yield edges to 4.90%",
+      "w": "The S&P 500 rose 1.17% to 6,974.08, the Dow added 202.91 points to 47,916.42 and the Nasdaq gained 1.48% to 23,448.50, snapping a five-day Dow losing streak. Tech rose 2.99%: Micron +7.9% on an $8.5B Apple deal to make memory chips in the US, AMD +9.3%, Nvidia +3.4%. The Russell 2000 closed at 2,606.77 (+0.82%), the VIX fell to 23.77 and the 10-year yield rose about 6 bp to roughly 4.90%. November retail sales were flat, as expected. The S&P 500 is still 10.8% below its Oct 6 record of 7,818.93.",
+      "m": "One day of chip-led buying did not change the rate backdrop: yields are rising while the Fed signals more hikes.",
+      "a": "Interview point: explain why a supply deal like Apple-Micron moves a supplier's stock more than the whole index.",
+      "s": [
+        [
+          "Stock Market Close Dec 16, 2026 (portfolio-terminal)",
+          "https://portfolio-terminal.com/markets/stock-market-close/december-16-2026"
+        ],
+        [
+          "Wall Street rebounds as tech rallies (Eurasia Business News)",
+          "https://eurasiabusinessnews.com/2026/12/17/stock-market-at-close-december-16-2026-nasdaq-jumps-1-5-as-micron-apple-deal-sparks-tech-rebound/"
+        ]
+      ]
+    },
+    {
+      "k": "Markets",
+      "d": "Dec 15",
+      "h": "Dow drops 786 points for a fifth straight loss as hot wholesale inflation raises January hike odds",
+      "w": "The Dow fell 786.04 points (1.62%) to 47,713.51, the S&P 500 lost 1.30% to 6,893.46 and the Nasdaq slid 0.87% to 23,106.43; all 11 S&P sectors closed lower. Energy fell 2.4% as oil dropped to a four-month low. November producer prices dipped, but core prices rose more than expected. CME FedWatch put the odds of a January Fed hike at 82.7%. Oracle rose 9.9% on a stronger revenue forecast but could not lift other tech names, and the Dow turned negative for 2026.",
+      "m": "Core PPI hotter than forecast kept the hiking narrative alive even as headline prices fell.",
+      "a": "Interview point: distinguish headline from core inflation and say which one the Fed reacts to.",
+      "s": [
+        [
+          "Dow drops 786 points as energy shares weigh despite Oracle rally (Honolulu Star-Advertiser)",
+          "https://www.staradvertiser.com/2026/12/15/breaking-news/dow-drops-786-points-as-energy-shares-weigh-despite-oracle-rally/"
+        ],
+        [
+          "Stocks stumble again as Dow, Nasdaq turn red for 2026 (Finviz)",
+          "https://finviz.com/news/433929/stocks-stumble-again-as-dow-nasdaq-turn-red-for-2026"
+        ]
+      ]
+    },
+    {
+      "k": "M&A",
+      "d": "Dec 15",
+      "h": "AstraZeneca agrees $10.1B Rhythm deal; Advent-led group and Haveli strike PE deals",
+      "w": "AstraZeneca agreed to buy Rhythm Pharmaceuticals for $10.1B. Advent, GIM and WCAS agreed to buy Trimble's Transportation & Logistics business for $2.2B, and Haveli Investments agreed to take Tecsys private for about $620M (C$897M). Union Pacific's $85B Norfolk Southern deal remains in regulatory review after the regulator accepted 54 condition requests.",
+      "m": "Sponsors are still active in carve-outs and small take-privates even as rates rise.",
+      "a": "Interview point: explain why PE firms favor carve-outs of non-core divisions.",
+      "s": [
+        [
+          "Top M&A in the Americas, December 2026 (Acquisitions News)",
+          "https://www.acquisitionsnews.com/top-mergers-and-acquisitions/americas-december-2026"
+        ]
+      ]
+    },
+    {
+      "k": "Markets",
+      "d": "Dec 14",
+      "h": "Stocks slide 1% as AI financing doubts and Fed hike talk hit tech and banks; Oracle jumps after hours",
+      "w": "The S&P 500 fell 1.2% to 6,984.58, the Dow lost 494.33 points to 48,499.55 and the Nasdaq dropped 1.2% to 23,308.75. Communications (-1.9%) and technology (-1.8%) led declines; only utilities (+0.8%) and consumer discretionary (+0.1%) rose. Regional banks (KRE) fell for an 11th straight session. St. Louis Fed's Musalem said he sees a few more hikes. After the close Oracle reported fiscal Q2 revenue up 38% to $22.1B vs $21.32B expected, with cloud infrastructure up 146%, but free cash flow of -$24.4B and backlog down to $638B from $664B; the stock was about 4% higher after hours.",
+      "m": "The market is pricing two things at once: AI spending that must be financed, and a Fed that is still hiking (target 4.00%-4.25% since Dec 9).",
+      "a": "Interview point: explain why negative free cash flow from data-center capex makes an AI company sensitive to higher rates and credit spreads.",
+      "s": [
+        [
+          "Stock Market Today Dec 14 (etf.net)",
+          "https://etf.net/news/stocks-fall-on-ai-bank-worries-2026-12-14"
+        ],
+        [
+          "How major US stock indexes fared Monday 12/14/2026 (AP via KRMG)",
+          "https://krmg.com/2026/12/14/how-major-us-stock-indexes-fared-monday-12-14-2026/"
+        ]
+      ]
+    },
+    {
+      "k": "Markets",
+      "d": "Dec 14",
+      "h": "Week ahead: Oracle tonight, PPI Tuesday, retail sales Wednesday, ECB and BoE decisions Thursday",
+      "w": "Oracle reports after the close Dec 14. Tuesday brings US PPI for November; Wednesday brings US retail sales, flash PMIs and the Riksbank decision. Thursday has Micron and Nike earnings plus ECB, Bank of England, Norges Bank and Banxico decisions; Friday has the Bank of Japan decision and quad witching.",
+      "m": "Oracle is the first big test of whether tech earnings can steady a market that lost 3.2% in the S&P 500 last week.",
+      "a": "Interview point: explain how a rate hike abroad or at home changes a DCF discount rate and why that hits long-duration tech first.",
+      "s": [
+        [
+          "Newsquawk weekly economic releases, Dec 14-18",
+          "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-13---18th-december-2026"
+        ],
+        [
+          "Newsquawk weekly US earnings estimates, Dec 14-18",
+          "https://www.newsquawk.com/headlines/newsquawk-weekly-us-earnings-estimates-14-18th-december-2026-earnings-highlights-for-the-week-include-orcl-mu-nke"
+        ]
+      ]
+    },
+    {
+      "k": "Markets",
+      "d": "Dec 11",
+      "h": "Chips rebound, oil sinks 6%: Nasdaq +1.1%, S&P 500 +0.28%, Dow -0.31%; all three lose for the week",
+      "w": "The Nasdaq Composite rose 1.09% to 23,587.96 and the S&P 500 gained 0.28% to 7,066.17, while the Dow slipped 154.71 points to 48,993.88. The semiconductor index rose about 4.2% after a 4.7% drop Thursday (Micron +6.6%, Broadcom +8.7%). WTI crude fell about 6% to near $77, its lowest since early August, and Exxon and Chevron each fell more than 5%. Weekly losses: Dow 3.5%, S&P 500 3.2%, Nasdaq 2.5%.",
+      "m": "The S&P 500 closed about 9.6% below its Oct 6 high, roughly 29 points above the 10% correction line; the 10-year Treasury yield eased to 4.88%.",
+      "a": "Interview point: explain why a price-weighted index like the Dow can fall on an oil drop while the cap-weighted S&P 500 and Nasdaq rise on chips.",
+      "s": [
+        [
+          "Stocks close mixed (The Company Chronicle, Dec 11)",
+          "https://thecompanychronicle.com/story/stocks-close-chips-rebound-oil-slides-dow-falls-december-11-2026"
+        ],
+        [
+          "Weekly Market Summary (Vista P Global, Dec 11)",
+          "https://vistapglobal.com/weekly-market-summary-wall-street-ends-a-turbulent-week-as-the-feds-rate-hike-ai-funding-worries-and-an-oil-plunge-dominate-friday-december-11-2026-aglt-amzn-ant-eprx-gme-googl-meta/"
+        ]
+      ]
+    },
+    {
+      "k": "M&A",
+      "d": "Dec 8",
+      "h": "Samsung to buy Modexus (formerly Modine) for $14.5B in cash",
+      "w": "Samsung signed a deal to acquire Modexus Solutions (MOD) for $267.35 per share in cash, a 30.69% premium, valuing the company at about $14.5 billion or 21.83x EBITDA. Modexus makes thermal management systems for commercial HVAC and data center cooling. J.P. Morgan advises Samsung and Barclays advises Modexus; close is expected mid-2027.",
+      "m": "Another AI-infrastructure-linked deal: data center cooling is the growth segment cited.",
+      "a": "Interview point: a 21.8x EBITDA multiple is rich for an industrial; be ready to say what growth in data center cooling justifies it.",
+      "s": [
+        [
+          "InsideArbitrage (Dec 9)",
+          "https://www.insidearbitrage.com/2026/12/samsung-to-acquire-modexus-for-14-50-billion/"
+        ]
+      ]
+    },
+    {
+      "k": "M&A",
+      "d": "Dec 7",
+      "h": "Verizon to buy Fidium for about $6.5B and Array spectrum for $1.5B",
+      "w": "Verizon agreed to buy fiber provider Fidium from Searchlight Capital and BCI for about $6.5 billion, roughly 9.5x estimated 2027 EBITDA after synergies and tax effects, and to pay $1.5 billion in cash to Array Digital Infrastructure for spectrum licenses ($8 billion combined). Fidium adds about 2 million fiber passings in 13 states; close is expected in early 2028.",
+      "m": "Searchlight and BCI took the company (then Consolidated Communications) private in 2023, so this is a sponsor exit to a strategic.",
+      "a": "Interview point: walk through why a buyer cites post-synergy EBITDA multiples.",
+      "s": [
+        [
+          "StockAnalysis (Dec 7)",
+          "https://stockanalysis.com/news/verizon-buys-fidium-array-spectrum-8b/"
+        ]
+      ]
+    },
+    {
+      "k": "Markets",
+      "d": "Dec 10",
+      "h": "Stocks plunge: Dow -1,587 to 49,149, S&P 500 -2.9%, Nasdaq -3% after CPI",
+      "w": "The Dow fell 1,587 points (3.1%) to close at 49,149; the S&P 500 lost 211 points (2.9%) and the Nasdaq Composite fell about 3%. CBS cites sticky inflation after Wednesday's Fed hike, doubts that AI data-center spending will pay off, scrutiny of Nvidia (down nearly 6%), and Nscale pausing a $45 billion West Virginia data center for Anthropic on reported financing trouble. The S&P 500 ended nearly 10% below its Oct 6 record, per a Dec 11 market report.",
+      "m": "Indexes were on pace for large weekly losses; Oracle (Mon) and Micron (Thu) earnings are the next AI-trade tests.",
+      "a": "Interview point: walk through how a Fed hike plus an AI-capex scare can hit growth stocks at once (higher discount rates, lower expected cash flows).",
+      "s": [
+        [
+          "CBS News, Dec 11",
+          "https://cbsnews.com/news/stocks-dow-november-inflation-cpi-fed-rate-hikes"
+        ],
+        [
+          "Investors seek balm in tech earnings (Dec 11)",
+          "https://wabx.net/2026/12/11/investors-seek-balm-in-tech-earnings-after-rocky-week/"
+        ]
+      ]
+    },
+    {
+      "k": "Economy",
+      "d": "Dec 10",
+      "h": "November CPI 3.7% YoY; prices fell 0.1% on the month as gasoline dropped 8.6%",
+      "w": "Headline CPI rose 3.7% from a year earlier, unchanged from September, the last month with a published annual figure (no October report because of the shutdown). Prices fell 0.1% on the month after a 0.4% rise in October, with gasoline down 8.6%. Airfare is up nearly 30% year over year. Core figures were not in the pages read.",
+      "m": "Inflation is still far above the Fed's 2% target one day after the hike.",
+      "a": "Interview point: explain why headline CPI can fall month over month while year-over-year inflation stays high (base effects, energy).",
+      "s": [
+        [
+          "ABC News, Dec 10",
+          "https://abcnews.com/Business/inflation-report-land-day-after-fed-hikes-rates/story?id=138783443"
+        ],
+        [
+          "CBS News, Dec 11",
+          "https://cbsnews.com/news/stocks-dow-november-inflation-cpi-fed-rate-hikes"
+        ]
+      ]
+    },
+    {
+      "k": "Fed",
+      "d": "Dec 9",
+      "h": "Fed hikes 25 bp to 4.00%-4.25% and projects at least two more hikes in 2027",
+      "w": "The FOMC raised the federal funds target range by a quarter point to 4.00%-4.25% in a 12-0 vote. The median projection puts the rate at 4.6% at the end of 2027, up from 4.1% in September; 17 of 18 officials expect at least two hikes and eight expect three. Chair Kevin Warsh said the Fed is on its front foot on inflation. The 10-year Treasury yield fell to about 4.96% during the session.",
+      "m": "Thursday's November CPI (8:30 a.m. ET) is the next test of whether the projected hiking path holds.",
+      "a": "Interview point: explain why a rate hike can coincide with a falling long-term yield (markets may read the Fed as credible on inflation).",
+      "s": [
+        [
+          "Investing.com, Dec 9 close",
+          "https://www.investing.com/news/stock-market-news/us-stock-futures-dip-with-fed-rate-hike-nvidia-filing-in-focus-5075119"
+        ],
+        [
+          "Yahoo Finance, Dec 9",
+          "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-fed-hikes-interest-rates-210421172.html"
+        ]
+      ]
+    }
   ],
-  [
-   "VIX",
-   "35.89",
-   26.2
+  "NEWS_QUIZ": [
+    [
+      "The VIX fell 14.67% to 17.39 on Dec 18 while the S&P 500 rose 1.46%. What does a falling VIX signal?",
+      [
+        "Lower expected near-term market volatility",
+        "Higher bond yields",
+        "A Fed rate cut",
+        "Rising oil prices"
+      ],
+      0,
+      "The VIX measures expected 30-day S&P 500 volatility; it usually falls when stocks rally."
+    ],
+    [
+      "The Bank of Japan raised its rate to 1.5% on Dec 18. How do higher rates affect an LBO?",
+      [
+        "They raise debt costs and cut returns",
+        "They lower purchase prices automatically",
+        "They remove the need for debt",
+        "They cut the equity check to zero"
+      ],
+      0,
+      "LBOs rely on borrowed money, so higher interest costs reduce cash flow and returns."
+    ],
+    [
+      "Advent, GIM and WCAS agreed to buy Trimble's Transportation & Logistics unit for $2.2B. What is this kind of deal called?",
+      [
+        "A carve-out",
+        "A stock split",
+        "An IPO",
+        "A spin-off of shares to holders"
+      ],
+      0,
+      "A carve-out is the sale of a division from a parent company to a buyer."
+    ]
   ],
-  [
-   "10Y YIELD",
-   "4.91%",
-   null
+  "DEALS_DATE": "Dec 18, 2026",
+  "DEALS": [
+    {
+      "id": "d75",
+      "buyer": "Nexans",
+      "target": "Viakable (from Xignux, Mexico)",
+      "value": "$4.4B",
+      "usd": 4.4,
+      "date": "Week of Dec 7, 2026",
+      "terms": [
+        "$4.4 billion (about EUR 4.1 billion)",
+        "About 65% of Viakable's sales are in the US",
+        "Funding: roughly EUR 2.1B rights issue and about EUR 2.0B new bonds"
+      ],
+      "what": "Nexans agreed to buy Viakable from the Xignux group for $4.4 billion.",
+      "why": "About 65% of Viakable's sales are in the US, raising North America to about 43% of the combined group's sales.",
+      "say": "\"Nexans is buying Viakable for $4.4B to push North America to about 43% of sales, funded by a rights issue and bonds.\"",
+      "src": [
+        [
+          "Top M&A deals this week, Dec 7-13, 2026 (Intellizence)",
+          "https://www.intellizence.com/insights/merger-and-acquisition/top-m-and-a-deals-this-week-dec-07-13-2026-samsung-verizon-tpg-and-cpp-nexans-and-clearlake/"
+        ]
+      ],
+      "q": [
+        [
+          "Which funding mix did Nexans plan for this deal?",
+          [
+            "A rights issue plus new bonds",
+            "All cash on hand",
+            "Seller financing only",
+            "Preferred stock only"
+          ],
+          0,
+          "The page lists roughly EUR 2.1B of rights issue and about EUR 2.0B of new bonds."
+        ]
+      ]
+    },
+    {
+      "id": "d74",
+      "buyer": "TPG and CPP Investments",
+      "target": "ParetoHealth (majority stake)",
+      "value": "$6.5B",
+      "usd": 6.5,
+      "date": "Week of Dec 7, 2026",
+      "terms": [
+        "About $6.5 billion (reported)",
+        "Majority stake",
+        "Buyers are PE and a pension investor"
+      ],
+      "what": "TPG and CPP Investments agreed to buy a majority stake in ParetoHealth for about $6.5 billion (reported).",
+      "why": "ParetoHealth helps employers with 50 to 1,000 staff self-fund health plans through a group captive; the new owners will provide capital to grow it.",
+      "say": "\"TPG and CPP are paying about $6.5B for a majority of ParetoHealth, a group-captive health plan business.\"",
+      "src": [
+        [
+          "Top M&A deals this week, Dec 7-13, 2026 (Intellizence)",
+          "https://www.intellizence.com/insights/merger-and-acquisition/top-m-and-a-deals-this-week-dec-07-13-2026-samsung-verizon-tpg-and-cpp-nexans-and-clearlake/"
+        ]
+      ],
+      "q": [
+        [
+          "What does ParetoHealth help employers do?",
+          [
+            "Self-fund health plans through a group captive",
+            "Underwrite auto insurance",
+            "Run payroll",
+            "Lease offices"
+          ],
+          0,
+          "It serves employers with 50 to 1,000 staff."
+        ]
+      ]
+    },
+    {
+      "id": "d73",
+      "buyer": "AstraZeneca",
+      "target": "Rhythm Pharmaceuticals",
+      "value": "$10.1B",
+      "usd": 10.1,
+      "date": "Dec 15, 2026",
+      "terms": [
+        "$10.1 billion deal value",
+        "Status: agreed"
+      ],
+      "what": "AstraZeneca agreed to acquire Rhythm Pharmaceuticals for $10.1 billion.",
+      "why": "Sources read this run give only the headline terms; no strategic rationale was stated.",
+      "say": "\"AstraZeneca is buying Rhythm for $10.1B, a strategic pharma deal.\"",
+      "src": [
+        [
+          "Top M&A in the Americas, December 2026 (Acquisitions News)",
+          "https://www.acquisitionsnews.com/top-mergers-and-acquisitions/americas-december-2026"
+        ]
+      ],
+      "q": [
+        [
+          "A $10B+ deal like this sits in which size tier of this feed?",
+          [
+            "High (over $10B)",
+            "Low (under $2B)",
+            "Mid ($2-10B)",
+            "None"
+          ],
+          0,
+          "Deals at or above $10B are the high tier."
+        ]
+      ]
+    },
+    {
+      "id": "d72",
+      "buyer": "Advent, GIM and WCAS",
+      "target": "Trimble Transportation & Logistics",
+      "value": "$2.2B",
+      "usd": 2.2,
+      "date": "Dec 15, 2026",
+      "terms": [
+        "$2.2 billion deal value",
+        "Status: agreed",
+        "Buyers are PE firms; the target is a division of Trimble"
+      ],
+      "what": "Advent, GIM and WCAS agreed to buy the Transportation & Logistics business of Trimble for $2.2 billion.",
+      "why": "Sources read this run give only the headline terms; no strategic rationale was stated.",
+      "say": "\"A PE consortium is carving the Transportation & Logistics unit out of Trimble for $2.2B.\"",
+      "src": [
+        [
+          "Top M&A in the Americas, December 2026 (Acquisitions News)",
+          "https://www.acquisitionsnews.com/top-mergers-and-acquisitions/americas-december-2026"
+        ]
+      ],
+      "q": [
+        [
+          "Why do PE firms buy carve-outs?",
+          [
+            "Parents sell non-core divisions, often at attractive prices",
+            "They avoid all debt",
+            "They must be public",
+            "They pay no fees"
+          ],
+          0,
+          "Carve-outs let sponsors buy a focused business a parent no longer wants."
+        ]
+      ]
+    },
+    {
+      "id": "d71",
+      "buyer": "Haveli Investments",
+      "target": "Tecsys",
+      "value": "$620M (C$897M)",
+      "usd": 0.62,
+      "date": "Dec 15, 2026",
+      "terms": [
+        "About $620 million (C$897 million)",
+        "Take-private agreed"
+      ],
+      "what": "Haveli Investments agreed to take Tecsys private for about $620 million.",
+      "why": "Sources read this run give only the headline terms; no strategic rationale was stated.",
+      "say": "\"Haveli is taking Tecsys private at roughly C$897M.\"",
+      "src": [
+        [
+          "Top M&A in the Americas, December 2026 (Acquisitions News)",
+          "https://www.acquisitionsnews.com/top-mergers-and-acquisitions/americas-december-2026"
+        ]
+      ],
+      "q": [
+        [
+          "What does a take-private do to a company's listing?",
+          [
+            "Removes it from the exchange",
+            "Adds it to an index",
+            "Doubles its float",
+            "Splits the stock"
+          ],
+          0,
+          "After a take-private the shares no longer trade publicly."
+        ]
+      ]
+    },
+    {
+      "id": "d70",
+      "buyer": "Samsung",
+      "target": "Modexus Solutions (formerly Modine)",
+      "value": "$14.5B",
+      "usd": 14.5,
+      "date": "Dec 8, 2026",
+      "terms": [
+        "$267.35 per share in cash",
+        "30.69% premium to last close",
+        "About 21.83x EBITDA",
+        "J.P. Morgan advises Samsung; Barclays advises Modexus",
+        "Expected close mid-2027"
+      ],
+      "what": "Samsung agreed to acquire Modexus Solutions for $267.35 per share in cash, valuing the company at about $14.5 billion.",
+      "why": "Modexus makes thermal management systems for commercial HVAC and data center cooling, the fast-growing segment Samsung cites.",
+      "say": "\"Samsung is paying a 30.7% premium and about 21.8 times EBITDA, funded from existing cash.\"",
+      "src": [
+        [
+          "InsideArbitrage (Dec 9)",
+          "https://www.insidearbitrage.com/2026/12/samsung-to-acquire-modexus-for-14-50-billion/"
+        ]
+      ],
+      "q": [
+        [
+          "Samsung is paying a 30.69% premium. What is a premium?",
+          [
+            "The extra over the pre-deal share price",
+            "A breakup fee",
+            "A dividend",
+            "Debt assumed"
+          ],
+          0,
+          "A takeover premium is the percentage paid above the target's last close."
+        ]
+      ]
+    },
+    {
+      "id": "d69",
+      "buyer": "Verizon",
+      "target": "Fidium (from Searchlight Capital and BCI)",
+      "value": "$6.5B (+$1.5B spectrum)",
+      "usd": 6.5,
+      "date": "Dec 7, 2026",
+      "terms": [
+        "About $6.5 billion for Fidium",
+        "About 9.5x estimated 2027 EBITDA after synergies and tax effects",
+        "$1.5 billion cash to Array Digital Infrastructure for spectrum",
+        "Needs FCC and antitrust approval",
+        "Fidium close expected early 2028"
+      ],
+      "what": "Verizon agreed to buy fiber provider Fidium for about $6.5 billion and Array's C-band spectrum for $1.5 billion.",
+      "why": "Fidium adds about 2 million fiber passings in 13 states, taking Verizon's fiber network to 39 states.",
+      "say": "\"Searchlight and BCI took this private in 2023 as Consolidated Communications and are exiting to a strategic at about 9.5x post-synergy EBITDA.\"",
+      "src": [
+        [
+          "StockAnalysis (Dec 7)",
+          "https://stockanalysis.com/news/verizon-buys-fidium-array-spectrum-8b/"
+        ]
+      ],
+      "q": [
+        [
+          "Verizon quoted a multiple of EBITDA after synergies. Why does that matter?",
+          [
+            "It shows the price on pro forma earnings",
+            "It is the debt level",
+            "It is a tax rate",
+            "It is a dividend"
+          ],
+          0,
+          "Buyers cite post-synergy multiples to show a lower effective price."
+        ]
+      ]
+    },
+    {
+      "id": "d68",
+      "buyer": "Hershey",
+      "target": "BUILT Brands",
+      "value": "$2.8B + up to $400M",
+      "usd": 2.8,
+      "date": "Dec 3, 2026",
+      "terms": [
+        "$2.8 billion cash",
+        "Up to $400 million contingent",
+        "About 5.6x projected sales",
+        "Houlihan Lokey advised BUILT",
+        "Expected close Q1 2027"
+      ],
+      "what": "Hershey agreed to buy protein-bar maker BUILT Brands for $2.8 billion in cash plus up to $400 million in contingent payments.",
+      "why": "BUILT is the No. 2 U.S. protein bar brand by measured retail sales and expects about $500 million of 2026 net sales, up roughly 17%.",
+      "say": "\"Hershey is paying about 5.6 times projected sales, and the net price is about $2.3 billion after expected tax benefits.\"",
+      "src": [
+        [
+          "Utah Business (Dec 3)",
+          "https://www.utahbusiness.com/industry/2026/12/03/hershey-to-buy-utahs-built-brands-in-28-billion-deal/"
+        ]
+      ],
+      "q": [
+        [
+          "Part of Hershey's price is contingent. What does that mean?",
+          [
+            "It is paid only if agreed targets are met",
+            "It is a breakup fee",
+            "It is a dividend",
+            "It is already paid"
+          ],
+          0,
+          "Contingent payments are extra price tied to future performance."
+        ]
+      ]
+    },
+    {
+      "id": "d65",
+      "buyer": "Balchem",
+      "target": "Everwell Health (RoundTable-backed)",
+      "value": "$810M",
+      "usd": 0.81,
+      "date": "Dec 1, 2026",
+      "terms": [
+        "$725 million cash at closing",
+        "Up to $85 million contingent on 2027 performance",
+        "RoundTable built Everwell from its 2021 purchase of Nutrition21",
+        "Expected to close by the end of 2026"
+      ],
+      "what": "RoundTable Healthcare Partners agreed to sell portfolio company Everwell Health to Balchem for $810 million.",
+      "why": "Everwell sells ten branded, patent-protected functional ingredients backed by more than 150 scientific publications, which fits Balchem's health and nutrition ingredient business.",
+      "say": "\"RoundTable bought Nutrition21 in 2021, added bolt-ons and is exiting to a strategic buyer, with $85 million of the price depending on 2027 results.\"",
+      "src": [
+        [
+          "RoundTable press release via PR Newswire (Dec 1)",
+          "https://www.prnewswire.com/news-releases/roundtable-healthcare-partners-agrees-to-sell-everwell-health-to-balchem-corporation-for-810-million-302954031.html"
+        ]
+      ],
+      "q": [
+        [
+          "Part of Balchem's price depends on Everwell's 2027 results. What is that called?",
+          [
+            "An earnout (contingent consideration)",
+            "A breakup fee",
+            "A dividend recap",
+            "A ticking fee"
+          ],
+          0,
+          "An earnout pays more only if the target hits agreed targets."
+        ]
+      ]
+    },
+    {
+      "id": "d64",
+      "buyer": "KKR",
+      "target": "Ichibanya",
+      "value": "~$1.06B (about 169B yen)",
+      "usd": 1.06,
+      "date": "Dec 1, 2026",
+      "terms": [
+        "Tender offer at 1,250 yen per share, a 3.6% premium to Monday's 1,206 yen close",
+        "After the tender, Ichibanya buys out House Foods at 873 yen per share",
+        "Total about 169 billion yen per Bloomberg calculations",
+        "Tender expected to start around late January"
+      ],
+      "what": "KKR plans a tender offer to take Japanese curry restaurant operator Ichibanya, owner of CoCo Ichibanya, private.",
+      "why": "Bloomberg said overseas private equity firms have been buying Japanese fast-food chains as governance reforms push listed companies to go private.",
+      "say": "\"The premium is only 3.6% because the stock already jumped two weeks ago on the report that KKR was preferred bidder, and the board endorsed the offer.\"",
+      "src": [
+        [
+          "Bloomberg via Japan Times (Dec 1)",
+          "https://www.japantimes.co.jp/business/2026/12/01/companies/kkr-japan-curry-chain-ichibanya/"
+        ]
+      ],
+      "q": [
+        [
+          "KKR's offer is a 3.6% premium. Why so thin?",
+          [
+            "The shares had already run up on bidder reports",
+            "KKR is paying with debt only",
+            "House Foods blocked a higher price",
+            "Japan caps premiums"
+          ],
+          0,
+          "The share price already reflected the expected bid."
+        ]
+      ]
+    },
+    {
+      "id": "d63",
+      "buyer": "Targa Resources",
+      "target": "Kinetik Holdings (Blackstone-backed)",
+      "value": "$13.3B (incl. $4.1B net debt)",
+      "usd": 13.3,
+      "date": "Nov 30, 2026",
+      "terms": [
+        "Cash-and-stock deal valued at about $13.3 billion",
+        "$56.00 per share or unit: $26.25 cash plus 0.1042 Targa shares",
+        "About 2.4% above Kinetik's Nov. 25 close, about 6.3% below Friday's close (Reuters)",
+        "Holders of more than 50% of voting power signed support agreements",
+        "Closing expected in Q1 2027"
+      ],
+      "what": "Targa Resources agreed on Monday, Nov. 30 to acquire Kinetik Holdings in a cash-and-stock transaction valued at about $13.3 billion, including roughly $4.1 billion of net debt.",
+      "why": "Kinetik brings about 4,000 miles of gas gathering pipeline and about 2.8 Bcf/d of Permian Delaware processing capacity, which Targa says extends its system and adds fee-based cash flows.",
+      "say": "\"Targa priced the offer off its Nov. 25 close, before the takeover leak, so it is a small premium to the unaffected price but below where Kinetik traded on Friday.\"",
+      "src": [
+        [
+          "Targa press release (Nov 30)",
+          "https://targaresources.gcs-web.com/news-releases/news-release-details/targa-resources-corp-acquire-kinetik-holdings-inc-immediately"
+        ],
+        [
+          "Reuters via CNBC (Nov 30)",
+          "https://www.cnbc.com/amp/2026/11/30/targa-to-buy-kinetik.html"
+        ]
+      ],
+      "q": [
+        [
+          "Kinetik's offer is 2.4% above its Nov. 25 close but 6.3% below Friday's close. Why?",
+          [
+            "Kinetik's stock rose on takeover speculation after the leak",
+            "Kinetik paid a special dividend",
+            "The deal is all cash",
+            "Targa's stock fell 6%"
+          ],
+          0,
+          "The offer is measured against the unaffected price, and the leak lifted the stock above it."
+        ]
+      ]
+    },
+    {
+      "id": "d59",
+      "buyer": "Dan Daviau (CEO)",
+      "target": "Canaccord Genuity Group",
+      "value": "~$1.6B (cash)",
+      "usd": 1.6,
+      "date": "Nov 26, 2026",
+      "terms": [
+        "All-cash take-private reported at about $1.6 billion",
+        "About $15.27 per common share, a 26.7% premium to the Feb 13, 2026 close",
+        "Conditional on the UK wealth sale for GBP 1.17 billion to Centerbridge and Mubadala",
+        "45-day go-shop ending Dec 30, 2026",
+        "$41.6 million termination fee in specified cases",
+        "Closing expected in the first half of 2027"
+      ],
+      "what": "Canaccord Genuity agreed to be taken private by its chairperson and CEO, Dan Daviau, in an all-cash deal, alongside the sale of its UK wealth management business.",
+      "why": "The plan revives a 2023 management-led privatization that fell apart. Shareholders need two-thirds approval plus a majority of the minority, with a special meeting expected in Q1 2027.",
+      "say": "\"It's a management buyout with a go-shop, so the board is explicitly testing the market for a higher bid until Dec. 30.\"",
+      "src": [
+        [
+          "Lexpert (Nov 26)",
+          "https://www.lexpert.ca/big-deals/canaccord-genuity-to-go-private-in-16b-deal/394823"
+        ]
+      ],
+      "q": [
+        [
+          "What does a go-shop period allow?",
+          [
+            "Soliciting competing offers after signing",
+            "Raising the premium automatically",
+            "Delisting immediately",
+            "Skipping shareholder votes"
+          ],
+          0,
+          "A go-shop lets the target look for superior proposals for a fixed time."
+        ]
+      ]
+    },
+    {
+      "id": "d58",
+      "buyer": "Puig",
+      "target": "Artessence (Parfums de Marly owner, from Advent)",
+      "value": "~EUR 1.2B for 75%",
+      "usd": 1.31,
+      "date": "Nov 27, 2026",
+      "terms": [
+        "75% stake for about EUR 1.2 billion ($1.31 billion)",
+        "Values the whole target at $1.9 billion",
+        "Advent bought Parfums de Marly in 2023",
+        "Founder's holding keeps 25%"
+      ],
+      "what": "Spanish beauty company Puig agreed to buy a controlling 75% stake in Artessence, the owner of Parfums de Marly and Initio Parfums Prives, from private equity group Advent.",
+      "why": "Parfums de Marly sells fragrances inspired by 18th-century French perfumery, with bottles generally priced around EUR 250 or more, giving Puig a premium niche brand.",
+      "say": "\"Advent is selling a controlling stake to a strategic buyer and the founder stays in with 25%, so the founder rolls equity alongside Puig.\"",
+      "src": [
+        [
+          "Reuters via AOL (Nov 27)",
+          "https://www.aol.com/articles/puig-agrees-buy-75-stake-192221000.html"
+        ]
+      ],
+      "q": [
+        [
+          "Puig buys 75% and the founder keeps 25%. What is this structure?",
+          [
+            "A control deal with a rollover minority",
+            "A full takeover",
+            "A spin-off",
+            "A merger of equals"
+          ],
+          0,
+          "The buyer takes control while the founder keeps part of the equity."
+        ]
+      ]
+    },
+    {
+      "id": "d56",
+      "buyer": "Todd Boehly consortium (with US DFC)",
+      "target": "Lukoil international assets",
+      "value": "$10B (share swap)",
+      "usd": 10,
+      "date": "Nov 25, 2026",
+      "terms": [
+        "Lukoil securities worth $10 billion swapped for the assets",
+        "Two people familiar valued the portfolio at around $16 billion",
+        "Swapped shares go into a UAE escrow account",
+        "DFC stake shares future profits after investors recover capital plus an agreed return",
+        "Needs OFAC approval",
+        "Closing could take up to a year"
+      ],
+      "what": "Todd Boehly, CEO and owner of Eldridge, signed and announced on Wednesday, Nov 25 a US-backed deal to buy Lukoil's international assets through a swap of Lukoil securities, with a consortium that includes the US International Development Finance Corp.",
+      "why": "The assets cover operations in 11 countries producing around 350,000 barrels of oil per day, including oilfields in Azerbaijan and Kazakhstan and refineries in the Netherlands, Bulgaria and Romania. Boehly and a DFC official said the deal moves strategic energy assets to US or allied hands.",
+      "say": "\"It's a share swap into escrow rather than cash, so Lukoil gets no windfall under sanctions, and the deal still needs OFAC approval, which is why closing could take up to a year.\"",
+      "src": [
+        [
+          "Reuters via Global Banking & Finance (Nov 25)",
+          "https://www.globalbankingandfinance.com/exclusive-boehly-signs-us-backed-share-swap-deal-buy-lukoil/"
+        ]
+      ],
+      "q": [
+        [
+          "Why does the Lukoil deal need OFAC approval?",
+          [
+            "Lukoil is under US sanctions, so the deal needs Treasury review",
+            "It is a stock-exchange rule",
+            "It is an antitrust filing for Boehly",
+            "It sets the share price"
+          ],
+          0,
+          "OFAC administers US sanctions, and Lukoil was sanctioned in October 2025, so the transaction needs Treasury sign-off."
+        ]
+      ]
+    },
+    {
+      "id": "d55",
+      "buyer": "Sanofi",
+      "target": "Insmed",
+      "value": "$41.0B (cash)",
+      "usd": 41,
+      "date": "Nov 24, 2026",
+      "terms": [
+        "$175 per Insmed share, all cash",
+        "About a 17.5% premium to Insmed's last close",
+        "Funded with debt and cash on hand",
+        "Expected to close in the first half of 2027",
+        "Needs Insmed shareholder and regulatory approvals",
+        "Accretive to Sanofi EPS by the end of 2028"
+      ],
+      "what": "Sanofi agreed on Tuesday, Nov 24 to buy Insmed for $175 per share in cash, a total equity value of about $41.0 billion. PharmTech called it the largest pharma acquisition on a Reuters list since Pfizer's $43 billion purchase of Seagen in 2023.",
+      "why": "Insmed brings Brinsupri (brensocatib), the first approved treatment for non-cystic fibrosis bronchiectasis, with $1.09 billion in revenue since its August 2025 US launch through Sept. 30, 2026, plus Arikayce and a phase 3 inhaled pulmonary hypertension drug. It adds respiratory products to Sanofi's lineup.",
+      "say": "\"It's an all-cash deal at a 17.5% premium, so Insmed holders get a fixed $175 and Sanofi takes on debt to fund it, which it expects to be accretive to EPS by the end of 2028.\"",
+      "src": [
+        [
+          "Reuters via Yahoo Finance (Nov 24)",
+          "https://finance.yahoo.com/healthcare/articles/sanofi-strikes-41-billion-deal-064356197.html"
+        ],
+        [
+          "PharmTech (Nov 24)",
+          "https://www.pharmtech.com/view/inhaled-respiratory-drugs-drive-sanofis-41b-insmed-acquisition"
+        ]
+      ],
+      "q": [
+        [
+          "Sanofi pays $175 per Insmed share in cash. What happens to the value Insmed holders receive if Sanofi's stock falls before closing?",
+          [
+            "Nothing, the cash price is fixed",
+            "It falls with Sanofi stock",
+            "It rises",
+            "It converts to shares"
+          ],
+          0,
+          "In an all-cash deal the target's holders receive a set price per share, so the buyer's stock price does not change their payout."
+        ]
+      ]
+    }
   ],
-  [
-   "WTI",
-   "$83.62",
-   1.43
-  ],
-  [
-   "GOLD",
-   "$3,539",
-   -3.98
-  ],
-  [
-   "SILVER",
-   "$41.08",
-   -7.39
-  ],
-  [
-   "BITCOIN",
-   "$56,433",
-   -4.03
-  ],
-  [
-   "AAPL",
-   "$342.56",
-   -1.9
-  ],
-  [
-   "MSFT",
-   "$484.52",
-   -2.77
-  ],
-  [
-   "NVDA",
-   "$125.53",
-   -14.01
-  ],
-  [
-   "AMZN",
-   "$246.82",
-   -4.1
-  ],
-  [
-   "GOOGL",
-   "$265.29",
-   -2.7
-  ],
-  [
-   "META",
-   "$560.84",
-   -5.93
-  ],
-  [
-   "TSLA",
-   "$345.82",
-   -7.64
-  ],
-  [
-   "JPM",
-   "$310.53",
-   -3.03
-  ],
-  [
-   "GS",
-   "$790.69",
-   -6.71
-  ],
-  [
-   "MS",
-   "$165.67",
-   -5.32
-  ],
-  [
-   "ANT",
-   "$88.91",
-   -8.5
+  "APP_OPEN_DATE": "Nov 28, 2026",
+  "APP_OPEN": [
+    [
+      "Evercore",
+      "2028 Summer Analyst",
+      "IB",
+      "open",
+      "2026-09-09",
+      "Opened Sep 9",
+      "2026-11-15",
+      "Not reviewed on a rolling basis"
+    ],
+    [
+      "Leerink Partners",
+      "2028 Summer Analyst",
+      "IB",
+      "open",
+      "2026-09-18",
+      "Opened Sep 18",
+      "",
+      ""
+    ],
+    [
+      "Moelis",
+      "2028 Summer Analyst (Houston)",
+      "IB",
+      "open",
+      "2026-10-05",
+      "Opened Oct 5",
+      "2026-12-14",
+      "Houston only; other U.S. offices not yet posted (checked Nov 21)",
+      "confirmed"
+    ],
+    [
+      "Baird",
+      "2028 Summer Analyst (Chicago, Milwaukee)",
+      "IB",
+      "open",
+      "2026-09-30",
+      "Opened Sep 30",
+      "2026-10-17",
+      ""
+    ],
+    [
+      "Perella Weinberg",
+      "2028 Summer Analyst (TPH Houston Energy)",
+      "IB",
+      "open",
+      "2026-10-01",
+      "Open now",
+      "2026-11-10",
+      ""
+    ],
+    [
+      "RBC Capital Markets",
+      "2028 Global IB Summer Analyst (Houston, Energy)",
+      "IB",
+      "open",
+      "2026-11-01",
+      "Posted Nov 1",
+      "2026-12-31",
+      "RBC Workday posting; accepts until 11:59pm the day before the deadline",
+      "confirmed"
+    ],
+    [
+      "Stifel",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-11-01",
+      "Oct–Nov 2026",
+      "",
+      ""
+    ],
+    [
+      "Houlihan Lokey",
+      "2028 Summer Financial Analyst (New York, M&A)",
+      "IB",
+      "open",
+      "2026-11-02",
+      "Opened Nov 2",
+      "2026-12-19",
+      "Listing ref R3721; per L3VLUP tracker synced Nov 22. Confirm on the firm site",
+      "reported"
+    ],
+    [
+      "BMO Capital Markets",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "",
+      "Not confirmed",
+      "",
+      "2028 Chicago posting not confirmed (checked Nov 21)",
+      "unconfirmed"
+    ],
+    [
+      "Lincoln International",
+      "2028 Summer Analyst",
+      "IB",
+      "open",
+      "2026-11-05",
+      "Opened Nov",
+      "",
+      "Per Adventis tracker; check the firm's site for each office"
+    ],
+    [
+      "William Blair",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-11-15",
+      "Nov 2026",
+      "",
+      ""
+    ],
+    [
+      "Perella Weinberg",
+      "2028 Advisory Summer Analyst (U.S.)",
+      "IB",
+      "open",
+      "2026-10-09",
+      "Opened Oct 9",
+      "2027-01-05",
+      "NY, Chicago, Palm Beach, LA, SF; rolling review (checked Nov 21)",
+      "confirmed"
+    ],
+    [
+      "Perella Weinberg",
+      "2028 Restructuring Summer Analyst (New York)",
+      "IB",
+      "open",
+      "2026-10-18",
+      "Open now",
+      "2026-12-01",
+      "Rolling review; seats can fill early (checked Nov 21)",
+      "confirmed"
+    ],
+    [
+      "Ardea Partners",
+      "2028 Summer Analyst (New York)",
+      "IB",
+      "open",
+      "2026-10-02",
+      "Opened Oct 2",
+      "2026-12-01",
+      "5pm ET; needs a 1-minute video. Per Extern; confirm on Ardea's site",
+      "reported"
+    ],
+    [
+      "Barclays",
+      "2028 Banking Analyst Summer Internship (Coverage/M&A, New York)",
+      "IB",
+      "open",
+      "2026-11-23",
+      "Opened Nov 23",
+      "",
+      "Per Superday Room check Nov 26; confirm on the firm's site"
+    ],
+    [
+      "Deutsche Bank",
+      "2028 Investment Bank Internship",
+      "IB",
+      "exp",
+      "2026-11-25",
+      "Late Nov 2026",
+      "",
+      ""
+    ],
+    [
+      "JPMorgan",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-12-15",
+      "Dec 2026",
+      "",
+      "Some trackers expect later"
+    ],
+    [
+      "Citi",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-12-15",
+      "Dec 2026",
+      "",
+      ""
+    ],
+    [
+      "Lazard",
+      "2028 Summer Analyst",
+      "IB",
+      "open",
+      "2026-10-23",
+      "Opened Oct 23",
+      "2027-01-15",
+      "NY generalist / CFA / SF healthcare postings; rolling, may close early. Per Superday AI; confirm on the posting",
+      "reported"
+    ],
+    [
+      "Rothschild & Co",
+      "2028 Global Advisory Summer Analyst",
+      "IB",
+      "open",
+      "2026-10-01",
+      "Opened Oct 1",
+      "",
+      "Per Adventis tracker; check the firm's site for each office"
+    ],
+    [
+      "Jefferies",
+      "2028 Summer Analyst",
+      "IB",
+      "open",
+      "2026-11-05",
+      "Opened Nov (8 cities)",
+      "",
+      "Per Adventis tracker; check the firm's site for each office"
+    ],
+    [
+      "Qatalyst Partners",
+      "2028 Summer Analyst (San Francisco)",
+      "IB",
+      "open",
+      "2026-11-02",
+      "Opened Nov 2",
+      "2026-11-27",
+      "Per Middlebury career-center listing; applications via Google Form. Confirm with the firm",
+      "reported"
+    ],
+    [
+      "FT Partners",
+      "2028 Summer Analyst",
+      "IB",
+      "open",
+      "2026-11-13",
+      "Opened Nov 13",
+      "",
+      "New York and San Francisco"
+    ],
+    [
+      "Raymond James",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-12-15",
+      "Dec 2026",
+      "",
+      ""
+    ],
+    [
+      "Solomon Partners",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-12-15",
+      "Dec 2026",
+      "",
+      ""
+    ],
+    [
+      "BNP Paribas",
+      "2028 Summer Analyst",
+      "IB",
+      "open",
+      "2026-11-03",
+      "Opened Nov 3",
+      "",
+      "New York, incl. Global Banking – Corporate Finance"
+    ],
+    [
+      "Moelis",
+      "2028 Summer Analyst (other U.S. offices)",
+      "IB",
+      "exp",
+      "2026-12-25",
+      "Late Dec 2026",
+      "",
+      ""
+    ],
+    [
+      "Goldman Sachs",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-01-10",
+      "Jan 2027",
+      "",
+      ""
+    ],
+    [
+      "Morgan Stanley",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-01-10",
+      "Jan 2027",
+      "",
+      ""
+    ],
+    [
+      "Bank of America",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-01-15",
+      "Jan 2027",
+      "",
+      ""
+    ],
+    [
+      "UBS",
+      "2028 Summer Internship",
+      "IB",
+      "exp",
+      "2027-01-15",
+      "Jan 2027",
+      "",
+      ""
+    ],
+    [
+      "Wells Fargo",
+      "2028 Summer Internship",
+      "IB",
+      "exp",
+      "2027-01-15",
+      "Jan 2027",
+      "",
+      ""
+    ],
+    [
+      "PJT Partners",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-01-15",
+      "Jan 2027",
+      "",
+      ""
+    ],
+    [
+      "Centerview Partners",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-01-15",
+      "Jan 2027",
+      "",
+      "Some trackers say as late as March"
+    ],
+    [
+      "Guggenheim",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-01-15",
+      "Jan 2027",
+      "",
+      ""
+    ],
+    [
+      "Piper Sandler",
+      "2028 Summer Analyst",
+      "IB",
+      "open",
+      "2026-10-15",
+      "Opened Oct",
+      "2026-11-06",
+      "Houston Energy, Power & Infrastructure posting"
+    ],
+    [
+      "Greenhill",
+      "2028 Summer Analyst",
+      "IB",
+      "open",
+      "2026-10-29",
+      "Opened Oct 29",
+      "",
+      "Mizuho | Greenhill, New York and San Francisco"
+    ],
+    [
+      "Nomura",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-01-15",
+      "Jan 2027",
+      "",
+      ""
+    ],
+    [
+      "Mizuho",
+      "2028 Summer Internship",
+      "IB",
+      "open",
+      "2026-10-26",
+      "Opened Oct 26",
+      "",
+      "Houston Oct 26, SF Oct 27, NY M&A Nov 4"
+    ],
+    [
+      "Truist",
+      "2028 Summer Analyst",
+      "IB",
+      "open",
+      "2026-10-29",
+      "Opened Oct",
+      "2026-11-18",
+      "Houston Energy posting"
+    ],
+    [
+      "Harris Williams",
+      "2028 M&A Summer Analyst",
+      "IB",
+      "exp",
+      "2027-01-25",
+      "Late Jan 2027",
+      "",
+      ""
+    ],
+    [
+      "Insight Partners",
+      "2028 Summer Investment Analyst",
+      "Buy side",
+      "open",
+      "2026-11-04",
+      "Opened by Nov 4",
+      "",
+      "Close date listed as May 2027 (sources differ)"
+    ],
+    [
+      "Point72",
+      "2028 Academy Investment Analyst Summer Internship",
+      "Buy side",
+      "open",
+      "2026-10-19",
+      "Opened Oct 19",
+      "",
+      ""
+    ],
+    [
+      "Charlesbank Capital Partners",
+      "2028 Summer Analyst (PE & Credit)",
+      "Buy side",
+      "open",
+      "2026-10-14",
+      "Opened Oct 14",
+      "",
+      "Boston and New York"
+    ],
+    [
+      "Citadel",
+      "2028 Summer Internship",
+      "Buy side",
+      "open",
+      "2026-10-05",
+      "Opened Oct 5",
+      "",
+      "Per Adventis tracker; check the firm's site for each office"
+    ],
+    [
+      "Roark Capital",
+      "2028 PE Summer Analyst",
+      "Buy side",
+      "exp",
+      "2026-12-15",
+      "Mid-Dec 2026 (est.)",
+      "",
+      ""
+    ],
+    [
+      "Jane Street",
+      "Quant Trader / Researcher Internship",
+      "Buy side",
+      "exp",
+      "2026-12-25",
+      "Late Dec 2026 (est.)",
+      "",
+      ""
+    ],
+    [
+      "Vista Equity Partners",
+      "2028 PE Summer Analyst",
+      "Buy side",
+      "open",
+      "2026-11-14",
+      "Opened Nov (Austin)",
+      "2026-11-17",
+      "Per Adventis tracker; check the firm's site for each office"
+    ],
+    [
+      "Blackstone",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-01-05",
+      "Early Jan 2027 (est.)",
+      "",
+      ""
+    ],
+    [
+      "KKR",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-01-05",
+      "Early Jan 2027 (est.)",
+      "",
+      ""
+    ],
+    [
+      "Bain Capital",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-01-05",
+      "Early Jan 2027 (est.)",
+      "",
+      ""
+    ],
+    [
+      "Ares Management",
+      "2028 Summer Intern",
+      "Buy side",
+      "exp",
+      "2027-01-05",
+      "Early Jan 2027 (est.)",
+      "",
+      ""
+    ],
+    [
+      "General Atlantic",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-01-05",
+      "Early Jan 2027 (est.)",
+      "",
+      ""
+    ],
+    [
+      "D.E. Shaw",
+      "2028 Investment / Research Internships",
+      "Buy side",
+      "exp",
+      "2027-01-05",
+      "Early Jan 2027 (est.)",
+      "",
+      ""
+    ],
+    [
+      "Bridgewater",
+      "2028 Investment Associate Intern",
+      "Buy side",
+      "exp",
+      "2027-01-15",
+      "Mid-Jan 2027 (est.)",
+      "",
+      ""
+    ],
+    [
+      "BlackRock",
+      "2028 Summer Internship",
+      "Buy side",
+      "exp",
+      "2027-01-15",
+      "Mid-Jan 2027 (est.)",
+      "",
+      ""
+    ],
+    [
+      "Millennium",
+      "2028 Investment Internship",
+      "Buy side",
+      "exp",
+      "2027-02-25",
+      "Late Feb 2027 (est.)",
+      "",
+      ""
+    ],
+    [
+      "McKinsey",
+      "Business Analyst Intern",
+      "Consulting",
+      "exp",
+      "2027-03-05",
+      "Early Mar 2027 (est.)",
+      "",
+      ""
+    ],
+    [
+      "Bain",
+      "Associate Consultant Intern",
+      "Consulting",
+      "exp",
+      "2027-03-05",
+      "Early Mar 2027 (est.)",
+      "",
+      ""
+    ],
+    [
+      "BCG",
+      "Associate Intern",
+      "Consulting",
+      "exp",
+      "2027-04-15",
+      "Mid-Apr 2027 (est.)",
+      "",
+      ""
+    ],
+    [
+      "Bank of America",
+      "2028 IB Summer Analyst, Energy (Houston)",
+      "IB",
+      "open",
+      "2026-11-08",
+      "Opened Nov",
+      "",
+      "Other offices expected Dec–Jan"
+    ],
+    [
+      "JPMorgan",
+      "2028 IB Summer Analyst (Houston)",
+      "IB",
+      "open",
+      "2026-11-04",
+      "Opened Nov",
+      "2026-11-08",
+      "Other offices expected Dec–Jan"
+    ],
+    [
+      "Barclays",
+      "2028 IB Summer Analyst (Houston)",
+      "IB",
+      "open",
+      "2026-11-02",
+      "Opened Nov",
+      "2026-11-09",
+      ""
+    ],
+    [
+      "Wells Fargo",
+      "2028 IB Summer Analyst (Houston)",
+      "IB",
+      "open",
+      "2026-10-29",
+      "Opened Oct 29",
+      "",
+      "Official posting R-584479 is live; no deadline published, may close early (wellsfargojobs.com, checked Nov 21)",
+      "confirmed"
+    ],
+    [
+      "PJT Partners",
+      "2028 IB Summer Analyst (Houston)",
+      "IB",
+      "open",
+      "2026-11-08",
+      "Opened Nov",
+      "",
+      ""
+    ],
+    [
+      "Baird",
+      "2028 IB Summer Analyst, Energy (Houston)",
+      "IB",
+      "open",
+      "2026-10-30",
+      "Opened Oct 30",
+      "",
+      ""
+    ],
+    [
+      "Cantor Fitzgerald",
+      "2028 IB Summer Analyst, Energy (Houston)",
+      "IB",
+      "open",
+      "2026-11-04",
+      "Opened by Nov 4",
+      "",
+      ""
+    ],
+    [
+      "Ducera Partners",
+      "2028 IB Summer Analyst (LA, NYC, SF)",
+      "IB",
+      "open",
+      "2026-10-28",
+      "Opened Oct 28",
+      "",
+      ""
+    ],
+    [
+      "BNP Paribas",
+      "2028 Global Markets Summer Analyst, Sales & Trading (NYC)",
+      "Markets",
+      "open",
+      "2026-11-03",
+      "Opened Nov 3",
+      "",
+      ""
+    ],
+    [
+      "RBC Capital Markets",
+      "2028 Global Markets Sales & Trading Summer Analyst (NYC)",
+      "Markets",
+      "open",
+      "2026-11-02",
+      "Opened Nov 2",
+      "2026-12-31",
+      "Posting lists Jan 1; RBC accepts until 11:59pm the day before. Confirm on RBC's site",
+      "reported"
+    ],
+    [
+      "Rothschild & Co",
+      "2028 Global Advisory Summer Analyst, Global Markets Solutions (NYC)",
+      "IB",
+      "open",
+      "2026-11-14",
+      "Opened Nov",
+      "2027-01-01",
+      "Can't also apply to the Generalist role (rothschildandco.com, checked Nov 21)",
+      "confirmed"
+    ],
+    [
+      "BDO",
+      "2028 IB Summer Analyst",
+      "IB",
+      "open",
+      "2026-09-25",
+      "Posted Sep 25",
+      "",
+      "Posted Sep per Adventis; may have closed"
+    ],
+    [
+      "MTS Health Partners",
+      "2028 Summer Analyst",
+      "IB",
+      "open",
+      "2026-09-15",
+      "Posted Sep",
+      "2026-10-27",
+      "Posted Sep per Adventis; may have closed"
+    ],
+    [
+      "Raine",
+      "2028 Summer Analyst",
+      "IB",
+      "open",
+      "2026-10-07",
+      "Posted Sep",
+      "2026-11-19",
+      "Posted Sep per Adventis; may have closed"
+    ],
+    [
+      "Riverside Company",
+      "2028 PE Summer Analyst",
+      "Buy side",
+      "open",
+      "2026-09-23",
+      "Posted Sep 23",
+      "",
+      "Posted Sep per Adventis; may have closed"
+    ],
+    [
+      "Alvarez & Marsal",
+      "2028 Summer Analyst",
+      "Other",
+      "open",
+      "2026-10-01",
+      "Posted Oct 1",
+      "",
+      "Posted Oct per Adventis"
+    ],
+    [
+      "Stout",
+      "2028 Summer Analyst",
+      "IB",
+      "open",
+      "2026-10-15",
+      "Posted Oct",
+      "",
+      "Posted Oct per Adventis"
+    ],
+    [
+      "Harris Associates",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2026-11-25",
+      "Late Nov 2026 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "KPMG",
+      "2028 Summer Analyst",
+      "Other",
+      "exp",
+      "2026-11-25",
+      "Late Nov 2026 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "PwC",
+      "2028 Summer Analyst",
+      "Other",
+      "exp",
+      "2026-11-25",
+      "Late Nov 2026 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Aeris Partners",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "AGC Partners",
+      "2028 Summer Analyst",
+      "IB",
+      "open",
+      "2026-08-14",
+      "Open (posted Aug)",
+      "",
+      ""
+    ],
+    [
+      "Alpine Investors",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "AQ Technology Partners",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Atlas SP",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Audax Group",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Bracebridge Capital",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Brown Gibbons Lang",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "CIBC",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "DC Advisory",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Deloitte",
+      "2028 Summer Analyst",
+      "Other",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Dodge & Cox",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "HSBC",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "JLL",
+      "2028 Summer Analyst",
+      "Other",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "JMI Equity",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Kroll",
+      "2028 Summer Analyst",
+      "Other",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "LionTree",
+      "2028 Summer Analyst",
+      "IB",
+      "open",
+      "2026-10-09",
+      "Opened Oct 9",
+      "",
+      "New York and San Francisco"
+    ],
+    [
+      "LLR Partners",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Macquarie",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "MUFG",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Rockefeller Capital Management",
+      "2028 Summer Analyst",
+      "Other",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Santander",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Scotiabank",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Sculptor Capital Management",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Shea & Company",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Silversmith Capital Partners",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Societe Generale",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Stellex",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Stephens Inc.",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "SMBC",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "TD Securities",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Tidal Partners",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Union Square Advisors",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Weiss Asset Management",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Agentis Capital",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-02-28",
+      "Feb–Mar 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Barings",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-02-28",
+      "Feb–Mar 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Capstone Headwaters",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-02-28",
+      "Feb–Mar 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Cascadia Capital",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-02-28",
+      "Feb–Mar 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Citizens",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-02-28",
+      "Feb–Mar 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Fifth Third",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-02-28",
+      "Feb–Mar 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Intrepid",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-02-28",
+      "Feb–Mar 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "KeyBank",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-02-28",
+      "Feb–Mar 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Oppenheimer",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-02-28",
+      "Feb–Mar 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Regions",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-02-28",
+      "Feb–Mar 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "T. Rowe Price",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-02-28",
+      "Feb–Mar 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Apollo",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-04-30",
+      "Apr–May 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "StepStone Group",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-04-30",
+      "Apr–May 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Susquehanna Growth Equity",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-04-30",
+      "Apr–May 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Ziegler",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-04-30",
+      "Apr–May 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
+    ],
+    [
+      "Citi",
+      "2027 IB Summer Analyst, Corporate Banking (Houston)",
+      "IB",
+      "open",
+      "2026-11-10",
+      "Posted Nov 10",
+      "",
+      "Junior summer (class of 2028). Per Adventis update; check the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "Citi",
+      "2027 Banking Summer Analyst, Corporate Banking, Sustainability & Corporate Transitions (NYC)",
+      "IB",
+      "open",
+      "2026-11-10",
+      "Posted Nov 10",
+      "2026-11-16",
+      "Junior summer (class of 2028). Per Adventis update; check the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "Deutsche Bank",
+      "2027 IB Summer Analyst, Investment Bank Coverage (SF)",
+      "IB",
+      "open",
+      "2026-11-10",
+      "Posted Nov 10",
+      "",
+      "Junior summer (class of 2028). Per Adventis update; check the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "PJT Partners",
+      "2027 IB Summer Analyst, Strategic Advisory (SF)",
+      "IB",
+      "open",
+      "2026-11-10",
+      "Posted Nov 10",
+      "",
+      "Junior summer (class of 2028). Per Adventis update; check the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "Lincoln International",
+      "2027 Valuations & Opinions Summer Analyst (multiple offices)",
+      "IB",
+      "open",
+      "2026-11-10",
+      "Posted Nov 10",
+      "",
+      "Junior summer (class of 2028). Per Adventis update; check the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "Regions",
+      "2027 IB Summer Analyst, BlackArch (Charlotte)",
+      "IB",
+      "open",
+      "2026-11-10",
+      "Posted Nov 10",
+      "",
+      "Junior summer (class of 2028). Per Adventis update; check the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "Scotiabank",
+      "2027 Investment Banking Summer Intern (NYC)",
+      "IB",
+      "open",
+      "2026-11-10",
+      "Posted Nov 10",
+      "",
+      "Junior summer (class of 2028). Per Adventis update; check the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "Scotiabank",
+      "2027 Corporate Banking Summer Intern (NYC, Houston)",
+      "IB",
+      "open",
+      "2026-11-10",
+      "Posted Nov 10",
+      "",
+      "Junior summer (class of 2028). Per Adventis update; check the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "UBS",
+      "2027 Global Banking Summer Intern (Toronto)",
+      "IB",
+      "open",
+      "2026-11-10",
+      "Posted Nov 10",
+      "",
+      "Junior summer (class of 2028). Per Adventis update; check the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "BNY",
+      "2027 Corporate Finance Summer Analyst (Houston)",
+      "Other",
+      "open",
+      "2026-11-10",
+      "Posted Nov 10",
+      "",
+      "Junior summer (class of 2028). Per Adventis update; check the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "BNY",
+      "2027 Investment Management Summer Intern (Pittsburgh)",
+      "Buy side",
+      "open",
+      "2026-11-10",
+      "Posted Nov 10",
+      "",
+      "Junior summer (class of 2028). Per Adventis update; check the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "KeyBank",
+      "2027 Real Estate Summer Intern (Cleveland, Denver)",
+      "Other",
+      "open",
+      "2026-11-10",
+      "Posted Nov 10",
+      "",
+      "Junior summer (class of 2028). Per Adventis update; check the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "Accenture",
+      "2027 Corporate Development Summer Analyst (NYC)",
+      "Other",
+      "open",
+      "2026-11-16",
+      "Posted Nov 16",
+      "",
+      "Junior summer (class of 2028). Per Adventis update; check the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "Adams Street",
+      "2027 VC / PE Summer Analyst (Menlo Park)",
+      "Buy side",
+      "open",
+      "2026-11-16",
+      "Posted Nov 16",
+      "",
+      "Junior summer (class of 2028). Per Adventis update; check the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "Baird",
+      "2027 Private Wealth Management Summer Analyst (Janesville WI, Rockford IL)",
+      "Other",
+      "open",
+      "2026-11-16",
+      "Posted Nov 16",
+      "",
+      "Junior summer (class of 2028). Per Adventis update; check the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "BNY",
+      "2027 Corporate Finance Summer Intern, Client Coverage (Berwyn, PA)",
+      "Other",
+      "open",
+      "2026-11-16",
+      "Posted Nov 16",
+      "",
+      "Junior summer (class of 2028). Per Adventis update; check the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "Fifth Third",
+      "2027 Commercial Banking Summer Intern (San Jose, Newport Beach)",
+      "Other",
+      "open",
+      "2026-11-16",
+      "Posted Nov 16",
+      "",
+      "Junior summer (class of 2028). Per Adventis update; check the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "JLL",
+      "2027 Capital Markets Summer Intern (DC)",
+      "Other",
+      "open",
+      "2026-11-16",
+      "Posted Nov 16",
+      "",
+      "Junior summer (class of 2028). Per Adventis update; check the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "Bain & Company",
+      "BEL / CREW / First Forward (sophomores)",
+      "Consulting",
+      "open",
+      "2026-11-01",
+      "Open now",
+      "2026-11-30",
+      "Closes 11:59pm PT; one application covers BEL, CREW and First Forward (bain.com, checked Nov 21)",
+      "confirmed"
+    ],
+    [
+      "MLT",
+      "Career Prep (sophomores)",
+      "Other",
+      "open",
+      "2026-10-01",
+      "Open now",
+      "2026-12-01",
+      "Priority deadline; final deadline Jan 15, 2027 (mlt.org, checked Nov 21)",
+      "confirmed"
+    ],
+    [
+      "Jane Street",
+      "FTTP, NYC Mar 21–25, 2027 (first-years)",
+      "Markets",
+      "open",
+      "2026-11-01",
+      "Open now",
+      "2027-01-31",
+      "Closes 11:59pm ET; decisions by Feb 12 (janestreet.com, checked Nov 21)",
+      "confirmed"
+    ],
+    [
+      "Citadel Securities",
+      "Discover Citadel, NYC early Apr 2027 (sophomores)",
+      "Markets",
+      "open",
+      "2026-11-01",
+      "Open now",
+      "2027-03-05",
+      "Notified by Mar 12 (citadelsecurities.com, checked Nov 21)",
+      "confirmed"
+    ],
+    [
+      "SEO Career",
+      "Summer internship placement (finance, tech, law)",
+      "Other",
+      "open",
+      "2026-10-01",
+      "Rolling (Oct–Apr)",
+      "",
+      "For underrepresented students; freshmen and sophomores",
+      "Freshman & sophomore"
+    ],
+    [
+      "BNY",
+      "Sophomore Summit",
+      "Other",
+      "exp",
+      "2027-01-11",
+      "Opens Jan 11, 2027",
+      "",
+      "",
+      "Sophomore"
+    ],
+    [
+      "EY-Parthenon",
+      "Explore (sophomores)",
+      "Consulting",
+      "exp",
+      "2027-01-15",
+      "Early 2027 (est.)",
+      "",
+      "Last held Feb 12–14, 2026",
+      "Sophomore"
+    ],
+    [
+      "Goldman Sachs",
+      "Possibilities Series (freshmen)",
+      "IB",
+      "exp",
+      "2027-02-01",
+      "Early 2027 (est.)",
+      "",
+      "",
+      "Freshman"
+    ],
+    [
+      "JPMorgan",
+      "Freshman Focus",
+      "IB",
+      "exp",
+      "2027-03-15",
+      "Spring 2027 (est.)",
+      "",
+      "Last held Apr 2026",
+      "Freshman"
+    ],
+    [
+      "Citi",
+      "Freshman Discovery (virtual, May)",
+      "IB",
+      "exp",
+      "2027-03-25",
+      "Late Mar–early Apr 2027 (est.)",
+      "",
+      "",
+      "Freshman"
+    ],
+    [
+      "BCG",
+      "Embark (sophomores)",
+      "Consulting",
+      "exp",
+      "2027-04-15",
+      "Spring 2027 (est.)",
+      "",
+      "2026 edition was May 14",
+      "Sophomore"
+    ],
+    [
+      "Citi",
+      "2027 Markets Sales & Trading Summer Analyst (NYC)",
+      "Markets",
+      "open",
+      "2026-10-09",
+      "Open (Oct 9 check)",
+      "",
+      "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "Goldman Sachs",
+      "2027 IB Quantitative Strats Summer Analyst (NYC)",
+      "IB",
+      "open",
+      "2026-11-01",
+      "Listed Nov",
+      "",
+      "Junior summer. Some GS businesses still hiring for 2027",
+      "Summer 2027"
+    ],
+    [
+      "Goldman Sachs",
+      "2027 Wealth Management, Financial Planning Summer Analyst (Pittsburgh)",
+      "Other",
+      "open",
+      "2026-11-01",
+      "Listed Nov",
+      "",
+      "Junior summer",
+      "Summer 2027"
+    ],
+    [
+      "Houlihan Lokey",
+      "2027 CVAS Summer Analyst",
+      "IB",
+      "open",
+      "2026-10-09",
+      "Open (Oct 9 check)",
+      "",
+      "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "Lazard",
+      "2027 Asset Management & Research internships",
+      "Buy side",
+      "open",
+      "2026-10-09",
+      "Open (Oct 9 check)",
+      "",
+      "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "Piper Sandler",
+      "2027 Restructuring Summer Analyst (NYC)",
+      "IB",
+      "open",
+      "2026-09-28",
+      "Posted Sep 28",
+      "",
+      "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "Raymond James",
+      "2027 IB Summer Analyst, Financial Services (Chicago)",
+      "IB",
+      "open",
+      "2026-10-09",
+      "Open (Oct 9 check)",
+      "",
+      "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "Raymond James",
+      "2027 IB Summer Analyst, Diversified Industrials (McLean, VA)",
+      "IB",
+      "open",
+      "2026-10-28",
+      "Listed late Oct",
+      "",
+      "Junior summer",
+      "Summer 2027"
+    ],
+    [
+      "TD Securities",
+      "2027 IB Summer Analyst, Healthcare (SF)",
+      "IB",
+      "open",
+      "2026-10-09",
+      "Open (Oct 9 check)",
+      "",
+      "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "The McLean Group",
+      "2027 M&A Summer Analyst",
+      "IB",
+      "open",
+      "2026-08-14",
+      "Posted Aug 14",
+      "",
+      "Junior summer",
+      "Summer 2027"
+    ],
+    [
+      "Crédit Agricole CIB",
+      "2027 Energy & Infrastructure IB Summer Analyst (NYC)",
+      "IB",
+      "open",
+      "2026-10-20",
+      "Posted by Oct 20",
+      "",
+      "Junior summer",
+      "Summer 2027"
+    ],
+    [
+      "BDO Capital Advisors",
+      "2027 IB Summer Analyst (Richmond)",
+      "IB",
+      "open",
+      "2026-11-01",
+      "Listed Nov",
+      "",
+      "Junior summer",
+      "Summer 2027"
+    ],
+    [
+      "Loop Capital",
+      "2027 Corporate IB Summer Intern",
+      "IB",
+      "open",
+      "2026-11-01",
+      "Listed Nov",
+      "",
+      "Junior summer",
+      "Summer 2027"
+    ],
+    [
+      "BlackRock",
+      "2027 Summer Internship Program (Americas)",
+      "Buy side",
+      "open",
+      "2026-10-09",
+      "Open (Oct 9 check)",
+      "",
+      "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "PIMCO",
+      "2027 Undergraduate Summer Internships",
+      "Buy side",
+      "open",
+      "2026-10-09",
+      "Open (Oct 9 check)",
+      "",
+      "No end date posted",
+      "Summer 2027"
+    ],
+    [
+      "T. Rowe Price",
+      "2027 Internship Programs",
+      "Buy side",
+      "open",
+      "2026-10-09",
+      "Open (Oct 9 check)",
+      "",
+      "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "KKR",
+      "2027 Technology, Insurance and K-Star internships",
+      "Buy side",
+      "open",
+      "2026-10-09",
+      "Open (Oct 9 check)",
+      "",
+      "Core 2027 PE program is closed",
+      "Summer 2027"
+    ],
+    [
+      "Apollo",
+      "2027 Client & Product Solutions / Corporate Credit internships",
+      "Buy side",
+      "open",
+      "2026-10-09",
+      "Open (Oct 9 check)",
+      "",
+      "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "Point72",
+      "2027 Investment Services internship",
+      "Buy side",
+      "open",
+      "2026-10-09",
+      "Open (Oct 9 check)",
+      "",
+      "Academy 2027 is filled",
+      "Summer 2027"
+    ],
+    [
+      "Point72 (Cubist)",
+      "2027 Quant internship",
+      "Buy side",
+      "open",
+      "2026-10-09",
+      "Open (Oct 9 check)",
+      "",
+      "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "Two Sigma",
+      "2027 Internships",
+      "Buy side",
+      "open",
+      "2026-10-09",
+      "Open (Oct 9 check)",
+      "",
+      "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "D.E. Shaw",
+      "2027 Summer Internships",
+      "Buy side",
+      "open",
+      "2026-10-09",
+      "Open (Oct 9 check)",
+      "",
+      "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "Jane Street",
+      "Summer Internships (rolling)",
+      "Markets",
+      "open",
+      "2026-10-09",
+      "Rolling",
+      "",
+      "Rolling review",
+      "Summer 2027"
+    ],
+    [
+      "KPMG",
+      "2027 Economic Valuation Services internship",
+      "Other",
+      "open",
+      "2026-10-09",
+      "Rolling",
+      "",
+      "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
+      "Summer 2027"
+    ],
+    [
+      "Scotiabank",
+      "2027 Business Risk Management Summer Analyst (NYC)",
+      "Other",
+      "open",
+      "2026-11-12",
+      "Listed Nov",
+      "",
+      "Junior summer",
+      "Summer 2027"
+    ],
+    [
+      "BBVA",
+      "2027 Institutional Client Coverage Summer Internship (NYC)",
+      "Other",
+      "open",
+      "2026-11-16",
+      "Listed Nov",
+      "",
+      "Junior summer",
+      "Summer 2027"
+    ],
+    [
+      "Fisher Investments",
+      "2027 Sales Internship",
+      "Other",
+      "open",
+      "2026-11-12",
+      "Listed Nov",
+      "",
+      "Junior summer",
+      "Summer 2027"
+    ],
+    [
+      "Advent International",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Aew Capital Management",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Alantra",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "AlixPartners",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Altamont Capital",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Ankura",
+      "2028 Summer Analyst",
+      "Other",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "ASG",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Aspect Capital",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Baillie Gifford",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Berenberg",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Carlsquare",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Credit Agricole Corporate and Investment Bank",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "DWS",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Fenchurch Advisory",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Fidelity International",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "FTI Consulting",
+      "2028 Summer Analyst",
+      "Other",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Hayfin Capital Management",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Hunter Creek Advisors",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Impax Asset Management",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "InfraRed Capital Partners",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Invesco",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Investec",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "JMP",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "LaSalle",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "M&G",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Man Group",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Natixis",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Ninety One",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Northborne Partners",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Oaktree Capital Management",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Partners Group",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Polen Capital",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Rabobank",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Redburn",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Rede Partners",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Rock Creek",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Schroders",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Slate Asset Management",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "TripleTree",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Wedbush Securities",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-10-15",
+      "Sep–Dec 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Abdiel Capital",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-08-15",
+      "Aug 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Alpha FMC",
+      "2028 Summer Analyst",
+      "Other",
+      "exp",
+      "2027-08-15",
+      "Aug 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Bessemer Venture Partners",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-08-15",
+      "Aug 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Brinley Partners",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-08-15",
+      "Aug 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Brown Brothers Harriman",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-08-15",
+      "Aug 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Commonfund",
+      "2028 Summer Analyst",
+      "Other",
+      "exp",
+      "2027-08-15",
+      "Aug 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "D.A. Davidson",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-08-15",
+      "Aug 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Eastdil Secured",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-08-15",
+      "Aug 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "EY",
+      "2028 Summer Analyst",
+      "Other",
+      "exp",
+      "2027-08-15",
+      "Aug 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Graham Partners",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-08-15",
+      "Aug 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "GTCR",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-08-15",
+      "Aug 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Hennepin Partners",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-08-15",
+      "Aug 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "K1 Investment Management",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-08-15",
+      "Aug 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Marathon Capital",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-08-15",
+      "Aug 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "NatWest Markets",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-08-15",
+      "Aug 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "PSP Investments",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-08-15",
+      "Aug 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Temasek",
+      "2028 Summer Analyst",
+      "IB",
+      "exp",
+      "2027-08-15",
+      "Aug 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Waterfall Asset Management",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-08-15",
+      "Aug 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Wellington Management",
+      "2028 Summer Analyst",
+      "Buy side",
+      "exp",
+      "2027-08-15",
+      "Aug 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker; this firm posts late in the cycle"
+    ],
+    [
+      "Bain Capital",
+      "Investors of Tomorrow, virtual panel Dec 2 (sophomores)",
+      "Buy side",
+      "exp",
+      "",
+      "Not confirmed",
+      "",
+      "2026 dates not confirmed (checked Nov 21)",
+      "unconfirmed"
+    ],
+    [
+      "INROADS",
+      "Internships Program",
+      "Other",
+      "open",
+      "2026-09-01",
+      "Open year-round",
+      "2027-03-01",
+      "Spring priority date; applications accepted year-round (inroads.org FAQ)",
+      "reported"
+    ],
+    [
+      "Two Sigma",
+      "First-Year Internship (freshmen)",
+      "Buy side",
+      "exp",
+      "2027-01-15",
+      "Jan 2027 (est.)",
+      "",
+      "Last cycle opened in January",
+      "Freshman"
+    ],
+    [
+      "EY",
+      "Expedition EY (virtual)",
+      "Consulting",
+      "exp",
+      "2027-02-15",
+      "Early 2027 (est.)",
+      "",
+      "Dates not announced yet",
+      "Freshman & sophomore"
+    ],
+    [
+      "KPMG",
+      "Embark Scholars (freshmen)",
+      "Other",
+      "exp",
+      "2027-02-15",
+      "Early 2027 (est.)",
+      "",
+      "2026 edition was for first-gen and community college students",
+      "Freshman"
+    ]
   ]
- ],
- "RECAP": {
-  "d": "Dec 18",
-  "t": "Dec 18 close: S&P 500 7,301.33, up 1.46%; Dow 49,574.63, up 1.23% (600.84 points); Nasdaq Composite 24,888.18, up 1.92%; Russell 2000 2,687.17, up 0.72%. The VIX fell 14.67% to 17.39; the 10-year yield was down about 1 bp at 4.98%. All 11 sectors rose. Micron fell 6.22% and Nike 6.65% after earnings (Closing Look, The Fed Up Report, StockTitan)."
- },
- "CAL": [
-  [
-   "Mon Dec 21",
-   "S&P 500 and Nasdaq-100 index changes take effect",
-   "Index changes take effect before the open on Monday, Dec 21 (Anthropic joins the Nasdaq-100 per Closing Look).",
-   [
-    "Stock Market Today, Dec 18, 2026 (StockTitan)",
-    "https://www.stocktitan.net/articles/stock-market-today-live-december-18-2026"
-   ]
-  ],
-  [
-   "Wed Dec 23",
-   "PCE inflation + Q3 GDP",
-   "US PCE inflation and Q3 GDP land Dec 23 (the page names no consensus numbers).",
-   [
-    "Thrive in Markets calendar, week of Dec 21",
-    "https://thriveinmarkets.com/calendar/2026-12-21/"
-   ]
-  ],
-  [
-   "Fri Dec 25",
-   "Christmas Day: US markets closed",
-   "US markets are closed for Christmas.",
-   [
-    "Thrive in Markets calendar, week of Dec 21",
-    "https://thriveinmarkets.com/calendar/2026-12-21/"
-   ]
-  ]
- ],
- "EARN": [],
- "EARN_SRC": [
-  [
-   "StockTi earnings calendar (Dec 14-18, read Dec 9)",
-   "https://stockti.com/earnings-calendar/dec-14-18-2026"
-  ],
-  [
-   "StockTitan earnings calendar (week of Dec 7, read Dec 6)",
-   "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026"
-  ],
-  [
-   "TiltRadar earnings and macro calendar (Nov 30)",
-   "https://tiltradar.com/earnings"
-  ],
-  [
-   "FinancialMarkets.com, week's earnings (Nov 30)",
-   "https://www.financialmarkets.com/article/this-weeks-earnings-land-between-a-jobs-report-and-an-expected-fed-hike"
-  ],
-  [
-   "TheStreet earnings calendar (week of Nov 30)",
-   "https://pro.thestreet.com/earnings/week/2026-11-30"
-  ],
-  [
-   "Atlas Stocks, next week (Dec 14-18; lists Nike Dec 17, StockTi lists Dec 16)",
-   "https://www.atlas-stocks.com/calendar/earnings/next-week"
-  ]
- ],
- "NEWS_DATE": "Dec 19, 2026",
- "NEWS": [
-  {
-   "k": "Markets",
-   "d": "Dec 18",
-   "h": "S&P 500 rises 1.5% to 7,301 on quad-witching day; VIX drops to 17.39",
-   "w": "The S&P 500 gained 104.73 points (1.46%) to 7,301.33, the Dow added 600.84 points (1.23%) to 49,574.63, the Nasdaq Composite rose 468.00 points (1.92%) to 24,888.18 and the Russell 2000 gained 0.72% to 2,687.17. The VIX fell 14.67% to 17.39. All 11 sectors finished higher and 404 S&P 500 stocks advanced versus 97 decliners. Micron fell 6.22% after its record quarter and Nike fell 6.65% after fiscal Q2 revenue fell 11% to $11.0 billion; Nvidia rose 2.50%. The 10-year yield ended down about 1 bp at 4.98%.",
-   "m": "A third straight daily gain on broad buying and record quarterly options expiry pulls the S&P 500 closer to its Oct 6 record, while the 10-year near 5% keeps rates in focus.",
-   "a": "Interview point: explain quadruple witching and why volume and volatility spike on those days.",
-   "s": [
-    [
-     "Closing Look, Dec 18, 2026",
-     "https://closinglook.substack.com/p/friday-december-18-2026"
-    ],
-    [
-     "The Fed Up Report closing recap, Dec 18, 2026",
-     "https://daveweisberger.substack.com/p/the-fed-up-report-closing-recap-friday-faa"
-    ],
-    [
-     "Stock Market Today, Dec 18, 2026 (StockTitan)",
-     "https://www.stocktitan.net/articles/stock-market-today-live-december-18-2026"
-    ]
-   ]
-  },
-  {
-   "k": "Economy",
-   "d": "Dec 18",
-   "h": "Bank of Japan raises rate to 1.5%, a 31-year high",
-   "w": "The Bank of Japan raised its policy rate to 1.5%, a 31-year high, and Governor Kazuo Ueda signaled more tightening if wage and inflation trends hold (Closing Look). The same page put prediction-market odds of a 25 bp Fed hike at the Jan 27 FOMC meeting at about 82-84%.",
-   "m": "Japan tightening while the Fed leans toward more hikes means global rates are rising together, which pressures valuations and LBO financing costs.",
-   "a": "Interview point: say how higher rates raise the cost of debt in a leveraged buyout.",
-   "s": [
-    [
-     "Closing Look, Dec 18, 2026",
-     "https://closinglook.substack.com/p/friday-december-18-2026"
-    ]
-   ]
-  },
-  {
-   "k": "Fed",
-   "d": "Dec 17",
-   "h": "Cleveland Fed's Hammack expects a few more hikes in 2027",
-   "w": "Cleveland Fed President Beth Hammack wrote: \"Based on what I see today, I expect the Committee will need to raise rates a few more times in 2027,\" calling bringing inflation down her top priority. Governor Michelle Bowman warned that tighter policy could drive further declines in AI-related valuations.",
-   "m": "More hikes ahead keep the cost of capital high, which slows leveraged deals and weighs on high-multiple tech valuations.",
-   "a": "Interview point: link rate hikes to discount rates and DCF values.",
-   "s": [
-    [
-     "The Street live blog, Dec 17, 2026",
-     "https://pro.thestreet.com/stock-market-today/hammack-expects-a-few-more-hikes-in-2027-as-the-hawkish-tally-grows"
-    ]
-   ]
-  },
-  {
-   "k": "Markets",
-   "d": "Dec 17",
-   "h": "S&P 500 jumps 3.2%, Nasdaq 4.1% as chips surge; Dow adds 1,057 points",
-   "w": "The S&P 500 rose 222.52 points (3.2%) to 7,196.60, the Dow gained 1,057.37 points (2.2%) to 48,973.79, the Nasdaq Composite climbed 971.68 points (4.1%) to 24,420.18 and the Russell 2000 added 2.3% to 2,667.86. Technology rose 5.71%: Nvidia +11.75%, Broadcom +7.87%, Alphabet +5.23%, Microsoft +4.00%. Every sector finished higher; consumer staples was weakest at +0.34%. The VIX fell 14.26% to 20.38. Micron rose 7.24% ahead of its report, then headlines had it lower after hours despite record quarterly results. The S&P 500 is still 7.96% below its Oct 6 record of 7,818.93.",
-   "m": "A one-day, chip-led jump recovers part of the week's losses but leaves the index below its record, and the 10-year yield near 4.97% keeps the rate backdrop tight.",
-   "a": "Interview point: explain why the Nasdaq (+4.1%) outran the Dow (+2.2%) when chips lead a rally.",
-   "s": [
-    [
-     "Stock Market Close Dec 17, 2026 (portfolio-terminal)",
-     "https://portfolio-terminal.com/markets/stock-market-close"
-    ],
-    [
-     "Stocks close sharply higher (The Company Chronicle)",
-     "https://thecompanychronicle.com/story/stocks-close-sp500-up-3-2-percent-nasdaq-4-1-percent-chips-december-17-2026"
-    ],
-    [
-     "How major US stock indexes fared Thursday 12/17/2026 (ABC News/AP)",
-     "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-thursday-12172026-139020454"
-    ]
-   ]
-  },
-  {
-   "k": "Markets",
-   "d": "Dec 16",
-   "h": "Tech rebound lifts S&P 500 1.2% as Micron and AMD surge; 10-year yield edges to 4.90%",
-   "w": "The S&P 500 rose 1.17% to 6,974.08, the Dow added 202.91 points to 47,916.42 and the Nasdaq gained 1.48% to 23,448.50, snapping a five-day Dow losing streak. Tech rose 2.99%: Micron +7.9% on an $8.5B Apple deal to make memory chips in the US, AMD +9.3%, Nvidia +3.4%. The Russell 2000 closed at 2,606.77 (+0.82%), the VIX fell to 23.77 and the 10-year yield rose about 6 bp to roughly 4.90%. November retail sales were flat, as expected. The S&P 500 is still 10.8% below its Oct 6 record of 7,818.93.",
-   "m": "One day of chip-led buying did not change the rate backdrop: yields are rising while the Fed signals more hikes.",
-   "a": "Interview point: explain why a supply deal like Apple-Micron moves a supplier's stock more than the whole index.",
-   "s": [
-    [
-     "Stock Market Close Dec 16, 2026 (portfolio-terminal)",
-     "https://portfolio-terminal.com/markets/stock-market-close/december-16-2026"
-    ],
-    [
-     "Wall Street rebounds as tech rallies (Eurasia Business News)",
-     "https://eurasiabusinessnews.com/2026/12/17/stock-market-at-close-december-16-2026-nasdaq-jumps-1-5-as-micron-apple-deal-sparks-tech-rebound/"
-    ]
-   ]
-  },
-  {
-   "k": "Markets",
-   "d": "Dec 15",
-   "h": "Dow drops 786 points for a fifth straight loss as hot wholesale inflation raises January hike odds",
-   "w": "The Dow fell 786.04 points (1.62%) to 47,713.51, the S&P 500 lost 1.30% to 6,893.46 and the Nasdaq slid 0.87% to 23,106.43; all 11 S&P sectors closed lower. Energy fell 2.4% as oil dropped to a four-month low. November producer prices dipped, but core prices rose more than expected. CME FedWatch put the odds of a January Fed hike at 82.7%. Oracle rose 9.9% on a stronger revenue forecast but could not lift other tech names, and the Dow turned negative for 2026.",
-   "m": "Core PPI hotter than forecast kept the hiking narrative alive even as headline prices fell.",
-   "a": "Interview point: distinguish headline from core inflation and say which one the Fed reacts to.",
-   "s": [
-    [
-     "Dow drops 786 points as energy shares weigh despite Oracle rally (Honolulu Star-Advertiser)",
-     "https://www.staradvertiser.com/2026/12/15/breaking-news/dow-drops-786-points-as-energy-shares-weigh-despite-oracle-rally/"
-    ],
-    [
-     "Stocks stumble again as Dow, Nasdaq turn red for 2026 (Finviz)",
-     "https://finviz.com/news/433929/stocks-stumble-again-as-dow-nasdaq-turn-red-for-2026"
-    ]
-   ]
-  },
-  {
-   "k": "M&A",
-   "d": "Dec 15",
-   "h": "AstraZeneca agrees $10.1B Rhythm deal; Advent-led group and Haveli strike PE deals",
-   "w": "AstraZeneca agreed to buy Rhythm Pharmaceuticals for $10.1B. Advent, GIM and WCAS agreed to buy Trimble's Transportation & Logistics business for $2.2B, and Haveli Investments agreed to take Tecsys private for about $620M (C$897M). Union Pacific's $85B Norfolk Southern deal remains in regulatory review after the regulator accepted 54 condition requests.",
-   "m": "Sponsors are still active in carve-outs and small take-privates even as rates rise.",
-   "a": "Interview point: explain why PE firms favor carve-outs of non-core divisions.",
-   "s": [
-    [
-     "Top M&A in the Americas, December 2026 (Acquisitions News)",
-     "https://www.acquisitionsnews.com/top-mergers-and-acquisitions/americas-december-2026"
-    ]
-   ]
-  },
-  {
-   "k": "Markets",
-   "d": "Dec 14",
-   "h": "Stocks slide 1% as AI financing doubts and Fed hike talk hit tech and banks; Oracle jumps after hours",
-   "w": "The S&P 500 fell 1.2% to 6,984.58, the Dow lost 494.33 points to 48,499.55 and the Nasdaq dropped 1.2% to 23,308.75. Communications (-1.9%) and technology (-1.8%) led declines; only utilities (+0.8%) and consumer discretionary (+0.1%) rose. Regional banks (KRE) fell for an 11th straight session. St. Louis Fed's Musalem said he sees a few more hikes. After the close Oracle reported fiscal Q2 revenue up 38% to $22.1B vs $21.32B expected, with cloud infrastructure up 146%, but free cash flow of -$24.4B and backlog down to $638B from $664B; the stock was about 4% higher after hours.",
-   "m": "The market is pricing two things at once: AI spending that must be financed, and a Fed that is still hiking (target 4.00%-4.25% since Dec 9).",
-   "a": "Interview point: explain why negative free cash flow from data-center capex makes an AI company sensitive to higher rates and credit spreads.",
-   "s": [
-    [
-     "Stock Market Today Dec 14 (etf.net)",
-     "https://etf.net/news/stocks-fall-on-ai-bank-worries-2026-12-14"
-    ],
-    [
-     "How major US stock indexes fared Monday 12/14/2026 (AP via KRMG)",
-     "https://krmg.com/2026/12/14/how-major-us-stock-indexes-fared-monday-12-14-2026/"
-    ]
-   ]
-  },
-  {
-   "k": "Markets",
-   "d": "Dec 14",
-   "h": "Week ahead: Oracle tonight, PPI Tuesday, retail sales Wednesday, ECB and BoE decisions Thursday",
-   "w": "Oracle reports after the close Dec 14. Tuesday brings US PPI for November; Wednesday brings US retail sales, flash PMIs and the Riksbank decision. Thursday has Micron and Nike earnings plus ECB, Bank of England, Norges Bank and Banxico decisions; Friday has the Bank of Japan decision and quad witching.",
-   "m": "Oracle is the first big test of whether tech earnings can steady a market that lost 3.2% in the S&P 500 last week.",
-   "a": "Interview point: explain how a rate hike abroad or at home changes a DCF discount rate and why that hits long-duration tech first.",
-   "s": [
-    [
-     "Newsquawk weekly economic releases, Dec 14-18",
-     "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-13---18th-december-2026"
-    ],
-    [
-     "Newsquawk weekly US earnings estimates, Dec 14-18",
-     "https://www.newsquawk.com/headlines/newsquawk-weekly-us-earnings-estimates-14-18th-december-2026-earnings-highlights-for-the-week-include-orcl-mu-nke"
-    ]
-   ]
-  },
-  {
-   "k": "Markets",
-   "d": "Dec 11",
-   "h": "Chips rebound, oil sinks 6%: Nasdaq +1.1%, S&P 500 +0.28%, Dow -0.31%; all three lose for the week",
-   "w": "The Nasdaq Composite rose 1.09% to 23,587.96 and the S&P 500 gained 0.28% to 7,066.17, while the Dow slipped 154.71 points to 48,993.88. The semiconductor index rose about 4.2% after a 4.7% drop Thursday (Micron +6.6%, Broadcom +8.7%). WTI crude fell about 6% to near $77, its lowest since early August, and Exxon and Chevron each fell more than 5%. Weekly losses: Dow 3.5%, S&P 500 3.2%, Nasdaq 2.5%.",
-   "m": "The S&P 500 closed about 9.6% below its Oct 6 high, roughly 29 points above the 10% correction line; the 10-year Treasury yield eased to 4.88%.",
-   "a": "Interview point: explain why a price-weighted index like the Dow can fall on an oil drop while the cap-weighted S&P 500 and Nasdaq rise on chips.",
-   "s": [
-    [
-     "Stocks close mixed (The Company Chronicle, Dec 11)",
-     "https://thecompanychronicle.com/story/stocks-close-chips-rebound-oil-slides-dow-falls-december-11-2026"
-    ],
-    [
-     "Weekly Market Summary (Vista P Global, Dec 11)",
-     "https://vistapglobal.com/weekly-market-summary-wall-street-ends-a-turbulent-week-as-the-feds-rate-hike-ai-funding-worries-and-an-oil-plunge-dominate-friday-december-11-2026-aglt-amzn-ant-eprx-gme-googl-meta/"
-    ]
-   ]
-  },
-  {
-   "k": "M&A",
-   "d": "Dec 8",
-   "h": "Samsung to buy Modexus (formerly Modine) for $14.5B in cash",
-   "w": "Samsung signed a deal to acquire Modexus Solutions (MOD) for $267.35 per share in cash, a 30.69% premium, valuing the company at about $14.5 billion or 21.83x EBITDA. Modexus makes thermal management systems for commercial HVAC and data center cooling. J.P. Morgan advises Samsung and Barclays advises Modexus; close is expected mid-2027.",
-   "m": "Another AI-infrastructure-linked deal: data center cooling is the growth segment cited.",
-   "a": "Interview point: a 21.8x EBITDA multiple is rich for an industrial; be ready to say what growth in data center cooling justifies it.",
-   "s": [
-    [
-     "InsideArbitrage (Dec 9)",
-     "https://www.insidearbitrage.com/2026/12/samsung-to-acquire-modexus-for-14-50-billion/"
-    ]
-   ]
-  },
-  {
-   "k": "M&A",
-   "d": "Dec 7",
-   "h": "Verizon to buy Fidium for about $6.5B and Array spectrum for $1.5B",
-   "w": "Verizon agreed to buy fiber provider Fidium from Searchlight Capital and BCI for about $6.5 billion, roughly 9.5x estimated 2027 EBITDA after synergies and tax effects, and to pay $1.5 billion in cash to Array Digital Infrastructure for spectrum licenses ($8 billion combined). Fidium adds about 2 million fiber passings in 13 states; close is expected in early 2028.",
-   "m": "Searchlight and BCI took the company (then Consolidated Communications) private in 2023, so this is a sponsor exit to a strategic.",
-   "a": "Interview point: walk through why a buyer cites post-synergy EBITDA multiples.",
-   "s": [
-    [
-     "StockAnalysis (Dec 7)",
-     "https://stockanalysis.com/news/verizon-buys-fidium-array-spectrum-8b/"
-    ]
-   ]
-  },
-  {
-   "k": "Markets",
-   "d": "Dec 10",
-   "h": "Stocks plunge: Dow -1,587 to 49,149, S&P 500 -2.9%, Nasdaq -3% after CPI",
-   "w": "The Dow fell 1,587 points (3.1%) to close at 49,149; the S&P 500 lost 211 points (2.9%) and the Nasdaq Composite fell about 3%. CBS cites sticky inflation after Wednesday's Fed hike, doubts that AI data-center spending will pay off, scrutiny of Nvidia (down nearly 6%), and Nscale pausing a $45 billion West Virginia data center for Anthropic on reported financing trouble. The S&P 500 ended nearly 10% below its Oct 6 record, per a Dec 11 market report.",
-   "m": "Indexes were on pace for large weekly losses; Oracle (Mon) and Micron (Thu) earnings are the next AI-trade tests.",
-   "a": "Interview point: walk through how a Fed hike plus an AI-capex scare can hit growth stocks at once (higher discount rates, lower expected cash flows).",
-   "s": [
-    [
-     "CBS News, Dec 11",
-     "https://cbsnews.com/news/stocks-dow-november-inflation-cpi-fed-rate-hikes"
-    ],
-    [
-     "Investors seek balm in tech earnings (Dec 11)",
-     "https://wabx.net/2026/12/11/investors-seek-balm-in-tech-earnings-after-rocky-week/"
-    ]
-   ]
-  },
-  {
-   "k": "Economy",
-   "d": "Dec 10",
-   "h": "November CPI 3.7% YoY; prices fell 0.1% on the month as gasoline dropped 8.6%",
-   "w": "Headline CPI rose 3.7% from a year earlier, unchanged from September, the last month with a published annual figure (no October report because of the shutdown). Prices fell 0.1% on the month after a 0.4% rise in October, with gasoline down 8.6%. Airfare is up nearly 30% year over year. Core figures were not in the pages read.",
-   "m": "Inflation is still far above the Fed's 2% target one day after the hike.",
-   "a": "Interview point: explain why headline CPI can fall month over month while year-over-year inflation stays high (base effects, energy).",
-   "s": [
-    [
-     "ABC News, Dec 10",
-     "https://abcnews.com/Business/inflation-report-land-day-after-fed-hikes-rates/story?id=138783443"
-    ],
-    [
-     "CBS News, Dec 11",
-     "https://cbsnews.com/news/stocks-dow-november-inflation-cpi-fed-rate-hikes"
-    ]
-   ]
-  },
-  {
-   "k": "Fed",
-   "d": "Dec 9",
-   "h": "Fed hikes 25 bp to 4.00%-4.25% and projects at least two more hikes in 2027",
-   "w": "The FOMC raised the federal funds target range by a quarter point to 4.00%-4.25% in a 12-0 vote. The median projection puts the rate at 4.6% at the end of 2027, up from 4.1% in September; 17 of 18 officials expect at least two hikes and eight expect three. Chair Kevin Warsh said the Fed is on its front foot on inflation. The 10-year Treasury yield fell to about 4.96% during the session.",
-   "m": "Thursday's November CPI (8:30 a.m. ET) is the next test of whether the projected hiking path holds.",
-   "a": "Interview point: explain why a rate hike can coincide with a falling long-term yield (markets may read the Fed as credible on inflation).",
-   "s": [
-    [
-     "Investing.com, Dec 9 close",
-     "https://www.investing.com/news/stock-market-news/us-stock-futures-dip-with-fed-rate-hike-nvidia-filing-in-focus-5075119"
-    ],
-    [
-     "Yahoo Finance, Dec 9",
-     "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-fed-hikes-interest-rates-210421172.html"
-    ]
-   ]
-  }
- ],
- "NEWS_QUIZ": [
-  [
-   "The VIX fell 14.67% to 17.39 on Dec 18 while the S&P 500 rose 1.46%. What does a falling VIX signal?",
-   [
-    "Lower expected near-term market volatility",
-    "Higher bond yields",
-    "A Fed rate cut",
-    "Rising oil prices"
-   ],
-   0,
-   "The VIX measures expected 30-day S&P 500 volatility; it usually falls when stocks rally."
-  ],
-  [
-   "The Bank of Japan raised its rate to 1.5% on Dec 18. How do higher rates affect an LBO?",
-   [
-    "They raise debt costs and cut returns",
-    "They lower purchase prices automatically",
-    "They remove the need for debt",
-    "They cut the equity check to zero"
-   ],
-   0,
-   "LBOs rely on borrowed money, so higher interest costs reduce cash flow and returns."
-  ],
-  [
-   "Advent, GIM and WCAS agreed to buy Trimble's Transportation & Logistics unit for $2.2B. What is this kind of deal called?",
-   [
-    "A carve-out",
-    "A stock split",
-    "An IPO",
-    "A spin-off of shares to holders"
-   ],
-   0,
-   "A carve-out is the sale of a division from a parent company to a buyer."
-  ]
- ],
- "DEALS_DATE": "Dec 18, 2026",
- "DEALS": [
-  {
-   "id": "d75",
-   "buyer": "Nexans",
-   "target": "Viakable (from Xignux, Mexico)",
-   "value": "$4.4B",
-   "usd": 4.4,
-   "date": "Week of Dec 7, 2026",
-   "terms": [
-    "$4.4 billion (about EUR 4.1 billion)",
-    "About 65% of Viakable's sales are in the US",
-    "Funding: roughly EUR 2.1B rights issue and about EUR 2.0B new bonds"
-   ],
-   "what": "Nexans agreed to buy Viakable from the Xignux group for $4.4 billion.",
-   "why": "About 65% of Viakable's sales are in the US, raising North America to about 43% of the combined group's sales.",
-   "say": "\"Nexans is buying Viakable for $4.4B to push North America to about 43% of sales, funded by a rights issue and bonds.\"",
-   "src": [
-    [
-     "Top M&A deals this week, Dec 7-13, 2026 (Intellizence)",
-     "https://www.intellizence.com/insights/merger-and-acquisition/top-m-and-a-deals-this-week-dec-07-13-2026-samsung-verizon-tpg-and-cpp-nexans-and-clearlake/"
-    ]
-   ],
-   "q": [
-    [
-     "Which funding mix did Nexans plan for this deal?",
-     [
-      "A rights issue plus new bonds",
-      "All cash on hand",
-      "Seller financing only",
-      "Preferred stock only"
-     ],
-     0,
-     "The page lists roughly EUR 2.1B of rights issue and about EUR 2.0B of new bonds."
-    ]
-   ]
-  },
-  {
-   "id": "d74",
-   "buyer": "TPG and CPP Investments",
-   "target": "ParetoHealth (majority stake)",
-   "value": "$6.5B",
-   "usd": 6.5,
-   "date": "Week of Dec 7, 2026",
-   "terms": [
-    "About $6.5 billion (reported)",
-    "Majority stake",
-    "Buyers are PE and a pension investor"
-   ],
-   "what": "TPG and CPP Investments agreed to buy a majority stake in ParetoHealth for about $6.5 billion (reported).",
-   "why": "ParetoHealth helps employers with 50 to 1,000 staff self-fund health plans through a group captive; the new owners will provide capital to grow it.",
-   "say": "\"TPG and CPP are paying about $6.5B for a majority of ParetoHealth, a group-captive health plan business.\"",
-   "src": [
-    [
-     "Top M&A deals this week, Dec 7-13, 2026 (Intellizence)",
-     "https://www.intellizence.com/insights/merger-and-acquisition/top-m-and-a-deals-this-week-dec-07-13-2026-samsung-verizon-tpg-and-cpp-nexans-and-clearlake/"
-    ]
-   ],
-   "q": [
-    [
-     "What does ParetoHealth help employers do?",
-     [
-      "Self-fund health plans through a group captive",
-      "Underwrite auto insurance",
-      "Run payroll",
-      "Lease offices"
-     ],
-     0,
-     "It serves employers with 50 to 1,000 staff."
-    ]
-   ]
-  },
-  {
-   "id": "d73",
-   "buyer": "AstraZeneca",
-   "target": "Rhythm Pharmaceuticals",
-   "value": "$10.1B",
-   "usd": 10.1,
-   "date": "Dec 15, 2026",
-   "terms": [
-    "$10.1 billion deal value",
-    "Status: agreed"
-   ],
-   "what": "AstraZeneca agreed to acquire Rhythm Pharmaceuticals for $10.1 billion.",
-   "why": "Sources read this run give only the headline terms; no strategic rationale was stated.",
-   "say": "\"AstraZeneca is buying Rhythm for $10.1B, a strategic pharma deal.\"",
-   "src": [
-    [
-     "Top M&A in the Americas, December 2026 (Acquisitions News)",
-     "https://www.acquisitionsnews.com/top-mergers-and-acquisitions/americas-december-2026"
-    ]
-   ],
-   "q": [
-    [
-     "A $10B+ deal like this sits in which size tier of this feed?",
-     [
-      "High (over $10B)",
-      "Low (under $2B)",
-      "Mid ($2-10B)",
-      "None"
-     ],
-     0,
-     "Deals at or above $10B are the high tier."
-    ]
-   ]
-  },
-  {
-   "id": "d72",
-   "buyer": "Advent, GIM and WCAS",
-   "target": "Trimble Transportation & Logistics",
-   "value": "$2.2B",
-   "usd": 2.2,
-   "date": "Dec 15, 2026",
-   "terms": [
-    "$2.2 billion deal value",
-    "Status: agreed",
-    "Buyers are PE firms; the target is a division of Trimble"
-   ],
-   "what": "Advent, GIM and WCAS agreed to buy the Transportation & Logistics business of Trimble for $2.2 billion.",
-   "why": "Sources read this run give only the headline terms; no strategic rationale was stated.",
-   "say": "\"A PE consortium is carving the Transportation & Logistics unit out of Trimble for $2.2B.\"",
-   "src": [
-    [
-     "Top M&A in the Americas, December 2026 (Acquisitions News)",
-     "https://www.acquisitionsnews.com/top-mergers-and-acquisitions/americas-december-2026"
-    ]
-   ],
-   "q": [
-    [
-     "Why do PE firms buy carve-outs?",
-     [
-      "Parents sell non-core divisions, often at attractive prices",
-      "They avoid all debt",
-      "They must be public",
-      "They pay no fees"
-     ],
-     0,
-     "Carve-outs let sponsors buy a focused business a parent no longer wants."
-    ]
-   ]
-  },
-  {
-   "id": "d71",
-   "buyer": "Haveli Investments",
-   "target": "Tecsys",
-   "value": "$620M (C$897M)",
-   "usd": 0.62,
-   "date": "Dec 15, 2026",
-   "terms": [
-    "About $620 million (C$897 million)",
-    "Take-private agreed"
-   ],
-   "what": "Haveli Investments agreed to take Tecsys private for about $620 million.",
-   "why": "Sources read this run give only the headline terms; no strategic rationale was stated.",
-   "say": "\"Haveli is taking Tecsys private at roughly C$897M.\"",
-   "src": [
-    [
-     "Top M&A in the Americas, December 2026 (Acquisitions News)",
-     "https://www.acquisitionsnews.com/top-mergers-and-acquisitions/americas-december-2026"
-    ]
-   ],
-   "q": [
-    [
-     "What does a take-private do to a company's listing?",
-     [
-      "Removes it from the exchange",
-      "Adds it to an index",
-      "Doubles its float",
-      "Splits the stock"
-     ],
-     0,
-     "After a take-private the shares no longer trade publicly."
-    ]
-   ]
-  },
-  {
-   "id": "d70",
-   "buyer": "Samsung",
-   "target": "Modexus Solutions (formerly Modine)",
-   "value": "$14.5B",
-   "usd": 14.5,
-   "date": "Dec 8, 2026",
-   "terms": [
-    "$267.35 per share in cash",
-    "30.69% premium to last close",
-    "About 21.83x EBITDA",
-    "J.P. Morgan advises Samsung; Barclays advises Modexus",
-    "Expected close mid-2027"
-   ],
-   "what": "Samsung agreed to acquire Modexus Solutions for $267.35 per share in cash, valuing the company at about $14.5 billion.",
-   "why": "Modexus makes thermal management systems for commercial HVAC and data center cooling, the fast-growing segment Samsung cites.",
-   "say": "\"Samsung is paying a 30.7% premium and about 21.8 times EBITDA, funded from existing cash.\"",
-   "src": [
-    [
-     "InsideArbitrage (Dec 9)",
-     "https://www.insidearbitrage.com/2026/12/samsung-to-acquire-modexus-for-14-50-billion/"
-    ]
-   ],
-   "q": [
-    [
-     "Samsung is paying a 30.69% premium. What is a premium?",
-     [
-      "The extra over the pre-deal share price",
-      "A breakup fee",
-      "A dividend",
-      "Debt assumed"
-     ],
-     0,
-     "A takeover premium is the percentage paid above the target's last close."
-    ]
-   ]
-  },
-  {
-   "id": "d69",
-   "buyer": "Verizon",
-   "target": "Fidium (from Searchlight Capital and BCI)",
-   "value": "$6.5B (+$1.5B spectrum)",
-   "usd": 6.5,
-   "date": "Dec 7, 2026",
-   "terms": [
-    "About $6.5 billion for Fidium",
-    "About 9.5x estimated 2027 EBITDA after synergies and tax effects",
-    "$1.5 billion cash to Array Digital Infrastructure for spectrum",
-    "Needs FCC and antitrust approval",
-    "Fidium close expected early 2028"
-   ],
-   "what": "Verizon agreed to buy fiber provider Fidium for about $6.5 billion and Array's C-band spectrum for $1.5 billion.",
-   "why": "Fidium adds about 2 million fiber passings in 13 states, taking Verizon's fiber network to 39 states.",
-   "say": "\"Searchlight and BCI took this private in 2023 as Consolidated Communications and are exiting to a strategic at about 9.5x post-synergy EBITDA.\"",
-   "src": [
-    [
-     "StockAnalysis (Dec 7)",
-     "https://stockanalysis.com/news/verizon-buys-fidium-array-spectrum-8b/"
-    ]
-   ],
-   "q": [
-    [
-     "Verizon quoted a multiple of EBITDA after synergies. Why does that matter?",
-     [
-      "It shows the price on pro forma earnings",
-      "It is the debt level",
-      "It is a tax rate",
-      "It is a dividend"
-     ],
-     0,
-     "Buyers cite post-synergy multiples to show a lower effective price."
-    ]
-   ]
-  },
-  {
-   "id": "d68",
-   "buyer": "Hershey",
-   "target": "BUILT Brands",
-   "value": "$2.8B + up to $400M",
-   "usd": 2.8,
-   "date": "Dec 3, 2026",
-   "terms": [
-    "$2.8 billion cash",
-    "Up to $400 million contingent",
-    "About 5.6x projected sales",
-    "Houlihan Lokey advised BUILT",
-    "Expected close Q1 2027"
-   ],
-   "what": "Hershey agreed to buy protein-bar maker BUILT Brands for $2.8 billion in cash plus up to $400 million in contingent payments.",
-   "why": "BUILT is the No. 2 U.S. protein bar brand by measured retail sales and expects about $500 million of 2026 net sales, up roughly 17%.",
-   "say": "\"Hershey is paying about 5.6 times projected sales, and the net price is about $2.3 billion after expected tax benefits.\"",
-   "src": [
-    [
-     "Utah Business (Dec 3)",
-     "https://www.utahbusiness.com/industry/2026/12/03/hershey-to-buy-utahs-built-brands-in-28-billion-deal/"
-    ]
-   ],
-   "q": [
-    [
-     "Part of Hershey's price is contingent. What does that mean?",
-     [
-      "It is paid only if agreed targets are met",
-      "It is a breakup fee",
-      "It is a dividend",
-      "It is already paid"
-     ],
-     0,
-     "Contingent payments are extra price tied to future performance."
-    ]
-   ]
-  },
-  {
-   "id": "d65",
-   "buyer": "Balchem",
-   "target": "Everwell Health (RoundTable-backed)",
-   "value": "$810M",
-   "usd": 0.81,
-   "date": "Dec 1, 2026",
-   "terms": [
-    "$725 million cash at closing",
-    "Up to $85 million contingent on 2027 performance",
-    "RoundTable built Everwell from its 2021 purchase of Nutrition21",
-    "Expected to close by the end of 2026"
-   ],
-   "what": "RoundTable Healthcare Partners agreed to sell portfolio company Everwell Health to Balchem for $810 million.",
-   "why": "Everwell sells ten branded, patent-protected functional ingredients backed by more than 150 scientific publications, which fits Balchem's health and nutrition ingredient business.",
-   "say": "\"RoundTable bought Nutrition21 in 2021, added bolt-ons and is exiting to a strategic buyer, with $85 million of the price depending on 2027 results.\"",
-   "src": [
-    [
-     "RoundTable press release via PR Newswire (Dec 1)",
-     "https://www.prnewswire.com/news-releases/roundtable-healthcare-partners-agrees-to-sell-everwell-health-to-balchem-corporation-for-810-million-302954031.html"
-    ]
-   ],
-   "q": [
-    [
-     "Part of Balchem's price depends on Everwell's 2027 results. What is that called?",
-     [
-      "An earnout (contingent consideration)",
-      "A breakup fee",
-      "A dividend recap",
-      "A ticking fee"
-     ],
-     0,
-     "An earnout pays more only if the target hits agreed targets."
-    ]
-   ]
-  },
-  {
-   "id": "d64",
-   "buyer": "KKR",
-   "target": "Ichibanya",
-   "value": "~$1.06B (about 169B yen)",
-   "usd": 1.06,
-   "date": "Dec 1, 2026",
-   "terms": [
-    "Tender offer at 1,250 yen per share, a 3.6% premium to Monday's 1,206 yen close",
-    "After the tender, Ichibanya buys out House Foods at 873 yen per share",
-    "Total about 169 billion yen per Bloomberg calculations",
-    "Tender expected to start around late January"
-   ],
-   "what": "KKR plans a tender offer to take Japanese curry restaurant operator Ichibanya, owner of CoCo Ichibanya, private.",
-   "why": "Bloomberg said overseas private equity firms have been buying Japanese fast-food chains as governance reforms push listed companies to go private.",
-   "say": "\"The premium is only 3.6% because the stock already jumped two weeks ago on the report that KKR was preferred bidder, and the board endorsed the offer.\"",
-   "src": [
-    [
-     "Bloomberg via Japan Times (Dec 1)",
-     "https://www.japantimes.co.jp/business/2026/12/01/companies/kkr-japan-curry-chain-ichibanya/"
-    ]
-   ],
-   "q": [
-    [
-     "KKR's offer is a 3.6% premium. Why so thin?",
-     [
-      "The shares had already run up on bidder reports",
-      "KKR is paying with debt only",
-      "House Foods blocked a higher price",
-      "Japan caps premiums"
-     ],
-     0,
-     "The share price already reflected the expected bid."
-    ]
-   ]
-  },
-  {
-   "id": "d63",
-   "buyer": "Targa Resources",
-   "target": "Kinetik Holdings (Blackstone-backed)",
-   "value": "$13.3B (incl. $4.1B net debt)",
-   "usd": 13.3,
-   "date": "Nov 30, 2026",
-   "terms": [
-    "Cash-and-stock deal valued at about $13.3 billion",
-    "$56.00 per share or unit: $26.25 cash plus 0.1042 Targa shares",
-    "About 2.4% above Kinetik's Nov. 25 close, about 6.3% below Friday's close (Reuters)",
-    "Holders of more than 50% of voting power signed support agreements",
-    "Closing expected in Q1 2027"
-   ],
-   "what": "Targa Resources agreed on Monday, Nov. 30 to acquire Kinetik Holdings in a cash-and-stock transaction valued at about $13.3 billion, including roughly $4.1 billion of net debt.",
-   "why": "Kinetik brings about 4,000 miles of gas gathering pipeline and about 2.8 Bcf/d of Permian Delaware processing capacity, which Targa says extends its system and adds fee-based cash flows.",
-   "say": "\"Targa priced the offer off its Nov. 25 close, before the takeover leak, so it is a small premium to the unaffected price but below where Kinetik traded on Friday.\"",
-   "src": [
-    [
-     "Targa press release (Nov 30)",
-     "https://targaresources.gcs-web.com/news-releases/news-release-details/targa-resources-corp-acquire-kinetik-holdings-inc-immediately"
-    ],
-    [
-     "Reuters via CNBC (Nov 30)",
-     "https://www.cnbc.com/amp/2026/11/30/targa-to-buy-kinetik.html"
-    ]
-   ],
-   "q": [
-    [
-     "Kinetik's offer is 2.4% above its Nov. 25 close but 6.3% below Friday's close. Why?",
-     [
-      "Kinetik's stock rose on takeover speculation after the leak",
-      "Kinetik paid a special dividend",
-      "The deal is all cash",
-      "Targa's stock fell 6%"
-     ],
-     0,
-     "The offer is measured against the unaffected price, and the leak lifted the stock above it."
-    ]
-   ]
-  },
-  {
-   "id": "d59",
-   "buyer": "Dan Daviau (CEO)",
-   "target": "Canaccord Genuity Group",
-   "value": "~$1.6B (cash)",
-   "usd": 1.6,
-   "date": "Nov 26, 2026",
-   "terms": [
-    "All-cash take-private reported at about $1.6 billion",
-    "About $15.27 per common share, a 26.7% premium to the Feb 13, 2026 close",
-    "Conditional on the UK wealth sale for GBP 1.17 billion to Centerbridge and Mubadala",
-    "45-day go-shop ending Dec 30, 2026",
-    "$41.6 million termination fee in specified cases",
-    "Closing expected in the first half of 2027"
-   ],
-   "what": "Canaccord Genuity agreed to be taken private by its chairperson and CEO, Dan Daviau, in an all-cash deal, alongside the sale of its UK wealth management business.",
-   "why": "The plan revives a 2023 management-led privatization that fell apart. Shareholders need two-thirds approval plus a majority of the minority, with a special meeting expected in Q1 2027.",
-   "say": "\"It's a management buyout with a go-shop, so the board is explicitly testing the market for a higher bid until Dec. 30.\"",
-   "src": [
-    [
-     "Lexpert (Nov 26)",
-     "https://www.lexpert.ca/big-deals/canaccord-genuity-to-go-private-in-16b-deal/394823"
-    ]
-   ],
-   "q": [
-    [
-     "What does a go-shop period allow?",
-     [
-      "Soliciting competing offers after signing",
-      "Raising the premium automatically",
-      "Delisting immediately",
-      "Skipping shareholder votes"
-     ],
-     0,
-     "A go-shop lets the target look for superior proposals for a fixed time."
-    ]
-   ]
-  },
-  {
-   "id": "d58",
-   "buyer": "Puig",
-   "target": "Artessence (Parfums de Marly owner, from Advent)",
-   "value": "~EUR 1.2B for 75%",
-   "usd": 1.31,
-   "date": "Nov 27, 2026",
-   "terms": [
-    "75% stake for about EUR 1.2 billion ($1.31 billion)",
-    "Values the whole target at $1.9 billion",
-    "Advent bought Parfums de Marly in 2023",
-    "Founder's holding keeps 25%"
-   ],
-   "what": "Spanish beauty company Puig agreed to buy a controlling 75% stake in Artessence, the owner of Parfums de Marly and Initio Parfums Prives, from private equity group Advent.",
-   "why": "Parfums de Marly sells fragrances inspired by 18th-century French perfumery, with bottles generally priced around EUR 250 or more, giving Puig a premium niche brand.",
-   "say": "\"Advent is selling a controlling stake to a strategic buyer and the founder stays in with 25%, so the founder rolls equity alongside Puig.\"",
-   "src": [
-    [
-     "Reuters via AOL (Nov 27)",
-     "https://www.aol.com/articles/puig-agrees-buy-75-stake-192221000.html"
-    ]
-   ],
-   "q": [
-    [
-     "Puig buys 75% and the founder keeps 25%. What is this structure?",
-     [
-      "A control deal with a rollover minority",
-      "A full takeover",
-      "A spin-off",
-      "A merger of equals"
-     ],
-     0,
-     "The buyer takes control while the founder keeps part of the equity."
-    ]
-   ]
-  },
-  {
-   "id": "d56",
-   "buyer": "Todd Boehly consortium (with US DFC)",
-   "target": "Lukoil international assets",
-   "value": "$10B (share swap)",
-   "usd": 10,
-   "date": "Nov 25, 2026",
-   "terms": [
-    "Lukoil securities worth $10 billion swapped for the assets",
-    "Two people familiar valued the portfolio at around $16 billion",
-    "Swapped shares go into a UAE escrow account",
-    "DFC stake shares future profits after investors recover capital plus an agreed return",
-    "Needs OFAC approval",
-    "Closing could take up to a year"
-   ],
-   "what": "Todd Boehly, CEO and owner of Eldridge, signed and announced on Wednesday, Nov 25 a US-backed deal to buy Lukoil's international assets through a swap of Lukoil securities, with a consortium that includes the US International Development Finance Corp.",
-   "why": "The assets cover operations in 11 countries producing around 350,000 barrels of oil per day, including oilfields in Azerbaijan and Kazakhstan and refineries in the Netherlands, Bulgaria and Romania. Boehly and a DFC official said the deal moves strategic energy assets to US or allied hands.",
-   "say": "\"It's a share swap into escrow rather than cash, so Lukoil gets no windfall under sanctions, and the deal still needs OFAC approval, which is why closing could take up to a year.\"",
-   "src": [
-    [
-     "Reuters via Global Banking & Finance (Nov 25)",
-     "https://www.globalbankingandfinance.com/exclusive-boehly-signs-us-backed-share-swap-deal-buy-lukoil/"
-    ]
-   ],
-   "q": [
-    [
-     "Why does the Lukoil deal need OFAC approval?",
-     [
-      "Lukoil is under US sanctions, so the deal needs Treasury review",
-      "It is a stock-exchange rule",
-      "It is an antitrust filing for Boehly",
-      "It sets the share price"
-     ],
-     0,
-     "OFAC administers US sanctions, and Lukoil was sanctioned in October 2025, so the transaction needs Treasury sign-off."
-    ]
-   ]
-  },
-  {
-   "id": "d55",
-   "buyer": "Sanofi",
-   "target": "Insmed",
-   "value": "$41.0B (cash)",
-   "usd": 41,
-   "date": "Nov 24, 2026",
-   "terms": [
-    "$175 per Insmed share, all cash",
-    "About a 17.5% premium to Insmed's last close",
-    "Funded with debt and cash on hand",
-    "Expected to close in the first half of 2027",
-    "Needs Insmed shareholder and regulatory approvals",
-    "Accretive to Sanofi EPS by the end of 2028"
-   ],
-   "what": "Sanofi agreed on Tuesday, Nov 24 to buy Insmed for $175 per share in cash, a total equity value of about $41.0 billion. PharmTech called it the largest pharma acquisition on a Reuters list since Pfizer's $43 billion purchase of Seagen in 2023.",
-   "why": "Insmed brings Brinsupri (brensocatib), the first approved treatment for non-cystic fibrosis bronchiectasis, with $1.09 billion in revenue since its August 2025 US launch through Sept. 30, 2026, plus Arikayce and a phase 3 inhaled pulmonary hypertension drug. It adds respiratory products to Sanofi's lineup.",
-   "say": "\"It's an all-cash deal at a 17.5% premium, so Insmed holders get a fixed $175 and Sanofi takes on debt to fund it, which it expects to be accretive to EPS by the end of 2028.\"",
-   "src": [
-    [
-     "Reuters via Yahoo Finance (Nov 24)",
-     "https://finance.yahoo.com/healthcare/articles/sanofi-strikes-41-billion-deal-064356197.html"
-    ],
-    [
-     "PharmTech (Nov 24)",
-     "https://www.pharmtech.com/view/inhaled-respiratory-drugs-drive-sanofis-41b-insmed-acquisition"
-    ]
-   ],
-   "q": [
-    [
-     "Sanofi pays $175 per Insmed share in cash. What happens to the value Insmed holders receive if Sanofi's stock falls before closing?",
-     [
-      "Nothing, the cash price is fixed",
-      "It falls with Sanofi stock",
-      "It rises",
-      "It converts to shares"
-     ],
-     0,
-     "In an all-cash deal the target's holders receive a set price per share, so the buyer's stock price does not change their payout."
-    ]
-   ]
-  }
- ],
- "APP_OPEN_DATE": "Nov 28, 2026",
- "APP_OPEN": [
-  [
-   "Evercore",
-   "2028 Summer Analyst",
-   "IB",
-   "open",
-   "2026-09-09",
-   "Opened Sep 9",
-   "2026-11-15",
-   "Not reviewed on a rolling basis"
-  ],
-  [
-   "Leerink Partners",
-   "2028 Summer Analyst",
-   "IB",
-   "open",
-   "2026-09-18",
-   "Opened Sep 18",
-   "",
-   ""
-  ],
-  [
-   "Moelis",
-   "2028 Summer Analyst (Houston)",
-   "IB",
-   "open",
-   "2026-10-05",
-   "Opened Oct 5",
-   "2026-12-14",
-   "Houston only; other U.S. offices not yet posted (checked Nov 21)",
-   "confirmed"
-  ],
-  [
-   "Baird",
-   "2028 Summer Analyst (Chicago, Milwaukee)",
-   "IB",
-   "open",
-   "2026-09-30",
-   "Opened Sep 30",
-   "2026-10-17",
-   ""
-  ],
-  [
-   "Perella Weinberg",
-   "2028 Summer Analyst (TPH Houston Energy)",
-   "IB",
-   "open",
-   "2026-10-01",
-   "Open now",
-   "2026-11-10",
-   ""
-  ],
-  [
-   "RBC Capital Markets",
-   "2028 Global IB Summer Analyst (Houston, Energy)",
-   "IB",
-   "open",
-   "2026-11-01",
-   "Posted Nov 1",
-   "2026-12-31",
-   "RBC Workday posting; accepts until 11:59pm the day before the deadline",
-   "confirmed"
-  ],
-  [
-   "Stifel",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-11-01",
-   "Oct–Nov 2026",
-   "",
-   ""
-  ],
-  [
-   "Houlihan Lokey",
-   "2028 Summer Financial Analyst (New York, M&A)",
-   "IB",
-   "open",
-   "2026-11-02",
-   "Opened Nov 2",
-   "2026-12-19",
-   "Listing ref R3721; per L3VLUP tracker synced Nov 22. Confirm on the firm site",
-   "reported"
-  ],
-  [
-   "BMO Capital Markets",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "",
-   "Not confirmed",
-   "",
-   "2028 Chicago posting not confirmed (checked Nov 21)",
-   "unconfirmed"
-  ],
-  [
-   "Lincoln International",
-   "2028 Summer Analyst",
-   "IB",
-   "open",
-   "2026-11-05",
-   "Opened Nov",
-   "",
-   "Per Adventis tracker; check the firm's site for each office"
-  ],
-  [
-   "William Blair",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-11-15",
-   "Nov 2026",
-   "",
-   ""
-  ],
-  [
-   "Perella Weinberg",
-   "2028 Advisory Summer Analyst (U.S.)",
-   "IB",
-   "open",
-   "2026-10-09",
-   "Opened Oct 9",
-   "2027-01-05",
-   "NY, Chicago, Palm Beach, LA, SF; rolling review (checked Nov 21)",
-   "confirmed"
-  ],
-  [
-   "Perella Weinberg",
-   "2028 Restructuring Summer Analyst (New York)",
-   "IB",
-   "open",
-   "2026-10-18",
-   "Open now",
-   "2026-12-01",
-   "Rolling review; seats can fill early (checked Nov 21)",
-   "confirmed"
-  ],
-  [
-   "Ardea Partners",
-   "2028 Summer Analyst (New York)",
-   "IB",
-   "open",
-   "2026-10-02",
-   "Opened Oct 2",
-   "2026-12-01",
-   "5pm ET; needs a 1-minute video. Per Extern; confirm on Ardea's site",
-   "reported"
-  ],
-  [
-   "Barclays",
-   "2028 Banking Analyst Summer Internship (Coverage/M&A, New York)",
-   "IB",
-   "open",
-   "2026-11-23",
-   "Opened Nov 23",
-   "",
-   "Per Superday Room check Nov 26; confirm on the firm's site"
-  ],
-  [
-   "Deutsche Bank",
-   "2028 Investment Bank Internship",
-   "IB",
-   "exp",
-   "2026-11-25",
-   "Late Nov 2026",
-   "",
-   ""
-  ],
-  [
-   "JPMorgan",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-12-15",
-   "Dec 2026",
-   "",
-   "Some trackers expect later"
-  ],
-  [
-   "Citi",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-12-15",
-   "Dec 2026",
-   "",
-   ""
-  ],
-  [
-   "Lazard",
-   "2028 Summer Analyst",
-   "IB",
-   "open",
-   "2026-10-23",
-   "Opened Oct 23",
-   "2027-01-15",
-   "NY generalist / CFA / SF healthcare postings; rolling, may close early. Per Superday AI; confirm on the posting",
-   "reported"
-  ],
-  [
-   "Rothschild & Co",
-   "2028 Global Advisory Summer Analyst",
-   "IB",
-   "open",
-   "2026-10-01",
-   "Opened Oct 1",
-   "",
-   "Per Adventis tracker; check the firm's site for each office"
-  ],
-  [
-   "Jefferies",
-   "2028 Summer Analyst",
-   "IB",
-   "open",
-   "2026-11-05",
-   "Opened Nov (8 cities)",
-   "",
-   "Per Adventis tracker; check the firm's site for each office"
-  ],
-  [
-   "Qatalyst Partners",
-   "2028 Summer Analyst (San Francisco)",
-   "IB",
-   "open",
-   "2026-11-02",
-   "Opened Nov 2",
-   "2026-11-27",
-   "Per Middlebury career-center listing; applications via Google Form. Confirm with the firm",
-   "reported"
-  ],
-  [
-   "FT Partners",
-   "2028 Summer Analyst",
-   "IB",
-   "open",
-   "2026-11-13",
-   "Opened Nov 13",
-   "",
-   "New York and San Francisco"
-  ],
-  [
-   "Raymond James",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-12-15",
-   "Dec 2026",
-   "",
-   ""
-  ],
-  [
-   "Solomon Partners",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-12-15",
-   "Dec 2026",
-   "",
-   ""
-  ],
-  [
-   "BNP Paribas",
-   "2028 Summer Analyst",
-   "IB",
-   "open",
-   "2026-11-03",
-   "Opened Nov 3",
-   "",
-   "New York, incl. Global Banking – Corporate Finance"
-  ],
-  [
-   "Moelis",
-   "2028 Summer Analyst (other U.S. offices)",
-   "IB",
-   "exp",
-   "2026-12-25",
-   "Late Dec 2026",
-   "",
-   ""
-  ],
-  [
-   "Goldman Sachs",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-01-10",
-   "Jan 2027",
-   "",
-   ""
-  ],
-  [
-   "Morgan Stanley",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-01-10",
-   "Jan 2027",
-   "",
-   ""
-  ],
-  [
-   "Bank of America",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-01-15",
-   "Jan 2027",
-   "",
-   ""
-  ],
-  [
-   "UBS",
-   "2028 Summer Internship",
-   "IB",
-   "exp",
-   "2027-01-15",
-   "Jan 2027",
-   "",
-   ""
-  ],
-  [
-   "Wells Fargo",
-   "2028 Summer Internship",
-   "IB",
-   "exp",
-   "2027-01-15",
-   "Jan 2027",
-   "",
-   ""
-  ],
-  [
-   "PJT Partners",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-01-15",
-   "Jan 2027",
-   "",
-   ""
-  ],
-  [
-   "Centerview Partners",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-01-15",
-   "Jan 2027",
-   "",
-   "Some trackers say as late as March"
-  ],
-  [
-   "Guggenheim",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-01-15",
-   "Jan 2027",
-   "",
-   ""
-  ],
-  [
-   "Piper Sandler",
-   "2028 Summer Analyst",
-   "IB",
-   "open",
-   "2026-10-15",
-   "Opened Oct",
-   "2026-11-06",
-   "Houston Energy, Power & Infrastructure posting"
-  ],
-  [
-   "Greenhill",
-   "2028 Summer Analyst",
-   "IB",
-   "open",
-   "2026-10-29",
-   "Opened Oct 29",
-   "",
-   "Mizuho | Greenhill, New York and San Francisco"
-  ],
-  [
-   "Nomura",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-01-15",
-   "Jan 2027",
-   "",
-   ""
-  ],
-  [
-   "Mizuho",
-   "2028 Summer Internship",
-   "IB",
-   "open",
-   "2026-10-26",
-   "Opened Oct 26",
-   "",
-   "Houston Oct 26, SF Oct 27, NY M&A Nov 4"
-  ],
-  [
-   "Truist",
-   "2028 Summer Analyst",
-   "IB",
-   "open",
-   "2026-10-29",
-   "Opened Oct",
-   "2026-11-18",
-   "Houston Energy posting"
-  ],
-  [
-   "Harris Williams",
-   "2028 M&A Summer Analyst",
-   "IB",
-   "exp",
-   "2027-01-25",
-   "Late Jan 2027",
-   "",
-   ""
-  ],
-  [
-   "Insight Partners",
-   "2028 Summer Investment Analyst",
-   "Buy side",
-   "open",
-   "2026-11-04",
-   "Opened by Nov 4",
-   "",
-   "Close date listed as May 2027 (sources differ)"
-  ],
-  [
-   "Point72",
-   "2028 Academy Investment Analyst Summer Internship",
-   "Buy side",
-   "open",
-   "2026-10-19",
-   "Opened Oct 19",
-   "",
-   ""
-  ],
-  [
-   "Charlesbank Capital Partners",
-   "2028 Summer Analyst (PE & Credit)",
-   "Buy side",
-   "open",
-   "2026-10-14",
-   "Opened Oct 14",
-   "",
-   "Boston and New York"
-  ],
-  [
-   "Citadel",
-   "2028 Summer Internship",
-   "Buy side",
-   "open",
-   "2026-10-05",
-   "Opened Oct 5",
-   "",
-   "Per Adventis tracker; check the firm's site for each office"
-  ],
-  [
-   "Roark Capital",
-   "2028 PE Summer Analyst",
-   "Buy side",
-   "exp",
-   "2026-12-15",
-   "Mid-Dec 2026 (est.)",
-   "",
-   ""
-  ],
-  [
-   "Jane Street",
-   "Quant Trader / Researcher Internship",
-   "Buy side",
-   "exp",
-   "2026-12-25",
-   "Late Dec 2026 (est.)",
-   "",
-   ""
-  ],
-  [
-   "Vista Equity Partners",
-   "2028 PE Summer Analyst",
-   "Buy side",
-   "open",
-   "2026-11-14",
-   "Opened Nov (Austin)",
-   "2026-11-17",
-   "Per Adventis tracker; check the firm's site for each office"
-  ],
-  [
-   "Blackstone",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-01-05",
-   "Early Jan 2027 (est.)",
-   "",
-   ""
-  ],
-  [
-   "KKR",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-01-05",
-   "Early Jan 2027 (est.)",
-   "",
-   ""
-  ],
-  [
-   "Bain Capital",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-01-05",
-   "Early Jan 2027 (est.)",
-   "",
-   ""
-  ],
-  [
-   "Ares Management",
-   "2028 Summer Intern",
-   "Buy side",
-   "exp",
-   "2027-01-05",
-   "Early Jan 2027 (est.)",
-   "",
-   ""
-  ],
-  [
-   "General Atlantic",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-01-05",
-   "Early Jan 2027 (est.)",
-   "",
-   ""
-  ],
-  [
-   "D.E. Shaw",
-   "2028 Investment / Research Internships",
-   "Buy side",
-   "exp",
-   "2027-01-05",
-   "Early Jan 2027 (est.)",
-   "",
-   ""
-  ],
-  [
-   "Bridgewater",
-   "2028 Investment Associate Intern",
-   "Buy side",
-   "exp",
-   "2027-01-15",
-   "Mid-Jan 2027 (est.)",
-   "",
-   ""
-  ],
-  [
-   "BlackRock",
-   "2028 Summer Internship",
-   "Buy side",
-   "exp",
-   "2027-01-15",
-   "Mid-Jan 2027 (est.)",
-   "",
-   ""
-  ],
-  [
-   "Millennium",
-   "2028 Investment Internship",
-   "Buy side",
-   "exp",
-   "2027-02-25",
-   "Late Feb 2027 (est.)",
-   "",
-   ""
-  ],
-  [
-   "McKinsey",
-   "Business Analyst Intern",
-   "Consulting",
-   "exp",
-   "2027-03-05",
-   "Early Mar 2027 (est.)",
-   "",
-   ""
-  ],
-  [
-   "Bain",
-   "Associate Consultant Intern",
-   "Consulting",
-   "exp",
-   "2027-03-05",
-   "Early Mar 2027 (est.)",
-   "",
-   ""
-  ],
-  [
-   "BCG",
-   "Associate Intern",
-   "Consulting",
-   "exp",
-   "2027-04-15",
-   "Mid-Apr 2027 (est.)",
-   "",
-   ""
-  ],
-  [
-   "Bank of America",
-   "2028 IB Summer Analyst, Energy (Houston)",
-   "IB",
-   "open",
-   "2026-11-08",
-   "Opened Nov",
-   "",
-   "Other offices expected Dec–Jan"
-  ],
-  [
-   "JPMorgan",
-   "2028 IB Summer Analyst (Houston)",
-   "IB",
-   "open",
-   "2026-11-04",
-   "Opened Nov",
-   "2026-11-08",
-   "Other offices expected Dec–Jan"
-  ],
-  [
-   "Barclays",
-   "2028 IB Summer Analyst (Houston)",
-   "IB",
-   "open",
-   "2026-11-02",
-   "Opened Nov",
-   "2026-11-09",
-   ""
-  ],
-  [
-   "Wells Fargo",
-   "2028 IB Summer Analyst (Houston)",
-   "IB",
-   "open",
-   "2026-10-29",
-   "Opened Oct 29",
-   "",
-   "Official posting R-584479 is live; no deadline published, may close early (wellsfargojobs.com, checked Nov 21)",
-   "confirmed"
-  ],
-  [
-   "PJT Partners",
-   "2028 IB Summer Analyst (Houston)",
-   "IB",
-   "open",
-   "2026-11-08",
-   "Opened Nov",
-   "",
-   ""
-  ],
-  [
-   "Baird",
-   "2028 IB Summer Analyst, Energy (Houston)",
-   "IB",
-   "open",
-   "2026-10-30",
-   "Opened Oct 30",
-   "",
-   ""
-  ],
-  [
-   "Cantor Fitzgerald",
-   "2028 IB Summer Analyst, Energy (Houston)",
-   "IB",
-   "open",
-   "2026-11-04",
-   "Opened by Nov 4",
-   "",
-   ""
-  ],
-  [
-   "Ducera Partners",
-   "2028 IB Summer Analyst (LA, NYC, SF)",
-   "IB",
-   "open",
-   "2026-10-28",
-   "Opened Oct 28",
-   "",
-   ""
-  ],
-  [
-   "BNP Paribas",
-   "2028 Global Markets Summer Analyst, Sales & Trading (NYC)",
-   "Markets",
-   "open",
-   "2026-11-03",
-   "Opened Nov 3",
-   "",
-   ""
-  ],
-  [
-   "RBC Capital Markets",
-   "2028 Global Markets Sales & Trading Summer Analyst (NYC)",
-   "Markets",
-   "open",
-   "2026-11-02",
-   "Opened Nov 2",
-   "2026-12-31",
-   "Posting lists Jan 1; RBC accepts until 11:59pm the day before. Confirm on RBC's site",
-   "reported"
-  ],
-  [
-   "Rothschild & Co",
-   "2028 Global Advisory Summer Analyst, Global Markets Solutions (NYC)",
-   "IB",
-   "open",
-   "2026-11-14",
-   "Opened Nov",
-   "2027-01-01",
-   "Can't also apply to the Generalist role (rothschildandco.com, checked Nov 21)",
-   "confirmed"
-  ],
-  [
-   "BDO",
-   "2028 IB Summer Analyst",
-   "IB",
-   "open",
-   "2026-09-25",
-   "Posted Sep 25",
-   "",
-   "Posted Sep per Adventis; may have closed"
-  ],
-  [
-   "MTS Health Partners",
-   "2028 Summer Analyst",
-   "IB",
-   "open",
-   "2026-09-15",
-   "Posted Sep",
-   "2026-10-27",
-   "Posted Sep per Adventis; may have closed"
-  ],
-  [
-   "Raine",
-   "2028 Summer Analyst",
-   "IB",
-   "open",
-   "2026-10-07",
-   "Posted Sep",
-   "2026-11-19",
-   "Posted Sep per Adventis; may have closed"
-  ],
-  [
-   "Riverside Company",
-   "2028 PE Summer Analyst",
-   "Buy side",
-   "open",
-   "2026-09-23",
-   "Posted Sep 23",
-   "",
-   "Posted Sep per Adventis; may have closed"
-  ],
-  [
-   "Alvarez & Marsal",
-   "2028 Summer Analyst",
-   "Other",
-   "open",
-   "2026-10-01",
-   "Posted Oct 1",
-   "",
-   "Posted Oct per Adventis"
-  ],
-  [
-   "Stout",
-   "2028 Summer Analyst",
-   "IB",
-   "open",
-   "2026-10-15",
-   "Posted Oct",
-   "",
-   "Posted Oct per Adventis"
-  ],
-  [
-   "Harris Associates",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2026-11-25",
-   "Late Nov 2026 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "KPMG",
-   "2028 Summer Analyst",
-   "Other",
-   "exp",
-   "2026-11-25",
-   "Late Nov 2026 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "PwC",
-   "2028 Summer Analyst",
-   "Other",
-   "exp",
-   "2026-11-25",
-   "Late Nov 2026 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Aeris Partners",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "AGC Partners",
-   "2028 Summer Analyst",
-   "IB",
-   "open",
-   "2026-08-14",
-   "Open (posted Aug)",
-   "",
-   ""
-  ],
-  [
-   "Alpine Investors",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "AQ Technology Partners",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Atlas SP",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Audax Group",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Bracebridge Capital",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Brown Gibbons Lang",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "CIBC",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "DC Advisory",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Deloitte",
-   "2028 Summer Analyst",
-   "Other",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Dodge & Cox",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "HSBC",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "JLL",
-   "2028 Summer Analyst",
-   "Other",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "JMI Equity",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Kroll",
-   "2028 Summer Analyst",
-   "Other",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "LionTree",
-   "2028 Summer Analyst",
-   "IB",
-   "open",
-   "2026-10-09",
-   "Opened Oct 9",
-   "",
-   "New York and San Francisco"
-  ],
-  [
-   "LLR Partners",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Macquarie",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "MUFG",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Rockefeller Capital Management",
-   "2028 Summer Analyst",
-   "Other",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Santander",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Scotiabank",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Sculptor Capital Management",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Shea & Company",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Silversmith Capital Partners",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Societe Generale",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Stellex",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Stephens Inc.",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "SMBC",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "TD Securities",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Tidal Partners",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Union Square Advisors",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Weiss Asset Management",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2026-12-31",
-   "Dec 2026–Jan 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Agentis Capital",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-02-28",
-   "Feb–Mar 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Barings",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-02-28",
-   "Feb–Mar 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Capstone Headwaters",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-02-28",
-   "Feb–Mar 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Cascadia Capital",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-02-28",
-   "Feb–Mar 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Citizens",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-02-28",
-   "Feb–Mar 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Fifth Third",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-02-28",
-   "Feb–Mar 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Intrepid",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-02-28",
-   "Feb–Mar 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "KeyBank",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-02-28",
-   "Feb–Mar 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Oppenheimer",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-02-28",
-   "Feb–Mar 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Regions",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-02-28",
-   "Feb–Mar 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "T. Rowe Price",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-02-28",
-   "Feb–Mar 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Apollo",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-04-30",
-   "Apr–May 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "StepStone Group",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-04-30",
-   "Apr–May 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Susquehanna Growth Equity",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-04-30",
-   "Apr–May 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Ziegler",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-04-30",
-   "Apr–May 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker (based on last cycle)"
-  ],
-  [
-   "Citi",
-   "2027 IB Summer Analyst, Corporate Banking (Houston)",
-   "IB",
-   "open",
-   "2026-11-10",
-   "Posted Nov 10",
-   "",
-   "Junior summer (class of 2028). Per Adventis update; check the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "Citi",
-   "2027 Banking Summer Analyst, Corporate Banking, Sustainability & Corporate Transitions (NYC)",
-   "IB",
-   "open",
-   "2026-11-10",
-   "Posted Nov 10",
-   "2026-11-16",
-   "Junior summer (class of 2028). Per Adventis update; check the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "Deutsche Bank",
-   "2027 IB Summer Analyst, Investment Bank Coverage (SF)",
-   "IB",
-   "open",
-   "2026-11-10",
-   "Posted Nov 10",
-   "",
-   "Junior summer (class of 2028). Per Adventis update; check the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "PJT Partners",
-   "2027 IB Summer Analyst, Strategic Advisory (SF)",
-   "IB",
-   "open",
-   "2026-11-10",
-   "Posted Nov 10",
-   "",
-   "Junior summer (class of 2028). Per Adventis update; check the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "Lincoln International",
-   "2027 Valuations & Opinions Summer Analyst (multiple offices)",
-   "IB",
-   "open",
-   "2026-11-10",
-   "Posted Nov 10",
-   "",
-   "Junior summer (class of 2028). Per Adventis update; check the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "Regions",
-   "2027 IB Summer Analyst, BlackArch (Charlotte)",
-   "IB",
-   "open",
-   "2026-11-10",
-   "Posted Nov 10",
-   "",
-   "Junior summer (class of 2028). Per Adventis update; check the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "Scotiabank",
-   "2027 Investment Banking Summer Intern (NYC)",
-   "IB",
-   "open",
-   "2026-11-10",
-   "Posted Nov 10",
-   "",
-   "Junior summer (class of 2028). Per Adventis update; check the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "Scotiabank",
-   "2027 Corporate Banking Summer Intern (NYC, Houston)",
-   "IB",
-   "open",
-   "2026-11-10",
-   "Posted Nov 10",
-   "",
-   "Junior summer (class of 2028). Per Adventis update; check the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "UBS",
-   "2027 Global Banking Summer Intern (Toronto)",
-   "IB",
-   "open",
-   "2026-11-10",
-   "Posted Nov 10",
-   "",
-   "Junior summer (class of 2028). Per Adventis update; check the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "BNY",
-   "2027 Corporate Finance Summer Analyst (Houston)",
-   "Other",
-   "open",
-   "2026-11-10",
-   "Posted Nov 10",
-   "",
-   "Junior summer (class of 2028). Per Adventis update; check the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "BNY",
-   "2027 Investment Management Summer Intern (Pittsburgh)",
-   "Buy side",
-   "open",
-   "2026-11-10",
-   "Posted Nov 10",
-   "",
-   "Junior summer (class of 2028). Per Adventis update; check the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "KeyBank",
-   "2027 Real Estate Summer Intern (Cleveland, Denver)",
-   "Other",
-   "open",
-   "2026-11-10",
-   "Posted Nov 10",
-   "",
-   "Junior summer (class of 2028). Per Adventis update; check the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "Accenture",
-   "2027 Corporate Development Summer Analyst (NYC)",
-   "Other",
-   "open",
-   "2026-11-16",
-   "Posted Nov 16",
-   "",
-   "Junior summer (class of 2028). Per Adventis update; check the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "Adams Street",
-   "2027 VC / PE Summer Analyst (Menlo Park)",
-   "Buy side",
-   "open",
-   "2026-11-16",
-   "Posted Nov 16",
-   "",
-   "Junior summer (class of 2028). Per Adventis update; check the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "Baird",
-   "2027 Private Wealth Management Summer Analyst (Janesville WI, Rockford IL)",
-   "Other",
-   "open",
-   "2026-11-16",
-   "Posted Nov 16",
-   "",
-   "Junior summer (class of 2028). Per Adventis update; check the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "BNY",
-   "2027 Corporate Finance Summer Intern, Client Coverage (Berwyn, PA)",
-   "Other",
-   "open",
-   "2026-11-16",
-   "Posted Nov 16",
-   "",
-   "Junior summer (class of 2028). Per Adventis update; check the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "Fifth Third",
-   "2027 Commercial Banking Summer Intern (San Jose, Newport Beach)",
-   "Other",
-   "open",
-   "2026-11-16",
-   "Posted Nov 16",
-   "",
-   "Junior summer (class of 2028). Per Adventis update; check the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "JLL",
-   "2027 Capital Markets Summer Intern (DC)",
-   "Other",
-   "open",
-   "2026-11-16",
-   "Posted Nov 16",
-   "",
-   "Junior summer (class of 2028). Per Adventis update; check the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "Bain & Company",
-   "BEL / CREW / First Forward (sophomores)",
-   "Consulting",
-   "open",
-   "2026-11-01",
-   "Open now",
-   "2026-11-30",
-   "Closes 11:59pm PT; one application covers BEL, CREW and First Forward (bain.com, checked Nov 21)",
-   "confirmed"
-  ],
-  [
-   "MLT",
-   "Career Prep (sophomores)",
-   "Other",
-   "open",
-   "2026-10-01",
-   "Open now",
-   "2026-12-01",
-   "Priority deadline; final deadline Jan 15, 2027 (mlt.org, checked Nov 21)",
-   "confirmed"
-  ],
-  [
-   "Jane Street",
-   "FTTP, NYC Mar 21–25, 2027 (first-years)",
-   "Markets",
-   "open",
-   "2026-11-01",
-   "Open now",
-   "2027-01-31",
-   "Closes 11:59pm ET; decisions by Feb 12 (janestreet.com, checked Nov 21)",
-   "confirmed"
-  ],
-  [
-   "Citadel Securities",
-   "Discover Citadel, NYC early Apr 2027 (sophomores)",
-   "Markets",
-   "open",
-   "2026-11-01",
-   "Open now",
-   "2027-03-05",
-   "Notified by Mar 12 (citadelsecurities.com, checked Nov 21)",
-   "confirmed"
-  ],
-  [
-   "SEO Career",
-   "Summer internship placement (finance, tech, law)",
-   "Other",
-   "open",
-   "2026-10-01",
-   "Rolling (Oct–Apr)",
-   "",
-   "For underrepresented students; freshmen and sophomores",
-   "Freshman & sophomore"
-  ],
-  [
-   "BNY",
-   "Sophomore Summit",
-   "Other",
-   "exp",
-   "2027-01-11",
-   "Opens Jan 11, 2027",
-   "",
-   "",
-   "Sophomore"
-  ],
-  [
-   "EY-Parthenon",
-   "Explore (sophomores)",
-   "Consulting",
-   "exp",
-   "2027-01-15",
-   "Early 2027 (est.)",
-   "",
-   "Last held Feb 12–14, 2026",
-   "Sophomore"
-  ],
-  [
-   "Goldman Sachs",
-   "Possibilities Series (freshmen)",
-   "IB",
-   "exp",
-   "2027-02-01",
-   "Early 2027 (est.)",
-   "",
-   "",
-   "Freshman"
-  ],
-  [
-   "JPMorgan",
-   "Freshman Focus",
-   "IB",
-   "exp",
-   "2027-03-15",
-   "Spring 2027 (est.)",
-   "",
-   "Last held Apr 2026",
-   "Freshman"
-  ],
-  [
-   "Citi",
-   "Freshman Discovery (virtual, May)",
-   "IB",
-   "exp",
-   "2027-03-25",
-   "Late Mar–early Apr 2027 (est.)",
-   "",
-   "",
-   "Freshman"
-  ],
-  [
-   "BCG",
-   "Embark (sophomores)",
-   "Consulting",
-   "exp",
-   "2027-04-15",
-   "Spring 2027 (est.)",
-   "",
-   "2026 edition was May 14",
-   "Sophomore"
-  ],
-  [
-   "Citi",
-   "2027 Markets Sales & Trading Summer Analyst (NYC)",
-   "Markets",
-   "open",
-   "2026-10-09",
-   "Open (Oct 9 check)",
-   "",
-   "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "Goldman Sachs",
-   "2027 IB Quantitative Strats Summer Analyst (NYC)",
-   "IB",
-   "open",
-   "2026-11-01",
-   "Listed Nov",
-   "",
-   "Junior summer. Some GS businesses still hiring for 2027",
-   "Summer 2027"
-  ],
-  [
-   "Goldman Sachs",
-   "2027 Wealth Management, Financial Planning Summer Analyst (Pittsburgh)",
-   "Other",
-   "open",
-   "2026-11-01",
-   "Listed Nov",
-   "",
-   "Junior summer",
-   "Summer 2027"
-  ],
-  [
-   "Houlihan Lokey",
-   "2027 CVAS Summer Analyst",
-   "IB",
-   "open",
-   "2026-10-09",
-   "Open (Oct 9 check)",
-   "",
-   "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "Lazard",
-   "2027 Asset Management & Research internships",
-   "Buy side",
-   "open",
-   "2026-10-09",
-   "Open (Oct 9 check)",
-   "",
-   "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "Piper Sandler",
-   "2027 Restructuring Summer Analyst (NYC)",
-   "IB",
-   "open",
-   "2026-09-28",
-   "Posted Sep 28",
-   "",
-   "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "Raymond James",
-   "2027 IB Summer Analyst, Financial Services (Chicago)",
-   "IB",
-   "open",
-   "2026-10-09",
-   "Open (Oct 9 check)",
-   "",
-   "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "Raymond James",
-   "2027 IB Summer Analyst, Diversified Industrials (McLean, VA)",
-   "IB",
-   "open",
-   "2026-10-28",
-   "Listed late Oct",
-   "",
-   "Junior summer",
-   "Summer 2027"
-  ],
-  [
-   "TD Securities",
-   "2027 IB Summer Analyst, Healthcare (SF)",
-   "IB",
-   "open",
-   "2026-10-09",
-   "Open (Oct 9 check)",
-   "",
-   "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "The McLean Group",
-   "2027 M&A Summer Analyst",
-   "IB",
-   "open",
-   "2026-08-14",
-   "Posted Aug 14",
-   "",
-   "Junior summer",
-   "Summer 2027"
-  ],
-  [
-   "Crédit Agricole CIB",
-   "2027 Energy & Infrastructure IB Summer Analyst (NYC)",
-   "IB",
-   "open",
-   "2026-10-20",
-   "Posted by Oct 20",
-   "",
-   "Junior summer",
-   "Summer 2027"
-  ],
-  [
-   "BDO Capital Advisors",
-   "2027 IB Summer Analyst (Richmond)",
-   "IB",
-   "open",
-   "2026-11-01",
-   "Listed Nov",
-   "",
-   "Junior summer",
-   "Summer 2027"
-  ],
-  [
-   "Loop Capital",
-   "2027 Corporate IB Summer Intern",
-   "IB",
-   "open",
-   "2026-11-01",
-   "Listed Nov",
-   "",
-   "Junior summer",
-   "Summer 2027"
-  ],
-  [
-   "BlackRock",
-   "2027 Summer Internship Program (Americas)",
-   "Buy side",
-   "open",
-   "2026-10-09",
-   "Open (Oct 9 check)",
-   "",
-   "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "PIMCO",
-   "2027 Undergraduate Summer Internships",
-   "Buy side",
-   "open",
-   "2026-10-09",
-   "Open (Oct 9 check)",
-   "",
-   "No end date posted",
-   "Summer 2027"
-  ],
-  [
-   "T. Rowe Price",
-   "2027 Internship Programs",
-   "Buy side",
-   "open",
-   "2026-10-09",
-   "Open (Oct 9 check)",
-   "",
-   "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "KKR",
-   "2027 Technology, Insurance and K-Star internships",
-   "Buy side",
-   "open",
-   "2026-10-09",
-   "Open (Oct 9 check)",
-   "",
-   "Core 2027 PE program is closed",
-   "Summer 2027"
-  ],
-  [
-   "Apollo",
-   "2027 Client & Product Solutions / Corporate Credit internships",
-   "Buy side",
-   "open",
-   "2026-10-09",
-   "Open (Oct 9 check)",
-   "",
-   "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "Point72",
-   "2027 Investment Services internship",
-   "Buy side",
-   "open",
-   "2026-10-09",
-   "Open (Oct 9 check)",
-   "",
-   "Academy 2027 is filled",
-   "Summer 2027"
-  ],
-  [
-   "Point72 (Cubist)",
-   "2027 Quant internship",
-   "Buy side",
-   "open",
-   "2026-10-09",
-   "Open (Oct 9 check)",
-   "",
-   "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "Two Sigma",
-   "2027 Internships",
-   "Buy side",
-   "open",
-   "2026-10-09",
-   "Open (Oct 9 check)",
-   "",
-   "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "D.E. Shaw",
-   "2027 Summer Internships",
-   "Buy side",
-   "open",
-   "2026-10-09",
-   "Open (Oct 9 check)",
-   "",
-   "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "Jane Street",
-   "Summer Internships (rolling)",
-   "Markets",
-   "open",
-   "2026-10-09",
-   "Rolling",
-   "",
-   "Rolling review",
-   "Summer 2027"
-  ],
-  [
-   "KPMG",
-   "2027 Economic Valuation Services internship",
-   "Other",
-   "open",
-   "2026-10-09",
-   "Rolling",
-   "",
-   "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
-   "Summer 2027"
-  ],
-  [
-   "Scotiabank",
-   "2027 Business Risk Management Summer Analyst (NYC)",
-   "Other",
-   "open",
-   "2026-11-12",
-   "Listed Nov",
-   "",
-   "Junior summer",
-   "Summer 2027"
-  ],
-  [
-   "BBVA",
-   "2027 Institutional Client Coverage Summer Internship (NYC)",
-   "Other",
-   "open",
-   "2026-11-16",
-   "Listed Nov",
-   "",
-   "Junior summer",
-   "Summer 2027"
-  ],
-  [
-   "Fisher Investments",
-   "2027 Sales Internship",
-   "Other",
-   "open",
-   "2026-11-12",
-   "Listed Nov",
-   "",
-   "Junior summer",
-   "Summer 2027"
-  ],
-  [
-   "Advent International",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Aew Capital Management",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Alantra",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "AlixPartners",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Altamont Capital",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Ankura",
-   "2028 Summer Analyst",
-   "Other",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "ASG",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Aspect Capital",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Baillie Gifford",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Berenberg",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Carlsquare",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Credit Agricole Corporate and Investment Bank",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "DWS",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Fenchurch Advisory",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Fidelity International",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "FTI Consulting",
-   "2028 Summer Analyst",
-   "Other",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Hayfin Capital Management",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Hunter Creek Advisors",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Impax Asset Management",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "InfraRed Capital Partners",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Invesco",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Investec",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "JMP",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "LaSalle",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "M&G",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Man Group",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Natixis",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Ninety One",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Northborne Partners",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Oaktree Capital Management",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Partners Group",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Polen Capital",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Rabobank",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Redburn",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Rede Partners",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Rock Creek",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Schroders",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Slate Asset Management",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "TripleTree",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Wedbush Securities",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-10-15",
-   "Sep–Dec 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Abdiel Capital",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-08-15",
-   "Aug 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Alpha FMC",
-   "2028 Summer Analyst",
-   "Other",
-   "exp",
-   "2027-08-15",
-   "Aug 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Bessemer Venture Partners",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-08-15",
-   "Aug 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Brinley Partners",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-08-15",
-   "Aug 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Brown Brothers Harriman",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-08-15",
-   "Aug 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Commonfund",
-   "2028 Summer Analyst",
-   "Other",
-   "exp",
-   "2027-08-15",
-   "Aug 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "D.A. Davidson",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-08-15",
-   "Aug 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Eastdil Secured",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-08-15",
-   "Aug 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "EY",
-   "2028 Summer Analyst",
-   "Other",
-   "exp",
-   "2027-08-15",
-   "Aug 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Graham Partners",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-08-15",
-   "Aug 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "GTCR",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-08-15",
-   "Aug 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Hennepin Partners",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-08-15",
-   "Aug 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "K1 Investment Management",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-08-15",
-   "Aug 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Marathon Capital",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-08-15",
-   "Aug 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "NatWest Markets",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-08-15",
-   "Aug 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "PSP Investments",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-08-15",
-   "Aug 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Temasek",
-   "2028 Summer Analyst",
-   "IB",
-   "exp",
-   "2027-08-15",
-   "Aug 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Waterfall Asset Management",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-08-15",
-   "Aug 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Wellington Management",
-   "2028 Summer Analyst",
-   "Buy side",
-   "exp",
-   "2027-08-15",
-   "Aug 2027 (est.)",
-   "",
-   "Estimate from Adventis's tracker; this firm posts late in the cycle"
-  ],
-  [
-   "Bain Capital",
-   "Investors of Tomorrow, virtual panel Dec 2 (sophomores)",
-   "Buy side",
-   "exp",
-   "",
-   "Not confirmed",
-   "",
-   "2026 dates not confirmed (checked Nov 21)",
-   "unconfirmed"
-  ],
-  [
-   "INROADS",
-   "Internships Program",
-   "Other",
-   "open",
-   "2026-09-01",
-   "Open year-round",
-   "2027-03-01",
-   "Spring priority date; applications accepted year-round (inroads.org FAQ)",
-   "reported"
-  ],
-  [
-   "Two Sigma",
-   "First-Year Internship (freshmen)",
-   "Buy side",
-   "exp",
-   "2027-01-15",
-   "Jan 2027 (est.)",
-   "",
-   "Last cycle opened in January",
-   "Freshman"
-  ],
-  [
-   "EY",
-   "Expedition EY (virtual)",
-   "Consulting",
-   "exp",
-   "2027-02-15",
-   "Early 2027 (est.)",
-   "",
-   "Dates not announced yet",
-   "Freshman & sophomore"
-  ],
-  [
-   "KPMG",
-   "Embark Scholars (freshmen)",
-   "Other",
-   "exp",
-   "2027-02-15",
-   "Early 2027 (est.)",
-   "",
-   "2026 edition was for first-gen and community college students",
-   "Freshman"
-  ]
- ]
 }

@@ -139,3 +139,17 @@ Note 2026-12-17: 3 gs- posts with data. gs-conference-champs (9:20 PM Dec 16) un
 | 2026-12-18 | car-ev-equity | TikTok | 12-17 23:20 | 158 | 5 | 0 | - | 0 | - | - |
 
 Note 2026-12-18: totals gs-conference-champs 1,327, gs-dcf-template 537, gs-mental-math 246 (~31 h). 6 gs- posts with data so far.
+| 2026-12-19 | **gs-biggest-movers (ATHENA V2 backlog, ARGUS 83)** | TikTok | 12-18 02:20 | 244 | 7 | 0 | - | 0 | - | - |
+| 2026-12-19 | **gs-biggest-movers** | IG reel | 12-18 02:31 | 1454 | 3 | 0 | 2 | 1 | - | 11.3 |
+| 2026-12-19 | **gs-biggest-movers** | FB reel | 12-18 02:30 | 43 | 0 | - | - | - | - | 2 |
+| 2026-12-19 | **gs-biggest-movers** | FB reel | 12-18 02:31 | 31 | 0 | - | - | - | - | 2 |
+| 2026-12-19 | **gs-recruiting-timeline (APOLLO V1 backlog, ARGUS 84)** | TikTok | 12-18 19:31 | 248 | 13 | 0 | - | 0 | - | - |
+| 2026-12-19 | **gs-recruiting-timeline** | IG reel | 12-18 19:31 | 1193 | 11 | 13 | 8 | 1 | - | 7.0 |
+| 2026-12-19 | **gs-recruiting-timeline** | FB reel | 12-18 19:31 | 1 | 0 | - | - | - | - | 0 |
+| 2026-12-19 | **gs-recruiting-timeline** | FB reel | 12-18 19:31 | 24 | 0 | - | - | - | - | 3 |
+| 2026-12-19 | gs-3-statement-links (tip, not squad build) | TikTok | 12-18 17:11 | 105 | 0 | 0 | - | 0 | - | - |
+| 2026-12-19 | gs-ev-vs-equity (tip) | TikTok | 12-18 21:15 | 114 | 2 | 0 | - | 0 | - | - |
+| 2026-12-19 | gs-analyst-job (tip) | TikTok | 12-18 23:05 | 108 | 1 | 0 | - | 0 | - | - |
+| 2026-12-19 | gs-dcf-template (update ~48 h) | all | 12-17 16:04 | 1294 | 23 | 4 | 19 | 3 | - | 7.2 |
+
+Note 2026-12-19: gs-biggest-movers 1,772 total, gs-recruiting-timeline 1,466 (~31 h), gs-dcf-template grew 537 -> 1,294 at 48 h (IG 397 -> 1,132, 19 saves). sec-tie (9:20 PM Dec 18) next run.

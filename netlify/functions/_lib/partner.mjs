@@ -28,9 +28,82 @@ export const holdDays = (p) => {
   const e = process.env.PARTNER_HOLD_DAYS;
   return e !== undefined && e !== "" && Number.isFinite(Number(e)) ? Math.max(0, Number(e)) : p.holdDays;
 };
+// ---- database codes (Dec 21, 2026) ----
+// Codes made for Instagram followers live in docs col "partner_def" (server-only): {name, handle, claimHash, claimedAt, createdAt}.
+// Terms are NOT stored there: every database code gets the same fixed terms below, so a bad row can never change a price or a payout.
+// A code is linked to its owner with a one-time claim link (/partner/?claim=<code>.<token>); only the token's sha256 is stored.
+// "partner_uid" (id = site account id) points an account at its database code.
+export const partnerCodeOk = (c) => /^[a-z][a-z0-9]{2,23}$/.test(String(c || ""));
+const dbPartner = (code, d) => ({ code, name: String(d.name || "").slice(0, 40), plans: ["monthly"], percent: 50, coupon: `MNA_${code.toUpperCase()}`, payCents: 250, holdDays: 7, ownerEnv: "", db: true });
+// Built-in code or an active database code. Use this anywhere a code comes from a buyer or a Stripe event.
+export async function findPartner(c) {
+  const s = partnerOf(c);
+  if (s) return s;
+  const k = String(c || "").trim().toLowerCase();
+  if (!partnerCodeOk(k)) return null;
+  const d = await getDoc("partner_def", k).catch(() => null);
+  return d && !d.off ? dbPartner(k, d) : null;
+}
+// Database codes that have an owner (only those can ever be paid).
+export async function claimedDbPartners() {
+  const r = await fetch(`${SB_URL}/rest/v1/docs?col=eq.partner_def&data->>claimedAt=not.is.null&select=id,data&limit=5000`, { headers: svc(), signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error("partner_def read failed: " + r.status);
+  return (await r.json()).filter((x) => x.data && x.data.claimedAt && !x.data.off).map((x) => dbPartner(x.id, x.data));
+}
+const sha = async (s) => (await import("node:crypto")).createHash("sha256").update(String(s)).digest("hex");
+// "Maya-Lee" -> "mayalee50"; taken -> "mayalee50b", "mayalee50c", ... Letters a-z only, 2-12 of them.
+export function codeBase(name) {
+  const b = String(name || "").normalize("NFKD").toLowerCase().replace(/[^a-z]/g, "").slice(0, 12);
+  return b.length >= 2 ? b : "mna";
+}
+async function insertDoc(col, id, data) {
+  const r = await fetch(`${SB_URL}/rest/v1/docs?on_conflict=col,id`, { method: "POST", headers: { ...svc(), Prefer: "resolution=ignore-duplicates,return=representation" },
+    body: JSON.stringify({ col, id, uid: null, data, updated_at: new Date().toISOString() }), signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error(`docs insert ${col}/${id} failed: ${r.status}`);
+  return (await r.json().catch(() => [])).length === 1; // false = id already taken
+}
+// Makes one new database code for {name, handle}. Returns {code, token} (the token is shown once, never stored in plain text).
+export async function mintPartner({ name, handle }, now = Date.now()) {
+  const base = codeBase(name), h = String(handle || "").trim().replace(/^@/, "").toLowerCase().slice(0, 40);
+  const { randomBytes } = await import("node:crypto");
+  const token = randomBytes(18).toString("base64url");
+  const data = { name: String(name || "").trim().slice(0, 40) || base, handle: h, claimHash: await sha(token), claimedAt: null, createdAt: new Date(now).toISOString() };
+  const tries = [base + "50", ..."bcdefghjkmnpqrstuvwxyz".split("").map((x) => base + "50" + x)];
+  for (const code of tries) {
+    if (partnerOf(code)) continue;
+    if (await insertDoc("partner_def", code, data)) return { code, token };
+  }
+  throw new Error("no free code for " + base);
+}
+// Links a database code to the signed-in account, once. Returns {ok:true, code} or {error, why}.
+export async function claimPartner(user, code, token) {
+  const k = String(code || "").trim().toLowerCase();
+  if (!user || !user.id) return { error: "Sign in first", why: "signin" };
+  if (!partnerCodeOk(k) || partnerOf(k) || !token) return { error: "That claim link isn't valid.", why: "bad" };
+  const d = await getDoc("partner_def", k);
+  if (!d || d.off) return { error: "That claim link isn't valid.", why: "bad" };
+  const mine = await getDoc("partner_uid", user.id).catch(() => null);
+  if (d.claimedAt) return mine && mine.code === k ? { ok: true, code: k } : { error: "This code was already claimed. If that wasn't you, DM @mnaprep on Instagram.", why: "taken" };
+  const { timingSafeEqual } = await import("node:crypto");
+  const a = Buffer.from(await sha(token), "hex"), b = Buffer.from(String(d.claimHash || ""), "hex");
+  if (a.length !== b.length || !timingSafeEqual(a, b)) return { error: "That claim link isn't valid.", why: "bad" };
+  if (mine || (await partnerForUser(user))) return { error: "This account already has a partner code.", why: "has_code" };
+  // Claim first, atomically: only the request that flips claimedAt from null wins.
+  const now = new Date().toISOString();
+  const r = await fetch(`${SB_URL}/rest/v1/docs?col=eq.partner_def&id=eq.${encodeURIComponent(k)}&data->>claimedAt=is.null`, { method: "PATCH", headers: { ...svc(), Prefer: "return=representation" },
+    body: JSON.stringify({ data: { ...d, claimHash: null, claimedAt: now, uid: user.id }, updated_at: now }), signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error("partner claim failed: " + r.status);
+  if ((await r.json()).length !== 1) return { error: "This code was already claimed.", why: "taken" };
+  await savePartnerRec(k, { ...((await getPartnerRec(k)) || {}), uids: [user.id] });
+  await putDoc("partner_uid", user.id, { code: k });
+  return { ok: true, code: k };
+}
+
 // Which partner (if any) does this site account belong to?
 export async function partnerForUser(user) {
   if (!user || !user.id) return null;
+  const link = await getDoc("partner_uid", user.id).catch(() => null);
+  if (link && link.code) { const p = await findPartner(link.code); if (p) return p; }
   for (const code of Object.keys(PARTNERS)) {
     const rec = await getPartnerRec(code);
     if (rec && Array.isArray(rec.uids) && rec.uids.includes(user.id)) return partnerOf(code);

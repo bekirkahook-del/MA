@@ -38,6 +38,11 @@
 
 # keep setup files off the public site
 [[redirects]]
+  from = "/join/:code"
+  to = "/join/index.html"
+  status = 200
+
+[[redirects]]
   from = "/compete"
   to = "/#compete"
   status = 302

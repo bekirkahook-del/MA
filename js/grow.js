@@ -73,7 +73,7 @@
 .gw-gate .k{font-size:11.5px;letter-spacing:.1em;font-weight:700;color:var(--cobalt,#2448D8);text-transform:uppercase}
 .gw-gate .h{font-size:22px;font-weight:800;margin:6px 0;color:var(--ink,#13203B)}.gw-gate p{font-size:15px;color:var(--ink-2,#4A5672);margin:0 0 14px}
 .gw-gate a.go{display:inline-block;font-size:16px;font-weight:700;padding:12px 22px;border-radius:4px;background:var(--cobalt,#2448D8);color:#fff!important;text-decoration:none}
-.gw-gate .skip{display:block;margin:10px auto 0;font:inherit;font-size:13.5px;background:none;border:0;color:var(--ink-2,#4A5672);text-decoration:underline;cursor:pointer}
+.gw-gbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.gw-gate .keep{font:inherit;font-size:16px;font-weight:700;padding:11px 20px;border-radius:4px;background:var(--sheet,#fff);color:var(--cobalt,#2448D8);border:2px solid var(--cobalt,#2448D8);cursor:pointer}.gw-gate .skip{display:block;margin:10px auto 0;font:inherit;font-size:13.5px;background:none;border:0;color:var(--ink-2,#4A5672);text-decoration:underline;cursor:pointer}
 @keyframes gwUp{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 @keyframes gwIn{from{opacity:0}to{opacity:1}}`;
   const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
@@ -145,7 +145,7 @@
         const w=document.createElement("div");w.className="gw-pw lock";par.insertBefore(w,mid);
         let n=mid;while(n&&n!==stopAt){const nx=n.nextSibling;w.appendChild(n);n=nx}
         const g=document.createElement("div");g.className="gw-gate";
-        g.innerHTML=`<div class="k">Free to start</div><div class="h">Build your plan to read the rest</div><p>30 seconds: pick your school and year, get your step-by-step plan, and keep reading. No card needed.</p><a class="go" href="${href("gate")}" data-gate-up>Build my plan and keep reading →</a><button type="button" class="skip" data-gate-in>Already have an account? Sign in</button><button type="button" class="skip" data-gate-keep>Keep reading without an account</button>`;
+        g.innerHTML=`<div class="k">Free to start · no card</div><div class="h">Practice what you just read</div><p>Make an account to drill interview questions like these in 5-minute levels and save your progress. Or just keep reading.</p><div class="gw-gbtns"><a class="go" href="${href("gate")}" data-gate-up>Make my account →</a><button type="button" class="keep" data-gate-keep>Keep reading</button></div><button type="button" class="skip" data-gate-in>Already have an account? Sign in</button>`;
         w.after(g);
         /* Dec 17, 2026: the button says "Build my plan" but opened a bare sign-up form (14 d: 3 clicks, 0 guide sign-ups),
            while 8 of 10 sign-ups came from the plan flow (signup_from_plan). Now it goes to the plan, like the bar and end box;

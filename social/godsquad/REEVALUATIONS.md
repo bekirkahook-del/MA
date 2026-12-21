@@ -140,3 +140,9 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Change: deploy.sh now reads the ET clock through node Intl (date is only the fallback); the two bad log lines were corrected to Dec 17. Shipped inside deploy 0acbb52.
 - 7-day test: every new deploys.log line through Dec 25 matches the ET time of its Deploy: merge commit.
 - Plan update: none; tooling fix only.
+
+## 2026-12-20 morning bot: Gmail send limit + red test baseline
+- Facts: Dec 15-16 outreach/DueBack emails bounced "You have reached a limit for sending mail" (about 20 threads, clubs + user nudges). Separately, `node --test tests/*.test.mjs` shows 35 failures in a fresh clone, identical with and without today's snapshot changes (bots, club, webhook suites).
+- Root cause: burst of ~15 sends in one minute on Dec 16 (Gmail per-minute/day cap); test failures likely missing env/deps in a fresh clone, not yet diagnosed.
+- Change: peitho/outreach sends must pace (growth.mjs pace) and stop at the first limit bounce; Helios to diagnose the red suites on staging.
+- 7-day test: zero "limit for sending mail" bounces by Dec 27; fresh-clone test run back to 0 failures.

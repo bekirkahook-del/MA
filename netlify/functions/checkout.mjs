@@ -2,7 +2,7 @@
 import { json, getUser, stripe, getBilling, SITE, hitLimit, tooMany, getClub, clubActive, getClubRec, clubCodeOk } from "./_lib/common.mjs";
 import { clubQuote } from "./_lib/clubprice.mjs";
 import { codeOk } from "./_lib/deal.mjs";
-import { partnerOf, newCustomer } from "./_lib/partner.mjs";
+import { findPartner, newCustomer } from "./_lib/partner.mjs";
 
 const PLANS = {
   monthly:  { name: "M&A Pro (Monthly)",  amount: 999,  interval: "month" },
@@ -73,7 +73,7 @@ export default async (req) => {
   let coupon = null, partner = null;
   if (reqBody.promo) {
     // Partner code (Dec 16, 2026): e.g. arjun50 = 50% off the first month of Pro Monthly, new customers only, never for the partner's own account.
-    const p = partnerOf(reqBody.promo);
+    const p = await findPartner(reqBody.promo);
     if (!p) return json(400, { error: "That promo code isn't valid.", code: "promo_bad" });
     if (!p.plans.includes(plan)) return json(400, { error: "This code works on Pro Monthly only.", code: "promo_plan" });
     // The partner may use their own code for the discount; recordSale() pays them nothing on their own purchase.

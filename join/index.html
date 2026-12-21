@@ -31,7 +31,7 @@ ol.s{margin:18px 0 0;padding:16px 16px 16px 34px;background:var(--paper);border-
 .hide{display:none}
 </style></head><body>
 <div class="top"><a class="brand" href="/"><i>M&amp;A</i>M&amp;A Prep</a><a class="in" id="topIn" href="/?auth=in">Sign in</a></div>
-<main class="w" id="ok">
+<main class="w hide" id="ok">
   <section>
     <span class="tag" id="who">A friend sent you a deal</span>
     <h1>Get Pro for <span id="h1p">$4.99</span> your first month.</h1>
@@ -62,12 +62,19 @@ var PARTNER_CODES=["arjun50","kenzo50","naram50","jamari50"];
 var q=new URLSearchParams(location.search),c=(q.get("code")||q.get("promo")||"").trim().toLowerCase();
 if(!c){var m=location.pathname.match(/^\/join\/([A-Za-z0-9]+)\/?$/);if(m)c=m[1].toLowerCase()}
 var $=function(i){return document.getElementById(i)};
-if(PARTNER_CODES.indexOf(c)<0){$("ok").classList.add("hide");$("bad").classList.remove("hide");return}
-var name=c.replace(/\d+$/,"");name=name.charAt(0).toUpperCase()+name.slice(1);
+function bad(){$("ok").classList.add("hide");$("bad").classList.remove("hide")}
+/* Built-in codes render at once; codes made in the database (Dec 21, 2026) are looked up on the server. */
+if(PARTNER_CODES.indexOf(c)>=0){var n=c.replace(/\d+$/,"");show(n.charAt(0).toUpperCase()+n.slice(1));return}
+if(!/^[a-z][a-z0-9]{2,23}$/.test(c)){bad();return}
+fetch("/.netlify/functions/partner-code?c="+encodeURIComponent(c)).then(function(r){return r.ok?r.json():null}).then(function(j){
+  if(j&&j.ok)show(j.name||"A friend");else bad()},function(){show("A friend")});
+function show(name){
+$("ok").classList.remove("hide");
 $("who").textContent=name+" sent you 50% off";$("codeTxt").textContent=c.toUpperCase();
 document.title=name+" sent you 50% off M&A Prep Pro";
 try{localStorage.setItem("maPromo",JSON.stringify({c:c,t:Date.now()+14*864e5}))}catch(e){}
 var base="/?promo="+encodeURIComponent(c)+"&utm_source=partner&utm_campaign="+encodeURIComponent(c);
 $("go").href=base+"&auth=up";$("in").href=base+"&auth=in";$("topIn").href=base+"&auth=in";
+}
 })();
 </script></body></html>

@@ -1,0 +1,94 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-21/v1/out/v1-ib-pay.mp4",
+ "duration": 26.37,
+ "shots": 8,
+ "rendered": 4,
+ "cached": 4,
+ "timings_s": {
+  "voice": 0.3,
+  "shots": 160.8,
+  "composite": 54.4,
+  "audio+mux": 3.7,
+  "total": 225.9
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 26.34
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "26.34 vs 26.37"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.0
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -3.3
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "12.6 MB"
+  },
+  "_all_pass": true
+ },
+ "credits": {
+  "voice_est": 180,
+  "new_stills_est": 229
+ },
+ "captions": [
+  "My roommate",
+  "is a first-year",
+  "banker.",
+  "The median?",
+  "About $160K,",
+  "salary plus bonus.",
+  "I make lattes.",
+  "Very good lattes.",
+  "So I checked",
+  "the investment banking",
+  "pay page on M&A Prep.",
+  "Pick bulge bracket,",
+  "elite boutique",
+  "or middle market.",
+  "It shows pay",
+  "at every level,",
+  "analyst to managing",
+  "director,",
+  "from a 2025 survey",
+  "of 866 bankers.",
+  "Real offers vary.",
+  "Comment PREP",
+  "for the course."
+ ]
+}

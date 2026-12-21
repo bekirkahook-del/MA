@@ -60,4 +60,4 @@ Not emailed: personal student emails found only on LinkedIn (Owen Yin, Tabera Fa
 On a yes: python tools/add_partner.py <code> "<Name>", run tests, deploy, and point them to mnaprep.com/partner/.
 
 ## Replies
-- 2026-12-19 Jamari Myers: yes. Account made Dec 20, comp Pro granted. `jamari50` staged Dec 20 (`effef833`), ships in the next batch deploy. Code + dashboard link NOT sent yet (send once live).
+- 2026-12-19 Jamari Myers: yes. Account made Dec 20, comp Pro granted. `jamari50` staged Dec 20 (`effef833`), LIVE Dec 21 4:04 AM ET deploy (verified in rewards.js). Code + dashboard link NOT sent yet: OUTREACH run sends it Mon 12:03 PM.

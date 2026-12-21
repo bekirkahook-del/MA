@@ -61,3 +61,24 @@ On a yes: python tools/add_partner.py <code> "<Name>", run tests, deploy, and po
 
 ## Replies
 - 2026-12-19 Jamari Myers: yes. Account made Dec 20, comp Pro granted. `jamari50` staged Dec 20 (`effef833`), LIVE Dec 21 4:04 AM ET deploy (verified in rewards.js). Code + dashboard link NOT sent yet: OUTREACH run sends it Mon 12:03 PM.
+- Jamari: code sent 2026-12-21 (jamari50 + terms + dashboard link, same thread).
+
+## Batch 3 candidates (ARTEMIS Dec 21)
+Not emailed. Each email was seen word for word on the source URL. Followers are only listed where the source page shows them. Ranked best fit first.
+
+| Creator | Platform | Followers | Specific detail | Contact | Source URL |
+|---|---|---|---|---|---|
+| Oba Ajayi @obatried | Instagram + TikTok | 30K (Instagram, per his site) | Career/money videos for 18-26 year olds; site links his "Blackstone interview question" reel and "three projects that replace finance experience"; ex-Goldman intern, Stanford GSB deferred admit | partnerships@obatried.com | https://obatried.com/ |
+| Pete's Life @peteslife4 | TikTok | 22.5K | 22yo analyst (Australia) posting IB technicals: "Term loan (TLA) vs bond?" and a series on how NWC affects a deal at completion (Oct-Nov 2026) | auroxandco@gmail.com (his Aurox&Co inquiries email) | https://tokgauge.com/@peteslife4 |
+| The Pulse (Pete) | Newsletter (beehiiv) + LinkedIn | 8,705 (LinkedIn) | Weekly app tracker; issue #184 (Dec 6, 2026) "Biggest SA 2028 Banking Update": 14 banks + 5 buyside firms opened SA 2028 apps that week. Note: promotes paid buy-side LBO case pack | pete@thepulseprep.com | https://linkedin.com/company/thepulserecruiting |
+| Avery Duong @avery.duong | TikTok | 8.6K | USC junior, bio "Making Finance less scary"; video telling USC students to take FBE 499 (finance class with guest speakers + alumni network). Some videos are Vietnamese student-life | ngocanhduong1104@gmail.com | https://www.optell.com/en/tiktok-kol/avery%20duong-v2_3e6a20fab82836f0d038946f/ |
+| Thomas Higadere @finance.thomas | TikTok | 115,328 | HEC Paris, Sales & Trading; bio "Follow to break into finance". Likely French-language audience | Thomas.financee@gmail.com | https://gondola.cc/finance.thomas |
+| The Career Blueprint (Luis Chavez) | YouTube @The.Career.Blueprint + LinkedIn | 15 (LinkedIn page) | First-gen finance student at Catholic U (Busch School); weekly interviews, Ep 1 "From The Busch School to Barclays". Season finale Ep 14 was Sep 2, 2026, so may be on break | chavezl@cua.edu | https://linkedin.com/company/thecareerblueprint-series |
+| Trinity SMF Podcast (Matthew Barnes) | Podcast + YouTube | unknown (fund says 2,000+ student members) | Host is an incoming J.P. Morgan IB summer analyst; recent episode with Conor Hillery, J.P. Morgan Co-CEO EMEA. Ireland, student-fund podcast (club-adjacent) | mabarnes@tcd.ie | https://podcasts.apple.com/ie/podcast/trinity-smf-podcast/id1534318333 |
+| LevFin Lab | Newsletter (beehiiv) + LinkedIn | unknown | London credit banker writing for students/juniors; issue #9 "High Yield Bond Primer" and #10 "Debt Docs Decoded". Last issue around summer 2026 | levfinlab@gmail.com | https://levfin-lab.beehiiv.com/authors |
+| getCAREERcurious (Marita McCahill; student host Nolan Hollis) | YouTube + podcast | unknown | Video "I Asked a $56 Billion Banker How to Break Into Investment Banking" (Apr 2026), hosted by a Miami U junior finance major. Weak fit: general careers, audience includes high schoolers, Marita also coaches | marita@getcareercurious.com | https://linkedin.com/in/maritamccahill |
+
+Left out this batch: IB Mason (paid IB coaching), CareerXL (paid coaching), rareliquid / Peter Su / Afzal Hussein / Financeable (paid courses or programs, or too big), Prep St. Insider (no issue since Feb 2026, and sells a paid community), Investment Banking Insights podcast (last episode Jul 2025), Dawgs Talking Deals (last episode Aug 2024), Finance Focused (last episode Mar 2026), Sarah Sivan (inactive), simplytk (a competing free prep tool), @emmieedit and @julietmackayy (agency-managed), PE FunCast (PE firm podcast, not for students), The Sapphire Letter (no email published).
+
+## Batch 3 sent Dec 21 (no-link, gate PASS, ~4 min apart)
+oba50 (Oba Ajayi), pete50 (Pete's Life), thomas50 (Thomas Higadere), avery50 (Avery Duong). Held: The Pulse (sells a paid case pack), Career Blueprint + LevFin Lab (possibly inactive), Trinity SMF (club, paused), getCAREERcurious (weak fit). Bumps due Dec 28+ (batch 1/2 bumps due Thu Dec 24).

@@ -8,6 +8,17 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-21 (Mon) PROMETHEUS outreach run #8: creator-first, 5 sent
+**Scoreboard** (Supabase): 41 accounts total, 0 today, 2 in the last 7 d. Email/gso visits: 12 all-time (was 9 on Dec 16).
+**Replies:** none new. Jamari Myers (yes on Dec 19): `jamari50` verified live in rewards.js and /partner/ returns 200, so I replied ONCE in his thread with the code, terms and dashboard link. No opt-outs, no bounces.
+**Club emails:** paused per the Dec 20 override. The 25 club bumps `growth.mjs status` lists are NOT being sent.
+**Sent 4 creator first emails** (template `creator-nolink-v1`: no link, under 90 words plus footer, yes/no ask, "free to start", address + opt-out, gate PASS, ~4 min apart): Oba Ajayi (oba50), Pete's Life (pete50), Thomas Higadere (thomas50), Avery Duong (avery50). Total today 5/9.
+**ARTEMIS:** 9 creator candidates added to creator-partners.md (Batch 3). 4 were used; the other 5 are held for the reasons noted there.
+**Fix:** the Dec 18 creator and club sends (13) were never logged in state/sent.json, so 1-per-org and bump tracking missed them. All 13 are now backfilled (type first, kind creator/club). Bumps for batches 1/2 are due Thu Dec 24.
+**Blockers:** none.
+
+---
+
 ## 2026-12-16 (Wed) PROMETHEUS outreach run #7: 9 sent, 2 bounces found
 **Scoreboard** (Supabase): 39 accounts total, 3 in the last 7 d, 0 today. src=email/gso visits: 9 all-time (no change).
 **Replies:** 0 from 27 gso emails (Dec 11/14/15). **2 bounces from Dec 15:** president@fmacalpoly.com (domain doesn't exist; ARTEMIS's source page was stale) and uoig@uoregon.edu (**550 5.7.0 Spam rejected** by uoregon.edu). Both marked `bounced: true`. Reevaluation filed.

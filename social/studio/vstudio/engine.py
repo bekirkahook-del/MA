@@ -1,15 +1,16 @@
 """The build engine: spec -> timeline -> shots (parallel, cached) -> composite -> mix -> QA -> report."""
 import hashlib, json, math, os, re, shutil, subprocess, sys, time
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STUDIO = os.path.dirname(HERE)
 sys.path.insert(0, HERE); sys.path.insert(0, STUDIO)
-import gfx, voice, vqa as qa  # noqa: E402
+import gfx, layout, voice, vqa as qa  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
+CPUS = max(1, os.cpu_count() or 2)
 
 
 # ---------------------------------------------------------------- time anchors
@@ -224,13 +225,20 @@ def render_shot(job):
     elif typ == 'still':
         cmd = [sys.executable, os.path.join(STUDIO, 'still2motion.py'), job['img'], tmp, '--dur', f'{dur:.4f}',
                '--move', job.get('move', 'push')]
+        cmd += ['--fps', str(FPS)]
+        if job.get('frame'):
+            cmd += ['--frame', ','.join(str(x) for x in job['frame'])]
+        if job.get('open'):
+            cmd += ['--open', ','.join(str(x) for x in job['open'])]
         if job.get('shake'):
             cmd += ['--shake', str(job['shake'])]
         if job.get('punch_rel') is not None:
             cmd += ['--punch-at', f"{job['punch_rel']:.3f}"]
-        if not job.get('cutout', True):
-            cmd += ['--no-cutout']
-        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if job.get('cutout') is not None:     # unset = still2motion decides (flat graphics are never cut out)
+            cmd += ['--cutout' if job['cutout'] else '--no-cutout']
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode:                      # the old version threw the reason away
+            raise RuntimeError('still2motion failed on ' + job['img'] + ': ' + (r.stderr or r.stdout)[-800:])
     elif typ == 'clip':
         ss = job.get('start', 0)
         loop = ['-stream_loop', '-1'] if job.get('loop') else []   # default: hold the last frame, never restart
@@ -286,6 +294,50 @@ def load_spec(path):
     return spec
 
 
+def cta_line_at(lines, words, s_, e_):
+    """When each end-card line should land: the moment the voice says it, else CTA_STEP after the line before it."""
+    said = [(_norm(w[0]), w[1] - s_) for w in words if s_ - .1 <= w[1] < e_]
+    at = []
+    for k, ln in enumerate((lines or ['', '', ''])[:3]):
+        t = ln[0] if isinstance(ln, (list, tuple)) else ln
+        toks = [x for x in (_norm(y) for y in re.split(r'[\s/·]+', t)) if x and x not in STOP]
+        keys = {'mnaprepcom', 'mnaprep', 'mna'} if 'mnaprep' in _norm(t) else set(toks[:2])
+        lo = at[-1] + .2 if at else 0.0
+        hit = next((max(0.0, a) for w, a in said if w in keys and a >= lo - .05), None)
+        t_ = 0.0 if k == 0 else hit if hit is not None else at[-1] + gfx.CTA_STEP
+        at.append(round(min(t_, max(0.0, e_ - s_ - .4)), 3))
+    return at
+
+
+def resolve_cards(spec, clock, words, shots=None, starts=None):
+    """Spec cards -> [(start, end, kind, params)] in seconds."""
+    cards = []
+    for c in spec.get('cards', []):
+        c = dict(c)
+        f_, t_ = c.pop('from'), c.pop('to')
+        s_, e_ = clock(f_), clock(t_)
+        if e_ <= s_:   # Dec 14: 'w:The' hit the first "the" (0.4 s); a card ending before it starts is always a wrong anchor
+            raise ValueError(f'card {c.get("lines")!r}: to {t_!r}={e_:.2f}s is not after from {f_!r}={s_:.2f}s '
+                             f'(an anchor word occurs earlier too: add #n)')
+        kind = c.pop('kind')
+        c.setdefault('zone', gfx.ZONE_DEFAULT[kind])
+        if c.pop('face_aware', False) and kind == 'rank' and c['zone'] == 'lower' and not spec.get('auto_layout', True):
+            c['y_shift'] = face_shift(shots, starts, s_)     # old way: push the card down. Auto-layout moves the picture up instead
+        if kind == 'cta' and 'line_at' not in c:
+            c['line_at'] = cta_line_at(c.get('lines'), words, s_, e_)
+        cards.append((s_, e_, kind, c))
+    # stacked rows that end together are one stack: give every row the same (largest) face shift, or they overlap
+    groups = {}
+    for s_, e_, kind, c in cards:
+        if kind == 'rank' and c.get('stack') is not None and 'y_shift' in c:
+            groups.setdefault(round(e_, 3), []).append(c)
+    for g in groups.values():
+        m = max(c['y_shift'] for c in g)
+        for c in g:
+            c['y_shift'] = m
+    return cards
+
+
 def build(spec_path, jobs=2, plan_only=False, log=print):
     T = {}
     t0 = time.time()
@@ -324,13 +376,25 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
     starts = [clock(s.get('at', 0)) for s in shots]
     starts[0] = 0.0
     bounds = [round(x * FPS) for x in starts] + [round(total * FPS)]
-    plan = []
+    sec = [b_ / FPS for b_ in bounds]
     for k, s in enumerate(shots):
         n = bounds[k + 1] - bounds[k]
         if n < 6:
             raise ValueError(f"shot {k} ({s.get('type')} at {s.get('at')}) is only {n} frames: check anchors")
-        job = {k_: v for k_, v in s.items() if k_ not in ('at',)}
-        job.update(id=k, n=n, t0=bounds[k] / FPS, t1=bounds[k + 1] / FPS, vo=vo, fps=FPS, grade=spec.get('grade'))
+        if s.get('punch') is not None:
+            s['punch_rel'] = clock(s['punch']) - sec[k]
+    caps = chunk_captions(words, spec.get('captions', {}), total)
+    cap_pref = spec.get('captions', {}).get('zone', 'lower')
+    lint(spec, words)
+    cards = resolve_cards(spec, clock, words, shots, starts)
+    if spec.get('auto_layout', True):
+        for note in layout.auto(shots, sec, cards, caps, cap_pref):
+            log('  layout: ' + note)
+    plan = []
+    for k, s in enumerate(shots):
+        n = bounds[k + 1] - bounds[k]
+        job = {k_: v for k_, v in s.items() if k_ not in ('at', 'todo', 'still', 'face', 'layout')}
+        job.update(id=k, n=n, t0=sec[k], t1=sec[k + 1], vo=vo, fps=FPS, grade=spec.get('grade'))
         if s.get('type') == 'talk':
             job['words'] = words
             job.setdefault('engine', 'lips')   # in the cache key, so switching engines re-renders
@@ -338,54 +402,36 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
             job['engine_rev'] = hashlib.sha1(open(os.path.join(STUDIO, 'talk', 'lips.py'), 'rb').read() + open(os.path.join(HERE, 'body.py'), 'rb').read() + open(os.path.join(STUDIO, 'talk', 'latentsync_cpu.py'), 'rb').read()).hexdigest()[:8]
         if s.get('type') == 'color':
             job['color_rev'] = 2   # v2: drifting gradient (cache key, so old flat fills re-render)
-        if s.get('punch') is not None:
-            job['punch_rel'] = clock(s['punch']) - job['t0']
+        if s.get('type') == 'still':
+            job['still_rev'] = 3   # v3: cached mattes, sub-pixel moves, --frame
+            if job.get('zoom'):    # drawn from the full-resolution still, not blown up from the finished 1080 px shot
+                job['open'] = job.pop('zoom')
         files = [s.get('img'), s.get('src')] + ([os.path.join(s['set'], f) for f in sorted(os.listdir(s['set']))]
                                                if s.get('type') == 'puppet' else [])
-        key = _hash({k_: v for k_, v in job.items() if k_ not in ('id', 'vo', 'zoom', 'cam_push', 'enter')},  # composite-only keys stay out of the cache key
+        # composite-only keys and the absolute start time stay out of the key: moving a shot must not re-render it
+        skip = {'id', 'vo', 'zoom', 'cam_push', 'enter', 'punch'} | (set() if s['type'] in ('puppet', 'talk') else {'t0', 't1'})
+        key = _hash({k_: v for k_, v in job.items() if k_ not in skip},
                     files + ([vo] if s['type'] in ('puppet', 'talk') else []))
-        job['out'] = os.path.join(cache, 'shots', f"{k:02d}-{s['type']}-{key}.mp4")
+        job['out'] = os.path.join(cache, 'shots', f"{s['type']}-{key}.mp4")
         plan.append(job)
     log(f"timeline: {total:.2f}s, {len(plan)} shots, {len(words)} words")
     for j in plan:
         log(f"  {j['id']:>2} {j['type']:<7} {j['t0']:6.2f}-{j['t1']:6.2f}  {j['n']:>3}f  "
             f"{os.path.basename(j.get('set') or j.get('img') or j.get('src') or '')}"
             f"{'  (cached)' if os.path.exists(j['out']) else ''}")
-    caps = chunk_captions(words, spec.get('captions', {}), total)
-    global CAP_PREF
-    CAP_PREF = spec.get('captions', {}).get('zone', 'lower')
-    _OV.clear()
-    lint(spec, words)
-    cards = []
-    for c in spec.get('cards', []):
-        c = dict(c)
-        f_, t_ = c.pop('from'), c.pop('to')
-        s_, e_ = clock(f_), clock(t_)
-        if e_ <= s_:   # Dec 14: 'w:The' hit the first "the" (0.4 s); a card ending before it starts is always a wrong anchor
-            raise ValueError(f'card {c.get("lines")!r}: to {t_!r}={e_:.2f}s is not after from {f_!r}={s_:.2f}s '
-                             f'(an anchor word occurs earlier too: add #n)')
-        kind = c.pop('kind')
-        c.setdefault('zone', gfx.ZONE_DEFAULT[kind])
-        if c.pop('face_aware', False) and kind == 'rank' and c['zone'] == 'lower':
-            c['y_shift'] = face_shift(shots, starts, s_)
-        cards.append((s_, e_, kind, c))
-    # stacked rows that end together are one stack: give every row the same (largest) face shift, or they overlap
-    groups = {}
-    for s_, e_, kind, c in cards:
-        if kind == 'rank' and c.get('stack') is not None and 'y_shift' in c:
-            groups.setdefault(round(e_, 3), []).append(c)
-    for g in groups.values():
-        m = max(c['y_shift'] for c in g)
-        for c in g:
-            c['y_shift'] = m
     if plan_only:
         for s, e, txt, hl in caps:
             log(f'  cap {s:6.2f}-{e:6.2f}  {txt}  [{hl}]')
-        return {'plan': plan, 'captions': caps}
+        return {'plan': plan, 'captions': caps, 'cards': cards, 'words': words, 'total': total}
+
+    # the mix (and the check that every word survives it) needs no pictures: run it beside the render
+    mix = os.path.join(cache, 'mix.wav')
+    side = ThreadPoolExecutor(1)
+    heard = side.submit(clear_mix, spec, vo, total, [j['t0'] for j in plan[1:]], clock, mix, words, cache, log)
 
     # shots, in parallel, skipping cached ones
     t1 = time.time()
-    todo = [j for j in plan if not os.path.exists(j['out'])]
+    todo = list({j['out']: j for j in plan if not os.path.exists(j['out'])}.values())
     times = {}
     if todo:
         # puppet shots first (slowest); puppet rig prep is cached on disk, so prep it once before fanning out
@@ -396,9 +442,23 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
             pick = lambda *names: next((os.path.join(d, x) for x in names if os.path.exists(os.path.join(d, x))), None)
             puppet.prep_rig(pick('open.png', 'open.jpg'), pick('closed.png', 'closed.jpg'),
                             pick('blink.png', 'blink.jpg'), pup.get('face'), cache=os.path.expanduser('~/.cache/puppet'))
-        # memory: a puppet worker peaks ~3 GB, a still (rembg) ~4 GB. Puppets fan out; stills run one at a time.
-        groups = [[j for j in todo if j['type'] == 'puppet'], [j for j in todo if j['type'] != 'puppet']]  # talk+still: 1 at a time
-        for grp, nw in ((groups[0], jobs), (groups[1], 1)):
+        # a new still needs its cut-out made first (one model load for all of them, ~4 GB); after that stills are
+        # light and render one per core. Library stills ship with their mattes, so usually nothing runs here.
+        import still2motion as s2m
+        fresh = sorted({j['img'] for j in todo if j['type'] == 'still' and j.get('cutout') is not False
+                        and not any(os.path.exists(os.path.join(d_, s2m.matte_key(j['img']) + '.png'))
+                                    for d_ in (s2m.LIB_MATTES, s2m.USER_MATTES))
+                        and (j.get('cutout') or not s2m.is_graphic(Image.open(j['img'])))})
+        if fresh:
+            log(f'  cutting out {len(fresh)} new still(s)')
+            r = subprocess.run([sys.executable, os.path.join(STUDIO, 'still2motion.py'), '--mattes', *fresh],
+                               capture_output=True, text=True)
+            if r.returncode:
+                raise RuntimeError('matte failed: ' + (r.stderr or r.stdout)[-800:])
+        # memory: a puppet worker peaks ~3 GB and talk more, so those stay limited; everything else is one per core
+        groups = [([j for j in todo if j['type'] == 'puppet'], jobs), ([j for j in todo if j['type'] == 'talk'], 1),
+                  ([j for j in todo if j['type'] not in ('puppet', 'talk')], max(jobs, CPUS))]
+        for grp, nw in groups:
             if not grp:
                 continue
             grp.sort(key=lambda j: -j['n'])
@@ -411,81 +471,170 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
     # composite
     t2 = time.time()
     silent = os.path.join(cache, 'video_noaudio.mp4')
-    composite(plan, caps, cards, spec, silent, total)
+    fresh_segs = composite(plan, caps, cards, spec, silent, cache)
     T['composite'] = round(time.time() - t2, 1)
 
     # audio
     t3 = time.time()
-    mix = os.path.join(cache, 'mix.wav')
-    cut_times = [j['t0'] for j in plan[1:]]
-    mix_audio(spec, vo, total, cut_times, clock, mix)
+    heard = heard.result(); side.shutdown()
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', silent, '-i', mix, '-c:v', 'copy', '-c:a', 'aac',
                     '-b:a', '256k', '-shortest', '-movflags', '+faststart', out], check=True)
     T['audio+mux'] = round(time.time() - t3, 1)
 
     # QA
     report = qa.check(out, expect_dur=total)
+    if heard.get('checked'):
+        lost = heard['voice_misses'] + heard['mix_misses_left']
+        report['every word is heard right'] = {'pass': not lost, 'value': [f'{a} -> {b or "(nothing)"} @{t}s' for a, b, t, _ in lost][:4]}
+        report['_all_pass'] = report['_all_pass'] and not lost
+    wrong = text_check(out, caps, cards, FPS, total)
+    report['right text on screen'] = {'pass': not wrong, 'value': [f'"{t}" @{at}s ({share:.0%} off)' for at, t, share in wrong][:6]}
+    report['_all_pass'] = report['_all_pass'] and not wrong
     T['total'] = round(time.time() - t0, 1)
     rep = {'out': out, 'duration': round(total, 2), 'shots': len(plan), 'rendered': len(todo),
-           'cached': len(plan) - len(todo), 'timings_s': T, 'qa': report,
+           'cached': len(plan) - len(todo), 'segments_drawn': fresh_segs, 'timings_s': T, 'qa': report,
+           'hearing': heard,
            'credits': spec.get('credits', {}), 'captions': [c[2] for c in caps]}
+    rep['sheet'] = sheet(out, total, words)
+    import pipeline
+    raw = json.load(open(spec_path))
+    if os.path.basename(spec_path) == 'spec.json':
+        rep['build'] = pipeline.keep_build(spec['_base'], raw, out)
     json.dump(rep, open(os.path.splitext(out)[0] + '.report.json', 'w'), indent=1)
     shutil.copy(os.path.join(cache, 'words_final.json'), os.path.splitext(out)[0] + '.words.json')
     return rep
 
 
-def composite(plan, caps, cards, spec, out, total):
-    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
-                            '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17',
-                            '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
-    cut_punch = spec.get('cut_punch', 0.06)
-    i = 0
+COMP_REV = 1     # bump when the compositor draws something differently
+
+
+def _gfx_rev():
+    return hashlib.sha1(b''.join(open(os.path.join(HERE, f), 'rb').read() for f in ('gfx.py',))).hexdigest()[:10] + f'-{COMP_REV}'
+
+
+def composite(plan, caps, cards, spec, out, cache):
+    """Draw captions + cards on every shot, one process per core, one file per shot, then join them without
+    re-encoding. Each finished segment is cached by what is on it, so changing one card redraws one shot (seconds),
+    not the whole video. Returns how many segments had to be drawn."""
+    d = os.path.join(cache, 'segs')
+    os.makedirs(d, exist_ok=True)
+    rev = _gfx_rev()
+    jobs = []
     for j in plan:
-        dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', j['out'], '-an', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
-                                '-'], stdout=subprocess.PIPE)
-        for k in range(j['n']):
-            buf = dec.stdout.read(W * H * 3)
-            if len(buf) < W * H * 3:
-                raise RuntimeError(f"shot {j['id']} ended early at frame {k}/{j['n']}")
-            sec = i / FPS
-            fr = Image.frombuffer('RGB', (W, H), buf)
-            # cut punch: each new shot lands 6% zoomed and settles in 4 frames (energy on every cut)
-            if cut_punch and j['id'] > 0 and k < 4 and j.get('enter', 'punch') == 'punch':
-                sc = 1 + cut_punch * (1 - k / 4) ** 2
-                w2, h2 = int(W * sc), int(H * sc)
-                fr = fr.resize((w2, h2), Image.BILINEAR).crop(((w2 - W) // 2, (h2 - H) // 2,
-                                                                (w2 - W) // 2 + W, (h2 - H) // 2 + H))
-            # face open (Dec 14, Bekir: "people like to see the video start with a view of jake"): shot starts
-            # punched in on the face and eases out. zoom = [start_scale, end_scale, face_y_frac, seconds]
-            zm = j.get('zoom')
-            if zm:
-                z0, z1, fy, zs = zm
-                e = min(1.0, k / max(1, zs * FPS)); e = e * e * (3 - 2 * e)
-                sc = z0 + (z1 - z0) * e
-                if sc > 1.001:
-                    w2, h2 = int(W * sc), int(H * sc)
-                    big = fr.resize((w2, h2), Image.BICUBIC)
-                    cy = int(fy * h2 - fy * H)
-                    cx = (w2 - W) // 2
-                    fr = big.crop((cx, max(0, min(h2 - H, cy)), cx + W, max(0, min(h2 - H, cy)) + H))
-            # living camera on talking shots: slow push + tiny breathing drift (a locked-off frame reads as fake)
-            push = j.get('cam_push', 0.03 if j['type'] == 'talk' else 0)
-            if push:
-                e = (k / max(1, j['n'] - 1)); e = e * e * (3 - 2 * e)
-                sc = 1 + push * e + 0.0015 * math.sin(2 * math.pi * k / (FPS * 3.1))
-                dy = 2 * math.sin(2 * math.pi * k / (FPS * 4.3))
-                w2, h2 = int(W * sc), int(H * sc)
-                big = fr.resize((w2, h2), Image.BICUBIC)
-                cx, cy = (w2 - W) // 2, int((h2 - H) * 0.42 + dy)
-                fr = big.crop((cx, max(0, min(h2 - H, cy)), cx + W, max(0, min(h2 - H, cy)) + H))
-            fr = fr.convert('RGBA')
-            fr.alpha_composite(overlay_at(sec, caps, cards))
-            enc.stdin.write(fr.convert('RGB').tobytes())
-            i += 1
-        dec.stdout.close(); dec.wait()
+        near = lambda s, e: s < j['t1'] and e > j['t0']
+        cs = [(round(s - j['t0'], 3), round(e - j['t0'], 3), k, p) for s, e, k, p in cards if near(s, e)]
+        cp = [(round(s - j['t0'], 3), round(e - j['t0'], 3), t, h) for s, e, t, h in caps if near(s, e)]
+        g = {'src': os.path.basename(j['out']), 'n': j['n'], 'fps': FPS, 'cards': cs, 'caps': cp, 'type': j['type'],
+             'zoom': j.get('zoom'), 'cam_push': j.get('cam_push'), 'enter': j.get('enter'), 'first': j['id'] == 0,
+             'cut_punch': spec.get('cut_punch', 0.06), 'pref': spec.get('captions', {}).get('zone', 'lower'), 'rev': rev}
+        g['key'] = _hash(g)
+        g['in'], g['out'] = j['out'], os.path.join(d, g['key'] + '.mp4')
+        jobs.append(g)
+    todo = sorted({g['out']: g for g in jobs if not os.path.exists(g['out'])}.values(), key=lambda g: -g['n'])
+    if todo:
+        with ProcessPoolExecutor(max_workers=min(CPUS, len(todo))) as ex:
+            list(ex.map(draw_segment, todo))
+    lst = os.path.join(cache, 'segs.txt')
+    with open(lst, 'w') as f:
+        for g in jobs:
+            f.write(f"file '{g['out']}'\nduration {g['n'] / FPS:.6f}\n")
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy',
+                    '-video_track_timescale', str(FPS * 512), out], check=True)
+    want, got = sum(g['n'] for g in jobs), nframes(out)
+    if got != want:
+        raise RuntimeError(f'join lost frames: {got} of {want}')
+    return len(todo)
+
+
+def draw_segment(g):
+    """One shot with everything on top of it -> one mp4 (worker process)."""
+    import cv2
+    cv2.setNumThreads(1)
+    global CAP_PREF
+    CAP_PREF = g['pref']
+    fps, n = g['fps'], g['n']
+    tmp = g['out'] + f'.{os.getpid()}.tmp.mp4'
+    # colors: raw RGB -> BT.709 and tagged so. Untagged BT.601 (the old default) shows shifted skin and greens in every app.
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
+                            '-r', str(fps), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv',
+                            '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-threads', '1', '-bf', '2',
+                            '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc',
+                            'bt709', '-video_track_timescale', str(fps * 512), tmp], stdin=subprocess.PIPE)
+    dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-threads', '1', '-i', g['in'], '-an', '-f', 'rawvideo',
+                            '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    size = W * H * 3
+    for k in range(n):
+        buf = dec.stdout.read(size)
+        if len(buf) < size:
+            raise RuntimeError(f"{g['src']} ended early at frame {k}/{n}")
+        fr = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
+        sc, ty = camera(g, k)
+        if sc > 1.0005:
+            A = np.float32([[sc, 0, W / 2 * (1 - sc)], [0, sc, ty]])
+            fr = cv2.warpAffine(fr, A, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        ov = overlay_at(k / fps, g['caps'], g['cards'])
+        if ov is not None:
+            x0, y0, x1, y1, rgb, inv = ov
+            if not fr.flags.writeable:
+                fr = fr.copy()
+            fr[y0:y1, x0:x1] = cv2.add(rgb, cv2.multiply(fr[y0:y1, x0:x1], inv, scale=1 / 255))
+        enc.stdin.write(fr.tobytes())
+    dec.stdout.close(); dec.wait()
     enc.stdin.close()
     if enc.wait():
         raise RuntimeError('encode failed')
+    os.replace(tmp, g['out'])
+
+
+def camera(g, k):
+    """Compositor camera at frame k: (scale, y offset px), always centred in x. Sub-pixel, so slow moves do not jitter."""
+    fps, sc, ty = g['fps'], 1.0, 0.0
+
+    def add(s, anchor, dy=0.0):      # zoom by s about a horizontal line `anchor` (0 top .. 1 bottom)
+        nonlocal sc, ty
+        off = min(0.0, max(H - H * s, -(anchor * (H * s - H) + dy)))
+        sc, ty = sc * s, ty * s + off
+    # cut punch: each new shot lands 6% zoomed and settles in 4 frames (energy on every cut)
+    if g['cut_punch'] and not g['first'] and k < 4 and (g.get('enter') or 'punch') == 'punch':
+        add(1 + g['cut_punch'] * (1 - k / 4) ** 2, .5)
+    # face open (Dec 14, Bekir: "people like to see the video start with a view of jake"): shot starts
+    # punched in on the face and eases out. zoom = [start_scale, end_scale, face_y_frac, seconds]
+    if g.get('zoom'):
+        add(*layout.zoom_state(g['zoom'], k / fps))
+    # living camera on talking shots: slow push + tiny breathing drift (a locked-off frame reads as fake)
+    push = g['cam_push'] if g.get('cam_push') is not None else (0.03 if g['type'] == 'talk' else 0)
+    if push:
+        e = k / max(1, g['n'] - 1); e = e * e * (3 - 2 * e)
+        add(1 + push * e + 0.0015 * math.sin(2 * math.pi * k / (fps * 3.1)), .42, 2 * math.sin(2 * math.pi * k / (fps * 4.3)))
+    return sc, ty
+
+
+def sheet(video, total, words):
+    """Contact sheet for the judge: every 0.5 s for 3 s, then every 2 s, with the time and the words being said."""
+    ts = [round(x * .5, 2) for x in range(6)] + [round(3 + 2 * x, 2) for x in range(int(max(0, total - 3) // 2) + 1)]
+    ts = [t for t in ts if t < total - .05] + [round(total - .1, 2)]
+
+    def grab(t):
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t:.2f}', '-i', video, '-frames:v', '1', '-vf',
+                            'scale=360:640', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True)
+        return Image.frombytes('RGB', (360, 640), r.stdout) if len(r.stdout) == 360 * 640 * 3 else None
+    with ThreadPoolExecutor(CPUS) as ex:
+        ims = list(ex.map(grab, ts))
+    from PIL import ImageDraw
+    cols = 6
+    rows = -(-len(ts) // cols)
+    out = Image.new('RGB', (cols * 370, rows * 690), 'white')
+    d = ImageDraw.Draw(out)
+    for i, (t, im) in enumerate(zip(ts, ims)):
+        x, y = (i % cols) * 370, (i // cols) * 690
+        if im:
+            out.paste(im, (x, y + 44))
+        said = ' '.join(w[0] for w in words if t - .6 <= w[1] <= t + .6)
+        d.text((x + 4, y + 2), f'{t:.1f}s', fill='black', font=gfx.font(gfx.FONT_B, 20))
+        d.text((x + 4, y + 24), said[:40], fill=(90, 90, 90), font=gfx.font(gfx.FONT_B, 15))
+    p = os.path.splitext(video)[0] + '.sheet.jpg'
+    out.save(p, quality=85)
+    return p
 
 
 _OV = {}
@@ -509,12 +658,14 @@ CAP_PREF = 'lower'   # spec captions.zone: 'top' keeps captions in one place whe
 
 
 def overlay_at(sec, caps, cards):
-    """Cards + captions for one frame. Layers are cached once their pop-in is over (most frames are static)."""
+    """Cards + captions for one frame: (x0, y0, x1, y1, premultiplied rgb, inverse alpha) or None when nothing is up.
+    Layers are cached once their pop-in is over (most frames are static)."""
     active, busy, hide = [], set(), False
     for k, (s, e, kind, params) in enumerate(cards):
         if s <= sec < e:
             age = sec - s
-            state = int(age / 0.4) % 3 if kind == 'suspense' else (round(age * 30) if age < 0.25 else 'static')
+            state = round(age * 30) if age < 0.25 else int(age / 0.4) % 3 if kind == 'suspense' else (
+                gfx.cta_state(age, params.get('line_at')) if kind == 'cta' else 'static')
             active.append(('card', k, state, age))
             if not params.get('caps_free'):   # APOLLO Dec 16: a chip that ends above the caption band (y 1250) leaves captions in place
                 busy.add(params['zone'])
@@ -530,9 +681,13 @@ def overlay_at(sec, caps, cards):
                 if s <= sec < e:
                     age = sec - s
                     active.append(('cap', k, round(age * 30) if age < 0.1 else 'static', age))
-    key = (zone,) + tuple(a[:3] for a in active)
+    # keyed by what is drawn, never by list position: every segment brings its own list and one worker draws many
+    key = (zone,) + tuple((typ, json.dumps(cards[k][2:] if typ == 'card' else caps[k][2:], sort_keys=True, default=str), state)
+                          for typ, k, state, _ in active)
     if key in _OV:
         return _OV[key]
+    if not active:
+        return None
     layer = Image.new('RGBA', (W, H))
     for typ, k, state, age in active:
         if typ == 'card':
@@ -541,10 +696,48 @@ def overlay_at(sec, caps, cards):
         else:
             s, e, txt, hl = caps[k]
             layer.alpha_composite(gfx.caption(txt, hl, age, y=gfx.CAP_Y[zone]))
-    if len(_OV) > 200:
+    bb = layer.getchannel('A').getbbox()
+    res = None
+    if bb:
+        a = np.asarray(layer.crop(bb), np.uint16)
+        al = a[..., 3:]
+        res = (*bb, ((a[..., :3] * al + 127) // 255).astype(np.uint8), np.repeat(255 - al, 3, 2).astype(np.uint8))
+    if len(_OV) > 40:       # ~6 MB each, and one cache per worker process
         _OV.clear()
-    _OV[key] = layer
-    return layer
+    _OV[key] = res
+    return res
+
+
+def text_check(path, caps, cards, fps, total):
+    """Does the finished video show the right words? At the middle of every caption and card, compare the solid text
+    pixels of the real frame with what belongs there. Returns [(second, text, share wrong in the worst strip)].
+    Why: Dec 21, a build drew "North Carolina" over "Michigan" and all 12 other checks passed."""
+    want = {}
+    for s, e, txt, *_ in caps:
+        want.setdefault(int((s + e) / 2 * fps), txt)
+    for s, e, kind, p in cards:
+        want.setdefault(int((s + min(e, total)) / 2 * fps), f'{kind} card')
+    last = int(total * fps) - 1
+    want = {n: t for n, t in want.items() if 0 <= n <= last}
+    _OV.clear()
+    pick = '+'.join(f'eq(n\\,{n})' for n in sorted(want))
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-an', '-vf', f"select='{pick}',scale=in_color_matrix=bt709",
+                          '-fps_mode', 'passthrough', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE, check=True).stdout
+    bad = []
+    for i, n in enumerate(sorted(want)):
+        fr = np.frombuffer(raw[i * W * H * 3:(i + 1) * W * H * 3], np.uint8)
+        ov = overlay_at(n / fps, caps, cards)
+        if ov is None or fr.size < W * H * 3:
+            continue
+        x0, y0, x1, y1, rgb, inv = ov
+        solid = inv[..., 0] <= 2
+        off = (np.abs(fr.reshape(H, W, 3)[y0:y1, x0:x1].astype(np.int16) - rgb).max(axis=2) > 70) & solid
+        # strip by strip: over the whole picture a big card hides a wrong caption (its panel is always right)
+        worst = max((off[y:y + 50].sum() / solid[y:y + 50].sum() for y in range(0, y1 - y0, 50)
+                     if solid[y:y + 50].sum() >= 400), default=0)
+        if worst > .15:
+            bad.append((round(n / fps, 2), want[n], round(float(worst), 2)))
+    return bad
 
 
 def lint(spec, words):
@@ -559,19 +752,19 @@ def lint(spec, words):
             if txt and ' '.join(txt) not in ' '.join(said):
                 raise ValueError(f'lint: hook card {c.get("lines")!r} is not said in the voice; match the words '
                                  f'or set "lint_ok": true for a deliberate paraphrase')
-    # 3. Safe zone (Dec 15 critic C2): TikTok/Reels draw the username + caption over the bottom ~450 px.
-    #    Render each text/hook card once; nothing opaque may reach below y=1430 (the CTA card is exempt: own layout).
-    for c in spec.get('cards', []):
-        kind = c.get('kind')
-        if kind not in ('hook', 'text') or c.get('lint_ok'):
-            continue
-        params = {k: v for k, v in c.items() if k not in ('kind', 'from', 'to', 'hide_captions', 'face_aware', 'lint_ok')}
-        params.setdefault('zone', gfx.ZONE_DEFAULT[kind])
-        bb = gfx.CARDS[kind](1.0, **params).getchannel('A').point(lambda a: 255 if a > 40 else 0).getbbox()
-        if bb and params.get('caps_free') and bb[3] > 1240:   # caps_free chips must clear the caption band (y 1250)
-            raise ValueError(f'lint: caps_free {kind} card {c.get("lines")!r} reaches y={bb[3]} (> 1240, captions start at 1250)')
-        if bb and bb[3] > 1430:
-            raise ValueError(f'lint: {kind} card {c.get("lines")!r} reaches y={bb[3]} (> 1430, the app UI band)')
+    # 3. Safe zone (Dec 15 critic C2): layout.fit_card moves and shrinks cards out of the app UI band. Only a spec that
+    #    turns auto_layout off is checked (and refused) here. Shadows no longer count.
+    if not spec.get('auto_layout', True):
+        for c in spec.get('cards', []):
+            kind = c.get('kind')
+            if kind not in ('hook', 'text') or c.get('lint_ok'):
+                continue
+            params = {k: v for k, v in c.items() if k not in ('kind', 'from', 'to')}
+            params.setdefault('zone', gfx.ZONE_DEFAULT[kind])
+            bb = layout.card_box(kind, params)
+            top = layout.CAPS_FREE_MAX if params.get('caps_free') else layout.UI_BOTTOM
+            if bb and bb[3] > top:
+                raise ValueError(f'lint: {kind} card {c.get("lines")!r} reaches y={bb[3]} (> {top})')
     try:
         banned = json.load(open(os.path.join(STUDIO, '..', 'vid', 'lib', 'jake', 'faces.json'))).get('_banned', {})
     except (OSError, ValueError):
@@ -582,14 +775,16 @@ def lint(spec, words):
             raise ValueError(f'lint: still {b} is banned: {banned[b]}')
 
 
-def mix_audio(spec, vo, D, cut_times, clock, out):
+def mix_audio(spec, vo, D, cut_times, clock, out, dips=()):
+    """voice + ducked music + whooshes + sound effects -> -14 LUFS. dips = [(start, end, gain)]: moments where
+    everything under the voice steps back so a word stays clear (found by clear_mix)."""
     sfx = []
     if spec.get('whoosh'):
         sfx += [(spec['whoosh'], c - 0.12, spec.get('whoosh_gain', 0.45)) for c in cut_times]
     sfx += [(s['file'], clock(s['at']), s.get('gain', 0.8)) for s in spec.get('sfx', [])]
     inputs = ['-i', vo]
     filt = [f'[0:a]apad,atrim=0:{D:.3f},asplit=2[vo][sc]']
-    labels = ['[vo]']
+    labels = []
     n = 1
     if spec.get('music'):
         m = spec['music']
@@ -598,7 +793,7 @@ def mix_audio(spec, vo, D, cut_times, clock, out):
         filt += [f"[1:a]atrim=0:{D:.3f},volume={m.get('gain', 0.3)},afade=t=in:d=0.3,"
                  f"afade=t=out:st={max(0, D - 0.6):.3f}:d=0.6[mus]",
                  # duck ratio per spec (APOLLO, Dec 11 critic: ratio 6 left the gaps at about -49 dB, no audible bed)
-                 f"[mus]asplit=2[mus1][mus2]",
+                 "[mus]asplit=2[mus1][mus2]",
                  f"[mus1][sc]sidechaincompress=threshold=0.03:ratio={m.get('duck_ratio', 6)}:attack=15:release=350[duck0]",
                  # floor: an unducked copy ~14 dB under the bed, so gaps between lines never fall silent
                  # (Dec 13 critic: -41 to -51 dB holes; the duck never released in sub-second gaps)
@@ -613,17 +808,57 @@ def mix_audio(spec, vo, D, cut_times, clock, out):
         ms = int(max(0, at) * 1000)
         filt.append(f'[{n + k}:a]volume={g},adelay={ms}|{ms},apad,atrim=0:{D:.3f}[s{k}]')
         labels.append(f'[s{k}]')
-    filt.append(''.join(labels) + f'amix=inputs={len(labels)}:normalize=0:dropout_transition=0,'
-                f'loudnorm=I=-14:TP=-2.5:LRA=9,alimiter=limit=0.82,atrim=0:{D:.3f}[out]')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', ';'.join(filt), '-map', '[out]',
-                    '-ar', '48000', '-ac', '2', out], check=True)
-    # one-pass loudnorm + limiter lands ~1 LU low on short VO mixes (Dec 10 film: -15.1). Measure, then trim to -14.
-    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', out, '-af', 'ebur128', '-f', 'null', '-'],
+    if labels:
+        dip = ''.join(f",volume='if(between(t,{a:.3f},{b:.3f}),{g},1)':eval=frame" for a, b, g in dips)
+        filt.append(''.join(labels) + f'amix=inputs={len(labels)}:normalize=0:dropout_transition=0{dip}[bed]')
+        filt.append('[vo][bed]amix=inputs=2:normalize=0:dropout_transition=0[pre]')
+    else:
+        filt.append('[vo]anull[pre]')
+    # Loudness: measure, then ONE fixed gain and a limiter. The old one-pass loudnorm rode the level up and down through
+    # the voice, landed ~1 LU low and lifted the bed between words.
+    raw = out + '.raw.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', ';'.join(filt), '-map', '[pre]',
+                    '-ar', '48000', '-ac', '2', '-c:a', 'pcm_f32le', raw], check=True)
+    gain = -14.0 - (lufs(raw) or -14.0)
+    for _ in range(3):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af',
+                        f'volume={gain:.2f}dB,alimiter=limit=0.75:attack=4:release=60:level=0,atrim=0:{D:.3f}',
+                        '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s16le', out], check=True)
+        got = lufs(out)
+        if got is None or abs(got + 14) <= 0.3:
+            break
+        gain += -14 - got           # the limiter ate some of it: push once more
+    os.remove(raw)
+    return got
+
+
+def lufs(path):
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'ebur128', '-f', 'null', '-'],
                        stderr=subprocess.PIPE, text=True)
     m = re.findall(r'I:\s+(-?\d+\.\d) LUFS', r.stderr)
-    if m and abs(float(m[-1]) + 14) > 0.3:
-        g = -14 - float(m[-1]); tmp = out + '.lv.wav'
-        print(f'loudness trim: measured {m[-1]} LUFS, gain {g:+.2f} dB', flush=True)
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-af', f'volume={g:.2f}dB,alimiter=limit=0.89:level=0',
-                        '-ar', '48000', '-ac', '2', tmp], check=True)
-        os.replace(tmp, out)
+    return float(m[-1]) if m else None
+
+
+def clear_mix(spec, vo, D, cut_times, clock, out, words, cache, log=print):
+    """Mix, listen to it, and step the music/effects back wherever a word gets lost; listen again (3 rounds at most).
+
+    Why: "elite" heard as "the lead" (Dec 21), "Biggest movers" as "David Hovers" (Dec 11) and a missing "One tab."
+    (Dec 16) each cost 5 points (D1) and a held video or a new voice take. The voice files are clean: the same words
+    transcribe right without the bed. The whoosh and music on top hid them, so the fix is free."""
+    dips, first = [], None
+    clean = voice.hear(vo, words, cache)
+    for rnd in range(4):
+        got = mix_audio(spec, vo, D, cut_times, clock, out, dips)
+        if clean is None:
+            log('  hearing check skipped: pip install faster-whisper')
+            return {'lufs': got, 'checked': False}
+        key = lambda m: (m[0], m[2])
+        miss = [m for m in voice.hear(out, words, cache) if key(m) not in {key(c) for c in clean}]
+        first = miss if first is None else first
+        if not miss or rnd == 3:
+            break
+        for said, heard, a, b in miss:
+            log(f'  "{said}" is heard as "{heard}" at {a:.1f}s under the music: clearing it')
+            dips = [d for d in dips if not (d[0] < b and d[1] > a)] + [(max(0, a - .35), b + .12, (.3, .1, 0)[rnd])]
+    return {'lufs': got, 'checked': True, 'voice_misses': clean, 'mix_misses_first': first, 'mix_misses_left': miss,
+            'dips': [[round(x, 2) for x in d] for d in dips]}

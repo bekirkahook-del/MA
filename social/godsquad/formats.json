@@ -1,0 +1,29 @@
+{
+ "_note": "Which format each posted video used. HERMES adds one row to 'posts' the first night a gs- video has numbers; views are read from SCOREBOARD.md, never typed here. ZEUS reads the ranking with: python3 social/studio/vstudio pick v1",
+ "formats": {
+  "v1": {
+   "edge-vs-you": "Someone the viewer's age is already ahead, then the tool that catches them up (\"My friend already has a coffee chat. With a VP. He's nineteen.\")",
+   "shocking-number": "Opens on the tool's own surprising number (\"My first DCF said the company was worth negative a billion.\")",
+   "jake-mistake": "Opens on Jake's own embarrassing answer (\"I said, vibes.\")",
+   "guess-the-answer": "Asks the viewer one real question from the tool, 2 s to answer, then shows it. Never tried yet"
+  },
+  "v2": {
+   "ranked-he-was-wrong": "Jake brags about his school, checks, and the list proves him wrong",
+   "ranked-surprise-fact": "Opens on the odd fact in the list (\"3 SEC schools. All T-24?\")",
+   "ranked-movers": "Who rose and fell since last year"
+  }
+ },
+ "not_ours": ["gs-3-statement-links", "gs-ev-vs-equity", "gs-analyst-job"],
+ "posts": [
+  {"slug": "gs-career-quiz", "slot": "v1", "format": "jake-mistake"},
+  {"slug": "gs-lbo-drivers", "slot": "v1", "format": "jake-mistake"},
+  {"slug": "gs-mental-math", "slot": "v1", "format": "jake-mistake"},
+  {"slug": "gs-cold-email", "slot": "v1", "format": "jake-mistake"},
+  {"slug": "gs-dcf-template", "slot": "v1", "format": "shocking-number"},
+  {"slug": "gs-recruiting-timeline", "slot": "v1", "format": "edge-vs-you"},
+  {"slug": "gs-ivy-ranked", "slot": "v2", "format": "ranked-he-was-wrong"},
+  {"slug": "gs-conference-champs", "slot": "v2", "format": "ranked-surprise-fact"},
+  {"slug": "gs-sec-tie", "slot": "v2", "format": "ranked-surprise-fact"},
+  {"slug": "gs-biggest-movers", "slot": "v2", "format": "ranked-movers"}
+ ]
+}

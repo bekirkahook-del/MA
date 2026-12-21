@@ -107,3 +107,70 @@ def prepare(spec_voice, cache_dir):
     write_wav(out, x)
     json.dump(words, open(os.path.join(cache_dir, 'words_final.json'), 'w'))
     return out, words, len(x) / SR
+
+
+# ---------------------------------------------------------------- does it say what we wrote?
+_NUM = dict(zero='0', one='1', two='2', three='3', four='4', five='5', six='6', seven='7', eight='8', nine='9', ten='10',
+            eleven='11', twelve='12', thirteen='13', fourteen='14', fifteen='15', sixteen='16', seventeen='17', eighteen='18',
+            nineteen='19', twenty='20', thirty='30', forty='40', fifty='50', sixty='60', seventy='70', eighty='80', ninety='90')
+
+
+def _tokens(words):
+    """[[word, start, end], ...] -> [(token, start, end)] with numbers and the site name written one way, so
+    "forty-two" = "42", "a hundred sixty K" = "160k" and "mnaprep.com" = "mnaprep dot com"."""
+    import re
+    out = []
+    for w, a, b in words:
+        t = w.lower().replace('\u2019', "'").replace('.com', ' dot com').replace('/', ' slash ')
+        t = re.sub(r'(\d),(\d)', r'\1\2', t).replace('%', ' percent').replace('$', '').replace('&', ' and ').replace("'", '')
+        for x in re.sub(r'[^a-z0-9 ]', ' ', t).split():
+            x = _NUM.get(x, x)
+            p = out[-1] if out else None
+            if x == 'hundred' and p and (p[0] == 'a' or p[0].isdigit()):
+                out[-1] = (str((1 if p[0] == 'a' else int(p[0])) * 100), p[1], b)
+            elif x.isdigit() and p and p[0].isdigit() and ((int(p[0]) in range(20, 100, 10) and 0 < int(x) < 10) or
+                                                           (int(p[0]) % 100 == 0 and 0 < int(p[0]) < 1000 and 0 < int(x) < 100)):
+                out[-1] = (str(int(p[0]) + int(x)), p[1], b)
+            elif x in ('k', 'm', 'b') and p and p[0].isdigit():
+                out[-1] = (p[0] + x, p[1], b)
+            else:
+                out.append((x, a, b))
+    return out
+
+
+def misheard(words, heard):
+    """What a listener gets wrong: [(said, heard, start, end)]. Both arguments are [[word, start, end], ...]."""
+    import difflib
+    a, b = _tokens(words), _tokens(heard)
+    ta, tb = [x[0] for x in a], [x[0] for x in b]
+    res = []
+    for op, i0, i1, j0, j1 in difflib.SequenceMatcher(None, ta, tb, autojunk=False).get_opcodes():
+        if op == 'equal':
+            continue
+        x, y = ''.join(ta[i0:i1]), ''.join(tb[j0:j1])
+        if x.replace('and', 'n') == y.replace('and', 'n'):        # "dead pan", "M and A" / "MNA": same sound
+            continue
+        if x and y and i1 - i0 == j1 - j0 == 1 and (x.startswith(y) or y.startswith(x)) and abs(len(x) - len(y)) <= 2:
+            continue                                              # "checked" / "check": nobody hears that
+        if i1 > i0:
+            t0, t1 = a[i0][1], a[i1 - 1][2]
+        else:
+            t0 = t1 = a[min(i0, len(a) - 1)][1]
+        res.append((' '.join(ta[i0:i1]), ' '.join(tb[j0:j1]), round(t0, 2), round(t1, 2)))
+    return res
+
+
+def hear(path, words, cache_dir):
+    """Transcribe audio the way a viewer hears it and compare with the words it should say. Cached by content.
+    Returns the misses, or None when faster-whisper is not installed."""
+    import importlib.util
+    if importlib.util.find_spec('faster_whisper') is None:
+        return None
+    os.makedirs(cache_dir, exist_ok=True)
+    p = os.path.join(cache_dir, 'heard-' + hashlib.sha1(open(path, 'rb').read()).hexdigest()[:12] + '.json')
+    if os.path.exists(p):
+        got = json.load(open(p))
+    else:
+        got = whisper_words(path)
+        json.dump(got, open(p, 'w'))
+    return misheard(words, got)

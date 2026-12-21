@@ -4,10 +4,31 @@ One JSON spec in, a finished, QA-checked 1080x1920 mp4 out. Everything except th
 talking-head clips) is made locally for 0 credits.
 
 ```
-python3 social/studio/vstudio plan  <spec.json>     # timeline, shot list, captions (no render)
-python3 social/studio/vstudio build <spec.json>     # render (parallel, cached) + mix + QA + report
-python3 social/studio/vstudio check <video.mp4>     # QA only
+bash social/studio/vstudio/setup.sh                            # once per container, about a minute
+python3 social/studio/vstudio next      <DATE/v1 folder>       # the one next step for this video; repeat until DONE
+python3 social/studio/vstudio pick      v1|v2                  # which format to make, from our own view counts
+python3 social/studio/vstudio stills    [set or mood]          # stills that belong together, least used first
+python3 social/studio/vstudio preflight <spec.json> [--fix]    # score the spec against the rubric before paying for anything
+python3 social/studio/vstudio plan      <spec.json>            # timeline, shot list, layout changes, captions (no render)
+python3 social/studio/vstudio build     <spec.json>            # render (parallel, cached) + mix + QA + contact sheet + report
+python3 social/studio/vstudio hear      <spec.json> [--save]   # is every word of the voice heard right? --save writes words.json
+python3 social/studio/vstudio brief|judge|posted <folder>      # blind judge prompt | save its answer | mark scheduled
+python3 social/studio/vstudio faces     <still.jpg>            # draw a still's face box on a grid
+python3 social/studio/vstudio check     <video.mp4>            # QA only
+python3 social/studio/vstudio/test_vstudio.py                  # tests (2 s)
 ```
+| File | Job |
+|---|---|
+| `engine.py` | timeline, lint, render, composite (segment by segment, cached), mix + `clear_mix()`, contact sheet |
+| `layout.py` | face boxes, moves cards out of the app UI, re-crops stills so no card covers a face |
+| `preflight.py` | the rubric as code: every miss that can be known from the spec, with its fix |
+| `pipeline.py` | `next` state machine, judge brief, verdict math, keeps every build so the best one posts |
+| `picker.py` | format choice from SCOREBOARD.md + `godsquad/formats.json` |
+| `voice.py` | voice timing, whisper check |
+| `gfx.py`, `tilemap.py`, `body.py`, `montage.py`, `vqa.py` | cards and captions, US map, talking body, montage, QA |
+
+Spec switches added Dec 21: `"auto_layout": false` (whole spec) or `"layout": "off"` (one shot) keep your own framing; `"face": [x0, y0, x1, y1]`
+or `"still": "x.jpg"` gives a clip a face box. Cut-outs of library stills live in `vid/lib/jake/mattes/`.
 Example spec: `social/vid/2026-12-07/bigeast/liam/spec.json` (34 s, 12 shots, 11 cards, 4 SFX).
 
 ## What it does
@@ -19,8 +40,8 @@ Example spec: `social/vid/2026-12-07/bigeast/liam/spec.json` (34 s, 12 shots, 11
 | Cards | `hook`, `title`, `rank` (lower third or center), `text`, `suspense`, `cta`. Captions move out of whatever zone a card uses; numbers are typed, never AI-drawn. |
 | Captions | Auto-chunked from the words (no orphan "the", numbers stay with their noun, abbreviations kept whole), replace map, phrase merge ("M and A Prep dot com" -> mnaprep.com), smart yellow highlight. |
 | Energy | Cut punch on every cut, whoosh on every cut, SFX on word anchors. |
-| Audio | Music ducked under voice (sidechain), loudnorm -14 LUFS, limiter (true peak < -1). |
-| QA | 11 checks: size, fps, codec, audio, length, timeline match, loudness, true peak, black frames, frozen frames, file size. |
+| Audio | Music ducked under voice (sidechain), one fixed gain to -14 LUFS, limiter (true peak < -1). The build then listens to its own mix: a word lost under the music gets the music dipped there, up to 3 rounds. |
+| QA | 12 checks: every word heard right in the final mix, size, fps, codec, audio, length, timeline match, loudness, true peak, black frames, frozen frames, file size. |
 | Report | `<out>.report.json` (timings, QA, credits), `<out>.words.json`. |
 
 ## Measured (Big East, Dec 7)

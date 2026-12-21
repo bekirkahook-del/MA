@@ -39,6 +39,18 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-21 (Mon, 1:17 AM ET) PROMETHEUS site run #13: DEMETER (Wharton)
+**Scoreboard:** 41 accounts total, 0 today, 2 in the last 7 d (prev 7 d: 3). Visits Dec 18-20: 18 / 9 / 23 (15 / 9 / 16 cities, no bot day). Visits with JS errors Dec 18-20: 1 / 0 / 0.
+**Funnel since Dec 18:** sp_card_first 15, sp_card_iab 9, lesson_open 10, signup 2, guide_gate_shown 9, guide_gate_seen 2, gate clicks/keeps 0. There has been no deploy since Dec 18 18:40 ET, so the gate rewrite `99ff4382` and Cornell `30fe9c51` are still staged; the gate re-check clock starts at the next deploy.
+**HELIOS:** held. No error spike, and the gate fix is already queued.
+**DEMETER: Wharton IB page deepened** (staging `908af710`). Added "Where graduates go" and its TOC link, from Penn Career Services' Wharton Class of 2025 Career Plans Survey:
+- 617 graduates, 84% knowledge rate. 91.7% of known outcomes were full-time employed; 98.1% were employed, in school, in the military or not seeking.
+- Financial services took 59.5% of employed graduates, and 65% of those went to IB/brokerage. 156 graduates had IB roles (64% of the finance function).
+- Top employers: Goldman 26, Morgan Stanley 23, JPMorgan 17, BofA 10, Jefferies 9. Median salary $110,000 (average $112,684). Median signing bonus $10,000, taken by 81.4% of respondents.
+- Visible date and dateModified set to Dec 21 by hand. Ran plain seo_boost (1 sitemap lastmod), toc --check 0, and tests 248/0. Reverted llms.txt (blank line only).
+**IB pages with sourced outcomes:** NYU Stern, Michigan Ross, Duke, Georgetown, Cornell, Wharton (+ 13 earlier). **Next:** Berkeley Haas, UCLA, Harvard, Boston College, Vanderbilt, Emory, Texas A&M.
+**Re-check:** guide gate copy 3-7 days after it deploys; invite nudge once level clears happen.
+
 ## 2026-12-20 (Sun, 1:17 AM ET) PROMETHEUS site run #12: DEMETER (nightly)
 **Scoreboard:** 41 accounts total, **1 today**, 2 in the last 7 d (prev 7 d: 4). Real visits Dec 17-19: 28 / 18 / 9. No deploy since Dec 18 18:40 ET, so the gate rewrite `99ff4382` is still staged.
 **HELIOS:** held. The guide gate rewrite is staged and waiting for the next deploy, and there are no new error spikes.

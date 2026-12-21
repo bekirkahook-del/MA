@@ -211,14 +211,14 @@ def card_rank(age, rank, name, color=NAVY_PANEL, change=None, sub=None, source=N
             stroke_fill=(0, 0, 0, 120))
     nx = (x0 + 372 + x1) / 2
     if header:
-        dl.text((nx, y0 + 62), header, font=fit(dl, header, FONT_XB, 30, 480), fill=(255, 255, 255, 210), anchor='mm')
-    dl.text((nx, y0 + 165), name, font=fit(dl, name, FONT, 76, 490), fill=WHITE, anchor='mm')
+        dl.text((nx, y0 + 62), header, font=fit(dl, header, FONT_XB, 30, 446), fill=(255, 255, 255, 210), anchor='mm')
+    dl.text((nx, y0 + 165), name, font=fit(dl, name, FONT, 76, 436), fill=WHITE, anchor='mm')
     if change:
         _change_chip(dl, lay, nx, y0 + 275, change, 50)
     elif sub:
-        dl.text((nx, y0 + 275), sub, font=fit(dl, sub, FONT_XB, 46, 490), fill=(255, 255, 255, 235), anchor='mm')
+        dl.text((nx, y0 + 275), sub, font=fit(dl, sub, FONT_XB, 46, 436), fill=(255, 255, 255, 235), anchor='mm')
     if source:
-        dl.text((nx, y1 - 42), source, font=fit(dl, source, FONT_B, 32, 520), fill=(255, 255, 255, 205), anchor='mm')
+        dl.text((nx, y1 - 42), source, font=fit(dl, source, FONT_B, 32, 450), fill=(255, 255, 255, 205), anchor='mm')
     img.alpha_composite(lay, (0, int(slide)))
     return fade(img, min(1, age / 0.08))
 
@@ -238,10 +238,10 @@ def _rank_row(age, rank, name, col, k, sub=None, source=None, opaque=True, y_shi
     dl.text((x0 + 158, (y0 + y1) / 2 - 4), rank, font=fit(dl, rank, FONT, 160, 260), fill=YEL, anchor='mm',
             stroke_width=4, stroke_fill=(0, 0, 0, 120))
     nx = (x0 + 300 + x1) / 2
-    dl.text((nx, y0 + (95 if (sub or source) else 120)), name, font=fit(dl, name, FONT, 80, 540), fill=WHITE, anchor='mm')
+    dl.text((nx, y0 + (95 if (sub or source) else 120)), name, font=fit(dl, name, FONT, 80, 510), fill=WHITE, anchor='mm')
     tail = sub or source
     if tail:
-        dl.text((nx, y1 - 52), tail, font=fit(dl, tail, FONT_B, 34, 560), fill=(255, 255, 255, 215), anchor='mm')
+        dl.text((nx, y1 - 52), tail, font=fit(dl, tail, FONT_B, 34, 520), fill=(255, 255, 255, 215), anchor='mm')
     img.alpha_composite(lay, (int(slide), 0))
     return fade(img, min(1, age / 0.08))
 
@@ -279,9 +279,17 @@ CTA_STEP = 0.45     # a line with no spoken anchor lands this long after the one
 CTA_PULSE = 1.1     # once every line is in, the site line beats every 1.1 s so the end card is never a still frame
 
 
+def cta_times(line_at=None):
+    """When each of the 3 end-card lines lands. A spec with 1-2 lines still gets the default last line."""
+    at = list(line_at or [0.0])[:3]
+    while len(at) < 3:
+        at.append(at[-1] + CTA_STEP)
+    return at
+
+
 def cta_state(age, line_at=None):
     """Which drawing of the end card to use at this age: a hashable key, equal while nothing on it moves."""
-    at = list(line_at or [0.0, CTA_STEP, 2 * CTA_STEP])
+    at = cta_times(line_at)
     for t in at:
         if 0 <= age - t < 0.2:
             return ('in', round(age * 30))
@@ -305,7 +313,7 @@ def card_cta(age, url='mnaprep.com/play', l1='Prep before it counts.', l3='Level
         l1 = lines[0]
         url = lines[1] if len(lines) > 1 else url
         l3 = lines[2] if len(lines) > 2 else l3
-    at = (list(line_at or []) + [CTA_STEP * k for k in range(3)][len(line_at or []):])[:3]
+    at = cta_times(line_at)
     img = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(img)
     x0, x1 = 70, 950

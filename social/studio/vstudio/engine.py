@@ -487,7 +487,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
         lost = heard['voice_misses'] + heard['mix_misses_left']
         report['every word is heard right'] = {'pass': not lost, 'value': [f'{a} -> {b or "(nothing)"} @{t}s' for a, b, t, _ in lost][:4]}
         report['_all_pass'] = report['_all_pass'] and not lost
-    wrong = text_check(out, caps, cards, FPS, total)
+    wrong = text_check(out, caps, cards, FPS, total, spec.get('captions', {}).get('zone', 'lower'))
     report['right text on screen'] = {'pass': not wrong, 'value': [f'"{t}" @{at}s ({share:.0%} off)' for at, t, share in wrong][:6]}
     report['_all_pass'] = report['_all_pass'] and not wrong
     T['total'] = round(time.time() - t0, 1)
@@ -708,10 +708,12 @@ def overlay_at(sec, caps, cards):
     return res
 
 
-def text_check(path, caps, cards, fps, total):
+def text_check(path, caps, cards, fps, total, pref='lower'):
     """Does the finished video show the right words? At the middle of every caption and card, compare the solid text
     pixels of the real frame with what belongs there. Returns [(second, text, share wrong in the worst strip)].
     Why: Dec 21, a build drew "North Carolina" over "Michigan" and all 12 other checks passed."""
+    global CAP_PREF
+    CAP_PREF = pref          # the renderers run in their own processes, so this one has to be told too
     want = {}
     for s, e, txt, *_ in caps:
         want.setdefault(int((s + e) / 2 * fps), txt)

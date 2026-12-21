@@ -118,6 +118,34 @@ class Overlay(unittest.TestCase):
         self.assertIs(engine.overlay_at(1.1, [], card('NC 7 of 8')), b)         # same text is still cached
 
 
+class Cards(unittest.TestCase):
+    KINDS = [('cta', {'lines': ['Comment "PREP" for the course', 'mnaprep.com']}), ('cta', {'lines': ['a', 'mnaprep.com/play', 'c'], 'line_at': [0, .3]}),
+             ('cta', {}), ('text', {'lines': [['42', 140, 'grey']], 'zone': 'lower'}), ('hook', {'lines': ['one', 'two']}),
+             ('rank', {'rank': 'T-6', 'name': 'Cornell (Dyson)', 'zone': 'lower'})]
+
+    def test_a_cached_card_always_equals_a_fresh_one(self):
+        """The 2-line end card froze its picture before the last line landed (found by text_check, Dec 21)."""
+        import numpy as np
+        for kind, p in self.KINDS:
+            p = {**p, 'zone': p.get('zone') or engine.gfx.ZONE_DEFAULT[kind]}
+            cards = [(0, 3, kind, p)]
+            engine._OV.clear()
+            for k in range(0, 75, 6):
+                got = engine.overlay_at(k / 30, [], cards)
+                keep = dict(engine._OV); engine._OV.clear()
+                want = engine.overlay_at(k / 30, [], cards)
+                engine._OV.clear(); engine._OV.update(keep)
+                same = (got is None) == (want is None) and (got is None or (got[:4] == want[:4] and np.abs(got[4].astype(int) - want[4]).max() < 12))
+                self.assertTrue(same, f'{kind} at {k / 30:.2f}s')
+
+    def test_rank_names_keep_air_inside_the_card(self):
+        import numpy as np
+        for extra, top in (({}, 1090), ({'stack': 0}, 1236)):
+            im = engine.gfx.card_rank(1, '#1', 'Penn (Wharton) School of Business', zone='lower', opaque=True, header='U.S. NEWS 2027 · UNDERGRAD BUSINESS LIST', source='via Poets&Quants, Sept 2026 · ties share a rank now', **extra)
+            a = np.asarray(im.convert('RGB')).astype(int)
+            self.assertFalse((a[top:1384, 912:930].min(axis=2) > 170).any(), f'text touches the border {extra}')
+
+
 class Preflight(unittest.TestCase):
     """The specs the critics really scored: the checker must agree on the good one and the bad one."""
     def test_known_good_and_bad(self):

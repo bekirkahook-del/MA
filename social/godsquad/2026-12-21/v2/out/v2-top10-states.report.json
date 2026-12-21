@@ -1,0 +1,97 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-21/v2/out/v2-top10-states.mp4",
+ "duration": 26.16,
+ "shots": 15,
+ "rendered": 2,
+ "cached": 13,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 80.2,
+  "composite": 46.6,
+  "audio+mux": 3.4,
+  "total": 136.3
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 26.12
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "26.12 vs 26.16"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.0
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.9
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "9.3 MB"
+  },
+  "_all_pass": true
+ },
+ "credits": {
+  "voice_est": 160,
+  "new_stills_est": 0
+ },
+ "captions": [
+  "Jake said Ohio",
+  "has a top 10 business",
+  "school.",
+  "Then he checked.",
+  "U.S. News 2027:",
+  "only 8 states have",
+  "one.",
+  "Pennsylvania and New",
+  "York have two each.",
+  "Show-offs.",
+  "Then Massachusetts,",
+  "California,",
+  "Michigan,",
+  "Indiana,",
+  "North Carolina",
+  "and Texas.",
+  "Ohio State?",
+  "15.",
+  "Close.",
+  "Not top 10.",
+  "42 states,",
+  "zero.",
+  "Is your state",
+  "on the map?",
+  "Comment PREP",
+  "for the course."
+ ]
+}

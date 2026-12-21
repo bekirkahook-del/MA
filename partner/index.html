@@ -19,16 +19,29 @@ h1{font:800 32px/1.1 Archivo,sans-serif;margin:10px 0 6px}h2{font:700 18px Archi
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--rule)}th{color:var(--ink-2);font-weight:600}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.code{font:700 15px ui-monospace,Menlo,monospace;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;word-break:break-all}
 .note{font-size:13px;color:var(--ink-2)}.hide{display:none}ol{padding-left:20px;margin:6px 0}
+.si{max-width:420px}.si label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--ink-2);margin:0 0 12px}.si input{font:inherit;font-size:16px;padding:11px 13px;border:1.5px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)}.si input:focus{outline:none;border-color:var(--cobalt)}.si .btn{width:100%}
+.err{color:var(--bad);font-size:14px;font-weight:600;margin:0 0 10px}.ok{color:var(--good);font-size:14px;font-weight:600}
+.banner{border-left:4px solid var(--good)}.banner.warn{border-left-color:var(--warn)}
+.skel{height:120px;border-radius:14px;background:linear-gradient(90deg,#e3e8f0,#f3f5f9,#e3e8f0);background-size:200% 100%;animation:sk 1.2s infinite linear;margin:0 0 16px}@keyframes sk{to{background-position:-200% 0}}
+.who{font-size:14px;color:var(--ink-2)}.who button{background:none;border:0;color:var(--cobalt);font:inherit;font-weight:600;cursor:pointer;padding:0}
+.link{font:600 14px ui-monospace,Menlo,monospace;color:var(--ink-2);margin:8px 0 0;word-break:break-all}
 </style></head><body><div class="w">
 <p class="crumb"><a href="/">M&amp;A Prep</a> › Partner dashboard</p>
 <h1>Partner dashboard</h1>
 <p class="sub" id="sub">Your code, your signups and your payouts in one place.</p>
+<p class="who hide" id="who"></p>
+<div id="banner" class="card banner hide"></div>
+<div id="loading"><div class="skel"></div><div class="skel"></div></div>
 <div id="msg" class="card hide"></div>
+<div id="signin" class="card hide"><h2>Sign in to your partner dashboard</h2><p class="note" style="margin:0 0 14px">Use the same M&amp;A Prep account your partner code is linked to.</p>
+<form class="si" id="siForm" novalidate><p class="err hide" id="siErr"></p><label>Email<input id="siEmail" type="email" autocomplete="email" required></label><label>Password<input id="siPw" type="password" autocomplete="current-password" required></label><button class="btn" id="siGo">Sign in</button></form>
+<p class="note" style="margin:14px 0 0">Signed up with Google or an email link? <a href="/?auth=in&amp;next=partner">Sign in on the main site</a> and you'll come right back here.</p></div>
 <div id="app" class="hide">
   <div class="card"><h2>Your code</h2>
     <p style="margin:0 0 10px">New members get <b id="pct">50%</b> off their first month of Pro Monthly. You earn <b id="pay">$2.50</b> for every new member who pays, sent to your bank automatically.</p>
-    <div class="row"><span class="code" id="codeBox">arjun50</span><button class="btn alt" id="copyCode">Copy code</button><button class="btn alt" id="copyLink">Copy sign-up link</button></div>
-    <p class="note" style="margin:10px 0 0">The link fills the code in for them. You can use your own code on your own plan for the discount, but you only earn on other people's signups. The code only works for people who have never had a paid plan.</p>
+    <div class="row"><span class="code" id="codeBox">arjun50</span><button class="btn alt" id="copyCode">Copy code</button><button class="btn alt" id="copyLink">Copy share link</button></div>
+    <p class="link" id="linkBox"></p>
+    <p class="note" style="margin:10px 0 0">The share link opens a page that shows your offer and fills the code in for them. You can use your own code on your own plan for the discount, but you only earn on other people's signups. The code only works for people who have never had a paid plan.</p>
   </div>
   <div class="card"><h2>Payouts <span class="pill" id="state">Checking</span></h2>
     <p id="stateText" style="margin:0 0 12px"></p>
@@ -59,10 +72,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 (function(){
 var SB_URL="https://nbakxpnhcfzdosbzbupd.supabase.co",SB_KEY="sb_publishable_-2q58P2-fXrY-q1y4GQ8jw_58OrzsDu";
 var $=function(i){return document.getElementById(i)};
-var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 var usd=function(c){return "$"+((c||0)/100).toFixed(2)};
 var day=function(s){return s?new Date(s).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"-"};
-function msg(html,link){var m=$("msg");m.innerHTML="";var p=document.createElement("p");p.style.margin="0 0 12px";p.textContent=html;m.appendChild(p);
+function shareLink(c){return "https://mnaprep.com/join/"+encodeURIComponent(c)}
+function done(){$("loading").classList.add("hide")}
+function msg(html,link){done();var m=$("msg");m.innerHTML="";var p=document.createElement("p");p.style.margin="0 0 12px";p.textContent=html;m.appendChild(p);
   if(link){var a=document.createElement("a");a.className="btn";a.href=link[1];a.textContent=link[0];m.appendChild(a)}m.classList.remove("hide")}
 async function api(action){var s=(await sb.auth.getSession()).data.session;if(!s)return{status:401,j:{}};
   var r=await fetch("/.netlify/functions/partner",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token},body:JSON.stringify({action:action})});
@@ -72,7 +87,7 @@ var STATE={none:["Not set up","warn","Add where we should send your money. It ta
   review:["In review","warn","Stripe has your details and is checking them. Payouts start as soon as it finishes; earnings keep adding up meanwhile."],
   ready:["Active","good","You're all set. New signups are sent to your Stripe account automatically."]};
 function draw(j){
-  var p=j.partner;$("codeBox").textContent=p.code;$("pct").textContent=p.percent+"%";$("pay").textContent=usd(p.payCents);$("pay2").textContent=usd(p.payCents);$("hold").textContent=p.holdDays;
+  done();var p=j.partner;$("codeBox").textContent=p.code;$("linkBox").textContent=shareLink(p.code);$("pct").textContent=p.percent+"%";$("pay").textContent=usd(p.payCents);$("pay2").textContent=usd(p.payCents);$("hold").textContent=p.holdDays;
   var st=STATE[j.connect.state]||STATE.none;$("state").textContent=st[0];$("state").className="pill "+st[1];$("stateText").textContent=st[2];
   $("setup").textContent=j.connect.state==="none"?"Set up payouts":"Continue payout setup";$("setup").classList.toggle("hide",j.connect.ready);
   $("stripeDash").classList.toggle("hide",j.connect.state==="none"||j.connect.state==="incomplete");
@@ -85,8 +100,9 @@ function draw(j){
 }
 async function load(){
   var r=await api("status");
-  if(r.status===401){msg("Sign in to your M&A Prep account to see your partner dashboard.",["Sign in at mnaprep.com","/"]);return}
-  if(r.status===403){msg("This page is for M&A Prep partners only.",["Back to M&A Prep","/"]);return}
+  if(r.status===401){done();$("signin").classList.remove("hide");$("app").classList.add("hide");$("who").classList.add("hide");setTimeout(function(){$("siEmail").focus()},50);return}
+  $("signin").classList.add("hide");whoAmI();
+  if(r.status===403){msg("This account isn't linked to a partner code. If you're a partner, sign out and sign in with the email you gave us.",["Back to M&A Prep","/"]);return}
   if(!r.j.ok){msg(r.j.error||"Couldn't load your dashboard. Try again in a minute.");return}
   $("msg").classList.add("hide");draw(r.j);
 }
@@ -98,7 +114,17 @@ async function go(action,btn){btn.disabled=true;var t=btn.textContent;btn.textCo
 $("setup").onclick=function(){go("onboard",this)};$("stripeDash").onclick=function(){go("dashboard",this)};
 function copy(t,btn){var o=btn.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){btn.textContent="Copied"},function(){btn.textContent="Copy failed"});setTimeout(function(){btn.textContent=o},1500)}
 $("copyCode").onclick=function(){copy($("codeBox").textContent,this)};
-$("copyLink").onclick=function(){copy("https://mnaprep.com/?promo="+encodeURIComponent($("codeBox").textContent),this)};
+$("copyLink").onclick=function(){copy(shareLink($("codeBox").textContent),this)};
+async function whoAmI(){var s=(await sb.auth.getSession()).data.session;if(!s)return;var w=$("who");w.textContent="Signed in as "+(s.user.email||"your account")+" · ";var b=document.createElement("button");b.textContent="Sign out";b.onclick=async function(){await sb.auth.signOut();location.reload()};w.appendChild(b);w.classList.remove("hide")}
+$("siForm").onsubmit=async function(e){e.preventDefault();var er=$("siErr"),b=$("siGo"),em=$("siEmail").value.trim(),pw=$("siPw").value;er.classList.add("hide");
+  if(!em||!pw){er.textContent="Enter your email and password.";er.classList.remove("hide");return}
+  b.disabled=true;b.textContent="Signing in...";var r=await sb.auth.signInWithPassword({email:em,password:pw}).catch(function(x){return{error:x}});b.disabled=false;b.textContent="Sign in";
+  if(r.error){er.textContent=/invalid/i.test(r.error.message||"")?"Wrong email or password. If you never set a password, use the main-site sign-in link below.":(r.error.message||"Couldn't sign in. Try again.");er.classList.remove("hide");return}
+  $("signin").classList.add("hide");$("loading").classList.remove("hide");load()};
+(function(){var c=new URLSearchParams(location.search).get("connect");if(!c)return;var bn=$("banner");
+  if(c==="done"){bn.textContent="Back from Stripe. Your payout details are saved; the status below updates once Stripe finishes checking them."}
+  else if(c==="refresh"){bn.textContent="That Stripe setup link expired. Tap \"Continue payout setup\" below to get a fresh one.";bn.classList.add("warn")}else return;
+  bn.classList.remove("hide");history.replaceState(null,"","/partner/")})();
 load();
 })();
 </script></body></html>

@@ -288,3 +288,4 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 - Cause [Likely]: the gate button says "Build my plan and keep reading" but called openAuthLazy("up"), a sign-up form with no plan. The plan flow is what converts.
 - Change (js/grow.js, staged): the button follows its link to the plan (school guides open /?plan=<school>), same as the sticky bar and end box. Revert = restore preventDefault + openAuthLazy("up").
 - Test: 7 days after deploy, guide sign-ups (signup_c_<guide slug>, signup_from_guide) > 0 and guide_gate_click / guide_gate_seen not lower.
+- Dec 21: iabstart #home fix confirmed live (shipped in the Dec 18 01:46 deploy; mnaprep.com/play redirect also live). Re-check Dec 22: in-app visits -> iab_l1_auto, lesson_open, signups; utm_campaign=play visits.

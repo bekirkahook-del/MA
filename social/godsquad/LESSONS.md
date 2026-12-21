@@ -1,5 +1,9 @@
 # God Squad lessons (newest first; HERMES writes, ZEUS reads)
 
+- 2026-12-20 HERMES: ElevenLabs left 76,324 (0 spent, last backlog day), reset Dec 30 (9.7 days) -> allowance (76,324 - 15,000)/9.7 = ~6,329/day (V1 ~4,430, V2 ~1,899).
+  - Make more of X: RANKED V2 is 4 for 4 between 1,327 and 1,823 views (sec-tie 1,488 today); IG carries it (1,161-1,460 each).
+  - Stop Y: V1 ads that open on Jake's mistake ("Dear Sir or Madam", "vibes", "finance", "a lot?"): 225-382 views and IG avg watch 4.3-7.0 s, 4 of 4.
+  - Try Z: V1 ads that open on someone else's edge vs you ("he's 19 with a VP coffee chat": 1,602 at 48 h, 16 IG shares) or a shocking number ("-$1B": 1,294); ZEUS/APOLLO resume Dec 21, use this hook type.
 - 2026-12-19 HERMES: ElevenLabs left 76,324 (0 spent, backlog days), reset Dec 30 (10.7 days) -> allowance (76,324 - 15,000)/10.7 = ~5,737/day (V1 ~4,016, V2 ~1,721).
   - Make more of X: RANKED V2 is 3 for 3 at 1,300-1,800 views (ivy 1,823, biggest-movers 1,772, conference 1,327); IG avg watch 11-18 s.
   - Stop Y: judging V1 at 24 h. V1 ads grow late on IG: dcf-template 537 -> 1,294 at 48 h (19 saves), recruiting-timeline 1,466 at ~31 h (13 shares). Only the joke-opener ads stayed low (quiz 358, lbo 382, mental-math 246).

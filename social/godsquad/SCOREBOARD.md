@@ -153,3 +153,16 @@ Note 2026-12-18: totals gs-conference-champs 1,327, gs-dcf-template 537, gs-ment
 | 2026-12-19 | gs-dcf-template (update ~48 h) | all | 12-17 16:04 | 1294 | 23 | 4 | 19 | 3 | - | 7.2 |
 
 Note 2026-12-19: gs-biggest-movers 1,772 total, gs-recruiting-timeline 1,466 (~31 h), gs-dcf-template grew 537 -> 1,294 at 48 h (IG 397 -> 1,132, 19 saves). sec-tie (9:20 PM Dec 18) next run.
+| 2026-12-20 | **gs-sec-tie (ATHENA V2 backlog, ARGUS 83)** | TikTok | 12-19 02:20 | 81 | 4 | 0 | - | 0 | - | - |
+| 2026-12-20 | **gs-sec-tie** | IG reel | 12-19 02:31 | 1269 | 10 | 0 | 3 | 1 | - | 9.2 |
+| 2026-12-20 | **gs-sec-tie** | FB reel | 12-19 02:30 | 31 | 0 | - | - | - | - | 2 |
+| 2026-12-20 | **gs-sec-tie** | FB reel | 12-19 02:31 | 107 | 0 | - | - | - | - | 4 |
+| 2026-12-20 | **gs-cold-email (APOLLO V1 backlog, ARGUS 85)** | TikTok | 12-19 19:31 | 80 | 1 | 0 | - | 0 | - | - |
+| 2026-12-20 | **gs-cold-email** | IG reel | 12-19 19:31 | 123 | 3 | 0 | 2 | 1 | - | 4.8 |
+| 2026-12-20 | **gs-cold-email** | FB reel | 12-19 19:31 | 16 | 0 | - | - | - | - | 1 |
+| 2026-12-20 | **gs-cold-email** | FB reel | 12-19 19:31 | 6 | 0 | - | - | - | - | 2 |
+| 2026-12-20 | c-3-statements (tip) | TikTok | 12-19 16:15 | 116 | 1 | 0 | - | 0 | - | - |
+| 2026-12-20 | c-why-ib (tip) | TikTok | 12-19 21:02 | 220 | 2 | 0 | - | 0 | - | - |
+| 2026-12-20 | gs-recruiting-timeline (update ~48 h) | all | 12-18 19:31 | 1602 | 28 | 16 | 9 | 1 | - | 7.2 |
+
+Note 2026-12-20: gs-sec-tie 1,488 total, gs-cold-email 225 (~31 h). gs-public-top10 (9:20 PM Dec 19) next run.

@@ -12,7 +12,9 @@
  "tail": 0.6,
  "music": {
   "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
-  "gain": 0.24
+  "gain": 0.24,
+  "skip": 2.5,
+  "floor": 0.3
  },
  "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
  "whoosh_gain": 0.4,
@@ -36,11 +38,22 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/latte-apron-deadpan.jpg",
-   "at": "w:I-0.05",
+   "img": "../../../vid/lib/jake/jaw-drop-phone-dorm.jpg",
+   "at": "w:The-0.05",
    "move": "punch",
-   "punch": "w:lattes.#2",
-   "todo": "NEW nano-banana"
+   "punch": "w:K,",
+   "zoom": [
+    1.2,
+    1.2,
+    1.0,
+    0.1
+   ]
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/lbo-vibes-shrug.jpg",
+   "at": "w:I-0.05",
+   "move": "push"
   },
   {
    "type": "clip",
@@ -62,22 +75,34 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/practice-laptop-evening.jpg",
-   "at": "w:Real-0.05",
+   "img": "../../../vid/lib/jake/library-phone-shock-v2.jpg",
+   "at": "w:managing-0.05",
    "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/ghosted-stare-dorm.jpg",
+   "at": "w:Real-0.05",
+   "move": "push",
+   "zoom": [
+    1.2,
+    1.2,
+    1.0,
+    0.1
+   ]
   }
  ],
  "cards": [
   {
    "kind": "hook",
    "from": 0,
-   "to": "w:I-0.05",
+   "to": "w:The-0.05",
    "lines": [
-    "My roommate is a first-year banker.",
-    "The median? About $160K."
+    "My roommate is a first-year banker."
    ],
    "y": 360,
-   "lint_ok": true
+   "lint_ok": true,
+   "hide_captions": true
   },
   {
    "kind": "text",
@@ -105,28 +130,38 @@
    "to": "w:Real-0.05",
    "lines": [
     [
-     "866 BANKERS",
-     110,
+     "866 BANKERS · 2025 SURVEY",
+     60,
      "yel"
-    ],
-    [
-     "2025 SURVEY",
-     64,
-     "white"
     ]
    ],
    "zone": "lower",
-   "opaque": true
+   "opaque": true,
+   "caps_free": true
   },
   {
    "kind": "cta",
-   "from": "end-3",
+   "from": "w:Comment-0.05",
    "to": "end",
    "lines": [
     "Comment \"PREP\" for the course",
     "mnaprep.com/play",
-    "free to start"
+    "Level 1 · 5 min · free to start"
    ]
+  },
+  {
+   "kind": "text",
+   "from": "w:Real-0.05",
+   "to": "end",
+   "lines": [
+    [
+     "Jake is fictional · AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
   }
  ],
  "sfx": [
@@ -139,6 +174,11 @@
    "file": "../../../vid/lib/sfx/enter.mp3",
    "at": "w:So-0.02",
    "gain": 0.8
+  },
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:managing-0.02",
+   "gain": 0.7
   }
  ],
  "captions": {

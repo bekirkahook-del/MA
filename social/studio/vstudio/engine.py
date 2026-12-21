@@ -520,7 +520,7 @@ def overlay_at(sec, caps, cards):
                 busy.add(params['zone'])
             if params['zone'] in ('low', 'under') and not params.get('caps_free'):   # a 'low' card fills the lower caption band too
                 busy.add('lower')
-            hide |= bool(params.get('hide_captions')) or kind == 'cta'
+            hide |= bool(params.get('hide_captions', kind == 'hook')) or kind == 'cta'   # hook card = the spoken words, so captions under it doubled the text (critic C1 Dec 16 + Dec 21); default hidden
     zone = None
     if not hide:
         order = ('top', 'lower') if CAP_PREF == 'top' else ('lower', 'top')

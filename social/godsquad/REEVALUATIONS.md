@@ -153,3 +153,10 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Change: ARGUS's AM run now checks runs.log for an APOLLO and an ATHENA line for the day. If one is missing it says so in judge.md (done today), so the gap is visible by 8:41 AM, not at night.
 - 7-day test: Dec 22-28 every day has an APOLLO and an ATHENA runs.log line and at least 1 God Squad video queued by 3:41 PM ET.
 - Plan update: none beyond the check. HERMES (9:53 PM) should confirm whether the director tasks fired.
+
+## 2026-12-21 APOLLO: V1 held twice at 72, 343 credits with no post
+- Facts: the worker stalled ~12 h 46 m mid-run (12 PM slot missed). Blind critic scored 72. A free fix round got 72 again from a fresh critic, with mostly different fails: A1 source not shown, B2 weak second 1, C2 sliced capture, D1 "elite" misheard, E3 dry middle, F2 no spoken site hook. Held per rule. 343 credits spent, 0 posts.
+- Root cause: the script was locked before the Dec 17 rules: no spoken "mnaprep dot com slash play", no number in second 1, "elite" not spelled for TTS, and about half the runtime is a site tour. Visual fixes cannot recover points lost in the voice line (D1, F2, B2), so a fix round could only trade one fail for another.
+- Change (code): text cards now render their `source`. Hook cards hide captions by default. The off-model latte still is banned. Process: before paying for the voice, APOLLO checks the script against D1/F2/B2: the last line ends with the site hook, risky words are spelled phonetically ("ee-leet"), and the hook text carries the number in second 1.
+- 7-day test: Dec 22-28, no V1 is held for a D1, F2 or B2 fail, and every V1 posts at 80+ on the first or second critic pass.
+- Plan update: if a second V1 is held in the next 7 days, ZEUS briefs switch to <=35% screen-capture runtime with a Jake reaction every 4 s.

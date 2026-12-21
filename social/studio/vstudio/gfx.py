@@ -239,8 +239,10 @@ def _rank_row(age, rank, name, col, k, sub=None, source=None, opaque=True, y_shi
     return fade(img, min(1, age / 0.08))
 
 
-def card_text(age, lines, color=NAVY_PANEL, outline=WHITE, zone='lower', opaque=False, **_):
+def card_text(age, lines, color=NAVY_PANEL, outline=WHITE, zone='lower', opaque=False, source=None, **_):
     """Generic panel: lines = [[text, size, 'yel'|'white'|'grey'], ...]"""
+    if source:   # APOLLO Dec 21: the spec's `source` was swallowed by **_ and never shown (critic A1 "source on screen")
+        lines = list(lines) + [[source if source.lower().startswith('source') else 'Source: ' + source, 34, 'grey']]
     img = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(img)
     hgt = sum(int(sz * 1.3) for _, sz, _ in lines) + 80

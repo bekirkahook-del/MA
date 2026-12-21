@@ -146,3 +146,10 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Root cause: burst of ~15 sends in one minute on Dec 16 (Gmail per-minute/day cap); test failures likely missing env/deps in a fresh clone, not yet diagnosed.
 - Change: peitho/outreach sends must pace (growth.mjs pace) and stop at the first limit bounce; Helios to diagnose the red suites on staging.
 - 7-day test: zero "limit for sending mail" bounces by Dec 27; fresh-clone test run back to 0 failures.
+
+## 2026-12-21 ARGUS: 0 God Squad videos posted on the first day after the backlog
+- Facts: ZEUS wrote the Dec 21 brief (03:5x ET). APOLLO left only `2026-12-21/v1/spec.json`: no render, no Metricool post, no runs.log line. ATHENA has no runs.log line and nothing scheduled. Both ARGUS runs (8:4x, 3:4x) found 0 videos; Metricool held only photo carousels.
+- Root cause: [Guessing] either the APOLLO/ATHENA scheduled tasks did not fire or failed mid-run, or they are still in "backlog" mode after Dec 20. No log line from either makes a silent failure most likely.
+- Change: ARGUS's AM run now checks runs.log for an APOLLO and an ATHENA line for the day. If one is missing it says so in judge.md (done today), so the gap is visible by 8:41 AM, not at night.
+- 7-day test: Dec 22-28 every day has an APOLLO and an ATHENA runs.log line and at least 1 God Squad video queued by 3:41 PM ET.
+- Plan update: none beyond the check. HERMES (9:53 PM) should confirm whether the director tasks fired.

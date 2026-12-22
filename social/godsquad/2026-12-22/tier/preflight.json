@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "score_max": 90,
+ "fails": [
+  {
+   "item": "C3",
+   "msg": "3 different rooms/lights: dorm-warm (eye-twitch-fake-smile.jpg, frozen-finger-raised.jpg, lbo-vibes-shrug.jpg, jaw-drop-phone-dorm.jpg, cheer-dorm-fistpump.jpg); dorm-night (facepalm-dorm-night-lit.jpg); dorm-evening (closing-laptop-friday.jpg)",
+   "fix": "stay in two sets at most (docked Dec 11, 14, 15, 21)"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 39.0s to 45.9s (6.9s, \"Median first-year pay? About a hundred sixty\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  }
+ ],
+ "warns": [
+  {
+   "item": "D1",
+   "msg": "slide.mp3 lands on the word \"D\" at 13.1s and can mask it",
+   "fix": "anchor it to the end of the punchline word (Dec 11)"
+  },
+  {
+   "item": "D1",
+   "msg": "slide.mp3 lands on the word \"C\" at 18.3s and can mask it",
+   "fix": "anchor it to the end of the punchline word (Dec 11)"
+  },
+  {
+   "item": "D1",
+   "msg": "slide.mp3 lands on the word \"B\" at 24.7s and can mask it",
+   "fix": "anchor it to the end of the punchline word (Dec 11)"
+  },
+  {
+   "item": "D1",
+   "msg": "slide.mp3 lands on the word \"A\" at 30.8s and can mask it",
+   "fix": "anchor it to the end of the punchline word (Dec 11)"
+  },
+  {
+   "item": "D1",
+   "msg": "ooh.mp3 lands on the word \"S\" at 36.8s and can mask it",
+   "fix": "anchor it to the end of the punchline word (Dec 11)"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 15.1s to 18.3s (3.2s, \"Cool job, but few firms hire straight from c\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 18.3s to 21.6s (3.4s, \"C tier: private equity. Great pay and exits,\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 21.6s to 24.6s (3.0s, \"but most associates do two years of banking \")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 24.6s to 27.5s (2.9s, \"B tier: consulting and equity research.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 27.5s to 30.8s (3.3s, \"Better hours than banking, but recruiting st\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 30.8s to 34.1s (3.3s, \"A tier: sales and trading, and corporate fin\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 34.1s to 36.8s (2.7s, \"Hours tied to the market, or more balance.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 45.9s to 49.6s (3.7s, \"Long hours, but top prestige, and the usual \")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 50.3s to 53.2s (3.0s, \"Comment PREP for the course. Try Level 1 fre\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "F1",
+   "msg": "hook card \"7 finance careers d to s 1 pays 160k\" is not what the voice says",
+   "fix": "same words on screen and in the voice (Dec 14)"
+  }
+ ],
+ "auto": [],
+ "length": 56.5,
+ "words": 140,
+ "voice_credits_est": null,
+ "secs": 0.4
+}

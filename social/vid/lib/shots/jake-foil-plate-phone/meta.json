@@ -1,0 +1,25 @@
+{
+ "name": "jake-foil-plate-phone",
+ "tags": [
+  "office",
+  "night",
+  "jake",
+  "phone",
+  "foil",
+  "plate",
+  "christmas",
+  "sad",
+  "family",
+  "pip",
+  "ending"
+ ],
+ "jake": true,
+ "note": "Ep 5 ending: rigged office-night-skyline-desk (sad) + foil plate on the phone (pip.py)",
+ "frames": 101,
+ "source": "../2026-12-23/ep5-christmas-eve/shots/s09p",
+ "prompt": "",
+ "motion": "",
+ "kind": "ltx",
+ "jake_id": null,
+ "added": "2026-12-22"
+}

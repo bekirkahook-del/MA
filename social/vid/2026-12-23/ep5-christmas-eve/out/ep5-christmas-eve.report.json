@@ -1,0 +1,131 @@
+{
+ "out": "/home/user/MAmain/social/vid/2026-12-23/ep5-christmas-eve/out/ep5-christmas-eve.mp4",
+ "duration": 29.16,
+ "shots": 9,
+ "rendered": 1,
+ "cached": 8,
+ "segments_drawn": 1,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 11.8,
+  "composite": 16.7,
+  "audio+mux": 1.3,
+  "total": 38.7
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 24.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 29.16
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "29.16 vs 29.16"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.2
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.3
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "23.7 MB"
+  },
+  "_all_pass": false,
+  "every word is heard right": {
+   "pass": true,
+   "value": []
+  },
+  "right text on screen": {
+   "pass": false,
+   "value": [
+    "\"His train leaves\" @3.83s (26% off)",
+    "\"doc card\" @4.46s (25% off)"
+   ]
+  }
+ },
+ "hearing": {
+  "lufs": -14.2,
+  "checked": true,
+  "voice_misses": [],
+  "mix_misses_first": [
+   [
+    "comps",
+    "pumps",
+    14.89,
+    15.65
+   ]
+  ],
+  "mix_misses_left": [],
+  "dips": [
+   [
+    14.54,
+    15.77,
+    0.3
+   ]
+  ]
+ },
+ "credits": {
+  "voice": 167,
+  "stills_reused": 0,
+  "talk_shots": 1
+ },
+ "captions": [
+  "Christmas Eve.",
+  "5:58 PM.",
+  "His train leaves",
+  "at six.",
+  "The managing director",
+  "wants a quick turn.",
+  "Mom,",
+  "start without me.",
+  "I'll be quick.",
+  "In this habitat,",
+  "quick is not",
+  "a unit of time.",
+  "Comps.",
+  "Comments.",
+  "Logos nudged",
+  "a pixel.",
+  "He attends",
+  "the feast from",
+  "the corner of",
+  "the frame.",
+  "11:59:",
+  "a few comments.",
+  "They saved him",
+  "a plate."
+ ],
+ "sheet": "/home/user/MAmain/social/vid/2026-12-23/ep5-christmas-eve/out/ep5-christmas-eve.sheet.jpg",
+ "build": "52862359"
+}

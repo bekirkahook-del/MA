@@ -543,7 +543,7 @@ def composite(plan, caps, cards, spec, out, cache):
         cs = [(round(s - j['t0'], 3), round(e - j['t0'], 3), k, p) for s, e, k, p in cards if near(s, e)]
         cp = [(round(s - j['t0'], 3), round(e - j['t0'], 3), t, h) for s, e, t, h in caps if near(s, e)]
         g = {'src': os.path.basename(j['out']), 'n': j['n'], 'fps': FPS, 'cards': cs, 'caps': cp, 'type': j['type'],
-             'zoom': j.get('zoom'), 'cam_push': j.get('cam_push'), 'enter': j.get('enter'), 'first': j['id'] == 0,
+             'zoom': j.get('zoom'), 'cam_push': j.get('cam_push', spec.get('clip_push') if j['type'] == 'clip' else None), 'enter': j.get('enter'), 'first': j['id'] == 0,
              'cut_punch': spec.get('cut_punch', 0.06), 'pref': spec.get('captions', {}).get('zone', 'lower'), 'rev': rev}
         g['key'] = _hash(g)
         g['in'], g['out'] = j['out'], os.path.join(d, g['key'] + '.mp4')
@@ -620,6 +620,8 @@ def camera(g, k):
     if g.get('zoom'):
         add(*layout.zoom_state(g['zoom'], k / fps))
     # living camera on talking shots: slow push + tiny breathing drift (a locked-off frame reads as fake)
+    # spec "clip_push" (KUBRICK, Dec 22): living camera on every clip shot too; LTX/library takes hold still for
+    # 0.2-0.3 s at their ends, which ratchet counted as frozen (Ep 5 first cut 2.9% vs Ep 4's 0.7%)
     push = g['cam_push'] if g.get('cam_push') is not None else (0.03 if g['type'] == 'talk' else 0)
     if push:
         e = k / max(1, g['n'] - 1); e = e * e * (3 - 2 * e)

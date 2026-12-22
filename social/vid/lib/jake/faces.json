@@ -43,51 +43,548 @@
  "sunrise-slam-enter.jpg": 0.53,
  "sunrise-slides-169.png": 0.415,
  "window-friends-weekend.jpg": 0.39,
- "_banned": {"send-proud-dorm-lit.jpg": "Dec 13 partial blur patch leaves a hard-edged rectangle (Dec 14 critic C3)", "latte-apron-deadpan.jpg": "off-model Jake (tidy short hair, different face), faces camera silent (Dec 21 critic C3)"},
+ "_banned": {
+  "send-proud-dorm-lit.jpg": "Dec 13 partial blur patch leaves a hard-edged rectangle (Dec 14 critic C3)",
+  "latte-apron-deadpan.jpg": "off-model Jake (tidy short hair, different face), faces camera silent (Dec 21 critic C3)"
+ },
  "_faces_note": "box = [left, top (brow), right, bottom (chin)] as fractions of the 9:16 cover crop. set = room + light (one video should stay in one or two). look = camera means his eyes are on us: never under a line he says himself unless the shot is lip-synced.",
  "_faces": {
-  "backpack-dig-dorm.jpg": {"box": [0.3, 0.24, 0.73, 0.46], "set": "dorm-warm", "outfit": "hoodie", "look": "down", "mood": "searching, stressed"},
-  "buffering-stare-4am.jpg": {"box": [0.25, 0.54, 0.78, 0.87], "set": "dorm-night", "outfit": "hoodie", "look": "camera", "mood": "dead tired, blank"},
-  "buried-slide-tower.jpg": {"box": [0.69, 0.45, 0.91, 0.64], "set": "dorm-night", "outfit": "hoodie", "look": "side", "mood": "overwhelmed by slides"},
-  "cheer-dorm-fistpump.jpg": {"box": [0.38, 0.3, 0.8, 0.565], "set": "dorm-warm", "outfit": "hoodie", "look": "closed", "mood": "cheering, win"},
-  "closing-laptop-friday.jpg": {"box": [0.51, 0.34, 0.83, 0.51], "set": "dorm-evening", "outfit": "hoodie", "look": "closed", "mood": "relief, done for the week"},
-  "cringe-laptop-email-lit.jpg": {"box": [0.3, 0.375, 0.65, 0.575], "set": "dorm-night", "outfit": "hoodie", "look": "down", "mood": "cringe at laptop"},
-  "cringe-laptop-email.jpg": {"box": [0.3, 0.375, 0.65, 0.575], "set": "dorm-night", "outfit": "hoodie", "look": "down", "mood": "cringe at laptop"},
-  "dorm-panic-facecam.jpg": {"box": [0.18, 0.24, 0.87, 0.68], "set": "dorm-warm", "outfit": "hoodie", "look": "camera", "mood": "panic"},
-  "dozing-phone-glow.jpg": {"box": [0.3, 0.4, 0.7, 0.62], "set": "dorm-evening", "outfit": "hoodie", "look": "closed", "mood": "asleep on desk"},
-  "empty-inbox-slump-lit.jpg": {"box": [0.42, 0.415, 0.73, 0.615], "set": "dorm-night", "outfit": "hoodie", "look": "side", "mood": "slumped, no replies"},
-  "empty-inbox-slump.jpg": {"box": [0.42, 0.415, 0.73, 0.615], "set": "dorm-night", "outfit": "hoodie", "look": "side", "mood": "slumped, no replies"},
-  "energy-drink-dinner.jpg": {"box": [0.27, 0.215, 0.73, 0.48], "set": "dorm-night", "outfit": "hoodie", "look": "camera", "mood": "energy drink for dinner, deadpan"},
-  "eye-twitch-fake-smile.jpg": {"box": [0.18, 0.28, 0.85, 0.67], "set": "dorm-warm", "outfit": "hoodie", "look": "camera", "mood": "fake smile, eye twitch"},
-  "facepalm-dorm-night-lit.jpg": {"box": [0.2, 0.325, 0.75, 0.64], "set": "dorm-night", "outfit": "hoodie", "look": "closed", "mood": "facepalm"},
-  "facepalm-dorm-night.jpg": {"box": [0.2, 0.325, 0.75, 0.64], "set": "dorm-night", "outfit": "hoodie", "look": "closed", "mood": "facepalm"},
-  "floor-deadpan-topdown.jpg": {"box": [0.29, 0.34, 0.72, 0.65], "set": "floor", "outfit": "hoodie", "look": "camera", "mood": "lying on floor, deadpan"},
-  "foamfinger-slump-dorm.jpg": {"box": [0.47, 0.3, 0.77, 0.49], "set": "dorm-warm", "outfit": "hoodie", "look": "down", "mood": "lost, foam finger down"},
-  "frozen-finger-raised.jpg": {"box": [0.38, 0.31, 0.84, 0.59], "set": "dorm-warm", "outfit": "hoodie", "look": "down", "mood": "about to correct someone, then checks phone"},
-  "ghosted-stare-dorm.jpg": {"box": [0.35, 0.31, 0.865, 0.61], "set": "dorm-warm", "outfit": "hoodie", "look": "down", "mood": "ghosted, tumbleweed on desk"},
-  "hopeful-phone-sunrise.jpg": {"box": [0.18, 0.29, 0.87, 0.645], "set": "dorm-warm", "outfit": "hoodie", "look": "down", "mood": "hopeful at phone, sunrise"},
-  "interview-flowers-grin.jpg": {"box": [0.44, 0.32, 0.76, 0.51], "set": "office", "outfit": "suit", "look": "side", "mood": "nervous grin at interviewer"},
-  "interview-suit-facecam.jpg": {"box": [0.36, 0.315, 0.65, 0.47], "set": "office", "outfit": "suit", "look": "camera", "mood": "interview, trying to look calm"},
-  "jaw-drop-phone-dorm.jpg": {"box": [0.36, 0.325, 0.82, 0.585], "set": "dorm-warm", "outfit": "hoodie", "look": "down", "mood": "jaw drop at phone"},
-  "latte-apron-deadpan.jpg": {"box": [0.27, 0.21, 0.75, 0.46], "set": "cafe", "outfit": "apron", "look": "camera", "mood": "barista deadpan"},
-  "lbo-vibes-shrug.jpg": {"box": [0.4, 0.325, 0.88, 0.585], "set": "dorm-warm", "outfit": "hoodie", "look": "camera", "mood": "shrug, no idea"},
-  "library-phone-shock-v2.jpg": {"box": [0.36, 0.315, 0.71, 0.495], "set": "library", "outfit": "quarter-zip", "look": "down", "mood": "shocked at phone"},
-  "library-phone-shock.jpg": {"box": [0.31, 0.315, 0.65, 0.495], "set": "library", "outfit": "quarter-zip", "look": "down", "mood": "shocked at phone"},
-  "melting-chair-916.png": {"box": [0.62, 0.29, 0.92, 0.44], "set": "dorm-day", "outfit": "hoodie", "look": "side", "mood": "melting in chair"},
-  "mom-call-sheepish.jpg": {"box": [0.34, 0.31, 0.84, 0.575], "set": "dorm-warm", "outfit": "hoodie", "look": "down", "mood": "sheepish on a call"},
-  "office-blank-stare-sweat.jpg": {"box": [0.385, 0.32, 0.68, 0.475], "set": "office", "outfit": "suit", "look": "side", "mood": "blank stare, sweating"},
-  "office-fake-smile-twitch.jpg": {"box": [0.37, 0.31, 0.67, 0.475], "set": "office", "outfit": "suit", "look": "camera", "mood": "fake smile in interview"},
-  "office-panic-facecam.jpg": {"box": [0.38, 0.31, 0.66, 0.475], "set": "office", "outfit": "suit", "look": "camera", "mood": "panic in interview"},
-  "panic-closeup-phone.jpg": {"box": [0.15, 0.22, 0.885, 0.71], "set": "dorm-night", "outfit": "hoodie", "look": "down", "mood": "horror at phone glow", "warn": "off-model face (flagged Dec 13): use only when the shot is all phone glow"},
-  "paper-snow-angel.jpg": {"box": [0.42, 0.385, 0.595, 0.485], "set": "floor", "outfit": "hoodie", "look": "camera", "mood": "snow angel in printed slides"},
-  "practice-laptop-evening.jpg": {"box": [0.365, 0.31, 0.66, 0.475], "set": "home-office", "outfit": "shirt-tie", "look": "side", "mood": "calm, practicing"},
-  "professor-bold-dorm.jpg": {"box": [0.36, 0.26, 0.85, 0.55], "set": "dorm-warm", "outfit": "hoodie", "look": "down", "mood": "wincing at laptop"},
-  "send-proud-dorm-lit.jpg": {"box": [0.26, 0.35, 0.56, 0.605], "set": "dorm-night", "outfit": "hoodie", "look": "side", "mood": "proud, hitting send"},
-  "send-proud-dorm.jpg": {"box": [0.26, 0.35, 0.56, 0.605], "set": "dorm-night", "outfit": "hoodie", "look": "side", "mood": "proud, hitting send"},
-  "smug-typing-again-blur.jpg": {"set": "dorm-warm", "outfit": "hoodie", "look": "blurred", "mood": "blurred plate for end cards, no face to protect"},
-  "smug-typing-again.jpg": {"box": [0.27, 0.35, 0.73, 0.615], "set": "dorm-warm", "outfit": "hoodie", "look": "side", "mood": "smug, plotting"},
-  "sunrise-slam-enter.jpg": {"box": [0.42, 0.28, 0.75, 0.53], "set": "dorm-day", "outfit": "hoodie", "look": "camera", "mood": "all-nighter, slams enter"},
-  "sunrise-slides-169.png": {"box": [0.46, 0.24, 0.78, 0.415], "set": "dorm-night", "outfit": "hoodie", "look": "down", "mood": "defeated after all-nighter"},
-  "window-friends-weekend.jpg": {"box": [0.44, 0.285, 0.615, 0.39], "set": "window", "outfit": "hoodie", "look": "down", "mood": "stuck inside while friends play"}
- }
+  "backpack-dig-dorm.jpg": {
+   "box": [
+    0.3,
+    0.24,
+    0.73,
+    0.46
+   ],
+   "set": "dorm-warm",
+   "outfit": "hoodie",
+   "look": "down",
+   "mood": "searching, stressed"
+  },
+  "buffering-stare-4am.jpg": {
+   "box": [
+    0.25,
+    0.54,
+    0.78,
+    0.87
+   ],
+   "set": "dorm-night",
+   "outfit": "hoodie",
+   "look": "camera",
+   "mood": "dead tired, blank"
+  },
+  "buried-slide-tower.jpg": {
+   "box": [
+    0.69,
+    0.45,
+    0.91,
+    0.64
+   ],
+   "set": "dorm-night",
+   "outfit": "hoodie",
+   "look": "side",
+   "mood": "overwhelmed by slides"
+  },
+  "cheer-dorm-fistpump.jpg": {
+   "box": [
+    0.38,
+    0.3,
+    0.8,
+    0.565
+   ],
+   "set": "dorm-warm",
+   "outfit": "hoodie",
+   "look": "closed",
+   "mood": "cheering, win"
+  },
+  "closing-laptop-friday.jpg": {
+   "box": [
+    0.51,
+    0.34,
+    0.83,
+    0.51
+   ],
+   "set": "dorm-evening",
+   "outfit": "hoodie",
+   "look": "closed",
+   "mood": "relief, done for the week"
+  },
+  "cringe-laptop-email-lit.jpg": {
+   "box": [
+    0.3,
+    0.375,
+    0.65,
+    0.575
+   ],
+   "set": "dorm-night",
+   "outfit": "hoodie",
+   "look": "down",
+   "mood": "cringe at laptop"
+  },
+  "cringe-laptop-email.jpg": {
+   "box": [
+    0.3,
+    0.375,
+    0.65,
+    0.575
+   ],
+   "set": "dorm-night",
+   "outfit": "hoodie",
+   "look": "down",
+   "mood": "cringe at laptop"
+  },
+  "dorm-panic-facecam.jpg": {
+   "box": [
+    0.18,
+    0.24,
+    0.87,
+    0.68
+   ],
+   "set": "dorm-warm",
+   "outfit": "hoodie",
+   "look": "camera",
+   "mood": "panic"
+  },
+  "dozing-phone-glow.jpg": {
+   "box": [
+    0.3,
+    0.4,
+    0.7,
+    0.62
+   ],
+   "set": "dorm-evening",
+   "outfit": "hoodie",
+   "look": "closed",
+   "mood": "asleep on desk"
+  },
+  "empty-inbox-slump-lit.jpg": {
+   "box": [
+    0.42,
+    0.415,
+    0.73,
+    0.615
+   ],
+   "set": "dorm-night",
+   "outfit": "hoodie",
+   "look": "side",
+   "mood": "slumped, no replies"
+  },
+  "empty-inbox-slump.jpg": {
+   "box": [
+    0.42,
+    0.415,
+    0.73,
+    0.615
+   ],
+   "set": "dorm-night",
+   "outfit": "hoodie",
+   "look": "side",
+   "mood": "slumped, no replies"
+  },
+  "energy-drink-dinner.jpg": {
+   "box": [
+    0.27,
+    0.215,
+    0.73,
+    0.48
+   ],
+   "set": "dorm-night",
+   "outfit": "hoodie",
+   "look": "camera",
+   "mood": "energy drink for dinner, deadpan"
+  },
+  "eye-twitch-fake-smile.jpg": {
+   "box": [
+    0.18,
+    0.28,
+    0.85,
+    0.67
+   ],
+   "set": "dorm-warm",
+   "outfit": "hoodie",
+   "look": "camera",
+   "mood": "fake smile, eye twitch"
+  },
+  "facepalm-dorm-night-lit.jpg": {
+   "box": [
+    0.2,
+    0.325,
+    0.75,
+    0.64
+   ],
+   "set": "dorm-night",
+   "outfit": "hoodie",
+   "look": "closed",
+   "mood": "facepalm"
+  },
+  "facepalm-dorm-night.jpg": {
+   "box": [
+    0.2,
+    0.325,
+    0.75,
+    0.64
+   ],
+   "set": "dorm-night",
+   "outfit": "hoodie",
+   "look": "closed",
+   "mood": "facepalm"
+  },
+  "floor-deadpan-topdown.jpg": {
+   "box": [
+    0.29,
+    0.34,
+    0.72,
+    0.65
+   ],
+   "set": "floor",
+   "outfit": "hoodie",
+   "look": "camera",
+   "mood": "lying on floor, deadpan"
+  },
+  "foamfinger-slump-dorm.jpg": {
+   "box": [
+    0.47,
+    0.3,
+    0.77,
+    0.49
+   ],
+   "set": "dorm-warm",
+   "outfit": "hoodie",
+   "look": "down",
+   "mood": "lost, foam finger down"
+  },
+  "frozen-finger-raised.jpg": {
+   "box": [
+    0.38,
+    0.31,
+    0.84,
+    0.59
+   ],
+   "set": "dorm-warm",
+   "outfit": "hoodie",
+   "look": "down",
+   "mood": "about to correct someone, then checks phone"
+  },
+  "ghosted-stare-dorm.jpg": {
+   "box": [
+    0.35,
+    0.31,
+    0.865,
+    0.61
+   ],
+   "set": "dorm-warm",
+   "outfit": "hoodie",
+   "look": "down",
+   "mood": "ghosted, tumbleweed on desk"
+  },
+  "hopeful-phone-sunrise.jpg": {
+   "box": [
+    0.18,
+    0.29,
+    0.87,
+    0.645
+   ],
+   "set": "dorm-warm",
+   "outfit": "hoodie",
+   "look": "down",
+   "mood": "hopeful at phone, sunrise"
+  },
+  "interview-flowers-grin.jpg": {
+   "box": [
+    0.44,
+    0.32,
+    0.76,
+    0.51
+   ],
+   "set": "office",
+   "outfit": "suit",
+   "look": "side",
+   "mood": "nervous grin at interviewer"
+  },
+  "interview-suit-facecam.jpg": {
+   "box": [
+    0.36,
+    0.315,
+    0.65,
+    0.47
+   ],
+   "set": "office",
+   "outfit": "suit",
+   "look": "camera",
+   "mood": "interview, trying to look calm"
+  },
+  "jaw-drop-phone-dorm.jpg": {
+   "box": [
+    0.36,
+    0.325,
+    0.82,
+    0.585
+   ],
+   "set": "dorm-warm",
+   "outfit": "hoodie",
+   "look": "down",
+   "mood": "jaw drop at phone"
+  },
+  "latte-apron-deadpan.jpg": {
+   "box": [
+    0.27,
+    0.21,
+    0.75,
+    0.46
+   ],
+   "set": "cafe",
+   "outfit": "apron",
+   "look": "camera",
+   "mood": "barista deadpan"
+  },
+  "lbo-vibes-shrug.jpg": {
+   "box": [
+    0.4,
+    0.325,
+    0.88,
+    0.585
+   ],
+   "set": "dorm-warm",
+   "outfit": "hoodie",
+   "look": "camera",
+   "mood": "shrug, no idea"
+  },
+  "library-phone-shock-v2.jpg": {
+   "box": [
+    0.36,
+    0.315,
+    0.71,
+    0.495
+   ],
+   "set": "library",
+   "outfit": "quarter-zip",
+   "look": "down",
+   "mood": "shocked at phone"
+  },
+  "library-phone-shock.jpg": {
+   "box": [
+    0.31,
+    0.315,
+    0.65,
+    0.495
+   ],
+   "set": "library",
+   "outfit": "quarter-zip",
+   "look": "down",
+   "mood": "shocked at phone"
+  },
+  "melting-chair-916.png": {
+   "box": [
+    0.62,
+    0.29,
+    0.92,
+    0.44
+   ],
+   "set": "dorm-day",
+   "outfit": "hoodie",
+   "look": "side",
+   "mood": "melting in chair"
+  },
+  "mom-call-sheepish.jpg": {
+   "box": [
+    0.34,
+    0.31,
+    0.84,
+    0.575
+   ],
+   "set": "dorm-warm",
+   "outfit": "hoodie",
+   "look": "down",
+   "mood": "sheepish on a call"
+  },
+  "office-blank-stare-sweat.jpg": {
+   "box": [
+    0.385,
+    0.32,
+    0.68,
+    0.475
+   ],
+   "set": "office",
+   "outfit": "suit",
+   "look": "side",
+   "mood": "blank stare, sweating"
+  },
+  "office-fake-smile-twitch.jpg": {
+   "box": [
+    0.37,
+    0.31,
+    0.67,
+    0.475
+   ],
+   "set": "office",
+   "outfit": "suit",
+   "look": "camera",
+   "mood": "fake smile in interview"
+  },
+  "office-panic-facecam.jpg": {
+   "box": [
+    0.38,
+    0.31,
+    0.66,
+    0.475
+   ],
+   "set": "office",
+   "outfit": "suit",
+   "look": "camera",
+   "mood": "panic in interview"
+  },
+  "panic-closeup-phone.jpg": {
+   "box": [
+    0.15,
+    0.22,
+    0.885,
+    0.71
+   ],
+   "set": "dorm-night",
+   "outfit": "hoodie",
+   "look": "down",
+   "mood": "horror at phone glow",
+   "warn": "off-model face (flagged Dec 13): use only when the shot is all phone glow"
+  },
+  "paper-snow-angel.jpg": {
+   "box": [
+    0.42,
+    0.385,
+    0.595,
+    0.485
+   ],
+   "set": "floor",
+   "outfit": "hoodie",
+   "look": "camera",
+   "mood": "snow angel in printed slides"
+  },
+  "practice-laptop-evening.jpg": {
+   "box": [
+    0.365,
+    0.31,
+    0.66,
+    0.475
+   ],
+   "set": "home-office",
+   "outfit": "shirt-tie",
+   "look": "side",
+   "mood": "calm, practicing"
+  },
+  "professor-bold-dorm.jpg": {
+   "box": [
+    0.36,
+    0.26,
+    0.85,
+    0.55
+   ],
+   "set": "dorm-warm",
+   "outfit": "hoodie",
+   "look": "down",
+   "mood": "wincing at laptop"
+  },
+  "send-proud-dorm-lit.jpg": {
+   "box": [
+    0.26,
+    0.35,
+    0.56,
+    0.605
+   ],
+   "set": "dorm-night",
+   "outfit": "hoodie",
+   "look": "side",
+   "mood": "proud, hitting send"
+  },
+  "send-proud-dorm.jpg": {
+   "box": [
+    0.26,
+    0.35,
+    0.56,
+    0.605
+   ],
+   "set": "dorm-night",
+   "outfit": "hoodie",
+   "look": "side",
+   "mood": "proud, hitting send"
+  },
+  "smug-typing-again-blur.jpg": {
+   "set": "dorm-warm",
+   "outfit": "hoodie",
+   "look": "blurred",
+   "mood": "blurred plate for end cards, no face to protect"
+  },
+  "smug-typing-again.jpg": {
+   "box": [
+    0.27,
+    0.35,
+    0.73,
+    0.615
+   ],
+   "set": "dorm-warm",
+   "outfit": "hoodie",
+   "look": "side",
+   "mood": "smug, plotting"
+  },
+  "sunrise-slam-enter.jpg": {
+   "box": [
+    0.42,
+    0.28,
+    0.75,
+    0.53
+   ],
+   "set": "dorm-day",
+   "outfit": "hoodie",
+   "look": "camera",
+   "mood": "all-nighter, slams enter"
+  },
+  "sunrise-slides-169.png": {
+   "box": [
+    0.46,
+    0.24,
+    0.78,
+    0.415
+   ],
+   "set": "dorm-night",
+   "outfit": "hoodie",
+   "look": "down",
+   "mood": "defeated after all-nighter"
+  },
+  "window-friends-weekend.jpg": {
+   "box": [
+    0.44,
+    0.285,
+    0.615,
+    0.39
+   ],
+   "set": "window",
+   "outfit": "hoodie",
+   "look": "down",
+   "mood": "stuck inside while friends play"
+  },
+  "office-night-skyline-desk.png": {
+   "box": [
+    0.4,
+    0.44,
+    0.67,
+    0.58
+   ],
+   "set": "office-night",
+   "outfit": "white shirt, loose tie",
+   "look": "screen",
+   "mood": "tired, hollow"
+  },
+  "office-night-skyline-close.png": {
+   "box": [
+    0.29,
+    0.22,
+    0.71,
+    0.45
+   ],
+   "set": "office-night",
+   "outfit": "white shirt, loose tie",
+   "look": "screen",
+   "mood": "tired, hollow"
+  }
+ },
+ "office-night-skyline-desk.png": 0.58,
+ "office-night-skyline-close.png": 0.45
 }

@@ -15,6 +15,7 @@
 """
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # studio/ (still2motion, jakerig): `vstudio faces` crashed without it (Dec 22)
 
 
 def main(argv):

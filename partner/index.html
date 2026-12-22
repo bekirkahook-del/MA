@@ -33,9 +33,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <div id="banner" class="card banner hide"></div>
 <div id="loading"><div class="skel"></div><div class="skel"></div></div>
 <div id="msg" class="card hide"></div>
-<div id="signin" class="card hide"><h2>Sign in to your partner dashboard</h2><p class="note" style="margin:0 0 14px">Use the same M&amp;A Prep account your partner code is linked to.</p>
+<div id="signin" class="card hide"><h2 id="siTitle">Sign in to your partner dashboard</h2><p class="note" id="siNote" style="margin:0 0 14px">Use the same M&amp;A Prep account your partner code is linked to.</p>
+<p class="hide" id="siNew" style="margin:0 0 14px"><a class="btn" href="/?auth=up&amp;next=partner">Create my free account</a></p>
 <form class="si" id="siForm" novalidate><p class="err hide" id="siErr"></p><label>Email<input id="siEmail" type="email" autocomplete="email" required></label><label>Password<input id="siPw" type="password" autocomplete="current-password" required></label><button class="btn" id="siGo">Sign in</button></form>
-<p class="note" style="margin:14px 0 0">Signed up with Google or an email link? <a href="/?auth=in&amp;next=partner">Sign in on the main site</a> and you'll come right back here.</p></div>
+<p class="note" style="margin:14px 0 0">Signed up with Google or an email link? <a href="/?auth=in&amp;next=partner">Sign in on the main site</a> and you'll come right back here.</p>
+<p class="note hide" id="siAgain" style="margin:8px 0 0">Made your account in another app or browser? Sign in there, then tap your claim link again.</p></div>
 <div id="app" class="hide">
   <div class="card"><h2>Your code</h2>
     <p style="margin:0 0 10px">New members get <b id="pct">50%</b> off their first month of Pro Monthly. You earn <b id="pay">$2.50</b> for every new member who pays, sent to your bank automatically.</p>
@@ -79,8 +81,9 @@ function shareLink(c){return "https://mnaprep.com/join/"+encodeURIComponent(c)}
 function done(){$("loading").classList.add("hide")}
 function msg(html,link){done();var m=$("msg");m.innerHTML="";var p=document.createElement("p");p.style.margin="0 0 12px";p.textContent=html;m.appendChild(p);
   if(link){var a=document.createElement("a");a.className="btn";a.href=link[1];a.textContent=link[0];m.appendChild(a)}m.classList.remove("hide")}
-async function api(action){var s=(await sb.auth.getSession()).data.session;if(!s)return{status:401,j:{}};
-  var r=await fetch("/.netlify/functions/partner",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token},body:JSON.stringify({action:action})});
+async function api(action,extra){var s=(await sb.auth.getSession()).data.session;if(!s)return{status:401,j:{}};
+  var b={action:action};if(extra)for(var k in extra)b[k]=extra[k];
+  var r=await fetch("/.netlify/functions/partner",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token},body:JSON.stringify(b)});
   return{status:r.status,j:await r.json().catch(function(){return{}})}}
 var STATE={none:["Not set up","warn","Add where we should send your money. It takes about 3 minutes on Stripe's own page."],
   incomplete:["Finish setup","warn","You started setup but Stripe still needs a few details before it can pay you."],
@@ -98,9 +101,25 @@ function draw(j){
     c.forEach(function(v,i){var td=document.createElement("td");if(i===2){var sp=document.createElement("span");sp.className="pill "+L[1];sp.textContent=L[0];td.appendChild(sp)}else td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)});
   $("app").classList.remove("hide");
 }
+/* Claim links (Dec 21, 2026): /partner/?claim=<code>.<token> links a code to whoever signs in here. Kept 2 hours so a sign-up detour still works. */
+function claimGet(){try{var o=JSON.parse(localStorage.getItem("maClaim")||"null");return o&&o.t>Date.now()?o:null}catch(e){return null}}
+(function(){var v=new URLSearchParams(location.search).get("claim");if(!v)return;var i=v.indexOf(".");
+  if(i>0){try{localStorage.setItem("maClaim",JSON.stringify({code:v.slice(0,i).toLowerCase(),token:v.slice(i+1),t:Date.now()+2*36e5}))}catch(e){}}
+  history.replaceState(null,"","/partner/")})();
+async function claim(){var c=claimGet();if(!c)return;
+  var r=await api("claim",{code:c.code,token:c.token});if(r.status===401)return;
+  try{localStorage.removeItem("maClaim")}catch(e){}
+  var bn=$("banner");bn.classList.remove("warn");
+  if(r.j&&r.j.ok){bn.textContent="Code "+r.j.code.toUpperCase()+" is yours. Set up payouts below so Stripe can send you your earnings."}
+  else{bn.textContent=(r.j&&r.j.error)||"Couldn't claim that code. Try the link again in a minute.";bn.classList.add("warn")}
+  bn.classList.remove("hide")}
 async function load(){
+  await claim();
   var r=await api("status");
-  if(r.status===401){done();$("signin").classList.remove("hide");$("app").classList.add("hide");$("who").classList.add("hide");setTimeout(function(){$("siEmail").focus()},50);return}
+  if(r.status===401){var cl=claimGet();if(cl){$("siTitle").textContent="Claim your code "+cl.code.toUpperCase();
+      $("siNote").textContent="New to M&A Prep? Create a free account and you'll come right back here. Already have one? Sign in.";
+      $("siNew").classList.remove("hide");$("siAgain").classList.remove("hide")}
+    done();$("signin").classList.remove("hide");$("app").classList.add("hide");$("who").classList.add("hide");setTimeout(function(){$("siEmail").focus()},50);return}
   $("signin").classList.add("hide");whoAmI();
   if(r.status===403){msg("This account isn't linked to a partner code. If you're a partner, sign out and sign in with the email you gave us.",["Back to M&A Prep","/"]);return}
   if(!r.j.ok){msg(r.j.error||"Couldn't load your dashboard. Try again in a minute.");return}

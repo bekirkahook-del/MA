@@ -104,7 +104,8 @@
   /* Partner codes (Dec 16, 2026): arjun50, kenzo50, naram50 = 50% off the first month of Pro Monthly. The server checks it again at checkout. */
   /* tools/add_partner.py adds new codes here and in netlify/functions/_lib/partner.mjs */
   const PARTNER_CODES=["arjun50","kenzo50","naram50","jamari50"];
-  const setPromo=c=>{c=String(c||"").trim().toLowerCase();if(!PARTNER_CODES.includes(c))return false;try{localStorage.setItem("maPromo",JSON.stringify({c,t:Date.now()+14*864e5}))}catch(e){}return true};
+  /* Dec 21, 2026: codes can also live in the database (made for followers, no deploy). Any well-formed code is kept; js/promo.js asks the server and drops it if it isn't real, and checkout checks it again. */
+  const setPromo=c=>{c=String(c||"").trim().toLowerCase();if(!PARTNER_CODES.includes(c)&&!/^[a-z][a-z0-9]{2,23}$/.test(c))return false;try{localStorage.setItem("maPromo",JSON.stringify({c,t:Date.now()+14*864e5}))}catch(e){}return true};
   try{setPromo(new URLSearchParams(location.search).get("promo"))}catch(e){}
   const promoCode=()=>{try{const o=JSON.parse(localStorage.getItem("maPromo")||"null");return o&&o.c&&o.t>Date.now()&&!(S.pro&&S.pro.paid)?o.c:""}catch(e){return""}};
   /* ---------- redesigned Pro page ---------- */

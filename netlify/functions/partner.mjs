@@ -4,7 +4,7 @@
 //  onboard   -> creates the partner's Stripe Express account (once) and returns the Stripe-hosted setup link (bank + ID details go to Stripe, never to us)
 //  dashboard -> a one-time link into the partner's own Stripe Express dashboard (balance, payouts, bank)
 import { json, getUser, stripe, SITE, hitLimit, tooMany } from "./_lib/common.mjs";
-import { partnerForUser, getPartnerRec, ensureAccount, connectState, listSales, summarize, payoutPartner, holdDays } from "./_lib/partner.mjs";
+import { partnerForUser, getPartnerRec, ensureAccount, connectState, listSales, summarize, payoutPartner, holdDays, claimPartner } from "./_lib/partner.mjs";
 
 export default async (req) => {
   if (req.method !== "POST") return json(405, { error: "POST only" });
@@ -12,9 +12,18 @@ export default async (req) => {
   const user = await getUser(req);
   if (!user || !user.id) return json(401, { error: "Sign in first" });
   if (!(await hitLimit("partner", user.id, 60, 3600))) return tooMany();
+  const body = await req.json().catch(() => ({}));
+  const { action } = body;
+  // Claim link (Dec 21, 2026): links a database code to this account, once. Tight limit: the token is the only secret.
+  if (action === "claim") {
+    if (!(await hitLimit("partner-claim", user.id, 10, 3600))) return tooMany();
+    try {
+      const r = await claimPartner(user, body.code, body.token);
+      return r.ok ? json(200, { ok: true, code: r.code }) : json(r.why === "signin" ? 401 : 409, { error: r.error, code: "claim_" + r.why });
+    } catch (e) { console.error("partner claim", String(e)); return json(502, { error: "Couldn't claim the code. Try again in a minute." }); }
+  }
   const p = await partnerForUser(user);
   if (!p) return json(403, { error: "This page is for partners only.", code: "not_partner" });
-  const { action } = await req.json().catch(() => ({}));
   try {
     if (action === "onboard") {
       const acct = await ensureAccount(p, user);

@@ -8,6 +8,16 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-22 (Tue) PROMETHEUS outreach run #9: 3 creator emails, 2 replies
+**Scoreboard** (Supabase): 41 accounts total, 0 today, 2 in the last 7 d. Email/gso visits: 12 all-time (no change).
+**Replies:** Pete (@peteslife4) declined, he only does fixed-fee deals (marked replied, no bump). Jamari said /partner/ shows his account (jamarim03@gmail.com, LinkedIn sign-in) isn't linked to a code. Cause: there's no `partner_owner/jamari50` docs row (arjun50 and kenzo50 have one). The fix insert `{"uids":["d7e9af49-…"]}` was blocked by the permission check and still needs to be made. I haven't replied to Jamari yet; reply once the row exists.
+**Clubs:** still paused, no club bumps.
+**Sent 3 creator first emails** (`creator-nolink-v1`, gate PASS, ~4 min apart): Jack Bretthauer (jack50), Anna @realtalkwithanna (anna50), Jay Singh (jay50). Today: 3/9.
+**ARTEMIS:** 5 candidates in Batch 4. 3 used; Yaw (UK) and Jack Valor (weak fit) held. Most creators in the 2K-150K range sell coaching or publish no email, so the lead pool is thin.
+**Blockers:** Jamari's partner link (DB row above).
+
+---
+
 ## 2026-12-21 (Mon) PROMETHEUS outreach run #8: creator-first, 5 sent
 **Scoreboard** (Supabase): 41 accounts total, 0 today, 2 in the last 7 d. Email/gso visits: 12 all-time (was 9 on Dec 16).
 **Replies:** none new. Jamari Myers (yes on Dec 19): `jamari50` verified live in rewards.js and /partner/ returns 200, so I replied ONCE in his thread with the code, terms and dashboard link. No opt-outs, no bounces.

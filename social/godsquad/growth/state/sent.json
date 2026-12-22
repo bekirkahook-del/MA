@@ -993,7 +993,9 @@
   "threadId": "1a29998de19bcc54",
   "from": "bekirkahook@gmail.com",
   "template": "creator-nolink-v1",
-  "source": "https://tokgauge.com/@peteslife4"
+  "source": "https://tokgauge.com/@peteslife4",
+  "replied": true,
+  "replyNote": "Dec 22: declined, only does fixed-fee deals"
  },
  {
   "date": "2026-12-21",
@@ -1022,5 +1024,47 @@
   "from": "bekirkahook@gmail.com",
   "template": "creator-nolink-v1",
   "source": "https://www.optell.com/en/tiktok-kol/avery%20duong-v2_3e6a20fab82836f0d038946f/"
+ },
+ {
+  "date": "2026-12-22",
+  "at": "2026-12-22T17:08:31Z",
+  "to": "jmbretthauer34@gmail.com",
+  "org": "Jack Bretthauer (@jack.talks.finance)",
+  "school": "creator:jack.talks.finance",
+  "kind": "creator",
+  "type": "first",
+  "utm": "jack50",
+  "threadId": "1a29eb9d7a4218e3",
+  "from": "bekirkahook@gmail.com",
+  "template": "creator-nolink-v1",
+  "source": "https://tokgauge.com/@jack.talks.finance"
+ },
+ {
+  "date": "2026-12-22",
+  "at": "2026-12-22T17:12:48Z",
+  "to": "annas.inbusiness@gmail.com",
+  "org": "Anna (@realtalkwithanna)",
+  "school": "creator:realtalkwithanna",
+  "kind": "creator",
+  "type": "first",
+  "utm": "anna50",
+  "threadId": "1a29ebdc3487855f",
+  "from": "bekirkahook@gmail.com",
+  "template": "creator-nolink-v1",
+  "source": "https://overshot.io/creators/realtalkwithanna"
+ },
+ {
+  "date": "2026-12-22",
+  "at": "2026-12-22T17:17:10Z",
+  "to": "Jaystedtalk@gmail.com",
+  "org": "Jay Singh (@jayscollegeadvice)",
+  "school": "creator:jayscollegeadvice",
+  "kind": "creator",
+  "type": "first",
+  "utm": "jay50",
+  "threadId": "1a29ec1acc888907",
+  "from": "bekirkahook@gmail.com",
+  "template": "creator-nolink-v1",
+  "source": "https://ninefolio.com/jaystedtalk"
  }
 ]

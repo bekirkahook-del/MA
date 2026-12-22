@@ -94,7 +94,7 @@ def one(a):
     still, mood, dur = a
     r = Lite(still)
     t = Take(dur, mood, seed=os.path.basename(still), hit=min(.35, dur * .3), beats=[dict(t=dur * .62, kind='look', gaze=[.25, -.2], hold=.6)] if dur > 1.4 else [],
-             size=energy(r.fs * r.s0), eyes=bool(r.meta['eyes']), hands={k for h in r.meta.get('hands', []) for k in ('wave', 'wag', 'tap') if h.get(k)})
+             size=energy(r.fs * r.s0), eyes=bool(r.meta['eyes']), hands={k for h in r.meta.get('hands', []) for k in ('wave', 'wag', 'rub', 'tap') if h.get(k)})
     o = analyze(r, t, dur)
     return os.path.basename(still), mood, dur, o, problems(o, mood, bool(r.meta['eyes']))
 

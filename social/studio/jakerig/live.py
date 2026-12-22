@@ -90,7 +90,7 @@ def main():
     take = Take(a.dur, act.get('mood') or r.meta.get('mood') or faces.get('mood', ''), act.get('look') or faces.get('look', 'camera'),
                 seed=os.path.basename(a.src) + str(act.get('seed', '')), hit=act.get('hit'), beats=act.get('beats', []),
                 size=float(act.get('size', 1.0)) * energy(r.fs * r.s0), eyes=bool(r.eyes), cont=bool(act.get('cont')),
-                hands={k for h in r.meta.get('hands', []) for k in ('wave', 'wag', 'tap') if h.get(k)})
+                hands={k for h in r.meta.get('hands', []) for k in ('wave', 'wag', 'rub', 'tap') if h.get(k)})
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(a.fps), '-i', '-',
                           '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', a.out],
                          stdin=subprocess.PIPE)

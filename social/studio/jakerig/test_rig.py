@@ -8,6 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE), os.path.join(os.path.dirname(HERE), 'vstudio')]
 import still2motion as s2m
 import act as A, rig as R, live, check
+import acting
 
 cv2.setNumThreads(2)
 STILL = os.path.join(s2m.LIB, 'jaw-drop-phone-dorm.jpg')
@@ -118,6 +119,33 @@ class Drawing(unittest.TestCase):
             self.assertAlmostEqual(live.camera(i, 60, a, None)[0][0], z, places=6)
 
 
+class Directing(unittest.TestCase):
+    WORDS = [['Then', 0., .2], ['he', .2, .3], ['checked', .35, .8], ['42', 1.5, 1.9], ['states', 1.9, 2.3], ['today', 3., 3.4]]
+
+    def go(self, cards=(), before=None, **shot):
+        s = dict(type='still', img=STILL, at='w:Then', **shot)
+        return acting.direct(3, s, 0., 3.5, list(cards), [(0., 3.5, 'x', ['checked', '42'])], self.WORDS, before)
+
+    def test_the_hit_is_a_stressed_word_and_later_ones_are_accents(self):
+        a = self.go()
+        self.assertAlmostEqual(a['hit'], .39, places=2)
+        self.assertIn(1.54, [b['t'] for b in a['beats'] if b['kind'] == 'accent'])
+
+    def test_he_looks_at_a_card_just_after_it_pops(self):
+        a = self.go(cards=[(2., 3., 'rank', dict(rank='1', name='Penn'))])
+        look = [b for b in a['beats'] if b['kind'] == 'look']
+        self.assertEqual([b['t'] for b in look], [2.13]); self.assertGreater(look[0]['gaze'][1], .03)          # lower card = eyes go down
+
+    def test_spec_words_win(self):
+        self.assertIsNone(self.go(act=False))
+        self.assertEqual(self.go(act='smug')['mood'], 'smug')
+        self.assertEqual(self.go(act=dict(mood='happy', hit=1.))['hit'], 1.)
+        self.assertTrue(self.go(before=dict(img=STILL))['cont']); self.assertNotIn('cont', self.go(before=dict(img='other.jpg')))
+
+    def test_no_rig_no_acting(self):
+        self.assertIsNone(acting.direct(0, dict(img=os.path.join(s2m.LIB, 'faces.json')), 0, 2, [], [], []))
+
+
 class Everything(unittest.TestCase):
     def test_every_rig_is_whole_and_every_frame_passes(self):
         faces = json.load(open(os.path.join(s2m.LIB, 'faces.json')))['_faces']
@@ -131,4 +159,4 @@ class Everything(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    unittest.main(warnings='ignore')

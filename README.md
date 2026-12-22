@@ -31,6 +31,8 @@ Built by Bekir Kahook, finance student at Ohio State.
 | Gap finder | `tools/gaps/run.mjs` | `tools/bots/state/gaps/GAPS.md` |
 | Trend radar PYTHIA (S-curve peak call, 10 sources + vidIQ, 2-hourly) | `social/godsquad/trends/radar.mjs` | `social/godsquad/trends/RADAR.md` |
 | God Squad (agents) | `social/godsquad/README.md`, `growth/growth.mjs`, `store/plutus.mjs` | `tests/godsquad.test.mjs`, `tests/growth.test.mjs` |
+| Video maker (spec -> finished short) | `social/studio/vstudio/` (`engine.py`, `pipeline.py` = `next` step machine, `preflight.py`, `layout.py`, `acting.py` = director) | `social/studio/jakerig/`, `social/godsquad/<date>/v1/spec.json`, `social/studio/vstudio/test_vstudio.py` |
+| Living Jake (animation of every still) | `social/studio/jakerig/` (`act.py` acting, `rig.py` drawing, `bake.py` + `neural.py` once per still, `check.py` every frame) | `vstudio/engine.py`, `social/vid/lib/jake/rigs/` + `rigs.json`, `social/studio/jakerig/test_rig.py` |
 | Deploy | `tools/deploy.sh`, `tools/queue.sh`, `netlify.toml` | `staging` branch -> `main` |
 | Tests | `tests/*.test.mjs` (`tests/helpers.mjs`) | the modules above |
 

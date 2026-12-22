@@ -21,7 +21,8 @@ Setup first: `bash social/studio/vstudio/setup.sh` (1 min). `talk/setup.sh` only
 - **Commit and push after every stage** (spec, voice, judge JSON, posted.json). What isn't pushed is lost when the container restarts.
 - **Missed the slot?** `next` says so. Use the next free minute up to 9:20 PM ET, else tomorrow's. A good video is never thrown away for being late.
 - **A run that restarted half way** (11-14 hour stalls on Dec 10, 13, 14, 21) starts again with `next`, not from step 1: no second voice take, no rebuild of cached shots. Check getScheduledPosts before scheduling so nothing posts twice.
-- **New still?** `vstudio faces <still>`, add its row to `vid/lib/jake/faces.json` `_faces`, cut it out with `still2motion.py --mattes <still>`, commit both.
+- **New still?** `vstudio faces <still>`, add its row to `vid/lib/jake/faces.json` `_faces`, cut it out with `still2motion.py --mattes <still>`, then `bash social/studio/jakerig/add.sh <still>` so he can act. Look at the sheet, commit all of it (`rigs/` too).
+- **Jake acts by himself now** (Dec 22, `social/studio/jakerig/README.md`): every `still` shot reacts on the stressed word and looks at the card. Set `"act": "<mood>"` when the line needs another mood than the still's own; `"act": false` only for a frozen gag. Voice over his face = narrator, he does not talk.
 - **HERMES:** tag each new gs- video in `formats.json` the first night it has numbers (`vstudio pick v1` lists the untagged ones). That is the whole learning loop.
 - **ARGUS:** judge with `vstudio brief` too. Hold a queued video only when your score AND the director's average it under 80, or you find a wrong number.
 

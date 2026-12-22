@@ -15,7 +15,7 @@ python3 social/studio/vstudio hear      <spec.json> [--save]   # is every word o
 python3 social/studio/vstudio brief|judge|posted <folder>      # blind judge prompt | save its answer | mark scheduled
 python3 social/studio/vstudio faces     <still.jpg>            # draw a still's face box on a grid
 python3 social/studio/vstudio check     <video.mp4>            # QA only
-python3 social/studio/vstudio/test_vstudio.py                  # tests (2 s)
+python3 social/studio/vstudio/test_vstudio.py                  # tests (~12 s); living Jake: jakerig/test_rig.py (~15 s)
 ```
 | File | Job |
 |---|---|
@@ -23,6 +23,8 @@ python3 social/studio/vstudio/test_vstudio.py                  # tests (2 s)
 | `layout.py` | face boxes, moves cards out of the app UI, re-crops stills so no card covers a face |
 | `preflight.py` | the rubric as code: every miss that can be known from the spec, with its fix |
 | `pipeline.py` | `next` state machine, judge brief, verdict math, keeps every build so the best one posts |
+| `acting.py` | the director: words, cards and captions of a shot -> mood, reaction word, looks, accents (`"act"` in the spec steers it, `"act": false` = camera only) |
+| `../jakerig/` | living Jake: rigs of every still, the acting, the drawing, its own frame-by-frame check |
 | `picker.py` | format choice from SCOREBOARD.md + `godsquad/formats.json` |
 | `voice.py` | voice timing, whisper check |
 | `gfx.py`, `tilemap.py`, `body.py`, `montage.py`, `vqa.py` | cards and captions, US map, talking body, montage, QA |
@@ -36,7 +38,7 @@ Example spec: `social/vid/2026-12-07/bigeast/liam/spec.json` (34 s, 12 shots, 11
 |---|---|
 | Voice | ElevenLabs file + its word timings (or local whisper). Pauses > 0.3 s are tightened to 0.18 s, timings re-mapped. |
 | Timeline | Every time is a word anchor: `w:Georgetown`, `w:Is#2-0.05`, `w:129.end`, `w:@12`, `end-1.5`. Change the script, everything re-times itself. |
-| Shots | `talk` (free local talking face: real mouth shapes, head and brow motion from the voice; ~90 s CPU per 1 s of video), `puppet` (Jake rig, `lipsync: false` = narrator mode), `still` (2.5D parallax, push/pan/punch/shake), `clip` (any video, incl. paid talking-head renders), `color`. Frame-exact, cached by content hash, run in parallel (memory-safe). |
+| Shots | `talk` (free local talking face: real mouth shapes, head and brow motion from the voice; ~90 s CPU per 1 s of video), `puppet` (Jake rig, `lipsync: false` = narrator mode), `still` (living Jake: he thinks, reacts on the stressed word, looks at the card, blinks, settles, + push/pan/punch/shake camera; see `../jakerig/README.md`), `clip` (any video, incl. paid talking-head renders), `color`. Frame-exact, cached by content hash, run in parallel (memory-safe). |
 | Cards | `hook`, `title`, `rank` (lower third or center), `text`, `suspense`, `cta`. Captions move out of whatever zone a card uses; numbers are typed, never AI-drawn. |
 | Captions | Auto-chunked from the words (no orphan "the", numbers stay with their noun, abbreviations kept whole), replace map, phrase merge ("M and A Prep dot com" -> mnaprep.com), smart yellow highlight. |
 | Energy | Cut punch on every cut, whoosh on every cut, SFX on word anchors. |
@@ -61,4 +63,5 @@ Source still for `talk`: closed-mouth smile works best (`lib/puppet/b1/closed_al
 
 ## Limits (honest)
 - `talk` is slow on CPU (a 30 s talking video is ~45 min). Shots are cached, so only new lines render.
+- A `still` acts but does not talk: voice over his face = narrator.
 - `talk` animates face + head only (no hands). The hook can still use HeyGen when gestures matter.

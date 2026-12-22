@@ -160,3 +160,10 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Change (code): text cards now render their `source`. Hook cards hide captions by default. The off-model latte still is banned. Process: before paying for the voice, APOLLO checks the script against D1/F2/B2: the last line ends with the site hook, risky words are spelled phonetically ("ee-leet"), and the hook text carries the number in second 1.
 - 7-day test: Dec 22-28, no V1 is held for a D1, F2 or B2 fail, and every V1 posts at 80+ on the first or second critic pass.
 - Plan update: if a second V1 is held in the next 7 days, ZEUS briefs switch to <=35% screen-capture runtime with a Jake reaction every 4 s.
+
+## 2026-12-21 VIDEO CODE: the pipeline let known misses through and Jake was a sliding photo
+- Facts: 58 misses in past critic rounds, 36 of them (62%) knowable from the spec before a credit was spent. A cold build took 667 s, so a fix round was slow. On the same stills and camera the old `still` move gave Jake's face 0.2% living pixels: no blink, no thought, no reaction (a blind judge called it "a frozen still with a slow push-in").
+- Root cause: rules lived in docs, not in code; the engine re-rendered everything; and `still2motion.py` only moves the camera and the cut-out.
+- Change (code): `vstudio next|preflight|judge` (rubric as code, gate 90), segment cache, self-listening mix, best build posts; and `social/studio/jakerig/`: every owned still is a rig that acts on the words (see its README). Acting that fails falls back to the old move, so a build never dies on it.
+- 7-day test: Dec 22-28, every God Squad video builds with acting on, 0 builds say "acting failed", 0 critic fails for a frozen or stiff Jake, and no V1/V2 is held for a miss preflight could have known.
+- Plan update: none to targets. If a critic flags his lids or a warp twice, fix that still in `rigs.json` the same run.

@@ -41,7 +41,8 @@ def row(still):
     """What rigs.json says about this still. Hands, mood and anchor are read here at video time (no new bake needed)."""
     global _rows
     if _rows is None:
-        _rows = json.load(open(os.path.join(s2m.LIB, 'rigs.json')))
+        with open(os.path.join(s2m.LIB, 'rigs.json')) as f:
+            _rows = json.load(f)
     return _rows.get(os.path.basename(still), {})
 
 
@@ -76,6 +77,7 @@ class Eye:
         self.yy, self.xx = np.mgrid[0:n, 0:n].astype(np.float32)
         self.h = float((self.lo - self.up)[self.x0:self.x1 + 1].max())
         self.w = float(self.x1 - self.x0 + 1)
+        self.wide = float(np.clip(1.4 - .8 * self.h / self.w, .3, 1))             # a round eye has little room left to open
         self.mid = float(((self.lo + self.up) / 2)[self.x0:self.x1 + 1].mean())
         t = np.clip((np.arange(n) - self.x0) / max(1., self.x1 - self.x0), 0, 1)
         self.arc = np.float32(4 * t * (1 - t)) ** .6
@@ -83,10 +85,44 @@ class Eye:
         self.bot = np.float32(self.lo + max(.22 * self.h, .07 * n))
         out = cv2.distanceTransform((self.open_mask(self.up, self.lo) < .5).astype(np.uint8), cv2.DIST_L2, 5)
         self.near = 1 - sstep(.045 * n, .15 * n, out)[..., None]          # the closed lid covers the whole rim, then melts into the skin
+        x = np.arange(n); chord = np.interp(x, [self.x0, self.x1], [self.shut[self.x0], self.shut[self.x1]])
+        self.shut = np.float32(self.shut - .22 * np.maximum(self.shut - chord, 0))        # a calm arc, not the bottom of a circle
+        self.lid_skin(out)
         self.rest = None
         self.rest = self.still.astype(np.float32) - self.draw(0, 0, 0, 0)[0]
         self.err = float(np.abs(self.rest[self.open_mask(self.up, self.lo) > .5]).mean())
         self.last = None
+
+    def lid_skin(self, out):
+        """Clean skin where the eye was: his own skin from around the eye, carried smoothly across (no ring, no leftovers of the
+        open eye). The shape of the lid is painted on it per frame (`form`), because it changes as the lid comes down."""
+        n = self.n
+        C = self.skin.astype(np.float32)
+        L = C.mean(2)
+        ring = (out > .075 * n) & (out < .26 * n)
+        ok = ring & (L > .72 * np.median(L[ring])) if ring.any() else np.ones_like(ring)
+        k = ok.astype(np.float32)
+        acc, tot = np.zeros_like(C), np.zeros((n, n), np.float32)
+        for sg, g in ((.05, 1.), (.10, .1), (.20, .01)):                    # near skin first, far skin only where there is no near skin
+            acc += g * cv2.GaussianBlur(C * k[..., None], (0, 0), sg * n); tot += g * cv2.GaussianBlur(k, (0, 0), sg * n)
+        M = cv2.GaussianBlur(acc / np.maximum(tot, 1e-6)[..., None], (0, 0), .03 * n)
+        fine = C - cv2.GaussianBlur(C, (0, 0), .008 * n)                      # keep a breath of skin grain
+        self.clean = M * np.float32([.985, .955, .95]) + np.clip(fine, -4, 4)
+        x = np.arange(self.x0, self.x1 + 1)
+        rim = np.concatenate([self.still[np.clip(np.round(self.up[x] + d).astype(int), 0, n - 1), x] for d in np.linspace(-.05 * n, .01 * n, 7)]).astype(np.float32)
+        q = rim.mean(1)
+        self.ink = np.minimum(np.median(rim[q <= np.percentile(q, 15)], 0), np.float32([92, 60, 50])) * .8       # his own lash colour
+
+    def form(self, yu):
+        """Light and shade of the lid at this moment: a crease on top, a soft bulge over the eyeball, turning under at the lashes."""
+        u = np.abs(self.xx - (self.x0 + self.x1) / 2) / (.5 * self.w)
+        win = 1 - sstep(.55, 1.05, u)
+        top = self.up + .06 * (self.shut - self.up)
+        v = (self.yy - top) / np.maximum(yu - top, .02 * self.n)
+        far = np.clip((yu - self.up) / np.maximum(self.shut - self.up, 1), 0, 1)
+        lid = .11 * np.exp(-((v - .45) / .27) ** 2) * (1 - .6 * u ** 2) - .20 * sstep(.60, 1.02, v) - .17 * np.exp(-(v / .11) ** 2)
+        under = -.15 * np.exp(-np.maximum(self.yy - yu, 0) / (.045 * self.n))
+        return 1 + win * far * np.where(self.yy <= yu, lid, under)
 
     def rho(self):
         c, s = math.cos(math.radians(self.el[4])), math.sin(math.radians(self.el[4]))
@@ -130,15 +166,16 @@ class Eye:
             out.append(math.copysign(lim * math.tanh(abs(d) / lim), d) if lim > 0 else 0.)
         return out
 
-    def draw(self, gx, gy, lid, squint, pupil=0.):
+    def draw(self, gx, gy, lid, squint, pupil=0., share=(1., 1.)):
         """-> eye patch (float RGB), and how far from the drawn eye it is in px"""
         n = self.n
         p = max(0., lid)
-        yu = self.up + p * (self.shut - self.up) if lid >= 0 else self.up + lid * self.h * self.arc
+        yu = self.up + p * (self.shut - self.up) if lid >= 0 else self.up + lid * self.wide * self.h * self.arc
         q = max(p, .30 * squint)
         yl = self.lo + q * (self.shut - self.lo)
         yl = np.maximum(yl, yu)
         dx, dy = self.reach(gx * self.w / 2, gy * self.w / 2)
+        dx, dy = [math.copysign(min(abs(d), abs(g) * self.w / 2 * k), d) for d, g, k in ((dx, gx, share[0]), (dy, gy, share[1]))]
         # skin: the lid rolls out of its fold and slides down (up when he stares)
         t = np.clip((self.yy - self.top) / np.maximum(yu - self.top, 1), 0, 1) * (self.yy <= yu)
         b = np.clip((self.bot - self.yy) / np.maximum(self.bot - yl, 1), 0, 1) * (self.yy >= yl)
@@ -146,13 +183,15 @@ class Eye:
         S = cv2.remap(self.still, self.xx, y1.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
         w = float(sstep(0., .3, p))
         if w > 0:
-            y2 = self.yy + (self.shut - yu) * t ** 1.4 + (self.shut - yl) * b ** 1.4
-            C = cv2.remap(self.skin, self.xx, y2.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+            C = self.clean * self.form(yu)[..., None]
             v = self.near * w
             S = S * (1 - v) + C * v
             slope = np.sqrt(1 + np.gradient(cv2.GaussianBlur(yu[None].astype(np.float32), (0, 0), .01 * n)[0]) ** 2)
-            line = np.exp(-((self.yy - yu + .004 * n) / (.010 * n * slope)) ** 2) * self.arc[None] * .42 * w       # lash line rides on the edge of the lid
-            S = S * (1 - line[..., None])
+            r = max(1., .0125 * n)
+            r = r * (.55 + .6 * self.arc[None])
+            u = (self.yy - yu + .3 * r) / (r * slope)
+            line = np.exp(-np.where(u > 0, (u / .7) ** 2, (u / 1.25) ** 2)) * self.arc[None] ** .5 * .86 * w       # lashes ride on the edge of the lid
+            S = S * (1 - line[..., None]) + self.ink * line[..., None]
         m = self.open_mask(yu, yl)[..., None]
         if m.max() > 0:
             R = max(self.w, self.h) * .62
@@ -175,12 +214,12 @@ class Eye:
             S = S * (1 - m) + B * m
         return S, max(math.hypot(dx, dy), abs(lid) * self.h, .3 * abs(squint) * self.h)
 
-    def paint(self, tex, gx, gy, lid, squint, pupil=0.):
-        k = tuple(round(v * 8) for v in (gx * self.w / 2, gy * self.w / 2, lid * self.h, squint * self.h * .3)) + (round(pupil, 2),)      # to 1/8 px of the still
+    def paint(self, tex, gx, gy, lid, squint, pupil=0., share=(1., 1.)):
+        k = tuple(round(v * 8) for v in (gx * self.w / 2, gy * self.w / 2, lid * self.h, squint * self.h * .3)) + (round(pupil, 2), round(share[0], 2), round(share[1], 2))      # to 1/8 px of the still
         if k == self.last:
             return
         self.last = k
-        S, d = self.draw(gx, gy, lid, squint, pupil)
+        S, d = self.draw(gx, gy, lid, squint, pupil, share)
         S = S + self.rest * math.exp(-(d / 2.) ** 2)
         tex[self.sl] = np.clip(S + .5, 0, 255).astype(np.uint8)
 
@@ -206,11 +245,8 @@ class Rig:
         se = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * round(r * k) + 1,) * 2)
         soft = cv2.GaussianBlur(cv2.erode(a, se(3)), (0, 0), 1.6 * k)
         hard = cv2.dilate(a, se(13)) > 20
-        sm = (self.w // 4, self.h // 4)
-        fill = cv2.inpaint(cv2.resize(self.rgb, sm, interpolation=cv2.INTER_AREA),
-                           cv2.resize(hard.astype(np.uint8) * 255, sm, interpolation=cv2.INTER_NEAREST), 7, cv2.INPAINT_TELEA)
-        fill = cv2.GaussianBlur(cv2.resize(fill, (self.w, self.h), interpolation=cv2.INTER_CUBIC), (0, 0), 3 * k)
-        g = cv2.GaussianBlur(hard.astype(np.float32), (0, 0), 6 * k)[..., None]
+        fill = cv2.GaussianBlur(cv2.resize(unpack(z['room']), (self.w, self.h), interpolation=cv2.INTER_CUBIC), (0, 0), 1.5 * k)      # the room behind him
+        g = cv2.GaussianBlur(hard.astype(np.float32), (0, 0), 4 * k)[..., None]
         self.plate = self.smooth((fill * g + self.rgb * (1 - g)).astype(np.uint8))
         self.alpha = soft
         self.alpha4 = cv2.resize(soft, (self.w // 4, self.h // 4), interpolation=cv2.INTER_AREA)
@@ -234,9 +270,15 @@ class Rig:
     def texture(self, st):
         """The still with his eyes repainted, premultiplied by the cut-out."""
         ch = self.tex is None
+        share = [1., 1.]                                                    # both eyes always look at the same thing: the one that runs out of
+        big = max([e.w for e in self.eyes.values()], default=1)             # room first holds the other back (a sliver of a far eye does not count)
+        for e in self.eyes.values():
+            if e.w > .5 * big:
+                for i, (g, d) in enumerate(zip((st['gx'], st['gy']), e.reach(st['gx'] * e.w / 2, st['gy'] * e.w / 2))):
+                    if abs(g) > 1e-3: share[i] = min(share[i], abs(d) / (abs(g) * e.w / 2))
         for s, e in self.eyes.items():
             before = e.last
-            e.paint(self.rgb, st['gx'], st['gy'], st['lid' + s], st['squint'], st['pupil'])
+            e.paint(self.rgb, st['gx'], st['gy'], st['lid' + s], st['squint'], st['pupil'], share)
             ch |= before != e.last
         if self.tex is None:
             rgb = self.smooth(self.rgb)
@@ -275,7 +317,8 @@ class Rig:
         r = 1 - sstep(.15, self.anchor, s)                                    # 1 = head and neck, 0 = planted
         x = (X - cx) / fs
         side = np.exp(-(x / 1.7) ** 2)                                        # far-out props and hands move less
-        r = r * side
+        up = sstep(-3.1, -2.1, s)                                             # things high above his head are not him
+        r = r * side * up
         rib = sstep(.1, .55, s) * (1 - sstep(.8, self.anchor, s))
         sh = sstep(.05, .4, s) * (1 - sstep(.75, 1.5, s)) * side
         br = st['breath']
@@ -285,7 +328,7 @@ class Rig:
             k = st['push'] * r
             dx = dx + k * (X - cx); dy = dy + k * (Y - (cy + .8 * fs))
         if st['sq']:                                                          # squash and stretch of the head, standing on the chin
-            q = st['sq'] * (1 - sstep(-.12, .30, s)) * side
+            q = st['sq'] * (1 - sstep(-.12, .30, s)) * side * up
             dx = dx - .55 * q * (X - cx); dy = dy + q * (Y - cy)
         for h in self.meta.get('hands', []):
             hx, hy, rad = h['at'][0] * self.w, h['at'][1] * self.h, h['r'] * self.w
@@ -293,6 +336,8 @@ class Rig:
             u = st['hand']
             dx = dx + g * u * h.get('dx', 0) * fs
             dy = dy + g * (u * h.get('dy', 0) + (st[f"tap{h['tap'][0]}"] * h['tap'][1] if 'tap' in h else 0)) * fs
+            if 'rub' in h:                                                         # rubbing his neck: small strokes along the skin
+                dx = dx + g * st['wave'] * h['rub'][0] * fs; dy = dy + g * st['wave'] * h['rub'][1] * fs
             if 'rot' in h:
                 th = math.radians(h['rot']) * (st['wave'] if h.get('wave') or h.get('wag') else u)
                 px, py = X - h['piv'][0] * self.w, Y - h['piv'][1] * self.h

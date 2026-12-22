@@ -12,3 +12,12 @@ test('vstudio python checks', { skip: ready ? false : 'needs python3 with pillow
   const r = spawnSync('python3', [file], { encoding: 'utf8', timeout: 110000 });
   assert.equal(r.status, 0, r.stderr.slice(-3000));
 });
+
+// Living Jake (social/studio/jakerig): the acting, the drawing, and every frame of every rigged still.
+const rig = fileURLToPath(new URL('../social/studio/jakerig/test_rig.py', import.meta.url));
+const cv = spawnSync('python3', ['-c', 'import PIL, numpy, cv2']).status === 0;
+
+test('living Jake python checks', { skip: cv ? false : 'needs python3 with pillow + numpy + opencv' }, () => {
+  const r = spawnSync('python3', [rig], { encoding: 'utf8', timeout: 170000 });
+  assert.equal(r.status, 0, r.stderr.slice(-3000));
+});

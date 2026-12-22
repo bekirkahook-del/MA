@@ -44,7 +44,7 @@ def extend(F, know, s):
 def fields(z, fg, eyes_c, face_c, brow_x, soft=5.):
     """-> {name: (plus, minus)} smoothed 512-grid fields. fg/eyes_c/face_c = masks in crop px."""
     yy, xx = np.mgrid[0:512, 0:512].astype(np.float32)
-    edge = np.clip(np.minimum(np.minimum(xx, 511 - xx), np.minimum(yy, 511 - yy)) / 40, 0, 1)
+    edge = np.clip(np.minimum(np.minimum(xx, 511 - xx), np.minimum(yy, 511 - yy)) / 60, 0, 1)
     edge = edge * edge * (3 - 2 * edge)
     know = (fg > .9) & ~eyes_c
     out = {}
@@ -68,14 +68,18 @@ def fields(z, fg, eyes_c, face_c, brow_x, soft=5.):
 
 def tame(F, lim=.42):
     """No fold, ever: wherever a field stretches skin by more than lim per unit, smooth it until it does not."""
+    n = F.shape[0] - 1
+    yy, xx = np.mgrid[0:n + 1, 0:n + 1].astype(np.float32)
+    rim = np.clip(np.minimum(np.minimum(xx, n - xx), np.minimum(yy, n - yy)) / 24, 0, 1)[..., None]
+    blur = lambda a, s: cv2.GaussianBlur(a, (0, 0), s, borderType=cv2.BORDER_CONSTANT)          # nothing moves outside the face crop
     for s in (4, 7, 11, 17, 26):
         g = np.max([np.abs(np.gradient(F[..., i], axis=ax)) for i in (0, 1) for ax in (0, 1)], 0)
         bad = (g > lim).astype(np.float32)
         if bad.sum() < 4:
             break
         w = np.clip(cv2.GaussianBlur(cv2.dilate(bad, np.ones((9, 9))), (0, 0), 6) * 1.5, 0, 1)[..., None]
-        F = F * (1 - w) + cv2.GaussianBlur(F, (0, 0), s) * w
-    return F
+        F = F * (1 - w) + blur(F, s) * w
+    return F * rim
 
 
 def brow_field(F, lmk, Mi, k):
@@ -152,7 +156,7 @@ def clean_lid(C, x0, x1, up, lo, k, solid):
     know &= lab[..., 0] > .68 * np.median(lab[..., 0][know])                    # lashes and creases are not skin tone
     base = E.fill(lab, know, 5 * k)
     d = lab - base
-    lim = np.float32([7, 4, 4])
+    lim = np.float32([6, 2, 2])
     d = lim * np.tanh(d / lim)
     m = cv2.GaussianBlur(inside.astype(np.float32), (0, 0), 2.5 * k)[..., None]
     out = cv2.cvtColor(np.float32(base + d), cv2.COLOR_LAB2RGB) * 255
@@ -210,6 +214,79 @@ def eye(im, z, side, over, other=None, alpha=None):
         [v * k for v in el[:4]] + el[4:]
 
 
+def behind(im, hole, band=30, r=4, reach=80):
+    """The room behind him, continued from what is around him (exemplar fill: window bars go on as window bars, books as books).
+    Only the band he can ever uncover is built patch by patch; deeper in, nobody will ever look. im = small RGB, hole = bool."""
+    h, w = hole.shape
+    out = im.astype(np.float32).copy()
+    todo = hole.copy()
+    deep = cv2.distanceTransform(hole.astype(np.uint8), cv2.DIST_L2, 5) > band
+    conf = (~hole).astype(np.float32)
+    k = np.ones((3, 3), np.uint8)
+    src = cv2.erode((~hole).astype(np.uint8), np.ones((2 * r + 1,) * 2, np.uint8), borderType=cv2.BORDER_CONSTANT, borderValue=0) > 0      # centres of whole patches of real room
+    if not src.any():
+        return cv2.inpaint(im, hole.astype(np.uint8) * 255, 7, cv2.INPAINT_TELEA)
+    pad = lambda a, v=0: cv2.copyMakeBorder(a, r, r, r, r, cv2.BORDER_CONSTANT, value=v)
+    out = cv2.copyMakeBorder(out, r, r, r, r, cv2.BORDER_REPLICATE)
+    SY, SX = np.zeros(out.shape[:2], np.float32), np.zeros(out.shape[:2], np.float32)          # where every filled pixel was taken from
+    room = out.copy()
+    todo, deep, conf, srcp = [pad(a.astype(np.uint8)) > 0 if a.dtype == bool else pad(a) for a in (todo, deep, conf, src)]
+    while True:
+        edge = todo & ~deep & (cv2.dilate((~todo).astype(np.uint8), k) > 0)
+        edge[:r] = edge[-r:] = False; edge[:, :r] = edge[:, -r:] = False
+        ys, xs = np.nonzero(edge)
+        if not len(ys):
+            break
+        g = cv2.GaussianBlur(np.where(todo[..., None], 0, out).mean(2), (0, 0), 1.2) / np.maximum(cv2.GaussianBlur((~todo).astype(np.float32), (0, 0), 1.2), .05)
+        gx, gy = cv2.Sobel(g, cv2.CV_32F, 1, 0), cv2.Sobel(g, cv2.CV_32F, 0, 1)
+        m = cv2.GaussianBlur(todo.astype(np.float32), (0, 0), 2)
+        nx, ny = cv2.Sobel(m, cv2.CV_32F, 1, 0), cv2.Sobel(m, cv2.CV_32F, 0, 1)
+        nn = np.sqrt(nx ** 2 + ny ** 2) + 1e-5
+        data = np.abs(-gy * nx + gx * ny) / nn / 255 + .02
+        pr = cv2.blur(conf, (2 * r + 1,) * 2) * data
+        order = np.argsort(-pr[ys, xs])
+        used = np.zeros_like(todo)
+        n = 0
+        for j in order:                                                  # a few far-apart patches per round: same result, much faster
+            y, x = int(ys[j]), int(xs[j])
+            if used[max(0, y - 3 * r):y + 3 * r + 1, max(0, x - 3 * r):x + 3 * r + 1].any():
+                continue
+            used[y, x] = True; n += 1
+            q = (slice(y - r, y + r + 1), slice(x - r, x + r + 1))
+            ok = ~todo[q]
+            y0, y1, x0, x1 = max(r, y - reach), min(h + r, y + reach + 1), max(r, x - reach), min(w + r, x + reach + 1)
+            win = out[y0 - r:y1 + r, x0 - r:x1 + r]
+            e = cv2.matchTemplate(win, out[q], cv2.TM_SQDIFF, mask=np.repeat(ok[..., None], 3, 2).astype(np.float32))
+            yy, xx = np.mgrid[y0:y1, x0:x1]
+            e = e / max(1, ok.sum()) + .02 * np.hypot(yy - y, xx - x)
+            e[~srcp[y0:y1, x0:x1]] = np.inf
+            if not np.isfinite(e).any():
+                e = np.where(srcp[r:h + r, r:w + r], 0, np.inf); y0 = x0 = r
+            a, b = np.unravel_index(np.argmin(e), e.shape); a += y0; b += x0
+            v = ~ok
+            c = conf[q][ok].sum() / (2 * r + 1) ** 2
+            P = out[q]; P[v] = out[a - r:a + r + 1, b - r:b + r + 1][v]
+            SY[q][v], SX[q][v] = a - y, b - x
+            conf[q][v] = c; todo[q][v] = False
+            if n >= 24:
+                break
+    done = (SY != 0) | (SX != 0)                                          # let neighbours vote, so no patch keeps a hard edge
+    yy, xx = np.mgrid[:out.shape[0], :out.shape[1]].astype(np.float32)
+    acc, tot = np.zeros_like(out), np.zeros(out.shape[:2], np.float32)
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            M = np.float32([[1, 0, dx], [0, 1, dy]]); size = out.shape[1::-1]
+            sy, sx, ok = [cv2.warpAffine(a, M, size, flags=cv2.INTER_NEAREST) for a in (SY, SX, (~todo).astype(np.float32))]
+            w = ok * float(np.exp(-(dy * dy + dx * dx) / (2 * (r * .6) ** 2)))
+            fine = cv2.remap(1 - pad(hole.astype(np.float32), 1.), xx + sx, yy + sy, cv2.INTER_NEAREST)
+            w = w * (fine > .5)
+            acc += w[..., None] * cv2.remap(room, xx + sx, yy + sy, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE); tot += w
+    vote = done & (tot > 1e-3)
+    out[vote] = (acc / np.maximum(tot, 1e-3)[..., None])[vote]
+    out, todo = out[r:-r, r:-r], todo[r:-r, r:-r]
+    return cv2.inpaint(np.clip(out, 0, 255).astype(np.uint8), todo.astype(np.uint8) * 255, 5, cv2.INPAINT_TELEA)
+
+
 def geometry(lmk):
     c = lmk[108:145]
     brow = lmk[145:185].mean(0)
@@ -264,6 +341,10 @@ def bake(path, over=None, log=print):
             m = max(1e-3, float(np.abs(F).max()))
             pack.append((np.round(F / m * 127).astype(np.int8), m))
     out['fields'] = np.stack([q[0] for q in pack]); out['fscale'] = np.float32([q[1] for q in pack])
+    k = W / 1536
+    hard = cv2.dilate(np.uint8(a * 255), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * round(13 * k) + 1,) * 2)) > 20
+    sm = (W // 4, H // 4)
+    out['room'] = png(behind(cv2.resize(im, sm, interpolation=cv2.INTER_AREA), cv2.resize(hard.astype(np.uint8), sm, interpolation=cv2.INTER_NEAREST) > 0), 88)
     out['M'] = z['M']; out['lmk'] = np.float32(lmk)
     if over.get('hands'): meta['hands'] = over['hands']
     for k in ('anchor', 'axis', 'still'):

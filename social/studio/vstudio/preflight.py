@@ -125,6 +125,18 @@ def analyze(path, auto=True, words=None):
     missing = sorted({s.get('img') or s.get('src') for s in shots if (s.get('img') or s.get('src')) and
                       not os.path.exists(s.get('img') or s.get('src'))})
 
+    # ---- acting: a typo in a mood would quietly play him deadpan; a new still without a rig only gets a camera move
+    import acting
+    from act import KEYS, MOODS
+    for k, s in enumerate(shots):
+        if s.get('type') != 'still' or s.get('act') is False or spec.get('act') is False or not layout.info(s):
+            continue
+        a = s.get('act'); m = a if isinstance(a, str) else a.get('mood') if isinstance(a, dict) else None
+        if m and m not in MOODS and not any(re.search(q, m.lower()) for _, q in KEYS):
+            Wn('ACT', f'shot {k}: mood "{m}" is not one he can play', 'use one of: ' + ', '.join(MOODS))
+        if os.path.exists(s.get('img') or '') and not acting.rigged(s['img']) and acting.rig_row(s['img']).get('rig') is not False:
+            Wn('ACT', f'shot {k}: {os.path.basename(s["img"])} has no rig, so he only gets a camera move', 'bash social/studio/jakerig/add.sh ' + os.path.basename(s['img']))
+
     # ---- measure every card once
     meas = []
     for s, e, kind, p in cards:

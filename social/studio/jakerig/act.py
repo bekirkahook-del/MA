@@ -24,15 +24,17 @@ BODY = dict(yaw=(11, .82, .075), pitch=(11, .78, .075), roll=(8.5, .85, .10), br
             shrug=(9.5, .72, .06), squint=(18, .85, .01), hand=(9, .6, .09), pupil=(5.5, .9, .10),
             sq=(15, .46, .03))
 
+FAR = dict(yaw=9., pitch=8., roll=8., browr=1.25, browl=1.25, browin=1.2, smile=1.2, jaw=1.2, squint=1.2, shrug=1.6, sq=.08, hand=1.3)
+
 # before = the pose he comes from (undone at the hit), over = how far past the drawn pose the hit throws him,
 # hold = where he stays, drift = slow change over the whole shot
 MOODS = {
-    'shock': dict(before=dict(sq=-0.03, pitch=2.6, browr=-.55, browl=-.55, lid=.16, jaw=-.7, ly=.022, push=-.010, hand=-.3),
-                  over=dict(sq=0.046, pitch=-3.4, browr=.55, browl=.55, lid=-.20, jaw=.5, ly=-.020, push=.018, shrug=.45, hand=.8),
-                  hold=dict(lid=-.05, browr=.12, browl=.12, shrug=.12, pupil=-.22), drift=dict(push=.012, pitch=-.6),
+    'shock': dict(before=dict(sq=-0.014, pitch=2.6, browr=-.55, browl=-.55, lid=.16, jaw=-1., ly=.022, push=-.010, hand=-.3),
+                  over=dict(sq=0.014, pitch=-3.4, browr=.6, browl=.6, lid=-.16, jaw=.95, ly=-.020, push=.018, shrug=.62, hand=.8),
+                  hold=dict(lid=-.04, browr=.12, browl=.12, shrug=.12, pupil=-.22, jaw=.18), drift=dict(push=.012, pitch=-.6),
                   breath=(1.9, 1.15), shiver=.16, gaze='dart', blink=(2.6, 'fast')),
-    'panic': dict(before=dict(sq=-0.018, pitch=1.4, browr=-.35, browl=-.3, lid=.12, yaw=1.6, ly=.012),
-                  over=dict(sq=0.026, pitch=-1.8, browr=.4, browl=.4, lid=-.14, shrug=.55, ly=-.012, yaw=-1.0),
+    'panic': dict(before=dict(sq=-0.012, pitch=1.4, browr=-.35, browl=-.3, lid=.12, yaw=1.6, ly=.012),
+                  over=dict(sq=0.013, pitch=-1.8, browr=.4, browl=.4, lid=-.14, shrug=.80, ly=-.016, yaw=-1.0),
                   hold=dict(lid=-.04, shrug=.22, browin=.15, pupil=-.15), drift=dict(push=.014, shrug=.12),
                   breath=(1.45, 1.25), shiver=.12, gaze='dart', blink=(1.7, 'double')),
     'tired': dict(before=dict(sq=0.012, pitch=-2.0, browr=.18, browl=.18, lid=-.10, ly=-.014), over=dict(sq=-0.022, pitch=1.4, lid=.12, ly=.010, shrug=-.35),
@@ -42,7 +44,7 @@ MOODS = {
                 hold=dict(browin=.22, lid=.05), drift=dict(pitch=2.0, ly=.014, roll=-1.0),
                 breath=(3.9, 1.2), shiver=0, gaze='avoid', blink=(2.6, 'slow')),
     'smug': dict(before=dict(sq=-0.01, pitch=1.6, roll=-1.2, browl=-.35, browr=-.2, smile=-.5, lid=-.06), over=dict(sq=0.012, pitch=-1.8, roll=1.4, browl=.9, browr=-.1, smile=.45, lid=.08),
-                 hold=dict(browl=.35, smile=.25, lid=.07, squint=.25, pupil=.14), drift=dict(roll=1.6, pitch=-.8, smile=.25),
+                 hold=dict(browl=.35, smile=.25, lid=.07, squint=.25, pupil=.08), drift=dict(roll=1.6, pitch=-.8, smile=.25),
                  breath=(3.6, .9), shiver=0, gaze='lock', blink=(3.2, 'slow')),
     'deadpan': dict(before=dict(sq=0.006, pitch=-.8, browr=.1, browl=.1), over=dict(sq=-0.008, pitch=.7, lid=.05), hold=dict(lid=.03), drift=dict(push=.010, pitch=.5),
                     breath=(3.8, .8), shiver=0, gaze='lock', blink=(2.4, 'slow')),
@@ -66,8 +68,8 @@ KEYS = [('sleep', 'asleep|sleep|dozing|passed out'), ('shock', 'shock|jaw|gasp|s
 # after the reaction he does not just hold: on a later stressed word (or when the shot runs long) he does ONE more thing that fits the
 # mood, holds it, lets go. hold = s; nod / shake = how many; gaze = where the eyes go while he does it
 MORE = {
-    'shock': [dict(shake=2, amp=1.6, browin=.35, lid=-.06, hold=.62), dict(pitch=-1.8, browin=.45, push=.014, lid=-.10, jaw=.25, hold=.65)],
-    'panic': [dict(yaw=3.2, shrug=.45, browin=.35, gaze=(.22, .02), hold=.55), dict(shake=2, amp=1.5, browin=.3, hold=.60)],
+    'shock': [dict(shake=2, amp=2.5, browin=.45, lid=-.06, hold=.62), dict(pitch=-2.6, browin=.60, push=.018, lid=-.10, jaw=.25, hold=.65)],
+    'panic': [dict(yaw=3.2, shrug=.45, browin=.35, gaze=(.22, .02), hold=.55), dict(shake=2, amp=2.3, browin=.4, hold=.60)],
     'tired': [dict(shrug=-.60, pitch=2.4, ly=.016, lid=.20, sq=-.012, hold=.95), dict(roll=2.4, lid=.12, browr=.35, hold=.8)],
     'sad': [dict(pitch=2.4, browin=.40, ly=.010, gaze=(.02, .20), hold=.95), dict(roll=-2.2, browin=.45, shrug=-.35, hold=.8)],
     'smug': [dict(browr=.95, browl=-.25, roll=-2.4, smile=.40, squint=.25, hold=.80), dict(nod=1, amp=2.6, smile=.35, lid=.10, hold=.70)],
@@ -106,7 +108,7 @@ class Take:
     def __init__(self, dur, mood='deadpan', look='camera', seed='', hit=None, beats=(), size=1.0, eyes=True, hands=(), cont=False):
         """dur s; hit = s when the reaction lands;
         beats = [{'t': s, 'gaze': (gx, gy), 'kind': 'look'|'accent'}]; size = energy (1 = normal);
-        hands = what the rig's hands can do ({'wave', 'wag', 'tap'}); cont = the shot before showed the same still: he is
+        hands = what the rig's hands can do ({'wave', 'wag', 'rub', 'tap'}); cont = the shot before showed the same still: he is
         already in the pose, so no second wind-up, just a smaller push on the word."""
         self.dur, self.m = dur, MOODS[mood_of(mood)]
         self.mood, self.look = mood_of(mood), look
@@ -143,6 +145,7 @@ class Take:
         u = np.clip(t / max(self.dur, 1.2), 0, 1)
         for ch, v in m['drift'].items():
             add(ch, E * v * u * u * (3 - 2 * u) * min(1., self.dur / 2.2))
+        add('push', .009 * t / max(self.dur, 1.5))                                          # he always leans in a hair: no frame is ever a freeze
         if m.get('bounce'):
             f, a = m['bounce']
             ph = np.maximum(t - H, 0) * f
@@ -189,10 +192,11 @@ class Take:
                 p = np.exp(-((t - b['t'] - .02) / .085) ** 2)
                 add('pitch', 1.1 * a * p); add('browr', .28 * a * np.exp(-((t - b['t'] + .02) / .11) ** 2)); add('browl', .30 * a * np.exp(-((t - b['t'] + .01) / .11) ** 2))
         # never quite still
-        for ch, a, f in (('yaw', .34, .42), ('pitch', .26, .37), ('roll', .22, .31), ('lx', .0030, .23), ('browr', .035, .5), ('browl', .035, .53), ('smile', .03, .3)):
+        for ch, a, f in (('yaw', .34, .42), ('pitch', .26, .37), ('roll', .22, .31), ('lx', .0030, .23), ('browr', .035, .5), ('browl', .035, .53), ('smile', .07, .35), ('jaw', .07, .45)):
             add(ch, a * self.noise(f))
         if m['shiver']:
             env = smooth((t - H) / .15) * (.55 + .45 * np.exp(-np.maximum(t - H, 0) / .8))
+            add('jaw', m['shiver'] * .55 * self.noise(5.) * env)                              # the lip trembles
             add('yaw', E * m['shiver'] * 2.2 * self.noise(6.5) * env); add('ly', E * m['shiver'] * .006 * self.noise(7.5) * env)
         # springs, each part late by its own delay
         w = np.array([BODY[c][0] for c in CH]); z = np.array([BODY[c][1] for c in CH])
@@ -204,6 +208,8 @@ class Take:
             x += dt * v
             out[i] = x
         S = {c: out[:, i] for i, c in enumerate(CH)}
+        for c, a in FAR.items():                                                             # a face only goes so far, however big the acting
+            S[c] = a * np.tanh(S[c] / a)
         # breathing: in 40%, out 60%. A fright starts with a gasp (breath in on the hit), a letdown with a sigh (breath out)
         per, amp = m['breath']
         first = {'shock': .0, 'panic': .0, 'cringe': .0, 'happy': .05, 'tired': .38, 'sad': .38}.get(self.mood, rng.random())
@@ -225,7 +231,8 @@ class Take:
             if ax == 0: ex = ex + j
             else: ey = ey + j
         L = self.trail_follow(lid + .30 * np.maximum(gy, 0) + .16 * np.minimum(gy, 0), 24., .80)
-        L = L - .05 * np.clip((S['browr'] + S['browl']) / 2, -1, 1)
+        L = np.where(L < 0, .15 * np.tanh(L / .15), L)                                       # wide, never popping out
+        L = L - .03 * np.clip((S['browr'] + S['browl']) / 2, -1, 1)
         br_, bl_ = self.blinks(eyes)
         S['lidr'] = L + (1 - np.clip(L, -.3, .95)) * br_; S['lidl'] = L + (1 - np.clip(L, -.3, .95)) * bl_
         S['browr'] = S['browr'] - .10 * br_; S['browl'] = S['browl'] - .10 * bl_
@@ -233,9 +240,9 @@ class Take:
         S['gx'], S['gy'] = ex, ey + .10 * br_                                                  # eyes roll down under the closing lid
         # hands: a wave or a wagging finger after the hit; typing comes in bursts, one finger group at a time
         z = np.zeros(self.n)
-        f = 2.1 if 'wave' in self.hands else 2.6
-        env = smooth((t - H) / .15 + .5) * (1 if 'wave' in self.hands else np.exp(-np.maximum(t - H - .5, 0) / .45))
-        S['wave'] = np.sin(2 * math.pi * f * (t - H)) * env if self.hands & {'wave', 'wag'} else z
+        f = 2.1 if 'wave' in self.hands else 1.35 if 'rub' in self.hands else 2.6
+        env = smooth((t - H) / .15 + .5) * (1 if 'wave' in self.hands else np.exp(-np.maximum(t - H - (1.5 if 'rub' in self.hands else .5), 0) / .45))
+        S['wave'] = np.sin(2 * math.pi * f * (t - H)) * env if self.hands & {'wave', 'wag', 'rub'} else z
         for k in (0, 1):
             y = z.copy(); at = -PRE + .13 * k
             while 'tap' in self.hands and at < self.dur + .1:
@@ -250,13 +257,13 @@ class Take:
         menu = MORE[self.mood]
         words = [b['t'] for b in self.beats if b.get('kind', 'accent') == 'accent']
         looks = [(b['t'], b['t'] + b.get('hold', .7)) for b in self.beats if b.get('kind') == 'look']
-        out, free, k = [], H + (.75 if self.cont else 1.15), int(rng.integers(0, 2))
+        out, free, k = [], H + (.70 if self.cont else .95), int(rng.integers(0, 2))
         while menu:
             b = menu[k % len(menu)]
             at = next((w for w in words if free <= w <= free + 1.2), free + rng.uniform(.05, .45))
             for a, z in looks:                                            # never on top of a look at a card
                 if a - .5 < at < z: at = z + .12
-            if at + b['hold'] + .15 > D:
+            if at + .42 > D:                                              # the cut may come while he still holds it, not before it reads
                 break
             out.append((at, b)); k += 1
             free = at + b['hold'] + rng.uniform(.95, 1.4)
@@ -293,7 +300,7 @@ class Take:
             at = H + rng.uniform(.38, .6)
             while at < D - .15:
                 if not busy(at):
-                    P.append((at, (float(s * rng.uniform(.09, .20)), float(rng.normal(0, .04))))); s = -s
+                    P.append((at, (float(s * rng.uniform(.13, .26)), float(rng.normal(0, .05))))); s = -s
                     if rng.random() < .45:
                         P.append((at + rng.uniform(.22, .4), (0., 0.)))
                 at += rng.uniform(.45, .95)
@@ -329,7 +336,7 @@ class Take:
             return z, z
         every, kind = self.m['blink']
         rng, D, H = self.rng, self.dur, self.hit
-        shape = dict(fast=(.070, .020, .150), slow=(.120, .070, .270), hard=(.075, .130, .200), double=(.065, .012, .130))[kind]
+        shape = dict(fast=(.070, .025, .175), slow=(.110, .045, .260), hard=(.075, .130, .230), double=(.070, .020, .185))[kind]
         at = []
         for a, d in self.jumps:
             if d > .24 and a > .05: at.append(a - .035)
@@ -347,16 +354,15 @@ class Take:
             if H - .22 < a < H + .22: continue                  # nor hide the reaction
             keep.append(a)
         self.blink_times = [a for a in keep if a > 0]
-        if kind == 'double' and keep and D > 1.0:
-            k = [a for a in keep if a > 0][:1]
-            keep += [a + .27 for a in k if a + .5 < D]
+        if kind == 'double' and D > 1.2 and rng.random() < .5:                          # nerves: sometimes one more right after
+            keep += [a + .36 for a in [a for a in keep if a > 0][:1] if a + .7 < D]
         c, h, o = shape
         tr = []
         for lag in (0., .006):
             y = z.copy()
             for a in keep:
                 u = self.t - a - lag
-                b = np.where(u < c, smooth(u / c), np.where(u < c + h, 1., 1 - smooth(np.clip((u - c - h) / o, 0, 1) ** .72)))
+                b = np.where(u < c, smooth(u / c), np.where(u < c + h, 1., 1 - smooth(np.clip((u - c - h) / o, 0, 1) ** .85)))
                 y = np.maximum(y, np.where((u > 0) & (u < c + h + o), b, 0))
             tr.append(y)
         return tr[0], tr[1]

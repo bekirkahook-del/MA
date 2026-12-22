@@ -156,6 +156,21 @@ class Preflight(unittest.TestCase):
         self.assertLessEqual({'A5', 'C1', 'C3', 'E3', 'F2'}, {f['item'] for f in bad['fails']})
 
 
+class Act(unittest.TestCase):
+    def test_a_mood_he_cannot_play_is_flagged_and_a_real_one_is_not(self):
+        src = os.path.join(SQUAD, '2026-12-21', 'v2', 'spec.json')
+        spec = json.load(open(src)); d = os.path.dirname(src)
+        for mood, flagged in (('smuggg', False), ('zzz', True), ('dead tired', False)):
+            spec['shots'][0]['act'] = mood
+            with tempfile.NamedTemporaryFile('w', suffix='.json', dir=d, delete=False) as f:
+                json.dump(spec, f)
+            try:
+                r = preflight.analyze(f.name)
+            finally:
+                os.remove(f.name)
+            self.assertEqual(any(w['item'] == 'ACT' and 'mood' in w['msg'] for w in r['warns']), flagged, mood)
+
+
 class Picker(unittest.TestCase):
     TAGS = {'formats': {'v1': {'good': '', 'bad': '', 'new': ''}},
             'posts': [{'slug': f'g{i}', 'slot': 'v1', 'format': 'good'} for i in range(3)] + [{'slug': f'b{i}', 'slot': 'v1', 'format': 'bad'} for i in range(4)]}

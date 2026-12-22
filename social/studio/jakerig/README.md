@@ -48,8 +48,8 @@ eyes never shut on the first or last frame.
 | Measure (8 stills, 2 s each) | Old | Now |
 |---|---|---|
 | Face that moves on its own (share of face pixels, head move removed) | 0.2% | 17% |
-| Strongest expression move, px a frame | 0.20 | 1.14 |
-| Own motion of the picture, px a frame | 0.33 | 0.52 |
+| Strongest expression move, px a frame | 0.20 | 1.42 |
+| Own motion of the picture, px a frame | 0.33 | 0.53 |
 | Living part of the picture | 37% | 53% |
 | Face sharpness against the still | 0.70 | 0.91 |
 | Blind judges, 4 rounds x 5 shots | 0 wins | 20 wins (last round: 2 huge, 3 clear) |

@@ -167,3 +167,10 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Change (code): `vstudio next|preflight|judge` (rubric as code, gate 90), segment cache, self-listening mix, best build posts; and `social/studio/jakerig/`: every owned still is a rig that acts on the words (see its README). Acting that fails falls back to the old move, so a build never dies on it.
 - 7-day test: Dec 22-28, every God Squad video builds with acting on, 0 builds say "acting failed", 0 critic fails for a frozen or stiff Jake, and no V1/V2 is held for a miss preflight could have known.
 - Plan update: none to targets. If a critic flags his lids or a warp twice, fix that still in `rigs.json` the same run.
+
+## 2026-12-22 STORE (Poseidon): storefront offline 8 days, division set DORMANT
+- Facts: bluechipfinancial.myshopify.com returned HTTP 402 "store unavailable" on every probe Dec 15-22 (16 probes). 0 orders ever, $0 spend. Second failure of the store endeavor after 5 blocked runs Dec 10-14.
+- Root cause: the store is paused or frozen on Shopify's side (plan or billing). Only an owner login can reactivate it, and the squad never signs in.
+- Change: same failure twice = rethink. Both store scheduled tasks are off (enabled=false), MASTERPLAN marks the store DORMANT, and no squad credits go to it. The /shop/ links on mnaprep go to Helios to hide while the store is down.
+- 7-day test: Dec 23-29, 0 store runs fire and 0 credits are spent on the store; no mnaprep page links to a 402 store by Dec 29.
+- Plan update: the store leaves the plan until it returns 200. Focus stays on BET 1 (mnaprep Pro) and BET 2 (DueBack).

@@ -16,7 +16,7 @@ Every bot reads TODAY's row (America/New_York date) right after this page: its e
 | P6 Summer build | May 15-Jul 31 | fall SEO pages ready | 2nd Ohio city |
 | P7 Back to school | Aug 1-Sep 30 | 60 Pro | 50 paid shops |
 | P8 Scale | Oct 1-Dec 13 2027 | 100 Pro | 80 paid shops |
-Store: passive until the Mar 31 Plutus kill gate. Videos: 2 a day, every one ends on a mnaprep CTA.
+Store: DORMANT since Dec 22 (storefront offline, HTTP 402 since Dec 15; store scheduled tasks off). Videos: 2 a day, every one ends on a mnaprep CTA.
 
 ## Starting line (Dec 14)
 | Venture | Paying | Revenue | Cold emails -> real replies |
@@ -31,7 +31,7 @@ Store: passive until the Mar 31 Plutus kill gate. Videos: 2 a day, every one end
 1. **BET 1: mnaprep Pro, recruiting season (now to Mar 31).** Real traffic (~1,490 visits / 14 days), product already sells. Leak = ~0.3% of visits make an account.
 2. **BET 2: DueBack, first 3 paying shops by Jan 31.** Product built and checkout passes 29/29. Leak = nobody answers.
 - **Store audits: STOPPED Dec 14** (0/25 replies, sends from Bekir's Gmail, same buyer as DueBack's would-be customers). Scheduled task paused, not deleted.
-- **Blue Chip store: passive only.** Sells through the mnaprep /shop/ bridge. No paid ads until a sale proves the offer (Plutus law already says so).
+- **Blue Chip store: DORMANT (Dec 22).** Storefront has returned HTTP 402 "store unavailable" every day Dec 15-22, so nothing can sell. Daily loop + PLUTUS CHECK scheduled tasks turned off (not deleted). Wakes only when the store is reactivated and returns 200; then re-enable both tasks and resume the normal loop. No paid ads until a sale proves the offer.
 - **Videos: serve BET 1.** Every video ends on one mnaprep CTA with a gs- UTM. A video's score = sign-ups it brings, not views.
 
 ## BET 1 plan: mnaprep (owner: PROMETHEUS + HELIOS + NIKE)

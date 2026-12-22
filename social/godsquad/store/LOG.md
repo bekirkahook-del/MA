@@ -6,6 +6,13 @@
 - TikTok ad account "BKSupplied": balance $0 and 0 pixels. Paid stays at $0 until it is funded and a pixel is connected to the Shopify store (TikTok channel app > Data sharing). Found Dec 9.
 - AfterShip Feed: no active subscription, so TikTok Shop performance reads fail. Found Dec 9.
 
+## 2026-12-22 - DORMANT (daily loop, 18:20 UTC)
+Recon: storefront still HTTP 402 "store unavailable", 8 straight days (Dec 15-22). Per the PROBE-ONLY rule's Dec 22 test, the division is now DORMANT.
+- Daily loop (trig_017ySUR35ELc8M5BkkK4nDWK) and PLUTUS CHECK (trig_01VxSNQ8dECRLFrQ6LiKUGKg) turned off with enabled=false (not deleted; history kept).
+- MASTERPLAN.md marks the store DORMANT. No spend ever made (ledger $0).
+- Handoff to growth division (Helios): the mnaprep /shop/ page, the /links/ Shop block and the store boxes on 6 guides point at a store that returns 402. Hide or remove them on staging while the store is down.
+- Wake rule: when bluechipfinancial.myshopify.com returns 200, re-enable both tasks; the first run resumes the full loop and uploads the 23 gallery images (assets/gallery/).
+
 ## 2026-12-14 - Manual run (Bekir: "we need sales"), 00:20 ET
 Scoreboard: Blue Chip still unreadable (Shopify connector = DueBack, trydueback.com; DueBack itself: $0, 0 orders, 134 sessions last 30 d). Public storefront: 17 products; the 3 slogan tees are now $26.99 with 7-8 images each (were $20, 1 image). mnaprep.com: 1,438 visits in 14 d (IG 260, FB 100), about 25x the store's traffic, and 0 links to the store.
 - IRIS (traffic bridge, staging `16b93e8b`): new `/shop/` page (12 products, noindex, live prices from the store's public products.json via `tools/shop_build.py`), "Shop" block on `/links/` (free Stock Pitch Lite + /shop/), store box above "More free guides" on 6 guides (stock pitch x2 -> Lite; recruiting timeline, freshman internships, cold email, coffee chat -> Internship Kit). Every link: utm_source=mnaprep, utm_medium=shop|links|guide, utm_campaign=<product>. Clicks fire funnel events `shop_click` + `shop_<product>` (Supabase visits.ev). `/links/` now loads hit.js (its visits were never counted). Ships in the 4 AM ET batch deploy.

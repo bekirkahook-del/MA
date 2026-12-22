@@ -25,6 +25,33 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .skel{height:120px;border-radius:14px;background:linear-gradient(90deg,#e3e8f0,#f3f5f9,#e3e8f0);background-size:200% 100%;animation:sk 1.2s infinite linear;margin:0 0 16px}@keyframes sk{to{background-position:-200% 0}}
 .who{font-size:14px;color:var(--ink-2)}.who button{background:none;border:0;color:var(--cobalt);font:inherit;font-weight:600;cursor:pointer;padding:0}
 .link{font:600 14px ui-monospace,Menlo,monospace;color:var(--ink-2);margin:8px 0 0;word-break:break-all}
+.hero{background:linear-gradient(135deg,#13203B,#22346A);color:#fff;border:0}.hero .note,.hero p{color:#D7DEEE}.hero b{color:#fff}.hero-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.eyebrow{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#9FB0D6!important}
+.code.big{font-size:22px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff;letter-spacing:.04em}
+.hero .btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.btn.sm{padding:8px 12px;font-size:14px}
+.range{display:flex;background:rgba(255,255,255,.1);border-radius:10px;padding:3px}.range button{background:none;border:0;color:#D7DEEE;font:700 13px 'IBM Plex Sans',sans-serif;padding:6px 12px;border-radius:8px;cursor:pointer}.range button.on{background:#fff;color:var(--ink)}
+.tile.hl{border-color:var(--cobalt);box-shadow:0 0 0 1px var(--cobalt) inset}.tile b{transition:opacity .2s}.tile i{font-style:normal}
+.h2row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}.h2row h2{margin:0}
+.legend{display:flex;gap:6px;flex-wrap:wrap}.legend button,.chips button{background:var(--paper);border:1px solid var(--rule);border-radius:99px;padding:4px 10px;font:600 12px 'IBM Plex Sans',sans-serif;color:var(--ink-2);cursor:pointer;display:flex;align-items:center;gap:6px}
+.legend button:not(.on){opacity:.45}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}.k-v{background:#C9D3EC}.k-s{background:var(--cobalt)}.k-p{background:var(--good)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chart{position:relative;height:190px}.chart svg{width:100%;height:100%;display:block}.chart .tip{position:absolute;top:0;background:var(--ink);color:#fff;font-size:12px;border-radius:8px;padding:6px 9px;pointer-events:none;white-space:nowrap;transform:translateX(-50%)}
+.chart rect.hit{fill:transparent;cursor:pointer}.chart rect.hit:hover,.chart rect.hit.sel{fill:rgba(36,72,216,.07)}
+.lk{display:grid;grid-template-columns:130px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}.lk:last-child{border-bottom:0}.lk b{font-size:14px}.lk .link{margin:0;font-size:13px}.lk .cap{grid-column:2/4;font-size:13px;color:var(--ink-2);background:var(--paper);border-radius:8px;padding:8px 10px;margin:0}
+.lk .btns{display:flex;gap:6px}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}.tbl table{min-width:560px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid2 .card{margin:0 0 16px}
+.bar{display:grid;grid-template-columns:90px 1fr 34px;gap:8px;align-items:center;font-size:14px;margin:0 0 8px}.bar div{height:10px;border-radius:99px;background:var(--paper);overflow:hidden}.bar div i{display:block;height:100%;background:var(--cobalt);border-radius:99px;transition:width .6s}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}.mini div{background:var(--paper);border-radius:10px;padding:10px}.mini b{display:block;font:800 20px Archivo,sans-serif}.mini span{font-size:12px;color:var(--ink-2)}
+h3{font:700 15px Archivo,sans-serif;margin:18px 0 8px}.ticks{margin:0;padding-left:18px}.ticks li{margin:0 0 6px}
+.tipbox{border-left:4px solid var(--cobalt);background:#F3F6FD;border-radius:8px;padding:10px 12px;margin:0 0 8px;font-size:14px}
+.school{margin:14px 0 0}.school label{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin:0 0 6px}.school input{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 12px;border:1.5px solid var(--rule);border-radius:8px;background:var(--paper)}
+#schoolOut{margin:10px 0 0;font-size:14px}
+.idea{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;margin:0 0 8px}.idea p{margin:4px 0 8px;font-size:14px;color:var(--ink-2)}
+.owner{border-left:4px solid var(--warn)}
+@media (max-width:640px){h1{font-size:26px}.grid2{grid-template-columns:1fr}.lk{grid-template-columns:1fr auto}.lk .link{grid-column:1/3;order:3}.lk .cap{grid-column:1/3;order:4}.tile b{font-size:22px}.tiles{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div class="w">
 <p class="crumb"><a href="/">M&amp;A Prep</a> › Partner dashboard</p>
 <h1>Partner dashboard</h1>
@@ -39,33 +66,61 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <p class="note" style="margin:14px 0 0">Signed up with Google or an email link? <a href="/?auth=in&amp;next=partner">Sign in on the main site</a> and you'll come right back here.</p>
 <p class="note hide" id="siAgain" style="margin:8px 0 0">Made your account in another app or browser? Sign in there, then tap your claim link again.</p></div>
 <div id="app" class="hide">
-  <div class="card"><h2>Your code</h2>
-    <p style="margin:0 0 10px">New members get <b id="pct">50%</b> off their first month of Pro Monthly. You earn <b id="pay">$2.50</b> for every new member who pays, sent to your bank automatically.</p>
-    <div class="row"><span class="code" id="codeBox">arjun50</span><button class="btn alt" id="copyCode">Copy code</button><button class="btn alt" id="copyLink">Copy share link</button></div>
-    <p class="link" id="linkBox"></p>
-    <p class="note" style="margin:10px 0 0">The share link opens a page that shows your offer and fills the code in for them. You can use your own code on your own plan for the discount, but you only earn on other people's signups. The code only works for people who have never had a paid plan.</p>
+  <div class="card hero"><div class="hero-top"><div><p class="eyebrow" id="hello">Your code</p>
+    <div class="row"><span class="code big" id="codeBox">code</span><button class="btn alt sm" id="copyCode">Copy code</button></div></div>
+    <div class="range" role="group" aria-label="Chart range"><button data-r="7">7d</button><button data-r="30" class="on">30d</button></div></div>
+    <p style="margin:12px 0 0">New members get <b id="pct">50%</b> off their first month of Pro Monthly. You earn <b id="pay">$2.50</b> for every new member who pays, sent to your bank automatically.</p>
   </div>
-  <div class="card"><h2>Payouts <span class="pill" id="state">Checking</span></h2>
-    <p id="stateText" style="margin:0 0 12px"></p>
-    <div class="row"><button class="btn" id="setup">Set up payouts</button><button class="btn alt hide" id="stripeDash">Open my Stripe dashboard</button></div>
-    <p class="note" style="margin:12px 0 0">Payouts run through Stripe. Your bank and ID details go to Stripe on their own page; M&amp;A Prep never sees or stores them.</p>
+  <div class="tiles" id="kpis">
+    <div class="tile"><b id="tVis">0</b><span>Link visitors <i id="lVis">(30 days)</i></span></div>
+    <div class="tile"><b id="tSignAll">0</b><span>Sign-ups from you</span></div>
+    <div class="tile"><b id="tSign">0</b><span>Went Pro with your code</span></div>
+    <div class="tile"><b id="tConv">0%</b><span>Sign-up to Pro</span></div>
+    <div class="tile hl"><b id="tEarn">$0.00</b><span>Earned so far</span></div>
+    <div class="tile"><b id="tPaid">$0.00</b><span>Sent to your bank</span></div>
   </div>
-  <div class="tiles">
-    <div class="tile"><b id="tSign">0</b><span>Paid signups</span></div>
-    <div class="tile"><b id="tPaid">$0.00</b><span>Sent to you</span></div>
-    <div class="tile"><b id="tHold">$0.00</b><span>In the refund window</span></div>
-    <div class="tile"><b id="tReady">$0.00</b><span>Ready to send</span></div>
+  <div class="card"><div class="h2row"><h2>Last <span id="rangeTxt">30</span> days</h2>
+    <div class="legend" id="legend"><button data-k="visits" class="on"><i class="k-v"></i>Link visitors</button><button data-k="signups" class="on"><i class="k-s"></i>Sign-ups</button><button data-k="pro" class="on"><i class="k-p"></i>Went Pro</button></div></div>
+    <div id="chart" class="chart" aria-label="Daily link visitors, sign-ups and Pro conversions"></div>
+    <p class="note" id="chartNote" style="margin:8px 0 0">Tap a day to see its numbers. Link visitors = people who opened your link (one per person per day).</p>
   </div>
-  <div class="card"><h2>Signups</h2>
-    <table><thead><tr><th>Paid on</th><th>You earn</th><th>Status</th><th>Sends on</th></tr></thead><tbody id="rows"></tbody></table>
-    <p class="note" id="none" style="margin:10px 0 0">No paid signups yet. Share your code and they'll show up here.</p>
+  <div class="card"><h2>Share kit</h2>
+    <p class="note" style="margin:0 0 12px">Each link opens your offer page and fills your code in. The tag at the end tells you which post or bio a sign-up came from (see "Came from" below).</p>
+    <div id="links"></div>
+  </div>
+  <div class="card"><div class="h2row"><h2>Your sign-ups</h2><button class="btn alt sm" id="csv">Download CSV</button></div>
+    <div class="chips" id="filt"><button data-f="all" class="on">All</button><button data-f="pro">Pro</button><button data-f="trial">Trial</button><button data-f="free">Free</button></div>
+    <div class="tbl"><table><thead><tr><th>Joined</th><th>Member</th><th>Came from</th><th>Status</th><th>You earn</th><th>Payout</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="note" id="none" style="margin:10px 0 0">No sign-ups yet. Share your link and they'll show up here, usually within a minute.</p>
+    <p class="note" style="margin:10px 0 0">Names and emails are partly hidden to protect members' privacy. "Pro" without earnings means they upgraded without your code or on a plan the code doesn't cover.</p>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>Where they came from</h2><div id="sources"></div><p class="note hide" id="srcNone" style="margin:0">Shows up after your first sign-up.</p></div>
+    <div class="card"><h2>Payouts <span class="pill" id="state">Checking</span></h2>
+      <p id="stateText" style="margin:0 0 12px"></p>
+      <div class="row"><button class="btn" id="setup">Set up payouts</button><button class="btn alt hide" id="stripeDash">Open my Stripe dashboard</button></div>
+      <div class="mini"><div><b id="tHold">$0.00</b><span>In the refund window</span></div><div><b id="tReady">$0.00</b><span>Ready to send</span></div></div>
+      <p class="note" style="margin:12px 0 0">Payouts run through Stripe. Your bank and ID details go to Stripe on their own page; M&amp;A Prep never sees or stores them.</p>
+    </div>
+  </div>
+  <div class="card"><h2>Who to target next</h2>
+    <div id="nextTips"></div>
+    <div class="school"><label for="school">Your school</label><div class="row"><input id="school" placeholder="e.g. Ohio State" autocomplete="off"><button class="btn alt sm" id="schoolGo">Find</button></div><div id="schoolOut"></div></div>
+    <h3>Groups that need this most</h3>
+    <ul class="ticks"><li><b>Finance, investment and banking clubs</b> at your school: ask the president if you can drop your link in the group chat before recruiting season.</li>
+    <li><b>Sophomores and juniors</b> going for summer analyst roles: they're the ones studying technicals right now.</li>
+    <li><b>Non-target students</b>: the school guides and recruiting timeline are built for people without a banking pipeline on campus.</li>
+    <li><b>Career switchers and MBA hopefuls</b> who need to learn the technicals from zero.</li>
+    <li><b>Your own followers</b> who've asked you how you prepped: a reply with your link beats a cold post.</li></ul>
+    <h3>Post ideas that use what's on the site</h3>
+    <div id="ideas"></div>
   </div>
   <div class="card"><h2>How it works</h2>
-    <ol><li>Someone new enters your code at checkout and pays <b>$4.99</b> for their first month (then $9.99).</li>
-    <li>You earn <b id="pay2">$2.50</b>, half of that first payment.</li>
+    <ol><li>Someone new opens your link (or types your code at checkout) and makes a free account. They show up in "Your sign-ups" as Free.</li>
+    <li>If they buy Pro Monthly with your code, they pay <b>$4.99</b> for the first month (then $9.99) and you earn <b id="pay2">$2.50</b>, half of that first payment.</li>
     <li>It waits <b id="hold">7</b> days so a refunded signup never costs you a clawback, then Stripe sends it to your account on its own.</li>
     <li>Stripe pays it out to your bank on its normal schedule.</li></ol>
-    <p class="note" style="margin:8px 0 0">You earn once per new member, on their first payment. A full refund or chargeback removes that signup's payout.</p>
+    <p class="note" style="margin:8px 0 0">You earn once per new member, on their first payment. A full refund or chargeback removes that signup's payout. A sign-up is credited to the first partner link they used, and only for accounts made in the last 7 days.</p>
   </div>
 </div>
 </div>
@@ -89,18 +144,101 @@ var STATE={none:["Not set up","warn","Add where we should send your money. It ta
   incomplete:["Finish setup","warn","You started setup but Stripe still needs a few details before it can pay you."],
   review:["In review","warn","Stripe has your details and is checking them. Payouts start as soon as it finishes; earnings keep adding up meanwhile."],
   ready:["Active","good","You're all set. New signups are sent to your Stripe account automatically."]};
-function draw(j){
-  done();var p=j.partner;$("codeBox").textContent=p.code;$("linkBox").textContent=shareLink(p.code);$("pct").textContent=p.percent+"%";$("pay").textContent=usd(p.payCents);$("pay2").textContent=usd(p.payCents);$("hold").textContent=p.holdDays;
+var J=null,RANGE=30,SHOW={visits:true,signups:true,pro:true},FILT="all";
+var AS=(new URLSearchParams(location.search).get("as")||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+var SRC={ig:"Instagram bio",igs:"Instagram story",tt:"TikTok bio",dm:"DM or text",yt:"YouTube",li:"LinkedIn",link:"Your link",checkout:"Code at checkout",partner:"Your link"};
+var srcName=function(s){return SRC[s]||s};
+var ST={pro_code:["Pro · your code","good"],pro:["Pro","good"],trial:["Trial",""],free:["Free",""],refunded:["Refunded","bad"]};
+var PAY={owed:["In refund window","warn"],paying:["Sending","warn"],paid:["Sent","good"],void:["Refunded","bad"],reversed:["Refunded","bad"],clawback_failed:["Refunded","bad"]};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function shareUrl(code,tag){return shareLink(code)+(tag?"?utm_source="+tag+"&utm_campaign="+encodeURIComponent(code):"")}
+function countUp(id,to,fmt){var e=$(id),t0=null,d=600;if(matchMedia("(prefers-reduced-motion:reduce)").matches||!to){e.textContent=fmt(to);return}
+  (function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/d);e.textContent=fmt(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(performance.now())}
+var int=function(n){return String(Math.round(n))};
+function kpis(){var t=J.totals,ser=J.series.slice(-RANGE),vis=ser.reduce(function(n,s){return n+s.visits},0);
+  countUp("tVis",vis,int);$("lVis").textContent="("+RANGE+" days)";countUp("tSignAll",t.signups,int);countUp("tSign",t.pro,int);
+  $("tConv").textContent=t.signups?t.conv+"%":"–";countUp("tEarn",t.earnedCents,usd);countUp("tPaid",t.paidCents,usd);
+  $("tHold").textContent=usd(t.holdCents);$("tReady").textContent=usd(t.readyCents)}
+function chart(){var ser=J.series.slice(-RANGE),box=$("chart");box.innerHTML="";$("rangeTxt").textContent=RANGE;
+  var W=Math.max(320,box.clientWidth||600),H=190,P=22,n=ser.length,bw=(W-8)/n;
+  var max=Math.max(1,Math.max.apply(null,ser.map(function(s){return Math.max(SHOW.visits?s.visits:0,SHOW.signups?s.signups:0,SHOW.pro?s.pro:0)})));
+  var NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("role","img");
+  function add(tag,at){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);svg.appendChild(e);return e}
+  [0,.5,1].forEach(function(f){var y=H-P-(H-P-8)*f;add("line",{x1:0,x2:W,y1:y,y2:y,stroke:"#E3E8F0","stroke-width":1});if(f){var tx=add("text",{x:W-2,y:y-3,"text-anchor":"end","font-size":10,fill:"#8A94AA"});tx.textContent=Math.round(max*f)}});
+  var y=function(v){return H-P-(H-P-8)*(v/max)};
+  ser.forEach(function(s,i){var x=4+i*bw,w=Math.max(2,bw*.7);
+    if(SHOW.visits&&s.visits)add("rect",{x:x+bw*.15,y:y(s.visits),width:w,height:H-P-y(s.visits),rx:2,fill:"#C9D3EC"});
+    var w2=Math.max(2,w*.45);
+    if(SHOW.signups&&s.signups)add("rect",{x:x+bw*.15,y:y(s.signups),width:w2,height:H-P-y(s.signups),rx:2,fill:"#2448D8"});
+    if(SHOW.pro&&s.pro)add("rect",{x:x+bw*.15+w-w2,y:y(s.pro),width:w2,height:H-P-y(s.pro),rx:2,fill:"#0B7A4B"});
+    if(i%Math.ceil(n/6)===0||i===n-1){var t=add("text",{x:x+bw/2,y:H-6,"text-anchor":"middle","font-size":10,fill:"#8A94AA"});t.textContent=new Date(s.d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"})}
+    var h=add("rect",{x:x,y:0,width:bw,height:H-P,class:"hit"});h.addEventListener("click",function(){tip(i,s,x+bw/2,W,h)});h.addEventListener("mouseenter",function(){tip(i,s,x+bw/2,W,h)})});
+  box.appendChild(svg)}
+function tip(i,s,x,W,h){var box=$("chart"),o=box.querySelector(".tip");if(!o){o=el("div","tip");box.appendChild(o)}
+  box.querySelectorAll(".sel").forEach(function(e){e.classList.remove("sel")});h.classList.add("sel");
+  o.textContent=new Date(s.d+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})+": "+s.visits+" visitors · "+s.signups+" sign-ups · "+s.pro+" Pro";
+  var px=x/W*box.clientWidth;o.style.left=Math.min(box.clientWidth-90,Math.max(90,px))+"px"}
+function copy(t,btn){var o=btn.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){btn.textContent="Copied ✓"},function(){btn.textContent="Copy failed"});setTimeout(function(){btn.textContent=o},1500)}
+function links(){var c=J.partner.code,pc=J.partner.percent,box=$("links");box.innerHTML="";
+  var L=[["Main link","",""],["Instagram bio","ig","Prepping for IB recruiting? I use M&A Prep. Code "+c.toUpperCase()+" = "+pc+"% off your first month of Pro. Link in bio."],
+    ["Instagram story","igs","Swipe up / tap the link: "+pc+"% off M&A Prep Pro with my code "+c.toUpperCase()+"."],
+    ["TikTok bio","tt","IB interview prep I actually use: "+pc+"% off with code "+c.toUpperCase()],
+    ["DM or text","dm","Hey, if you're prepping for banking interviews, M&A Prep is free to start and my code "+c.toUpperCase()+" gets you "+pc+"% off the first month of Pro: "]];
+  L.forEach(function(l){var u=shareUrl(c,l[1]),r=el("div","lk"),b=el("b",null,l[0]),lk=el("p","link",u.replace("https://","")),bt=el("div","btns"),cb=el("button","btn alt sm","Copy link");
+    cb.onclick=function(){copy(u,cb)};bt.appendChild(cb);
+    if(l[2]){var cc=el("button","btn alt sm","Copy caption");cc.onclick=function(){copy(l[2]+(l[1]==="dm"?u:""),cc)};bt.appendChild(cc)}
+    if(l[1]===""&&navigator.share){var sh=el("button","btn sm","Share");sh.onclick=function(){navigator.share({title:"M&A Prep",text:pc+"% off M&A Prep Pro with my code "+c.toUpperCase(),url:u}).catch(function(){})};bt.appendChild(sh)}
+    r.appendChild(b);r.appendChild(lk);r.appendChild(bt);if(l[2]){r.appendChild(el("p","cap",l[2]+(l[1]==="dm"?u:"")))}box.appendChild(r)})}
+function rowsFor(){return J.signupsList.filter(function(r){return FILT==="all"||(FILT==="pro"?(r.status==="pro"||r.status==="pro_code"):r.status===FILT)})}
+function table(){var tb=$("rows"),L=rowsFor();tb.innerHTML="";$("none").classList.toggle("hide",L.length>0);
+  if(!L.length&&J.signupsList.length){$("none").textContent="Nobody in this filter yet.";$("none").classList.remove("hide")}else $("none").textContent="No sign-ups yet. Share your link and they'll show up here, usually within a minute.";
+  L.forEach(function(r){var tr=el("tr"),st=ST[r.status]||[r.status,""],py=r.pay?(PAY[r.pay.status]||[r.pay.status,""]):null;
+    tr.appendChild(el("td",null,day(r.at)));var who=el("td");who.appendChild(el("div",null,r.name||r.who||"New member"));if(r.name&&r.who){var sm=el("div","note",r.who);who.appendChild(sm)}tr.appendChild(who);
+    tr.appendChild(el("td",null,srcName(r.src)));var s1=el("td");s1.appendChild(el("span","pill "+st[1],st[0]));tr.appendChild(s1);
+    tr.appendChild(el("td",null,usd(r.cents)));var s2=el("td");
+    if(py){s2.appendChild(el("span","pill "+py[1],py[0]));var when=r.pay.status==="paid"?r.pay.paidAt:(r.pay.status==="owed"||r.pay.status==="paying")?r.pay.payAfter:null;if(when)s2.appendChild(el("div","note",(r.pay.status==="paid"?"Sent ":"Sends ")+day(when)))}else s2.textContent="–";
+    tr.appendChild(s2);tb.appendChild(tr)})}
+function sources(){var box=$("sources"),S=J.sources||{},k=Object.keys(S).sort(function(a,b){return S[b]-S[a]}),max=Math.max(1,k.length?S[k[0]]:1);box.innerHTML="";$("srcNone").classList.toggle("hide",k.length>0);
+  k.forEach(function(x){var r=el("div","bar"),bg=el("div"),f=el("i");r.appendChild(el("span",null,srcName(x)));bg.appendChild(f);r.appendChild(bg);r.appendChild(el("b",null,S[x]));box.appendChild(r);setTimeout(function(){f.style.width=(S[x]/max*100)+"%"},30)})}
+function tips(){var t=J.totals,ser=J.series.slice(-7),v7=ser.reduce(function(n,s){return n+s.visits},0),out=[];
+  if(!t.signups&&!J.totals.visitors30)out.push("Nobody has opened your link yet. Put it in your bio first, then post once about how you prep. One post with the link beats ten without.");
+  else if(J.totals.visitors30&&!t.signups)out.push("People are opening your link but not signing up yet. Say up front that it's free to start; the 50% off is for when they want Pro.");
+  if(t.signups&&!t.pro)out.push("You have sign-ups on the free plan. A follow-up story about what Pro adds (unlimited practice and the AI tools) is the usual nudge; your code only works on their first paid month.");
+  if(t.pro)out.push("Your code has converted before. Repeat the post that worked: check \"Where they came from\" to see which link brought the most.");
+  if(J.totals.visitors30&&!v7)out.push("No visitors in the last 7 days. Recruiting prep is steady all year, so a fresh post this week keeps your link moving.");
+  var box=$("nextTips");box.innerHTML="";out.forEach(function(x){box.appendChild(el("div","tipbox",x))})}
+function ideas(){var c=J.partner.code,box=$("ideas");box.innerHTML="";
+  [["\"Is your model formatted like a banker's?\"","Open the free Excel templates on screen, compare with a messy model, then drop your link.","/tools/excel-templates/"],
+   ["\"When should I start recruiting?\"","Run the recruiting timeline calculator for your class year on screen.","/tools/recruiting-timeline-calculator/"],
+   ["\"Can you do this in your head?\"","Film yourself taking the mental math test; challenge followers to beat your score.","/tools/mental-math-test/"],
+   ["\"How to break into IB from [your school]\"","Screen-record your school's guide on M&A Prep and add one tip of your own.","/guides/"],
+   ["\"Superday in 2 weeks?\"","Take the superday readiness test and react to your result.","/tools/superday-readiness-test/"],
+   ["\"What do bankers actually make?\"","Scroll the IB pay page and give your take.","/tools/investment-banking-pay/"]].forEach(function(d){
+    var b=el("div","idea");b.appendChild(el("b",null,d[0]));b.appendChild(el("p",null,d[1]));var a=el("a",null,"Open the page");a.href=d[2];a.target="_blank";a.rel="noopener";b.appendChild(a);box.appendChild(b)})}
+var GI=null;function school(){var q=$("school").value.trim().toLowerCase(),out=$("schoolOut");out.textContent="";if(q.length<2)return;
+  var go=function(){var hits=GI.split("\n").map(function(l){var i=l.indexOf("|");return[l.slice(0,i),l.slice(i+1)]}).filter(function(x){return /-investment-banking$/.test(x[0])&&x[1].toLowerCase().indexOf(q)>=0}).slice(0,3);
+    if(!hits.length){out.textContent="No school guide found for that yet. The groups below still apply.";return}
+    hits.forEach(function(h){var d=el("div","idea"),u="https://mnaprep.com/guides/"+h[0]+"/";d.appendChild(el("b",null,h[1]));
+      d.appendChild(el("p",null,"Share this guide with your school's finance and investment clubs, plus your link for the discount: "+shareUrl(J.partner.code,"club")));
+      var a=el("a",null,"Open guide");a.href=u;a.target="_blank";a.rel="noopener";d.appendChild(a);var cb=el("button","btn alt sm","Copy club message");cb.style.marginLeft="10px";
+      cb.onclick=function(){copy("Hi! I'm sharing a free guide on breaking into investment banking from our school: "+u+" . If anyone wants Pro, my code "+J.partner.code.toUpperCase()+" gets "+J.partner.percent+"% off the first month: "+shareUrl(J.partner.code,"club"),cb)};d.appendChild(cb);out.appendChild(d)})};
+  if(GI)return go();out.textContent="Searching...";var sc=document.createElement("script");sc.src="/js/guideidx.js";sc.onload=function(){GI=window.GUIDE_IDX||"";out.textContent="";go()};sc.onerror=function(){out.textContent="Couldn't load the school list."};document.head.appendChild(sc)}
+function csv(){var L=rowsFor(),q=function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'},lines=[["joined","member","came_from","status","you_earn","payout"].join(",")];
+  L.forEach(function(r){lines.push([day(r.at),r.name||r.who,srcName(r.src),(ST[r.status]||[r.status])[0],usd(r.cents),r.pay?r.pay.status:""].map(q).join(","))});
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"}));a.download="mnaprep-"+J.partner.code+"-signups.csv";a.click()}
+function draw(j){J=j;
+  done();var p=j.partner;$("codeBox").textContent=p.code.toUpperCase();$("hello").textContent=(j.viewAs?"Owner view: ":"")+(p.name?p.name+"'s code":"Your code");$("pct").textContent=p.percent+"%";$("pay").textContent=usd(p.payCents);$("pay2").textContent=usd(p.payCents);$("hold").textContent=p.holdDays;
   var st=STATE[j.connect.state]||STATE.none;$("state").textContent=st[0];$("state").className="pill "+st[1];$("stateText").textContent=st[2];
-  $("setup").textContent=j.connect.state==="none"?"Set up payouts":"Continue payout setup";$("setup").classList.toggle("hide",j.connect.ready);
-  $("stripeDash").classList.toggle("hide",j.connect.state==="none"||j.connect.state==="incomplete");
-  $("tSign").textContent=j.signups;$("tPaid").textContent=usd(j.paidCents);$("tHold").textContent=usd(j.holdCents);$("tReady").textContent=usd(j.readyCents);
-  var tb=$("rows");tb.innerHTML="";$("none").classList.toggle("hide",j.sales.length>0);
-  j.sales.forEach(function(s){var tr=document.createElement("tr"),L={owed:["In refund window","warn"],paying:["Sending","warn"],paid:["Sent","good"],void:["Refunded","bad"],reversed:["Refunded","bad"],clawback_failed:["Refunded","bad"]}[s.status]||[s.status,""];
-    var c=[day(s.at),usd(s.cents),null,s.status==="paid"?day(s.paidAt):(s.status==="owed"||s.status==="paying")?day(s.payAfter):"-"];
-    c.forEach(function(v,i){var td=document.createElement("td");if(i===2){var sp=document.createElement("span");sp.className="pill "+L[1];sp.textContent=L[0];td.appendChild(sp)}else td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)});
-  $("app").classList.remove("hide");
+  $("setup").textContent=j.connect.state==="none"?"Set up payouts":"Continue payout setup";$("setup").classList.toggle("hide",j.connect.ready||!!j.viewAs);
+  $("stripeDash").classList.toggle("hide",!!j.viewAs||j.connect.state==="none"||j.connect.state==="incomplete");
+  if(j.viewAs){var bn=$("banner");bn.textContent="Owner view of "+p.code.toUpperCase()+" (read-only). Payout buttons are hidden and no payout sweep runs from this view.";bn.classList.add("warn","owner");bn.classList.remove("hide")}
+  $("app").classList.remove("hide");kpis();chart();links();table();sources();tips();ideas();
 }
+document.querySelectorAll(".range button").forEach(function(b){b.onclick=function(){RANGE=+b.dataset.r;document.querySelectorAll(".range button").forEach(function(x){x.classList.toggle("on",x===b)});if(J){kpis();chart()}}});
+document.querySelectorAll("#legend button").forEach(function(b){b.onclick=function(){SHOW[b.dataset.k]=!SHOW[b.dataset.k];b.classList.toggle("on",SHOW[b.dataset.k]);if(J)chart()}});
+document.querySelectorAll("#filt button").forEach(function(b){b.onclick=function(){FILT=b.dataset.f;document.querySelectorAll("#filt button").forEach(function(x){x.classList.toggle("on",x===b)});if(J)table()}});
+$("csv").onclick=function(){if(J)csv()};$("schoolGo").onclick=school;$("school").onkeydown=function(e){if(e.key==="Enter")school()};
+var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(J)chart()},150)});
 /* Claim links (Dec 21, 2026): /partner/?claim=<code>.<token> links a code to whoever signs in here. Kept 2 hours so a sign-up detour still works. */
 function claimGet(){try{var o=JSON.parse(localStorage.getItem("maClaim")||"null");return o&&o.t>Date.now()?o:null}catch(e){return null}}
 (function(){var v=new URLSearchParams(location.search).get("claim");if(!v)return;var i=v.indexOf(".");
@@ -115,7 +253,7 @@ async function claim(){var c=claimGet();if(!c)return;
   bn.classList.remove("hide")}
 async function load(){
   await claim();
-  var r=await api("status");
+  var r=await api("status",AS?{as:AS}:null);
   if(r.status===401){var cl=claimGet();if(cl){$("siTitle").textContent="Claim your code "+cl.code.toUpperCase();
       $("siNote").textContent="New to M&A Prep? Create a free account and you'll come right back here. Already have one? Sign in.";
       $("siNew").classList.remove("hide");$("siAgain").classList.remove("hide")}
@@ -131,9 +269,7 @@ async function go(action,btn){btn.disabled=true;var t=btn.textContent;btn.textCo
   if(r.j&&r.j.ready){load();return}
   msg((r.j&&r.j.error)||"Couldn't open Stripe. Try again in a minute.")}
 $("setup").onclick=function(){go("onboard",this)};$("stripeDash").onclick=function(){go("dashboard",this)};
-function copy(t,btn){var o=btn.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){btn.textContent="Copied"},function(){btn.textContent="Copy failed"});setTimeout(function(){btn.textContent=o},1500)}
-$("copyCode").onclick=function(){copy($("codeBox").textContent,this)};
-$("copyLink").onclick=function(){copy(shareLink($("codeBox").textContent),this)};
+$("copyCode").onclick=function(){copy(J?J.partner.code.toUpperCase():$("codeBox").textContent,this)};
 async function whoAmI(){var s=(await sb.auth.getSession()).data.session;if(!s)return;var w=$("who");w.textContent="Signed in as "+(s.user.email||"your account")+" · ";var b=document.createElement("button");b.textContent="Sign out";b.onclick=async function(){await sb.auth.signOut();location.reload()};w.appendChild(b);w.classList.remove("hide")}
 $("siForm").onsubmit=async function(e){e.preventDefault();var er=$("siErr"),b=$("siGo"),em=$("siEmail").value.trim(),pw=$("siPw").value;er.classList.add("hide");
   if(!em||!pw){er.textContent="Enter your email and password.";er.classList.remove("hide");return}

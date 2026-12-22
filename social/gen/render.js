@@ -1,5 +1,6 @@
 // Renders TikTok carousel slides (1080x1920 JPG) from a spec file. Usage: node render.js spec.json
 // spec: {"date":"2026-11-08","decks":{"key":{"guide":"https://mnaprep.com/guides/...","ctaHead":"Practice DCFs <em>free</em>","ctaSub":"...","slides":["<html>",...]}}}
+// Exit 3 = slide 1 (or deck "caption" line 1) failed the hook gate (social/studio/copygate.py --carousel).
 // Output: ../<date>/<key>-01.jpg ... (the last slide of each deck is an automatic call-to-action slide: mnaprep.com + link in bio, NO QR code: TikTok makes posts with QR codes ineligible for the For You feed).
 const H = +process.env.H || 1920; // H=1350 renders native 4:5 Instagram slides into <date>/ig/
 const { chromium } = require("playwright");
@@ -56,10 +57,14 @@ const IGCSS = H < 1500 ? ".main{top:170px;right:80px;bottom:80px;gap:28px}h1{fon
 const wrap = (inner, i, n) => `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}${IGCSS}</style></head><body><div class="bg"></div><div class="grid"></div>
 <div class="top"><div class="logo">M<span>&amp;</span>A</div><div class="url">mnaprep.com</div><div class="count">${i}/${n}</div></div>
 <div class="main">${inner}</div></body></html>`;
+// H1 carousel hook gate (Bekir, Dec 22, 2026): slide 1 + caption line 1 must be a hook, or nothing renders.
+const hookGate = spec => { const r = require("child_process").spawnSync("python3", [path.join(__dirname, "../studio/copygate.py"), "--carousel", spec], { encoding: "utf8" });
+  process.stdout.write(r.stdout || ""); process.stderr.write(r.stderr || ""); if (r.status !== 0) { console.error("Hook gate failed: rewrite slide 1 as a question/conflict aimed at the viewer (<= 10 words)."); process.exit(3); } };
 (async () => {
+  hookGate(process.argv[2]);
   const spec = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
   const out = path.join(__dirname, "..", spec.date, H < 1500 ? "ig" : ""); fs.mkdirSync(out, { recursive: true });
-  const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1080, height: H }, deviceScaleFactor: 1 });
+  const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {}); /* CHROME=/usr/bin/google-chrome when no Playwright browser is installed */ const pg = await b.newPage({ viewport: { width: 1080, height: H }, deviceScaleFactor: 1 });
   let bad = 0; const made = [];
   for (const [key, d] of Object.entries(spec.decks)) {
     if (!/^[a-z0-9-]{2,24}$/.test(key)) throw new Error("bad deck key " + key);

@@ -1,5 +1,7 @@
 # THE GOD SQUAD: M&A Prep's video production team (Bekir, Dec 9, 2026)
 
+**CAROUSEL HOOK GATE (Bekir, Dec 22, 2026):** every carousel's slide 1 + caption line 1 must pass `copygate.py --carousel` (question/conflict/curiosity aimed at the viewer, <= 10 words, no flat statements); render.js/tabledeck.js refuse to render otherwise. Show-don't-tell templates: `social/gen/resumedeck.py mock|flags`.
+
 ## THE LINE (Dec 21, 2026: "make our video production algorithm perfect"; BEATS every older build, critic and fix-round line here and in the task prompts)
 One command knows what every video needs next. It reads only the video's folder, so a restarted or stalled bot picks up exactly where the last one stopped:
 ```

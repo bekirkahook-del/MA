@@ -174,3 +174,10 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Change: same failure twice = rethink. Both store scheduled tasks are off (enabled=false), MASTERPLAN marks the store DORMANT, and no squad credits go to it. The /shop/ links on mnaprep go to Helios to hide while the store is down.
 - 7-day test: Dec 23-29, 0 store runs fire and 0 credits are spent on the store; no mnaprep page links to a 402 store by Dec 29.
 - Plan update: the store leaves the plan until it returns 200. Focus stays on BET 1 (mnaprep Pro) and BET 2 (DueBack).
+
+## 2026-12-22 ARGUS: director slots missed a 2nd day running (same failure twice)
+- Facts: Dec 21 V1 missed (APOLLO worker stalled 12h46m, then held at 72); Dec 22 V1 dep-cash (2:30 PM) has no post and no APOLLO line at 3:4x PM; Dec 22 V2 nyu-wrong (6 PM) has no ATHENA line yet. 
+- Root cause: [Likely] the director tasks run long or stall (the Dec 21 log says "12h46m worker stall"), so they finish after their slot or not at all.
+- Change (rethink, per the twice rule): the directors should schedule a finished video the day before (D-1 build, like the backlog days that never missed), so a stall only costs a day's buffer instead of a slot. ARGUS keeps flagging empty slots at 8:41 AM.
+- 7-day test: Dec 23-29, 0 empty V1/V2 slots, or every miss covered by a D-1 buffer video.
+- Plan update: noted for HEPHAESTUS (Sun code upgrade) and the directors' README; ARGUS does not change director code.

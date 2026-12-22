@@ -10,3 +10,6 @@
 - Misses: 56 s is long for this format, and the 44-50 s tier board is held about 6 s with only the caption moving (-5); end card held about 6 s on one still (-4); 0-3 s close-up, only the phone moves (-3); "most PE associates did 2 years of banking first" is a factual claim with no source in a brief (-3, not a number, plausible); light/outfit jumps between rooms (-3).
 
 V2 (gs-nyu-wrong, 6 PM per ZEUS) is not queued yet; the 3:41 PM run will judge it. Photo carousels (resume, Why IB, Excel shortcuts) are not videos, so they were not scored.
+
+# ARGUS judge, 2026-12-22 (3:41 PM ET run)
+- No new video queued. ZEUS planned V1 gs-dep-cash (2:30 PM) and V2 gs-nyu-wrong (6 PM). Neither is in Metricool, and runs.log has no APOLLO or ATHENA line for Dec 22 at 3:4x PM. The tier list (12 PM, 82) was the only God Squad video today. The rest of the queue is photo carousels.

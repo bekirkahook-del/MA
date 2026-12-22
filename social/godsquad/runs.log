@@ -140,3 +140,4 @@
 2026-12-21 20:1x ET VIDEO CODE (Bekir asked): upgraded. Every still acts (jakerig), vstudio next/preflight/judge, segment cache (Dec 21 V2 cold build 667 s -> about 60 s), 0 cr. Read godsquad/README.md + jakerig/README.md before the next build
 2026-12-21 21:1x ET VIDEO CODE pass 2 (Bekir asked): better hands (finger joints, hands act in every mood) + eyelids, no nose line; all video code packed in social/studio/videom8.py (run 'pack' after any edit, a test checks it). Posts stay 30 fps. 0 cr
 2026-12-22 03:5x ET ZEUS ok: V1 'Depreciation +$10. Cash up or down? Guess.' (gs-dep-cash, accounting guide, 2:30 PM, tier list holds 12 PM) + V2 'NYU is #1? Jake was wrong.' (gs-nyu-wrong, 6 PM); preflight 100/100 both; est ~370 cr, 0 new stills
+2026-12-22 04:05 ET | DEPLOY | held | 1 queued commit (b0dd6de6 partner codes in database), tests 256/256 green; deploy step needs Bekir's OK this run

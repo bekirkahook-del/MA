@@ -57,11 +57,11 @@ def fields(z, fg, eyes_c, face_c, brow_x, soft=5.):
             F = flow(z['r_' + k + sg], z['r_0'])
             F = np.dstack([cv2.medianBlur(F[..., i].copy(), 5) for i in (0, 1)])
             if k in ('brow', 'browin'):           # the soft render also repaints the eye: keep the brow's own motion only
-                F = brow_field(F, *brow_x, k)
+                F = brow_field(k, 1 if sg == '+' else -1, *brow_x, eyes_c)
             else:
                 F = extend(F, know, soft if rigid else 3.)
             m = edge if rigid else edge * cv2.GaussianBlur(face_c, (0, 0), 14)
-            pair.append(tame(F * m[..., None]))
+            pair.append(tame(F * m[..., None], .62 if k in ('brow', 'browin') else .42))
         out[k] = pair
     return out
 
@@ -82,31 +82,42 @@ def tame(F, lim=.42):
     return F * rim
 
 
-def brow_field(F, lmk, Mi, k):
-    """The soft render repaints lids and wrinkles when a brow moves; what we want is the brow itself. Its motion is one
-    affine move per brow (robust fit on the brow hairs), carried by the forehead and dying out at eye, hairline, temple."""
+def brow_field(kind, sign, lmk, Mi, eyes):
+    """Brows are drawn, not measured: the soft render tilts a worried brow when asked to raise it, and repaints lids and wrinkles.
+    brow +: the whole brow goes up, its arch a little more (-: down). browin +: the inner ends rise (worry), -: they drop and close in
+    (anger). Carried by the forehead, dying out at eye, hairline, temple."""
     p = lmk @ np.float32(Mi[:2, :2]).T + np.float32(Mi[:2, 2])
     yy, xx = np.mgrid[0:512, 0:512].astype(np.float32)
     val, wei = np.zeros((512, 512, 2), np.float32), np.zeros((512, 512), np.float32)
-    mv = []
+    keep = np.ones((512, 512), np.float32)
+    mid = p[145:185, 0].mean()
     for b0, b1, e0 in ((145, 165, 0), (165, 185, 24)):
         br, e = p[b0:b1], p[e0:e0 + 24]
         m = cv2.fillConvexPoly(np.zeros((512, 512), np.uint8), cv2.convexHull(np.int32(br)), 1) > 0
         c, w = br.mean(0), max(12., float(np.ptp(br[:, 0])))
-        P = np.stack([(xx[m] - c[0]) / w, (yy[m] - c[1]) / w, np.ones(m.sum())], 1); V = F[m]
-        ok = np.ones(len(P), bool)
-        for _ in range(4):
-            q = np.linalg.lstsq(P[ok] * [1, .3, 1], V[ok], rcond=None)[0]
-            r = np.hypot(*(P * [1, .3, 1] @ q - V).T); ok = r <= max(.4, np.percentile(r, 70))
-        q[0] = np.clip(q[0], -.35 * w, .35 * w); mv.append(q[2])
         X, Y = (xx - c[0]) / w, (yy - c[1]) / w
-        A = np.stack([X.clip(-.7, .7), Y.clip(-.3, .3) * .3, np.ones_like(X)], -1) @ q
+        inn = (X * (1 if mid > c[0] else -1)).clip(-.6, .6)                                # -.5 = temple end, +.5 = nose end
+        if kind == 'brow':
+            A = np.dstack([X * 0, sign * w * (.175 - .10 * inn ** 2 - (.03 * inn if sign > 0 else 0))])
+        else:
+            t = np.clip(.5 + inn, 0, 1.1) ** 1.3
+            A = np.dstack([sign * (-.02 if sign > 0 else .05) * w * t * (1 if mid > c[0] else -1), sign * .17 * w * t])
+        A = A.astype(np.float32)
         drop = max(.12, (e[:, 1].min() - br[:, 1].max()) / w + .10)                       # brow to lid
         t = Y - (np.interp(xx[0], np.sort(br[:, 0]), br[np.argsort(br[:, 0]), 1]) - c[1])[None] / w
         fall = np.exp(-np.maximum(np.abs(X) - .45, 0) ** 2 / .10) * np.where(t < 0, np.exp(-(t / .62) ** 2), np.exp(-(np.maximum(t - .10, 0) / drop) ** 2 * 1.6))
         g = np.exp(-(X ** 2 + Y ** 2) / .5)[..., None]
+        # the eye itself never rides along with the brow: only the skin between lid and brow opens up, and no further than skin can
+        eye = eyes.astype(np.uint8) if eyes.any() else cv2.fillConvexPoly(np.zeros((512, 512), np.uint8), cv2.convexHull(np.int32(np.round(e))), 1)
+        d = cv2.distanceTransform(1 - eye, cv2.DIST_L2, 5)
+        gap = float(np.clip(np.percentile(d[m], 15), .10 * w, .6 * w))
+        amp = float(np.percentile(np.hypot(*(A[m]).T), 80))
+        A = A * min(1., .50 * gap / max(amp, 1e-3))
+        near = g[..., 0] > .02
+        keep = np.where(near, np.minimum(keep, np.clip(d / gap, 0, 1)), keep)
         val += A * fall[..., None] * g; wei += g[..., 0]
-    return (val / np.maximum(wei, 1e-4)[..., None]).astype(np.float32)
+    keep = cv2.GaussianBlur(keep.astype(np.float32), (0, 0), 1.2) * np.clip(cv2.distanceTransform(1 - eyes.astype(np.uint8), cv2.DIST_L2, 5) / 3, 0, 1)
+    return (val / np.maximum(wei, 1e-4)[..., None] * keep[..., None]).astype(np.float32)
 
 
 def shut_line(C, x0, x1, up, lo):

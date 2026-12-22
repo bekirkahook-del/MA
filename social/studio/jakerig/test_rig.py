@@ -112,6 +112,22 @@ class Drawing(unittest.TestCase):
                 self.assertTrue(e.x0 - 1 <= e.el[0] + dx <= e.x1 + 1)
                 self.assertTrue(e.mid - e.h / 2 - e.el[3] * .6 <= e.el[1] + dy <= e.mid + e.h / 2 + e.el[3] * .6)
 
+    def test_both_eyes_look_at_the_same_thing(self):
+        r = rig(); moved = {}
+        for g in (.6, -.6):
+            r.texture(dict(R.REST, gx=g))
+            for s, e in r.eyes.items():
+                share = [k for k in e.last[-2:]]
+                moved[s] = min(abs(e.reach(g * e.w / 2, 0)[0]), abs(g) * e.w / 2 * share[0]) / (abs(g) * e.w / 2)
+            self.assertAlmostEqual(moved['r'], moved['l'], delta=.03)               # never cross-eyed, never wall-eyed
+        r.texture(R.REST)
+
+    def test_a_shut_lid_is_his_own_skin(self):
+        for e in rig().eyes.values():
+            near = e.still[:, :, :].reshape(-1, 3).astype(np.float32); lid = e.draw(0, 0, 1., 0)[0]
+            c = lid[int(e.mid), (e.x0 + e.x1) // 2]
+            self.assertLess(np.abs(c / c.sum() - np.median(near, 0) / np.median(near, 0).sum()).max(), .06)       # same hue, no white, no iris
+
     def test_camera_matches_still2motion(self):
         a = argparse.Namespace(move='push', punch_at=None, shake=0, fps=30)
         for i in (0, 20, 59):

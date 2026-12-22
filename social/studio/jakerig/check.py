@@ -66,7 +66,7 @@ def analyze(r, take, dur, fps=30):
     a = np.diff(v, axis=0)
     out['tremor'] = float(np.abs(np.diff(a, axis=0)).mean()) if len(a) > 2 else 0.   # change of acceleration, px/frame^3
     L = np.array([[take.at(i / fps)['lidr'], take.at(i / fps)['lidl']] for i in range(n)])
-    out['shut_first'] = float(L[0].max())
+    out['shut_first'] = float(L[0].max()); out['shut_last'] = float(L[-1].max())
     out['blinks'] = len(getattr(take, 'blink_times', []))
     s, runs, k = L.max(1) > .55, [], 0
     for x in list(s) + [False]:
@@ -86,6 +86,7 @@ def problems(o, mood, eyes=True):
     if o['tremor'] > LIMIT['tremor'] * (1.6 if MOODS[mood]['shiver'] else 1): p.append(f"tremor {o['tremor']:.2f}")
     if eyes and mood not in ('sleep',):
         if o['shut_first'] > .6: p.append('eyes shut on frame 1')
+        if o['shut_last'] > .6: p.append('eyes shut on the last frame')
         if any(b > 13 for b in o['blink_frames']): p.append(f"blink of {max(o['blink_frames'])} frames")
     return p
 

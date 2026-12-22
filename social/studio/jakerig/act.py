@@ -72,11 +72,11 @@ MORE = {
     'panic': [dict(yaw=3.2, shrug=.45, browin=.35, gaze=(.22, .02), hold=.55), dict(shake=2, amp=2.3, browin=.4, hold=.60)],
     'tired': [dict(shrug=-.60, pitch=2.4, ly=.016, lid=.20, sq=-.012, hold=.95), dict(roll=2.4, lid=.12, browr=.35, hold=.8)],
     'sad': [dict(pitch=2.4, browin=.40, ly=.010, gaze=(.02, .20), hold=.95), dict(roll=-2.2, browin=.45, shrug=-.35, hold=.8)],
-    'smug': [dict(browr=.95, browl=-.25, roll=-2.4, smile=.40, squint=.25, hold=.80), dict(nod=1, amp=2.6, smile=.35, lid=.10, hold=.70)],
+    'smug': [dict(browr=.95, browl=-.25, roll=-2.4, smile=.60, squint=.25, hold=.80), dict(nod=1, amp=2.6, smile=.35, lid=.10, hold=.70)],
     'deadpan': [dict(browl=.85, roll=1.6, lid=.04, hold=.70), dict(pitch=1.6, lid=.24, browr=-.2, browl=-.2, hold=.60)],
     'happy': [dict(nod=2, amp=2.2, smile=.30, browr=.35, browl=.35, hold=.70), dict(roll=2.6, smile=.35, browr=.55, browl=.55, shrug=.50, sq=.014, hold=.65)],
     'cringe': [dict(yaw=-2.6, roll=-1.8, squint=.70, shrug=.55, browin=.35, hold=.70), dict(shake=2, amp=1.3, squint=.5, hold=.60)],
-    'awkward': [dict(smile=.50, browr=.45, browl=.45, shrug=.60, roll=1.4, hold=.60), dict(roll=-2.0, yaw=2.0, gaze=(.20, -.06), smile=-.2, hold=.70)],
+    'awkward': [dict(smile=.50, browr=.45, browl=.45, shrug=.60, roll=1.4, hold=.60), dict(roll=-2.0, yaw=2.0, gaze=(.20, -.06), smile=-.60, hold=.70)],
     'focus': [dict(pitch=1.8, browin=.45, squint=.35, push=.012, hold=.85), dict(nod=2, amp=1.6, browr=.3, browl=.3, hold=.65)],
     'sleep': [],
 }
@@ -116,7 +116,7 @@ class Take:
         self.n = int(round((dur + PRE) * HZ)) + HZ // 4
         self.t = np.arange(self.n) / HZ - PRE
         self.hit = min(max(.10, .16 if hit is None else hit), max(.12, dur - .25))
-        self.E, self.hands, self.cont = size, set(hands), cont
+        self.E, self.hands, self.cont = size * min(1., .55 + .375 * dur), set(hands), cont      # a one-second shot gets a smaller move
         self.beats = sorted(beats, key=lambda b: b['t'])
         self.solve(eyes)
 
@@ -147,12 +147,12 @@ class Take:
             add(ch, E * v * u * u * (3 - 2 * u) * min(1., self.dur / 2.2))
         add('push', .009 * t / max(self.dur, 1.5))                                          # he always leans in a hair: no frame is ever a freeze
         if m.get('bounce'):
-            f, a = m['bounce']
+            f, a = m['bounce']; a *= min(1., self.dur / 1.6)                               # a short shot has no room for a big jump
             ph = np.maximum(t - H, 0) * f
             env = np.exp(-np.maximum(t - H, 0) / 1.6) * (t > H)
             add('ly', -E * a * np.abs(np.sin(math.pi * ph)) * env); add('roll', E * 1.1 * np.sin(math.pi * ph) * env)
             add('hand', E * .8 * np.abs(np.sin(math.pi * ph)) * env)
-            add('sq', E * .030 * (np.abs(np.sin(math.pi * ph)) - .5) * env)                # long in the air, short on landing
+            add('sq', E * .030 * min(1., self.dur / 1.6) * (np.abs(np.sin(math.pi * ph)) - .5) * env)                # long in the air, short on landing
         self.more = self.plan_more()
         # thoughts: where the eyes go, when
         G = self.gaze_plan() if eyes else [(-PRE, (0., 0.))]
@@ -192,7 +192,7 @@ class Take:
                 p = np.exp(-((t - b['t'] - .02) / .085) ** 2)
                 add('pitch', 1.1 * a * p); add('browr', .28 * a * np.exp(-((t - b['t'] + .02) / .11) ** 2)); add('browl', .30 * a * np.exp(-((t - b['t'] + .01) / .11) ** 2))
         # never quite still
-        for ch, a, f in (('yaw', .34, .42), ('pitch', .26, .37), ('roll', .22, .31), ('lx', .0030, .23), ('browr', .035, .5), ('browl', .035, .53), ('smile', .07, .35), ('jaw', .07, .45)):
+        for ch, a, f in (('yaw', .34, .42), ('pitch', .26, .37), ('roll', .22, .31), ('lx', .0030, .23), ('browr', .035, .5), ('browl', .035, .53), ('smile', .15, .35), ('jaw', .13, .45)):
             add(ch, a * self.noise(f))
         if m['shiver']:
             env = smooth((t - H) / .15) * (.55 + .45 * np.exp(-np.maximum(t - H, 0) / .8))
@@ -216,6 +216,7 @@ class Take:
         ph = ((t - H) / per + first) % 1.0
         br = np.where(ph < .4, .5 - .5 * np.cos(math.pi * ph / .4), .5 + .5 * np.cos(math.pi * (ph - .4) / .6))
         S['breath'] = amp * br
+        S['jaw'] = S['jaw'] + .10 * S['breath']; S['smile'] = S['smile'] - .05 * S['breath']      # the mouth breathes too: no frozen lips
         S['pitch'] = S['pitch'] - .35 * amp * (br - .5)
         # hair: a loose spring hanging on the head
         hxt = .0105 * S['yaw'] + S['lx'] + .010 * S['roll']; hyt = -.0085 * S['pitch'] + S['ly'] - .02 * S['breath']
@@ -235,7 +236,8 @@ class Take:
         L = L - .03 * np.clip((S['browr'] + S['browl']) / 2, -1, 1)
         br_, bl_ = self.blinks(eyes)
         S['lidr'] = L + (1 - np.clip(L, -.3, .95)) * br_; S['lidl'] = L + (1 - np.clip(L, -.3, .95)) * bl_
-        S['browr'] = S['browr'] - .10 * br_; S['browl'] = S['browl'] - .10 * bl_
+        S['browr'] = S['browr'] - .20 * br_; S['browl'] = S['browl'] - .20 * bl_                  # brows dip and cheeks lift with it
+        S['squint'] = S['squint'] + .18 * br_; S['smile'] = S['smile'] + .12 * br_
         S['pitch'] = S['pitch'] + .22 * np.convolve(br_, np.ones(24) / 24, 'same')           # the head dips a hair with a blink
         S['gx'], S['gy'] = ex, ey + .10 * br_                                                  # eyes roll down under the closing lid
         # hands: a wave or a wagging finger after the hit; typing comes in bursts, one finger group at a time
@@ -351,6 +353,7 @@ class Take:
             if any(b.get('kind', 'accent') == 'accent' and -.10 < b['t'] - a < .16 for b in self.beats): a += .20
             if any(-.12 < x - a < .20 for x, _ in self.more): a += .30
             if -.24 < a < .02: continue                          # never start a shot with his eyes shut
+            if a + sum(shape[:2]) + .7 * shape[2] > D: continue      # nor cut away from him with his eyes shut
             if H - .22 < a < H + .22: continue                  # nor hide the reaction
             keep.append(a)
         self.blink_times = [a for a in keep if a > 0]
@@ -358,7 +361,7 @@ class Take:
             keep += [a + .36 for a in [a for a in keep if a > 0][:1] if a + .7 < D]
         c, h, o = shape
         tr = []
-        for lag in (0., .006):
+        for lag in (0., 0.):
             y = z.copy()
             for a in keep:
                 u = self.t - a - lag

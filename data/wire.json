@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T16:53:41Z",
+  "updated": "2026-12-22T16:57:55Z",
   "TICKER_DATE": "Nov 20",
   "TICKER": [
     [
@@ -109,23 +109,23 @@
     ]
   ],
   "RECAP": {
-    "d": "Dec 18",
-    "t": "Dec 18 close: S&P 500 7,301.33, up 1.46%; Dow 49,574.63, up 1.23% (600.84 points); Nasdaq Composite 24,888.18, up 1.92%; Russell 2000 2,687.17, up 0.72%. The VIX fell 14.67% to 17.39; the 10-year yield was down about 1 bp at 4.98%. All 11 sectors rose. Micron fell 6.22% and Nike 6.65% after earnings (Closing Look, The Fed Up Report, StockTitan)."
+    "d": "Dec 21",
+    "t": "Dec 21 close: S&P 500 7,349.16, up 0.66% (highest close since Dec 3, fourth straight gain); Dow 49,799.83, up 0.45%; Nasdaq Composite 25,017.28, up 0.52%. The VIX was 17.00 (17.39 on Dec 18); the 10-year yield rose to 5.02% from 4.98%. Megacap tech led, with Alphabet up on its Gemini Helium AI model (PreMarket Daily, Motley Fool)."
   },
   "CAL": [
     [
-      "Mon Dec 21",
-      "S&P 500 and Nasdaq-100 index changes take effect",
-      "Index changes take effect before the open on Monday, Dec 21 (Anthropic joins the Nasdaq-100 per Closing Look).",
+      "Tue Dec 22",
+      "Conference Board consumer confidence",
+      "The Conference Board consumer confidence index is due Tuesday.",
       [
-        "Stock Market Today, Dec 18, 2026 (StockTitan)",
-        "https://www.stocktitan.net/articles/stock-market-today-live-december-18-2026"
+        "The Week Ahead (Finviz)",
+        "https://finviz.com/news/434897/the-week-ahead-inflation-gdp-data-close-out-christmas-week"
       ]
     ],
     [
       "Wed Dec 23",
       "PCE inflation + final Q3 GDP",
-      "US PCE (Nov) is due Wednesday: Oxford Economics expects headline +0.1% and core +0.2% on the month, core 3.3% year over year (Reuters poll). Final Q3 GDP, durable goods and new home sales also land.",
+      "US PCE (Nov) is due Wednesday: Oxford Economics expects headline +0.1% and core +0.2% on the month, core 3.3% year over year (Reuters poll). Final Q3 GDP, durable goods and new home sales also land. Trading Economics expects headline PCE flat on the month (after +0.3%), core +0.2%, final Q3 GDP at 4.3% annualized and durable goods -0.5%.",
       [
         "Week in Focus, Dec 21-24 (Newsquawk)",
         "https://www.newsquawk.com/headlines/week-in-focus--21st-24th-december-2026-highlights-include-us-pce-chinese-lpr-tokyo-cpi-minutes-from-rba-and-boc"
@@ -134,10 +134,10 @@
     [
       "Thu Dec 24",
       "Christmas Eve: US markets close early",
-      "US and UK markets close early on Christmas Eve; the Santa Claus rally window (through Jan 5) starts that day.",
+      "US markets close early at 1 p.m. ET on Christmas Eve; weekly jobless claims are due the same day. The Santa Claus rally window (through Jan 5) starts that day.",
       [
-        "Wall St Week Ahead (Kitco/Reuters, Dec 18)",
-        "https://www.kitco.com/news/off-the-wire/2026-12-18/wall-st-week-ahead-inflation-data-headlines-holiday-shortened-week"
+        "The Week Ahead (Finviz)",
+        "https://finviz.com/news/434897/the-week-ahead-inflation-gdp-data-close-out-christmas-week"
       ]
     ],
     [
@@ -177,8 +177,58 @@
       "https://www.atlas-stocks.com/calendar/earnings/next-week"
     ]
   ],
-  "NEWS_DATE": "Dec 21, 2026",
+  "NEWS_DATE": "Dec 22, 2026",
   "NEWS": [
+    {
+      "k": "Markets",
+      "d": "Dec 21",
+      "h": "S&P 500 gains 0.66% to 7,349 for a fourth straight rise as megacap tech leads; 10-year yield tops 5%",
+      "w": "The S&P 500 closed at 7,349.16, its highest close since Dec 3; the Dow rose 0.45% to 49,799.83 and the Nasdaq Composite 0.52% to 25,017.28 (PreMarket Daily). Midday coverage said megacap tech drove the gains and Alphabet rose about 2.8% on its Gemini Helium AI model, with the indexes coming off their best three-day run since early 2025 (Motley Fool). The 10-year yield rose to 5.02% from 4.98% and the VIX was 17.00.",
+      "m": "Higher Treasury yields raise the discount rate used to value companies, which is why rate-sensitive tech still has to prove its earnings even in a rally.",
+      "a": "Interview point: explain why a 5% 10-year yield pressures long-duration growth stocks in a DCF.",
+      "s": [
+        [
+          "PreMarket Daily, stock market close",
+          "https://premarketdaily.com/stock-market-close/"
+        ],
+        [
+          "Stock Market Midday, Dec. 21 (Motley Fool)",
+          "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/"
+        ]
+      ]
+    },
+    {
+      "k": "M&A",
+      "d": "Dec 21",
+      "h": "Capital One agrees to buy Cars.com for $17 a share in cash, about $993M",
+      "w": "Capital One agreed to acquire Cars.com for $17.00 per share in cash, about $993 million in equity value, and Cars.com shares jumped about 32% (StockTitan). The deal is expected to close in Q1 2027 (Motley Fool).",
+      "m": "A cash bid at a large premium shows how a strategic buyer pays for a data-rich marketplace, and the target's stock jumps toward the offer price.",
+      "a": "Interview point: explain why a target trades just under the offer price until closing (deal risk and time value).",
+      "s": [
+        [
+          "Stock Market Today, Dec 21, 2026 (StockTitan)",
+          "https://www.stocktitan.net/articles/stock-market-today-live-december-21-2026"
+        ],
+        [
+          "Stock Market Midday, Dec. 21 (Motley Fool)",
+          "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/"
+        ]
+      ]
+    },
+    {
+      "k": "Banks",
+      "d": "Dec 18",
+      "h": "Goldman Sachs set to finish 2026 atop the M&A league table as global deal value hits $5.61T",
+      "w": "Global M&A value is $5.61 trillion year to date, up 9% from the same period of 2025 per Mergermarket, and Goldman Sachs leads the M&A league table after the fastest climb to $1 trillion on record in June. JPMorgan leads overall by investment banking fees, and 77 deals of $10B or more made up 34% of deal value per WSJ (The Daily Upside, Dec 18).",
+      "m": "League tables rank banks by advised deal value, which drives where analysts want to work and how banks pitch themselves to clients.",
+      "a": "Interview point: know who leads M&A advisory (Goldman) versus total fees (JPMorgan).",
+      "s": [
+        [
+          "Goldman Sachs poised to close out 2026's M&A boom on top (The Daily Upside)",
+          "https://www.thedailyupside.com/finance/banking/goldman-sachs-poised-to-close-out-2026s-ma-boom-on-top/"
+        ]
+      ]
+    },
     {
       "k": "Markets",
       "d": "Dec 21",
@@ -386,95 +436,84 @@
           "https://www.insidearbitrage.com/2026/12/samsung-to-acquire-modexus-for-14-50-billion/"
         ]
       ]
-    },
-    {
-      "k": "M&A",
-      "d": "Dec 7",
-      "h": "Verizon to buy Fidium for about $6.5B and Array spectrum for $1.5B",
-      "w": "Verizon agreed to buy fiber provider Fidium from Searchlight Capital and BCI for about $6.5 billion, roughly 9.5x estimated 2027 EBITDA after synergies and tax effects, and to pay $1.5 billion in cash to Array Digital Infrastructure for spectrum licenses ($8 billion combined). Fidium adds about 2 million fiber passings in 13 states; close is expected in early 2028.",
-      "m": "Searchlight and BCI took the company (then Consolidated Communications) private in 2023, so this is a sponsor exit to a strategic.",
-      "a": "Interview point: walk through why a buyer cites post-synergy EBITDA multiples.",
-      "s": [
-        [
-          "StockAnalysis (Dec 7)",
-          "https://stockanalysis.com/news/verizon-buys-fidium-array-spectrum-8b/"
-        ]
-      ]
-    },
-    {
-      "k": "Markets",
-      "d": "Dec 10",
-      "h": "Stocks plunge: Dow -1,587 to 49,149, S&P 500 -2.9%, Nasdaq -3% after CPI",
-      "w": "The Dow fell 1,587 points (3.1%) to close at 49,149; the S&P 500 lost 211 points (2.9%) and the Nasdaq Composite fell about 3%. CBS cites sticky inflation after Wednesday's Fed hike, doubts that AI data-center spending will pay off, scrutiny of Nvidia (down nearly 6%), and Nscale pausing a $45 billion West Virginia data center for Anthropic on reported financing trouble. The S&P 500 ended nearly 10% below its Oct 6 record, per a Dec 11 market report.",
-      "m": "Indexes were on pace for large weekly losses; Oracle (Mon) and Micron (Thu) earnings are the next AI-trade tests.",
-      "a": "Interview point: walk through how a Fed hike plus an AI-capex scare can hit growth stocks at once (higher discount rates, lower expected cash flows).",
-      "s": [
-        [
-          "CBS News, Dec 11",
-          "https://cbsnews.com/news/stocks-dow-november-inflation-cpi-fed-rate-hikes"
-        ],
-        [
-          "Investors seek balm in tech earnings (Dec 11)",
-          "https://wabx.net/2026/12/11/investors-seek-balm-in-tech-earnings-after-rocky-week/"
-        ]
-      ]
-    },
-    {
-      "k": "Economy",
-      "d": "Dec 10",
-      "h": "November CPI 3.7% YoY; prices fell 0.1% on the month as gasoline dropped 8.6%",
-      "w": "Headline CPI rose 3.7% from a year earlier, unchanged from September, the last month with a published annual figure (no October report because of the shutdown). Prices fell 0.1% on the month after a 0.4% rise in October, with gasoline down 8.6%. Airfare is up nearly 30% year over year. Core figures were not in the pages read.",
-      "m": "Inflation is still far above the Fed's 2% target one day after the hike.",
-      "a": "Interview point: explain why headline CPI can fall month over month while year-over-year inflation stays high (base effects, energy).",
-      "s": [
-        [
-          "ABC News, Dec 10",
-          "https://abcnews.com/Business/inflation-report-land-day-after-fed-hikes-rates/story?id=138783443"
-        ],
-        [
-          "CBS News, Dec 11",
-          "https://cbsnews.com/news/stocks-dow-november-inflation-cpi-fed-rate-hikes"
-        ]
-      ]
     }
   ],
   "NEWS_QUIZ": [
     [
-      "A Reuters poll expects core PCE up 3.3% year over year through November. What does 'core' leave out?",
+      "The S&P 500 rose to 7,349 with the 10-year yield at 5.02%. Why do higher yields pressure growth stocks?",
       [
-        "Food and energy",
-        "Housing",
-        "Wages",
-        "Government spending"
+        "They raise the discount rate and cut the present value of distant cash flows",
+        "They raise earnings immediately",
+        "They lower the share count",
+        "They remove the terminal value"
       ],
       0,
-      "Core PCE excludes volatile food and energy prices, which is why the Fed watches it for the underlying inflation trend."
+      "A higher discount rate shrinks the present value of cash flows far in the future, which hits growth stocks most."
     ],
     [
-      "The Fed has hiked twice in 2026 and markets price about two more hikes in 2027. What do higher rates do to a DCF valuation?",
+      "Capital One is paying $17.00 in cash for Cars.com, about $993M in equity value. What does 'equity value' leave out versus enterprise value?",
       [
-        "Raise the discount rate and lower the value",
-        "Raise the value automatically",
-        "Have no effect",
-        "Remove the terminal value"
+        "Net debt",
+        "Revenue",
+        "Taxes",
+        "Management fees"
       ],
       0,
-      "A higher discount rate shrinks the present value of future cash flows, so valuations fall all else equal."
+      "Equity value is the price for the shares; enterprise value adds net debt (debt minus cash)."
     ],
     [
-      "Clearlake agreed to a strategic growth investment in golf manager Troon while TPG and Leonard Green exit. What is an 'exit' for a PE fund?",
+      "Goldman leads 2026 M&A by deal value while JPMorgan leads by fees. What do M&A league tables rank?",
       [
-        "Selling its stake to realize returns",
-        "Raising a new fund",
-        "Taking on more debt",
-        "Buying a competitor"
+        "Banks by value of deals advised",
+        "Banks by stock price",
+        "Banks by branch count",
+        "Banks by loan volume"
       ],
       0,
-      "PE funds make money when they sell portfolio stakes, so an exit is the sale that returns capital to the fund's investors."
+      "League tables rank advisers by the dollar value of deals they advised, as in the Mergermarket and LSEG rankings."
     ]
   ],
-  "DEALS_DATE": "Dec 21, 2026",
+  "DEALS_DATE": "Dec 22, 2026",
   "DEALS": [
+    {
+      "id": "d77",
+      "buyer": "Capital One Financial",
+      "target": "Cars.com",
+      "value": "About $993M",
+      "usd": 0.993,
+      "date": "Dec 21, 2026",
+      "terms": [
+        "$17.00 per share in cash",
+        "About $993 million in equity value",
+        "Expected to close in Q1 2027 (Motley Fool)"
+      ],
+      "what": "Capital One agreed to buy Cars.com for $17.00 a share in cash, about $993 million in equity value.",
+      "why": "Cars.com shares jumped about 32% on the news, moving toward the cash offer price.",
+      "say": "\"Capital One is buying Cars.com for $17 a share in cash, about $993M in equity value, expected to close in Q1 2027.\"",
+      "src": [
+        [
+          "Stock Market Today, Dec 21, 2026 (StockTitan)",
+          "https://www.stocktitan.net/articles/stock-market-today-live-december-21-2026"
+        ],
+        [
+          "Stock Market Midday, Dec. 21 (Motley Fool)",
+          "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/"
+        ]
+      ],
+      "q": [
+        [
+          "How is Capital One paying for Cars.com?",
+          [
+            "All cash, $17.00 a share",
+            "Stock only",
+            "Preferred shares",
+            "Seller financing"
+          ],
+          0,
+          "StockTitan reports a $17.00 per share cash deal."
+        ]
+      ]
+    },
     {
       "id": "d76",
       "buyer": "Clearlake Capital Group",
@@ -904,44 +943,6 @@
           ],
           0,
           "The offer is measured against the unaffected price, and the leak lifted the stock above it."
-        ]
-      ]
-    },
-    {
-      "id": "d59",
-      "buyer": "Dan Daviau (CEO)",
-      "target": "Canaccord Genuity Group",
-      "value": "~$1.6B (cash)",
-      "usd": 1.6,
-      "date": "Nov 26, 2026",
-      "terms": [
-        "All-cash take-private reported at about $1.6 billion",
-        "About $15.27 per common share, a 26.7% premium to the Feb 13, 2026 close",
-        "Conditional on the UK wealth sale for GBP 1.17 billion to Centerbridge and Mubadala",
-        "45-day go-shop ending Dec 30, 2026",
-        "$41.6 million termination fee in specified cases",
-        "Closing expected in the first half of 2027"
-      ],
-      "what": "Canaccord Genuity agreed to be taken private by its chairperson and CEO, Dan Daviau, in an all-cash deal, alongside the sale of its UK wealth management business.",
-      "why": "The plan revives a 2023 management-led privatization that fell apart. Shareholders need two-thirds approval plus a majority of the minority, with a special meeting expected in Q1 2027.",
-      "say": "\"It's a management buyout with a go-shop, so the board is explicitly testing the market for a higher bid until Dec. 30.\"",
-      "src": [
-        [
-          "Lexpert (Nov 26)",
-          "https://www.lexpert.ca/big-deals/canaccord-genuity-to-go-private-in-16b-deal/394823"
-        ]
-      ],
-      "q": [
-        [
-          "What does a go-shop period allow?",
-          [
-            "Soliciting competing offers after signing",
-            "Raising the premium automatically",
-            "Delisting immediately",
-            "Skipping shareholder votes"
-          ],
-          0,
-          "A go-shop lets the target look for superior proposals for a fixed time."
         ]
       ]
     },

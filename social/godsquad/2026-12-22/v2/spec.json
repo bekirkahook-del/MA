@@ -50,24 +50,32 @@
    "punch": "w:hoodie."
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/b0.jpg",
    "at": "w:U.S.-0.05",
-   "todo": "U.S. News 2027 undergrad business title board"
+   "move": "punch",
+   "punch": "w:undergrad"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/b3.jpg",
    "at": "w:three:-0.05",
-   "todo": "#3 Berkeley reveal"
+   "move": "punch",
+   "punch": "w:Berkeley."
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/b2.jpg",
    "at": "w:two:-0.05",
-   "todo": "#2 MIT reveal"
+   "move": "punch",
+   "punch": "w:MIT."
   },
   {
-   "type": "color",
-   "at": "w:one:-0.05",
-   "todo": "#1 Wharton reveal, gold"
+   "type": "still",
+   "img": "boards/b1.jpg",
+   "at": "w:one:#2-0.05",
+   "move": "punch",
+   "punch": "w:Wharton."
   },
   {
    "type": "still",
@@ -83,14 +91,18 @@
    ]
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/b4.jpg",
    "at": "w:Same-0.05",
-   "todo": "T-4 card: NYU Stern = Michigan Ross side by side"
+   "move": "punch",
+   "punch": "w:Michigan."
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/baa.jpg",
    "at": "w:Ann-0.05",
-   "todo": "Ann Arbor vs Wall Street split, equal sign"
+   "move": "punch",
+   "punch": "w:Street.#2"
   },
   {
    "type": "still",
@@ -100,68 +112,25 @@
    "punch": "w:Jake."
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
    "at": "w:Where-0.05",
-   "todo": "end card background"
-  },
-  {
-   "type": "color",
-   "at": "w:Practice-0.05",
-   "todo": "end card pulse"
+   "move": "push"
   }
  ],
  "cards": [
   {
    "kind": "hook",
    "from": 0,
-   "to": "w:He-0.05",
+   "to": "w:number-0.05",
    "lines": [
     "Jake says the school next to",
-    "Wall Street is #1 for business."
+    "Wall Street is #1",
+    "for business."
    ],
    "y": 360,
    "lint_ok": true,
    "hide_captions": true
-  },
-  {
-   "kind": "text",
-   "from": "w:three:-0.05",
-   "to": "w:NYU-0.05",
-   "lines": [
-    [
-     "#3 BERKELEY \u00b7 #2 MIT",
-     64,
-     "white"
-    ],
-    [
-     "#1 WHARTON",
-     110,
-     "yel"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business Programs"
-  },
-  {
-   "kind": "text",
-   "from": "w:Same-0.05",
-   "to": "w:Keep-0.05",
-   "lines": [
-    [
-     "T-4",
-     200,
-     "yel"
-    ],
-    [
-     "NYU STERN = MICHIGAN ROSS",
-     56,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027 \u00b7 ties share a rank"
   },
   {
    "kind": "cta",
@@ -170,7 +139,7 @@
    "lines": [
     "Comment \"PREP\" for the course",
     "mnaprep.com/play",
-    "Level 1 \u00b7 5 min \u00b7 free to start"
+    "Level 1 · 5 min · free to start"
    ]
   },
   {
@@ -179,7 +148,7 @@
    "to": "end",
    "lines": [
     [
-     "Jake is fictional \u00b7 AI-generated",
+     "Jake is fictional · AI-generated",
      40,
      "grey"
     ]

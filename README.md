@@ -26,6 +26,7 @@ Built by Bekir Kahook, finance student at Ohio State.
 | Owner stats | `js/admin.js` (`#stats`) + `js/statspro.js` (alerts, pace, Core Web Vitals, retention, source quality) | `netlify/functions/stats.mjs`, `owner-accounts.mjs` |
 | Search | `js/search.js`, `js/guideidx.js` | built by `tools/guideidx.py` |
 | Guides (SEO) | `guides/`, `guides/_src/*.py` | `tools/toc.py`, `tools/seo_boost.py`, `tools/llms_build.py`, `tools/calcs_inject.py` + `js/calc.js` |
+| Internship + search fund guides | `guides/_src/career_build.py` (runs `searchfunds.py`, `int_front.py`, `int_corp.py`, `int_age.py`, `int_offer.py`, `firms_banks.py`, `firms_buyside.py`, `firms_consulting.py`), helpers `guides/_src/careerkit.py`, links from older guides `guides/_src/career_links.py` | live openings tables `js/openings.js` read `data/wire.json` |
 | Excel templates | `tools/templates_build.py`, `tools/excel_hub_build.py` | `templates/*.xlsx` |
 | Bots (checks) | `tools/bots/run.mjs`, `tools/bots/ops.mjs` (`outreachWindow()`, `deployCap()`) | `tools/bots/*.mjs`, state in `tools/bots/state/` |
 | Gap finder | `tools/gaps/run.mjs` | `tools/bots/state/gaps/GAPS.md` |

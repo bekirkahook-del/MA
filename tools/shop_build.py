@@ -49,6 +49,10 @@ GUIDE_BOX = {
     "finance-internships-for-freshmen": ("finance-internship-kit-tracker-resume-guide", "intern_kit", "Track every firm in one sheet", "See what's inside"),
     "cold-email-investment-banking": ("finance-internship-kit-tracker-resume-guide", "intern_kit", "Track every email and follow-up", "See what's inside"),
     "coffee-chat-questions": ("finance-internship-kit-tracker-resume-guide", "intern_kit", "Track every coffee chat and follow-up", "See what's inside"),
+    "finance-internships": ("finance-internship-kit-tracker-resume-guide", "intern_kit", "Track every firm in one sheet", "See what's inside"),
+    "junior-year-finance-internships": ("finance-internship-kit-tracker-resume-guide", "intern_kit", "Track every firm in one sheet", "See what's inside"),
+    "sophomore-finance-internships": ("finance-internship-kit-tracker-resume-guide", "intern_kit", "Track every firm in one sheet", "See what's inside"),
+    "finance-internship-resume": ("finance-internship-kit-tracker-resume-guide", "intern_kit", "Resume guide and tracker in one kit", "See what's inside"),
 }
 
 E = html.escape

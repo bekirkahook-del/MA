@@ -19,10 +19,32 @@ G = ROOT / "guides"
 e = lambda s: html.escape(s, quote=True)
 SUF = {"-investment-banking": "Investment banking", "-private-equity": "Private equity", "-hedge-funds": "Hedge funds",
        "-consulting": "Consulting", "-sales-and-trading": "Sales and trading"}
-STAGES = [("job", "Understand the job"), ("tech", "Technical questions"), ("fit", "Fit questions"), ("hired", "Getting hired")]
+STAGES = [("job", "Understand the job"), ("tech", "Technical questions"), ("fit", "Fit questions"), ("hired", "Getting hired"),
+          ("age", "By age, 17 to 21"), ("type", "By type of job"), ("offer", "Offers and full-time jobs"), ("firm", "By firm"), ("city", "By city")]
 
 # key, name, color, what the job is, start-here slug, {stage: [slugs]}
 PATHS = [
+    ("intern", "Internships", "#E0562B", "Every type, every big firm, and what to do at each age from 17 to 21.", "finance-internships", {
+        "age": ["high-school-finance-internships", "finance-internships-for-freshmen", "sophomore-finance-internships", "junior-year-finance-internships",
+                "no-internship-junior-year-finance", "finance-internship-after-graduation", "remote-finance-internships", "off-cycle-finance-internships"],
+        "type": ["finance-internships", "investment-banking-internship", "private-equity-internship", "hedge-fund-internship", "venture-capital-internship",
+                 "consulting-internship", "sales-and-trading-internship", "equity-research-internship", "quant-internship", "restructuring-internship",
+                 "private-credit-internship", "asset-management-internship", "wealth-management-internship", "corporate-finance-internship",
+                 "corporate-banking-internship", "accounting-internship", "real-estate-private-equity-internship", "family-office-internship",
+                 "risk-management-internship", "search-fund-internship"],
+        "offer": ["how-to-get-a-return-offer", "no-return-offer-finance", "full-time-investment-banking-recruiting", "finance-jobs-without-internship",
+                  "finance-rotational-programs", "exploding-offer-finance", "finance-internship-interview-questions", "finance-internship-resume",
+                  "?finance-internships-for-international-students", "?gpa-for-investment-banking", "?hirevue-investment-banking", "?finance-certifications-for-college-students", "?masters-in-finance-for-investment-banking", "?finance-insight-programs", "?finance-programs-for-women", "?how-to-prepare-for-investment-banking-internship", "?student-investment-fund", "?finance-internship-deadlines"],
+        "firm": ["goldman-sachs-internship", "jpmorgan-internship", "morgan-stanley-internship", "bank-of-america-internship", "citi-internship",
+                 "wells-fargo-internship", "evercore-internship", "lazard-internship", "jefferies-internship", "blackstone-internship", "kkr-internship",
+                 "apollo-internship", "blackrock-internship", "citadel-internship", "jane-street-internship", "fidelity-internship", "mckinsey-internship",
+                 "bcg-internship", "bain-internship", "deloitte-internship", "pwc-internship", "ey-internship", "kpmg-internship",
+                 "?houlihan-lokey-internship", "?moelis-internship", "?pjt-partners-internship", "?centerview-internship", "?perella-weinberg-internship", "?guggenheim-internship", "?william-blair-internship", "?rbc-internship", "?ubs-internship", "?barclays-internship",
+                 "?deutsche-bank-internship", "?baird-internship", "?raymond-james-internship", "?piper-sandler-internship", "?point72-internship",
+                 "?de-shaw-internship", "?two-sigma-internship", "?bridgewater-internship", "?optiver-internship", "?susquehanna-internship",
+                 "?hudson-river-trading-internship", "?imc-internship", "?bain-capital-internship", "?carlyle-internship", "?ares-internship", "?blue-owl-internship", "?vanguard-internship", "?t-rowe-price-internship", "?pimco-internship", "?state-street-internship", "?capital-one-internship", "?american-express-internship", "?pnc-internship", "?truist-internship", "?us-bank-internship", "?charles-schwab-internship", "?northern-trust-internship", "?federal-reserve-internship", "?bloomberg-internship", "?accenture-internship", "?oliver-wyman-internship", "?lek-internship", "?kearney-internship", "?alvarez-and-marsal-internship", "?grant-thornton-internship", "?rsm-internship", "?bdo-internship"],
+        "city": ["?finance-internships-nyc", "?finance-internships-chicago", "?finance-internships-boston", "?finance-internships-charlotte",
+                 "?finance-internships-dallas", "?finance-internships-houston", "?finance-internships-san-francisco", "?finance-internships-philadelphia", "?finance-internships-atlanta", "?finance-internships-los-angeles"]}),
     ("ib", "Investment banking", "#2448D8", "Advise companies on mergers, acquisitions and raising money.", "how-to-get-into-investment-banking", {
         "job": ["what-is-investment-banking", "what-do-investment-banking-analysts-do", "investment-banking-groups-explained", "bulge-bracket-vs-elite-boutique",
                 "investment-banking-hours", "investment-banking-career-path", "investment-banking-exit-opportunities", "what-is-a-pitch-book",
@@ -62,6 +84,12 @@ PATHS = [
         "job": ["what-is-restructuring-investment-banking"],
         "tech": ["restructuring-interview-questions", "bankruptcy-recovery-waterfall"],
         "fit": ["why-restructuring-answer"]}),
+    ("sf", "Search funds", "#2E8B8B", "Raise money, buy one small company and run it as CEO.", "what-is-a-search-fund", {
+        "job": ["what-is-a-search-fund", "entrepreneurship-through-acquisition", "search-fund-vs-private-equity", "search-fund-vs-independent-sponsor",
+                "search-fund-salary"],
+        "tech": ["search-fund-interview-questions", "search-fund-economics", "search-fund-returns", "?search-fund-model", "?quality-of-earnings-report", "?how-to-value-a-small-business"],
+        "hired": ["search-fund-internship", "how-to-start-a-search-fund", "self-funded-search-fund", "search-fund-investors",
+                  "?search-fund-jobs", "?search-fund-accelerators", "?how-to-find-a-business-to-buy", "?letter-of-intent-to-buy-a-business", "?sba-loan-to-buy-a-business", "?seller-financing-explained", "?search-fund-europe"]}),
     ("cf", "Corporate finance", "#5B6B8C", "Manage a company's money from the inside.", "corporate-finance-vs-investment-banking", {
         "job": ["corporate-finance-vs-investment-banking", "corporate-finance-vs-corporate-banking", "corporate-banking-vs-investment-banking",
                 "corporate-finance-vs-m-and-a", "capital-allocation"]}),
@@ -188,6 +216,10 @@ HEAD = """<!doctype html>
 
 def build():
     pages, school_pages, banks, topical = load()
+    # "?slug" = list it only once the page exists
+    for *_, stages in PATHS:
+        for k, v in stages.items():
+            stages[k] = [x.lstrip("?") for x in v if not x.startswith("?") or x[1:] in pages]
     placed = set(SHARED) | set(MOST_SEARCHED)
     for *_, stages in PATHS:
         for v in stages.values():

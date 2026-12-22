@@ -43,6 +43,16 @@
       return { ev0: usd(ev0, 0), eq0: usd(eq0, 0), ev1: usd(ev1, 0), eq1: usd(eq1, 0),
         moic: isFinite(moic) ? moic.toFixed(2) + "x" : "–", irr: moic > 0 ? pct(Math.pow(moic, 1 / v.years) - 1) : "–" };
     },
+    search: function (v) { // searcher equity: a third at close, a third over 4 years, a third on a 20% to 35% IRR ladder
+      var first = Math.min(v.exit, v.basis * Math.pow(1 + v.pref / 100, v.years)), com = v.exit - first, cap = v.cap / 100, sh = cap, inv, irr;
+      for (var i = 0; i < 200; i++) {
+        irr = Math.pow((first + com * (1 - sh)) / v.basis, 1 / v.years) - 1;
+        sh = 0.5 * sh + 0.5 * cap / 3 * (1 + Math.min(v.years / 4, 1) + Math.min(Math.max((irr - 0.2) / 0.15, 0), 1));
+      }
+      inv = first + com * (1 - sh);
+      return { first: usd(first) + "M", com: usd(com) + "M", sh: pct(sh), you: usd(com * sh) + "M", moic: (inv / v.basis).toFixed(2) + "x",
+        irr: pct(Math.pow(inv / v.basis, 1 / v.years) - 1) };
+    },
     ad: function (v) {
       var t = 1 - v.tax / 100, newsh = v.pp * v.stock / 100 / v.ap, cost = v.pp * (1 - v.stock / 100) * v.rate / 100 * t;
       var base = v.ani + v.tni - cost, e0 = v.ani / v.ash, sh = v.ash + newsh, e1 = (base + v.syn * t) / sh;

@@ -102,3 +102,9 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 
 ## Trend radar = PYTHIA (Bekir, Dec 17, 2026: "build out a trend bot", "that knows a trend before it peaks, scan all of social media")
 - `social/godsquad/trends/radar.mjs` calls each finance topic's spot on its S-curve (EARLY = ride now, LAST CALL = peak close, PEAK/FADING = too late) from 10 free sources + vidIQ. Samples every 2 h (GitHub Action `trend-radar.yml`) + scheduled task "God Squad: PYTHIA" 3:17 AM ET. Writes `social/godsquad/trends/RADAR.md`; ZEUS reads it first. Lives under social/ so its pushes never cost Netlify credits. Docs: `social/godsquad/trends/README.md`. Tests: `tests/trends.test.mjs`.
+
+## Internship and search fund guides (Dec 22, 2026)
+- Bekir: "build out guides for all internships and search funds", "think of what seniors-juniors want", "any age from 17-21 should be applicable". Every page needs a section by age 17 to 21, juniors and seniors first.
+- 69 pages, one build: `python3 guides/_src/career_build.py --date YYYY-MM-DD`, then `career_links.py` (same folder), `tools/calcs_inject.py`, `tools/toc.py`, `guides/_src/descfix.py`, OG images (`node guides/_src/og.js <slug>`), `tools/shop_build.py --offline`, `tools/guides_hub.py`, `tools/guideidx.py`, `tools/seo_boost.py`, `tools/llms_build.py`.
+- Every pay figure and date has its link in the page's Sources. No source = not on the page. Firm dates change each cycle: refresh the firm pages in January, June and September.
+- Openings tables on these pages update from `data/wire.json` on main without a deploy (`js/openings.js`).

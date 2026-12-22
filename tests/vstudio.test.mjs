@@ -21,3 +21,11 @@ test('living Jake python checks', { skip: cv ? false : 'needs python3 with pillo
   const r = spawnSync('python3', [rig], { encoding: 'utf8', timeout: 170000 });
   assert.equal(r.status, 0, r.stderr.slice(-3000));
 });
+
+// One file with all the video code (Bekir, Dec 21, 2026: "commit the cumulative code into a file called videom8").
+const one = fileURLToPath(new URL('../social/studio/videom8.py', import.meta.url));
+
+test('videom8.py holds the same code as the folders', { skip: ready ? false : 'needs python3' }, () => {
+  const r = spawnSync('python3', [one, 'check'], { encoding: 'utf8', timeout: 60000 });
+  assert.equal(r.status, 0, 'video code changed: run  python3 social/studio/videom8.py pack  and commit it too. ' + (r.stdout + r.stderr).slice(-600));
+});

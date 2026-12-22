@@ -138,3 +138,4 @@
 2026-12-22 00:0x ET Bekir request: finance careers tier list D->S critic 70 -> fix round -> 90; TT 479605391 12:00 PM, IG 479607923 + FB 479607973 12:10 PM; 732 cr (318 discarded take)
 2026-12-22 01:13Z PLUTUS ok check: nothing live; storefront 402 (offline), no spend possible; stop
 2026-12-21 20:1x ET VIDEO CODE (Bekir asked): upgraded. Every still acts (jakerig), vstudio next/preflight/judge, segment cache (Dec 21 V2 cold build 667 s -> about 60 s), 0 cr. Read godsquad/README.md + jakerig/README.md before the next build
+2026-12-21 21:1x ET VIDEO CODE pass 2 (Bekir asked): better hands (finger joints, hands act in every mood) + eyelids, no nose line; all video code packed in social/studio/videom8.py (run 'pack' after any edit, a test checks it). Posts stay 30 fps. 0 cr

@@ -19,7 +19,7 @@ import still2motion as s2m
 import rig as R
 from act import Take, MOODS, energy, mood_of
 
-LIMIT = dict(squeeze=.30, stretch=2.4, pop=26., head_mean=3.4, tremor=.9)
+LIMIT = dict(squeeze=.30, stretch=2.4, gap=5.0, pop=26., head_mean=3.4, tremor=.9)
 CAM = (1.0, 0.0, 0.0)
 
 
@@ -38,6 +38,10 @@ class Lite(R.Rig):
         self.sides()
         a = np.asarray(s2m.matte(still).resize((R.W // R.Q, R.H // R.Q)))
         self.on = a > 128
+        self.finger = np.zeros_like(self.on)                         # round the fingers: a crease may open there
+        for G in self.hands:
+            x0, x1, y0, y1 = [int(np.clip(v * self.s0 / R.Q, 0, 9999)) for v in G['box']]
+            self.finger[y0:y1, x0:x1] = True
 
 
 def analyze(r, take, dur, fps=30):
@@ -50,9 +54,11 @@ def analyze(r, take, dur, fps=30):
         X, Y = r.maps(CAM, take.at(i / fps))
         xx, xy = np.diff(X, axis=1)[1:] / q, np.diff(X, axis=0)[:, 1:] / q
         yx, yy = np.diff(Y, axis=1)[1:] / q, np.diff(Y, axis=0)[:, 1:] / q
-        det = (xx * yy - xy * yx)[on]
+        full = xx * yy - xy * yx
+        det = full[on]; skin = full[on & ~r.finger[1:, 1:]]
         out['squeeze'] = min(out['squeeze'], 1 / max(1e-3, float(np.percentile(det, 99.95))), )
-        out['stretch'] = max(out['stretch'], 1 / max(1e-3, float(np.percentile(det, .05))))
+        out['stretch'] = max(out['stretch'], 1 / max(1e-3, float(np.percentile(skin, .05))))
+        out['gap'] = max(out.get('gap', 0), 1 / max(1e-3, float(np.percentile(det, .05))))
         out['fold'] = min(out.get('fold', 9), float(det.min()))
         P.append((X * r.s0, Y * r.s0))
     d = np.array([np.sqrt((P[i][0] - P[i - 1][0]) ** 2 + (P[i][1] - P[i - 1][1]) ** 2)[r.on] for i in range(1, n)])
@@ -80,6 +86,7 @@ def problems(o, mood, eyes=True):
     p = []
     if o['fold'] <= .05 or o['squeeze'] < LIMIT['squeeze']: p.append(f"fold/smear (squeeze {o['squeeze']:.2f}, det {o['fold']:.2f})")
     if o['stretch'] > LIMIT['stretch']: p.append(f"stretch {o['stretch']:.2f}")
+    if o['gap'] > LIMIT['gap']: p.append(f"fingers torn {o['gap']:.1f}")
     if o['pop'] > LIMIT['pop']: p.append(f"pop {o['pop']:.0f} px")
     if o['frozen']: p.append(f"{o['frozen']} frozen frames")
     if o['head_mean'] > LIMIT['head_mean']: p.append(f"head {o['head_mean']:.1f} px/frame")
@@ -95,7 +102,7 @@ def one(a):
     still, mood, dur = a
     r = Lite(still)
     t = Take(dur, mood, seed=os.path.basename(still), hit=min(.35, dur * .3), beats=[dict(t=dur * .62, kind='look', gaze=[.25, -.2], hold=.6)] if dur > 1.4 else [],
-             size=energy(r.fs * r.s0), eyes=bool(r.meta['eyes']), hands={k for h in r.meta.get('hands', []) for k in ('wave', 'wag', 'rub', 'tap') if h.get(k)})
+             size=energy(r.fs * r.s0), eyes=bool(r.meta['eyes']), **R.talents(r.meta))
     o = analyze(r, t, dur)
     return os.path.basename(still), mood, dur, o, problems(o, mood, bool(r.meta['eyes']))
 

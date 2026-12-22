@@ -28,17 +28,18 @@ def _fit(d, text, size, maxw, path='Inter-Black.otf'):
     return font(size, path)
 
 
-def render(title, sub=None, rows=(), source=None, top=430, out=None):
+def render(title, sub=None, rows=(), source=None, top=430, out=None, rh=150):
     img = Image.new('RGB', (W, H))
     d = ImageDraw.Draw(img)
     _bg(d)
     y = top
     d.text((W / 2, y), title, font=_fit(d, title, 76, 940), fill=(255, 255, 255), anchor='mt')
-    y += 96
+    y += 92
     if sub:
         d.text((W / 2, y), sub, font=_fit(d, sub, 44, 940, 'Inter-Bold.otf'), fill=GREY_TXT, anchor='mt')
-        y += 80
-    rh, gap, x0, x1 = 150, 22, 70, W - 70
+        y += 66
+    gap, x0, x1 = max(12, rh // 7), 70, W - 70
+    big = rh >= 140
     for r in rows:
         rank, name, detail, style = (list(r) + [None, None, None])[:4]
         style = style or 'show'
@@ -46,15 +47,15 @@ def render(title, sub=None, rows=(), source=None, top=430, out=None):
         fill = {'gold': YEL, 'hot': HOT, 'dim': (40, 50, 86)}.get(style, GREY) if not hidden else (30, 40, 78)
         ink = DARK if style == 'gold' and not hidden else (255, 255, 255)
         d.rounded_rectangle((x0, y, x1, y + rh), 26, fill=fill)
-        d.text((x0 + 40, y + rh / 2), rank, font=font(64), fill=ink, anchor='lm')
+        d.text((x0 + 40, y + rh / 2), rank, font=font(64 if big else 54), fill=ink, anchor='lm')
         nx = x0 + 230
         if hidden:
             d.text((nx, y + rh / 2), '?', font=font(72), fill=GREY_TXT, anchor='lm')
         else:
-            f = _fit(d, name, 66, x1 - nx - 30)
+            f = _fit(d, name, 66 if big else 54, x1 - nx - 30)
             if detail:
-                d.text((nx, y + 30), name, font=f, fill=ink, anchor='lt')
-                d.text((nx, y + rh - 28), detail, font=font(34, 'Inter-Bold.otf'),
+                d.text((nx, y + (30 if big else 18)), name, font=f, fill=ink, anchor='lt')
+                d.text((nx, y + rh - (28 if big else 14)), detail, font=font(34 if big else 28, 'Inter-Bold.otf'),
                        fill=ink if style == 'gold' else (255, 222, 222) if style == 'hot' else GREY_TXT, anchor='lb')
             else:
                 d.text((nx, y + rh / 2), name, font=f, fill=ink, anchor='lm')
@@ -74,8 +75,9 @@ def main():
     ap.add_argument('--row', action='append', default=[])
     ap.add_argument('--source')
     ap.add_argument('--top', type=int, default=430)
+    ap.add_argument('--rh', type=int, default=150, help='row height; 112 fits 5 rows above the 1250 caption line')
     a = ap.parse_args()
-    render(a.title, a.sub, [r.split('|') for r in a.row], a.source, a.top, a.out)
+    render(a.title, a.sub, [r.split('|') for r in a.row], a.source, a.top, a.out, a.rh)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,144 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-22/v2/out/v2-nyu-wrong.mp4",
+ "duration": 25.51,
+ "shots": 12,
+ "rendered": 6,
+ "cached": 6,
+ "segments_drawn": 6,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 4.5,
+  "composite": 12.2,
+  "audio+mux": 1.5,
+  "total": 27.2
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 25.5
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "25.50 vs 25.51"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.1
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -1.9
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "12.4 MB"
+  },
+  "_all_pass": false,
+  "every word is heard right": {
+   "pass": false,
+   "value": [
+    "ann -> and @17.6s",
+    "mnaprep -> miniprep @22.8s"
+   ]
+  },
+  "right text on screen": {
+   "pass": true,
+   "value": []
+  }
+ },
+ "hearing": {
+  "lufs": -14.1,
+  "checked": true,
+  "voice_misses": [
+   [
+    "ann",
+    "and",
+    17.6,
+    17.79
+   ],
+   [
+    "mnaprep",
+    "miniprep",
+    22.8,
+    23.22
+   ]
+  ],
+  "mix_misses_first": [
+   [
+    "same rank as",
+    "st marcus",
+    16.13,
+    16.74
+   ]
+  ],
+  "mix_misses_left": [],
+  "dips": [
+   [
+    15.78,
+    16.86,
+    0.3
+   ]
+  ]
+ },
+ "credits": {
+  "voice_est": 170,
+  "new_stills_est": 0
+ },
+ "captions": [
+  "Jake says the school",
+  "next to Wall Street",
+  "is number one",
+  "for business.",
+  "He already bought",
+  "the hoodie.",
+  "U.S. News 2027,",
+  "undergrad business.",
+  "Number three:",
+  "Berkeley.",
+  "Number two:",
+  "MIT.",
+  "Number one:",
+  "Wharton.",
+  "NYU Stern?",
+  "Tied for fourth.",
+  "Same rank as Michigan.",
+  "Ann Arbor tied",
+  "Wall Street.",
+  "Keep the hoodie,",
+  "Jake.",
+  "Where does",
+  "your school land?",
+  "Practice the interview",
+  "at mnaprep.com/play"
+ ],
+ "sheet": "/home/user/MA/social/godsquad/2026-12-22/v2/out/v2-nyu-wrong.sheet.jpg",
+ "build": "be54c04a"
+}

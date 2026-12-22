@@ -111,7 +111,7 @@
 .tw-box a{display:block;font-weight:800;font-size:16px;padding:13px;border-radius:6px;background:#2448D8;color:#fff!important;text-decoration:none}
 .tw-box button{margin-top:10px;font:inherit;font-size:14px;background:none;border:0;color:#4A5672;text-decoration:underline;cursor:pointer}`;document.head.appendChild(css);
       const put=()=>{document.body.classList.add("tw-on");const o=document.createElement("div");o.className="tw-ov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
-        o.innerHTML=`<div class="tw-box"><div class="k">Free · 30 seconds</div><h2>Make your plan to use this tool</h2><p>Every tool is free with an account. Tell us your school and year, and we'll build your step-by-step plan.</p><a href="/#plan">Make my plan →</a>${authTok()?"":`<button type="button">Already have an account? Sign in</button>`}</div>`;
+        o.innerHTML=`<div class="tw-box"><div class="k">Free to start · 30 seconds</div><h2>Make your plan to use this tool</h2><p>Every tool is free with an account. Tell us your school and year, and we'll build your step-by-step plan.</p><a href="/#plan">Make my plan →</a>${authTok()?"":`<button type="button">Already have an account? Sign in</button>`}</div>`;
         const b=o.querySelector("button");if(b)b.onclick=()=>openAuthLazy("in");o.querySelector("a").addEventListener("click",()=>{ev("tool_wall_click");flush()});
         document.body.appendChild(o);ev("tool_wall_shown")};
       if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",put);else put()}}
@@ -122,7 +122,7 @@
     const href=src=>`/?signup=1&utm_source=guide&utm_campaign=${encodeURIComponent(slug)}&cta=${src}`;
     const E0=x=>String(x).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
     const mk=(src,h,p,btn)=>{const d=document.createElement("div");d.className="gw-cta";d.dataset.cta=src;
-      d.innerHTML=`<div><div class="k">Free account</div><div class="h">${h}</div><p>${p}</p></div><a href="${href(src)}">${btn}</a>`;
+      d.innerHTML=`<div><div class="k">Free to start</div><div class="h">${h}</div><p>${p}</p></div><a href="${href(src)}">${btn}</a>`;
       d.querySelector("a").addEventListener("click",()=>{ev("guide_cta_click");ev("guide_cta_"+src+"_click");flush()});return d};
     const place=()=>{if(!guest()||document.querySelector(".gw-cta"))return;
       const main=document.querySelector("main")||document.body;const hs=[...main.querySelectorAll("h2")].filter(h=>!/more free guides/i.test(h.textContent));
@@ -166,22 +166,24 @@
            guest plan preview on the homepage (no account needed to see it) */
         const h1=(document.querySelector("h1")||{}).textContent||"";const sm=isGuide&&h1.match(/\b(?:from|at)\s+(.{2,60}?)\s*$/i);
         if(sm){const school=sm[1].trim();const d=document.createElement("div");d.className="gw-cta";d.dataset.cta="plan";
-          d.innerHTML=`<div><div class="k">Free · 30 seconds</div><div class="h">Get this as a step-by-step plan for ${E0(school)}</div><p>Pick your year and see your first steps, built around ${E0(school)}'s own clubs and programs. No account needed to look.</p></div><a href="/?plan=${encodeURIComponent(school)}&utm_source=guide&utm_campaign=${encodeURIComponent(slug)}&cta=plan">See my plan →</a>`;
+          d.innerHTML=`<div><div class="k">Free to start · 30 seconds</div><div class="h">Get this as a step-by-step plan for ${E0(school)}</div><p>Pick your year and see your first steps, built around ${E0(school)}'s own clubs and programs. No account needed to look.</p></div><a href="/?plan=${encodeURIComponent(school)}&utm_source=guide&utm_campaign=${encodeURIComponent(slug)}&cta=plan">See my plan →</a>`;
           d.querySelector("a").addEventListener("click",()=>{ev("guide_plan_click");flush()});mid.parentNode.insertBefore(d,mid);ev("guide_plan_shown")}
-        else mid.parentNode.insertBefore(mk("mid","Get your free step-by-step recruiting plan","Pick your school and year and see your first steps. Takes 30 seconds, no card.","Build my plan →"),mid);if(isGuide)ev("guide_ctl_shown")}
+        else mid.parentNode.insertBefore(mk("mid","Get your step-by-step recruiting plan","Pick your school and year and see your first steps. Takes 30 seconds, no card.","Build my plan →"),mid);if(isGuide)ev("guide_ctl_shown")}
       const more=[...main.querySelectorAll("h2")].find(h=>/more free guides/i.test(h.textContent));
-      if(!document.querySelector(".gw-gate")){const end=mk("end","Turn this guide into your plan","Tell us your school and year. We build your step-by-step path to an offer, then save it free so it follows you. 30 seconds, no card.","Build my free plan →");
+      if(!document.querySelector(".gw-gate")){const end=mk("end","Turn this guide into your plan","Tell us your school and year. We build your step-by-step path to an offer, then save it so it follows you. Free to start, 30 seconds, no card.","Build my plan →");
       if(more)more.parentNode.insertBefore(end,more);else main.appendChild(end);ev("guide_cta_shown")}};
+    /* Dec 22, 2026: the bar sat at left:50% so on phones it could only shrink into half the screen (one word per line;
+       14 d: 74 shown, 0 clicks). width:max-content lets it use the full max-width. Copy says "Your plan", not "Free". */
     /* Nov 26, 2026: most readers never reach the box at the bottom (860 saw it load, 1 clicked), so a slim sticky bar
        offers the plan (the one thing that converts: ~15 of 22 signups) once they've scrolled a bit or stayed 10s. */
     const stick=()=>{if(!guest()||SS.get("ma-gw-gbx")||document.querySelector(".gw-sbar"))return;
-      const b=document.createElement("div");b.className="gw-sbar";b.setAttribute("role","region");b.setAttribute("aria-label","Free plan");
-      b.innerHTML=`<span><b>Free plan:</b> your step-by-step path to an offer, in 30 seconds.</span><a href="${href("bar")}">Build my plan →</a><button type="button" aria-label="Dismiss">×</button>`;
+      const b=document.createElement("div");b.className="gw-sbar";b.setAttribute("role","region");b.setAttribute("aria-label","Your plan");
+      b.innerHTML=`<span><b>Your plan:</b> a step-by-step path to an offer, in 30 seconds.</span><a href="${href("bar")}">Build my plan →</a><button type="button" aria-label="Dismiss">×</button>`;
       b.querySelector("a").addEventListener("click",()=>{ev("guide_bar_click");flush()});
       b.querySelector("button").onclick=()=>{SS.set("ma-gw-gbx","1");ev("guide_bar_dismiss");b.remove()};
       document.body.appendChild(b);ev("guide_bar_shown")};
     if(!document.getElementById("gw-sbar-css")){const st=document.createElement("style");st.id="gw-sbar-css";
-      st.textContent=".gw-sbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9000;display:flex;align-items:center;gap:12px;max-width:min(560px,calc(100vw - 24px));padding:10px 10px 10px 16px;background:#13203B;color:#fff;border-radius:999px;box-shadow:0 10px 30px rgba(19,32,59,.35);font:500 14px/1.3 system-ui,sans-serif}.gw-sbar span{flex:1;min-width:0}.gw-sbar a{flex:none;background:#2448D8;color:#fff;font-weight:800;text-decoration:none;padding:9px 16px;border-radius:999px;white-space:nowrap}.gw-sbar button{flex:none;all:unset;cursor:pointer;color:#c9d2e6;font-size:20px;line-height:1;padding:4px 8px}@media(max-width:480px){.gw-sbar{border-radius:16px;font-size:13px;gap:8px;padding:10px 8px 10px 12px}.gw-sbar a{padding:8px 12px}}";
+      st.textContent=".gw-sbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9000;display:flex;width:max-content;box-sizing:border-box;align-items:center;gap:12px;max-width:min(560px,calc(100vw - 24px));padding:10px 10px 10px 16px;background:#13203B;color:#fff;border-radius:999px;box-shadow:0 10px 30px rgba(19,32,59,.35);font:500 14px/1.3 system-ui,sans-serif}.gw-sbar span{flex:1;min-width:0}.gw-sbar a{flex:none;background:#2448D8;color:#fff;font-weight:800;text-decoration:none;padding:9px 16px;border-radius:999px;white-space:nowrap}.gw-sbar button{flex:none;all:unset;cursor:pointer;color:#c9d2e6;font-size:20px;line-height:1;padding:4px 8px}@media(max-width:480px){.gw-sbar{border-radius:16px;font-size:13px;gap:8px;padding:10px 8px 10px 12px}.gw-sbar a{padding:8px 12px}}";
       document.head.appendChild(st)}
     {let done=false;const go=()=>{if(done)return;done=true;stick()};
       addEventListener("scroll",()=>{const h=document.documentElement;if(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)>.25)go()},{passive:true});setTimeout(go,10000)}

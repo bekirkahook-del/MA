@@ -33,12 +33,12 @@ def render(title, sub=None, rows=(), source=None, top=430, out=None, rh=150):
     d = ImageDraw.Draw(img)
     _bg(d)
     y = top
-    d.text((W / 2, y), title, font=_fit(d, title, 76, 940), fill=(255, 255, 255), anchor='mt')
+    d.text((W / 2, y), title, font=_fit(d, title, 76, 840), fill=(255, 255, 255), anchor='mt')
     y += 92
     if sub:
-        d.text((W / 2, y), sub, font=_fit(d, sub, 44, 940, 'Inter-Bold.otf'), fill=GREY_TXT, anchor='mt')
+        d.text((W / 2, y), sub, font=_fit(d, sub, 44, 840, 'Inter-Bold.otf'), fill=GREY_TXT, anchor='mt')
         y += 66
-    gap, x0, x1 = max(12, rh // 7), 70, W - 70
+    gap, x0, x1 = max(12, rh // 7), 120, W - 120  # 120 px margin: survives a punch-in zoom without cropping
     big = rh >= 140
     for r in rows:
         rank, name, detail, style = (list(r) + [None, None, None])[:4]
@@ -48,14 +48,14 @@ def render(title, sub=None, rows=(), source=None, top=430, out=None, rh=150):
         ink = DARK if style == 'gold' and not hidden else (255, 255, 255)
         d.rounded_rectangle((x0, y, x1, y + rh), 26, fill=fill)
         d.text((x0 + 40, y + rh / 2), rank, font=font(64 if big else 54), fill=ink, anchor='lm')
-        nx = x0 + 230
+        nx = x0 + (230 if big else 190)
         if hidden:
             d.text((nx, y + rh / 2), '?', font=font(72), fill=GREY_TXT, anchor='lm')
         else:
-            f = _fit(d, name, 66 if big else 54, x1 - nx - 30)
+            f = _fit(d, name, 66 if big else 46, x1 - nx - 30)
             if detail:
-                d.text((nx, y + (30 if big else 18)), name, font=f, fill=ink, anchor='lt')
-                d.text((nx, y + rh - (28 if big else 14)), detail, font=font(34 if big else 28, 'Inter-Bold.otf'),
+                d.text((nx, y + (30 if big else 10)), name, font=f, fill=ink, anchor='lt')
+                d.text((nx, y + rh - (28 if big else 8)), detail, font=font(34 if big else 26, 'Inter-Bold.otf'),
                        fill=ink if style == 'gold' else (255, 222, 222) if style == 'hot' else GREY_TXT, anchor='lb')
             else:
                 d.text((nx, y + rh / 2), name, font=f, fill=ink, anchor='lm')

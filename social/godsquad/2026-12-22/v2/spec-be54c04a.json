@@ -1,0 +1,194 @@
+{
+ "title": "Jake said the school next to Wall Street is #1",
+ "out": "out/v2-nyu-wrong.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.3,
+   "keep": 0.18
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "script": "Jake says the school next to Wall Street is number one for business. He already bought the hoodie. U.S. News 2027, undergrad business. Number three: Berkeley. Number two: MIT. Number one: Wharton. NYU Stern? Tied for fourth. Same rank as Michigan. Ann Arbor tied Wall Street. Keep the hoodie, Jake. Where does your school land? Practice the interview at mnaprep dot com slash play.",
+ "credits": {
+  "voice_est": 170,
+  "new_stills_est": 0
+ },
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/professor-bold-dorm.jpg",
+   "at": 0,
+   "move": "push",
+   "zoom": [
+    1.8,
+    1.0,
+    0.35,
+    1.3
+   ],
+   "act": "proud"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/professor-bold-dorm.jpg",
+   "at": "w:number-0.05",
+   "move": "punch",
+   "punch": "w:one"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
+   "at": "w:He-0.05",
+   "move": "punch",
+   "punch": "w:hoodie."
+  },
+  {
+   "type": "still",
+   "img": "boards/b0.jpg",
+   "at": "w:U.S.-0.05",
+   "move": "punch",
+   "punch": "w:undergrad"
+  },
+  {
+   "type": "still",
+   "img": "boards/b3.jpg",
+   "at": "w:three:-0.05",
+   "move": "punch",
+   "punch": "w:Berkeley."
+  },
+  {
+   "type": "still",
+   "img": "boards/b2.jpg",
+   "at": "w:two:-0.05",
+   "move": "punch",
+   "punch": "w:MIT."
+  },
+  {
+   "type": "still",
+   "img": "boards/b1.jpg",
+   "at": "w:one:#2-0.05",
+   "move": "punch",
+   "punch": "w:Wharton."
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "at": "w:NYU-0.05",
+   "move": "punch",
+   "punch": "w:fourth.",
+   "zoom": [
+    1.2,
+    1.2,
+    1.0,
+    0.1
+   ]
+  },
+  {
+   "type": "still",
+   "img": "boards/b4.jpg",
+   "at": "w:Same-0.05",
+   "move": "punch",
+   "punch": "w:Michigan."
+  },
+  {
+   "type": "still",
+   "img": "boards/baa.jpg",
+   "at": "w:Ann-0.05",
+   "move": "punch",
+   "punch": "w:Street.#2"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/facepalm-dorm-night.jpg",
+   "at": "w:Keep-0.05",
+   "move": "punch",
+   "punch": "w:Jake."
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
+   "at": "w:Where-0.05",
+   "move": "push"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:number-0.05",
+   "lines": [
+    "Jake says the school next to",
+    "Wall Street is #1",
+    "for business."
+   ],
+   "y": 360,
+   "lint_ok": true,
+   "hide_captions": true
+  },
+  {
+   "kind": "cta",
+   "from": "w:Where-0.05",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com/play",
+    "Level 1 · 5 min · free to start"
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:He-0.05",
+   "to": "end",
+   "lines": [
+    [
+     "Jake is fictional · AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:hoodie..end+0.05",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:fourth..end+0.05",
+   "gain": 0.8
+  },
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:Street.#2.end+0.05",
+   "gain": 0.6
+  }
+ ],
+ "captions": {
+  "phrases": [
+   [
+    "mnaprep dot com slash play",
+    "mnaprep.com/play"
+   ],
+   [
+    "U.S. News",
+    "U.S. News"
+   ]
+  ],
+  "highlight": [
+   "Wharton.",
+   "fourth.",
+   "Michigan."
+  ]
+ }
+}

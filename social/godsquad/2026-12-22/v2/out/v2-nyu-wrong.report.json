@@ -2,15 +2,15 @@
  "out": "/home/user/MA/social/godsquad/2026-12-22/v2/out/v2-nyu-wrong.mp4",
  "duration": 25.51,
  "shots": 12,
- "rendered": 6,
- "cached": 6,
- "segments_drawn": 6,
+ "rendered": 7,
+ "cached": 5,
+ "segments_drawn": 7,
  "timings_s": {
   "voice": 0.2,
-  "shots": 4.5,
-  "composite": 12.2,
-  "audio+mux": 1.5,
-  "total": 27.2
+  "shots": 20.3,
+  "composite": 29.4,
+  "audio+mux": 1.4,
+  "total": 60.7
  },
  "qa": {
   "resolution 1080x1920": {
@@ -140,5 +140,5 @@
   "at mnaprep.com/play"
  ],
  "sheet": "/home/user/MA/social/godsquad/2026-12-22/v2/out/v2-nyu-wrong.sheet.jpg",
- "build": "be54c04a"
+ "build": "53c0bce1"
 }

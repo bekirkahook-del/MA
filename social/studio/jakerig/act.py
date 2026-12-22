@@ -1,0 +1,317 @@
+"""act: the acting. Turns "this still, this mood, these words, a card pops there" into a performance.
+
+What makes a character read as alive is not that he moves but the ORDER in which he moves, so that is what is modelled:
+  a thought      eyes jump first (2 frames), a blink covers big jumps, brows next, the head follows ~80 ms later,
+                 the body after that, the hair last. While the head catches up the eyes roll back to stay on target.
+  a reaction     lands ON the word: a small wind-up the other way, a snap into the drawn pose, a hair past it, settle.
+  staying alive  breathing (he gasps or sighs with the reaction), fixation jitter of the eyes, a head that is never quite still.
+  nothing extra  between thoughts he holds. Holding is what keeps it calm and readable at phone size.
+Everything is a chain of springs solved at 240 Hz and read out at any moment, so there are no steps, no loops and no
+two takes alike (seeded by the shot, so a rebuild gives the same take).
+"""
+import math, re, zlib
+import numpy as np
+
+HZ = 240
+PRE = 1.6                      # seconds simulated before the shot starts, so he is already mid-life on frame 1
+VOR = .0217                    # eye travel that cancels one degree of head turn (eyeball radius = .62 eye widths)
+CH = ['yaw', 'pitch', 'roll', 'browr', 'browl', 'browin', 'smile', 'jaw', 'lx', 'ly', 'push', 'shrug', 'squint', 'hand', 'pupil']
+#        how fast (rad/s), how springy (1 = no overshoot), how late (s) each part follows the thought
+BODY = dict(yaw=(11, .82, .075), pitch=(11, .78, .075), roll=(8.5, .85, .10), browr=(21, .70, .02), browl=(21, .70, .035),
+            browin=(17, .8, .02), smile=(12, .85, .05), jaw=(17, .75, .02), lx=(6.5, .85, .13), ly=(8, .75, .11), push=(6, .9, .12),
+            shrug=(9.5, .72, .06), squint=(18, .85, .01), hand=(9, .6, .09), pupil=(5.5, .9, .10))
+
+# before = the pose he comes from (undone at the hit), over = how far past the drawn pose the hit throws him,
+# hold = where he stays, drift = slow change over the whole shot
+MOODS = {
+    'shock': dict(before=dict(pitch=2.6, browr=-.55, browl=-.55, lid=.16, jaw=-.7, ly=.022, push=-.010, hand=-.3),
+                  over=dict(pitch=-3.4, browr=.55, browl=.55, lid=-.20, jaw=.5, ly=-.020, push=.018, shrug=.45, hand=.8),
+                  hold=dict(lid=-.05, browr=.12, browl=.12, shrug=.12, pupil=-.22), drift=dict(push=.012, pitch=-.6),
+                  breath=(1.9, 1.15), shiver=.16, gaze='dart', blink=(2.6, 'fast')),
+    'panic': dict(before=dict(pitch=1.4, browr=-.35, browl=-.3, lid=.12, yaw=1.6, ly=.012),
+                  over=dict(pitch=-1.8, browr=.4, browl=.4, lid=-.14, shrug=.55, ly=-.012, yaw=-1.0),
+                  hold=dict(lid=-.04, shrug=.22, browin=.15, pupil=-.15), drift=dict(push=.014, shrug=.12),
+                  breath=(1.45, 1.25), shiver=.12, gaze='dart', blink=(1.7, 'double')),
+    'tired': dict(before=dict(pitch=-2.0, browr=.18, browl=.18, lid=-.10, ly=-.014), over=dict(pitch=1.4, lid=.12, ly=.010, shrug=-.35),
+                  hold=dict(lid=.10, browin=.10), drift=dict(pitch=2.4, ly=.016, lid=.10, roll=1.2),
+                  breath=(4.2, 1.35), shiver=0, gaze='heavy', blink=(2.3, 'slow')),
+    'sad': dict(before=dict(pitch=-1.8, browin=-.2, ly=-.012, lid=-.06), over=dict(pitch=1.2, browin=.35, shrug=-.3, ly=.008),
+                hold=dict(browin=.22, lid=.05), drift=dict(pitch=2.0, ly=.014, roll=-1.0),
+                breath=(3.9, 1.2), shiver=0, gaze='avoid', blink=(2.6, 'slow')),
+    'smug': dict(before=dict(pitch=1.6, roll=-1.2, browl=-.35, browr=-.2, smile=-.5, lid=-.06), over=dict(pitch=-1.8, roll=1.4, browl=.9, browr=-.1, smile=.45, lid=.08),
+                 hold=dict(browl=.35, smile=.25, lid=.07, squint=.25, pupil=.14), drift=dict(roll=1.6, pitch=-.8, smile=.25),
+                 breath=(3.6, .9), shiver=0, gaze='lock', blink=(3.2, 'slow')),
+    'deadpan': dict(before=dict(pitch=-.8, browr=.1, browl=.1), over=dict(pitch=.7, lid=.05), hold=dict(lid=.03), drift=dict(push=.010, pitch=.5),
+                    breath=(3.8, .8), shiver=0, gaze='lock', blink=(1.9, 'slow')),
+    'happy': dict(before=dict(pitch=2.8, smile=-.5, browr=-.3, browl=-.3, ly=.034, roll=-2.0, hand=-1.), over=dict(pitch=-3.0, smile=.35, browr=.5, browl=.5, ly=-.042, roll=2.2, shrug=.5, hand=1.2),
+                  hold=dict(smile=.15, pupil=.16), drift=dict(roll=.8), bounce=(1.9, .026), breath=(2.4, 1.1), shiver=0, gaze='lively', blink=(2.4, 'fast')),
+    'cringe': dict(before=dict(pitch=-1.0, yaw=1.5, browin=-.2, ly=-.006), over=dict(pitch=1.4, yaw=-2.2, browin=.45, shrug=.9, squint=.6, lid=.12, ly=.006),
+                   hold=dict(shrug=.4, squint=.35, browin=.2), drift=dict(yaw=-1.2, shrug=.15), breath=(2.3, 1.0), shiver=.10, gaze='avoid', blink=(2.1, 'hard')),
+    'awkward': dict(before=dict(pitch=-.8, smile=-.35, browr=-.2, browl=-.2), over=dict(pitch=.8, smile=.35, browr=.35, browl=.35, shrug=.6, roll=1.2),
+                    hold=dict(shrug=.15), drift=dict(roll=1.0, smile=-.2), breath=(2.7, 1.0), shiver=.05, gaze='avoid', blink=(1.8, 'double')),
+    'focus': dict(before=dict(pitch=-1.2, browin=-.15), over=dict(pitch=1.0, browin=.3, squint=.3), hold=dict(browin=.12, squint=.12), drift=dict(push=.018, pitch=.8),
+                  breath=(3.4, .85), shiver=0, gaze='read', blink=(2.7, 'fast')),
+    'sleep': dict(before={}, over={}, hold={}, drift=dict(pitch=.6), breath=(4.6, 1.9), shiver=0, gaze='none', blink=(99, 'slow')),
+}
+KEYS = [('sleep', 'asleep|sleep|dozing|passed out'), ('shock', 'shock|jaw|gasp|stunned|scream|horror|realiz|slam'),
+        ('panic', 'panic|overwhelm|stress|sweat|nervous|search|terrif|freak|scared|worried|anx'), ('cringe', 'cringe|wince|flinch|facepalm|ouch|regret|embarrass'),
+        ('happy', 'cheer|happy|joy|celebrat|relief|relieved|excited|laugh|proud|win|hopeful|friendly|grin|warm|confident'), ('smug', 'smug|sly|scheming|cocky|smirk|bold'),
+        ('awkward', 'awkward|sheepish|fake|shrug|unsure|polite|guilty|confus'), ('tired', 'tired|exhaust|slump|drain|heavy|melt|dead|burn|blank'),
+        ('sad', 'sad|defeat|ghost|lonely|down|disappoint|empty|hurt|gloom'), ('focus', 'focus|typing|working|reading|think|calm|practice'), ('deadpan', 'deadpan|flat|bored|stare|neutral')]
+
+
+def mood_of(text):
+    """Free text ("dead tired, blank") -> one of MOODS. First hit in reading order of the text wins."""
+    if text in MOODS:
+        return text
+    best = None
+    for name, pat in KEYS:
+        m = re.search(pat, (text or '').lower())
+        if m and (best is None or m.start() < best[0]):
+            best = (m.start(), name)
+    return best[1] if best else 'deadpan'
+
+
+def energy(face_px):
+    """Small in the picture = act bigger, close-up = act smaller. face_px = brow to chin on the 1080 px frame."""
+    return float(np.clip((430 / max(face_px, 1)) ** .5, .72, 1.5))
+
+
+def smooth(t):
+    t = np.clip(t, 0, 1)
+    return t * t * t * (t * (6 * t - 15) + 10)
+
+
+class Take:
+    def __init__(self, dur, mood='deadpan', look='camera', seed='', hit=None, beats=(), size=1.0, eyes=True, hands=(), cont=False):
+        """dur s; hit = s when the reaction lands;
+        beats = [{'t': s, 'gaze': (gx, gy), 'kind': 'look'|'accent'}]; size = energy (1 = normal);
+        hands = what the rig's hands can do ({'wave', 'wag', 'tap'}); cont = the shot before showed the same still: he is
+        already in the pose, so no second wind-up, just a smaller push on the word."""
+        self.dur, self.m = dur, MOODS[mood_of(mood)]
+        self.mood, self.look = mood_of(mood), look
+        self.rng = np.random.default_rng(zlib.crc32(str(seed).encode()))
+        self.n = int(round((dur + PRE) * HZ)) + HZ // 4
+        self.t = np.arange(self.n) / HZ - PRE
+        self.hit = min(max(.10, .16 if hit is None else hit), max(.12, dur - .25))
+        self.E, self.hands, self.cont = size, set(hands), cont
+        self.beats = sorted(beats, key=lambda b: b['t'])
+        self.solve(eyes)
+
+    # ---- targets
+    def step(self, a, at, rise=.10):
+        return a * smooth((self.t - at) / rise + .5)
+
+    def solve(self, eyes):
+        t, m, E, rng, H = self.t, self.m, self.E, self.rng, self.hit
+        T = {c: np.zeros(self.n) for c in CH}
+        lid = np.zeros(self.n)
+
+        def add(ch, v):
+            nonlocal lid
+            if ch == 'lid': lid = lid + v
+            else: T[ch] = T[ch] + v
+        # the reaction: before -> (wind-up) -> over -> hold
+        for ch, v in ({} if self.cont else m['before']).items():
+            add(ch, E * v * (1 - smooth((t - H) / .09 + .5)))
+            add(ch, E * .35 * v * np.exp(-((t - (H - .11)) / .055) ** 2))              # the wind-up goes further away first
+        for ch, v in m['over'].items():
+            e = smooth((t - H) / .09 + .5) * np.exp(-np.maximum(t - H - .05, 0) / .24)
+            add(ch, E * v * e * (.55 if self.cont else 1))
+        for ch, v in m['hold'].items():
+            add(ch, E * v * (1 if self.cont else smooth((t - H) / .30 + .3)))
+        u = np.clip(t / max(self.dur, 1.2), 0, 1)
+        for ch, v in m['drift'].items():
+            add(ch, E * v * u * u * (3 - 2 * u) * min(1., self.dur / 2.2))
+        if m.get('bounce'):
+            f, a = m['bounce']
+            ph = np.maximum(t - H, 0) * f
+            env = np.exp(-np.maximum(t - H, 0) / 1.6) * (t > H)
+            add('ly', -E * a * np.abs(np.sin(math.pi * ph)) * env); add('roll', E * 1.1 * np.sin(math.pi * ph) * env)
+            add('hand', E * .8 * np.abs(np.sin(math.pi * ph)) * env)
+        # thoughts: where the eyes go, when
+        G = self.gaze_plan() if eyes else [(-PRE, (0., 0.))]
+        gx, gy = np.zeros(self.n), np.zeros(self.n)
+        self.jumps = []
+        prev = np.zeros(2)
+        for k, (at, g) in enumerate(G):
+            g = np.asarray(g, float)
+            d = float(np.hypot(*(g - prev)))
+            if k == 0:
+                gx += g[0]; gy += g[1]
+            elif d > 0:
+                rise = .030 + .055 * min(1, d / .5)                                       # bigger jumps take longer: 1-3 frames
+                s = smooth((t - at) / rise)
+                arc = .10 * d * np.sin(math.pi * np.clip((t - at) / rise, 0, 1))           # eyes travel on an arc, never a ruler line
+                gx += s * (g[0] - prev[0]); gy += s * (g[1] - prev[1]) + arc * (1 if abs(g[0] - prev[0]) > abs(g[1] - prev[1]) else 0)
+                if d > .10:
+                    self.jumps.append((at, d))
+            prev = g
+            # the head takes over part of every real look
+            if d > .06 and k:
+                add('yaw', self.step((g[0] - (G[k - 1][1][0])) * 9.0, at + .03, .16))
+                add('pitch', self.step((g[1] - (G[k - 1][1][1])) * 7.0, at + .03, .16))
+                add('roll', self.step((g[0] - (G[k - 1][1][0])) * 2.2, at + .05, .20))
+        for b in self.beats:                                                              # a stressed word: brow flash + tiny nod
+            if b.get('kind', 'accent') == 'accent' and abs(b['t'] - H) > .28:
+                a = b.get('amp', 1.) * E
+                p = np.exp(-((t - b['t'] - .02) / .085) ** 2)
+                add('pitch', 1.1 * a * p); add('browr', .28 * a * np.exp(-((t - b['t'] + .02) / .11) ** 2)); add('browl', .30 * a * np.exp(-((t - b['t'] + .01) / .11) ** 2))
+        # never quite still
+        for ch, a, f in (('yaw', .34, .42), ('pitch', .26, .37), ('roll', .22, .31), ('lx', .0030, .23), ('browr', .035, .5), ('browl', .035, .53), ('smile', .03, .3)):
+            add(ch, a * self.noise(f))
+        if m['shiver']:
+            env = smooth((t - H) / .15) * (.55 + .45 * np.exp(-np.maximum(t - H, 0) / .8))
+            add('yaw', E * m['shiver'] * 2.2 * self.noise(6.5) * env); add('ly', E * m['shiver'] * .006 * self.noise(7.5) * env)
+        # springs, each part late by its own delay
+        w = np.array([BODY[c][0] for c in CH]); z = np.array([BODY[c][1] for c in CH])
+        X = np.stack([np.interp(t - BODY[c][2], t, T[c]) for c in CH], 1)
+        x, v, dt = X[0].copy(), np.zeros(len(CH)), 1 / HZ
+        out = np.empty_like(X)
+        for i in range(self.n):
+            v += dt * (w * w * (X[i] - x) - 2 * z * w * v)
+            x += dt * v
+            out[i] = x
+        S = {c: out[:, i] for i, c in enumerate(CH)}
+        # breathing: in 40%, out 60%. A fright starts with a gasp (breath in on the hit), a letdown with a sigh (breath out)
+        per, amp = m['breath']
+        first = {'shock': .0, 'panic': .0, 'cringe': .0, 'happy': .05, 'tired': .38, 'sad': .38}.get(self.mood, rng.random())
+        ph = ((t - H) / per + first) % 1.0
+        br = np.where(ph < .4, .5 - .5 * np.cos(math.pi * ph / .4), .5 + .5 * np.cos(math.pi * (ph - .4) / .6))
+        S['breath'] = amp * br
+        S['pitch'] = S['pitch'] - .35 * amp * (br - .5)
+        # hair: a loose spring hanging on the head
+        hxt = .0105 * S['yaw'] + S['lx'] + .010 * S['roll']; hyt = -.0085 * S['pitch'] + S['ly'] - .02 * S['breath']
+        S['hx'], S['hy'] = self.trail(hxt, 15., .26), self.trail(hyt, 17., .28)
+        # lids: blinks + follow the gaze (looking down closes them) + brows pull them open
+        k = VOR
+        ex, ey = gx - k * S['yaw'], gy - k * S['pitch']
+        for ax, a in ((0, .012), (1, .009)):                                              # fixation jitter: tiny jumps, not a wobble
+            j = np.zeros(self.n); at = -PRE
+            while at < self.dur + .2:
+                j[t >= at] = a * rng.normal() * .8; at += rng.uniform(.28, .75)
+            j = np.convolve(j, np.ones(7) / 7, 'same')
+            if ax == 0: ex = ex + j
+            else: ey = ey + j
+        L = self.trail_follow(lid + .30 * np.maximum(gy, 0) + .16 * np.minimum(gy, 0), 24., .80)
+        L = L - .05 * np.clip((S['browr'] + S['browl']) / 2, -1, 1)
+        br_, bl_ = self.blinks(eyes)
+        S['lidr'] = L + (1 - np.clip(L, -.3, .95)) * br_; S['lidl'] = L + (1 - np.clip(L, -.3, .95)) * bl_
+        S['browr'] = S['browr'] - .10 * br_; S['browl'] = S['browl'] - .10 * bl_
+        S['pitch'] = S['pitch'] + .22 * np.convolve(br_, np.ones(24) / 24, 'same')           # the head dips a hair with a blink
+        S['gx'], S['gy'] = ex, ey + .10 * br_                                                  # eyes roll down under the closing lid
+        # hands: a wave or a wagging finger after the hit; typing comes in bursts, one finger group at a time
+        z = np.zeros(self.n)
+        f = 2.1 if 'wave' in self.hands else 2.6
+        env = smooth((t - H) / .15 + .5) * (1 if 'wave' in self.hands else np.exp(-np.maximum(t - H - .5, 0) / .45))
+        S['wave'] = np.sin(2 * math.pi * f * (t - H)) * env if self.hands & {'wave', 'wag'} else z
+        for k in (0, 1):
+            y = z.copy(); at = -PRE + .13 * k
+            while 'tap' in self.hands and at < self.dur + .1:
+                y = np.maximum(y, np.exp(-((t - at) / .036) ** 2) * rng.uniform(.5, 1))
+                at += rng.uniform(.15, .26) if rng.random() < .86 else rng.uniform(.40, .80)
+            S[f'tap{k}'] = y
+        self.S = S
+
+    def noise(self, f):
+        """Smooth random wander, about -1..1, around f Hz."""
+        n = max(4, int(math.ceil((self.dur + PRE + 1) * f * 2)) + 4)
+        k = self.rng.normal(0, .6, n)
+        x = (self.t + PRE) * f * 2 + 1.5
+        i = np.floor(x).astype(int); u = x - i
+        p = [k[np.clip(i + d, 0, n - 1)] for d in (-1, 0, 1, 2)]
+        return ((-u ** 3 + 3 * u ** 2 - 3 * u + 1) * p[0] + (3 * u ** 3 - 6 * u ** 2 + 4) * p[1] + (-3 * u ** 3 + 3 * u ** 2 + 3 * u + 1) * p[2] + u ** 3 * p[3]) / 6 * 1.5
+
+    def trail_follow(self, target, w, z):
+        x, v, o = target[0], 0., np.empty(self.n)
+        for i in range(self.n):
+            v += (w * w * (target[i] - x) - 2 * z * w * v) / HZ; x += v / HZ; o[i] = x
+        return o
+
+    def trail(self, target, w, z):
+        """How far something loose lags behind what it hangs on."""
+        return self.trail_follow(target, w, z) - target
+
+    def gaze_plan(self):
+        """[(time, (gx, gy))]: the first entry is where he looks before the shot starts. (0, 0) = as drawn."""
+        rng, H, D, style = self.rng, self.hit, self.dur, self.m['gaze']
+        looks = [b for b in self.beats if b.get('kind') == 'look']
+        P = [(-PRE, (0., 0.))]
+        busy = lambda a: any(abs(a - b['t']) < .35 for b in looks)
+        if style in ('dart', 'lively'):
+            s = 1 if rng.random() < .5 else -1
+            P = [(-PRE, (.10 * s, .05)), (H - .06, (0., 0.))]
+            at = H + rng.uniform(.38, .6)
+            while at < D - .15:
+                if not busy(at):
+                    P.append((at, (float(s * rng.uniform(.09, .20)), float(rng.normal(0, .04))))); s = -s
+                    if rng.random() < .45:
+                        P.append((at + rng.uniform(.22, .4), (0., 0.)))
+                at += rng.uniform(.45, .95)
+        elif style == 'read':
+            at, x = -PRE, -.10
+            P = [(-PRE, (x, 0.))]
+            while at < D:
+                at += rng.uniform(.20, .30); x += rng.uniform(.045, .07)
+                if x > .10: x, at = -.10, at + .05
+                if not busy(at): P.append((at, (x, float(rng.normal(0, .008)))))
+        elif style == 'avoid':
+            s = 1 if rng.random() < .5 else -1
+            P = [(-PRE, (0., 0.)), (H + .06, (.16 * s, .10))]
+            if D > 1.1: P.append((H + rng.uniform(.6, .85), (0., 0.)))
+            if D > 2.2: P.append((H + rng.uniform(1.4, 1.8), (-.12 * s, .08)))
+        elif style == 'heavy':
+            P = [(-PRE, (0., -.04)), (H + .05, (0., .05))]
+            if D > 1.6: P.append((H + rng.uniform(.9, 1.3), (float(rng.normal(0, .10)), .10)))
+        for b in looks:
+            P = [p for p in P if not b['t'] - .15 < p[0] < b['t'] + b.get('hold', .7)]
+            P.append((b['t'], tuple(b['gaze'])))
+            if b['t'] + b.get('hold', .7) < D - .1:
+                P.append((b['t'] + b.get('hold', .7), tuple(b.get('back', (0., 0.)))))
+        P.sort(key=lambda p: p[0])
+        return P
+
+    def blinks(self, eyes):
+        """Two tracks 0..1 (right, left). Blinks sit where people blink: with a big jump of the eyes, after the point has landed,
+        never on the word itself."""
+        z = np.zeros(self.n)
+        if not eyes:
+            return z, z
+        every, kind = self.m['blink']
+        rng, D, H = self.rng, self.dur, self.hit
+        shape = dict(fast=(.070, .020, .150), slow=(.120, .070, .270), hard=(.075, .130, .200), double=(.065, .012, .130))[kind]
+        at = []
+        for a, d in self.jumps:
+            if d > .24 and a > .05: at.append(a - .035)
+        x = H + rng.uniform(.42, .70)
+        while x < D - .12:
+            at.append(x); x += every * rng.uniform(.75, 1.3)
+        x = -rng.uniform(.35, 1.2)
+        at.append(x)
+        keep = []
+        for a in sorted(at):
+            if keep and a - keep[-1] < 1.0: continue                    # one blink, not a flutter
+            if any(b.get('kind', 'accent') == 'accent' and -.10 < b['t'] - a < .16 for b in self.beats): a += .20
+            if -.24 < a < .02: continue                          # never start a shot with his eyes shut
+            if H - .22 < a < H + .22: continue                  # nor hide the reaction
+            keep.append(a)
+        self.blink_times = [a for a in keep if a > 0]
+        if kind == 'double' and keep and D > 1.0:
+            k = [a for a in keep if a > 0][:1]
+            keep += [a + .27 for a in k if a + .5 < D]
+        c, h, o = shape
+        tr = []
+        for lag in (0., .006):
+            y = z.copy()
+            for a in keep:
+                u = self.t - a - lag
+                b = np.where(u < c, smooth(u / c), np.where(u < c + h, 1., 1 - smooth(np.clip((u - c - h) / o, 0, 1) ** .72)))
+                y = np.maximum(y, np.where((u > 0) & (u < c + h + o), b, 0))
+            tr.append(y)
+        return tr[0], tr[1]
+
+    def at(self, t):
+        """Pose at second t of the shot."""
+        x = (t + PRE) * HZ
+        i = min(max(int(x), 0), self.n - 2); u = min(1., max(0., x - i))
+        return {k: float(v[i] * (1 - u) + v[i + 1] * u) for k, v in self.S.items()}

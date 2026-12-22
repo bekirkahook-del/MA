@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Tests of living Jake: python3 social/studio/jakerig/test_rig.py   (~20 s, no torch, no network)"""
+import argparse, json, os, sys, unittest
+import numpy as np
+import cv2
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.dirname(HERE), os.path.join(os.path.dirname(HERE), 'vstudio')]
+import still2motion as s2m
+import act as A, rig as R, live, check
+
+cv2.setNumThreads(2)
+STILL = os.path.join(s2m.LIB, 'jaw-drop-phone-dorm.jpg')
+CAM = [((1, 0, 0), (1, 0, 0))]
+_rig = None
+
+
+def rig():
+    global _rig
+    _rig = _rig or R.Rig(STILL)
+    return _rig
+
+
+def pose(**k):
+    return rig().frame(CAM, [dict(R.REST, **k)]).astype(np.float32)
+
+
+def face_box():
+    r = rig(); c, q = r.mid * r.s0, int(r.fs * r.s0 * .6)
+    return slice(int(c[1] - q), int(c[1] + q)), slice(int(c[0] - q), int(c[0] + q))
+
+
+class Acting(unittest.TestCase):
+    def test_eyes_lead_head_follows_body_last(self):
+        t = A.Take(2.4, 'deadpan', seed='x', hit=.3, beats=[dict(t=1.2, kind='look', gaze=[.3, 0], hold=1.)])
+        when = {}
+        for c in ('gx', 'yaw'):
+            v = np.array([t.at(x)[c] for x in np.arange(1.1, 1.75, 1 / 240)])
+            when[c] = np.argmax(np.abs(v - v[0]) > .5 * np.abs(v - v[0]).max()) / 240
+        self.assertLess(when['gx'] + .04, when['yaw'])
+        for a, b in (('yaw', 'lx'), ('browr', 'pitch'), ('pitch', 'push')):
+            self.assertLess(A.BODY[a][2], A.BODY[b][2])
+
+    def test_eyes_stay_on_target_while_the_head_turns(self):
+        t = A.Take(2.4, 'deadpan', seed='x', hit=.3, beats=[dict(t=1.2, kind='look', gaze=[.3, 0], hold=1.)])
+        early, late = t.at(1.32), t.at(1.75)
+        aim = lambda s: s['gx'] + A.VOR * s['yaw']
+        self.assertLess(late['gx'], early['gx'] - .02)                     # eyes roll back ...
+        self.assertAlmostEqual(aim(early), aim(late), delta=.05)           # ... so the line of sight does not move
+
+    def test_reaction_lands_on_the_word(self):
+        for hit in (.2, .5, .8):
+            t = A.Take(2.4, 'shock', seed='x', hit=hit)
+            x = np.arange(0, 1.4, 1 / 120); v = np.array([t.at(i)['browl'] for i in x])
+            top = x[np.argmax(np.gradient(v))]
+            self.assertAlmostEqual(top, hit + .04, delta=.07)
+            self.assertLess(t.at(hit - .12)['browl'], t.at(hit + .15)['browl'] - .5)
+
+    def test_same_shot_same_take_other_shot_other_take(self):
+        a, b, c = [A.Take(2., 'panic', seed=s, hit=.3) for s in ('1', '1', '2')]
+        self.assertEqual(a.at(1.1), b.at(1.1)); self.assertNotEqual(a.at(1.1), c.at(1.1))
+
+    def test_eyes_open_on_the_first_frame_and_on_the_hit(self):
+        for m in A.MOODS:
+            if m == 'sleep': continue
+            for s in range(12):
+                for d in (.8, 1.5, 3.):
+                    t = A.Take(d, m, seed=s, hit=.3)
+                    for x in (0., .3):
+                        self.assertLess(max(t.at(x)['lidr'], t.at(x)['lidl']), .6, (m, s, d, x))
+
+    def test_second_shot_of_the_same_still_does_not_wind_up_again(self):
+        a, b = A.Take(2., 'shock', seed='1', hit=.3), A.Take(2., 'shock', seed='1', hit=.3, cont=True)
+        self.assertLess(a.at(.1)['browl'], -.3); self.assertGreater(b.at(.1)['browl'], -.15)
+
+    def test_mood_words(self):
+        for text, m in (('dead tired, blank', 'tired'), ('smug, scheming', 'smug'), ('shocked by the number', 'shock'), ('', 'deadpan'), ('sad, ghosted', 'sad')):
+            self.assertEqual(A.mood_of(text), m)
+
+
+class Drawing(unittest.TestCase):
+    def test_rest_pose_is_the_still_itself(self):
+        im = np.asarray(s2m.cover(__import__('PIL.Image').Image.open(STILL).convert('RGB'), R.W, R.H)).astype(np.float32)
+        y, x = face_box()
+        self.assertLess(np.abs(cv2.GaussianBlur(pose(), (0, 0), 1) - cv2.GaussianBlur(im, (0, 0), 1))[y, x].mean(), 2.0)
+
+    def test_sharp_in_every_pose(self):
+        y, x = face_box()
+        sharp = lambda f: cv2.Laplacian(cv2.cvtColor(f[y, x].astype(np.uint8), cv2.COLOR_RGB2GRAY), cv2.CV_32F).std()
+        base = sharp(pose())
+        for k in (dict(yaw=5), dict(pitch=-4, roll=3), dict(browl=1, browr=-1), dict(smile=1, jaw=.6), dict(lx=.04, breath=1.)):
+            self.assertGreater(sharp(pose(**k)), .86 * base, k)
+
+    def test_the_set_does_not_bend(self):
+        a, b = pose(), pose(yaw=6, pitch=-5, lx=.05, breath=1., shrug=1.)
+        far = cv2.resize((cv2.dilate(rig().alpha, np.ones((221, 221))) == 0).astype(np.uint8), (R.W, R.H), interpolation=cv2.INTER_NEAREST) > 0
+        self.assertGreater(far.mean(), .08); self.assertLess(np.abs(a - b)[far].max(), 1.01)
+
+    def test_a_shut_eye_shows_no_iris(self):
+        r = rig()
+        for e in r.eyes.values():
+            m = e.open_mask(e.up, e.lo) > .5
+            S = e.draw(0, 0, 1., 0)[0]
+            self.assertGreater(S[m].mean(1).min(), 25)                 # no black pupil left anywhere
+            self.assertLess(S[m].std(0).mean(), .6 * e.still[m].astype(float).std(0).mean())
+
+    def test_iris_never_leaves_the_eye(self):
+        for e in rig().eyes.values():
+            for gx, gy in ((3, 0), (-3, 0), (0, 3), (0, -3)):
+                dx, dy = e.reach(gx * e.w / 2, gy * e.w / 2)
+                self.assertTrue(e.x0 - 1 <= e.el[0] + dx <= e.x1 + 1)
+                self.assertTrue(e.mid - e.h / 2 - e.el[3] * .6 <= e.el[1] + dy <= e.mid + e.h / 2 + e.el[3] * .6)
+
+    def test_camera_matches_still2motion(self):
+        a = argparse.Namespace(move='push', punch_at=None, shake=0, fps=30)
+        for i in (0, 20, 59):
+            z, _ = s2m.motion(i, 60, 'push')
+            self.assertAlmostEqual(live.camera(i, 60, a, None)[0][0], z, places=6)
+
+
+class Everything(unittest.TestCase):
+    def test_every_rig_is_whole_and_every_frame_passes(self):
+        faces = json.load(open(os.path.join(s2m.LIB, 'faces.json')))['_faces']
+        names = [k for k in sorted(faces) if R.has_rig(os.path.join(s2m.LIB, k))]
+        self.assertGreaterEqual(len(names), 30)
+        from concurrent.futures import ProcessPoolExecutor
+        todo = [(os.path.join(s2m.LIB, n), A.mood_of(faces[n].get('mood', '')), 1.6) for n in names]
+        with ProcessPoolExecutor(4) as ex:
+            bad = [(n, m, p) for n, m, d, o, p in ex.map(check.one, todo, chunksize=2) if p]
+        self.assertEqual(bad, [])
+
+
+if __name__ == '__main__':
+    unittest.main()

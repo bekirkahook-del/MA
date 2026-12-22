@@ -7,7 +7,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 STUDIO = os.path.dirname(HERE)
 sys.path.insert(0, HERE); sys.path.insert(0, STUDIO)
-import gfx, layout, voice, vqa as qa  # noqa: E402
+import acting, gfx, layout, voice, vqa as qa  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 CPUS = max(1, os.cpu_count() or 2)
@@ -223,9 +223,11 @@ def render_shot(job):
             os.replace(tmp + '.ls.mp4', tmp)
         shutil.rmtree(wd, ignore_errors=True)
     elif typ == 'still':
-        cmd = [sys.executable, os.path.join(STUDIO, 'still2motion.py'), job['img'], tmp, '--dur', f'{dur:.4f}',
-               '--move', job.get('move', 'push')]
-        cmd += ['--fps', str(FPS)]
+        alive = isinstance(job.get('act'), dict)      # Jake with a rig acts (jakerig/live.py); anything else gets camera moves only
+        cmd = [sys.executable, os.path.join(STUDIO, *(('jakerig', 'live.py') if alive else ('still2motion.py',))), job['img'], tmp,
+               '--dur', f'{dur:.4f}', '--move', job.get('move', 'push'), '--fps', str(FPS)]
+        if alive:
+            cmd += ['--act', json.dumps(job['act'])]
         if job.get('frame'):
             cmd += ['--frame', ','.join(str(x) for x in job['frame'])]
         if job.get('open'):
@@ -234,11 +236,11 @@ def render_shot(job):
             cmd += ['--shake', str(job['shake'])]
         if job.get('punch_rel') is not None:
             cmd += ['--punch-at', f"{job['punch_rel']:.3f}"]
-        if job.get('cutout') is not None:     # unset = still2motion decides (flat graphics are never cut out)
+        if job.get('cutout') is not None and not alive:     # unset = still2motion decides (flat graphics are never cut out)
             cmd += ['--cutout' if job['cutout'] else '--no-cutout']
         r = subprocess.run(cmd, capture_output=True, text=True)
         if r.returncode:                      # the old version threw the reason away
-            raise RuntimeError('still2motion failed on ' + job['img'] + ': ' + (r.stderr or r.stdout)[-800:])
+            raise RuntimeError(('live' if alive else 'still2motion') + ' failed on ' + job['img'] + ': ' + (r.stderr or r.stdout)[-800:])
     elif typ == 'clip':
         ss = job.get('start', 0)
         loop = ['-stream_loop', '-1'] if job.get('loop') else []   # default: hold the last frame, never restart
@@ -404,9 +406,14 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
             job['color_rev'] = 2   # v2: drifting gradient (cache key, so old flat fills re-render)
         if s.get('type') == 'still':
             job['still_rev'] = 3   # v3: cached mattes, sub-pixel moves, --frame
+            job.pop('act', None)
+            act = acting.direct(k, s, sec[k], sec[k + 1], cards, caps, words, shots[k - 1] if k else None) if spec.get('act', True) is not False else None
+            if act:
+                job['act'], job['act_rev'] = act, _act_rev()
+                files_act = [acting.rig_file(s['img'])]
             if job.get('zoom'):    # drawn from the full-resolution still, not blown up from the finished 1080 px shot
                 job['open'] = job.pop('zoom')
-        files = [s.get('img'), s.get('src')] + ([os.path.join(s['set'], f) for f in sorted(os.listdir(s['set']))]
+        files = [s.get('img'), s.get('src')] + (files_act if job.get('act') else []) + ([os.path.join(s['set'], f) for f in sorted(os.listdir(s['set']))]
                                                if s.get('type') == 'puppet' else [])
         # composite-only keys and the absolute start time stay out of the key: moving a shot must not re-render it
         skip = {'id', 'vo', 'zoom', 'cam_push', 'enter', 'punch'} | (set() if s['type'] in ('puppet', 'talk') else {'t0', 't1'})
@@ -506,6 +513,12 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
 
 
 COMP_REV = 1     # bump when the compositor draws something differently
+
+
+def _act_rev():
+    """Changes when the acting or drawing code changes, so shots of Jake re-render and nothing else does."""
+    d = os.path.join(STUDIO, 'jakerig')
+    return hashlib.sha1(b''.join(open(os.path.join(d, f), 'rb').read() for f in ('act.py', 'rig.py', 'live.py'))).hexdigest()[:8]
 
 
 def _gfx_rev():

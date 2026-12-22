@@ -73,7 +73,8 @@ def is_graphic(img):
 
 
 def matte_key(path):
-    return hashlib.sha1(open(path, 'rb').read()).hexdigest()[:16]
+    with open(path, 'rb') as f:
+        return hashlib.sha1(f.read()).hexdigest()[:16]
 
 
 _ses = None

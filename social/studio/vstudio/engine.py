@@ -17,6 +17,19 @@ def _norm(w):
     return re.sub(r"[^a-z0-9]", '', w.lower().replace('’', "'"))
 
 
+
+def is_graphic(path):
+    """APOLLO Dec 22: the subject cutout (parallax) on a flat graphic (tier board, chart, map) tore thin text apart
+    ("in o der of impor tance", critic C4). Flat graphics are mostly smooth: share of pixels whose neighbours differ
+    by < 2 grey levels (boards/maps 0.80-0.89, Pixar Jake stills 0.08-0.42). >= 0.65 -> no cutout. Spec `cutout` wins."""
+    try:
+        a = np.asarray(Image.open(path).convert('L').resize((270, 480)), dtype=np.float32)
+        gx, gy = np.abs(np.diff(a, axis=1)), np.abs(np.diff(a, axis=0))
+        return float(((gx[:-1, :] < 2) & (gy[:, :-1] < 2)).mean()) >= 0.65
+    except Exception:
+        return False
+
+
 class Clock:
     """Resolves 'w:Georgetown', 'w:Georgetown#2.end+0.1', 'w:129', 'w:@12' (index), 'end-1.5', 3.2 to seconds."""
 
@@ -228,7 +241,7 @@ def render_shot(job):
             cmd += ['--shake', str(job['shake'])]
         if job.get('punch_rel') is not None:
             cmd += ['--punch-at', f"{job['punch_rel']:.3f}"]
-        if not job.get('cutout', True):
+        if not job.get('cutout', not is_graphic(job['img'])):
             cmd += ['--no-cutout']
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     elif typ == 'clip':

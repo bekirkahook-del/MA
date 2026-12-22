@@ -19,7 +19,10 @@ W, H = 1080, 1920
 
 
 def rigged(img):
-    from rig import has_rig
+    try:
+        from rig import has_rig
+    except ImportError:          # no OpenCV here (CI or a fresh container): treat as not rigged
+        return False
     return bool(img) and os.path.exists(img) and has_rig(img)
 
 
@@ -29,7 +32,10 @@ def rig_file(img):
 
 
 def rig_row(img):
-    from rig import row
+    try:
+        from rig import row
+    except ImportError:          # same: without OpenCV there is no rig record to read
+        return {}
     return row(img)
 
 

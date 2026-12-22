@@ -8,4 +8,5 @@
 - Critic r1: **90 PASS** (open nits: header near the top UI band; tie-breaker logic only on screen; "better hours than banking" unsourced, opinion).
 - Scheduled Dec 22: TikTok 479605391 12:00 PM (isAigc, cover 1000 ms), IG REEL 479607923 12:10 PM (isAiGenerated), FB REEL 479607973 12:10 PM. IG/FB first comment mnaprep.com/play. Verified pending.
 - Credits: voice 414 + first voice take 318 discarded (brief changed to add the criteria intro) = 732. 0 stills.
+- Text polish (Bekir: "text prompts and text boxes ... wrong and glitchy"): hook 72/130 px over hair not eyes, captions hidden under the $160K card, board moved down clear of the top UI band, larger disclaimer chip. Same voice, 0 cr. Posts 479615411 (TT), 479617089 (IG), 479620762 (FB) now point at the new file.
 - Code: vstudio `is_graphic()` turns off the subject cutout for flat graphics (boards/charts/maps) automatically.

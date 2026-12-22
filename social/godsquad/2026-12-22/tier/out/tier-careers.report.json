@@ -2,14 +2,14 @@
  "out": "/home/user/MA/social/godsquad/2026-12-22/tier/out/tier-careers.mp4",
  "duration": 56.53,
  "shots": 19,
- "rendered": 14,
- "cached": 5,
+ "rendered": 12,
+ "cached": 7,
  "timings_s": {
   "voice": 0.4,
-  "shots": 156.5,
-  "composite": 92.7,
-  "audio+mux": 9.0,
-  "total": 270.6
+  "shots": 59.0,
+  "composite": 99.9,
+  "audio+mux": 10.0,
+  "total": 182.8
  },
  "qa": {
   "resolution 1080x1920": {
@@ -58,7 +58,7 @@
   },
   "file < 287 MB (TikTok)": {
    "pass": true,
-   "value": "22.9 MB"
+   "value": "22.4 MB"
   },
   "_all_pass": true
  },

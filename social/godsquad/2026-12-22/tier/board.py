@@ -14,10 +14,10 @@ def grad():
 def board(filled,hot=None):
     im=grad(); d=ImageDraw.Draw(im)
     t='FINANCE CAREERS · 1ST JOB'
-    d.text((W/2,180),t,font=gfx.fit(d,t,gfx.FONT,64,960),fill=(255,255,255),anchor='mm')
+    d.text((W/2,270),t,font=gfx.fit(d,t,gfx.FONT,64,960),fill=(255,255,255),anchor='mm')
     t='tie-breaker: can you land it out of college?'
-    d.text((W/2,245),t,font=gfx.fit(d,t,gfx.FONT_XB,40,960),fill=(255,212,0),anchor='mm')
-    y0,rh,gap=300,168,14
+    d.text((W/2,335),t,font=gfx.fit(d,t,gfx.FONT_XB,40,960),fill=(255,212,0),anchor='mm')
+    y0,rh,gap=390,150,14
     for i,(k,c) in enumerate(TIERS):
         y=y0+i*(rh+gap)
         d.rounded_rectangle((60,y,220,y+rh),22,fill=c)
@@ -27,8 +27,8 @@ def board(filled,hot=None):
         if k in filled:
             its=ITEMS[k]
             for j,it in enumerate(its):
-                yy=y+rh/2 if len(its)==1 else y+rh*(0.3+0.4*j)
-                sz=62 if len(its)==1 else 50
+                yy=y+rh/2 if len(its)==1 else y+rh*(0.29+0.42*j)
+                sz=60 if len(its)==1 else 46
                 d.text((626,yy),it,font=gfx.fit(d,it,gfx.FONT,sz,740),fill=(255,255,255),anchor='mm')
     return im
 def crit(n):

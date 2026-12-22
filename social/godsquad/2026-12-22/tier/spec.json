@@ -30,8 +30,8 @@
    "move": "push",
    "zoom": [
     1.8,
-    1.0,
-    0.35,
+    1.3,
+    0.2,
     1.3
    ]
   },
@@ -175,10 +175,14 @@
    "to": "w:Four-0.05",
    "lines": [
     "7 finance careers, D to S",
-    "#1 pays ~$160K year one"
+    "#1 pays ~$160K"
    ],
-   "y": 360,
-   "lint_ok": true
+   "y": 230,
+   "lint_ok": true,
+   "sizes": [
+    72,
+    130
+   ]
   },
   {
    "kind": "text",
@@ -198,7 +202,8 @@
    ],
    "zone": "lower",
    "opaque": true,
-   "source": "Prospect Rock Partners 2025 IB Comp Report"
+   "source": "Prospect Rock Partners 2025 IB Comp Report",
+   "hide_captions": true
   },
   {
    "kind": "text",
@@ -207,8 +212,8 @@
    "lines": [
     [
      "Jake is fictional · AI-generated · opinion",
-     36,
-     "grey"
+     46,
+     "white"
     ]
    ],
    "zone": "top",

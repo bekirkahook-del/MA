@@ -28,6 +28,11 @@ def rig_file(img):
     return rig_path(img)
 
 
+def rig_row(img):
+    from rig import row
+    return row(img)
+
+
 def _norm(w):
     return re.sub(r'[^a-z0-9$%]', '', w.lower())
 
@@ -61,7 +66,7 @@ def direct(k, shot, t0, t1, cards, caps, words, before=None):
     from act import MOODS, mood_of
     face = layout.info(shot) or {}
     dur = t1 - t0
-    act = dict(mood=mood_of(a.get('mood') or face.get('mood', '')), size=float(a.get('size', 1.0)), seed=str(a.get('seed', k)))
+    act = dict(mood=mood_of(a.get('mood') or rig_row(shot['img']).get('mood') or face.get('mood', '')), size=float(a.get('size', 1.0)), seed=str(a.get('seed', shot.get('at', k))))
     if before and before.get('img') and os.path.abspath(before['img']) == os.path.abspath(shot['img']):
         act['cont'] = True
     st = stress(words, caps, t0, t1)

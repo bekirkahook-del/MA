@@ -28,7 +28,7 @@ class Lite(R.Rig):
 
     def __init__(self, still):
         z = dict(np.load(R.rig_path(still)))
-        m = self.meta = json.loads(str(z['meta']))
+        m = self.meta = R.meta_of(z, still)
         self.w, self.h = m['size']
         self.s0, self.o0 = R.W / self.w, (0., 0.)
         self.fields = z['fields'].astype(np.float32) / 127 * z['fscale'][:, None, None, None]
@@ -106,7 +106,7 @@ def main():
     names = [os.path.basename(s) for s in a.stills] or [k for k in sorted(faces) if R.has_rig(os.path.join(s2m.LIB, k))]
     todo = []
     for n in names:
-        own = mood_of(json.loads(str(np.load(R.rig_path(os.path.join(s2m.LIB, n)))['meta'])).get('mood') or faces[n].get('mood', ''))
+        own = mood_of(R.row(n).get('mood') or faces[n].get('mood', ''))
         for m in ([own] if a.moods == 'own' else [k for k in MOODS if k != 'sleep'] if a.moods == 'all' else a.moods.split(',')):
             todo += [(os.path.join(s2m.LIB, n), m, float(d)) for d in a.durs.split(',')]
     cv2.setNumThreads(1)

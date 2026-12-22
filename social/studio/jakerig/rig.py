@@ -22,7 +22,7 @@ UNIT = dict(yaw=-10, pitch=8, roll=8, brow=1, browin=1, smile=1, jaw=1)      # o
 # everything a pose can hold. Angles in degrees (yaw + = his face turns to the right of the picture, pitch + = down...),
 # lx/ly/hx/hy in face heights, gx/gy eye travel in half eye widths, lids 0 open .. 1 shut (below 0 = wider than drawn)
 REST = dict(yaw=0., pitch=0., roll=0., browr=0., browl=0., browin=0., smile=0., jaw=0., lx=0., ly=0., push=0., breath=0., shrug=0.,
-            hx=0., hy=0., gx=0., gy=0., lidr=0., lidl=0., squint=0., hand=0., wave=0., tap0=0., tap1=0., pupil=0.)
+            hx=0., hy=0., gx=0., gy=0., lidr=0., lidl=0., squint=0., hand=0., wave=0., tap0=0., tap1=0., pupil=0., sq=0.)
 sstep = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 
 
@@ -32,6 +32,23 @@ def rig_path(still):
 
 def has_rig(still):
     return os.path.exists(rig_path(still))
+
+
+_rows = None
+
+
+def row(still):
+    """What rigs.json says about this still. Hands, mood and anchor are read here at video time (no new bake needed)."""
+    global _rows
+    if _rows is None:
+        _rows = json.load(open(os.path.join(s2m.LIB, 'rigs.json')))
+    return _rows.get(os.path.basename(still), {})
+
+
+def meta_of(z, still):
+    m = json.loads(str(z['meta']))
+    m.update({k: v for k, v in row(still).items() if k in ('hands', 'mood', 'anchor')})
+    return m
 
 
 def unpack(b):
@@ -133,7 +150,8 @@ class Eye:
             C = cv2.remap(self.skin, self.xx, y2.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
             v = self.near * w
             S = S * (1 - v) + C * v
-            line = np.exp(-((self.yy - yu + .004 * n) / (.010 * n)) ** 2) * self.arc[None] * .42 * w       # lash line rides on the edge of the lid
+            slope = np.sqrt(1 + np.gradient(cv2.GaussianBlur(yu[None].astype(np.float32), (0, 0), .01 * n)[0]) ** 2)
+            line = np.exp(-((self.yy - yu + .004 * n) / (.010 * n * slope)) ** 2) * self.arc[None] * .42 * w       # lash line rides on the edge of the lid
             S = S * (1 - line[..., None])
         m = self.open_mask(yu, yl)[..., None]
         if m.max() > 0:
@@ -144,7 +162,12 @@ class Eye:
             A = np.float32([[fs, 0, self.el[0] * (1 - fs) + dx], [0, 1, dy]])
             I = cv2.warpAffine(self.dilate(pupil) if abs(pupil) > .01 else self.iris, A, (n, n), flags=cv2.INTER_LINEAR)
             g = cv2.warpAffine(self.glint, np.float32([[1, 0, .35 * dx], [0, 1, .35 * dy]]), (n, n), flags=cv2.INTER_LINEAR)
-            B = self.ball * (1 - I[..., 3:]) + I[..., :3] + g
+            ball = self.ball
+            if lid < 0:                                                    # staring: the white stretches up with the lid
+                c = (self.up + self.lo) / 2
+                v = np.clip((c - self.yy) / np.maximum(c - yu, 1), 0, 1.2)
+                ball = cv2.remap(ball, self.xx, (self.yy + (self.up - yu) * v).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            B = ball * (1 - I[..., 3:]) + I[..., :3] + g
             drop = np.maximum(yu - self.up, 0)
             if p > 0:
                 sh = .42 * np.exp(-np.maximum(self.yy - yu, 0) / (.09 * self.h + 2)) * np.clip(drop / (.15 * self.h + 1), 0, 1)
@@ -167,7 +190,7 @@ class Rig:
         """frame = (zoom, anchor) re-crop like still2motion; zoom = the closest the camera gets (keeps close-ups sharp)."""
         from PIL import Image
         self.z = z = dict(np.load(rig_path(still), allow_pickle=False))
-        self.meta = m = json.loads(str(z['meta']))
+        self.meta = m = meta_of(z, still)
         im = s2m.cover_crop(Image.open(still).convert('RGB'))
         self.w, self.h = im.size
         self.rgb = np.asarray(im).copy()
@@ -261,6 +284,9 @@ class Rig:
         if st['push']:
             k = st['push'] * r
             dx = dx + k * (X - cx); dy = dy + k * (Y - (cy + .8 * fs))
+        if st['sq']:                                                          # squash and stretch of the head, standing on the chin
+            q = st['sq'] * (1 - sstep(-.12, .30, s)) * side
+            dx = dx - .55 * q * (X - cx); dy = dy + q * (Y - cy)
         for h in self.meta.get('hands', []):
             hx, hy, rad = h['at'][0] * self.w, h['at'][1] * self.h, h['r'] * self.w
             g = np.exp(-(((X - hx) ** 2 + (Y - hy) ** 2) / (rad * rad)) ** 1.5)

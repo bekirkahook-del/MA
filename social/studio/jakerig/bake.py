@@ -106,31 +106,60 @@ def brow_field(F, lmk, Mi, k):
 
 
 def shut_line(C, x0, x1, up, lo):
-    """Where the lids meet on the closed-eye picture: darkest smooth line between the lids (dynamic programming)."""
+    """Where the lids meet on the closed-eye picture: the darkest smooth ARC around the lower lid. (Three numbers describe it, so it
+    can never wriggle, whatever the picture looks like.) -> (line in the picture, line where his lids will meet)"""
     L = cv2.cvtColor(C, cv2.COLOR_RGB2GRAY).astype(np.float32)
-    h = max(4., float((lo - up).max()))
-    s = max(1., h / 40)
-    D = cv2.GaussianBlur(L, (0, 0), s) - cv2.GaussianBlur(L, (0, 0), 5 * s)
     n = x1 - x0 + 1
-    K = 48
-    t = np.linspace(.35, 1.12, K)
-    ys = up[x0:x1 + 1, None] + t[None] * np.maximum(lo - up, h * .25)[x0:x1 + 1, None]
-    cost = cv2.remap(D, np.repeat(np.arange(x0, x1 + 1, dtype=np.float32)[:, None], K, 1), ys.astype(np.float32), cv2.INTER_LINEAR)
-    cost = cost + .15 * np.abs(D).max() * ((t - .8) / .4)[None] ** 2
-    acc, back = cost.copy(), np.zeros((n, K), int)
-    pen = .04 * np.abs(D).max() * np.abs(np.arange(K)[:, None] - np.arange(K)[None])
-    for i in range(1, n):
-        q = acc[i - 1][None] + pen
-        back[i] = q.argmin(1); acc[i] += q.min(1)
-    j = int(acc[-1].argmin()); path = []
-    for i in range(n - 1, -1, -1):
-        path.append(j); j = back[i][j]
-    y = (up + lo) / 2
-    y[x0:x1 + 1] = E.smooth_curve(ys[np.arange(n), path[::-1]].astype(float), 4 * s)
-    return y
+    h = max(4., float((lo - up).max()))
+    s = max(1., .4 * h / 40 + .6 * n / 60)
+    D = cv2.GaussianBlur(L, (0, 0), s) - cv2.GaussianBlur(L, (0, 0), 5 * s)
+    x = np.arange(x0, x1 + 1, dtype=np.float32)
+    u = np.linspace(-1, 1, n)
+    g = max(h, .55 * n)                                              # a squinting eye still shuts like a normal one
+    c0, c1, c2 = [q.ravel() for q in np.meshgrid(np.linspace(-.40, .24, 33), np.linspace(-.16, .16, 9), np.linspace(-.22, .16, 9), indexing='ij')]
+    ys = lo[x0:x1 + 1][None] + g * (c0[:, None] + c1[:, None] * u + c2[:, None] * (u * u - 1 / 3))
+    ys = np.maximum(ys, up[x0:x1 + 1][None] + .3 * (lo - up)[x0:x1 + 1][None])
+    v = cv2.remap(D, np.repeat(x[None], len(ys), 0), ys.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    m = np.abs(D[int(max(0, up.min())):int(lo.max() + .3 * g) + 1, x0:x1 + 1]).max() + 1e-3
+    w = 1 - .6 * np.abs(u) ** 4
+    cost = (v / m * w).mean(1) + 2.5 * (c0 + .06) ** 2 + .7 * c1 ** 2 + .7 * c2 ** 2
+    line, y = (up + lo) / 2, (up + lo) / 2
+    line[x0:x1 + 1] = E.smooth_curve(ys[int(np.argmin(cost))].astype(float), 2 * s)
+    y[x0:x1 + 1] = np.minimum(line, lo + .02 * n)[x0:x1 + 1]
+    return line, y
 
 
-def eye(im, z, side, over, other=None):
+def lift(C, line, y, x0, x1, k):
+    """Slide the closed lid so its lash line sits where his lids meet (the net shuts squinting eyes lower than they are drawn)."""
+    n = len(C)
+    d = np.zeros(n); d[x0:x1 + 1] = (line - y)[x0:x1 + 1]
+    d = cv2.GaussianBlur(np.float32(d)[None], (0, 0), 4 * k)[0]
+    if np.abs(d).max() < .4:
+        return C
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    w = np.exp(-((yy - y[None]) / (3.2 * np.abs(d).max() + 4 * k)) ** 2)
+    return cv2.remap(C, xx, (yy + d[None] * w).astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+
+
+def clean_lid(C, x0, x1, up, lo, k, solid):
+    """The net sometimes leaves a ghost of the iris or the white of the eye on the closed lid. A lid is skin: colour comes from the skin
+    around the eye, light and dark may only differ a little from it."""
+    n = len(C)
+    lab = cv2.cvtColor(C.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
+    yy, xx = np.arange(n)[:, None], np.arange(n)[None]
+    inside = (yy > up[None] - 3 * k) & (yy < lo[None] + 5 * k) & (xx > x0 - 4 * k) & (xx < x1 + 4 * k)
+    know = ~inside & solid
+    know &= lab[..., 0] > .68 * np.median(lab[..., 0][know])                    # lashes and creases are not skin tone
+    base = E.fill(lab, know, 5 * k)
+    d = lab - base
+    lim = np.float32([7, 4, 4])
+    d = lim * np.tanh(d / lim)
+    m = cv2.GaussianBlur(inside.astype(np.float32), (0, 0), 2.5 * k)[..., None]
+    out = cv2.cvtColor(np.float32(base + d), cv2.COLOR_LAB2RGB) * 255
+    return np.clip(out * m + C * (1 - m), 0, 255).astype(np.uint8)
+
+
+def eye(im, z, side, over, other=None, alpha=None):
     """One eye taken apart, in px of the 9:16 crop. Returns (dict, iris fit in crop px) or (None, None)."""
     lmk, i = z['lmk'], E.EYES[side][0]
     A, span = E.patch_matrix(lmk, side, E.S)
@@ -149,6 +178,8 @@ def eye(im, z, side, over, other=None):
         el = E.iris(q, m, [v / k for v in other[:4]] if other else None)
     if el is None:
         return None, None
+    if not over.get('open'):
+        m = E.lash_off(q, m, el)
     # native ROI with whole-pixel offset: the eye is pasted back without a second resampling
     n = int(math.ceil(span))
     ox, oy = int(round(-A[0, 2] * k)), int(round(-A[1, 2] * k))
@@ -166,8 +197,14 @@ def eye(im, z, side, over, other=None):
     N0, C = W(z['r_0']), W(z['r_shut'])
     yy = np.arange(n)[:, None]
     skin = (yy < up[None] - 5 * kk) | (yy > lo[None] + 5 * kk)
-    C = np.clip(C + E.fill(src.astype(np.float32) - N0, skin, 4 * kk), 0, 255).astype(np.uint8)
-    y = shut_line(C, X0, X1, up, lo)
+    solid = alpha[oy:oy + n, ox:ox + n] > .95
+    if (skin & solid).mean() < .15:
+        solid = np.ones_like(solid)
+    C = np.clip(C + E.fill(src.astype(np.float32) - N0, skin & solid, 4 * kk), 0, 255).astype(np.uint8)
+    line, y = shut_line(C, X0, X1, up, lo)
+    C = clean_lid(lift(C, line, y, X0, X1, kk), X0, X1, up, lo, kk, solid)
+    g = cv2.GaussianBlur(alpha[oy:oy + n, ox:ox + n].astype(np.float32), (0, 0), 1.2 * kk)[..., None]
+    C = np.clip(C * g + src * (1 - g), 0, 255).astype(np.uint8)                   # behind his cheek is the room, not skin
     return dict(off=np.int32([ox, oy, n]), x=np.int32([X0, X1]), up=np.float32(up), lo=np.float32(lo), shut=np.float32(y),
                 iris_fit=np.float32([v * kk for v in el[:4]] + [el[4]]), ball=png(ball), iris=png(ir), glint=png(gl), skin=png(C)), \
         [v * k for v in el[:4]] + el[4:]
@@ -199,12 +236,12 @@ def bake(path, over=None, log=print):
     vis = {}
     for s in 'rl':
         o = over.get(s, {})
-        vis[s] = (None, None) if o.get('off') or over.get('eyes') is False else eye(im, z, s, o)
+        vis[s] = (None, None) if o.get('off') or over.get('eyes') is False else eye(im, z, s, o, None, a)
     fit = {s: v[1] for s, v in vis.items() if v[1]}
     if len(fit) == 2:
         s0, s1 = ('r', 'l') if fit['r'][5] >= fit['l'][5] else ('l', 'r')
         if not over.get(s1, {}).get('iris'):
-            vis[s1] = eye(im, z, s1, over.get(s1, {}), fit[s0])
+            vis[s1] = eye(im, z, s1, over.get(s1, {}), fit[s0], a)
     openings = np.zeros((H, W), np.uint8)
     for s, (d, _) in vis.items():
         if d is None:

@@ -239,6 +239,11 @@ def render_shot(job):
         if job.get('cutout') is not None and not alive:     # unset = still2motion decides (flat graphics are never cut out)
             cmd += ['--cutout' if job['cutout'] else '--no-cutout']
         r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode and alive:            # never lose a video to the acting: fall back to the camera move and say so
+            print(f"  acting failed on {os.path.basename(job['img'])}, camera move used instead: {(r.stderr or r.stdout)[-300:]}", flush=True)
+            i = cmd.index('--act')
+            alive, cmd = False, [cmd[0], os.path.join(STUDIO, 'still2motion.py')] + cmd[2:i] + cmd[i + 2:]
+            r = subprocess.run(cmd, capture_output=True, text=True)
         if r.returncode:                      # the old version threw the reason away
             raise RuntimeError(('live' if alive else 'still2motion') + ' failed on ' + job['img'] + ': ' + (r.stderr or r.stdout)[-800:])
     elif typ == 'clip':
@@ -409,7 +414,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
             job.pop('act', None)
             act = acting.direct(k, s, sec[k], sec[k + 1], cards, caps, words, shots[k - 1] if k else None) if spec.get('act', True) is not False else None
             if act:
-                job['act'], job['act_rev'] = act, _act_rev()
+                job['act'], job['act_rev'], job['rig_row'] = act, _act_rev(), acting.rig_row(s['img'])
                 files_act = [acting.rig_file(s['img'])]
             if job.get('zoom'):    # drawn from the full-resolution still, not blown up from the finished 1080 px shot
                 job['open'] = job.pop('zoom')

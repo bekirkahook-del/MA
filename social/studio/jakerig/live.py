@@ -42,17 +42,12 @@ def camera(i, n, a, opn):
 EYE = ('gx', 'gy', 'lidr', 'lidl', 'squint', 'pupil')
 
 
-def eye_speed(a, b):
-    d = lambda c: abs(a[c] - b[c])
-    return .17 * math.hypot(d('gx'), d('gy')) + .22 * max(d('lidr'), d('lidl'))
-
-
 def speed(a, b, k):
     """How far (output px) the fastest part of him moves between two poses."""
     d = lambda c: abs(a[c] - b[c])
-    head = math.hypot(d('yaw') * .0125 + d('lx') + d('roll') * .012, d('pitch') * .012 + d('ly') + .02 * d('breath')) + .1 * d('shrug') + .5 * d('push')
+    head = math.hypot(d('yaw') * .0125 + d('lx') + d('roll') * .012, d('pitch') * .012 + d('ly') + .02 * d('breath')) + .1 * d('shrug') + .5 * d('push') + .8 * d('sq')
     face = .10 * max(d('browr'), d('browl')) + .05 * d('jaw')
-    return k * max(head + face, eye_speed(a, b) + head)
+    return k * (head + face)
 
 
 def frames(r, take, dur, a, opn=None):
@@ -64,12 +59,11 @@ def frames(r, take, dur, a, opn=None):
         t = i / FPS
         p, q = take.at(t), take.at(t + .5 / FPS)
         c0, c1 = camera(i, n, a, opn)[1], camera(i + .5, n, a, opn)[1]
-        v = max(speed(p, q, k * c0[0]), abs(c1[0] - c0[0]) * 700 + .5 * math.hypot(c1[1] - c0[1], c1[2] - c0[2]))
+        v = speed(p, q, k * c0[0]) + abs(c1[0] - c0[0]) * 700 + .5 * math.hypot(c1[1] - c0[1], c1[2] - c0[2])
         m = int(np.clip(round(v / 3.2), 1, 5))
         st = [take.at(t + .5 * j / m / FPS) for j in range(m)]
-        if m > 1 and eye_speed(p, q) * k * c0[0] < 1.2:                 # head moves, eyes do not: one eye drawing serves the frame
-            for s_ in st[1:]:
-                s_.update({e: st[0][e] for e in EYE})
+        for s_ in st[1:]:                                             # lids and irises stay crisp: a blurred blink reads as a ghost
+            s_.update({e: st[0][e] for e in EYE})
         yield r.frame([camera(i + .5 * j / m, n, a, opn) for j in range(m)], st)
 
 

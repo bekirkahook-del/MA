@@ -70,6 +70,41 @@ def lids(mask):
     return x0, x1, U, D
 
 
+def lash_off(im, mask, el):
+    """The dark lash line belongs to the lid, not to the eyeball (it has to ride on the lid): push the upper edge of the opening under it."""
+    lum = cv2.GaussianBlur(im, (0, 0), .8).astype(np.float32).mean(2)
+    x0, x1, U, D = lids(mask)
+    yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
+    c, s = math.cos(math.radians(el[4])), math.sin(math.radians(el[4]))
+    rho = np.sqrt(((c * (xx - el[0]) + s * (yy - el[1])) / el[2]) ** 2 + ((c * (yy - el[1]) - s * (xx - el[0])) / el[3]) ** 2)
+    core = (mask > 0) & (rho > 1.1)
+    if core.sum() < 80:
+        return mask
+    white = np.percentile(lum[core], 75)
+    h = float((D - U).max())
+    off = np.full(S, np.nan)
+    for x in range(x0 + 2, x1 - 1):
+        y, y1 = int(round(U[x])), int(round(U[x] + min(.30 * h, .7 * (D[x] - U[x]))))
+        if y1 - y < 3 or (rho[y:y1 + 3, x] < 1.12).any():
+            continue
+        dark = np.where(lum[y:y1, x] < .66 * white)[0]
+        if len(dark) and dark[0] <= 4:
+            run = dark[np.concatenate([[True], np.diff(dark) <= 2]).cumprod().astype(bool)]
+            off[x] = run[-1] + 2
+        else:
+            off[x] = 0
+    g = np.isfinite(off)
+    if g.sum() < 8 or np.nanmax(off) < 1.5:
+        return mask
+    o = np.interp(np.arange(S), np.arange(S)[g], off[g])[x0:x1 + 1]
+    o = smooth_curve(cv2.medianBlur(np.float32(o)[None], 5)[0].astype(float), 4)
+    up = np.minimum(U[x0:x1 + 1] + o, D[x0:x1 + 1] - 1)
+    x = np.arange(x0, x1 + 1)
+    p = np.concatenate([np.stack([x, up], 1), np.stack([x, D[x0:x1 + 1] - 1], 1)[::-1]])
+    m = cv2.fillPoly(np.zeros_like(mask), [np.round(p).astype(np.int32)], 1)
+    return m if m.sum() > .5 * mask.sum() else mask
+
+
 def iris(im, mask, other=None):
     """[cx, cy, rx, ry, tilt deg, seen] of the iris: the ellipse that best matches the dark disc inside the opening.
     Only what the lids leave visible is compared, so a half-hidden iris still gets its true size.

@@ -4,7 +4,9 @@ What makes a character read as alive is not that he moves but the ORDER in which
   a thought      eyes jump first (2 frames), a blink covers big jumps, brows next, the head follows ~80 ms later,
                  the body after that, the hair last. While the head catches up the eyes roll back to stay on target.
   a reaction     lands ON the word: a small wind-up the other way, a snap into the drawn pose, a hair past it, settle.
+  squash, stretch  his head goes short in the wind-up and long on the hit, a few percent, and rings out like something soft
   staying alive  breathing (he gasps or sighs with the reaction), fixation jitter of the eyes, a head that is never quite still.
+  a second thought  on a later stressed word: one more thing that fits the mood, then he lets go.
   nothing extra  between thoughts he holds. Holding is what keeps it calm and readable at phone size.
 Everything is a chain of springs solved at 240 Hz and read out at any moment, so there are no steps, no loops and no
 two takes alike (seeded by the shot, so a rebuild gives the same take).
@@ -15,42 +17,43 @@ import numpy as np
 HZ = 240
 PRE = 1.6                      # seconds simulated before the shot starts, so he is already mid-life on frame 1
 VOR = .0217                    # eye travel that cancels one degree of head turn (eyeball radius = .62 eye widths)
-CH = ['yaw', 'pitch', 'roll', 'browr', 'browl', 'browin', 'smile', 'jaw', 'lx', 'ly', 'push', 'shrug', 'squint', 'hand', 'pupil']
+CH = ['yaw', 'pitch', 'roll', 'browr', 'browl', 'browin', 'smile', 'jaw', 'lx', 'ly', 'push', 'shrug', 'squint', 'hand', 'pupil', 'sq']
 #        how fast (rad/s), how springy (1 = no overshoot), how late (s) each part follows the thought
 BODY = dict(yaw=(11, .82, .075), pitch=(11, .78, .075), roll=(8.5, .85, .10), browr=(21, .70, .02), browl=(21, .70, .035),
             browin=(17, .8, .02), smile=(12, .85, .05), jaw=(17, .75, .02), lx=(6.5, .85, .13), ly=(8, .75, .11), push=(6, .9, .12),
-            shrug=(9.5, .72, .06), squint=(18, .85, .01), hand=(9, .6, .09), pupil=(5.5, .9, .10))
+            shrug=(9.5, .72, .06), squint=(18, .85, .01), hand=(9, .6, .09), pupil=(5.5, .9, .10),
+            sq=(15, .46, .03))
 
 # before = the pose he comes from (undone at the hit), over = how far past the drawn pose the hit throws him,
 # hold = where he stays, drift = slow change over the whole shot
 MOODS = {
-    'shock': dict(before=dict(pitch=2.6, browr=-.55, browl=-.55, lid=.16, jaw=-.7, ly=.022, push=-.010, hand=-.3),
-                  over=dict(pitch=-3.4, browr=.55, browl=.55, lid=-.20, jaw=.5, ly=-.020, push=.018, shrug=.45, hand=.8),
+    'shock': dict(before=dict(sq=-0.03, pitch=2.6, browr=-.55, browl=-.55, lid=.16, jaw=-.7, ly=.022, push=-.010, hand=-.3),
+                  over=dict(sq=0.046, pitch=-3.4, browr=.55, browl=.55, lid=-.20, jaw=.5, ly=-.020, push=.018, shrug=.45, hand=.8),
                   hold=dict(lid=-.05, browr=.12, browl=.12, shrug=.12, pupil=-.22), drift=dict(push=.012, pitch=-.6),
                   breath=(1.9, 1.15), shiver=.16, gaze='dart', blink=(2.6, 'fast')),
-    'panic': dict(before=dict(pitch=1.4, browr=-.35, browl=-.3, lid=.12, yaw=1.6, ly=.012),
-                  over=dict(pitch=-1.8, browr=.4, browl=.4, lid=-.14, shrug=.55, ly=-.012, yaw=-1.0),
+    'panic': dict(before=dict(sq=-0.018, pitch=1.4, browr=-.35, browl=-.3, lid=.12, yaw=1.6, ly=.012),
+                  over=dict(sq=0.026, pitch=-1.8, browr=.4, browl=.4, lid=-.14, shrug=.55, ly=-.012, yaw=-1.0),
                   hold=dict(lid=-.04, shrug=.22, browin=.15, pupil=-.15), drift=dict(push=.014, shrug=.12),
                   breath=(1.45, 1.25), shiver=.12, gaze='dart', blink=(1.7, 'double')),
-    'tired': dict(before=dict(pitch=-2.0, browr=.18, browl=.18, lid=-.10, ly=-.014), over=dict(pitch=1.4, lid=.12, ly=.010, shrug=-.35),
+    'tired': dict(before=dict(sq=0.012, pitch=-2.0, browr=.18, browl=.18, lid=-.10, ly=-.014), over=dict(sq=-0.022, pitch=1.4, lid=.12, ly=.010, shrug=-.35),
                   hold=dict(lid=.10, browin=.10), drift=dict(pitch=2.4, ly=.016, lid=.10, roll=1.2),
-                  breath=(4.2, 1.35), shiver=0, gaze='heavy', blink=(2.3, 'slow')),
-    'sad': dict(before=dict(pitch=-1.8, browin=-.2, ly=-.012, lid=-.06), over=dict(pitch=1.2, browin=.35, shrug=-.3, ly=.008),
+                  breath=(4.2, 1.35), shiver=0, gaze='heavy', blink=(2.7, 'slow')),
+    'sad': dict(before=dict(sq=0.01, pitch=-1.8, browin=-.2, ly=-.012, lid=-.06), over=dict(sq=-0.018, pitch=1.2, browin=.35, shrug=-.3, ly=.008),
                 hold=dict(browin=.22, lid=.05), drift=dict(pitch=2.0, ly=.014, roll=-1.0),
                 breath=(3.9, 1.2), shiver=0, gaze='avoid', blink=(2.6, 'slow')),
-    'smug': dict(before=dict(pitch=1.6, roll=-1.2, browl=-.35, browr=-.2, smile=-.5, lid=-.06), over=dict(pitch=-1.8, roll=1.4, browl=.9, browr=-.1, smile=.45, lid=.08),
+    'smug': dict(before=dict(sq=-0.01, pitch=1.6, roll=-1.2, browl=-.35, browr=-.2, smile=-.5, lid=-.06), over=dict(sq=0.012, pitch=-1.8, roll=1.4, browl=.9, browr=-.1, smile=.45, lid=.08),
                  hold=dict(browl=.35, smile=.25, lid=.07, squint=.25, pupil=.14), drift=dict(roll=1.6, pitch=-.8, smile=.25),
                  breath=(3.6, .9), shiver=0, gaze='lock', blink=(3.2, 'slow')),
-    'deadpan': dict(before=dict(pitch=-.8, browr=.1, browl=.1), over=dict(pitch=.7, lid=.05), hold=dict(lid=.03), drift=dict(push=.010, pitch=.5),
-                    breath=(3.8, .8), shiver=0, gaze='lock', blink=(1.9, 'slow')),
-    'happy': dict(before=dict(pitch=2.8, smile=-.5, browr=-.3, browl=-.3, ly=.034, roll=-2.0, hand=-1.), over=dict(pitch=-3.0, smile=.35, browr=.5, browl=.5, ly=-.042, roll=2.2, shrug=.5, hand=1.2),
-                  hold=dict(smile=.15, pupil=.16), drift=dict(roll=.8), bounce=(1.9, .026), breath=(2.4, 1.1), shiver=0, gaze='lively', blink=(2.4, 'fast')),
-    'cringe': dict(before=dict(pitch=-1.0, yaw=1.5, browin=-.2, ly=-.006), over=dict(pitch=1.4, yaw=-2.2, browin=.45, shrug=.9, squint=.6, lid=.12, ly=.006),
-                   hold=dict(shrug=.4, squint=.35, browin=.2), drift=dict(yaw=-1.2, shrug=.15), breath=(2.3, 1.0), shiver=.10, gaze='avoid', blink=(2.1, 'hard')),
-    'awkward': dict(before=dict(pitch=-.8, smile=-.35, browr=-.2, browl=-.2), over=dict(pitch=.8, smile=.35, browr=.35, browl=.35, shrug=.6, roll=1.2),
-                    hold=dict(shrug=.15), drift=dict(roll=1.0, smile=-.2), breath=(2.7, 1.0), shiver=.05, gaze='avoid', blink=(1.8, 'double')),
-    'focus': dict(before=dict(pitch=-1.2, browin=-.15), over=dict(pitch=1.0, browin=.3, squint=.3), hold=dict(browin=.12, squint=.12), drift=dict(push=.018, pitch=.8),
-                  breath=(3.4, .85), shiver=0, gaze='read', blink=(2.7, 'fast')),
+    'deadpan': dict(before=dict(sq=0.006, pitch=-.8, browr=.1, browl=.1), over=dict(sq=-0.008, pitch=.7, lid=.05), hold=dict(lid=.03), drift=dict(push=.010, pitch=.5),
+                    breath=(3.8, .8), shiver=0, gaze='lock', blink=(2.4, 'slow')),
+    'happy': dict(before=dict(sq=-0.04, pitch=2.8, smile=-.5, browr=-.3, browl=-.3, ly=.034, roll=-2.0, hand=-1.), over=dict(sq=0.046, pitch=-3.0, smile=.35, browr=.5, browl=.5, ly=-.042, roll=2.2, shrug=.5, hand=1.2),
+                  hold=dict(smile=.15, pupil=.16), drift=dict(roll=.8), bounce=(1.9, .026), breath=(2.4, 1.1), shiver=0, gaze='lively', blink=(3.1, 'fast')),
+    'cringe': dict(before=dict(sq=0.012, pitch=-1.0, yaw=1.5, browin=-.2, ly=-.006), over=dict(sq=-0.034, pitch=1.4, yaw=-2.2, browin=.45, shrug=.9, squint=.6, lid=.12, ly=.006),
+                   hold=dict(shrug=.4, squint=.35, browin=.2), drift=dict(yaw=-1.2, shrug=.15), breath=(2.3, 1.0), shiver=.10, gaze='avoid', blink=(2.5, 'hard')),
+    'awkward': dict(before=dict(sq=-0.01, pitch=-.8, smile=-.35, browr=-.2, browl=-.2), over=dict(sq=0.014, pitch=.8, smile=.35, browr=.35, browl=.35, shrug=.6, roll=1.2),
+                    hold=dict(shrug=.15), drift=dict(roll=1.0, smile=-.2), breath=(2.7, 1.0), shiver=.05, gaze='avoid', blink=(2.4, 'double')),
+    'focus': dict(before=dict(sq=0.006, pitch=-1.2, browin=-.15), over=dict(sq=-0.008, pitch=1.0, browin=.3, squint=.3), hold=dict(browin=.12, squint=.12), drift=dict(push=.018, pitch=.8),
+                  breath=(3.4, .85), shiver=0, gaze='read', blink=(3.1, 'fast')),
     'sleep': dict(before={}, over={}, hold={}, drift=dict(pitch=.6), breath=(4.6, 1.9), shiver=0, gaze='none', blink=(99, 'slow')),
 }
 KEYS = [('sleep', 'asleep|sleep|dozing|passed out'), ('shock', 'shock|jaw|gasp|stunned|scream|horror|realiz|slam'),
@@ -58,6 +61,23 @@ KEYS = [('sleep', 'asleep|sleep|dozing|passed out'), ('shock', 'shock|jaw|gasp|s
         ('happy', 'cheer|happy|joy|celebrat|relief|relieved|excited|laugh|proud|win|hopeful|friendly|grin|warm|confident'), ('smug', 'smug|sly|scheming|cocky|smirk|bold'),
         ('awkward', 'awkward|sheepish|fake|shrug|unsure|polite|guilty|confus'), ('tired', 'tired|exhaust|slump|drain|heavy|melt|dead|burn|blank'),
         ('sad', 'sad|defeat|ghost|lonely|down|disappoint|empty|hurt|gloom'), ('focus', 'focus|typing|working|reading|think|calm|practice'), ('deadpan', 'deadpan|flat|bored|stare|neutral')]
+
+
+# after the reaction he does not just hold: on a later stressed word (or when the shot runs long) he does ONE more thing that fits the
+# mood, holds it, lets go. hold = s; nod / shake = how many; gaze = where the eyes go while he does it
+MORE = {
+    'shock': [dict(shake=2, amp=1.6, browin=.35, lid=-.06, hold=.62), dict(pitch=-1.8, browin=.45, push=.014, lid=-.10, jaw=.25, hold=.65)],
+    'panic': [dict(yaw=3.2, shrug=.45, browin=.35, gaze=(.22, .02), hold=.55), dict(shake=2, amp=1.5, browin=.3, hold=.60)],
+    'tired': [dict(shrug=-.60, pitch=2.4, ly=.016, lid=.20, sq=-.012, hold=.95), dict(roll=2.4, lid=.12, browr=.35, hold=.8)],
+    'sad': [dict(pitch=2.4, browin=.40, ly=.010, gaze=(.02, .20), hold=.95), dict(roll=-2.2, browin=.45, shrug=-.35, hold=.8)],
+    'smug': [dict(browr=.95, browl=-.25, roll=-2.4, smile=.40, squint=.25, hold=.80), dict(nod=1, amp=2.6, smile=.35, lid=.10, hold=.70)],
+    'deadpan': [dict(browl=.85, roll=1.6, lid=.04, hold=.70), dict(pitch=1.6, lid=.24, browr=-.2, browl=-.2, hold=.60)],
+    'happy': [dict(nod=2, amp=2.2, smile=.30, browr=.35, browl=.35, hold=.70), dict(roll=2.6, smile=.35, browr=.55, browl=.55, shrug=.50, sq=.014, hold=.65)],
+    'cringe': [dict(yaw=-2.6, roll=-1.8, squint=.70, shrug=.55, browin=.35, hold=.70), dict(shake=2, amp=1.3, squint=.5, hold=.60)],
+    'awkward': [dict(smile=.50, browr=.45, browl=.45, shrug=.60, roll=1.4, hold=.60), dict(roll=-2.0, yaw=2.0, gaze=(.20, -.06), smile=-.2, hold=.70)],
+    'focus': [dict(pitch=1.8, browin=.45, squint=.35, push=.012, hold=.85), dict(nod=2, amp=1.6, browr=.3, browl=.3, hold=.65)],
+    'sleep': [],
+}
 
 
 def mood_of(text):
@@ -74,7 +94,7 @@ def mood_of(text):
 
 def energy(face_px):
     """Small in the picture = act bigger, close-up = act smaller. face_px = brow to chin on the 1080 px frame."""
-    return float(np.clip((430 / max(face_px, 1)) ** .5, .72, 1.5))
+    return float(np.clip((400 / max(face_px, 1)) ** .75, .55, 1.45))
 
 
 def smooth(t):
@@ -129,6 +149,8 @@ class Take:
             env = np.exp(-np.maximum(t - H, 0) / 1.6) * (t > H)
             add('ly', -E * a * np.abs(np.sin(math.pi * ph)) * env); add('roll', E * 1.1 * np.sin(math.pi * ph) * env)
             add('hand', E * .8 * np.abs(np.sin(math.pi * ph)) * env)
+            add('sq', E * .030 * (np.abs(np.sin(math.pi * ph)) - .5) * env)                # long in the air, short on landing
+        self.more = self.plan_more()
         # thoughts: where the eyes go, when
         G = self.gaze_plan() if eyes else [(-PRE, (0., 0.))]
         gx, gy = np.zeros(self.n), np.zeros(self.n)
@@ -152,8 +174,17 @@ class Take:
                 add('yaw', self.step((g[0] - (G[k - 1][1][0])) * 9.0, at + .03, .16))
                 add('pitch', self.step((g[1] - (G[k - 1][1][1])) * 7.0, at + .03, .16))
                 add('roll', self.step((g[0] - (G[k - 1][1][0])) * 2.2, at + .05, .20))
+        for at, b in self.more:
+            on = smooth((t - at) / .16 + .5) * (1 - smooth((t - at - b['hold']) / .26 + .5))
+            for ch, v in b.items():
+                if ch in T or ch == 'lid': add(ch, E * v * on)
+            for key, ch in (('nod', 'pitch'), ('shake', 'yaw')):
+                if key in b:
+                    u = np.clip((t - at) / b['hold'], 0, 1)
+                    add(ch, E * b['amp'] * np.sin(math.pi * 2 * b[key] * u) * np.sin(math.pi * u) ** .5 if ch == 'yaw' else E * b['amp'] * np.sin(math.pi * b[key] * u) ** 2)
+        busy = [at for at, _ in self.more]
         for b in self.beats:                                                              # a stressed word: brow flash + tiny nod
-            if b.get('kind', 'accent') == 'accent' and abs(b['t'] - H) > .28:
+            if b.get('kind', 'accent') == 'accent' and abs(b['t'] - H) > .28 and all(abs(b['t'] - x) > .15 for x in busy):
                 a = b.get('amp', 1.) * E
                 p = np.exp(-((t - b['t'] - .02) / .085) ** 2)
                 add('pitch', 1.1 * a * p); add('browr', .28 * a * np.exp(-((t - b['t'] + .02) / .11) ** 2)); add('browl', .30 * a * np.exp(-((t - b['t'] + .01) / .11) ** 2))
@@ -213,6 +244,24 @@ class Take:
             S[f'tap{k}'] = y
         self.S = S
 
+    def plan_more(self):
+        """[(s, what)]: the later moments of the shot, on stressed words when there are any, about 2 s apart."""
+        rng, H, D = self.rng, self.hit, self.dur
+        menu = MORE[self.mood]
+        words = [b['t'] for b in self.beats if b.get('kind', 'accent') == 'accent']
+        looks = [(b['t'], b['t'] + b.get('hold', .7)) for b in self.beats if b.get('kind') == 'look']
+        out, free, k = [], H + (.75 if self.cont else 1.15), int(rng.integers(0, 2))
+        while menu:
+            b = menu[k % len(menu)]
+            at = next((w for w in words if free <= w <= free + 1.2), free + rng.uniform(.05, .45))
+            for a, z in looks:                                            # never on top of a look at a card
+                if a - .5 < at < z: at = z + .12
+            if at + b['hold'] + .15 > D:
+                break
+            out.append((at, b)); k += 1
+            free = at + b['hold'] + rng.uniform(.95, 1.4)
+        return out
+
     def noise(self, f):
         """Smooth random wander, about -1..1, around f Hz."""
         n = max(4, int(math.ceil((self.dur + PRE + 1) * f * 2)) + 4)
@@ -237,7 +286,7 @@ class Take:
         rng, H, D, style = self.rng, self.hit, self.dur, self.m['gaze']
         looks = [b for b in self.beats if b.get('kind') == 'look']
         P = [(-PRE, (0., 0.))]
-        busy = lambda a: any(abs(a - b['t']) < .35 for b in looks)
+        busy = lambda a: any(abs(a - b['t']) < .35 for b in looks) or any(abs(a - x) < .3 for x, _ in self.more)
         if style in ('dart', 'lively'):
             s = 1 if rng.random() < .5 else -1
             P = [(-PRE, (.10 * s, .05)), (H - .06, (0., 0.))]
@@ -263,6 +312,7 @@ class Take:
         elif style == 'heavy':
             P = [(-PRE, (0., -.04)), (H + .05, (0., .05))]
             if D > 1.6: P.append((H + rng.uniform(.9, 1.3), (float(rng.normal(0, .10)), .10)))
+        looks = looks + [dict(t=at + .02, gaze=b['gaze'], hold=b['hold']) for at, b in self.more if 'gaze' in b]
         for b in looks:
             P = [p for p in P if not b['t'] - .15 < p[0] < b['t'] + b.get('hold', .7)]
             P.append((b['t'], tuple(b['gaze'])))
@@ -292,6 +342,7 @@ class Take:
         for a in sorted(at):
             if keep and a - keep[-1] < 1.0: continue                    # one blink, not a flutter
             if any(b.get('kind', 'accent') == 'accent' and -.10 < b['t'] - a < .16 for b in self.beats): a += .20
+            if any(-.12 < x - a < .20 for x, _ in self.more): a += .30
             if -.24 < a < .02: continue                          # never start a shot with his eyes shut
             if H - .22 < a < H + .22: continue                  # nor hide the reaction
             keep.append(a)

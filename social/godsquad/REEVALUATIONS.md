@@ -14,6 +14,13 @@ A failure = a missed daily objective in YEARPLAN.csv, a missed phase target, a k
 Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause / Change / Test (number + date) / Plan updated (yes/no).
 
 
+## 2026-12-22 ALL BUSINESSES (Bekir): low effort, series stopped, weak hooks, bots weak
+- Facts: Jake story series posted Ep 1-4 (Dec 9-12), then nothing for 10 days: KUBRICK had no scheduled task, only a render watchdog. Carousels lead with flat statements ("Your resume is 2 pages long") instead of hooks. Outreach is email-only and returns ~0 replies (mnaprep clubs 0/36, DueBack 0/29). No creator dashboard live; DueBack has no appointment-setting flow on Twilio. Blue Chip store offline (402) pending Bekir's card.
+- Root cause: [Certain] promises made in chat were never turned into scheduled jobs. [Certain] hook quality was only gated on videos, not carousels. [Likely] one-channel outreach to buyers who don't read cold email.
+- Change: GROUNDRULES.md (all businesses) + BACKLOG.md; daily KUBRICK series task; hourly FOREMAN task that always works the top backlog item; carousel hook gate; DueBack appointment setter + dashboard build; mnaprep creator dashboard build.
+- 7-day test (Dec 29): 7 Jake episodes posted (one per day); 0 carousels posted without a 5/5 hook; DueBack appointment flow live on Twilio test number with dashboard; creator dashboard on staging with real attributed sign-ups; >= 2 outreach channels live per endeavor.
+- Plan updated: yes (BACKLOG.md, GROUNDRULES.md).
+
 ## 2026-12-20 WEEK-1 REVIEW (all): 0 new revenue; clubs 0/36 twice; staged work stuck 2 days
 - Facts: mnaprep 41 accounts (+2 this week vs +4), 2 paying Pro (flat), club emails 0 replies from 36 (Dec 11/14/15/16). Creator partner emails Dec 18: Jamari Myers said yes Dec 19, made an account Dec 20, got comp Pro, asked for his code + partner dashboard; a reply said "everything should be set up" but jamari50 was not a live code. DueBack 0 shops, 0 replies from 14 no-link firsts + 15 bumps. No deploy since Dec 18 18:40 ET: the 4 AM deploy was a one-shot task (Dec 14) and nothing replaced it, so the guide-gate rewrite sat on staging.
 - Root cause: [Confirmed] club officers don't answer cold email in finals week; creators do (they gain from a code). [Confirmed] no recurring deploy job. [Confirmed] the OUTREACH run was switched off Dec 16 during the blast cleanup and never turned back on, so nobody watches replies.

@@ -12,3 +12,6 @@
 - Misses: Jake's nose is very red and his face reads less like the series model than the dorm shots (-4); 0-3 s nearly static office close-up (-3); caption says "v23 FINAL at 11:58 PM", but the screen stops at v22 (-2, story detail); the end card sits over a dim shot and is small (-3); dark grade makes the face hard to read on phones (-4).
 
 No YouTube or Pinterest copies. Photo carousels (EV vs equity, 10-K, recent deal) are not videos, so they were not scored. Today's V1 gs-intern-alerts (12 PM) and V2 gs-public-top5 (8:30 PM) are not queued yet; the 3:41 PM run will judge them.
+
+# ARGUS judge, 2026-12-23 (3:41 PM ET run)
+- No new video. Jake ep5 (6 PM) is still queued, already judged 84, PASSED. The noon V1 gs-intern-alerts did not post (12 PM slot missed), and V2 gs-public-top5 (8:30 PM) is not queued yet. runs.log has no APOLLO/ATHENA line for Dec 23 at 3:4x PM. This is the 3rd day running with a late or missed director slot; it is already in REEVALUATIONS (Dec 21, Dec 22 D-1 buffer). Today's 7-day test (Dec 23-29: 0 empty slots) already fails on day 1.

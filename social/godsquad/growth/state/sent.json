@@ -1051,7 +1051,9 @@
   "threadId": "1a29ebdc3487855f",
   "from": "bekirkahook@gmail.com",
   "template": "creator-nolink-v1",
-  "source": "https://overshot.io/creators/realtalkwithanna"
+  "source": "https://overshot.io/creators/realtalkwithanna",
+  "replied": true,
+  "replyNote": "Dec 23: yes; Bekir handling in thread; anna50 staged ccd6dc03"
  },
  {
   "date": "2026-12-22",
@@ -1065,6 +1067,36 @@
   "threadId": "1a29ec1acc888907",
   "from": "bekirkahook@gmail.com",
   "template": "creator-nolink-v1",
-  "source": "https://ninefolio.com/jaystedtalk"
+  "source": "https://ninefolio.com/jaystedtalk",
+  "replied": true,
+  "replyNote": "Dec 22: no thanks (opt-out)"
+ },
+ {
+  "date": "2026-12-23",
+  "at": "2026-12-23T17:08:57Z",
+  "to": "emilyekru@gmail.com",
+  "org": "Emily Krupicka (@emilyekru)",
+  "school": "creator:emilyekru",
+  "kind": "creator",
+  "type": "first",
+  "utm": "emily50",
+  "threadId": "1a2a3e09ad1b3da8",
+  "from": "bekirkahook@gmail.com",
+  "template": "creator-nolink-v1",
+  "source": "https://overshot.io/creators/emilyekru"
+ },
+ {
+  "date": "2026-12-23",
+  "at": "2026-12-23T17:13:22Z",
+  "to": "workafterclass@gmail.com",
+  "org": "workafterclass (@workafterclass)",
+  "school": "creator:workafterclass",
+  "kind": "creator",
+  "type": "first",
+  "utm": "wac50",
+  "threadId": "1a2a3e487e2530bc",
+  "from": "bekirkahook@gmail.com",
+  "template": "creator-nolink-v1",
+  "source": "https://www.optell.com/en/tiktok-kol/workafterclass%20%7C%20early%20career-v2_e25b1238d639c888ecc62048/"
  }
 ]

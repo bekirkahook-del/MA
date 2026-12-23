@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T16:57:55Z",
+  "updated": "2026-12-23T17:01:43Z",
   "TICKER_DATE": "Nov 20",
   "TICKER": [
     [
@@ -109,19 +109,10 @@
     ]
   ],
   "RECAP": {
-    "d": "Dec 21",
-    "t": "Dec 21 close: S&P 500 7,349.16, up 0.66% (highest close since Dec 3, fourth straight gain); Dow 49,799.83, up 0.45%; Nasdaq Composite 25,017.28, up 0.52%. The VIX was 17.00 (17.39 on Dec 18); the 10-year yield rose to 5.02% from 4.98%. Megacap tech led, with Alphabet up on its Gemini Helium AI model (PreMarket Daily, Motley Fool)."
+    "d": "Dec 22",
+    "t": "Dec 22 close: S&P 500 7,318.07, down 0.42%; Dow 49,781.23, down 0.04%; Nasdaq Composite 24,745.98, down 1.08%. The VIX was 17.35 and the 10-year yield 5.02%. Chip stocks led the selling after Congress passed a bill tightening AI chip and chip-equipment export limits to China; Nvidia fell 4.6% after an S&P Global credit-rating cut to AA- (PreMarket Daily, StockTitan). The Conference Board's consumer confidence index fell 10.2 points to 92.2 (StockTitan)."
   },
   "CAL": [
-    [
-      "Tue Dec 22",
-      "Conference Board consumer confidence",
-      "The Conference Board consumer confidence index is due Tuesday.",
-      [
-        "The Week Ahead (Finviz)",
-        "https://finviz.com/news/434897/the-week-ahead-inflation-gdp-data-close-out-christmas-week"
-      ]
-    ],
     [
       "Wed Dec 23",
       "PCE inflation + final Q3 GDP",
@@ -177,8 +168,48 @@
       "https://www.atlas-stocks.com/calendar/earnings/next-week"
     ]
   ],
-  "NEWS_DATE": "Dec 22, 2026",
+  "NEWS_DATE": "Dec 23, 2026",
   "NEWS": [
+    {
+      "k": "Markets",
+      "d": "Dec 22",
+      "h": "S&P 500 falls 0.42% to 7,318 and Nasdaq drops 1.08% as chip stocks sink on China export bill; Nvidia loses 4.6%",
+      "w": "The S&P 500 closed at 7,318.07, ending a four-day winning streak; the Dow slipped 0.04% to 49,781.23 and the Nasdaq Composite fell 1.08% to 24,745.98 (StockTitan, PreMarket Daily). Congress passed a bill tightening limits on AI chip sales to China and adding controls on chipmaking equipment; the House vote was 331-0 and President Trump had not committed to signing it. Nvidia fell about 4.6% to $134.93 and S&P Global Ratings cut its credit rating to AA-, the Philadelphia Semiconductor Index lost 5.8% and Cadence fell 13.86% (PreMarket Daily, Motley Fool). The VIX was 17.35 and the 10-year yield 5.02%.",
+      "m": "Export controls cut the revenue chipmakers can earn from a big market, so analysts lower their forecasts and the stocks reprice quickly.",
+      "a": "Interview point: how does a regulatory change flow into a company's revenue forecast and its DCF value?",
+      "s": [
+        [
+          "Stock Market Today, Dec 22, 2026 (StockTitan)",
+          "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026"
+        ],
+        [
+          "Premarket, Dec 23, 2026 (PreMarket Daily)",
+          "https://premarketdaily.com/2026/12/23/will-trump-sign-the-chip-bill-weighing-on-nvidia-as-pce-inflation-looms/"
+        ],
+        [
+          "Stock Market Today, Dec. 22 (Motley Fool)",
+          "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-ai-stocks-tumble-as-congress-passes-sweeping-china-chip-restrictions/"
+        ]
+      ]
+    },
+    {
+      "k": "Economy",
+      "d": "Dec 22",
+      "h": "Conference Board consumer confidence falls 10.2 points to 92.2 in December",
+      "w": "The Conference Board's consumer confidence index dropped 10.2 points to 92.2 in December (StockTitan). November PCE inflation is due Wednesday: a Reuters poll expects core at 3.3% year over year and headline roughly flat on the month, the first PCE reading since the Fed raised rates a quarter point on Dec 9 to 4%-4.25% (investingLive).",
+      "m": "Weaker consumer confidence can signal slower spending, while hot inflation keeps the Fed hiking, the tension markets are weighing right now.",
+      "a": "Interview point: explain why a central bank might keep hiking while consumer sentiment weakens.",
+      "s": [
+        [
+          "Stock Market Today, Dec 22, 2026 (StockTitan)",
+          "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026"
+        ],
+        [
+          "US PCE preview (investingLive)",
+          "https://investinglive.com/news/us-pce-preview-core-inflation-near-a-peak-or-still-climbing-as-fed-hike-path-is-tested/"
+        ]
+      ]
+    },
     {
       "k": "Markets",
       "d": "Dec 21",
@@ -404,51 +435,30 @@
           "https://www.newsquawk.com/headlines/newsquawk-weekly-us-earnings-estimates-14-18th-december-2026-earnings-highlights-for-the-week-include-orcl-mu-nke"
         ]
       ]
-    },
-    {
-      "k": "Markets",
-      "d": "Dec 11",
-      "h": "Chips rebound, oil sinks 6%: Nasdaq +1.1%, S&P 500 +0.28%, Dow -0.31%; all three lose for the week",
-      "w": "The Nasdaq Composite rose 1.09% to 23,587.96 and the S&P 500 gained 0.28% to 7,066.17, while the Dow slipped 154.71 points to 48,993.88. The semiconductor index rose about 4.2% after a 4.7% drop Thursday (Micron +6.6%, Broadcom +8.7%). WTI crude fell about 6% to near $77, its lowest since early August, and Exxon and Chevron each fell more than 5%. Weekly losses: Dow 3.5%, S&P 500 3.2%, Nasdaq 2.5%.",
-      "m": "The S&P 500 closed about 9.6% below its Oct 6 high, roughly 29 points above the 10% correction line; the 10-year Treasury yield eased to 4.88%.",
-      "a": "Interview point: explain why a price-weighted index like the Dow can fall on an oil drop while the cap-weighted S&P 500 and Nasdaq rise on chips.",
-      "s": [
-        [
-          "Stocks close mixed (The Company Chronicle, Dec 11)",
-          "https://thecompanychronicle.com/story/stocks-close-chips-rebound-oil-slides-dow-falls-december-11-2026"
-        ],
-        [
-          "Weekly Market Summary (Vista P Global, Dec 11)",
-          "https://vistapglobal.com/weekly-market-summary-wall-street-ends-a-turbulent-week-as-the-feds-rate-hike-ai-funding-worries-and-an-oil-plunge-dominate-friday-december-11-2026-aglt-amzn-ant-eprx-gme-googl-meta/"
-        ]
-      ]
-    },
-    {
-      "k": "M&A",
-      "d": "Dec 8",
-      "h": "Samsung to buy Modexus (formerly Modine) for $14.5B in cash",
-      "w": "Samsung signed a deal to acquire Modexus Solutions (MOD) for $267.35 per share in cash, a 30.69% premium, valuing the company at about $14.5 billion or 21.83x EBITDA. Modexus makes thermal management systems for commercial HVAC and data center cooling. J.P. Morgan advises Samsung and Barclays advises Modexus; close is expected mid-2027.",
-      "m": "Another AI-infrastructure-linked deal: data center cooling is the growth segment cited.",
-      "a": "Interview point: a 21.8x EBITDA multiple is rich for an industrial; be ready to say what growth in data center cooling justifies it.",
-      "s": [
-        [
-          "InsideArbitrage (Dec 9)",
-          "https://www.insidearbitrage.com/2026/12/samsung-to-acquire-modexus-for-14-50-billion/"
-        ]
-      ]
     }
   ],
   "NEWS_QUIZ": [
     [
-      "The S&P 500 rose to 7,349 with the 10-year yield at 5.02%. Why do higher yields pressure growth stocks?",
+      "The Nasdaq fell 1.08% on Dec 22 after Congress passed a bill tightening AI chip export limits to China. How does a revenue-limiting regulation hit a chipmaker's valuation?",
       [
-        "They raise the discount rate and cut the present value of distant cash flows",
-        "They raise earnings immediately",
-        "They lower the share count",
-        "They remove the terminal value"
+        "It lowers expected future cash flows, which lowers DCF value",
+        "It raises the terminal growth rate",
+        "It lowers the share count",
+        "It removes the discount rate"
       ],
       0,
-      "A higher discount rate shrinks the present value of cash flows far in the future, which hits growth stocks most."
+      "Less expected revenue means smaller projected cash flows, so the present value of the company falls."
+    ],
+    [
+      "Nvidia was cut to AA- by S&P Global Ratings. Who mainly cares about a credit rating?",
+      [
+        "Lenders and bondholders pricing default risk",
+        "Only equity analysts pricing the P/E",
+        "Only retail traders",
+        "Only the company's auditors"
+      ],
+      0,
+      "A credit rating signals default risk, so it affects the interest a company pays on debt."
     ],
     [
       "Capital One is paying $17.00 in cash for Cars.com, about $993M in equity value. What does 'equity value' leave out versus enterprise value?",
@@ -460,17 +470,6 @@
       ],
       0,
       "Equity value is the price for the shares; enterprise value adds net debt (debt minus cash)."
-    ],
-    [
-      "Goldman leads 2026 M&A by deal value while JPMorgan leads by fees. What do M&A league tables rank?",
-      [
-        "Banks by value of deals advised",
-        "Banks by stock price",
-        "Banks by branch count",
-        "Banks by loan volume"
-      ],
-      0,
-      "League tables rank advisers by the dollar value of deals they advised, as in the Mergermarket and LSEG rankings."
     ]
   ],
   "DEALS_DATE": "Dec 22, 2026",

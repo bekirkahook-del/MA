@@ -9,7 +9,7 @@
    "keep": 0.18
   }
  },
- "tail": 0.6,
+ "tail": 1.0,
  "music": {
   "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
   "gain": 0.24,
@@ -67,7 +67,7 @@
    "img": "../../../vid/lib/jake/jaw-drop-phone-dorm.jpg",
    "at": "w:goes#2-0.05",
    "move": "punch",
-   "punch": "w:up.#2"
+   "punch": "w:up."
   },
   {
    "type": "color",
@@ -164,7 +164,7 @@
    "to": "w:The#2-0.05",
    "lines": [
     [
-     "NI -6 \u00b7 +10 add-back",
+     "NI -6 · +10 add-back",
      70,
      "white"
     ],
@@ -176,7 +176,7 @@
    ],
    "zone": "center",
    "opaque": true,
-   "source": "mnaprep.com/guides/accounting-interview-questions (40% tax)"
+   "source": "M&A Prep accounting guide (40% tax)"
   },
   {
    "kind": "cta",
@@ -185,16 +185,35 @@
    "lines": [
     "Comment \"PREP\" for the course",
     "mnaprep.com/play",
-    "Level 1 \u00b7 5 min \u00b7 free to start"
+    "Level 1 · 5 min · free to start"
+   ],
+   "line_at": [
+    0,
+    0.25,
+    0.5
    ]
   },
   {
    "kind": "text",
    "from": "w:My-0.05",
+   "to": "w:The#2-0.05",
+   "lines": [
+    [
+     "Jake is fictional · AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  },
+  {
+   "kind": "text",
+   "from": "w:line-0.05",
    "to": "end",
    "lines": [
     [
-     "Jake is fictional \u00b7 AI-generated",
+     "Jake is fictional · AI-generated",
      40,
      "grey"
     ]

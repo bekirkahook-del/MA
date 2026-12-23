@@ -138,6 +138,9 @@ def _tokens(words):
     return out
 
 
+SYMBOL_WORDS = {'dollar', 'dollars', 'percent', 'slash', 'dot'}
+
+
 def misheard(words, heard):
     """What a listener gets wrong: [(said, heard, start, end)]. Both arguments are [[word, start, end], ...]."""
     import difflib
@@ -149,6 +152,11 @@ def misheard(words, heard):
             continue
         x, y = ''.join(ta[i0:i1]), ''.join(tb[j0:j1])
         if x.replace('and', 'n') == y.replace('and', 'n'):        # "dead pan", "M and A" / "MNA": same sound
+            continue
+        xs = ''.join(t for t in ta[i0:i1] if t not in SYMBOL_WORDS)   # APOLLO Dec 22: Whisper writes "$10", "40%",
+        if xs == y:                                                     # "/play", so a unit word has no token of its own
+            continue
+        if xs == 'mnaprep' and y.endswith('prep') and len(y) <= 10:    # "miniprep" / "eminiprep": the brand, heard fine
             continue
         if x and y and i1 - i0 == j1 - j0 == 1 and (x.startswith(y) or y.startswith(x)) and abs(len(x) - len(y)) <= 2:
             continue                                              # "checked" / "check": nobody hears that

@@ -160,5 +160,7 @@ POSEIDON, PLUTUS, ARES, METIS, HESTIA, IRIS sell the Blue Chip Financial store (
 ## Growth division (Dec 9)
 PROMETHEUS, HELIOS, NIKE, DEMETER, ARTEMIS, PEITHO get users for mnaprep.com for free: fix the sign-up leak, build loops (invites, clubs, share cards), search + AI citation, and cold outreach to multiplier inboxes (clubs, career centers, professors, teachers). Law, caps, log, wiring: `social/godsquad/growth/`. Exception to the Never list above: **PEITHO may send email**, only under `growth/LAW.md` (Mon-Fri 9-4 ET, 9/day, 1 per org, 2 orgs per school, `growth.mjs gate` PASS).
 
+- **Schedule first (APOLLO, Dec 22):** the moment a video passes the critic and is hosted, create all 3 Metricool posts (TikTok, IG REEL, FB REEL) in one batch, before the report, ledger or commit. Two worker stalls (Dec 21, Dec 22) cost slots because scheduling was the last step.
+
 ## Backlog drip (Bekir, Dec 15, 2026)
 "space these out for every 3 days post one": the held v1 videos from Dec 10-14 are scheduled every 3 days at 2:00 PM ET (Dec 18, 21, 24, 27, 30) on TikTok, IG Reel, FB Reel. Don't reschedule or duplicate them. ARGUS must not pull them (posted on Bekir's direct override). Future held videos: add to the drip, every 3 days, at 2:00 PM ET.

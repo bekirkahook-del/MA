@@ -1,0 +1,28 @@
+{
+ "draft": false,
+ "score_max": 100,
+ "fails": [],
+ "warns": [
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 1.3s to 4.9s (3.6s, \"ten dollars. Forty percent tax. Does cash go\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "F1",
+   "msg": "hook card \"depreciation goes up 10 cash up or down\" is not what the voice says",
+   "fix": "same words on screen and in the voice (Dec 14)"
+  }
+ ],
+ "auto": [
+  "hook card at 0.00s moved to y=1030-1311 (ended at y=1581)",
+  "shot 0 (frozen-finger-raised.jpg) face kept clear: frame [1.16, 0.986], open zoom [1.45, 1.0, 0.521, 1.3]",
+  "shot 5 (jaw-drop-phone-dorm.jpg) face kept clear: frame [1.06, 0.93]",
+  "shot 11 (cheer-dorm-fistpump.jpg) face kept clear: frame [1.06, 0.998]",
+  "shot 12 (cheer-dorm-fistpump.jpg) face kept clear: frame [1.08, 0.932]"
+ ],
+ "length": 26.0,
+ "words": 70,
+ "voice_credits_est": null,
+ "secs": 0.3
+}

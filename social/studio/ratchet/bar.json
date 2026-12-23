@@ -1,11 +1,11 @@
 {
- "name": "ep5-christmas-eve",
- "set": "2026-12-22 22:04",
+ "name": "ep6-quick-question",
+ "set": "2026-12-23 12:37",
  "metrics": {
   "eye": 100.0,
   "aes": 5.32,
-  "warp": 1.46,
-  "alive": 44.1,
+  "warp": 0.91,
+  "alive": 50.4,
   "frozen": 0.4,
   "first_move": 0.0,
   "longest_still": 0.08,

@@ -1,0 +1,44 @@
+{
+ "file": "vid/2026-12-24/ep6-quick-question/out/ep6-quick-question.mp4",
+ "measured": "2026-12-23 12:37",
+ "aes": 4.871,
+ "warp": 1.45,
+ "alive": 50.4,
+ "frozen": 2.9,
+ "first_move": 0.0,
+ "longest_still": 0.12,
+ "loud_err": 0.1,
+ "voice_match": 0.981,
+ "heard": "christmas morning version twenty four final final he slept at his desk at two forty seven am waiting on comments the mail secured a gift maya brought a watch be home by nine i got you a gift card she was gracious which is worse merry christmas quick question eight sub bullets",
+ "review": {
+  "one_jake": true,
+  "framing": true,
+  "time_of_day": true,
+  "no_morph": true,
+  "story_clear": true,
+  "jokes_land": true,
+  "hook_1_5s": true,
+  "end_card": true,
+  "grammar_pronunciation": true,
+  "captions_clean": true,
+  "banking_first": true,
+  "characters_talk": true
+ },
+ "review_notes": "Banking A-plot: opens on Jake's face (office-night-skyline-close, zoom ease-out) over 'v24 FINAL FINAL sent 6:00 AM', slept at his desk, 2:47 AM waiting on comments, MD 'Merry Christmas. Quick question.' with the 8 sub-bullets on screen at 9:02 AM; Maya (lobby, coffee, watch 'Be home by 9') only as the cost. Jake speaks on screen ('I got you... a gift card.', lips on the desk rig, clean). Office stills varied: close used twice at different framings (1.8x face open, 1.15x end), desk once (talk 1.9x), plus 07-asleep and 3 new LTX shots (pharmacy bag, Maya lobby, watch in her hands). Weak spots, honest: 07-asleep has no rig (sideways face) so it only gets a camera move; Maya's face drifts a little inside her LTX take; the hands holding the watch read lighter than Maya's skin in the low light; md-shadow-falls is a reused library shot; the sub-bullet list is on screen ~1.6 s before the CTA; QA heard 'male' as 'mail' (homophone) and flagged the doc card at 5.4 s (false positive, frame checked: readable, top of his hair).",
+ "eye": 100.0,
+ "score": {
+  "total": 43.8,
+  "vs": "ep5-christmas-eve",
+  "per_metric": {
+   "eye": 60.0,
+   "aes": 0.0,
+   "warp": 0.0,
+   "alive": 100.0,
+   "frozen": 10.0,
+   "first_move": 60.0,
+   "longest_still": 53.6,
+   "voice_match": 43.999999999999986,
+   "loud_err": 46.666666666666664
+  }
+ }
+}

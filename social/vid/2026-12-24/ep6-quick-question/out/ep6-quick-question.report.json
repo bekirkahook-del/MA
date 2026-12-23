@@ -1,0 +1,121 @@
+{
+ "out": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep6/social/vid/2026-12-24/ep6-quick-question/out/ep6-quick-question.mp4",
+ "duration": 27.4,
+ "shots": 10,
+ "rendered": 6,
+ "cached": 4,
+ "segments_drawn": 6,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 69.3,
+  "composite": 20.9,
+  "audio+mux": 1.2,
+  "total": 98.8
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 24.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 27.4
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "27.40 vs 27.40"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.1
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.4
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "20.2 MB"
+  },
+  "_all_pass": false,
+  "every word is heard right": {
+   "pass": false,
+   "value": [
+    "male -> mail @11.55s"
+   ]
+  },
+  "right text on screen": {
+   "pass": false,
+   "value": [
+    "\"He slept at his\" @5.38s (18% off)",
+    "\"doc card\" @5.79s (18% off)"
+   ]
+  }
+ },
+ "hearing": {
+  "lufs": -14.1,
+  "checked": true,
+  "voice_misses": [
+   [
+    "male",
+    "mail",
+    11.55,
+    11.78
+   ]
+  ],
+  "mix_misses_first": [],
+  "mix_misses_left": [],
+  "dips": []
+ },
+ "credits": {
+  "voice": 147,
+  "stills_reused": 0,
+  "talk_shots": 1
+ },
+ "captions": [
+  "Christmas morning.",
+  "v24: FINAL FINAL.",
+  "He slept at his",
+  "desk.",
+  "At 2:47 AM,",
+  "waiting on comments,",
+  "the male secured",
+  "a gift.",
+  "Maya brought",
+  "a watch.",
+  "Be home by 9.",
+  "I got you...",
+  "a gift card.",
+  "She was gracious.",
+  "Which is worse.",
+  "Merry Christmas.",
+  "Quick question.",
+  "Eight sub-bullets."
+ ],
+ "sheet": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep6/social/vid/2026-12-24/ep6-quick-question/out/ep6-quick-question.sheet.jpg",
+ "build": "44099b08"
+}

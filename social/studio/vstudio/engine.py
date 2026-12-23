@@ -128,6 +128,16 @@ def _hash(obj, files=()):
     return h.hexdigest()[:14]
 
 
+def clip_len(p):
+    """Seconds of video in p (0 if unknown)."""
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p],
+                       capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
 def nframes(p):
     r = subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries',
                         'stream=nb_read_frames', '-of', 'csv=p=0', p], capture_output=True, text=True)
@@ -250,7 +260,19 @@ def render_shot(job):
         ss = job.get('start', 0)
         loop = ['-stream_loop', '-1'] if job.get('loop') else []   # default: hold the last frame, never restart
         # film grade (montage.py, LAION aesthetic 5.72 -> 5.82): contrast curve, +8% saturation, soft vignette
-        g = {'film': ['-vf', 'curves=preset=medium_contrast,eq=saturation=1.08,vignette=PI/6']}.get(job.get('grade'), [])
+        vf = {'film': 'curves=preset=medium_contrast,eq=saturation=1.08,vignette=PI/6'}.get(job.get('grade'), '')
+        # KUBRICK Dec 23 (Ep 6, ratchet frozen 7.3%): a clip shorter than its slot used to hold its last frame
+        # (a 3.6 s library take in a 4.3 s slot froze 1 s). Up to 35% short, play it slower instead, with real
+        # in-between frames (minterpolate in _fix_frames). `"fit": false` keeps the old hold.
+        if not loop and job.get('fit', True):
+            avail = clip_len(job['src']) - float(ss)
+            if 0 < avail < dur + 0.04 and avail >= dur * 0.65:
+                f = (dur + 0.1) / avail
+                vf = ','.join(x for x in (f'setpts={f:.4f}*PTS', vf) if x)
+                job['interp'] = True
+        g = ['-vf', vf] if vf else []
+        if job.get('interp') and 'setpts' in vf:
+            g += ['-fps_mode', 'passthrough']   # keep the stretched timestamps; no duplicated frames before minterpolate
         subprocess.run(['ffmpeg', '-v', 'error', '-y', *loop, '-ss', str(ss), '-i', job['src'],
                         '-an', '-t', f'{dur + 0.2:.3f}', *g, '-c:v', 'libx264', '-crf', '14', tmp], check=True)
     elif typ == 'color':
@@ -407,6 +429,8 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
             job.setdefault('engine', 'lips')   # in the cache key, so switching engines re-renders
             job['talk_cmd_rev'] = 2   # bump when the talk command line changes (v2: no forced lip/pose overrides)
             job['engine_rev'] = hashlib.sha1(open(os.path.join(STUDIO, 'talk', 'lips.py'), 'rb').read() + open(os.path.join(HERE, 'body.py'), 'rb').read() + open(os.path.join(STUDIO, 'talk', 'latentsync_cpu.py'), 'rb').read()).hexdigest()[:8]
+        if s.get('type') == 'clip':
+            job['clip_rev'] = 3    # v2: a clip up to 35% short of its slot is slowed, not frozen on its last frame
         if s.get('type') == 'color':
             job['color_rev'] = 2   # v2: drifting gradient (cache key, so old flat fills re-render)
         if s.get('type') == 'still':

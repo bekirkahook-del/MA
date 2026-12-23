@@ -1,0 +1,43 @@
+{
+ "shots": [
+  {
+   "id": "s03",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still at night, close-up of a small crumpled white paper pharmacy bag on a store checkout counter, a plain blank plastic gift card sticking out of the bag, harsh cold fluorescent store light, a dark night window with falling snow behind, empty 24-hour store at 2 AM, the bag fills the center of the frame, no people, no text, no logos",
+   "motion": "slow push in on the paper bag, snow falls past the dark window, the fluorescent light flickers once",
+   "frames": 97
+  },
+  {
+   "id": "s05",
+   "kind": "ltx",
+   "jake": false,
+   "init": "../../lib/shots/maya-scrubs-texting-morning/still.png",
+   "strengths": [
+    0.93,
+    0.97
+   ],
+   "prompt": "Pixar 3D animated film still at night before dawn, inside a grand marble bank building lobby with tall dark night windows, medium close-up of Maya, a young woman in her twenties with long dark wavy hair and warm brown skin, wearing light blue nurse scrubs under an open dark navy winter coat, holding two paper coffee cups in one hand and a small wrapped gift box with a red ribbon in the other, a warm hopeful smile, soft warm lobby lights, dark night outside, she fills the frame, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+   "motion": "Maya lifts the small gift box a little toward the camera and smiles warmly, steady camera",
+   "frames": 97,
+   "end": ""
+  },
+  {
+   "id": "s06",
+   "kind": "ltx",
+   "jake": false,
+   "strengths": [
+    1.0,
+    1.0
+   ],
+   "prompt": "Pixar 3D animated film still at night, extreme close-up of a small open dark gift box held in a young woman's cupped hand, inside it a simple silver wristwatch with a plain white face, a red ribbon untied beside it, warm soft lobby lamp light on the silver, dark night window far behind, shallow depth of field, the watch fills the center of the frame, no text, no numbers, no letters",
+   "motion": "very slow push in on the watch in the gift box, a soft glint of light slides across the silver",
+   "frames": 97,
+   "end": ""
+  }
+ ]
+}

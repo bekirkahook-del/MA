@@ -60,7 +60,7 @@ def shell(slug, title, h1, desc, lede, body, faqs, script, kind="WebApplication"
 {''.join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in ld)}
 {NUNITO}
 </head><body>
-<header class="top"><div class="wrap"><a class="brand" href="/">M<span>&amp;</span>A</a><a class="topcta" href="/">Train free</a></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/">M<span>&amp;</span>A</a><a class="topcta" href="/">Start training</a></div></header>
 <main class="wrap"><p class="crumb"><a href="/">M&amp;A Prep</a> › <a href="/tools/">Free tools</a></p><h1>{e(h1)}</h1><div class="lede">{''.join(f'<p>{x}</p>' for x in lede)}</div>
 {body}
 {('<h2>Common questions</h2>' + faq_html) if faqs else ''}

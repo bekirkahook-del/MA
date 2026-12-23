@@ -1,0 +1,222 @@
+{
+ "title": "No public school in the top 5? Jake was wrong.",
+ "out": "out/v2-public-top5.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.3,
+   "keep": 0.18
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24,
+  "skip": 2.5,
+  "floor": 0.3
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "script": "Jake says no public school makes the top five for business. He's very sure. U.S. News 2027, undergrad business. One: Wharton. Two: MIT. Three: Berkeley. Public. Tied for four: NYU, and Michigan. Also public. Two of the top five are public schools. Jake goes to a private one. He's quiet now. Where does your school land? Practice the interview at mnaprep dot com slash play.",
+ "credits": {
+  "voice_est": 170,
+  "new_stills_est": 0
+ },
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/professor-bold-dorm.jpg",
+   "at": 0,
+   "move": "push",
+   "zoom": [
+    1.8,
+    1.0,
+    0.35,
+    1.3
+   ],
+   "act": "proud"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
+   "at": "w:He's-0.05",
+   "move": "punch",
+   "punch": "w:sure."
+  },
+  {
+   "type": "color",
+   "at": "w:U.S.-0.05",
+   "todo": "U.S. News 2027 undergrad business title board"
+  },
+  {
+   "type": "color",
+   "at": "w:One:-0.05",
+   "todo": "#1 Wharton (private, grey tag)"
+  },
+  {
+   "type": "color",
+   "at": "w:Two:-0.05",
+   "todo": "#2 MIT (private, grey tag)"
+  },
+  {
+   "type": "color",
+   "at": "w:Three:-0.05",
+   "todo": "#3 Berkeley + PUBLIC stamp (yellow) on 'Public.'"
+  },
+  {
+   "type": "color",
+   "at": "w:Tied-0.05",
+   "todo": "T-4 NYU (private) + Michigan with PUBLIC stamp on 'Also public.'"
+  },
+  {
+   "type": "color",
+   "at": "w:Also-0.05",
+   "todo": "Michigan PUBLIC stamp slams"
+  },
+  {
+   "type": "color",
+   "at": "w:Two#2-0.05",
+   "todo": "2 OF 5 stat board"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "at": "w:Jake#2-0.05",
+   "move": "punch",
+   "punch": "w:one.",
+   "zoom": [
+    1.2,
+    1.2,
+    1.0,
+    0.1
+   ]
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/facepalm-dorm-night.jpg",
+   "at": "w:He's#2-0.05",
+   "move": "punch",
+   "punch": "w:now."
+  },
+  {
+   "type": "color",
+   "at": "w:Where-0.05",
+   "todo": "end card background"
+  },
+  {
+   "type": "color",
+   "at": "w:Practice-0.05",
+   "todo": "end card pulse"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:He's-0.05",
+   "lines": [
+    "Jake says no public school",
+    "makes the top five."
+   ],
+   "y": 1300,
+   "lint_ok": true,
+   "hide_captions": true
+  },
+  {
+   "kind": "text",
+   "from": "w:One:-0.05",
+   "to": "w:Two#2-0.05",
+   "lines": [
+    [
+     "#1 WHARTON \u00b7 #2 MIT",
+     64,
+     "white"
+    ],
+    [
+     "#3 BERKELEY \u00b7 T-4 NYU, MICHIGAN",
+     56,
+     "yel"
+    ]
+   ],
+   "zone": "lower",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business \u00b7 ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Two#2-0.05",
+   "to": "w:Jake#2-0.05",
+   "lines": [
+    [
+     "2 OF 5",
+     170,
+     "yel"
+    ],
+    [
+     "TOP 5 ARE PUBLIC",
+     60,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027"
+  },
+  {
+   "kind": "text",
+   "from": "w:He's-0.05",
+   "to": "end",
+   "lines": [
+    [
+     "Jake is fictional \u00b7 AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  },
+  {
+   "kind": "cta",
+   "from": "w:Where-0.05",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com/play",
+    "Level 1 \u00b7 5 min \u00b7 free to start"
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:sure..end+0.05",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:public.#2.end+0.05",
+   "gain": 0.6
+  },
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:now..end+0.05",
+   "gain": 0.8
+  }
+ ],
+ "captions": {
+  "phrases": [
+   [
+    "mnaprep dot com slash play",
+    "mnaprep.com/play"
+   ]
+  ],
+  "highlight": [
+   "Public.",
+   "public.",
+   "Wharton.",
+   "quiet"
+  ]
+ }
+}

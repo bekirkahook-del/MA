@@ -1,0 +1,5 @@
+{
+ "fails": [],
+ "best": "13-17.2 s board fills #3, #2, #1 then T-4 NYU Stern = Michigan Ross in red",
+ "worst": "22-23 s CTA card half drawn while URL is spoken; spoken CTA differs from on-screen PREP line (minor)"
+}

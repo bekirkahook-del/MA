@@ -149,3 +149,4 @@
 2026-12-22 15:4x ET ARGUS: no new videos (dep-cash 2:30 PM + nyu-wrong 6 PM missing, no APOLLO/ATHENA lines); 2nd-day miss reevaluated (D-1 buffer)
 2026-12-22 20:34 ET | DEPLOY | ok | staging batch: partner codes in DB + partner dashboard upgrade + guide plan bar fix + Emory IB guide + snapshot; fixed merge conflict + videom8 repack first; tests 270/270 | 15 Netlify credits
 2026-12-22 (finished 20:4x ET) APOLLO ok-late: 'Depreciation +$10. Cash up or down? Guess.' critic 85; 15.5 h stall missed 2:30 PM -> TT 481581134 Dec 23 9:30 AM, IG 481587352 + FB 481587548 9:40 AM; 183 cr; whisper matcher fix
+2026-12-22 ATHENA ok (late): 'NYU is #1? Jake was wrong.' judges 100/100 (r1 85); TT 481584178 8:45 PM, IG 481591410 + FB 481592012 8:55 PM; 190 cr; 6 PM slot missed: worker idle ~15 h after hosting

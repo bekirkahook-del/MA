@@ -39,3 +39,4 @@ Balance check = 242,266 limit minus account_get_usage character_count.
 | 2026-12-22 | Bekir request: finance careers tier list D->S (critic 90, posted 12 PM): Liam voice 414 + first take 318 discarded after the brief added a criteria intro; 0 stills | 732 | ~75,249 |
 | 2026-12-23 | KUBRICK Jake Ep 5 Christmas Eve: Magellan narrator 149 + Liam (Jake line) 18, 1 take each; 1 LTX shot local (0); rigs/talk/PiP local (0) | 167 | |
 | 2026-12-22 | APOLLO v1 dep-cash guess ad (critic 85, posted Dec 23 9:30 AM after a 15.5 h stall): Liam voice 183; 0 stills | 183 | ~75,066 |
+| 2026-12-22 | ATHENA v2 NYU-wrong ranked: Liam voice 190; 0 new stills (typed rank boards) | 190 | ~74,547 |

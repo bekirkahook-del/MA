@@ -201,3 +201,10 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Change (rethink, per the twice rule): schedule FIRST, finish later. As soon as the critic passes and the file is hosted, create the 3 Metricool posts in one batch before writing report/ledger/commit. And the brief's slot should not sit 4+ h after the build: if the video is ready early, schedule it at the brief's slot anyway (Metricool holds it), so a later stall cannot cost the slot. Added to README Posting rules.
 - 7-day test: Dec 23-29, every critic-passed V1 is in getScheduledPosts within 10 minutes of hosting; 0 missed slots from stalls.
 - Plan update: if a third stall costs a slot, move APOLLO from the persistent session to a fresh session per run (create_new_session_on_fire) so no stalled worker carries over.
+
+## 2026-12-22 ATHENA: V2 missed the 6 PM slot (posted 8:45/8:55 PM)
+- Facts: the video was built, judged (100/100) and hosted by 5:25 AM ET. The worker restarted before scheduling, and the session sat idle about 15 h. The 6 PM create was then refused as being in the past.
+- Root cause: scheduling was the last step, and it ran only while the session was alive. Restarts (Dec 10, 13, 14, 21, 22) keep landing between "ready" and "scheduled".
+- One change: schedule on Metricool the moment the judges pass. createScheduledPost takes a future time, so a ready video is safe even if the session dies afterwards. Added to report.md "What to improve" #3; ATHENA follows it from Dec 23.
+- 7-day test: every V2 that passes the judges has its 3 post ids within 10 min of the verdict (check runs.log times through Dec 29).
+- Plan: no change to slots.

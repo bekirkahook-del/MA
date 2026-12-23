@@ -8,6 +8,20 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-23 (Wed, 1:20 AM ET) PROMETHEUS site run #15: DEMETER (Vanderbilt) + header copy
+**Scoreboard:** 41 accounts total, 0 today, 2 in the last 7 d (prev 7 d: 3). Visits Dec 21/22: 29 / 16 (22 / 11 cities, no bot day). 0 JS-error visits.
+**Shipped:** deploys Dec 22 20:33 and 22:54 ET. The plan bar fix `435abb90` and Emory `df8a7b66` are live. Live phone check on the Emory page: bar is 366x71 px, no JS errors, outcomes section present.
+**Funnel since Dec 21:** sp_card_first 20, lesson_open 7, guide_gate_shown 15, guide_gate_seen 9, gate_keep 1, gate sign-up clicks 0, guide_bar_shown 12, bar clicks 0 (the fix only went live last night).
+**Re-checks:** gate copy (live Dec 21) on Dec 24-28. Plan bar (live Dec 22, baseline 0 clicks / 74 shown) on Dec 25-29.
+**HELIOS: header button copy.** All 1,169 guide, tool, deals and cheat-sheet pages had a header button reading "Train free", which breaks the free-to-start rule. It now reads "Start training" (staging `a1dcfe2a`), in the pages and in their 6 generators (build.py, cheatsheet.py, tools.py, topclusters.py, excel_hub_build.py, guides_hub.py). The Home page was not touched. Tests 270/0.
+**DEMETER: Vanderbilt IB page deepened** (staging `89c4e0e2`), from the Vanderbilt Career Center's Class of 2025 outcomes:
+- 97% knowledge rate. 90.5% were employed or in grad school: 61% full-time, 22% continuing education.
+- Accounting & finance was the top industry at 25%. New York was the top destination with 314, ahead of Nashville with 301.
+- Employers: Capital One 25, JPMorganChase 18, BofA 11. Goldman, Bain and McKinsey each hired fewer than 10. Median full-time U.S. income $85K.
+- UCLA was skipped because its outcomes are only in an interactive dashboard, with nothing citable.
+**Staging note:** staging also deletes js/srs.js and tests/srs.test.mjs. That is intentional (`4d13baf3`, review queue removed).
+**Next DEMETER:** Harvard, Boston College, Texas A&M, Berkeley Haas (thin), UCLA (dashboard only).
+
 ## 2026-12-22 (Tue) PROMETHEUS outreach run #9: 3 creator emails, 2 replies
 **Scoreboard** (Supabase): 41 accounts total, 0 today, 2 in the last 7 d. Email/gso visits: 12 all-time (no change).
 **Replies:** Pete (@peteslife4) declined, he only does fixed-fee deals (marked replied, no bump). Jamari said /partner/ shows his account (jamarim03@gmail.com, LinkedIn sign-in) isn't linked to a code. Cause: there's no `partner_owner/jamari50` docs row (arjun50 and kenzo50 have one). The fix insert `{"uids":["d7e9af49-…"]}` was blocked by the permission check and still needs to be made. I haven't replied to Jamari yet; reply once the row exists.

@@ -147,3 +147,4 @@
 2026-12-22 13:4x ET PROMETHEUS site #14: 41 acct (7d 2, prev 3); HELIOS plan bar full-width on phones 435abb90 (0/74 clicks baseline); DEMETER Emory outcomes df8a7b66; main vstudio tests fixed a4b99a6b; tests 251/0 main, 256/0 staging
 2026-12-22 KUBRICK RANKED-guarantee skip: RANKED posted Dec 20 (Big Ten) + Dec 21 (state map); 0 cr; Patriot re-checked -> Dec 25; A-10 prepped -> Dec 28 (GW T-50 ... VCU T-116, UMass excluded)
 2026-12-22 15:4x ET ARGUS: no new videos (dep-cash 2:30 PM + nyu-wrong 6 PM missing, no APOLLO/ATHENA lines); 2nd-day miss reevaluated (D-1 buffer)
+2026-12-22 20:34 ET | DEPLOY | ok | staging batch: partner codes in DB + partner dashboard upgrade + guide plan bar fix + Emory IB guide + snapshot; fixed merge conflict + videom8 repack first; tests 270/270 | 15 Netlify credits

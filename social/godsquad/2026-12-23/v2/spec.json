@@ -26,7 +26,7 @@
  "shots": [
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/professor-bold-dorm.jpg",
+   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
    "at": 0,
    "move": "push",
    "zoom": [
@@ -39,52 +39,73 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
+   "img": "../../../vid/lib/jake/professor-bold-dorm.jpg",
    "at": "w:He's-0.05",
    "move": "punch",
    "punch": "w:sure."
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/b0.jpg",
    "at": "w:U.S.-0.05",
-   "todo": "U.S. News 2027 undergrad business title board"
+   "move": "punch",
+   "punch": "w:undergrad"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/b1.jpg",
    "at": "w:One:-0.05",
-   "todo": "#1 Wharton (private, grey tag)"
+   "move": "punch",
+   "punch": "w:Wharton."
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/b2.jpg",
    "at": "w:Two:-0.05",
-   "todo": "#2 MIT (private, grey tag)"
+   "move": "punch",
+   "punch": "w:MIT."
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/b3a.jpg",
    "at": "w:Three:-0.05",
-   "todo": "#3 Berkeley + PUBLIC stamp (yellow) on 'Public.'"
+   "move": "punch",
+   "punch": "w:Berkeley."
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/b3.jpg",
+   "at": "w:Public.-0.05",
+   "move": "punch",
+   "punch": "w:Public."
+  },
+  {
+   "type": "still",
+   "img": "boards/b4.jpg",
    "at": "w:Tied-0.05",
-   "todo": "T-4 NYU (private) + Michigan with PUBLIC stamp on 'Also public.'"
+   "move": "punch",
+   "punch": "w:Michigan."
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/b5.jpg",
    "at": "w:Also-0.05",
-   "todo": "Michigan PUBLIC stamp slams"
+   "move": "punch",
+   "punch": "w:public.#2"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/b6.jpg",
    "at": "w:Two#2-0.05",
-   "todo": "2 OF 5 stat board"
+   "move": "punch",
+   "punch": "w:five#2"
   },
   {
    "type": "still",
    "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
    "at": "w:Jake#2-0.05",
    "move": "punch",
-   "punch": "w:one.",
+   "punch": "w:private",
    "zoom": [
     1.2,
     1.2,
@@ -97,17 +118,13 @@
    "img": "../../../vid/lib/jake/facepalm-dorm-night.jpg",
    "at": "w:He's#2-0.05",
    "move": "punch",
-   "punch": "w:now."
+   "punch": "w:quiet"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
    "at": "w:Where-0.05",
-   "todo": "end card background"
-  },
-  {
-   "type": "color",
-   "at": "w:Practice-0.05",
-   "todo": "end card pulse"
+   "move": "push"
   }
  ],
  "cards": [
@@ -125,51 +142,11 @@
   },
   {
    "kind": "text",
-   "from": "w:One:-0.05",
-   "to": "w:Two#2-0.05",
-   "lines": [
-    [
-     "#1 WHARTON \u00b7 #2 MIT",
-     64,
-     "white"
-    ],
-    [
-     "#3 BERKELEY \u00b7 T-4 NYU, MICHIGAN",
-     56,
-     "yel"
-    ]
-   ],
-   "zone": "lower",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business \u00b7 ties share a rank"
-  },
-  {
-   "kind": "text",
-   "from": "w:Two#2-0.05",
-   "to": "w:Jake#2-0.05",
-   "lines": [
-    [
-     "2 OF 5",
-     170,
-     "yel"
-    ],
-    [
-     "TOP 5 ARE PUBLIC",
-     60,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027"
-  },
-  {
-   "kind": "text",
    "from": "w:He's-0.05",
    "to": "end",
    "lines": [
     [
-     "Jake is fictional \u00b7 AI-generated",
+     "Jake is fictional · AI-generated",
      40,
      "grey"
     ]
@@ -179,12 +156,12 @@
   },
   {
    "kind": "cta",
-   "from": "w:Where-0.05",
+   "from": "w:Practice-0.05",
    "to": "end",
    "lines": [
     "Comment \"PREP\" for the course",
     "mnaprep.com/play",
-    "Level 1 \u00b7 5 min \u00b7 free to start"
+    "Level 1 · 5 min · free to start"
    ]
   }
  ],

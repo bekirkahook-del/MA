@@ -144,7 +144,9 @@ Core training, guides and tools are free. Start at https://mnaprep.com/ ; about 
 - [60-second finance mental math test](https://mnaprep.com/tools/mental-math-test/): How fast is your mental math? A free 60-second drill with the kind of math finance interviewers ask: multiplication, percentages and growth rates.
 - [Networking email generator](https://mnaprep.com/tools/networking-email-generator/): Free cold email generator for finance students. Fill in a few details and get a networking email, a LinkedIn note.
 - [Free networking tracker and cold email pack](https://mnaprep.com/tools/networking-templates/): Free Excel networking tracker and 8 fill-in-the-blank cold emails for finance recruiting. Track outreach.
-- [Case competition deck builder](https://mnaprep.com/tools/case-competition-deck-builder/): Turn your case competition file into a consulting-style slide deck: one point per slide, built only from your case, downloaded as editable PowerPoint. First deck free.
+- [Case competition deck builder](https://mnaprep.com/tools/case-competition-deck-builder/): Turn your case competition file into a consulting-style slide deck: one point per slide, built only from your case, with speaker notes, judge Q&A and PowerPoint/PDF export (storyline preview free, full deck with Pro).
+
+
 
 
 ## Free Excel templates

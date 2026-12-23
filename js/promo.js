@@ -38,8 +38,16 @@
     (function lift(){var cn=document.querySelector(".ma-cn");if(!document.body.contains(d))return;
       d.style.bottom=cn&&cn.getClientRects().length&&getComputedStyle(cn).display!=="none"?(cn.getBoundingClientRect().height+24)+"px":"16px";setTimeout(lift,800)})()}
 
+  /* Sign-up attribution (Dec 22, 2026): once signed in, report the partner link this browser came from, once per code.
+     The server only counts it for an account made in the last 7 days, first partner wins, and never the partner's own account. */
+  function attribute(){var c=promo();if(!c)return;try{if(localStorage.getItem("maRefSent")===c)return}catch(e){}
+    var src="";try{src=(JSON.parse(localStorage.getItem("maPromo")||"{}")||{}).s||""}catch(e){}
+    var sb=window.MA_AUTH&&MA_AUTH.sb;if(!sb)return;
+    sb.auth.getSession().then(function(r){var ses=r&&r.data&&r.data.session;if(!ses)return;
+      return fetch("/.netlify/functions/partner",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+ses.access_token},body:JSON.stringify({action:"attribute",code:c,src:src})})
+        .then(function(x){if(x.ok)try{localStorage.setItem("maRefSent",c)}catch(e){}})}).catch(function(){})}
   function after(s){
-    if(s){var n=null;try{n=JSON.parse(localStorage.getItem("maNext")||"null")}catch(e){}
+    if(s){attribute();var n=null;try{n=JSON.parse(localStorage.getItem("maNext")||"null")}catch(e){}
       if(n&&n.p&&n.t>Date.now()){try{localStorage.removeItem("maNext")}catch(e){}location.href=n.p;return}
       try{if(localStorage.getItem("maPromoGo")){localStorage.removeItem("maPromoGo");if(promo()&&!paid())setTimeout(toPro,400)}}catch(e){}
     }else if(auth==="up"||auth==="in"){

@@ -6134,10 +6134,16 @@ if __name__ == '__main__':
   A2  unsourced crowd claims ("almost everyone says", "most people", "real interview question")
   A4  AI voice/visuals but no AI label
   B2  hook score 0-5 on the first line / slide-1 headline (number, conflict, curiosity, short, no slow opener)
+  H1  CAROUSEL HOOK GATE (Bekir, Dec 22, 2026: "they don't have any hooks. They just say your resume is 2 pages long"):
+      for every carousel/slide post (format "carousel" or a "slide1" field), slide 1 text AND caption line 1 must be
+      a question, conflict or curiosity aimed at the viewer, <= 10 words, never a flat statement.
+      Fail: "Your resume is 2 pages long."  Pass: "Is your resume too long?", "Want your resume to look like this?"
 Input: JSON file, one post or a list:
   {"platform":"tiktok|instagram|facebook|youtube|pinterest","text":"...","hook":"slide 1 / cold-open text",
    "firstComment":"...","link":"...","ai":true,"aiLabel":true,"source":"P&Q Sept 2026"}
-Usage: python3 social/studio/copygate.py posts.json   (exit 1 if any post fails)"""
+Usage: python3 social/studio/copygate.py posts.json   (exit 1 if any post fails)
+       python3 social/studio/copygate.py --carousel spec.json   (render.js / tabledeck spec: slide 1 + caption of every deck)
+       python3 social/studio/copygate.py --hook "Is your resume too long?"   (one line)"""
 import sys, re, json
 
 SLOW = re.compile(r"^(meet|remember|hey|so[, ]|today|in this video|let'?s talk|welcome|did you know that)", re.I)
@@ -6156,6 +6162,53 @@ def hook_score(h):
     if h and not SLOW.match(h): s.append('fast open')
     return len(s), s
 
+# ---- H1 carousel hook gate -------------------------------------------------------------------------------
+VIEWER = re.compile(r"\b(you|your|you'?re|you'?d|you'?ve|yours|yourself|u|ur)\b", re.I)
+IMPERATIVE = re.compile(r"^[\"'“]?(guess|spot|pick|name|find|fix|stop|try|test|swipe|rate|compare|which|want|can|could|would|do|does|did|is|are|was|has|have|still|ever)\b", re.I)
+QSTART = re.compile(r"^[\"'“]?(do|does|did|is|are|was|has|have|can|could|would|will|want|still|ever|which|what|who|how|why|where|when)\b", re.I)
+TRIGGER = re.compile(r"\b(wrong|trap|mistake|never|stop|lie|myth|vs\.?|beat|lost|crash|why|secret|actually|guess|which|"
+                     r"kill\w*|ruin\w*|reject\w*|ding\w*|fail\w*|red flags?|green flags?|too (long|short|much|late)|not good enough|"
+                     r"criticiz\w*|worse|costs? you|losing|looks? like this|like this|nobody|before you)\b", re.I)
+
+def strip_html(h):
+    h = h or ''
+    m = re.search(r'<h1[^>]*>(.*?)</h1>', h, re.S | re.I) or re.search(r'<h2[^>]*>(.*?)</h2>', h, re.S | re.I)
+    if m: h = m.group(1)
+    else: h = re.sub(r'<div class="kicker">.*?</div>', ' ', h, flags=re.S)
+    h = re.sub(r'<[^>]+>', ' ', h).replace('&amp;', '&').replace('&nbsp;', ' ')
+    return re.sub(r'\s+', ' ', h).strip()
+
+def carousel_hook(h):
+    """True/False + reasons. Slide 1 or caption line 1 of a carousel: question / conflict / curiosity aimed at the viewer."""
+    h = strip_html(h) if '<' in (h or '') else (h or '').strip().split('\n')[0].strip()
+    core = re.sub(r'[^\w\s?\'’“”"$%&/-]', ' ', h)          # emoji off
+    words = [w for w in core.split() if re.search(r'\w', w)]
+    why = []
+    if not words: return False, ['empty hook']
+    if len(words) > 10: why.append(f'{len(words)} words (max 10)')
+    if SLOW.match(h): why.append('slow opener')
+    bare = re.sub(r'["“][^"”]*["”]', ' ', h)                 # a quoted question ("Why IB?") is not the hook's question
+    q = '?' in bare or ('?' in h and bool(QSTART.match(h)))
+    aimed = bool(VIEWER.search(bare) or IMPERATIVE.match(bare))
+    trig = bool(TRIGGER.search(bare))
+    if not (q or (aimed and trig)):
+        why.append('flat statement: ask the viewer a question ("Is your resume too long?") or add conflict/curiosity aimed at them')
+    elif not aimed and not q:
+        why.append('not aimed at the viewer (use you/your or a question)')
+    return not why, why
+
+def gate_spec(spec):
+    """render.js / tabledeck / list-of-posts spec -> list of (where, text, ok, why)."""
+    out = []
+    decks = spec.get('decks') if isinstance(spec, dict) and 'decks' in spec else None
+    items = list(decks.items()) if decks else ([(spec.get('key', 'deck'), spec)] if isinstance(spec, dict) else [(d.get('key', f'#{i}'), d) for i, d in enumerate(spec, 1)])
+    for key, d in items:
+        s1 = (d.get('slides') or [None])[0] if d.get('slides') else (d.get('hook') or d.get('slide1') or d.get('question'))
+        ok, why = carousel_hook(s1); out.append((f'{key} slide 1', strip_html(s1) if s1 and '<' in s1 else s1, ok, why))
+        if d.get('caption'):
+            ok, why = carousel_hook(d['caption']); out.append((f'{key} caption line 1', d['caption'].split('\n')[0], ok, why))
+    return out
+
 def check(p):
     plat = p.get('platform', '').lower(); text = p.get('text', '') or ''; fails, warns = [], []
     if plat == 'pinterest':
@@ -6172,11 +6225,23 @@ def check(p):
     sc, why = hook_score(p.get('hook') or text)
     if sc < 3: fails.append(f'B2 hook {sc}/5 ({", ".join(why) or "nothing"}): add a number or conflict, cut to <=10 words')
     elif sc < 4: warns.append(f'B2 hook {sc}/5 ({", ".join(why)}): good, could be sharper')
+    if (p.get('format') or '').lower() in ('carousel', 'slides', 'slide') or p.get('slide1'):
+        for label, t in (('slide 1', p.get('slide1') or p.get('hook')), ('caption line 1', text)):
+            ok, why = carousel_hook(t)
+            if not ok: fails.append(f'H1 carousel {label} is not a hook ({"; ".join(why)}): {(t or "")[:60]!r}')
     if plat == 'tiktok' and len(text) > 2200: fails.append('F1 TikTok text over 2,200 chars')
     return sc, fails, warns
 
 def main(a):
     if not a: print(__doc__); return 2
+    if a[0] == '--hook':
+        ok, why = carousel_hook(' '.join(a[1:])); print(('PASS' if ok else 'FAIL') + '  ' + '; '.join(why)); return 0 if ok else 1
+    if a[0] == '--carousel':
+        rows = gate_spec(json.load(open(a[1]))); bad = 0
+        for where, t, ok, why in rows:
+            bad += not ok; print(f"{'PASS' if ok else 'FAIL'}  {where:28} {(t or '')[:60]!r}" + ('' if ok else '  -> ' + '; '.join(why)))
+        print('CAROUSEL HOOK GATE: ' + ('ALL PASS' if not bad else f'{bad} FAIL -> rewrite slide 1 / caption line 1 as a hook'))
+        return 1 if bad else 0
     d = json.load(open(a[0])); posts = d if isinstance(d, list) else [d]; bad = 0
     for i, p in enumerate(posts, 1):
         sc, fails, warns = check(p); bad += bool(fails)
@@ -7148,6 +7213,62 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+#@@ FILE hookfix.py
+#!/usr/bin/env python3
+"""Hook Fix: repaint the slide-1 headline of an already-rendered white "bluechipfinancial / M&A Prep" carousel slide
+with a new hook (Bekir, Dec 22, 2026: carousels need hooks, not flat statements). Keeps everything else on the slide.
+The new hook must pass the carousel hook gate (copygate.carousel_hook) or nothing is written.
+Usage: python3 social/studio/hookfix.py IN.jpg OUT.jpg "Do you freeze at *“Why investment banking?”*" [--top 330 --bottom 900]
+  *words* = blue accent. Text wraps to the box (x 90..990), font Inter Display Black, auto-sized 80..130 px."""
+import sys, os, argparse
+from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, os.path.dirname(__file__))
+from copygate import carousel_hook
+
+NAVY, BLUE, WHITE = (8, 28, 91), (0, 80, 255), (255, 255, 255)
+FONT = "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf"
+
+def tokens(text):
+    out, blue = [], False
+    for part in text.split('*'):
+        for w in part.split():
+            out.append((w, blue))
+        blue = not blue
+    return out
+
+def layout(draw, toks, size, width):
+    f = ImageFont.truetype(FONT, size); sp = draw.textlength(' ', font=f); lines, cur, cw = [], [], 0
+    for w, b in toks:
+        wl = draw.textlength(w, font=f)
+        if cur and cw + sp + wl > width: lines.append(cur); cur, cw = [], 0
+        cw += (sp if cur else 0) + wl; cur.append((w, b, wl))
+    if cur: lines.append(cur)
+    return f, sp, lines
+
+def main(a=None):
+    ap = argparse.ArgumentParser(); ap.add_argument('src'); ap.add_argument('out'); ap.add_argument('text')
+    ap.add_argument('--top', type=int, default=330); ap.add_argument('--bottom', type=int, default=900)
+    ap.add_argument('--left', type=int, default=90); ap.add_argument('--right', type=int, default=990)
+    o = ap.parse_args(a)
+    ok, why = carousel_hook(o.text.replace('*', ''))
+    if not ok: print('HOOK GATE FAIL:', '; '.join(why)); return 1
+    im = Image.open(o.src).convert('RGB'); d = ImageDraw.Draw(im)
+    d.rectangle([o.left - 10, o.top, o.right + 30, o.bottom], fill=WHITE)
+    toks, box_w, box_h = tokens(o.text), o.right - o.left, o.bottom - o.top
+    for size in range(130, 78, -4):
+        f, sp, lines = layout(d, toks, size, box_w); lh = int(size * 1.08)
+        if lh * len(lines) <= box_h: break
+    else: print('hook too long for the box'); return 1
+    y = o.top + (box_h - lh * len(lines)) // 2
+    for ln in lines:
+        x = o.left
+        for w, b, wl in ln:
+            d.text((x, y), w, font=f, fill=BLUE if b else NAVY); x += wl + sp
+        y += lh
+    im.save(o.out, quality=92); print(o.out, f'{size}px', len(lines), 'lines'); return 0
+
+if __name__ == '__main__': sys.exit(main())
 
 #@@ FILE idlock.py
 #!/usr/bin/env python3

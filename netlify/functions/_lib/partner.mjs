@@ -9,7 +9,7 @@
 //  3. Full refund or dispute -> voidSale(): unpaid rows are voided; already-paid rows get the transfer reversed.
 // The ledger is docs col "partner_sales" (server-only, uid null, so row-level security hides it from every browser).
 // The partner's own record is docs col "partner_owner" (same protection): {uids:[...site accounts], acct:"acct_..."}.
-import { SB_URL, getDoc, stripe } from "./common.mjs";
+import { SB_URL, getDoc, stripe, tierOf } from "./common.mjs";
 import { svc } from "./mail.mjs";
 import { canon } from "./identity.mjs";
 
@@ -291,4 +291,138 @@ export function summarize(rows, now = Date.now()) {
   }
   sales.sort((a, b) => (a.at < b.at ? 1 : -1));
   return { ...t, sales: sales.slice(0, 100) };
+}
+
+// ---- sign-up attribution + partner dashboard data (Dec 22, 2026) ----
+// Free sign-ups are recorded too, not only paid ones: docs col "partner_refs", id = the new account's id (server-only, uid null).
+// One partner per account, first touch wins and is locked (insert ignores duplicates). Only masked contact details are stored,
+// so the partner page can show "ja***@g***.com" without the raw email ever leaving the server.
+export const ATTR_MAX_AGE_MS = 7 * 864e5; // a sign-up counts only if the account is at most 7 days old when it reports the code
+export function maskEmail(e) {
+  const [u, d] = String(e || "").trim().toLowerCase().split("@");
+  if (!u || !d) return "";
+  const dot = d.indexOf(".");
+  return u.slice(0, 2) + "***@" + (dot > 0 ? d[0] + "***" + d.slice(dot) : d[0] + "***");
+}
+export function maskName(n) {
+  const parts = String(n || "").trim().split(/\s+/).filter((x) => /\p{L}/u.test(x));
+  if (!parts.length) return "";
+  const first = parts[0].slice(0, 20);
+  return parts.length > 1 ? `${first} ${parts[parts.length - 1][0].toUpperCase()}.` : first;
+}
+const srcOk = (s) => { const x = String(s || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 20); return x || "link"; };
+const metaName = (u) => (u && u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || "";
+const refRow = (p, who, src, now) => ({ partner: p.code, at: new Date(now).toISOString(), src: srcOk(src), who: maskEmail(who.email), name: maskName(who.name), created: who.created || null });
+
+// Called by the signed-in new account (from the stored partner link). Returns {ok, code, already?} or {why}.
+export async function attributeSignup(user, code, src, now = Date.now()) {
+  if (!user || !user.id) return { why: "signin" };
+  const p = await findPartner(code);
+  if (!p) return { why: "bad" };
+  const created = Date.parse(user.created_at || "");
+  if (!created || now - created > ATTR_MAX_AGE_MS) return { why: "old" };
+  if ((await isPartnerSelf(p, user)) || (await partnerForUser(user))) return { why: "self" };
+  const fresh = await insertDoc("partner_refs", user.id, refRow(p, { email: user.email, name: metaName(user), created: user.created_at }, src, now));
+  if (fresh) return { ok: true, code: p.code };
+  const cur = await getDoc("partner_refs", user.id).catch(() => null);
+  return { ok: true, code: (cur && cur.partner) || p.code, already: true };
+}
+// A paid checkout with the code always counts as that partner's sign-up (no age check: they paid with it).
+export async function noteCheckoutRef(p, uid, email, now = Date.now()) {
+  if (!uid) return false;
+  return insertDoc("partner_refs", uid, refRow(p, { email }, "checkout", now));
+}
+async function readAll(url) {
+  const r = await fetch(url, { headers: svc(), signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error("partner read failed: " + r.status);
+  return r.json();
+}
+export const listRefs = (code) => readAll(`${SB_URL}/rest/v1/docs?col=eq.partner_refs&data->>partner=eq.${encodeURIComponent(code)}&select=id,data&limit=2000`);
+export async function billsFor(uids) {
+  const out = {};
+  for (let i = 0; i < uids.length; i += 80) {
+    const chunk = uids.slice(i, i + 80).filter((u) => /^[0-9a-f-]{8,40}$/i.test(u));
+    if (!chunk.length) continue;
+    for (const r of await readAll(`${SB_URL}/rest/v1/docs?col=eq.billing&id=in.(${chunk.join(",")})&select=id,data`)) out[r.id] = r.data;
+  }
+  return out;
+}
+// ET calendar day (same days the stats page uses).
+export const etDay = (t) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(t));
+const visitSince = (now, days) => etDay(now - (days - 1) * 864e5);
+// Link visitors: one row per visitor per ET day whose visit carried utm_campaign=<code> (the /join/ link adds it).
+export async function visitDays(code, now = Date.now(), days = 30) {
+  const rows = await readAll(`${SB_URL}/rest/v1/docs?col=eq.visits&id=gte.${visitSince(now, days)}&data->>cmp=eq.${encodeURIComponent(code)}&select=id&limit=5000`);
+  return rows.map((r) => String(r.id).slice(0, 10));
+}
+
+// Pure: everything the partner page shows, from the raw rows. Nothing here can leak a buyer's raw email.
+const PAID_TIERS = ["pro", "season", "max"];
+export function buildDashboard({ refs = [], sales = [], bills = {}, visits = [], now = Date.now(), days = 30 }) {
+  const byUid = new Map();
+  for (const { id, data: d } of refs) if (d) byUid.set(id, { uid: id, at: d.at, who: d.who || "", name: d.name || "", src: d.src || "link" });
+  const live = (s) => s && s.status !== "self";
+  for (const { data: d } of sales) {
+    if (!live(d)) continue;
+    const r = byUid.get(d.buyer) || { uid: d.buyer, at: d.at, who: maskEmail(d.email), name: "", src: "checkout" };
+    r.sale = d; byUid.set(d.buyer, r);
+  }
+  const list = [...byUid.values()].map((r) => {
+    const s = r.sale, gone = s && ["void", "reversed", "clawback_failed"].includes(s.status);
+    const tier = tierOf(bills[r.uid] || null, now);
+    const status = s && !gone ? "pro_code" : PAID_TIERS.includes(tier) ? "pro" : tier === "trial" || tier === "club" ? "trial" : gone ? "refunded" : "free";
+    return { at: r.at, who: r.who, name: r.name, src: r.src, status, cents: s && !gone ? s.cents : 0,
+      pay: s ? { status: s.status, payAfter: s.payAfter || null, paidAt: s.paidAt || null } : null, convertedAt: s && !gone ? s.at : null };
+  }).sort((a, b) => (a.at < b.at ? 1 : -1));
+  const sum = summarize(sales, now);
+  const series = [];
+  for (let i = days - 1; i >= 0; i--) series.push({ d: etDay(now - i * 864e5), visits: 0, signups: 0, pro: 0 });
+  const idx = new Map(series.map((s, i) => [s.d, i]));
+  const add = (d, k) => { const i = idx.get(d); if (i !== undefined) series[i][k]++; };
+  for (const d of visits) add(d, "visits");
+  for (const r of list) { if (r.at) add(etDay(r.at), "signups"); if (r.convertedAt) add(etDay(r.convertedAt), "pro"); }
+  const sources = {};
+  for (const r of list) sources[r.src] = (sources[r.src] || 0) + 1;
+  const signups = list.length, pro = list.filter((r) => r.status === "pro_code").length;
+  return {
+    totals: { visitors30: visits.length, signups, signups30: series.reduce((n, s) => n + s.signups, 0), pro, proAny: list.filter((r) => r.status === "pro_code" || r.status === "pro").length,
+      conv: signups ? Math.round((pro / signups) * 1000) / 10 : 0, earnedCents: sum.paidCents + sum.holdCents + sum.readyCents, paidCents: sum.paidCents, holdCents: sum.holdCents, readyCents: sum.readyCents, voided: sum.voided },
+    signupsList: list.slice(0, 200).map(({ convertedAt, ...r }) => r), series, sources, sales: sum.sales,
+  };
+}
+export async function loadDashboard(p, now = Date.now()) {
+  const [refs, sales, visits] = await Promise.all([listRefs(p.code), listSales(p.code), visitDays(p.code, now).catch(() => [])]);
+  const uids = [...new Set([...refs.map((r) => r.id), ...sales.map((s) => s.data && s.data.buyer).filter(Boolean)])];
+  const bills = await billsFor(uids).catch(() => ({}));
+  return buildDashboard({ refs, sales, bills, visits, now });
+}
+
+// Owner overview: every partner code with its sign-ups, Pro conversions and money. Pure part first, then the loader.
+export function partnerOverview({ partners = [], refs = [], sales = [], visits = [], now = Date.now() }) {
+  const rows = new Map(partners.map((p) => [p.code, { code: p.code, name: p.name || "", claimed: p.claimed !== false, visitors30: 0, signups: 0, signups30: 0, pro: 0, earnedCents: 0, paidCents: 0, holdCents: 0, readyCents: 0 }]));
+  const get = (c) => { if (!rows.has(c)) rows.set(c, { code: c, name: "", claimed: false, visitors30: 0, signups: 0, signups30: 0, pro: 0, earnedCents: 0, paidCents: 0, holdCents: 0, readyCents: 0 }); return rows.get(c); };
+  const since = etDay(now - 29 * 864e5), seen = new Set();
+  for (const { id, data: d } of refs) { if (!d || !d.partner) continue; const r = get(d.partner); r.signups++; if (d.at && etDay(d.at) >= since) r.signups30++; seen.add(d.partner + ":" + id); }
+  const byCode = {};
+  for (const s of sales) { const d = s.data; if (!d || !d.partner) continue; (byCode[d.partner] = byCode[d.partner] || []).push(s); }
+  for (const [code, list] of Object.entries(byCode)) {
+    const r = get(code), sum = summarize(list, now);
+    for (const { data: d } of list) if (d.status !== "self" && !seen.has(code + ":" + d.buyer)) { r.signups++; if (etDay(d.at) >= since) r.signups30++; }
+    r.pro = list.filter(({ data: d }) => d.status !== "self" && !["void", "reversed", "clawback_failed"].includes(d.status)).length;
+    Object.assign(r, { paidCents: sum.paidCents, holdCents: sum.holdCents, readyCents: sum.readyCents, earnedCents: sum.paidCents + sum.holdCents + sum.readyCents });
+  }
+  for (const c of visits) if (c) get(c).visitors30++;
+  return [...rows.values()].sort((a, b) => b.signups - a.signups || b.visitors30 - a.visitors30 || a.code.localeCompare(b.code));
+}
+export async function loadOverview(now = Date.now()) {
+  const defs = await readAll(`${SB_URL}/rest/v1/docs?col=eq.partner_def&select=id,data&limit=5000`).catch(() => []);
+  const partners = [...Object.entries(PARTNERS).map(([code, p]) => ({ code, name: p.name, claimed: true })),
+    ...defs.filter((x) => x.data && !x.data.off).map((x) => ({ code: x.id, name: String(x.data.name || ""), claimed: !!x.data.claimedAt }))];
+  const [refs, sales, vis] = await Promise.all([
+    readAll(`${SB_URL}/rest/v1/docs?col=eq.partner_refs&select=id,data&limit=10000`),
+    readAll(`${SB_URL}/rest/v1/docs?col=eq.partner_sales&select=id,data&limit=10000`),
+    readAll(`${SB_URL}/rest/v1/docs?col=eq.visits&id=gte.${visitSince(now, 30)}&data->>src=eq.partner&select=cmp:data->>cmp&limit=20000`).catch(() => []),
+  ]);
+  const codes = new Set(partners.map((p) => p.code));
+  return partnerOverview({ partners, refs, sales, visits: vis.map((v) => String(v.cmp || "").toLowerCase()).filter((c) => codes.has(c)), now });
 }

@@ -72,7 +72,8 @@ function show(name){
 $("ok").classList.remove("hide");
 $("who").textContent=name+" sent you 50% off";$("codeTxt").textContent=c.toUpperCase();
 document.title=name+" sent you 50% off M&A Prep Pro";
-try{localStorage.setItem("maPromo",JSON.stringify({c:c,t:Date.now()+14*864e5}))}catch(e){}
+var src=(q.get("utm_source")||q.get("s")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20);
+try{localStorage.setItem("maPromo",JSON.stringify({c:c,t:Date.now()+14*864e5,s:src}))}catch(e){}
 var base="/?promo="+encodeURIComponent(c)+"&utm_source=partner&utm_campaign="+encodeURIComponent(c);
 $("go").href=base+"&auth=up";$("in").href=base+"&auth=in";$("topIn").href=base+"&auth=in";
 }

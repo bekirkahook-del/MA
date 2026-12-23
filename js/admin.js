@@ -399,6 +399,7 @@
       <div class="ms-leg"><span>${MET[METRIC]}</span><span class="pv">Previous ${CN} days</span></div></div>
      <div class="ms-sec"><h3>When people visit <small>average visits per weekday × hour, ET · ${N} days · darker = busier</small></h3>${HM.html}<p class="ms-hint">Busiest slot: <b>${HM.best}</b> · busiest day: <b>${HM.bestDay}</b>. Post on social just before these.</p></div>
      <div id="msPro"></div>
+     <div id="msPartners"></div>
      ${H.funnel}
      <div class="ms-grid2">
       <div class="ms-sec"><h3>Where they come from <small>${N} days · tap to filter</small></h3>${donut(srcsU,"visits")}${rows(srcsU,0,"src")}</div>
@@ -480,4 +481,19 @@
   window.maStats=()=>owner&&openStats();
   /* quiet reload for auto-refresh: no "Loading…" flash, keeps range, filters and scroll */
   window.__maStatsReload=async()=>{if(!owner||!document.getElementById("msBody"))return false;try{CACHE=await load();draw();return true}catch(e){return false}};
+
+  /* ---------- Partners (Dec 22, 2026): every creator code, sign-ups, Pro conversions, money. Owner-only server call. ---------- */
+  let PART=null,partAt=0,partBusy=false;
+  async function partners(){const el=document.getElementById("msPartners");if(!el)return;
+    const paint=()=>{if(!PART){el.innerHTML="";return}const L=PART,usd=c=>"$"+((c||0)/100).toFixed(2),T=L.reduce((t,r)=>{t.s+=r.signups;t.p+=r.pro;t.e+=r.earnedCents;t.v+=r.visitors30;return t},{s:0,p:0,e:0,v:0});
+      el.innerHTML=`<div class="ms-sec"><h3>Partners <small>creator codes · sign-ups credited to each code · Pro = paid with the code · link visitors 30 days</small></h3>
+      <p class="ms-hint">${L.length} codes · ${T.v} link visitors · <b>${T.s}</b> sign-ups · <b>${T.p}</b> Pro · ${usd(T.e)} earned by partners</p>
+      <div style="overflow-x:auto"><table class="ms-t" style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th align="left">Code</th><th align="left">Name</th><th align="right">Visitors 30d</th><th align="right">Sign-ups</th><th align="right">30d</th><th align="right">Pro</th><th align="right">Earned</th><th align="right">Sent</th><th align="right">Owed</th><th></th></tr></thead><tbody>
+      ${L.map(r=>`<tr><td><b>${esc(r.code)}</b>${r.claimed?"":` <small class="note">unclaimed</small>`}</td><td>${esc(r.name)}</td><td align="right">${r.visitors30}</td><td align="right">${r.signups}</td><td align="right">${r.signups30}</td><td align="right">${r.pro}</td><td align="right">${usd(r.earnedCents)}</td><td align="right">${usd(r.paidCents)}</td><td align="right">${usd(r.holdCents+r.readyCents)}</td><td><a href="/partner/?as=${encodeURIComponent(r.code)}" target="_blank" rel="noopener">View</a></td></tr>`).join("")}
+      </tbody></table></div></div>`};
+    paint();if(partBusy||(PART&&Date.now()-partAt<300000))return;partBusy=true;
+    try{const tok=A.session&&A.session.access_token||(await sb.auth.getSession()).data.session.access_token;
+      const r=await fetch("/.netlify/functions/partner",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok},body:JSON.stringify({action:"overview"})});
+      const j=await r.json().catch(()=>({}));if(j.ok){PART=j.partners||[];partAt=Date.now()}}catch(e){}partBusy=false;paint()}
+  document.addEventListener("ma-stats-drawn",()=>{try{partners()}catch(e){console.error(e)}});
 })();

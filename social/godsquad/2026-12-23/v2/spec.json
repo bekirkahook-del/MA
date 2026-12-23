@@ -75,9 +75,9 @@
   {
    "type": "still",
    "img": "boards/b3.jpg",
-   "at": "w:Public.-0.05",
+   "at": "w:Public.#2-0.05",
    "move": "punch",
-   "punch": "w:Public."
+   "punch": "w:Public.#2"
   },
   {
    "type": "still",
@@ -91,7 +91,7 @@
    "img": "boards/b5.jpg",
    "at": "w:Also-0.05",
    "move": "punch",
-   "punch": "w:public.#2"
+   "punch": "w:public.#3"
   },
   {
    "type": "still",

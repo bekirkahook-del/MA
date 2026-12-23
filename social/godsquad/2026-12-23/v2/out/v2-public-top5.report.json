@@ -1,0 +1,131 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-23/v2/out/v2-public-top5.mp4",
+ "duration": 27.55,
+ "shots": 13,
+ "rendered": 4,
+ "cached": 9,
+ "segments_drawn": 4,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 20.8,
+  "composite": 19.7,
+  "audio+mux": 1.4,
+  "total": 51.4
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 27.55
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "27.55 vs 27.55"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.1
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.4
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "12.9 MB"
+  },
+  "_all_pass": true,
+  "every word is heard right": {
+   "pass": true,
+   "value": []
+  },
+  "right text on screen": {
+   "pass": true,
+   "value": []
+  }
+ },
+ "hearing": {
+  "lufs": -14.1,
+  "checked": true,
+  "voice_misses": [],
+  "mix_misses_first": [
+   [
+    "your",
+    "the",
+    22.62,
+    22.72
+   ]
+  ],
+  "mix_misses_left": [],
+  "dips": [
+   [
+    22.27,
+    22.84,
+    0.3
+   ]
+  ]
+ },
+ "credits": {
+  "voice_est": 170,
+  "new_stills_est": 0
+ },
+ "captions": [
+  "Jake says no public",
+  "school makes",
+  "the top five",
+  "for business.",
+  "He's very sure.",
+  "U.S. News 2027,",
+  "undergrad business.",
+  "One:",
+  "Wharton.",
+  "Two:",
+  "MIT.",
+  "Three:",
+  "Berkeley.",
+  "Public.",
+  "Tied for four:",
+  "NYU,",
+  "and Michigan.",
+  "Also public.",
+  "Two of the top",
+  "five are public",
+  "schools.",
+  "Jake goes to",
+  "a private one.",
+  "He's quiet now.",
+  "Where does",
+  "your school land?",
+  "Practice the interview",
+  "at mnaprep.com/play"
+ ],
+ "sheet": "/home/user/MA/social/godsquad/2026-12-23/v2/out/v2-public-top5.sheet.jpg",
+ "build": "757912a7"
+}

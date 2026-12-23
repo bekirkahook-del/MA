@@ -101,3 +101,4 @@ Left out this batch: Chase Enloe (sells finance placement coaching), Wall Street
 ## Batch 4 sent Dec 22 (no-link, gate PASS, ~4 min apart)
 jack50 (Jack Bretthauer), anna50 (Anna @realtalkwithanna), jay50 (Jay Singh). Held: Yaw (UK audience), Jack Valor (accounting/fitness, sells coaching).
 - 2026-12-22 8:28 PM ET: partner_owner/jamari50 row ADDED (uids: Jamari's account). NEXT OUTREACH RUN (in window): reply ONCE in his thread that his account is now linked, so /partner/ should open his dashboard after he signs in with LinkedIn (jamarim03@gmail.com). Then mark "Jamari: link fixed + told <date>".
+- Jamari: link fixed + told 2026-12-22 8:30 PM ET (Bekir said send). No further reply needed from the next run.

@@ -2,7 +2,7 @@
 - Club cold email is PAUSED (0 replies from 36, Dec 11-16). Send no club emails until a MASTERPLAN verdict turns it back on.
 - The OUTREACH run is creator-first: (1) replies in bekirkahook@gmail.com first, same run; (2) first emails only to finance/IB-recruiting creators in growth/creator-partners.md (or new ones with a published business email + source URL); (3) one bump 4+ business days later. Same caps: 9/day, gate PASS, 4+ min apart, opt-out + address.
 - Jamari Myers (contact@jamarimyers.com, thread "Partner code for your followers (M&A Prep)") said yes Dec 19 and asked for his code + dashboard. Only once `curl -s https://mnaprep.com/js/rewards.js | grep jamari50` matches, reply ONCE in that thread: code jamari50; terms from creator-partners.md (50% off his followers' first month of Pro Monthly, $2.50 per new paying member, 7-day hold); dashboard https://mnaprep.com/partner/ (sign in with the account he made to connect payouts); one line that the code is now live. Then mark "Jamari: code sent <date>" in creator-partners.md.
-- Dec 22: Jamari's dashboard link is fixed (partner_owner/jamari50 row added). Next in-window run: reply once in his thread saying it's linked (see creator-partners.md).
+- Dec 22: Jamari's dashboard link is fixed (partner_owner/jamari50 row added). Bekir sent the 'it's linked' reply Dec 22, so nothing is left to do.
 - Any other creator yes: `python3 tools/add_partner.py <code> "<Name>"`, `node --test tests/partner.test.mjs`, commit to staging; reply after it is live.
 
 # God Squad Law, GROWTH DIVISION (users for mnaprep.com)

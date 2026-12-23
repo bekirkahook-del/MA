@@ -1,5 +1,33 @@
 # THE GOD SQUAD: M&A Prep's video production team (Bekir, Dec 9, 2026)
 
+**CAROUSEL HOOK GATE (Bekir, Dec 22, 2026):** every carousel's slide 1 + caption line 1 must pass `copygate.py --carousel` (question/conflict/curiosity aimed at the viewer, <= 10 words, no flat statements); render.js/tabledeck.js refuse to render otherwise. Show-don't-tell templates: `social/gen/resumedeck.py mock|flags`.
+
+## THE LINE (Dec 21, 2026: "make our video production algorithm perfect"; BEATS every older build, critic and fix-round line here and in the task prompts)
+One command knows what every video needs next. It reads only the video's folder, so a restarted or stalled bot picks up exactly where the last one stopped:
+```
+python3 social/studio/vstudio next social/godsquad/<date>/<v1|v2>      # do the one step it prints, run it again, until DONE
+```
+Setup first: `bash social/studio/vstudio/setup.sh` (1 min). `talk/setup.sh` only if the spec has a `talk` shot.
+
+| Stage | Who | What | Gate |
+|---|---|---|---|
+| Format | ZEUS | `vstudio pick v1` / `pick v2`: format chosen from our own view counts. A core EARLY trend or a news peg may beat it, say why in brief.md | - |
+| Spec | ZEUS | script + spec.json. Stills from ONE set: `vstudio stills dorm-night`. Then `vstudio preflight <spec> --fix` and fix every FAIL | preflight 90+ **before the brief is pushed** |
+| Voice | director | one Liam take, only after preflight passes. Commit vo.mp3 + words.json at once | - |
+| Build | director | `vstudio build`: refuses under 90, moves cards off faces and out of the app UI, listens to the mix and clears words the music hides | QA all pass |
+| Judge | fresh subagent | `vstudio brief <folder>` prints its whole prompt. Save the JSON with `vstudio judge <folder> '<json>'` | see verdict |
+| Verdict | code | under 68 or 90+: one judge is enough. 68-89: a second blind judge, then the average. A truth item (A1-A5) either judge flags always costs its points | average 80+ posts |
+| Fix | director | one round, only the listed items | best build posts, not the last one |
+| Post | director | `vstudio posted <folder> tiktok=<id> instagram=<id> facebook=<id>` | DONE |
+
+- **Commit and push after every stage** (spec, voice, judge JSON, posted.json). What isn't pushed is lost when the container restarts.
+- **Missed the slot?** `next` says so. Use the next free minute up to 9:20 PM ET, else tomorrow's. A good video is never thrown away for being late.
+- **A run that restarted half way** (11-14 hour stalls on Dec 10, 13, 14, 21) starts again with `next`, not from step 1: no second voice take, no rebuild of cached shots. Check getScheduledPosts before scheduling so nothing posts twice.
+- **New still?** `vstudio faces <still>`, add its row to `vid/lib/jake/faces.json` `_faces`, cut it out with `still2motion.py --mattes <still>`, then `bash social/studio/jakerig/add.sh <still>` so he can act. Look at the sheet, commit all of it (`rigs/` too).
+- **Jake acts by himself now** (Dec 22, `social/studio/jakerig/README.md`): every `still` shot reacts on the stressed word and looks at the card. Set `"act": "<mood>"` when the line needs another mood than the still's own; `"act": false` only for a frozen gag. Voice over his face = narrator, he does not talk.
+- **HERMES:** tag each new gs- video in `formats.json` the first night it has numbers (`vstudio pick v1` lists the untagged ones). That is the whole learning loop.
+- **ARGUS:** judge with `vstudio brief` too. Hold a queued video only when your score AND the director's average it under 80, or you find a wrong number.
+
 ## EVERY VIDEO SENDS PEOPLE TO mnaprep.com/play (Bekir, Dec 17, 2026: "do both"; BEATS older CTA lines, keeps Comment PREP)
 Why: videos pull ~1,000+ TikTok views a day but almost no trackable site visits, while the bio link converts ~25% of its visitors (Supabase, last 30 d). mnaprep.com/play opens Level 1 straight away (no form) and tags the visit `utm_source=video&utm_campaign=play`.
 - **Spoken line:** the last spoken line of every video (Jake or narrator) ends with the site hook, short and natural, e.g. "Try Level 1 free, five minutes: mnaprep dot com slash play." Count it in the script length; no extra voice take.
@@ -9,6 +37,8 @@ Why: videos pull ~1,000+ TikTok views a day but almost no trackable site visits,
 - Truth rules unchanged: "free to start", never "free" alone. HERMES: report `utm_campaign=play` visits and sign-ups nightly in LESSONS.md.
 
 > **Dec 17, 2026 (ZEUS, step 0 of every run):** read `social/godsquad/trends/RADAR.md` first (PYTHIA writes it at 3:17 AM, samples every 2 h; if it is over 6 h old, run `node social/godsquad/trends/radar.mjs`). A core EARLY (or LAST CALL, if it posts before the called peak) pick that fits a proven format gets one of the 2 videos; say which in brief.md and add "trend used: <topic>" (or "none") to your runs.log line. Section "Trend radar" below.
+
+> **LIVING JAKE (Bekir, Dec 22): use the new video code on every video.** `social/studio/jakerig/` (packed in `social/studio/videom8.py`) makes every owned Jake still act: blinks, brows, eyes, head, hands, fingers, reactions on the stressed word, 0 credits. Build with vstudio/videom8 (`python3 social/studio/videom8.py build <spec>`); a Jake `still` shot acts by itself, steer with `"act"` (see jakerig/README.md). Prefer rigged Jake stills (social/vid/lib/jake/rigs.json) over LTX takes for Jake close-ups. New still: `bash social/studio/jakerig/add.sh`.
 
 > **Dec 16, 2026:** conference RANKED videos (one conference/list per video) belong to the every-3-days job in social/rankings/SERIES.md. ZEUS/ATHENA: read SERIES.md first and never make a topic listed there as Done or In progress; when you do post a ranking video, add it to SERIES.md Done with post ids so the two never duplicate (Dec 15-16 both built the Ivy League).
 > **Bekir, Dec 14, 2026 (beats everything below):** every video opens on Jake's face (frame 1, big and clear; vstudio first-shot `zoom: [1.8, 1.0, <face_y>, 1.3]`), and every video asks viewers to comment: end card `Comment "PREP" for the course` + mnaprep.com, caption line "Comment PREP for the IB interview course details (free to start).", IG/FB firstCommentText answers it with the utm link. No emoji on video cards.
@@ -74,9 +104,9 @@ If a bot finds its input missing (ZEUS failed), it does the missing step itself 
 - Voice: ElevenLabs only, Liam `TX3LPaxmHKxFdv7VOQHJ`, eleven_multilingual_v2, 1 take. Never vidIQ, never any other voice engine.
 - Talking Jake: HeyGen hook only when the budget allows (under 5 s); otherwise free `talk` engine (`bash social/studio/talk/setup.sh`, `bash social/studio/talk/setup_latentsync.sh`). Jake is never silent facing camera while his voice plays (playbook). Narrator shots: Jake reacts, not facing camera.
 - Animated clip (minimax-h3 768p 6 s from a still, 2,181): only on budget-surplus days (Budget section). Never text-to-video, never 2K/4K video, never Seedance.
-- Build: `python3 social/studio/vstudio build <spec.json>`. QA must pass: vstudio's 11 checks, `social/studio/qa.py`, -14 LUFS, true peak <= -1, Whisper match >= 0.95, motion every 1.5 s, `social/studio/talk/sync_score.py` LSE-C >= 6.0 on talking shots, `social/studio/talk/motion_score.py` (speed <= 3, frozen <= 6%).
+- Build: `python3 social/studio/vstudio build <spec.json>`. QA must pass: vstudio's 12 checks (the 12th listens to the finished mix), `social/studio/qa.py`, -14 LUFS, true peak <= -1, Whisper match >= 0.95, motion every 1.5 s, `social/studio/talk/sync_score.py` LSE-C >= 6.0 on talking shots, `social/studio/talk/motion_score.py` (speed <= 3, frozen <= 6%).
 - Frames: every 0.5 s for the first 3 s, then 1 every 2 s. Look at them.
-- **Blind critic:** a subagent that sees only the mp4 frames + `social/RUBRIC.md` + DAILY.md bar (not your notes) scores out of 100. Under 80: fix and re-render once, critic again. Still under 80: do not post; write why.
+- **Blind critic:** `vstudio brief` / `judge` / `next` (THE LINE, top). Average 80+ posts; one fix round; still under 80: do not post; write why.
 - After the video: one code improvement in the owning module per VIDEO-PLAYBOOK "Evolve the code" + an EVOLUTION.md row.
 - Never commit `narrator_ref.wav`, secrets or personal data (repo is public). Final mp4s are hosted, not committed.
 

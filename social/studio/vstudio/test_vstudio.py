@@ -1,0 +1,207 @@
+"""python3 social/studio/vstudio/test_vstudio.py     (about 15 s, no render, no network, no credits)"""
+import json, os, sys, tempfile, unittest
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.dirname(HERE)]
+import engine, layout, picker, pipeline, preflight, voice  # noqa: E402
+
+SQUAD = os.path.normpath(os.path.join(HERE, '..', '..', 'godsquad'))
+F = lambda *items: {'fails': [{'item': i} for i in items]}
+
+
+class Verdict(unittest.TestCase):
+    def test_noise_band_asks_for_a_second_judge(self):
+        self.assertEqual(pipeline.verdict([('a', [F('C1', 'C2', 'E1')])])[0], 'judge again')      # 85
+        self.assertEqual(pipeline.verdict([('a', [F('C1')])])[0], 'post')                         # 95
+        self.assertEqual(pipeline.verdict([('a', [F('A1', 'B2', 'C1', 'C2', 'C3', 'D1', 'E3')])])[0], 'fix')
+
+    def test_truth_items_are_never_averaged_away(self):
+        self.assertEqual(pipeline.combine([F('A1', 'C1'), F()]), 92.5)      # A1 counts for both, C1 for one
+        self.assertEqual(pipeline.combine([F('C1'), F('C1')]), 95)
+
+    def test_best_build_posts_even_if_the_fix_made_it_worse(self):
+        a, b = [F('C1', 'C2', 'E1'), F('C1', 'C2', 'E1', 'E3')], [F('A1', 'B2', 'C2', 'D1', 'E3', 'C1', 'C3')]
+        act, build, score, _ = pipeline.verdict([('first', a), ('second', b)])
+        self.assertEqual((act, build, score), ('post', 'first', 82.5))
+
+    def test_two_judged_builds_under_the_bar_hold(self):
+        bad = [F('A1', 'B2', 'C2', 'D1', 'E3', 'C1', 'C3')]
+        self.assertEqual(pipeline.verdict([('a', bad), ('b', bad)])[0], 'hold')
+        self.assertEqual(pipeline.verdict([('a', bad), ('b', [])])[0], 'judge')
+
+    def test_points_match_the_rubric(self):
+        self.assertEqual(sum(preflight.POINTS.values()), 100)
+
+    def test_judge_answers_are_checked(self):
+        with tempfile.TemporaryDirectory() as d:
+            json.dump({'voice': {'file': 'vo.mp3'}}, open(os.path.join(d, 'spec.json'), 'w'))
+            with self.assertRaises(SystemExit):
+                pipeline.save_judge(d, '{"fails": [{"item": "Z9"}]}')
+            b, n, pts = pipeline.save_judge(d, 'Here you go: {"fails": [{"item": "C1", "why": "x"}]}')
+            self.assertEqual((n, pts), (1, 95))
+            self.assertEqual(len(pipeline.judges_of(d, b)), 1)
+
+
+class Next(unittest.TestCase):
+    """The line must be resumable from the folder alone."""
+    def run_to(self, d, **k):
+        return pipeline.status(d, analyze=lambda p: {'score_max': k.get('score', 97), 'fails': [], 'voice_credits_est': 300})[0]
+
+    def test_every_stage_in_order(self):
+        with tempfile.TemporaryDirectory() as d:
+            put = lambda n, v='x': open(os.path.join(d, n), 'w').write(v)
+            self.assertEqual(self.run_to(d), 'SPEC')
+            put('spec.json', json.dumps({'voice': {'file': 'vo.mp3', 'words': 'words.json'}, 'out': 'out/v.mp4'}))
+            self.assertEqual(self.run_to(d, score=80), 'FIX SPEC')
+            self.assertEqual(self.run_to(d), 'VOICE')
+            put('vo.mp3'); self.assertEqual(self.run_to(d), 'WORDS')
+            put('words.json', '[]'); self.assertEqual(self.run_to(d), 'BUILD')
+            os.makedirs(os.path.join(d, 'out')); put('out/v.mp4')
+            spec = json.load(open(os.path.join(d, 'spec.json')))
+            b = pipeline.keep_build(d, spec, os.path.join(d, 'out/v.mp4'))
+            put('out/v.report.json', json.dumps({'build': b}))
+            self.assertEqual(self.run_to(d), 'JUDGE')
+            pipeline.save_judge(d, json.dumps(F('C1', 'C2', 'E1'))); self.assertEqual(self.run_to(d), 'JUDGE')
+            pipeline.save_judge(d, json.dumps(F('C1'))); self.assertEqual(self.run_to(d), 'POST')
+            spec['tail'] = 1; put('spec.json', json.dumps(spec))
+            self.assertEqual(self.run_to(d), 'BUILD')            # an edited spec is a new build
+            pipeline.posted(d, ['tiktok=1']); self.assertEqual(self.run_to(d), 'DONE')
+
+
+class Hearing(unittest.TestCase):
+    W = staticmethod(lambda s: [[w, i, i + .5] for i, w in enumerate(s.split())])
+
+    def test_real_misses_are_caught(self):
+        self.assertEqual(voice.misheard(self.W('an elite boutique pays'), self.W('an the lead boutique pays'))[0][:2], ('elite', 'the lead'))
+        self.assertTrue(voice.misheard(self.W('my DCF. One tab. Named final'), self.W('my DCF. Named final')))
+
+    def test_same_sound_is_not_a_miss(self):
+        for a, b in [('about a hundred sixty K', 'about $160K'), ('forty-two states', '42 states'), ('try M and A Prep dot com', 'try MNA prep.com'),
+                     ('ten percent', '10%'), ('he checked it', 'he check it'), ('a dead pan face', 'a deadpan face')]:
+            self.assertEqual(voice.misheard(self.W(a), self.W(b)), [], (a, b))
+
+
+class Layout(unittest.TestCase):
+    def test_card_over_a_chin_is_solved_by_the_crop(self):
+        shot = {'type': 'still', 'img': 'hopeful-phone-sunrise.jpg', 'move': 'push', 'face': [.18, .29, .87, .645]}
+        obs = [(1055, 1421, 'cta card', 70, 951, 0, 3)]
+        self.assertTrue(layout.overlaps(shot, 0, 3, obs))
+        self.assertIn('kept clear', layout.solve(shot, 0, 3, obs))
+        self.assertFalse(layout.overlaps(shot, 0, 3, obs))
+        self.assertLessEqual(shot['frame'][0], layout.MAX_FRAME)
+
+    def test_cards_end_above_the_app_ui(self):
+        p, note = layout.fit_card('text', {'lines': [[w, 74, '#ffffff'] for w in ('one', 'two', 'three', 'four', 'five', 'six')], 'zone': 'lower'})
+        self.assertLessEqual(layout.card_box('text', p)[3], layout.UI_BOTTOM)
+
+    def test_every_library_still_has_a_sane_face(self):
+        d = layout.db(); lib = os.path.dirname(layout.FACES_JSON)
+        for f, r in d['_faces'].items():
+            self.assertTrue(os.path.exists(os.path.join(lib, f)), f)
+            if r.get('box'):
+                x0, y0, x1, y1 = r['box']
+                self.assertTrue(0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1, f)
+        pics = {f for f in os.listdir(lib) if f.endswith(('.jpg', '.png'))}
+        self.assertEqual(pics - set(d['_faces']), set(), 'new still without a face row: vstudio faces <still>')
+
+
+class Overlay(unittest.TestCase):
+    """Each segment passes its own short list of captions and cards, and one worker draws many segments. Dec 21: layers
+    were cached by list position, so "Michigan" was drawn as "North Carolina" and every QA check still passed."""
+    def test_one_worker_never_reuses_another_segments_text(self):
+        import numpy as np
+        cap = lambda t: [(0, 2, t, set())]
+        card = lambda t: [(0, 2, 'text', {'lines': [[t, 96, 'yel']], 'zone': 'lower'})]
+        a, b = engine.overlay_at(1, cap('Michigan'), []), engine.overlay_at(1, cap('Texas'), [])
+        self.assertFalse(a[:4] == b[:4] and np.array_equal(a[4], b[4]), 'caption reused')
+        a, b = engine.overlay_at(1, [], card('MI 5 of 8')), engine.overlay_at(1, [], card('NC 7 of 8'))
+        self.assertFalse(a[:4] == b[:4] and np.array_equal(a[4], b[4]), 'card reused')
+        self.assertIs(engine.overlay_at(1.1, [], card('NC 7 of 8')), b)         # same text is still cached
+
+
+class Cards(unittest.TestCase):
+    KINDS = [('cta', {'lines': ['Comment "PREP" for the course', 'mnaprep.com']}), ('cta', {'lines': ['a', 'mnaprep.com/play', 'c'], 'line_at': [0, .3]}),
+             ('cta', {}), ('text', {'lines': [['42', 140, 'grey']], 'zone': 'lower'}), ('hook', {'lines': ['one', 'two']}),
+             ('rank', {'rank': 'T-6', 'name': 'Cornell (Dyson)', 'zone': 'lower'})]
+
+    def test_a_cached_card_always_equals_a_fresh_one(self):
+        """The 2-line end card froze its picture before the last line landed (found by text_check, Dec 21)."""
+        import numpy as np
+        for kind, p in self.KINDS:
+            p = {**p, 'zone': p.get('zone') or engine.gfx.ZONE_DEFAULT[kind]}
+            cards = [(0, 3, kind, p)]
+            engine._OV.clear()
+            for k in range(0, 75, 6):
+                got = engine.overlay_at(k / 30, [], cards)
+                keep = dict(engine._OV); engine._OV.clear()
+                want = engine.overlay_at(k / 30, [], cards)
+                engine._OV.clear(); engine._OV.update(keep)
+                same = (got is None) == (want is None) and (got is None or (got[:4] == want[:4] and np.abs(got[4].astype(int) - want[4]).max() < 12))
+                self.assertTrue(same, f'{kind} at {k / 30:.2f}s')
+
+    def test_rank_names_keep_air_inside_the_card(self):
+        import numpy as np
+        for extra, top in (({}, 1090), ({'stack': 0}, 1236)):
+            im = engine.gfx.card_rank(1, '#1', 'Penn (Wharton) School of Business', zone='lower', opaque=True, header='U.S. NEWS 2027 · UNDERGRAD BUSINESS LIST', source='via Poets&Quants, Sept 2026 · ties share a rank now', **extra)
+            a = np.asarray(im.convert('RGB')).astype(int)
+            self.assertFalse((a[top:1384, 912:930].min(axis=2) > 170).any(), f'text touches the border {extra}')
+
+
+class Preflight(unittest.TestCase):
+    """The specs the critics really scored: the checker must agree on the good one and the bad one."""
+    def test_known_good_and_bad(self):
+        good = preflight.analyze(os.path.join(SQUAD, '2026-12-21/v2/spec.json'))
+        bad = preflight.analyze(os.path.join(SQUAD, '2026-12-21/v1/spec-r0.json'), auto=False)
+        self.assertGreaterEqual(good['score_max'], preflight.GATE)              # critic: 92
+        self.assertLessEqual(bad['score_max'], 80)                              # critic: 72
+        self.assertLessEqual({'A5', 'C1', 'C3', 'E3', 'F2'}, {f['item'] for f in bad['fails']})
+
+
+class Act(unittest.TestCase):
+    def test_a_mood_he_cannot_play_is_flagged_and_a_real_one_is_not(self):
+        src = os.path.join(SQUAD, '2026-12-21', 'v2', 'spec.json')
+        spec = json.load(open(src)); d = os.path.dirname(src)
+        for mood, flagged in (('smuggg', False), ('zzz', True), ('dead tired', False)):
+            spec['shots'][0]['act'] = mood
+            with tempfile.NamedTemporaryFile('w', suffix='.json', dir=d, delete=False) as f:
+                json.dump(spec, f)
+            try:
+                r = preflight.analyze(f.name)
+            finally:
+                os.remove(f.name)
+            self.assertEqual(any(w['item'] == 'ACT' and 'mood' in w['msg'] for w in r['warns']), flagged, mood)
+
+
+class Picker(unittest.TestCase):
+    TAGS = {'formats': {'v1': {'good': '', 'bad': '', 'new': ''}},
+            'posts': [{'slug': f'g{i}', 'slot': 'v1', 'format': 'good'} for i in range(3)] + [{'slug': f'b{i}', 'slot': 'v1', 'format': 'bad'} for i in range(4)]}
+
+    def test_reads_the_board(self):
+        v = picker.views('| 2026-12-18 | **gs-x (APOLLO V1, critic 85)** | TikTok | t | 131 | 7 |\n| 2026-12-18 | **gs-x** | IG reel | t | 397 | 5 |\n'
+                         '| 2026-12-19 | gs-x (update ~48 h) | all | t | 1294 | 2 |\n| date | video | n | p | views |')
+        self.assertEqual(v, {'gs-x': 1294})
+
+    def test_good_beats_bad_and_new_still_gets_tries(self):
+        seen = {**{f'g{i}': 1500 + i for i in range(3)}, **{f'b{i}': 250 + i for i in range(4)}}
+        rows, pick = picker.rank('v1', self.TAGS, seen, '2026-12-22')
+        share = {r['format']: r['share'] for r in rows}
+        self.assertEqual(rows[0]['format'], 'good')
+        self.assertGreater(share['new'], 5); self.assertLess(share['bad'], 10)
+        self.assertEqual(pick, picker.rank('v1', self.TAGS, seen, '2026-12-22')[1])       # same day, same answer
+
+
+class Capture(unittest.TestCase):
+    def test_window_edges_fall_between_rows(self):
+        import sitecap
+        from PIL import Image, ImageDraw
+        im = Image.new('RGB', (1080, 3000), (238, 241, 246)); d = ImageDraw.Draw(im)
+        for y in range(20, 2980, 90):
+            for x in range(60, 1000, 24):
+                d.rectangle((x, y, x + 12, y + 40), fill=(20, 30, 60))
+        (a, b), h = sitecap.snap(im, [430, 1240], 1276)
+        ok = sitecap.blank_rows(im)
+        self.assertTrue(ok[a] and ok[b] and ok[a + h - 1] and ok[b + h - 1])
+        self.assertLess(abs(a - 430) + abs(b - 1240), 120)
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=1, warnings='ignore')

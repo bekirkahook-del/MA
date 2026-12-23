@@ -135,3 +135,15 @@
 2026-12-21 15:4x ET ARGUS: 0 videos all day (V1 spec only, V2 missing, no APOLLO/ATHENA run lines); reevaluation logged
 2026-12-21 ATHENA ok: 'Jake said his state wins and got roasted' critic 92 (r1 76); TT 479431247 6:00 PM, IG 479431693 + FB 479431840 6:10 PM; 177 cr
 2026-12-21 18:5x ET APOLLO HELD: v1 IB pay ad critic 72 -> fix round -> 72 (A1/B2/C2/D1/E3/F2); not posted; 343 cr; 12h46m worker stall missed 12 PM; card source renders now
+2026-12-22 00:0x ET Bekir request: finance careers tier list D->S critic 70 -> fix round -> 90; TT 479605391 12:00 PM, IG 479607923 + FB 479607973 12:10 PM; 732 cr (318 discarded take)
+2026-12-22 01:13Z PLUTUS ok check: nothing live; storefront 402 (offline), no spend possible; stop
+2026-12-21 20:1x ET VIDEO CODE (Bekir asked): upgraded. Every still acts (jakerig), vstudio next/preflight/judge, segment cache (Dec 21 V2 cold build 667 s -> about 60 s), 0 cr. Read godsquad/README.md + jakerig/README.md before the next build
+2026-12-21 21:1x ET VIDEO CODE pass 2 (Bekir asked): better hands (finger joints, hands act in every mood) + eyelids, no nose line; all video code packed in social/studio/videom8.py (run 'pack' after any edit, a test checks it). Posts stay 30 fps. 0 cr
+2026-12-22 03:5x ET ZEUS ok: V1 'Depreciation +$10. Cash up or down? Guess.' (gs-dep-cash, accounting guide, 2:30 PM, tier list holds 12 PM) + V2 'NYU is #1? Jake was wrong.' (gs-nyu-wrong, 6 PM); preflight 100/100 both; est ~370 cr, 0 new stills
+2026-12-22 04:05 ET | DEPLOY | held | 1 queued commit (b0dd6de6 partner codes in database), tests 256/256 green; deploy step needs Bekir's OK this run
+2026-12-22 08:4x ET ARGUS: tier-list 82 passed; V2 nyu-wrong not queued yet; Dec 21 corrected (ATHENA posted 92 at 6 PM)
+2026-12-22 12:25 ET PROMETHEUS outreach #9: 3 creator emails, Pete declined, Jamari partner link blocked (needs partner_owner row)
+2026-12-22 18:20Z POSEIDON DORMANT: storefront 402 for 8 days (Dec 15-22); store division dormant, daily loop + PLUTUS CHECK turned off; MASTERPLAN + LOG + REEVALUATIONS updated
+2026-12-22 13:4x ET PROMETHEUS site #14: 41 acct (7d 2, prev 3); HELIOS plan bar full-width on phones 435abb90 (0/74 clicks baseline); DEMETER Emory outcomes df8a7b66; main vstudio tests fixed a4b99a6b; tests 251/0 main, 256/0 staging
+2026-12-22 KUBRICK RANKED-guarantee skip: RANKED posted Dec 20 (Big Ten) + Dec 21 (state map); 0 cr; Patriot re-checked -> Dec 25; A-10 prepped -> Dec 28 (GW T-50 ... VCU T-116, UMass excluded)
+2026-12-22 15:4x ET ARGUS: no new videos (dep-cash 2:30 PM + nyu-wrong 6 PM missing, no APOLLO/ATHENA lines); 2nd-day miss reevaluated (D-1 buffer)

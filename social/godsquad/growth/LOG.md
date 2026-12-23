@@ -8,6 +8,16 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-22 (Tue) PROMETHEUS outreach run #9: 3 creator emails, 2 replies
+**Scoreboard** (Supabase): 41 accounts total, 0 today, 2 in the last 7 d. Email/gso visits: 12 all-time (no change).
+**Replies:** Pete (@peteslife4) declined, he only does fixed-fee deals (marked replied, no bump). Jamari said /partner/ shows his account (jamarim03@gmail.com, LinkedIn sign-in) isn't linked to a code. Cause: there's no `partner_owner/jamari50` docs row (arjun50 and kenzo50 have one). The fix insert `{"uids":["d7e9af49-…"]}` was blocked by the permission check and still needs to be made. I haven't replied to Jamari yet; reply once the row exists.
+**Clubs:** still paused, no club bumps.
+**Sent 3 creator first emails** (`creator-nolink-v1`, gate PASS, ~4 min apart): Jack Bretthauer (jack50), Anna @realtalkwithanna (anna50), Jay Singh (jay50). Today: 3/9.
+**ARTEMIS:** 5 candidates in Batch 4. 3 used; Yaw (UK) and Jack Valor (weak fit) held. Most creators in the 2K-150K range sell coaching or publish no email, so the lead pool is thin.
+**Blockers:** Jamari's partner link (DB row above).
+
+---
+
 ## 2026-12-21 (Mon) PROMETHEUS outreach run #8: creator-first, 5 sent
 **Scoreboard** (Supabase): 41 accounts total, 0 today, 2 in the last 7 d. Email/gso visits: 12 all-time (was 9 on Dec 16).
 **Replies:** none new. Jamari Myers (yes on Dec 19): `jamari50` verified live in rewards.js and /partner/ returns 200, so I replied ONCE in his thread with the code, terms and dashboard link. No opt-outs, no bounces.
@@ -49,6 +59,19 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 **Blockers:** none.
 
 ---
+
+## 2026-12-22 (Tue, run late ~1:45 PM ET) PROMETHEUS site run #14: HELIOS (plan bar) + DEMETER (Emory)
+**Scoreboard:** 41 accounts total, 0 today, 2 in the last 7 d (prev 7 d: 3). Visits Dec 19-22: 9 / 23 / 29 / 10 so far (9 / 16 / 22 / 8 cities, no bot day), 0 JS-error visits.
+**Shipped since last run:** deploys Dec 21 04:04 and 17:58 ET. Gate copy `99ff4382`, Cornell `30fe9c51` and Wharton `908af710` are all live (curl-checked).
+**Gate re-check (rewrite live Dec 21):** since Dec 21, seen 6, keep 1, sign-up clicks 0. The old copy had 8 seen, 0 keep, 0 clicks. Too early to call; re-check Dec 24-28.
+**HELIOS leak: the guide plan bar.** 14 d: shown 74 times (41 computer, 33 phone), dismissed 9, **clicked 0**. The phone check (iPhone 13 + IG UA) showed the bar squeezed to a 247 px column, one word per line, 172 px tall, covering the text. The cause is `left:50%` + translate, so its shrink-to-fit width is capped at half the screen. Fix (staging `435abb90`): `width:max-content`; it is now 366x71 px with the text on three lines. Copy changed from "Free plan:" to "Your plan:". Also replaced the other bare "Free" labels on guide CTAs with "Free to start". Re-check guide_bar_click 3-7 days after deploy (baseline 0/74).
+**DEMETER: Emory Goizueta IB page deepened** (staging `df8a7b66`), from Goizueta's 2025 BBA Employment Report:
+- 98% had offers within 3 months, 97% accepted.
+- Financial services had 175 students (44%, median $100,000). IB and capital markets had 76 (19%, median $110,000). PE/VC/private credit had 21 (5%).
+- Class median base $85,000, median signing bonus $10,000. Named banks include Evercore, Goldman, Houlihan Lokey, Jefferies, Morgan Stanley and Rothschild.
+- Date set by hand, toc OK, plain seo_boost, llms.txt reverted. Haas was skipped: its undergrad page has only an average salary and a 90% placement rate, too thin for a section.
+**Main fix:** tests on main failed 2 (vstudio). The cause was this container lacking OpenCV, plus an unpacked videom8. Fixed in `a4b99a6b`: the rig check now treats a missing cv2 as not rigged, and videom8 was repacked. Main tests 251/0, staging 256/0.
+**Next DEMETER:** UCLA, Harvard, Boston College, Vanderbilt, Texas A&M. **Note:** the header button on every page says "Train free" (global nav, not the Home page body). Left for now; flagged for a copy pass.
 
 ## 2026-12-21 (Mon, 1:17 AM ET) PROMETHEUS site run #13: DEMETER (Wharton)
 **Scoreboard:** 41 accounts total, 0 today, 2 in the last 7 d (prev 7 d: 3). Visits Dec 18-20: 18 / 9 / 23 (15 / 9 / 16 cities, no bot day). Visits with JS errors Dec 18-20: 1 / 0 / 0.

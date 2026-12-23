@@ -1,0 +1,44 @@
+{
+ "file": "vid/2026-12-23/ep5-christmas-eve/out/ep5-christmas-eve.mp4",
+ "measured": "2026-12-22 22:03",
+ "aes": 5.144,
+ "warp": 2.1,
+ "alive": 44.1,
+ "frozen": 0.4,
+ "first_move": 0.0,
+ "longest_still": 0.08,
+ "loud_err": 0.2,
+ "voice_match": 0.967,
+ "heard": "christmas eve five 58pm his train leaves at six the managing director wants a quick turn mom start without me i'll be quick in this habitat quick is not a unit of time comps comments logos nudged a pixel he attends the feast from the corner of the frame eleven fifty nine a few comments they saved him a plate",
+ "review": {
+  "one_jake": true,
+  "framing": true,
+  "time_of_day": true,
+  "no_morph": true,
+  "story_clear": true,
+  "jokes_land": true,
+  "hook_1_5s": true,
+  "end_card": true,
+  "grammar_pronunciation": true,
+  "captions_clean": true,
+  "banking_first": true,
+  "characters_talk": true
+ },
+ "review_notes": "Banking A-plot end to end: MD email at 5:58 PM, quick turn, comps/comments/logo 1 px, v19-v23 FINAL, 11:59 PM 'A few comments. thx.'; family only as the cost (FaceTime PiP with Grandma's printer, the foil plate on the phone). First time a character talks on screen (Jake, lips engine on an owned still; LatentSync and the body layer both left a chin/collar smear and were turned off for this shot). New Jake rigs (office-night-skyline-desk/close) from the series still family. LTX plate take had flying foil (airborne objects) -> used its clean still inside the phone instead. QA 'right text' flags at 3.8/4.5 s are false positives (captions move to top while the doc card holds the lower band; frames checked by eye).",
+ "eye": 100.0,
+ "score": {
+  "total": 62.3,
+  "vs": "ep4-the-number",
+  "per_metric": {
+   "eye": 93.19999999999999,
+   "aes": 13.06666666666662,
+   "warp": 0.0,
+   "alive": 100.0,
+   "frozen": 66.0,
+   "first_move": 60.0,
+   "longest_still": 100.0,
+   "voice_match": 15.999999999999957,
+   "loud_err": 33.33333333333333
+  }
+ }
+}

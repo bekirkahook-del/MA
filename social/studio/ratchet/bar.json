@@ -1,14 +1,14 @@
 {
- "name": "ep4-the-number",
- "set": "2026-12-12 05:47",
+ "name": "ep5-christmas-eve",
+ "set": "2026-12-22 22:04",
  "metrics": {
-  "eye": 91.7,
+  "eye": 100.0,
   "aes": 5.32,
   "warp": 1.46,
-  "alive": 36.2,
-  "frozen": 0.7,
+  "alive": 44.1,
+  "frozen": 0.4,
   "first_move": 0.0,
-  "longest_still": 0.79,
+  "longest_still": 0.08,
   "voice_match": 0.989,
   "loud_err": 0.0
  }

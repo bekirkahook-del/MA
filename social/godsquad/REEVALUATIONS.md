@@ -14,6 +14,13 @@ A failure = a missed daily objective in YEARPLAN.csv, a missed phase target, a k
 Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause / Change / Test (number + date) / Plan updated (yes/no).
 
 
+## 2026-12-22 ALL BUSINESSES (Bekir): low effort, series stopped, weak hooks, bots weak
+- Facts: Jake story series posted Ep 1-4 (Dec 9-12), then nothing for 10 days: KUBRICK had no scheduled task, only a render watchdog. Carousels lead with flat statements ("Your resume is 2 pages long") instead of hooks. Outreach is email-only and returns ~0 replies (mnaprep clubs 0/36, DueBack 0/29). No creator dashboard live; DueBack has no appointment-setting flow on Twilio. Blue Chip store offline (402) pending Bekir's card.
+- Root cause: [Certain] promises made in chat were never turned into scheduled jobs. [Certain] hook quality was only gated on videos, not carousels. [Likely] one-channel outreach to buyers who don't read cold email.
+- Change: GROUNDRULES.md (all businesses) + BACKLOG.md; daily KUBRICK series task; hourly FOREMAN task that always works the top backlog item; carousel hook gate; DueBack appointment setter + dashboard build; mnaprep creator dashboard build.
+- 7-day test (Dec 29): 7 Jake episodes posted (one per day); 0 carousels posted without a 5/5 hook; DueBack appointment flow live on Twilio test number with dashboard; creator dashboard on staging with real attributed sign-ups; >= 2 outreach channels live per endeavor.
+- Plan updated: yes (BACKLOG.md, GROUNDRULES.md).
+
 ## 2026-12-20 WEEK-1 REVIEW (all): 0 new revenue; clubs 0/36 twice; staged work stuck 2 days
 - Facts: mnaprep 41 accounts (+2 this week vs +4), 2 paying Pro (flat), club emails 0 replies from 36 (Dec 11/14/15/16). Creator partner emails Dec 18: Jamari Myers said yes Dec 19, made an account Dec 20, got comp Pro, asked for his code + partner dashboard; a reply said "everything should be set up" but jamari50 was not a live code. DueBack 0 shops, 0 replies from 14 no-link firsts + 15 bumps. No deploy since Dec 18 18:40 ET: the 4 AM deploy was a one-shot task (Dec 14) and nothing replaced it, so the guide-gate rewrite sat on staging.
 - Root cause: [Confirmed] club officers don't answer cold email in finals week; creators do (they gain from a code). [Confirmed] no recurring deploy job. [Confirmed] the OUTREACH run was switched off Dec 16 during the blast cleanup and never turned back on, so nobody watches replies.
@@ -160,3 +167,31 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Change (code): text cards now render their `source`. Hook cards hide captions by default. The off-model latte still is banned. Process: before paying for the voice, APOLLO checks the script against D1/F2/B2: the last line ends with the site hook, risky words are spelled phonetically ("ee-leet"), and the hook text carries the number in second 1.
 - 7-day test: Dec 22-28, no V1 is held for a D1, F2 or B2 fail, and every V1 posts at 80+ on the first or second critic pass.
 - Plan update: if a second V1 is held in the next 7 days, ZEUS briefs switch to <=35% screen-capture runtime with a Jake reaction every 4 s.
+
+## 2026-12-21 VIDEO CODE: the pipeline let known misses through and Jake was a sliding photo
+- Facts: 58 misses in past critic rounds, 36 of them (62%) knowable from the spec before a credit was spent. A cold build took 667 s, so a fix round was slow. On the same stills and camera the old `still` move gave Jake's face 0.2% living pixels: no blink, no thought, no reaction (a blind judge called it "a frozen still with a slow push-in").
+- Root cause: rules lived in docs, not in code; the engine re-rendered everything; and `still2motion.py` only moves the camera and the cut-out.
+- Change (code): `vstudio next|preflight|judge` (rubric as code, gate 90), segment cache, self-listening mix, best build posts; and `social/studio/jakerig/`: every owned still is a rig that acts on the words (see its README). Acting that fails falls back to the old move, so a build never dies on it.
+- 7-day test: Dec 22-28, every God Squad video builds with acting on, 0 builds say "acting failed", 0 critic fails for a frozen or stiff Jake, and no V1/V2 is held for a miss preflight could have known.
+- Plan update: none to targets. If a critic flags his lids or a warp twice, fix that still in `rigs.json` the same run.
+
+## 2026-12-22 STORE (Poseidon): storefront offline 8 days, division set DORMANT
+- Facts: bluechipfinancial.myshopify.com returned HTTP 402 "store unavailable" on every probe Dec 15-22 (16 probes). 0 orders ever, $0 spend. Second failure of the store endeavor after 5 blocked runs Dec 10-14.
+- Root cause: the store is paused or frozen on Shopify's side (plan or billing). Only an owner login can reactivate it, and the squad never signs in.
+- Change: same failure twice = rethink. Both store scheduled tasks are off (enabled=false), MASTERPLAN marks the store DORMANT, and no squad credits go to it. The /shop/ links on mnaprep go to Helios to hide while the store is down.
+- 7-day test: Dec 23-29, 0 store runs fire and 0 credits are spent on the store; no mnaprep page links to a 402 store by Dec 29.
+- Plan update: the store leaves the plan until it returns 200. Focus stays on BET 1 (mnaprep Pro) and BET 2 (DueBack).
+
+## 2026-12-22 ARGUS: director slots missed a 2nd day running (same failure twice)
+- Facts: Dec 21 V1 missed (APOLLO worker stalled 12h46m, then held at 72); Dec 22 V1 dep-cash (2:30 PM) has no post and no APOLLO line at 3:4x PM; Dec 22 V2 nyu-wrong (6 PM) has no ATHENA line yet. 
+- Root cause: [Likely] the director tasks run long or stall (the Dec 21 log says "12h46m worker stall"), so they finish after their slot or not at all.
+- Change (rethink, per the twice rule): the directors should schedule a finished video the day before (D-1 build, like the backlog days that never missed), so a stall only costs a day's buffer instead of a slot. ARGUS keeps flagging empty slots at 8:41 AM.
+- 7-day test: Dec 23-29, 0 empty V1/V2 slots, or every miss covered by a D-1 buffer video.
+- Plan update: noted for HEPHAESTUS (Sun code upgrade) and the directors' README; ARGUS does not change director code.
+
+## 2026-12-22 CAROUSELS: flat statements instead of hooks (Bekir: "they don't have any hooks")
+- Facts: all 6 carousels posted Dec 22 (resume-one-page, why-ib-answer, excel-shortcuts on TT + IG) opened slide 1 and caption line 1 with a flat statement ("Your IB resume is two pages long.", "You build models with your mouse."). copygate B2 passed them (a number or "you" + short scored 3-4/5). The fix ran ~4 h late (worker stall), after all 6 had published, so none could be edited (Metricool 409).
+- Root cause: B2 counted features (number, short, fast open) but never asked "is this a question/conflict aimed at the viewer?", and the carousel renderers never called a gate at all.
+- Change (code): `carousel_hook()` in copygate.py (H1 rule: question, or viewer + conflict trigger, <= 10 words, quoted questions don't count), `--carousel` spec mode, render.js + tabledeck.js exit 3 before rendering on a fail, posts JSON with `format: carousel` fail too. Tests: tests/carouselhook.test.mjs (Bekir's good/bad examples). Show-don't-tell templates: social/gen/resumedeck.py mock|flags.
+- 7-day test: Dec 23-29, 100% of carousels posted pass `copygate.py --carousel` / H1 (0 flat slide-1s), and carousel avg views >= the Dec 22 carousels' avg at 48 h.
+- Plan update: whoever batch-makes the white "bluechipfinancial / M&A Prep" carousels (made Dec 22 4:56 AM, generator not in the repo) must run `copygate.py --hook` on slide 1 + caption line 1 before scheduling; `social/studio/hookfix.py` repaints an already-rendered slide 1.

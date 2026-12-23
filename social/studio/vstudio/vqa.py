@@ -1,5 +1,6 @@
 """Automatic QA on the finished mp4. Every check returns pass/fail + the measured value."""
 import json, re, subprocess
+from concurrent.futures import ThreadPoolExecutor
 
 
 def _probe(p):
@@ -30,22 +31,22 @@ def check(p, expect_dur=None):
     ok('length 7-90 s', 7 <= dur <= 90, round(dur, 2))
     if expect_dur:
         ok('length matches timeline', abs(dur - expect_dur) < 0.15, f'{dur:.2f} vs {expect_dur:.2f}')
-    log = _filter_log(p, af='ebur128=peak=true')
+    with ThreadPoolExecutor(4) as ex:      # four full reads of the file: side by side, not one after the other
+        log, bl, fz, fzb = ex.map(lambda k: _filter_log(p, **k), (
+            {'af': 'ebur128=peak=true'}, {'vf': 'blackdetect=d=0.25:pix_th=0.08'}, {'vf': 'freezedetect=n=0.002:d=1.6'},
+            # Captions changing over a frozen picture fooled the full-frame check (Dec 12 critic E1: capture still
+            # for 4.6 s). Check the middle picture band alone, where captions and cards rarely sit.
+            {'vf': 'crop=1080:640:0:640,freezedetect=n=0.003:d=1.8'}))
     I = re.findall(r'I:\s+(-?\d+\.\d) LUFS', log)
     TP = re.findall(r'Peak:\s+(-?\d+\.\d) dBFS', log)
     I = float(I[-1]) if I else None
     TP = float(TP[-1]) if TP else None
     ok('loudness -14 LUFS (+/-1)', I is not None and abs(I + 14) <= 1.0, I)
     ok('true peak <= -1 dBTP', TP is not None and TP <= -1.0, TP)
-    bl = _filter_log(p, vf='blackdetect=d=0.25:pix_th=0.08')
     blacks = re.findall(r'black_start:(\S+) black_end:(\S+)', bl)
     ok('no black frames', not blacks, blacks[:3])
-    fz = _filter_log(p, vf='freezedetect=n=0.002:d=1.6')
     frozen = re.findall(r'freeze_start: (\S+)', fz)
     ok('nothing frozen > 1.6 s', not frozen, frozen[:3])
-    # Captions changing over a frozen picture fooled the full-frame check (Dec 12 critic E1: capture still
-    # for 4.6 s). Check the middle picture band alone, where captions and cards rarely sit.
-    fzb = _filter_log(p, vf='crop=1080:640:0:640,freezedetect=n=0.003:d=1.8')
     band = re.findall(r'freeze_start: (\S+)', fzb)
     ok('picture band moves (no still > 1.8 s under captions)', not band, band[:3])
     sz = int(info['format']['size'])

@@ -23,6 +23,8 @@ _fc = {}
 # caption y (top of text) per free zone. TikTok/Reels: top ~170 px and bottom ~380 px are covered by app UI.
 CAP_Y = {'lower': 1250, 'top': 215}
 CAP_MAXW = 820
+SHADOW = True     # layout.card_box() turns it off to measure the solid part of a card
+FIT_LOG = None    # preflight sets a list here to read the real rendered text sizes
 
 
 def font(path, size):
@@ -66,7 +68,7 @@ def fade(img, a):
 
 
 def panel(img, box, r, fill, outline=None, width=0, shadow=True):
-    if shadow:
+    if shadow and SHADOW:
         sh = Image.new('RGBA', (W, H))
         ImageDraw.Draw(sh).rounded_rectangle((box[0], box[1] + 14, box[2], box[3] + 14), r, fill=(0, 0, 0, 140))
         img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(22)))
@@ -77,6 +79,8 @@ def fit(d, text, path, size, maxw):
     f = font(path, size)
     while d.textlength(text, font=f) > maxw and f.size > 20:
         f = font(path, f.size - 3)
+    if FIT_LOG is not None:
+        FIT_LOG.append((text, f.size))
     return f
 
 
@@ -102,7 +106,7 @@ def caption(txt, hl, age, y=1250, size=92):
 
 
 # ---------------------------------------------------------------- cards
-def card_hook(age, lines, zone='lower', note=None, y=None, sizes=None, **_):
+def card_hook(age, lines, zone='lower', note=None, y=None, sizes=None, scale=1.0, **_):
     """Frame-1 hook (also the thumbnail): 1-2 big lines, second one yellow."""
     img = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(img)
@@ -112,33 +116,36 @@ def card_hook(age, lines, zone='lower', note=None, y=None, sizes=None, **_):
     if y is not None:   # explicit top of the box, placed under the chin from a face check (Dec 12 critic C1)
         y0 = int(y)
     if not sizes:
-        panel(img, (50, y0, 1030, y0 + hgt), 40, (0, 0, 0, 170), shadow=False)
+        panel(img, (40, y0, 950, y0 + hgt), 40, (0, 0, 0, 170), shadow=False)
+    if sizes:
+        sizes = [int(z * scale) for z in sizes]
     if sizes:   # hero-size hook (Dec 13 critic: the number in the hook must be >= 140 px tall)
         hgt = sum(int(z * 1.2) for z in sizes) + 50
-        panel(img, (50, y0, 1030, y0 + hgt), 40, (0, 0, 0, 170), shadow=False)
+        panel(img, (40, y0, 950, y0 + hgt), 40, (0, 0, 0, 170), shadow=False)
         yy = y0 + 25
         for k, (ln, z) in enumerate(zip(lines, sizes)):
             yy += int(z * 0.6)
-            d.text((W / 2 - 20, yy), ln, font=fit(d, ln, FONT, z, 840), fill=YEL if k else WHITE, anchor='mm',
+            d.text((495, yy), ln, font=fit(d, ln, FONT, z, 840), fill=YEL if k else WHITE, anchor='mm',
                    stroke_width=7, stroke_fill=(0, 0, 0, 255))
             yy += int(z * 0.6)
         lines = []
     for k, ln in enumerate(lines):
-        f = fit(d, ln, FONT, 90 if k else 82, 840)   # 840 + 20 px left: clear of the TikTok right rail (Dec 11)
-        d.text((W / 2 - 20, y0 + 80 + 130 * k), ln, font=f, fill=YEL if k else WHITE, anchor='mm',
+        f = fit(d, ln, FONT, int((90 if k else 82) * scale), 840)   # 840 + 20 px left: clear of the TikTok right rail (Dec 11)
+        d.text((495, y0 + 80 + 130 * k), ln, font=f, fill=YEL if k else WHITE, anchor='mm',
                stroke_width=6, stroke_fill=(0, 0, 0, 255))
     if note:   # small disclosure under the hook, e.g. 'Jake is fictional · AI-generated'
-        d.text((W / 2, y0 + hgt + 30), note, font=fit(d, note, FONT_B, 40, 900), fill=(255, 255, 255, 215),
+        d.text((495, y0 + hgt + 30), note, font=fit(d, note, FONT_B, 40, 880), fill=(255, 255, 255, 215),
                anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0, 255))
     return img
 
 
-def card_title(age, lines, source=None, color=NAVY_PANEL, zone='center', **_):
+def card_title(age, lines, source=None, color=NAVY_PANEL, zone='center', y=None, scale=1.0, **_):
     """Big centered title stack: lines = [[text, size, 'yel'|'white'], ...]"""
     img = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(img)
+    lines = [[t, int(sz * scale), c] for t, sz, c in lines]
     hgt = sum(int(sz * 1.25) for _, sz, _ in lines) + (90 if source else 40) + 60
-    y0 = 300 if zone == 'center' else 1000
+    y0 = int(y) if y is not None else 300 if zone == 'center' else 1000
     panel(img, (80, y0, 1000, y0 + hgt), 50, rgb(color) + (238,), outline=WHITE, width=8)
     y = y0 + 50
     for t, sz, col in lines:
@@ -204,14 +211,14 @@ def card_rank(age, rank, name, color=NAVY_PANEL, change=None, sub=None, source=N
             stroke_fill=(0, 0, 0, 120))
     nx = (x0 + 372 + x1) / 2
     if header:
-        dl.text((nx, y0 + 62), header, font=fit(dl, header, FONT_XB, 30, 480), fill=(255, 255, 255, 210), anchor='mm')
-    dl.text((nx, y0 + 165), name, font=fit(dl, name, FONT, 76, 490), fill=WHITE, anchor='mm')
+        dl.text((nx, y0 + 62), header, font=fit(dl, header, FONT_XB, 30, 446), fill=(255, 255, 255, 210), anchor='mm')
+    dl.text((nx, y0 + 165), name, font=fit(dl, name, FONT, 76, 436), fill=WHITE, anchor='mm')
     if change:
         _change_chip(dl, lay, nx, y0 + 275, change, 50)
     elif sub:
-        dl.text((nx, y0 + 275), sub, font=fit(dl, sub, FONT_XB, 46, 490), fill=(255, 255, 255, 235), anchor='mm')
+        dl.text((nx, y0 + 275), sub, font=fit(dl, sub, FONT_XB, 46, 436), fill=(255, 255, 255, 235), anchor='mm')
     if source:
-        dl.text((nx, y1 - 40), source, font=fit(dl, source, FONT_B, 26, 490), fill=(255, 255, 255, 170), anchor='mm')
+        dl.text((nx, y1 - 42), source, font=fit(dl, source, FONT_B, 32, 450), fill=(255, 255, 255, 205), anchor='mm')
     img.alpha_composite(lay, (0, int(slide)))
     return fade(img, min(1, age / 0.08))
 
@@ -231,24 +238,26 @@ def _rank_row(age, rank, name, col, k, sub=None, source=None, opaque=True, y_shi
     dl.text((x0 + 158, (y0 + y1) / 2 - 4), rank, font=fit(dl, rank, FONT, 160, 260), fill=YEL, anchor='mm',
             stroke_width=4, stroke_fill=(0, 0, 0, 120))
     nx = (x0 + 300 + x1) / 2
-    dl.text((nx, y0 + (95 if (sub or source) else 120)), name, font=fit(dl, name, FONT, 80, 540), fill=WHITE, anchor='mm')
+    dl.text((nx, y0 + (95 if (sub or source) else 120)), name, font=fit(dl, name, FONT, 80, 510), fill=WHITE, anchor='mm')
     tail = sub or source
     if tail:
-        dl.text((nx, y1 - 52), tail, font=fit(dl, tail, FONT_B, 30, 540), fill=(255, 255, 255, 190), anchor='mm')
+        dl.text((nx, y1 - 52), tail, font=fit(dl, tail, FONT_B, 34, 520), fill=(255, 255, 255, 215), anchor='mm')
     img.alpha_composite(lay, (int(slide), 0))
     return fade(img, min(1, age / 0.08))
 
 
-def card_text(age, lines, color=NAVY_PANEL, outline=WHITE, zone='lower', opaque=False, source=None, **_):
+def card_text(age, lines, color=NAVY_PANEL, outline=WHITE, zone='lower', opaque=False, source=None, y=None, scale=1.0, **_):
     """Generic panel: lines = [[text, size, 'yel'|'white'|'grey'], ...]"""
     if source:   # APOLLO Dec 21: the spec's `source` was swallowed by **_ and never shown (critic A1 "source on screen")
         lines = list(lines) + [[source if source.lower().startswith('source') else 'Source: ' + source, 34, 'grey']]
+    lines = [[t, max(34, int(sz * scale)), c] for t, sz, c in lines]
     img = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(img)
     hgt = sum(int(sz * 1.3) for _, sz, _ in lines) + 80
     # 'low' (APOLLO, Dec 11): under a framed site capture (window ends ~1175), captions move to the top zone
-    y0 = {'lower': 1040, 'center': 560, 'top': 240, 'low': 1195, 'under': 1385}[zone]
-    x0, x1 = (110, 950) if zone in ('low', 'under') else (80, 1000)   # 'low' chips clear the TikTok right rail (Dec 12 critic)
+    y0 = int(y) if y is not None else {'lower': 1040, 'center': 560, 'top': 240, 'low': 1195, 'under': 1385}[zone]
+    # every card in the lower half ends at x 950: the like/comment/share buttons start at about x 960 (Dec 11-12 critics)
+    x0, x1 = (110, 950) if zone in ('low', 'under') else (60, 950) if zone == 'lower' else (80, 1000)
     panel(img, (x0, y0, x1, y0 + hgt), 40, rgb(color) + (255 if opaque else 232,), outline=rgb(outline) + (255,),
           width=6)
     y = y0 + 40
@@ -258,15 +267,45 @@ def card_text(age, lines, color=NAVY_PANEL, outline=WHITE, zone='lower', opaque=
         d.text(((x0 + x1) / 2, y), t, font=fit(d, t, FONT if sz >= 60 else FONT_XB, sz, x1 - x0 - 80),
                fill=cols.get(c, WHITE), anchor='mm')
         y += int(sz * 0.65)
-    return scale_about(img, pop(age, 0.2), (W / 2, y0 + hgt / 2))
+    return scale_about(img, pop(age, 0.2), ((x0 + x1) / 2, y0 + hgt / 2))
 
 
-def card_suspense(age, l1, l2, zone='lower', **_):
+def card_suspense(age, l1, l2, zone='lower', y=None, scale=1.0, **_):
     q = '?' * (1 + int(age / 0.4) % 3)
-    return card_text(age, [[l1, 70, 'white'], [l2 + ' ' + q, 110, 'yel']], outline=YEL, zone=zone)
+    return card_text(age, [[l1, 70, 'white'], [l2 + ' ' + q, 110, 'yel']], outline=YEL, zone=zone, y=y, scale=scale)
 
 
-def card_cta(age, url='mnaprep.com', l1='Prep before it counts.', l3='free to start · link in bio', lines=None, **_):
+CTA_STEP = 0.45     # a line with no spoken anchor lands this long after the one before it
+CTA_PULSE = 1.1     # once every line is in, the site line beats every 1.1 s so the end card is never a still frame
+
+
+def cta_times(line_at=None):
+    """When each of the 3 end-card lines lands. A spec with 1-2 lines still gets the default last line."""
+    at = list(line_at or [0.0])[:3]
+    while len(at) < 3:
+        at.append(at[-1] + CTA_STEP)
+    return at
+
+
+def cta_state(age, line_at=None):
+    """Which drawing of the end card to use at this age: a hashable key, equal while nothing on it moves."""
+    at = cta_times(line_at)
+    for t in at:
+        if 0 <= age - t < 0.2:
+            return ('in', round(age * 30))
+    shown = sum(age >= t for t in at)
+    if shown == len(at):
+        ph = (age - max(at)) % CTA_PULSE
+        if ph < 0.3:
+            return ('beat', round(ph * 30))
+    return ('hold', shown)
+
+
+def card_cta(age, url='mnaprep.com/play', l1='Prep before it counts.', l3='Level 1 · 5 min · free to start', lines=None,
+             line_at=None, **_):
+    """End card. Each line pops in when the voice says it (`line_at`, seconds after the card starts, set by the
+    engine), then the site line beats. The old card showed all three lines at once and sat still for 2-3 s, which
+    critics docked as a frozen end card (E1) on Dec 11, 13, 15 and 16."""
     # spec 'lines' wins: [l1], [l1, url] or [l1, url, l3]. (ATHENA, Dec 10: lines were ignored and the old default
     # 'Get the job first.' printed a job promise, which the truth rules ban.)
     if lines:
@@ -274,13 +313,28 @@ def card_cta(age, url='mnaprep.com', l1='Prep before it counts.', l3='free to st
         l1 = lines[0]
         url = lines[1] if len(lines) > 1 else url
         l3 = lines[2] if len(lines) > 2 else l3
+    at = cta_times(line_at)
     img = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(img)
-    panel(img, (90, 990, 990, 1430), 50, (12, 16, 32, 235))
-    d.text((W / 2, 1090), l1, font=fit(d, l1, FONT, 74, 840), fill=WHITE, anchor='mm')
-    d.text((W / 2, 1225), url, font=fit(d, url, FONT, 112, 840), fill=YEL, anchor='mm')
-    d.text((W / 2, 1350), l3, font=fit(d, l3, FONT_B, 46, 840), fill=(200, 205, 220, 255), anchor='mm')
-    return scale_about(img, pop(age, 0.2), (W / 2, 1210))
+    x0, x1 = 70, 950
+    cx = (x0 + x1) / 2
+    panel(img, (x0, 1055, x1, 1420), 50, (12, 16, 32, 240))    # 365 px tall (was 440): Jake's face stays clear
+    settled = age - max(at)
+    beat = 0.0
+    if settled >= 0.2:
+        ph = settled % CTA_PULSE
+        beat = 0.06 * math.sin(math.pi * ph / 0.3) if ph < 0.3 else 0.0
+    rows = [(l1, FONT, 66, 1125, WHITE), (url, FONT, 104, 1238, YEL), (l3, FONT_B, 44, 1348, (200, 205, 220, 255))]
+    for k, (t, path, size, y, col) in enumerate(rows):
+        a = age - at[k]
+        if a < 0 or not t:
+            continue
+        f = fit(d, t, path, size, x1 - x0 - 60)
+        sc = pop(a, 0.2) * (1 + (beat if k == 1 else 0))
+        if abs(sc - 1) > 1e-3:
+            f = font(path, max(8, int(f.size * sc)))
+        d.text((cx, y), t, font=f, fill=col, anchor='mm')
+    return scale_about(img, pop(age, 0.2), (cx, 1238))
 
 
 def card_doc(age, name, latin='', place='', zone='lower', **_):

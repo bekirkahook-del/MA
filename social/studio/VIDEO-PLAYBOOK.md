@@ -31,7 +31,7 @@ Example spec: `social/vid/2026-12-07/bigeast/liam/spec.json`. Spec reference: `s
 | Timeline | `vstudio/engine.py` Clock | every time is a word anchor: `w:Georgetown`, `w:Is#2-0.05`, `w:129.end`, `end-1.5` |
 | Hook talking shot | `clip` shot of a HeyGen render | ElevenLabs flow: still node + audio node (upload the hook slice via raw.githubusercontent URL) -> `heygen-avatar6-turbo`. ~1,500 cr for up to 5 s (billed in ~5 s blocks). Keep the hook line under 5 s. |
 | Other talking shots | `talk` shot | `talk/lips.py` (HeyGen-learned mouth shapes + HeyGen motion bank for eyes/brows/head at 45%) -> `vstudio/body.py` (lean/sway/breath at 40%, desk never moves) -> `talk/latentsync_cpu.py` (LatentSync 1.5 redraws the mouth; SyncNet 2.2 -> 6.1) -> motion-interpolated to 30 fps. ~3 min CPU per talking second. |
-| Reaction / B-roll | `still` shot | `still2motion.py` 2.5D parallax, push/pan/punch/shake. 0 credits. |
+| Reaction / B-roll | `still` shot | `jakerig/`: living Jake (eyes, blink, brows, head, body, hair, hands; the reaction lands on the stressed word) + push/pan/punch/shake camera. 0 credits, ~10-20 s per shot. He reacts, he does not talk. Stills without a rig fall back to `still2motion.py`. |
 | Graphics | `vstudio/gfx.py` | hook, title, rank (lower third or center), text, suspense, cta. Captions dodge busy zones. Numbers typed, never AI-drawn. |
 | Audio | `engine.mix_audio` | music ducked under voice, whoosh on cuts, SFX on word anchors, -14 LUFS, limiter |
 | QA | `vstudio/vqa.py` + `social/studio/qa.py` + `copygate.py` | 11 auto checks; hook must score 4/5+ in copygate (number + "Guess which?" curiosity works) |
@@ -88,6 +88,7 @@ Same method as the mouth: take the paid tool as the benchmark, build free, judge
 | `studio/ltx_i2v.py` | Free generative image-to-video: LTX-Video 2B 0.9.8 distilled (open weights), 8 steps at 512x896, then the official latent x2 upscaler + 4 refine steps -> 1024x1792, 49 frames @24. Real action (sips coffee, crowd moves). T5 encodes alone then is freed (fits 15 GB). | 0 cr, ~10 min CPU per 2 s clip |
 | `studio/polish.py` | Any clip -> Real-ESRGAN animevideov3 x4 (own 30-line net + official weights), area-down to 1080x1920, optional 30 fps interpolation, optional detail transfer from the source still (`--ref`). | 0 cr, ~10-15 min per 49 frames at 1024 input |
 | `studio/animate.py` | Rig mode (no generative model): every face alive via LivePortrait + HeyGen motion bank, Depth-Anything 3D camera (push/pan/walk/rumble), breathing, light flicker/twinkle/steam/Zs. Use when a shot only needs life, not action. | 0 cr, ~2 min per face (cached) |
+| `studio/jakerig/` | **First choice for any Jake reaction** (Dec 22). Moves the still's own full-size pixels, so he stays sharp and on model; acting timed to the words. `jakerig/README.md`. | 0 cr, ~10-20 s per shot |
 | `studio/vjudge.py` | Judge: pyiqa MUSIQ + TOPIQ-NR (look), optical-flow own-motion + alive% (action), warp error (flicker/morphing). | free |
 | `studio/vstudio/montage.py` | Voice-less reels: beat-cut clips, typed caption top, music, loop back to shot 1. | free |
 

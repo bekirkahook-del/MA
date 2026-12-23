@@ -23,8 +23,8 @@ Bekir, Dec 11, 2026: "1 of these vids a day keep the series going and make a sto
 | 1 | Dec 9 | Deal week | Jake's first deal week in Manhattan | - | posted |
 | 2 | Dec 10 | Weekend migration | The MD's "one small favor" eats the weekend | - | IG/FB posted, TikTok held |
 | 3 | Dec 11 | The holiday return | Home for the holidays; family asks what he does; the phone buzzes | a senior banker calls | scheduled 6 PM (TT/IG/FB) |
-| 4 | Dec 12 | The number (STORYLINE.md Ep 4; the M&A explainer moved to a special) | The call was a deal: what an acquisition, premium, synergies, diligence are | Jake is put on the pitch book | planned (folder ep5-mna-wild) |
-| 5 | Dec 13 | Christmas Eve | 5:58 PM: the MD's "quick turn" on the pitch book; market refresh, comps, v23 FINAL; the family dinner on FaceTime in the corner of the frame | the foil plate; "A few comments. thx." | to write (STORYLINE v3) |
+| 4 | Dec 12 | The number (STORYLINE.md Ep 4; the M&A explainer moved to a special) | The call was a deal: what an acquisition, premium, synergies, diligence are | Jake is put on the pitch book | posted Dec 12 (social/vid/2026-12-12/ep4-the-number) |
+| 5 | Dec 23 | Christmas Eve | 5:58 PM MD email "quick turn"; comps, comments, logo 1 px, v19-v23 FINAL; Jake's first on-screen line ("Mom, start without me. I'll be quick."); family dinner + Grandma's printer on FaceTime in the corner; 11:59 PM "A few comments. thx." | the foil plate on his phone | scheduled Dec 23 6 PM ET: TT 481564049, IG 481576045, FB 481579855 (social/vid/2026-12-23/ep5-christmas-eve, ratchet 62.3) |
 | 6 | Dec 14 | Quick question | Christmas morning in the empty bullpen: v24 FINAL FINAL, Maya's watch "Be home by 9", the MD's "quick question" with 8 sub-bullets | her birthday Friday | to write |
 | 7 | Dec 15 | The bathroom turn | Comments land at 7:59 PM; Jake turns them in the restaurant bathroom while the waiters sing to an empty chair | the NYE promise | to write |
 | 8 | Dec 16 | The staffer | "Do you have capacity?": Jake is staffed on a live deal, Chloe isn't; the pizza count starts | "Signing target: Dec 31" | to write |

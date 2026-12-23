@@ -1,0 +1,20 @@
+{
+ "status": "script draft, voice NOT recorded (record on build day, 1 take, Liam TX3LPaxmHKxFdv7VOQHJ, eleven_multilingual_v2)",
+ "pulled": "2026-12-22 by KUBRICK (college RANKED guarantee run skipped: Big Ten RANKED posted Dec 20 + top-10-by-state RANKED Dec 21)",
+ "source": "https://poetsandquants.com/2026/09/23/u-s-news-2027-best-undergrad-business-schools-ranking-wharton-reclaims-the-solo-crown/3/",
+ "hook": "Seven Atlantic Ten schools missed the business ranking. (copygate: number-first + conflict; #1 reveal last)",
+ "rows_2027_only": {
+  "George Washington": "T-50 (8 schools share 50)",
+  "Fordham (Gabelli)": "T-58 (14 share 58)",
+  "George Mason (Costello)": "T-83 (18 share 83)",
+  "Loyola Chicago (Quinlan)": "T-83",
+  "Richmond (Robins)": "T-101 (about 15 share 101)",
+  "Saint Louis (Chaifetz)": "T-101",
+  "VCU": "T-116 (13 share 116)"
+ },
+ "not_on_list": ["Davidson", "Dayton", "Duquesne", "La Salle", "Rhode Island", "St. Bonaventure", "Saint Joseph's"],
+ "membership_check": "A-10 full members 2026-27 (14): Davidson, Dayton, Duquesne, Fordham, George Mason, George Washington, La Salle, Loyola Chicago, Rhode Island, Richmond, St. Bonaventure, Saint Joseph's, Saint Louis, VCU. UMass (Isenberg T-58) LEFT for the MAC in 2025: do NOT include. Source read: Wikipedia Atlantic 10 page (atlantic10.com returned HTTP 500 on Dec 22); re-confirm on atlantic10.com on build day.",
+ "cards": "5 cards: VCU T-116 / Richmond + SLU T-101 / Mason + Loyola Chicago T-83 / Fordham T-58 / GW T-50 (#1 last). Card captions use written form (T-116 etc.); spoken numbers in script.",
+ "caution": "2027 ranks only; no year-over-year moves (2026 column read inconsistently by the fetch tool).",
+ "verify_on_build_day": "Re-read the P&Q table: GW 50, Fordham 58, Mason 83, Loyola Chicago 83 (not Loyola Marymount, also 83), Richmond 101, SLU 101, VCU 116; the 7 others absent."
+}

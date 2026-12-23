@@ -82,3 +82,22 @@ Left out this batch: IB Mason (paid IB coaching), CareerXL (paid coaching), rare
 
 ## Batch 3 sent Dec 21 (no-link, gate PASS, ~4 min apart)
 oba50 (Oba Ajayi), pete50 (Pete's Life), thomas50 (Thomas Higadere), avery50 (Avery Duong). Held: The Pulse (sells a paid case pack), Career Blueprint + LevFin Lab (possibly inactive), Trinity SMF (club, paused), getCAREERcurious (weak fit). Bumps due Dec 28+ (batch 1/2 bumps due Thu Dec 24).
+- 2026-12-22 Pete (@peteslife4): declined ("I only do fixed fee"). No bump.
+- 2026-12-22 Jamari: /partner/ says his account (jamarim03@gmail.com, LinkedIn sign-in, uid d7e9af49…) isn't linked to a code. Fix = docs row partner_owner/jamari50 {"uids":["d7e9af49-6fc5-46ec-9aa1-1cb8351c9c6e"]} (same shape as arjun50/kenzo50). The insert was held for Bekir's OK; reply to Jamari once the row exists.
+
+## Batch 4 candidates (ARTEMIS Dec 22)
+Not emailed. Each email was seen word for word on the source URL (fetched Dec 22). Followers only where a fetched page or TikTok's own profile data shows them. Checked against sent.json, outreach-sent.json and outreach-suppressed.json: no matches. Ranked best fit first.
+
+| Creator | Platform | Followers | Specific detail | Contact | Source URL |
+|---|---|---|---|---|---|
+| Jack Bretthauer @jack.talks.finance | TikTok (+ newsletter jacktalksfinance.com) | 24.3K (TikTok profile, Dec 22); 20.6K on source page (Nov 16) | Iona University student, NYC; daily finance-student videos this week: "5 ways to stand out in interviews", "5 things to do over winter break as a finance student", "Finance jobs with the best exit opportunities" (Dec 21-22). Also posts stock-market news (Nvidia earnings) | jmbretthauer34@gmail.com | https://tokgauge.com/@jack.talks.finance |
+| Anna @realtalkwithanna | TikTok | 7.3K (TikTok profile, Dec 22); 6.0K on source page | Seattle finance grad; "Summer 2027 Internships" video (Amazon Operations Finance Rotational Program, Jun 2026, 88K views), HireVue/interview tips (Dec 5), Excel tips (Dec 10). Linktree is discount/referral links, no paid course | annas.inbusiness@gmail.com | https://overshot.io/creators/realtalkwithanna |
+| Jay Singh @jayscollegeadvice | TikTok | 12.6K (TikTok profile, Dec 22) | NJ college senior; "Ranking college majors on ROI" (3.8M views, Sep 2026); Dec 18 "Sophomore business majors: 3 things to do over winter break... resume done before January". Broader careers audience (also ranks trades); does paid UGC for career apps | Jaystedtalk@gmail.com | https://ninefolio.com/jaystedtalk |
+| Yaw @tradewith_yaw (Desk Ready) | TikTok + newsletter | 3,145 (his media kit, Nov 24) | UK: breaking into trading/hedge funds/AM; runs Desk Ready, a free community (200+ members) + The Desk Ready Weekly. UK audience, and his media kit quotes paid rates (not "paid only") | Yawbis98@gmail.com | https://staydeskready.com/media-kit |
+| Jack Valor @jackxvalor | TikTok | 8.3K (TikTok profile, Dec 22); 5.8K on source page | Passed all 4 CPA exams in under a year; "Ranking college business majors" (2.5M views, Jul 2026); Dec 16 "starting your career in audit is one of the most underrated ways". Weak fit: accounting/CPA + fitness, Linktree has a 1:1 coaching application | jackvalorofficial@gmail.com | https://overshot.io/creators/jackxvalor |
+
+Left out this batch: Chase Enloe (sells finance placement coaching), Wall Street Edge, Nico Schwarz @bankwithnico, Tim @tim.cookd, Korean Consultant / CaseBuddy, Pietro Conte ($499 coaching calls) (all coaching sellers); IB Mason (already left out); Yeah.Finance (audience 15-19, own community); SuperdayReps (competing prep tool); High School to Wall Street podcast (minor hosts); Trojan Investing Playbook (club podcast, clubs paused); The Diasti Podcast (not finance-careers); Timmy Bronaugh, Gawvestor, Hana Elster, lucerum (lifestyle/investing, not careers); Iyanu @kingkukuu (no email found).
+
+## Batch 4 sent Dec 22 (no-link, gate PASS, ~4 min apart)
+jack50 (Jack Bretthauer), anna50 (Anna @realtalkwithanna), jay50 (Jay Singh). Held: Yaw (UK audience), Jack Valor (accounting/fitness, sells coaching).
+- 2026-12-22 8:28 PM ET: partner_owner/jamari50 row ADDED (uids: Jamari's account). NEXT OUTREACH RUN (in window): reply ONCE in his thread that his account is now linked, so /partner/ should open his dashboard after he signs in with LinkedIn (jamarim03@gmail.com). Then mark "Jamari: link fixed + told <date>".

@@ -1,5 +1,8 @@
 # Daily TikTok run (@bluechipfinancial, via Metricool brand 7259200)
 
+## CAROUSEL HOOK GATE (Bekir, Dec 22, 2026: "they don't have any hooks. They just say your resume is 2 pages long"; BEATS older slide-1 lines)
+- Slide 1 AND caption line 1 of every carousel/slide post = a question, conflict or curiosity aimed at the viewer, <= 10 words, never a flat statement ("Is your resume too long?", not "Your resume is 2 pages long"). Code: `python3 social/studio/copygate.py --carousel <spec>` (render.js and tabledeck.js run it first and refuse to render on a fail, exit 3); posts JSON with `"format":"carousel","slide1":...` fail copygate too. Show, don't tell: `python3 social/gen/resumedeck.py mock|flags <date>` (fictional mock resume / red vs green flag lines). Already-rendered white slides: `python3 social/studio/hookfix.py IN OUT "Hook *blue*"` repaints slide 1. Tests: `tests/carouselhook.test.mjs`.
+
 ## EVERY VIDEO SENDS PEOPLE TO mnaprep.com/play (Bekir, Dec 17, 2026: "do both"; BEATS older CTA lines, keeps Comment PREP)
 Why: videos pull ~1,000+ TikTok views a day but almost no trackable site visits, while the bio link converts ~25% of its visitors (Supabase, last 30 d). mnaprep.com/play opens Level 1 straight away (no form) and tags the visit `utm_source=video&utm_campaign=play`.
 - **Spoken line:** the last spoken line of every video (Jake or narrator) ends with the site hook, short and natural, e.g. "Try Level 1 free, five minutes: mnaprep dot com slash play." Count it in the script length; no extra voice take.

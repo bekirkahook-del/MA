@@ -21,7 +21,7 @@ Lessons baked in (Dec 10 Superday ad):
   (`el.click()`) instead, and accept confirm() dialogs.
 - grow.js blurs `main,.wrap` behind the wall (body.tw-on): remove the class + filter.
 """
-import argparse, json, os, subprocess, sys, tempfile
+import argparse, json, os, subprocess, tempfile
 
 SCALE = 1080 / 390  # iPhone-ish 390 css px -> 1080 px
 CLEAN = r"""async () => {
@@ -72,12 +72,55 @@ WX, WY, WW, WH = 100, 170, 880, 1040
 BG = '0x0a143c'
 
 
-def pan(src, out, y0, y1, t, hold=0.6, fps=30, framed=False, wy=None, wh=None, url=None):
+def blank_rows(im, pad=9):
+    """True for rows an edge can sit on without cutting anything: within `pad` px the row is only page or card
+    background (the picture's few most common colours), so no text, button or chart is sliced."""
+    import numpy as np
+    px = np.asarray(im.convert('RGB')).astype(np.int16)
+    q = (px[::3, ::3] >> 3).reshape(-1, 3)
+    code, n = np.unique(q[:, 0] * 1024 + q[:, 1] * 32 + q[:, 2], return_counts=True)
+    base = [c for c, k in sorted(zip(code, n), key=lambda x: -x[1])[:4] if k > .06 * len(q)] or [code[n.argmax()]]
+    near = np.zeros(px.shape[:2], bool)
+    for c in base:
+        rgb = np.array([(c >> 10 & 31) * 8 + 4, (c >> 5 & 31) * 8 + 4, (c & 31) * 8 + 4])
+        near |= (np.abs(px - rgb) <= 9).all(axis=2)
+    busy = near.mean(axis=1) < .982            # a card's two side borders are under 2% of the row
+    return ~(np.convolve(busy, np.ones(2 * pad + 1), 'same') > 0)
+
+
+def snap(im, tops, vh, reach=90, shrink=170):
+    """Move the window's stops (and trim its height) so both edges fall between rows at every hold.
+    Why: half a table row at the window edge cost C2 on Dec 11, Dec 13 and Dec 21. Returns (tops, vh)."""
+    ok = blank_rows(im)
+    H = im.height
+    best = None
+    for dv in range(0, shrink, 2):
+        h, cost, got = vh - dv, dv * .6, []
+        for y in tops:
+            c = [y + d for k in range(0, reach) for d in ((k, -k) if k else (0,))]
+            hit = next((q for q in c if q >= 0 and q + h <= H and (q == 0 or ok[q]) and (q + h == H or ok[q + h - 1])), None)
+            if hit is None:
+                break
+            cost += abs(hit - y); got.append(hit)
+        if len(got) == len(tops) and (best is None or cost < best[0]):
+            best = (cost, got, h)
+        if best and dv * .6 > best[0]:
+            break
+    return (best[1], best[2]) if best else (list(tops), vh)
+
+
+def pan(src, out, y0, y1, t, hold=0.6, fps=30, framed=False, wy=None, wh=None, url=None, whole_rows=True):
     """y0/y1 = top of the visible area in screenshot px. framed: show 1276 px of page (880 px wide window)."""
     from PIL import Image, ImageDraw, ImageFont
     WY_, WH_ = wy or WY, wh or WH
     im = Image.open(src)
     vh = int(WH_ * 1080 / WW) if framed else 1920
+    if framed and whole_rows:
+        (n0, n1), nv = snap(im, [y0, y1], vh)
+        if (n0, n1, nv) != (y0, y1, vh):
+            print(f'whole rows: stops {y0},{y1} -> {n0},{n1}, window {WH_} -> {round(nv * WW / 1080)} px')
+        y0, y1, vh = n0, n1, nv
+        WH_ = round(vh * WW / 1080)
     top = max(0, min(y0, y1)); bot = min(im.height, max(y0, y1) + vh)
     tmp = out + '.crop.png'
     c = im.crop((0, top, 1080, bot))
@@ -93,8 +136,9 @@ def pan(src, out, y0, y1, t, hold=0.6, fps=30, framed=False, wy=None, wh=None, u
         # on the window's top/bottom 70 px + an optional browser-style address pill above the window.
         ov = Image.new('RGBA', (1080, 1920))
         d = ImageDraw.Draw(ov)
-        for i in range(70):
-            a = int(255 * (1 - i / 70) ** 1.6)
+        fade = 14 if whole_rows else 70      # clean edges need no long fade: it greyed out whole lines
+        for i in range(fade):
+            a = int(255 * (1 - i / fade) ** 1.6)
             d.line([(WX, WY_ + i), (WX + WW - 1, WY_ + i)], fill=(255, 255, 255, a))
             d.line([(WX, WY_ + WH_ - 1 - i), (WX + WW - 1, WY_ + WH_ - 1 - i)], fill=(255, 255, 255, a))
         if url:
@@ -186,16 +230,35 @@ def rec(url, out, steps, t, vh=326, scroll_to=''):
     print(f'{len(stamps)} frames in {t:.1f} s = {len(stamps) / t:.1f} fps captured')
 
 
-def frame(src, out, wy=None, wh=None, url=None, fps=30, push=1.0):
+def frame(src, out, wy=None, wh=None, url=None, fps=30, push=1.0, whole_rows=True):
     """Place a recording into the framed layout (same chrome as pan --framed).
     push > 1: slow zoom-in over the clip (e.g. 1.06) so the picture never sits still between taps
     (Dec 12 critic E1: captions moving over a frozen capture still count as static)."""
     from PIL import Image, ImageDraw, ImageFont
     WY_, WH_ = wy or WY, wh or WH
+    dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src],
+                               capture_output=True, text=True).stdout)
+    if whole_rows:      # trim the window to a gap that stays free of text through the whole recording
+        import numpy as np
+        ok = None
+        for k in range(8):
+            tmp = out + '.probe.png'
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', f'{dur * (k + .5) / 8:.2f}', '-i', src,
+                            '-frames:v', '1', '-vf', f'scale={WW}:-2', tmp], check=True)
+            r = blank_rows(Image.open(tmp)); os.unlink(tmp)
+            ok = r if ok is None else ok & r
+        WH_ = min(WH_, len(ok))
+        cut = np.where(ok[max(0, WH_ - 170):WH_])[0]
+        if WH_ < len(ok) and len(cut):
+            new = max(0, WH_ - 170) + int(cut[-1]) + 1
+            if new != WH_:
+                print(f'whole rows: window {WH_} -> {new} px')
+            WH_ = new
     ov = Image.new('RGBA', (1080, 1920))
     d = ImageDraw.Draw(ov)
-    for i in range(70):   # soft edge fades so no text line is sliced at the window edges (Dec 12 critic C2)
-        a = int(255 * (1 - i / 70) ** 1.6)
+    fade = 14 if whole_rows else 70
+    for i in range(fade):   # soft edge fades so no text line is sliced at the window edges (Dec 12 critic C2)
+        a = int(255 * (1 - i / fade) ** 1.6)
         d.line([(WX, WY_ + i), (WX + WW - 1, WY_ + i)], fill=(255, 255, 255, a))
         d.line([(WX, WY_ + WH_ - 1 - i), (WX + WW - 1, WY_ + WH_ - 1 - i)], fill=(255, 255, 255, a))
     if url:
@@ -207,8 +270,6 @@ def frame(src, out, wy=None, wh=None, url=None, fps=30, push=1.0):
         d.text((WX + WW / 2, WY_ - 46), url, font=fnt, fill=(20, 32, 70, 255), anchor='mm')
     chrome = out + '.chrome.png'
     ov.save(chrome)
-    dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src],
-                               capture_output=True, text=True).stdout)
     zw = f"'{WW}*(1+{push - 1:.4f}*t/{dur:.3f})'" if push > 1 else str(WW)
     vf = (f"[1:v]scale=w={zw}:h=-2:eval=frame,crop={WW}:min(ih\\,{WH_}):(iw-{WW})/2:0[w];[0:v][w]overlay={WX}:{WY_}[b];[b][2:v]overlay=0:0,"
           f"drawbox=x={WX - 6}:y={WY_ - 6}:w={WW + 12}:h={WH_ + 12}:color=white@0.9:t=6,format=yuv420p")
@@ -247,14 +308,16 @@ if __name__ == '__main__':
     r = sp.add_parser('rec'); r.add_argument('url'); r.add_argument('out'); r.add_argument('--steps', required=True)
     r.add_argument('--t', type=float, required=True); r.add_argument('--vh', type=int, default=326); r.add_argument('--scroll-to', default='')
     fr = sp.add_parser('frame'); fr.add_argument('src'); fr.add_argument('out'); fr.add_argument('--wy', type=int); fr.add_argument('--wh', type=int); fr.add_argument('--url'); fr.add_argument('--push', type=float, default=1.0)
+    for x in (q, fr):
+        x.add_argument('--cut-rows', action='store_true', help='keep the exact window even if it slices a row')
     a = ap.parse_args()
     if a.cmd == 'shot':
         shot(a.url, a.out, [f"() => {{ {j} }}" for j in a.js])
     elif a.cmd == 'pan':
-        pan(a.src, a.out, a.y0, a.y1, a.t, hold=a.hold, framed=a.framed, wy=a.wy, wh=a.wh, url=a.url)
+        pan(a.src, a.out, a.y0, a.y1, a.t, hold=a.hold, framed=a.framed, wy=a.wy, wh=a.wh, url=a.url, whole_rows=not a.cut_rows)
     elif a.cmd == 'rec':
         rec(a.url, a.out, json.load(open(a.steps)), a.t, a.vh, a.scroll_to)
     elif a.cmd == 'frame':
-        frame(a.src, a.out, a.wy, a.wh, a.url, push=a.push)
+        frame(a.src, a.out, a.wy, a.wh, a.url, push=a.push, whole_rows=not a.cut_rows)
     else:
         find(a.src, 'red' if a.red else 'green')

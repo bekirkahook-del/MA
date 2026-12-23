@@ -1,6 +1,13 @@
 # Reevaluations (Bekir, Dec 14, 2026: "every time u fail u reevaluate")
 Newest on top. Every failure gets an entry the same run, before any other work continues.
 
+## 2026-12-22 HERMES test result (video goal, from the 2026-12-15 entry): half passed
+- Facts: squad post > 2,000: PASS (gs-public-top10 2,026: IG 1,843, TT 165, FB 18). Daily views >= 5,000 on 2 days: FAIL. Views by publish day (UTC, posts scored at 24-72 h): Dec 20 ~3,808, Dec 21 ~3,885; best day so far under 4,000. 1M by Dec 23 is not reachable.
+- Root cause: [Certain] 2 squad videos/day at 1,300-2,000 each plus TikTok tips at ~100-200 tops out near 4,000/day. [Certain] the views goal was already replaced in MASTERPLAN by "a video's score = sign-ups it brings". [Likely] IG carries 85-90% of every RANKED post; TikTok gives 120-175.
+- Change: drop the 1M views target for good; HERMES now tracks a sourced pace: 4,000 views/day (posts 24-72 h old) as the floor, and every post > 2,000 gets a sequel inside 24 h (ZEUS reads LESSONS). Line added to MASTERPLAN.
+- 7-day test: Dec 23-29, views/day >= 4,000 on 5 of 7 days and >= 2 squad posts > 2,000. Fail -> rethink the format mix (more RANKED, fewer TT tips).
+- Plan updated: yes (MASTERPLAN line under Videos).
+
 ## The protocol (every bot, every Claude session, every business)
 A failure = a missed daily objective in YEARPLAN.csv, a missed phase target, a kill rule hit, 0 results from 20+ tries of anything, a bot run that errored or did nothing, a rule broken, a deploy that broke something, money spent with no return.
 1. **Stop** repeating the thing that failed. Never just "try again harder".

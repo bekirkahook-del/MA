@@ -32,7 +32,7 @@ Store: DORMANT since Dec 22 (storefront offline, HTTP 402 since Dec 15; store sc
 2. **BET 2: DueBack, first 3 paying shops by Jan 31.** Product built and checkout passes 29/29. Leak = nobody answers.
 - **Store audits: STOPPED Dec 14** (0/25 replies, sends from Bekir's Gmail, same buyer as DueBack's would-be customers). Scheduled task paused, not deleted.
 - **Blue Chip store: DORMANT (Dec 22).** Storefront has returned HTTP 402 "store unavailable" every day Dec 15-22, so nothing can sell. Daily loop + PLUTUS CHECK scheduled tasks turned off (not deleted). Wakes only when the store is reactivated and returns 200; then re-enable both tasks and resume the normal loop. No paid ads until a sale proves the offer.
-- **Videos: serve BET 1.** Every video ends on one mnaprep CTA with a gs- UTM. A video's score = sign-ups it brings, not views.
+- **Videos: serve BET 1.** Every video ends on one mnaprep CTA with a gs- UTM. A video's score = sign-ups it brings, not views. Views floor (HERMES, Dec 22, from real numbers): 4,000/day on posts 24-72 h old; 1M-views goal dropped (best day so far ~3,900).
 
 ## BET 1 plan: mnaprep (owner: PROMETHEUS + HELIOS + NIKE)
 | Week | Goal | Move |

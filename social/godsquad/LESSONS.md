@@ -1,5 +1,10 @@
 # God Squad lessons (newest first; HERMES writes, ZEUS reads)
 
+- 2026-12-22 HERMES: ElevenLabs left 74,380 (1,944 spent Dec 21-22), reset Dec 30 (7.7 days) -> allowance (74,380 - 15,000)/7.7 = ~7,723/day (V1 ~5,400, V2 ~2,300).
+  - Make more of X: RANKED V2 is 7 for 7 at 1,327-2,026 views; public-top10 2,026 (IG 1,843, 11.8 s) is the first squad post over 2,000; state-map 1,640 at 28 h (IG 12.2 s). A sequel to public-top10 ("public schools beat privates") inside 24 h.
+  - Stop Y: TikTok for RANKED is weak: 120-175 views each vs IG 1,142-1,843; do not judge a squad post by its TikTok number, and keep the IG cut first.
+  - Try Z: V1 with someone-else's-mistake/quiz hook (superday "discounted cash flowers" 1,339, 10 IG likes) beat the Jake-mistake ads (225-382); dep-cash guess hook posts Dec 23, compare at 48 h.
+  - Monday ideas (radar.py YouTube blocked again; PYTHIA RADAR.md top 5 core): 1) China survival show for finance interns (72.9x views/h) 2) "Moneyball for hedge funds" 3) private equity news spike (+603%/day) 4) "I switched careers and my salary doubled" 5) JPMorgan news (+63%/day). Each still needs its own source URL.
 - 2026-12-20 HERMES: ElevenLabs left 76,324 (0 spent, last backlog day), reset Dec 30 (9.7 days) -> allowance (76,324 - 15,000)/9.7 = ~6,329/day (V1 ~4,430, V2 ~1,899).
   - Make more of X: RANKED V2 is 4 for 4 between 1,327 and 1,823 views (sec-tie 1,488 today); IG carries it (1,161-1,460 each).
   - Stop Y: V1 ads that open on Jake's mistake ("Dear Sir or Madam", "vibes", "finance", "a lot?"): 225-382 views and IG avg watch 4.3-7.0 s, 4 of 4.

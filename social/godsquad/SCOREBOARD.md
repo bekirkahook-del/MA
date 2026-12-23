@@ -166,3 +166,26 @@ Note 2026-12-19: gs-biggest-movers 1,772 total, gs-recruiting-timeline 1,466 (~3
 | 2026-12-20 | gs-recruiting-timeline (update ~48 h) | all | 12-18 19:31 | 1602 | 28 | 16 | 9 | 1 | - | 7.2 |
 
 Note 2026-12-20: gs-sec-tie 1,488 total, gs-cold-email 225 (~31 h). gs-public-top10 (9:20 PM Dec 19) next run.
+| 2026-12-22 | **gs-public-top10** | TikTok | 12-20 02:20 | 165 | 4 | 0 | - | 0 | - | - |
+| 2026-12-22 | **gs-public-top10** | Instagram | 12-20 02:31 | 1843 | 13 | 3 | 4 | 1 | - | 11.8 |
+| 2026-12-22 | **gs-public-top10** | Facebook (2 reels) | 12-20 02:30 | 18 | 0 | - | - | - | - | 3 / 41 |
+| 2026-12-22 | **gs-superday-test** | TikTok | 12-20 19:31 | 172 | 8 | 0 | - | 0 | - | - |
+| 2026-12-22 | **gs-superday-test** | Instagram | 12-20 19:31 | 1142 | 10 | 0 | 2 | 1 | - | 6.6 |
+| 2026-12-22 | **gs-superday-test** | Facebook (2 reels) | 12-20 19:30 | 25 | 0 | - | - | - | - | 1 / 1 |
+| 2026-12-22 | **gs-bigten-rivalry** | TikTok | 12-21 02:20 | 120 | 2 | 0 | - | 0 | - | - |
+| 2026-12-22 | **gs-bigten-rivalry** | Instagram | 12-21 02:31 | 1640 | 3 | 0 | 1 | 1 | - | 9.7 |
+| 2026-12-22 | **gs-bigten-rivalry** | Facebook (2 reels) | 12-21 02:30 | 49 | 0 | - | - | - | - | 5 / 2 |
+| 2026-12-22 | **gs-state-map (ATHENA Dec 21, /play link, ~28 h)** | TikTok | 12-21 23:05 | 175 | 6 | 0 | - | 0 | - | - |
+| 2026-12-22 | **gs-state-map (~28 h)** | Instagram | 12-21 23:11 | 1450 | 7 | 0 | 4 | 1 | - | 12.2 |
+| 2026-12-22 | **gs-state-map (~28 h)** | Facebook (2 reels) | 12-21 23:10 | 15 | 0 | - | - | - | - | 3 / 1 |
+| 2026-12-22 | gs-sec-tie (update ~96 h) | all | 12-19 02:20 | 1497 | 15 | 0 | 3 | 1 | - | 9.2 |
+| 2026-12-22 | gs-cold-email (update ~79 h) | all | 12-19 19:31 | 230 | 4 | 0 | 2 | 1 | - | 5.0 |
+| 2026-12-22 | c-stock-pitch (tip) | TikTok | 12-20 00:32 | 101 | 1 | 0 | - | 0 | - | - |
+| 2026-12-22 | c-ev-formula (tip) | TikTok | 12-20 16:30 | 144 | 3 | 0 | - | 0 | - | - |
+| 2026-12-22 | c-lbo-drivers (tip) | TikTok | 12-20 21:32 | 197 | 4 | 0 | - | 0 | - | - |
+| 2026-12-22 | c-rule-of-72 (tip) | TikTok | 12-21 00:31 | 146 | 1 | 0 | - | 0 | - | - |
+| 2026-12-22 | c-cold-email (tip) | TikTok | 12-21 16:10 | 145 | 7 | 0 | - | 0 | - | - |
+| 2026-12-22 | c-empty-resume (tip) | TikTok | 12-21 20:30 | 145 | 2 | 0 | - | 0 | - | - |
+| 2026-12-22 | c-three-statements (tip) | TikTok | 12-22 00:31 | 33 | 0 | 0 | - | 0 | - | - |
+
+Note 2026-12-22 (covers Dec 21 + Dec 22 runs): gs-public-top10 2,026 total = first squad post over 2,000. RANKED V2 now 7 of 7 between 1,327 and 2,026 (superday-test V1 1,339). Per publish day (UTC): Dec 20 ~3,808, Dec 21 ~3,885 views; no day reached 5,000. Tier list (12-22 17:00) and nyu-wrong / dep-cash too new: next run.

@@ -215,3 +215,8 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - One change: schedule on Metricool the moment the judges pass. createScheduledPost takes a future time, so a ready video is safe even if the session dies afterwards. Added to report.md "What to improve" #3; ATHENA follows it from Dec 23.
 - 7-day test: every V2 that passes the judges has its 3 post ids within 10 min of the verdict (check runs.log times through Dec 29).
 - Plan: no change to slots.
+
+## 2026-12-22 COMPETITOR: casvanti.com (case comp deck generator)
+- Facts (their IG post DgxF1EQAlcw): AI deck from your case file, "every slide makes one point", first deck free, no card. Audience: case competition students.
+- Move: shipped mnaprep's own case comp deck builder (js/casedeck.js, /tools/case-competition-deck-builder/), deploy 2 of Dec 22. Edge vs them: numbers checked against the case (Check/Assumption flags), same account as interview prep.
+- 7-day test (Dec 29): >=10 decks built, >=1 Pro upgrade from the deck limit prompt. If 0 decks: push it in clubs/creator outreach + one video before judging the feature.

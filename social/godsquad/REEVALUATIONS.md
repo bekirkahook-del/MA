@@ -188,3 +188,10 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Change (rethink, per the twice rule): the directors should schedule a finished video the day before (D-1 build, like the backlog days that never missed), so a stall only costs a day's buffer instead of a slot. ARGUS keeps flagging empty slots at 8:41 AM.
 - 7-day test: Dec 23-29, 0 empty V1/V2 slots, or every miss covered by a D-1 buffer video.
 - Plan update: noted for HEPHAESTUS (Sun code upgrade) and the directors' README; ARGUS does not change director code.
+
+## 2026-12-22 CAROUSELS: flat statements instead of hooks (Bekir: "they don't have any hooks")
+- Facts: all 6 carousels posted Dec 22 (resume-one-page, why-ib-answer, excel-shortcuts on TT + IG) opened slide 1 and caption line 1 with a flat statement ("Your IB resume is two pages long.", "You build models with your mouse."). copygate B2 passed them (a number or "you" + short scored 3-4/5). The fix ran ~4 h late (worker stall), after all 6 had published, so none could be edited (Metricool 409).
+- Root cause: B2 counted features (number, short, fast open) but never asked "is this a question/conflict aimed at the viewer?", and the carousel renderers never called a gate at all.
+- Change (code): `carousel_hook()` in copygate.py (H1 rule: question, or viewer + conflict trigger, <= 10 words, quoted questions don't count), `--carousel` spec mode, render.js + tabledeck.js exit 3 before rendering on a fail, posts JSON with `format: carousel` fail too. Tests: tests/carouselhook.test.mjs (Bekir's good/bad examples). Show-don't-tell templates: social/gen/resumedeck.py mock|flags.
+- 7-day test: Dec 23-29, 100% of carousels posted pass `copygate.py --carousel` / H1 (0 flat slide-1s), and carousel avg views >= the Dec 22 carousels' avg at 48 h.
+- Plan update: whoever batch-makes the white "bluechipfinancial / M&A Prep" carousels (made Dec 22 4:56 AM, generator not in the repo) must run `copygate.py --hook` on slide 1 + caption line 1 before scheduling; `social/studio/hookfix.py` repaints an already-rendered slide 1.

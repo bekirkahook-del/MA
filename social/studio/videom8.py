@@ -2398,7 +2398,7 @@ def status(d, analyze=None):
         fl = [f'{f["item"]} {f.get("t", "")}s {f.get("why", "")}' for j in judges_of(d, bid) for f in j.get('fails', [])]
         return 'FIX', why + '. Fix only these, touch nothing that passed: ' + '; '.join(fl)[:900], f'{me} build {rel}/spec.json'
     if act == 'post':
-        return 'POST', f'{why}. File: {os.path.relpath(os.path.join(os.path.dirname(out), "builds", bid + ".mp4"), os.path.dirname(os.path.dirname(os.path.dirname(HERE))))}. AI labels on, cover at 1000 ms, first comment mnaprep.com/play', f'{me} posted {rel} tiktok=<id> instagram=<id> facebook=<id>'
+        return 'POST', f'{why}. SCHEDULE NOW (Bekir, Dec 22: as soon as the judges pass, for the slot time; do not wait). File: {os.path.relpath(os.path.join(os.path.dirname(out), "builds", bid + ".mp4"), os.path.dirname(os.path.dirname(os.path.dirname(HERE))))}. AI labels on, cover at 1000 ms, first comment mnaprep.com/play', f'{me} posted {rel} tiktok=<id> instagram=<id> facebook=<id>'
     return 'HOLD', why + ': do not post. Write report.md with the word HELD and a REEVALUATIONS.md entry', ''
 
 
@@ -3363,6 +3363,9 @@ def _tokens(words):
     return out
 
 
+SYMBOL_WORDS = {'dollar', 'dollars', 'percent', 'slash', 'dot'}
+
+
 def misheard(words, heard):
     """What a listener gets wrong: [(said, heard, start, end)]. Both arguments are [[word, start, end], ...]."""
     import difflib
@@ -3374,6 +3377,11 @@ def misheard(words, heard):
             continue
         x, y = ''.join(ta[i0:i1]), ''.join(tb[j0:j1])
         if x.replace('and', 'n') == y.replace('and', 'n'):        # "dead pan", "M and A" / "MNA": same sound
+            continue
+        xs = ''.join(t for t in ta[i0:i1] if t not in SYMBOL_WORDS)   # APOLLO Dec 22: Whisper writes "$10", "40%",
+        if xs == y:                                                     # "/play", so a unit word has no token of its own
+            continue
+        if xs == 'mnaprep' and y.endswith('prep') and len(y) <= 10:    # "miniprep" / "eminiprep": the brand, heard fine
             continue
         if x and y and i1 - i0 == j1 - j0 == 1 and (x.startswith(y) or y.startswith(x)) and abs(len(x) - len(y)) <= 2:
             continue                                              # "checked" / "check": nobody hears that

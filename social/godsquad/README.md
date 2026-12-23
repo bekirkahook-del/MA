@@ -18,9 +18,10 @@ Setup first: `bash social/studio/vstudio/setup.sh` (1 min). `talk/setup.sh` only
 | Judge | fresh subagent | `vstudio brief <folder>` prints its whole prompt. Save the JSON with `vstudio judge <folder> '<json>'` | see verdict |
 | Verdict | code | under 68 or 90+: one judge is enough. 68-89: a second blind judge, then the average. A truth item (A1-A5) either judge flags always costs its points | average 80+ posts |
 | Fix | director | one round, only the listed items | best build posts, not the last one |
-| Post | director | `vstudio posted <folder> tiktok=<id> instagram=<id> facebook=<id>` | DONE |
+| Post | director | **Schedule the moment the judges pass** (Bekir, Dec 22), before the report or anything else: host, createScheduledPost for the slot time, then `vstudio posted <folder> tiktok=<id> instagram=<id> facebook=<id>` | DONE |
 
 - **Commit and push after every stage** (spec, voice, judge JSON, posted.json). What isn't pushed is lost when the container restarts.
+- **Schedule as soon as the judges pass (Bekir, Dec 22):** a passed video goes onto Metricool in the same minute, at its slot time, even when the slot is 12 h away. Never wait for the slot. Restarts between "ready" and "scheduled" lost the Dec 22 6 PM slot.
 - **Missed the slot?** `next` says so. Use the next free minute up to 9:20 PM ET, else tomorrow's. A good video is never thrown away for being late.
 - **A run that restarted half way** (11-14 hour stalls on Dec 10, 13, 14, 21) starts again with `next`, not from step 1: no second voice take, no rebuild of cached shots. Check getScheduledPosts before scheduling so nothing posts twice.
 - **New still?** `vstudio faces <still>`, add its row to `vid/lib/jake/faces.json` `_faces`, cut it out with `still2motion.py --mattes <still>`, then `bash social/studio/jakerig/add.sh <still>` so he can act. Look at the sheet, commit all of it (`rigs/` too).

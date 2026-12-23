@@ -7,11 +7,15 @@
 "use strict";
 const q$=s=>document.querySelector(s);
 const E=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const MAXC=24000, KEY="ma-casedecks-v2", OLD="ma-casedeck-v1", BATCH=3;
+const MAXC=24000, KEY="ma-casedecks-v2", OLD="ma-casedeck-v1", BATCH=2;
 const pro=()=>{try{return isPro()}catch(e){return false}};
 const signedIn=()=>!!(window.MA_AUTH&&MA_AUTH.session);
-const ai=async p=>{await samplePromise;if(!SAMPLE)throw Object.assign(new Error("signin"),{code:401});return SAMPLE.json(p,{modelTier:"default"})};
-const hard=e=>e&&(e.code==="limit"||e.code===401||e.code===403||e.code===429||e.message==="signin");
+/* prompts + the Pro check live on the server (netlify/functions/casedeck.mjs) */
+const tok=async()=>{const A=window.MA_AUTH||{};try{if(A.sb){const s=(await A.sb.auth.getSession()).data.session;if(s)return s.access_token}}catch(e){}return A.session&&A.session.access_token||""};
+const ai=async body=>{const t=await tok();if(!t)throw Object.assign(new Error("signin"),{code:401});
+  const r=await fetch("/.netlify/functions/casedeck",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+t},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||(r.status>=500?"AI took too long. Try again.":"AI request failed"));e.code=j.code||r.status;throw e}return j.result};
+const hard=e=>e&&(e.code==="limit"||e.code==="pro"||e.code===400||e.code===402||e.code===401||e.code===403||e.code===429||e.message==="signin");
 const tryAi=async p=>{try{return await ai(p)}catch(e){if(hard(e))throw e;await new Promise(r=>setTimeout(r,1200));return ai(p)}};
 
 /* ---------- saved decks (last 10, on this device) ---------- */
@@ -83,9 +87,6 @@ function home(){
   panel.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{dropDeck(b.dataset.del);home()});
   q$("#cdGo").onclick=()=>build({q:q$("#cdQ").value.trim(),text:t.value.trim().slice(0,MAXC),n:+q$("#cdN").value,who:q$("#cdW").value.trim(),theme:q$("#cdTh").value})}
 
-const RULES=`Rules: use ONLY facts and numbers that appear in the case text. Never invent a number, company fact, quote or source. If something needs a figure the case does not give, write it as an assumption and start that line with "Assumption:". Action titles are full sentences that state the takeaway (max 14 words), never topic labels.`;
-const SHAPE=`{"n":number (slide number),"b":[string] (3-4 bullets, max 15 words each),"notes":string (what the presenter says, 2-3 sentences),"chart":{"label":string,"unit":string,"items":[{"k":string,"v":number}]}|null,"table":{"head":[string],"rows":[[string]]}|null,"phases":[{"t":string,"when":string,"d":string}]|null}`;
-const LAYOUT=`Layout per type: exec = "b" holds exactly 3 supporting pillars (each "Pillar: one-line proof"); options = "table" comparing 2-4 options (head like ["Option","Pros","Cons","Verdict"]); risks = "table" with head ["Risk","Impact","Mitigation"] (Impact is High/Medium/Low); roadmap = "phases" with 3-4 phases; situation/analysis/financials = bullets plus "chart" ONLY when the case gives at least 3 comparable numbers; recommendation = bullets. Keep table cells under 12 words.`;
 
 /* ---------- build ---------- */
 async function build(o){
@@ -97,12 +98,7 @@ async function build(o){
   const prog=(m,p)=>out.innerHTML=`<p class="cd-prog">${E(m)}</p><div class="cd-pbar"><i style="width:${Math.round(p*100)}%"></i></div>`;
   try{
     prog("Reading the case and writing the storyline…",.08);
-    const sl=await tryAi(`You are a top-tier strategy consultant coaching a student team for a business case competition.
-Case question: ${o.q||"(not given: infer the central question from the case)"}
-CASE TEXT:
-"""${o.text}"""
-Write the deck storyline using the pyramid principle: answer first, then the support. ${o.n} slides total. Slide 1 is the title slide, slide 2 the executive summary, include at least one options slide, one risks slide, and end with a roadmap / next steps slide. ${RULES}
-Return JSON {"title":string (deck title, max 10 words),"answer":string (the recommendation in one sentence),"slides":[{"h":string (action title),"type":"title"|"exec"|"situation"|"analysis"|"options"|"recommendation"|"financials"|"risks"|"roadmap"}]} with exactly ${o.n} slides.`);
+    const sl=await tryAi({action:"storyline",q:o.q,text:o.text,n:o.n});
     const slides=(sl&&Array.isArray(sl.slides)?sl.slides:[]).slice(0,o.n).map(s=>({h:String(s.h||"").slice(0,160),type:String(s.type||"analysis"),b:[],notes:""}));
     if(slides.length<4)throw new Error("short storyline");
     slides[0].type="title";
@@ -114,7 +110,7 @@ Return JSON {"title":string (deck title, max 10 words),"answer":string (the reco
     show(deck)
   }catch(e){console.error(e);
     out.innerHTML=`<p class="note">${e&&e.code==="limit"?E(e.message):e&&(e.code===401||e.message==="signin")?"Sign in to build your deck.":"The deck builder is busy right now. Try again in a minute."}</p>`;
-    if(e&&e.code==="limit"&&!full)setTimeout(()=>upgrade("Build full case comp decks with Pro"),900)}
+    if(e&&(e.code==="pro"||(e.code==="limit"&&!full)))setTimeout(()=>upgrade("Build full case comp decks with Pro"),900)}
   finally{if(btn)btn.disabled=false}}
 
 /* write slide bodies in parallel batches (keeps each AI call inside the server's time limit) */
@@ -122,13 +118,7 @@ async function fillSlides(deck,idx,onProg){
   const groups=[];for(let i=0;i<idx.length;i+=BATCH)groups.push(idx.slice(i,i+BATCH));
   let done=0;onProg&&onProg(0,groups.length);
   await Promise.all(groups.map(async g=>{
-    const r=await tryAi(`You are building slides for a student business case competition deck titled "${deck.title}". Recommendation: ${deck.answer}
-CASE TEXT:
-"""${deck.src||""}"""
-Write these slides (keep each action title exactly as given):
-${g.map(i=>`${i+1}. [${deck.slides[i].type}] ${deck.slides[i].h}`).join("\n")}
-${LAYOUT} ${RULES}
-Return JSON {"slides":[${SHAPE}]}.`);
+    const r=await tryAi({action:"slides",text:deck.src||"",deck:{title:deck.title,answer:deck.answer,slides:deck.slides.map(z=>({h:z.h,type:z.type}))},idx:g});
     (r&&r.slides||[]).forEach(x=>{const i=(+x.n||0)-1;if(g.includes(i))apply(deck.slides[i],x)});
     done++;onProg&&onProg(done,groups.length)}));
   flagNumbers(deck)}
@@ -156,7 +146,7 @@ const warn=v=>/^(Assumption|Check):/i.test(v);
 function bodyHTML(d,s,i){const T=th(d),c="#"+T.accent,dk="#"+T.dark,w="#"+T.warn;
   const li=(arr,p)=>`<ul>${arr.map((b,j)=>`<li contenteditable data-p="${i}.${p}.${j}"${warn(b)?` class="as" style="color:${w}"`:""}>${E(b)}</li>`).join("")}</ul>`;
   const chart=s.chart?`<div class="cd-ch"><div class="cap" style="color:${dk}">${E(s.chart.label)}${s.chart.unit?` (${E(s.chart.unit)})`:""}${s.chart.check?` <span style="color:${w}">· Check figures</span>`:""}</div><div class="cd-bars">${(()=>{const mx=Math.max(...s.chart.items.map(x=>Math.abs(x.v)))||1;return s.chart.items.map(x=>`<div><span>${E(x.v)}</span><u style="height:${Math.max(3,Math.abs(x.v)/mx*85)}%;background:${c}"></u><span>${E(x.k)}</span></div>`).join("")})()}</div></div>`:"";
-  if(s.type==="exec")return `<div class="cd-ans" style="background:#${T.soft};color:${dk}">${E(d.answer)}</div><div class="cd-pil">${(s.b.length?s.b:["",""]).slice(0,3).map((b,j)=>`<div style="border-color:${c}" contenteditable data-p="${i}.b.${j}"${warn(b)?` class="as"`:""}>${E(b)}</div>`).join("")}</div>`;
+  if(s.type==="exec")return `<div class="cd-ans" style="background:#${T.soft};color:${dk}">${E(d.answer)}</div><div class="cd-pil">${(s.b.length?s.b:["",""]).slice(0,3).map((b,j)=>`<div style="border-top:3px solid ${c}" contenteditable data-p="${i}.b.${j}"${warn(b)?` class="as"`:""}>${E(b)}</div>`).join("")}</div>`;
   if(s.table)return `<table class="cd-tb"><tr>${s.table.head.map(h=>`<th style="background:${dk}">${E(h)}</th>`).join("")}</tr>${s.table.rows.map((r,ri)=>`<tr>${r.map((v,ci)=>`<td contenteditable data-p="${i}.t.${ri}.${ci}"${warn(v)?` style="color:${w};font-style:italic"`:""}>${E(v)}</td>`).join("")}</tr>`).join("")}</table>${s.b.length&&s.table.rows.length<4?`<div style="margin-top:3%">${li(s.b.slice(0,2),"b")}</div>`:""}`;
   if(s.phases)return `<div class="cd-ph">${s.phases.map((p,j)=>`<div><b style="background:${j===0?dk:c}" contenteditable data-p="${i}.ph.${j}.t">${E(p.t)}</b><i contenteditable data-p="${i}.ph.${j}.when">${E(p.when)}</i><span contenteditable data-p="${i}.ph.${j}.d"${warn(p.d)?` style="color:${w};font-style:italic"`:""}>${E(p.d)}</span></div>`).join("")}</div>`;
   if(chart)return `<div class="cd-two"><div>${li(s.b,"b")}</div><div>${chart}</div></div>`;
@@ -194,12 +184,7 @@ function show(d){
     q$("#cdPdf").onclick=()=>{if(gate())printPdf(d)};
     q$("#cdTxt").onclick=async()=>{if(!gate())return;try{await navigator.clipboard.writeText(outline(d));toast("Outline copied")}catch(e){toast("Couldn't copy. Try again.")}};
     const qa=q$("#cdQa");if(qa)qa.onclick=async()=>{if(!gate())return;qa.disabled=true;qa.textContent="Thinking like a judge…";
-      try{const r=await tryAi(`You are a demanding judge at a business case competition (a partner at a strategy consulting firm). The team recommends: ${d.answer}
-Their storyline: ${d.slides.slice(1).map((s,i)=>`${i+2}. ${s.h}`).join(" | ")}
-CASE TEXT:
-"""${String(d.src||"").slice(0,16000)}"""
-Write the 6 toughest questions you would ask in Q&A, each with a strong 2-3 sentence answer the team can give, using only facts from the case. ${RULES}
-Return JSON {"qa":[{"q":string,"a":string}]}.`);
+      try{const r=await tryAi({action:"qa",text:d.src||"",deck:{title:d.title,answer:d.answer,slides:d.slides.map(z=>({h:z.h,type:z.type}))}});
         d.qa=(r&&r.qa||[]).slice(0,8).map(x=>({q:String(x.q||"").slice(0,240),a:String(x.a||"").slice(0,600)})).filter(x=>x.q);persist();show(d)}
       catch(e){console.error(e);qa.disabled=false;qa.textContent="Prep judge Q&A";msg(e&&e.code==="limit"?e.message:"Q&A prep is busy right now. Try again in a minute.")}};
     panel.querySelectorAll("[data-re]").forEach(b=>b.onclick=async()=>{if(!gate())return;const i=+b.dataset.re;b.disabled=true;b.textContent="Rewriting…";
@@ -220,7 +205,7 @@ function outline(d){const L=[`# ${d.title}`,d.answer?`Recommendation: ${d.answer
 
 function printPdf(d){
   const html=`<!doctype html><html><head><meta charset="utf-8"><title>${E(d.title)}</title><style>${css}
-@page{size:13.333in 7.5in;margin:0}html,body{margin:0;background:#fff}.cd-s{width:13.333in;height:7.5in;aspect-ratio:auto;border:0;border-radius:0;page-break-after:always;break-after:page;font-size:13pt}
+@page{size:13.333in 7.5in;margin:0}html,body{margin:0;background:#fff}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}.cd-s{width:13.333in;height:7.5in;aspect-ratio:auto;border:0;border-radius:0;page-break-after:always;break-after:page;font-size:13pt}
 .cd-s:last-child{page-break-after:auto}[contenteditable]{outline:none}</style></head><body>${d.slides.map((s,i)=>slideHTML(d,s,i,false)).join("")}${d.qa&&d.qa.length?`<div class="cd-s"><div class="acc" style="background:#${th(d).accent}"></div><h4 style="color:#${th(d).dark}">Appendix: judge Q&amp;A</h4><ul>${d.qa.map(x=>`<li><b>${E(x.q)}</b> ${E(x.a)}</li>`).join("")}</ul></div>`:""}</body></html>`;
   const f=document.createElement("iframe");f.setAttribute("aria-hidden","true");f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";f.srcdoc=html.replace(/ contenteditable/g,"");
   f.onload=()=>{setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){console.error(e);toast("Use Download PowerPoint instead.")}setTimeout(()=>f.remove(),60000)},300)};

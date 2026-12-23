@@ -82,6 +82,7 @@ export default async (req, context) => {
     return json(502, { error: r.status === 401 || r.status === 403 ? "AI isn't set up correctly (API key)." : r.status === 429 || r.status === 529 ? "AI is busy right now. Try again in a minute." : "AI service error", code: "upstream" });
   }
   const out = await r.json();
+  console.log("ai ok", String(body.tag || "-").slice(0, 40), Date.now() - t0, "ms", (out.usage && out.usage.output_tokens) || 0, "out tokens", out.stop_reason || "");
   const text = (out.content || []).filter((c) => c.type === "text").map((c) => c.text).join("");
   try { return json(200, { result: parseJSON(text), plan, left }); }
   catch (e) { return json(502, { error: "AI returned an unreadable answer. Try again.", code: "parse" }); }

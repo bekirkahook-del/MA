@@ -1,4 +1,4 @@
-/* Video mini-lessons (Investment Banking, Private Equity, Public Markets).
+/* Video mini-lessons (Investment Banking, Private Equity, Public Markets, Restructuring, Consulting).
    Before each level: an optional video card (player left, what the level covers right), then the normal brief + drill.
    Once watched or skipped, the brief shows a "Video lesson" row so it can be rewatched any time.
    After the last level of the track: a short congrats video under the results.
@@ -6,7 +6,7 @@
    Wraps window.showBrief (outermost), never edits lessons.js. Watched state is per-browser (localStorage). */
 (function () {
   "use strict";
-  var MAN = null, TRACK = null, cur = null, LAST = -1, TRACKS = { ib: 1, pe: 1, pm: 1 };
+  var MAN = null, TRACK = null, cur = null, LAST = -1, TRACKS = { ib: 1, pe: 1, pm: 1, rx: 1, mc: 1 };
   var KEY = "ma-vlesson";
   function seen() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
   function mark(k) { try { var s = seen(); s[k] = Date.now(); localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
@@ -154,6 +154,7 @@
       '</div></div>';
     openPanel(html);
     var panel = document.getElementById("panel"); panel.classList.add("vl-panel");
+    if (typeof lvChrome === "function") lvChrome(tr, function () { try { v.pause(); } catch (e) {} if (o.back) o.back(); else backToTrack(tr); }, o.back ? "Level " + (i + 1) + " briefing" : tr.name);
     var fr = panel.querySelector(".vl-frame"), go = document.getElementById("vlGo"), sk = document.getElementById("vlSkip"), fv = document.getElementById("vlFactV");
     var v = wire(fr, o.url, {
       dur: function (d) { if (fv) fv.lastChild.textContent = "Video · " + fmt(d); },
@@ -185,14 +186,16 @@
   if (typeof prev !== "function") return;
   window.showBrief = function (tr, i) {
     var self = this, args = arguments;
+    window.MAVlRow = null;
     if (!tr || !TRACKS[tr.id]) { cur = null; TRACK = null; return prev.apply(self, args); }
     TRACK = tr.id; cur = i; LAST = tr.levels ? tr.levels.length - 1 : -1;
     var k = TRACK + ":" + i, TR = TRACK;
     load(function (m) {
       var url = m[TR] && m[TR][String(i + 1)];
       if (!url) return prev.apply(self, args);
-      function brief() { prev.apply(self, args); if (TRACK === TR && cur === i) addRow(tr, i, url, show); }
-      function show() { card({ tr: tr, i: i, url: url, go: function () { mark(k); brief(); } }); }
+      function row() { if (TRACK === TR && cur === i) addRow(tr, i, url, function () { show(brief); }); }
+      function brief() { prev.apply(self, args); row(); window.MAVlRow = row; } /* js/lessons.js calls this when Back lands on step 1 again */
+      function show(back) { card({ tr: tr, i: i, url: url, back: back, go: function () { mark(k); brief(); } }); }
       if (seen()[k]) return brief();
       evt("vlesson_open"); show();
     });

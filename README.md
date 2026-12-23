@@ -19,7 +19,8 @@ Built by Bekir Kahook, finance student at Ohio State.
 | Pro, billing | `js/rewards.js`, `js/pro-plus.js` | `netlify/functions/checkout.mjs`, `stripe-webhook.mjs`, `pro-sync.mjs`, `portal.mjs` |
 | Tiers + AI limits | `netlify/functions/_lib/common.mjs` (`tierOf()`, `AI_LIMITS`, `rebuildProList()`, `isOwner()`) | `ai.mjs`, `trial.mjs`, `grant.mjs`, `reward.mjs` |
 | Sign-up wall + nudges | `js/gate.js`, `js/grow.js`, `js/firstrun.js` | `netlify/functions/welcome.mjs`, `nurture-mail.mjs`, `hit.mjs` |
-| Questions + lessons | `js/easyq*.js`, `js/hardq*.js`, `js/lessons*.js`, `js/lv-*.js`, `js/reps*.js`, `js/srs.js` | `js/app.js` level engine |
+| Questions + lessons | `js/easyq*.js`, `js/hardq*.js`, `js/lessons*.js`, `js/lv-*.js`, `js/reps*.js` | `js/app.js` level engine |
+| Look of each track (colors, art, node shapes) | `js/trackstyle.js` | `showTrack` / `lvChrome` in `js/app.js` |
 | Market + deals | `js/companies.js`, `js/marketplus.js`, `js/montecarlo.js`, `js/dealsdb.js`, `js/wire.js` | `netlify/functions/ticker.mjs`, `history.mjs`, `logo.mjs`, `data/wire.json` |
 | Clubs + invites | `js/clubinv.js`, `js/clubmod.js`, `js/clubreward.js`, `js/invite.js`, `js/sharecard.js` | `netlify/functions/club.mjs`, `club-admin.mjs`, `club-reward.mjs`, `refer.mjs` |
 | Email | `netlify/functions/weekly-email.mjs`, `engage-mail.mjs`, `review-email.mjs`, `unsubscribe.mjs` | `_lib/` mail helpers |

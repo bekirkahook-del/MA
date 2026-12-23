@@ -60,7 +60,7 @@ function mount(el,key,o){
       if(answered)return;const u=parse(inp.value);
       if(isNaN(u)){fb.innerHTML=`<div class="why">Type just the number, like 25 or −4.5.</div>`;inp.focus();return}
       answered=true;tries++;const ok=closeEnough(u,p);if(ok){right++;streak++}else streak=0;
-      try{if(o.onResult)o.onResult(ok);else if(window.MASrs)MASrs.rep(key,ok)}catch(e){}
+      try{if(o.onResult)o.onResult(ok);}catch(e){}
       inp.disabled=true;inp.classList.add(ok?"ok":"no");el.querySelector("#rpGo").disabled=true;
       try{if(typeof sfx==="function")sfx(ok?"ok":"no");if(typeof buzz==="function")buzz(ok?8:[12,30,12])}catch(e){}
       const steps=p.steps.map((s,n)=>`<li style="--i:${n}"><span>${s[0]}</span><span class="m">${s[1]}</span></li>`).join("");
@@ -80,6 +80,7 @@ function mount(el,key,o){
 function openReps(tr,i){
   const key=kOf(tr,i),lvl=tr.levels[i];
   openPanel(`<div class="label">${E(tr.name)} · Level ${i+1} · ${E(lvl.n)}</div><div id="rpMount"></div>${window.MAMock?`<div class="actions" style="margin-top:14px"><button class="ghost outline" id="rpMock" type="button">Timed mock · 10 questions</button></div>`:""}`);
+  lvChrome(tr,()=>showBrief(tr,i),"Level "+(i+1)+" briefing");
   mount(document.getElementById("rpMount"),key,{title:"Number reps",lead:"Fresh numbers every time. Aim for 3 in a row.",onDone:()=>showBrief(tr,i)});
   const mk=document.getElementById("rpMock");if(mk)mk.onclick=()=>MAMock.open(tr,i)}
 
@@ -112,7 +113,8 @@ function bindMiss(tr,i){
       <div class="ls-body">${c.ex?`<div class="ls-ex">${c.ex}</div>`:""}${c.b||""}</div>
       <div class="why"><b>The question you missed:</b> ${q[0]}<br>Right answer: <b>${q[1][q[2]]}</b></div>
       <div class="actions"><button class="btn" id="rpAgain" type="button">Try the drill again</button><button class="ghost" id="rpMap" type="button">Back to map</button></div>`);
-    document.getElementById("rpAgain").onclick=()=>runLevel(tr,i);document.getElementById("rpMap").onclick=closePanel})}
+    lvChrome(tr,()=>showBrief(tr,i),"Level "+(i+1)+" briefing");
+    document.getElementById("rpAgain").onclick=()=>runLevel(tr,i);document.getElementById("rpMap").onclick=()=>backToTrack(tr)})}
 
 /* ---------- a "Number reps" button on level briefings ---------- */
 const _sb=window.showBrief;
@@ -132,6 +134,7 @@ const hasReps=(tr,i)=>!!REPS()[kOf(tr,i)];
 function hard(tr,i){
   const key=kOf(tr,i),lvl=tr.levels[i];if(!REPS()[key])return;
   openPanel(`<div class="label">${E(tr.name)} · Level ${i+1} · ${E(lvl.n)}</div><div id="rpMount"></div>`);
+  lvChrome(tr,()=>showBrief(tr,i),"Level "+(i+1)+" briefing");
   let run=0;
   const log=ok=>{try{const h=(S.hard=S.hard||{}),e=h[key]||(h[key]={n:0,r:0});e.n++;if(ok)e.r++;run=ok?run+1:0;if(run>=3&&!e.w){e.w=1}save()}catch(x){}};
   mount(document.getElementById("rpMount"),key,{title:"Hard mode · type it",lead:"No answer choices. Three right in a row clears it.",

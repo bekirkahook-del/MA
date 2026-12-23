@@ -47,12 +47,12 @@ function weakRows(){const qs=S.qstat||{},fs=S.fcs||{},rows=[];
   return rows.sort((a,b)=>(a.acc-b.acc)||(b.n-a.n))}
 function weakReport(){
   if(!proGate("The weak-concept report is part of Pro"))return;
-  const rows=weakRows(),top=rows.slice(0,8),solved=Object.keys(S.models||{}).length,due=(typeof dueReviews==="function"?dueReviews().length:0);
+  const rows=weakRows(),top=rows.slice(0,8),solved=Object.keys(S.models||{}).length;
   const tag=a=>a<60?"Weak":a<80?"Shaky":"Solid";
   openPanel(`<div class="label">Weak-concept report</div><h2>${top.length?"Where you're losing points":"Not enough data yet"}</h2>
    <p class="sub">${top.length?"Built from your quiz answers and flashcards, grouped by concept. Fix the top rows first.":"Answer a few quiz questions and flashcards, then come back. A concept shows up after 3 answers."}</p>
    ${top.length?`<div class="wk">${top.map(r=>{const p=Math.round(r.acc*100),col=p<60?"#e5484d":p<80?"#f5a524":"#30a46c";return `<div class="wk-r"><div class="wk-t"><b>${esc(r.lv)}</b><span>${esc(r.tr)} · ${r.n} answers · ${tag(p)}</span></div><div class="vbar big"><i style="width:${Math.max(4,p)}%;background:${col}"></i></div><em>${p}%</em></div>`}).join("")}</div>`:""}
-   <p class="note">Modeling challenges solved: ${solved} of ${CHAL.length}. Review queue: ${due} due.</p>
+   <p class="note">Modeling challenges solved: ${solved} of ${CHAL.length}.</p>
    <div class="actions">${top.length?`<button class="btn" id="wkDrill">Drill my top 3</button>`:""}<button class="ghost" id="wkCards">Open flashcards</button></div>`);
   panel.classList.add("wide");
   const dr=q$("#wkDrill");if(dr)dr.onclick=()=>{const qs=[];top.slice(0,3).forEach(r=>r.L.q.forEach(q=>{const k=qKey(q[0]),a=(S.qstat||{})[k],b=(S.fcs||{})[k];if((a&&a.w)||(b&&b.w))qs.push(q)}));const pick=qs.sort(()=>Math.random()-.5).slice(0,10);if(pick.length<3){toast("Answer a few more questions first");return}quiz({title:"Weak spots",qs:pick,finish:c=>`<h2>${c} of ${pick.length} correct</h2><p>Reopen the report to see how these concepts moved.</p>`})};

@@ -48,12 +48,13 @@ function open(tr,i){
       <div class="ls-ex" style="font-family:inherit">${p.given}</div><div class="q">${p.q}</div>
       <div class="rp-row">${p.unit==="$"?`<span class="rp-u">$</span>`:""}<input id="mkIn" class="rp-in" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Your answer">${p.unit==="%"||p.unit==="x"?`<span class="rp-u">${p.unit}</span>`:""}<button class="btn" id="mkGo" type="button">Lock it in</button></div>
       <div class="actions"><button class="ghost" id="mkQuit" type="button">Quit mock</button></div>`);
+    if(tr)lvChrome(tr,back,"Number reps");
     const inp=document.getElementById("mkIn");try{inp.focus({preventScroll:true})}catch(e){}
     const submit=timeout=>{
       if(done)return;const raw=inp.value,u=MAPractice.parse(raw);
       if(!timeout&&isNaN(u)){inp.classList.add("no");inp.placeholder="number";return}
       done=true;stop();
-      const okQ=!isNaN(u)&&MAPractice.closeEnough(u,p);try{if(window.MASrs)MASrs.rep(q.key,okQ)}catch(e){}
+      const okQ=!isNaN(u)&&MAPractice.closeEnough(u,p);
       res.push({q,u:isNaN(u)?null:u,ok:okQ,secs:Math.min(SECS,Math.round((Date.now()-t0)/1000)),timeout:!!timeout&&isNaN(u)});
       n++;ask()};
     document.getElementById("mkGo").onclick=()=>submit(false);
@@ -76,6 +77,7 @@ function open(tr,i){
     openPanel(`<div class="label">Timed mock · Results</div><div class="mk-score">${right}/${N}</div><p style="margin:2px 0 4px"><b>${grade}</b> Average ${avg}s per question, limit ${SECS}s.</p>
       <div class="mk-l">${trs}</div>
       <div class="actions"><button class="btn" id="mkAgain" type="button">New mock</button><button class="ghost" id="mkBack" type="button">Back to reps</button></div>`);
+    if(tr)lvChrome(tr,back,"Number reps");
     document.getElementById("mkAgain").onclick=()=>open(tr,i);
     document.getElementById("mkBack").onclick=back}
 

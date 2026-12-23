@@ -202,7 +202,7 @@ def build():
     ld = ('<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "M&A Prep guides", '
           '"url": "https://mnaprep.com/guides/"}</script>')
     out = [HEAD + CSS + ld + "</head><body>",
-           '<header class="top"><div class="wrap"><a class="brand" href="/">M<span>&amp;</span>A</a><a class="topcta" href="/">Train free</a></div></header>',
+           '<header class="top"><div class="wrap"><a class="brand" href="/">M<span>&amp;</span>A</a><a class="topcta" href="/">Start training</a></div></header>',
            '<main class="wrap"><p class="crumb"><a href="/">M&amp;A Prep</a> › Guides</p>',
            f'<div class="intro"><div><h1>Finance interview guides</h1><p>{total} free guides to the questions you\'ll get and the steps to get hired, '
            f'sorted by career path. Pick a path below or search everything, including {sum(len(v) for v in school_pages.values())} school pages.</p></div>'

@@ -828,7 +828,7 @@ def build(g, css, T):
             f'<meta property="og:title" content="{ttl}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:type" content="article"><meta property="og:site_name" content="M&amp;A Prep">\n'
             f'{css}{ld(art)}{ld(crumbs)}{ld(faq)}\n</head><body>\n')
     parent = g["parent"]
-    body = ['<header class="top"><div class="wrap"><a class="brand" href="/">M<span>&amp;</span>A</a><a class="topcta" href="/">Train free</a></div></header>',
+    body = ['<header class="top"><div class="wrap"><a class="brand" href="/">M<span>&amp;</span>A</a><a class="topcta" href="/">Start training</a></div></header>',
             f'<main class="wrap"><p class="crumb"><a href="/">M&amp;A Prep</a> › <a href="/guides/">Guides</a></p><h1>{h1}</h1>'
             f'<p class="upd" style="margin:-6px 0 14px;font-size:13px;color:#4A5672">Updated <time datetime="{DATE}">{nice}</time> · Written and reviewed by <a href="/about/">the M&amp;A Prep team</a></p>'
             f'<div class="lede">{"".join(f"<p>{p}</p>" for p in g["lede"])}</div>'

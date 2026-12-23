@@ -1044,7 +1044,7 @@ async function cloudPull(){if(!DB||!myId){cloudState="off";renderSyncRow();retur
     if(!S.acq){try{const LSg=k=>localStorage.getItem(k)||"",q=new URLSearchParams(location.search);let ref="";try{const h=new URL(document.referrer).hostname.replace(/^www\./,"");if(h&&!/mnaprep\.com$/.test(h))ref=h}catch(e){}
       S.acq={vid:LSg("ma-vid"),vfirst:LSg("ma-vfirst"),nudge:LSg("ma-gw-from"),src:(q.get("utm_source")||"").toLowerCase()||ref,cmp:q.get("utm_campaign")||"",p:location.pathname,at:Date.now()};needPush=true}catch(e){}}
     snapTake();remoteT=rt;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-    if(gotNew){["applySettings","applyProUI","render","renderRoad","renderCal","renderOpenings","renderApps","renderCRM","renderFirms","renderDeals","renderMock","renderTape","renderSubUI","renderCompete","renderPlan","renderReview"].forEach(f=>{try{if(f==="renderMock"){const m=document.getElementById("mockAns");if(m&&m.value.trim())return}if(typeof window[f]==="function")window[f]()}catch(e){}});
+    if(gotNew){["applySettings","applyProUI","render","renderRoad","renderCal","renderOpenings","renderApps","renderCRM","renderFirms","renderDeals","renderMock","renderTape","renderSubUI","renderCompete","renderPlan"].forEach(f=>{try{if(f==="renderMock"){const m=document.getElementById("mockAns");if(m&&m.value.trim())return}if(typeof window[f]==="function")window[f]()}catch(e){}});
       toast("Progress synced from your account")}
     cloudOn=true;watchCloud();if(needPush){S._t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}await cloudPush()}else{cloudState="synced";cloudAt=Date.now()}
   }catch(e){cloudState="error"}renderSyncRow()}
@@ -1078,8 +1078,8 @@ const DAILY_CAP=3;
 function clearedToday(tr){const cd=S.clearDates||{};return tr.levels.reduce((n,_,i)=>n+(cd[lid(tr.id,i)]===today()?1:0),0)}
 function capHit(tr,i){return LONG_TRACKS.includes(tr.id)&&!cleared(tr.id,i)&&clearedToday(tr)>=DAILY_CAP}
 function restPanel(tr){openPanel(`<div class="label">${esc(tr.name)} · Daily limit</div><h2>${DAILY_CAP} new levels today. Come back tomorrow.</h2>
-  <p class="sub">Spacing the levels out is what makes them stick. You can still replay any cleared level, work your Review box, or run Rapid Fire today.</p>
-  <div class="actions"><button class="btn" id="restOk">Back to map</button></div>`);$("#restOk").onclick=closePanel}
+  <p class="sub">Spacing the levels out is what makes them stick. You can still replay any cleared level or run Rapid Fire today.</p>
+  <div class="actions"><button class="btn" id="restOk">Back to map</button></div>`);lvChrome(tr);$("#restOk").onclick=()=>backToTrack(tr)}
 const levelOpen=(tr,i)=>trackUnlocked(tr)&&(i===0||cleared(tr.id,i-1))&&!capHit(tr,i);
 const allQs=()=>TRACKS.flatMap(t=>t.levels.flatMap(l=>l.q));
 
@@ -1141,7 +1141,7 @@ function render(){
   $("#rfText").textContent=lv<2?`Starter round: ${pool} questions from the first levels of your ${profKey()==="all"?"":PROFS.find(x=>x[0]===profKey())[1]+" "}tracks. Clear levels to add more. +1 per right answer.`:`${pool} questions in your pool from ${lv} cleared levels. +1 per right answer. Your best: ${S.rapid||0}.`;
   S.xpLog=S.xpLog||{};if(S.xpLog[today()]===undefined){S.xpLog={[today()]:x};save()}
   const goal=+(S.settings.goal??50),gained=Math.max(0,x-S.xpLog[today()]),gEl=$("#goal");if(gEl){gEl.hidden=!goal;if(goal){gEl.classList.toggle("done",gained>=goal);gEl.innerHTML=`<span>Today</span><span class="gbar"><i style="width:${Math.min(100,gained/goal*100)}%"></i></span><b>${gained}/${goal} XP</b>`}}
-  renderDaily();renderRoad();renderWireQuiz();renderHome();if(typeof renderV26==="function")renderV26();if(typeof checkBadges==="function")setTimeout(checkBadges,0);if(typeof renderPlan==="function"){renderPlan();renderReview()}if(typeof renderCompete==="function"&&$("#cmpMe")){renderCompete();syncSoon()}
+  renderDaily();renderRoad();renderWireQuiz();renderHome();if(typeof renderV26==="function")renderV26();if(typeof checkBadges==="function")setTimeout(checkBadges,0);if(typeof renderPlan==="function")renderPlan();if(typeof renderCompete==="function"&&$("#cmpMe")){renderCompete();syncSoon()}
 }
 
 /* ---------- daily ---------- */
@@ -1160,27 +1160,42 @@ function renderDaily(){const k=today(),done=k in S.daily,d=new Date(),el=$("#dai
 
 /* ---------- panel + generic quiz ---------- */
 const ov=$("#overlay"),panel=$("#panel");let lastFocus=null,timerH=null;
-function openPanel(html){lastFocus=document.activeElement;panel.classList.remove("wide","li-panel");panel.innerHTML=`<button class="close" aria-label="Close">×</button>`+html;ov.hidden=false;document.body.style.overflow="hidden";bindClose();const f=panel.querySelector(".btn,.opt");(f||panel.querySelector(".close")).focus()}
+function openPanel(html){lastFocus=document.activeElement;panel.classList.remove("wide","li-panel","vl-panel");delete panel.dataset.tk;panel.innerHTML=`<button class="close" aria-label="Close">×</button>`+html;ov.hidden=false;document.body.style.overflow="hidden";bindClose();const f=panel.querySelector(".btn,.opt");(f||panel.querySelector(".close")).focus()}
 function bindClose(){panel.querySelector(".close").onclick=closePanel}
+/* Every level and lesson screen calls lvChrome(track, back, label) right after it draws. It adds the bar with the back button
+   and tags the panel with the track id, which js/trackstyle.js uses for that track's own look. No back given = back to the track. */
+function lvChrome(tr,back,label){if(!tr)return;panel.dataset.tk=tr.id;const old=panel.querySelector(".lv-bar");const x=panel.querySelector(".close");
+  const bar=document.createElement("div");bar.className="lv-bar";
+  bar.innerHTML=`<button class="lv-back" type="button"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3.5M7.5 3.5 3 8l4.5 4.5"/></svg><span>${esc(label||tr.name)}</span></button>`;
+  const b=bar.firstElementChild;b.setAttribute("aria-label","Back: "+(label||tr.name));b.onclick=()=>back?back():backToTrack(tr);
+  if(x)bar.appendChild(x);if(old)old.remove();panel.prepend(bar)}
+/* the track's own page (specialized tracks) or its row on Learn (the rest) */
+function backToTrack(tr){const vis=v=>{const el=document.querySelector(`.view[data-view="${v}"]`);return el&&!el.hidden};
+  if(SPEC_TRACKS.includes(tr.id)&&trackUnlocked(tr)){if(curTrack===tr.id&&vis("track"))closePanel();else showTrack(tr.id);return}
+  const there=vis("learn");OPEN.add(tr.id);closePanel();if(there)return;showTab("learn");showSub("learn","tracks");
+  const d=document.querySelector(`details.track[data-tr="${tr.id}"]`);if(d)setTimeout(()=>d.scrollIntoView({block:"start"}),60)}
 function closePanel(){clearInterval(timerH);ov.hidden=true;document.body.style.overflow="";render();if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
 ov.addEventListener("click",e=>{if(e.target===ov)closePanel()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!ov.hidden)closePanel()});
 function rint(n){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
 function shuffleOpts(q){const idx=q[1].map((_,k)=>k);for(let i=idx.length-1;i>0;i--){const j=rint(i+1),t=idx[i];idx[i]=idx[j];idx[j]=t}return{q:q[0],o:idx.map(k=>q[1][k]),a:idx.indexOf(q[2]),w:q[3]}}
-function quiz(opts){const {title,qs,finish}=opts;panel.classList.remove("wide","li-panel");if(ov.hidden)lastFocus=document.activeElement;ov.hidden=false;document.body.style.overflow="hidden";
-  const Q=qs.map(shuffleOpts);let n=0;const res=[];
+function quiz(opts){const {title,qs,finish}=opts;panel.classList.remove("wide","li-panel","vl-panel");delete panel.dataset.tk;if(ov.hidden)lastFocus=document.activeElement;ov.hidden=false;document.body.style.overflow="hidden";
+  const Q=qs.map(shuffleOpts);let n=0;const res=[],picked=[];
   const draw=()=>{const q=Q[n];
     panel.innerHTML=`<button class="close" aria-label="Close">×</button><div class="q-meta"><span class="label">${esc(title)} · Q${n+1}/${Q.length}</span><div class="dots">${Q.map((_,k)=>`<i class="${k<res.length?(res[k]?'ok':'no'):k===n?'cur':''}"></i>`).join("")}</div></div>
      <div class="q">${q.q}</div><div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${o}</span></button>`).join("")}</div><div id="fb"></div>`;
-    bindClose();panel.querySelector(".opt").focus();
-    panel.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=+b.dataset.k===q.a;res.push(ok);if(opts.onAnswer)opts.onAnswer(n,ok);if(!opts.noLog)logAnswer(qs[n],ok);
+    bindClose();if(opts.tr)lvChrome(opts.tr,n?()=>{n--;draw()}:opts.back,n?"Previous question":opts.backLabel);panel.querySelector(".opt").focus();
+    /* going back shows the answered question as it was; it can't be answered twice */
+    const mark=(b,first)=>{const ok=+b.dataset.k===q.a;if(first){picked[n]=+b.dataset.k;res.push(ok);if(opts.onAnswer)opts.onAnswer(n,ok);if(!opts.noLog)logAnswer(qs[n],ok)}
       panel.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.k===q.a)x.classList.add("right")});if(!ok)b.classList.add("wrong");
       panel.querySelectorAll(".dots i")[n].className=ok?"ok":"no";
       $("#fb").innerHTML=`<div class="why"><b>${ok?"Correct.":"Not quite."}</b> ${q.w}</div><div class="actions"><button class="btn" id="nx">${n<Q.length-1?"Next question":"See results"}</button></div>`;
       $("#nx").focus();$("#nx").onclick=()=>{n++;if(n<Q.length)draw();else{const c=res.filter(Boolean).length;
-        panel.innerHTML=`<button class="close" aria-label="Close">×</button><div class="result">${finish(c)}</div>`;bindClose();
+        panel.innerHTML=`<button class="close" aria-label="Close">×</button><div class="result">${finish(c)}</div>`;bindClose();if(opts.tr)lvChrome(opts.tr);
         const extra=panel.querySelector(".result .actions");if(!extra){panel.querySelector(".result").insertAdjacentHTML("beforeend",`<div class="actions"><button class="btn" id="okb">Done</button></div>`);$("#okb").onclick=closePanel}
-        (panel.querySelector(".result .btn")||panel.querySelector(".close")).focus()}}})};
+        (panel.querySelector(".result .btn")||panel.querySelector(".close")).focus()}}};
+    const was=picked[n]==null?null:panel.querySelector(`.opt[data-k="${picked[n]}"]`);
+    if(was)mark(was);else panel.querySelectorAll(".opt").forEach(b=>b.onclick=()=>mark(b,true))};
   draw()}
 
 /* ---------- levels ---------- */
@@ -1200,7 +1215,8 @@ const TRACK_PARTS={
  mc:[["Case fundamentals","What consultants do, sizing, profit cases and recommendations."],["Case mastery","Market entry, math, frameworks, communication and the fit interview."]]};
 function showTrack(id){const tr=T(id);if(!tr)return;curTrack=id;closePanel();showTab("track");renderTrackPage();try{history.replaceState(null,"","#track-"+id)}catch(e){}
   if(trackUnlocked(tr)&&!(S.diff&&S.diff[id])&&!tr.levels.some((_,l)=>cleared(id,l)))setTimeout(()=>trackPretest(tr,()=>{closePanel();render()}),300)}
-const TP_THEME={ib:"#2448D8",pe:"#12906A",pm:"#6B46D8",rx:"#D8456B",mc:"#0E9AA7"};
+/* same fills as js/trackstyle.js */
+const TP_THEME={ib:"#14234F",pe:"#0B6B4F",pm:"#5B3BD6",rx:"#A3283F",mc:"#0B7A85"};
 function renderTrackPage(){const el=$("#trackPage"),tr=curTrack&&T(curTrack);if(!el||!tr)return;
   const n=tr.levels.length,c=clearedCount(tr.id),d=DIFFS.find(x=>x[0]===diffOf(tr))[1],col=TP_THEME[tr.id]||"#2448D8",pct=Math.round(c/n*100);
   let cur=tr.levels.findIndex((_,i)=>!cleared(tr.id,i));if(cur<0)cur=n;
@@ -1209,8 +1225,8 @@ function renderTrackPage(){const el=$("#trackPage"),tr=curTrack&&T(curTrack);if(
     const chips=`<span>${lvl.q.length} questions</span><span>~5 min</span>${cl?`<span class="ok">${starStr(b)}</span>`:""}`;
     return `<div class="vstep ${cls}"><button class="node" data-t="${tr.id}" data-l="${i}" ${cls==="locked"?'aria-disabled="true"':''} aria-label="Level ${i+1}: ${esc(lvl.n)}, ${cls}">${cl?"✓":cls==="locked"?"🔒":i+1}</button><div class="vcard"><div class="vtx"><b>${lvl.n}</b>${lvl.sub?`<small>${lvl.sub}</small>`:""}<div class="vchips">${chips}</div></div>${cls==="open"?`<button class="tp-go" data-l="${i}" type="button">${i===cur?(c?"Continue":"Start"):"Open"}</button>`:""}</div></div>`};
   const rows=tr.levels.map((_,i)=>(i===Math.ceil(n/2)&&n>=6?`<div class="vmile ${cur>=i?"done":""}"><i></i>Halfway there</div>`:"")+step(i)).join("");
-  el.style.setProperty("--tc",col);
-  el.innerHTML=`<button class="tp-back" type="button">← Learn</button>
+  el.style.setProperty("--tc",col);el.dataset.tk=tr.id;
+  el.innerHTML=`<button class="tp-back" type="button"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3.5M7.5 3.5 3 8l4.5 4.5"/></svg>All tracks</button>
   <section class="tp-hero"><div class="tp-hero-t"><small>${c===n?"Track complete":c?"In progress":"Ready to start"}</small><h2>${tr.name}</h2><p>${tr.tag}. ${tr.desc}</p>
     <div class="tp-hero-b">${cur<n?`<button class="tp-go tp-go-big" data-l="${cur}" type="button">${c?"Continue":"Start"}: ${tr.levels[cur].n}</button>`:""}<button class="tp-diff" type="button">${d} · change</button></div></div>
     <div class="tp-ring" style="--p:${pct}"><div><b>${pct}%</b><small>${c} of ${n} levels</small></div></div></section>
@@ -1227,7 +1243,7 @@ function showBrief(tr,i){if(capHit(tr,i)){restPanel(tr);return}const L=tr.levels
   openPanel(`<div class="label">${tr.name} · Level ${i+1} of ${tr.levels.length}</div><h2>${L.n}</h2><p class="sub">${L.sub}</p>
    <div class="label" style="margin-bottom:10px">Briefing</div><ul class="brief">${L.brief.map(x=>`<li>${x}</li>`).join("")}</ul>
    ${L.ex?`<div class="example">${esc(L.ex)}</div>`:""}
-   <div class="actions"><button class="btn" id="go">Start drill · ${lvlN(tr)} questions</button>${tr.id==="x"?`<button class="btn" id="kd">Key drill · press the real keys</button>`:""}${L.q.length>lvlN(tr)?`<span class="note" style="align-self:center">A fresh mix from ${L.q.length} questions each time</span>`:""}${b?`<span class="label">Best: ${starStr(b)}</span>`:`<span class="label">Need ${passN(tr)} of ${lvlN(tr)} to clear</span>`}${diffChip(tr)}</div>${briefLinks(tr,i)}`);
+   <div class="actions"><button class="btn" id="go">Start drill · ${lvlN(tr)} questions</button>${tr.id==="x"?`<button class="btn" id="kd">Key drill · press the real keys</button>`:""}${L.q.length>lvlN(tr)?`<span class="note" style="align-self:center">A fresh mix from ${L.q.length} questions each time</span>`:""}${b?`<span class="label">Best: ${starStr(b)}</span>`:`<span class="label">Need ${passN(tr)} of ${lvlN(tr)} to clear</span>`}${diffChip(tr)}</div>${briefLinks(tr,i)}`);lvChrome(tr);
   $("#go").onclick=()=>runLevel(tr,i);if($("#dfChange"))$("#dfChange").onclick=()=>{if(tr.id==="f"&&!(S.diff&&S.diff.f)){S.diff=S.diff||{};S.diff.f={k:"f",s:null,d:today()};save()}trackPretest(tr,()=>showBrief(tr,i))};if($("#kd"))$("#kd").onclick=()=>keyDrill(tr,i);bindRel(panel)}
 /* ---------- Excel key drill: press the real keys (Windows Excel) ---------- */
 const KEYDRILL=[
@@ -1270,13 +1286,13 @@ function keyDrill(tr,i){
     const want=k==="Space"?" ":k;if(e.key.toLowerCase()!==want.toLowerCase())return false;if(want.length===1&&want!==" "&&!/[A-Za-z0-9]/.test(want))return true;return e.shiftKey===m.includes("s")};
   const draw=()=>{const d=deck[n];shown=false;miss=0;
     panel.innerHTML='<button class="close" aria-label="Close">×</button><div id="kd"><div class="q-meta"><span class="label">Key drill · '+(n+1)+'/'+N+'</span><span class="label">Streak '+streak+'</span></div><div class="q" style="margin:14px 0 6px">'+esc(d[0])+'</div><p class="note" id="kdMsg" style="min-height:44px;margin:10px 0">Press the keys now. Windows Excel shortcuts.</p><div id="kdAns" style="min-height:40px"></div><div class="actions"><button class="ghost" id="kdShow">Show me</button><button class="ghost" id="kdSkip">Skip (my computer blocks it)</button></div></div>';
-    bindClose();
+    bindClose();lvChrome(tr,()=>{document.removeEventListener("keydown",onKey,true);showBrief(tr,i)},"Level "+(i+1)+" briefing");
     $("#kdShow").onclick=()=>{shown=true;$("#kdAns").innerHTML=caps(d[2]);$("#kdMsg").textContent="Now press them to lock it in.";streak=0};
     $("#kdSkip").onclick=()=>{n++;n<N?draw():end()}};
   const end=()=>{document.removeEventListener("keydown",onKey,true);
     panel.innerHTML='<button class="close" aria-label="Close">×</button><div class="label">Key drill</div><h2 style="margin:6px 0 4px">'+first+' of '+N+' first try</h2><p>Best streak: '+best+'. '+(first>=8?"You're fast. That's analyst speed.":first>=5?"Solid. Run it again to lock in the misses.":"Keep at it. Use Show me, then press the keys. Repetition is what makes these automatic.")+'</p><div class="actions"><button class="btn" id="kdAgain">Drill again</button><button class="ghost" id="kdBack">Back</button></div>';
-    bindClose();$("#kdAgain").onclick=()=>keyDrill(tr,i);$("#kdBack").onclick=()=>showBrief(tr,i)};
-  const onKey=e=>{if(!$("#kd")){document.removeEventListener("keydown",onKey,true);return}
+    bindClose();lvChrome(tr,()=>showBrief(tr,i),"Level "+(i+1)+" briefing");$("#kdAgain").onclick=()=>keyDrill(tr,i);$("#kdBack").onclick=()=>showBrief(tr,i)};
+  const onKey=e=>{if(!$("#kdMsg")||ov.hidden){document.removeEventListener("keydown",onKey,true);return}
     if(["Control","Shift","Alt","Meta","CapsLock","Escape","Tab"].includes(e.key))return;
     if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;
     e.preventDefault();e.stopPropagation();const d=deck[n];
@@ -1317,24 +1333,24 @@ function trackPretest(tr,after){
   const intro=()=>{openPanel(`<div class="pt"><div class="pt-hero"><div class="pt-kick">${esc(tr.name)}</div><h2 class="pt-h">Find your starting level</h2>
     <p class="pt-sub">Answer ${items.length} quick questions. Each right answer climbs the trail.</p>${ptTrail(0,0)}</div>
     <div class="pt-meta"><span>${items.length} questions</span><span>About 2 minutes</span><span>No pressure</span></div>
-    <div class="pt-act"><button class="btn" id="ptGo">Start the pre-test</button><button class="pt-skip" id="ptSkip">${S.diff&&S.diff[tr.id]?"Just pick a difficulty":"Skip, use Intermediate"}</button></div></div>`);
+    <div class="pt-act"><button class="btn" id="ptGo">Start the pre-test</button><button class="pt-skip" id="ptSkip">${S.diff&&S.diff[tr.id]?"Just pick a difficulty":"Skip, use Intermediate"}</button></div></div>`);lvChrome(tr);
     $("#ptGo").onclick=()=>ask(0,[]);$("#ptSkip").onclick=()=>{if(S.diff&&S.diff[tr.id])picker(diffOf(tr),null);else{save_("s",null);after()}};$("#ptGo").focus()};
   const ask=(i,ans)=>{if(i>=items.length)return result(ans);const q=shuffleOpts(items[i].q);
     openPanel(`<div class="pt"><div class="pt-hero pt-hero-s"><div class="pt-kick">Question ${i+1} of ${items.length}</div>${ptTrail(.1+.8*ans.slice(0,-1).filter(Boolean).length/items.length,.1+.8*ans.filter(Boolean).length/items.length)}</div>
       <h2 class="pt-q">${q.q}</h2>
       <div class="pt-opts">${q.o.map((o,j)=>`<button class="pt-o" data-j="${j}"><span class="pt-l">${"ABCD"[j]}</span><span>${o}</span></button>`).join("")}</div>
-      <div class="pt-act"><button class="pt-skip" id="ptIdk">I don't know</button></div></div>`);
+      <div class="pt-act"><button class="pt-skip" id="ptIdk">I don't know</button></div></div>`);lvChrome(tr,i?()=>ask(i-1,ans.slice(0,-1)):intro,i?"Previous question":"Pre-test");
     panel.querySelectorAll(".pt-o").forEach(b=>b.onclick=()=>ask(i+1,ans.concat(+b.dataset.j===q.a)));$("#ptIdk").onclick=()=>ask(i+1,ans.concat(false));panel.querySelector(".pt-o").focus()};
-  const result=ans=>{const right=ans.filter(Boolean).length,tot=items.length,pct=tot?right/tot:0;picker(pct>=.8?"a":pct>=.4?"s":"f",right,tot)};
-  const picker=(rec,right,tot)=>{
+  const result=ans=>{const right=ans.filter(Boolean).length,tot=items.length,pct=tot?right/tot:0;picker(pct>=.8?"a":pct>=.4?"s":"f",right,tot,()=>ask(items.length-1,ans.slice(0,-1)))};
+  const picker=(rec,right,tot,prev)=>{
     openPanel(`<div class="pt"><div class="pt-hero"><div class="pt-kick">${right==null?"Difficulty":"Your result"}</div>${right==null?`<h2 class="pt-h">Pick your difficulty</h2><p class="pt-sub">Currently <b>${DIFFS.find(d=>d[0]===rec)[1]}</b>. Switch whenever you want.</p>`:`<div class="pt-score"><b>${right}</b><span>of ${tot} right</span></div><p class="pt-sub">You start at <b>${DIFFS.find(d=>d[0]===rec)[1]}</b>. Change it any time.</p>`}${ptTrail(0,rec==="f"?.1:rec==="s"?.5:.9,rec)}</div>
-      <div class="pt-opts">${DIFFS.map(([k,nm,ds])=>`<button class="pt-o pt-d ${k===rec?"on":""}" data-k="${k}">${bars(k)}<span class="pt-dt"><b>${nm}</b><em>${ds}</em></span>${k===rec?`<span class="pt-tag">${right==null?"Current":"Suggested"}</span>`:""}</button>`).join("")}</div></div>`);
+      <div class="pt-opts">${DIFFS.map(([k,nm,ds])=>`<button class="pt-o pt-d ${k===rec?"on":""}" data-k="${k}">${bars(k)}<span class="pt-dt"><b>${nm}</b><em>${ds}</em></span>${k===rec?`<span class="pt-tag">${right==null?"Current":"Suggested"}</span>`:""}</button>`).join("")}</div></div>`);lvChrome(tr,prev||intro,prev?"Previous question":"Pre-test");
     panel.querySelectorAll(".pt-o").forEach(b=>b.onclick=()=>{save_(b.dataset.k,right==null?((S.diff[tr.id]||{}).s??null):right);after()});(panel.querySelector(".pt-o.on")||panel.querySelector(".pt-o")).focus()};
   intro()}
 function diffChip(tr){return LONG_TRACKS.includes(tr.id)||tr.id==="f"?`<button class="flink" id="dfChange" type="button">Difficulty: ${DIFFS.find(d=>d[0]===diffOf(tr))[1]} · change</button>`:""}
 function runLevel(tr,i){if(capHit(tr,i)){restPanel(tr);return}const L=tr.levels[i],NQ=lvlN(tr);try{if(S.lastTrack!==tr.id){S.lastTrack=tr.id;save()}}catch(e){}
   const QS=pickQs(tr,i,NQ),MISS=[];
-  quiz({title:L.n,qs:QS,onAnswer:(n,ok)=>{if(!ok)MISS.push(QS[n]);if(window.MASrs)MASrs.record(tr,i,QS[n],ok)},finish:raw=>{const c=lvlStars(tr,Math.min(raw,NQ));const key=lid(tr.id,i),prev=S.best[key]||0,wasDone=clearedCount(tr.id)===tr.levels.length;
+  quiz({title:L.n,qs:QS,tr,back:()=>showBrief(tr,i),backLabel:"Level "+(i+1)+" briefing",onAnswer:(n,ok)=>{if(!ok)MISS.push(QS[n])},finish:raw=>{const c=lvlStars(tr,Math.min(raw,NQ));const key=lid(tr.id,i),prev=S.best[key]||0,wasDone=clearedCount(tr.id)===tr.levels.length;
     const before=ORDER.map(T).filter(t=>!trackUnlocked(t)).map(t=>t.name);
     const xp0=totalXP(),r0=rankOf(xp0);try{const lg=(S.lvlLog=S.lvlLog||{}),e=lg[key]||(lg[key]={n:0,f:Math.min(raw,NQ),b:0});e.n++;e.b=Math.max(e.b,Math.min(raw,NQ));e.d=today()}catch(e){}
     if(c>prev)S.best[key]=c;if(c>=2&&prev<2){S.clearDates=S.clearDates||{};S.clearDates[key]=today()}save();const xp1=totalXP(),r1=rankOf(xp1),gain=xp1-xp0;
@@ -1343,7 +1359,7 @@ function runLevel(tr,i){if(capHit(tr,i)){restPanel(tr);return}const L=tr.levels[
     const unlocked=before.filter(n=>trackUnlocked(TRACKS.find(t=>t.name===n)));
     if(nowDone&&!wasDone)logEvent(`Completed the ${tr.name} track`);if(r1>r0)logEvent(`Was promoted to ${RANKS[r1][0]}`);
     const msg=pass?(nowDone&&!wasDone?`Track closed. ${tr.name} complete, +${BONUS} XP bonus.`:"Level cleared."+(capped?` That is ${DAILY_CAP} new levels today in ${tr.name}. The next one opens tomorrow.`:"")):`Need ${lvlN(tr)===3?"2 of 3":passN(tr)+" of "+lvlN(tr)} to clear. Reread the briefing and try again.`;
-    setTimeout(()=>{if(window.MAPractice)MAPractice.bindMiss(tr,i);if($("#nextL"))$("#nextL").onclick=()=>showBrief(tr,i+1);if($("#retry"))$("#retry").onclick=()=>showBrief(tr,i);if($("#hardBtn"))$("#hardBtn").onclick=()=>MAPractice.hard(tr,i);if($("#map"))$("#map").onclick=closePanel;render();const gn=$("#gainN");if(gn&&!fxCalm()){gn._v=0;gn.textContent="+0 XP";setTimeout(()=>fxNum(gn,+gn.dataset.g," XP","+"),700)}if(c===3)setTimeout(()=>fxBurstFrom($(".big-stars"),{n:80,power:8}),750)},0);
+    setTimeout(()=>{if(window.MAPractice)MAPractice.bindMiss(tr,i);if($("#nextL"))$("#nextL").onclick=()=>showBrief(tr,i+1);if($("#retry"))$("#retry").onclick=()=>showBrief(tr,i);if($("#hardBtn"))$("#hardBtn").onclick=()=>MAPractice.hard(tr,i);if($("#map"))$("#map").onclick=()=>backToTrack(tr);render();const gn=$("#gainN");if(gn&&!fxCalm()){gn._v=0;gn.textContent="+0 XP";setTimeout(()=>fxNum(gn,+gn.dataset.g," XP","+"),700)}if(c===3)setTimeout(()=>fxBurstFrom($(".big-stars"),{n:80,power:8}),750)},0);
     return `<div class="label">${L.n}</div><h2 style="margin:6px 0 0">${Math.min(raw,lvlN(tr))} of ${lvlN(tr)} correct</h2><div class="big-stars">${[0,1,2].map(k=>`<span class="st ${k<c?"":"off"}" style="--i:${k}">★</span>`).join("")}</div>
       <p>${msg}</p>${window.MAPractice?MAPractice.miss(tr,i,MISS):""}${gain?`<div class="gain" id="gainN" data-g="${gain}">+${gain} XP</div>`:prev?`<div class="label">Best stays at ${starStr(prev)}. XP counts your best run.</div>`:""}
       ${r1>r0?`<p style="font-weight:600;margin-top:12px">Promoted to ${rankName(r1)}.</p>`:""}
@@ -1415,7 +1431,7 @@ function renderCompete(){
      <div class="note">${[S.profile.school,S.profile.grad&&("Class of "+S.profile.grad),S.profile.target&&("Targeting "+S.profile.target)].filter(Boolean).map(esc).join(" · ")||"Add your school, experience and skills so others know who they're up against."}</div></div></div>
      <div class="actions" style="margin:0"><button class="ghost" id="viewsBtn">${viewersOf(myId).length} profile view${viewersOf(myId).length===1?"":"s"}</button><button class="ghost" id="shareBtn">Share card</button><button class="ghost" id="viewMe">View public profile</button><button class="btn sm" id="editMe">Edit profile</button></div></div>
    <div class="me-stats">${[["XP",me.xp],["Rank",myPos>=0&&dbState==="on"?"#"+(myPos+1):"–"],["Levels",me.levels],["Rapid best",me.rapid],["Interview avg",me.mockN?me.mockAvg:"–"],["Streak",me.streak]].map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>
-   <div class="badges">${badgesFor(me).slice(-6).reverse().map(b=>`<span>${b}</span>`).join("")||'<span class="muted">Badges appear as you hit milestones</span>'}<button class="flink" id="allBadges">${Object.keys(S.badges||{}).length}/${BADGES.length} badges · View all →</button></div>`;
+   <div class="badges">${badgesFor(me).slice(-6).reverse().map(b=>`<span>${b}</span>`).join("")||'<span class="muted">Badges appear as you hit milestones</span>'}<button class="flink" id="allBadges">${Object.keys(S.badges||{}).length}/${badgeList().length} badges · View all →</button></div>`;
   $("#allBadges").onclick=openBadges;
   $("#viewsBtn").onclick=openViewers;$("#shareBtn").onclick=openShare;
   $("#viewMe").onclick=()=>showPlayer({id:myId||"me",...me});
@@ -2181,6 +2197,8 @@ const secsAnswered=()=>new Set(MOCK_QS.filter(q=>S.mockBest[q.id]).map(q=>q.c)).
 const profDone=()=>{const p=S.profile||{};return [p.headline,p.school,(p.exp||[]).length,(p.skills||[]).length>=3].filter(Boolean).length};
 const gBest=()=>Math.max(0,...Object.values(S.gauntlet||{}).map(g=>g.score||0));
 // [id, name, how, category, tier, progress()=>[cur,max]]
+const RETIRED_BADGES=["review5","review50"]; /* came from the review queue, removed Dec 23, 2026 */
+const badgeList=()=>BADGES.filter(b=>!RETIRED_BADGES.includes(b[0])||(S.badges||{})[b[0]]);
 const BADGES=[
  ["first-level","First Close","Clear your first level","Training","bronze",()=>[lvCount(),1]],
  ["perfect","Flawless","Get 3/3 on any level","Training","bronze",()=>[perfects(),1]],
@@ -2259,13 +2277,13 @@ function badgeTile(b,earned){const [c,m]=b[5]();const pct=Math.min(100,Math.roun
 let badgeCat="All";
 function openBadges(){checkBadges();const got=S.badges||{};const n=Object.keys(got).length;
   const cats=["All","Earned",...Object.keys(BADGE_ICON)];
-  const draw=()=>{let list=BADGES.slice();if(badgeCat==="Earned")list=list.filter(b=>got[b[0]]);else if(badgeCat!=="All")list=list.filter(b=>b[3]===badgeCat);
+  const draw=()=>{let list=badgeList();if(badgeCat==="Earned")list=list.filter(b=>got[b[0]]);else if(badgeCat!=="All")list=list.filter(b=>b[3]===badgeCat);
     list.sort((a,b)=>(got[b[0]]?1:0)-(got[a[0]]?1:0)||(b[5]()[0]/b[5]()[1])-(a[5]()[0]/a[5]()[1]));
     panel.querySelector("#bdgCats").innerHTML=cats.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===badgeCat}">${c}</button>`).join("");
     panel.querySelector("#bdgGrid").innerHTML=list.map(b=>badgeTile(b,got[b[0]])).join("")||'<p class="note">None yet in this group.</p>';
     panel.querySelectorAll("#bdgCats [data-c]").forEach(x=>x.onclick=()=>{badgeCat=x.dataset.c;draw()})};
-  openPanel(`<div class="label">Badges</div><h2>${n} of ${BADGES.length} earned</h2><p class="sub">Bronze +5 XP, silver +10, gold +25. The closest ones to unlocking are listed first.</p>
-    <div class="bdg-bar"><i style="width:${n/BADGES.length*100}%"></i></div><div class="cats" id="bdgCats" style="margin:14px 0"></div><div class="bdg-grid" id="bdgGrid"></div>`);
+  openPanel(`<div class="label">Badges</div><h2>${n} of ${badgeList().length} earned</h2><p class="sub">Bronze +5 XP, silver +10, gold +25. The closest ones to unlocking are listed first.</p>
+    <div class="bdg-bar"><i style="width:${n/badgeList().length*100}%"></i></div><div class="cats" id="bdgCats" style="margin:14px 0"></div><div class="bdg-grid" id="bdgGrid"></div>`);
   panel.classList.add("wide");draw()}
 function badgesFor(p){const use=(!p.id||p.id===myId||p.id==="me")?Object.keys(S.badges||{}):(p.badges||[]);
   return use.map(id=>BADGES.find(b=>b[0]===id)).filter(Boolean).map(b=>b[1])}
@@ -2282,11 +2300,11 @@ function renderHome(){if(!$("#greet"))return;const hr=new Date().getHours(),firs
   if(nx)$("#contBtn").onclick=()=>showBrief(nx.tr,nx.i);
   $("#daily").hidden=!!S.settings.hideDaily;
   const g=S.gauntlet[isoWeek()],top=NEWS[0],ans=Object.keys(S.mockBest).length,due=S.contacts.filter(c=>c.next&&c.next<=today()&&c.status!=="Referred").length;
-  const rvDue=typeof dueReviews==="function"?dueReviews().length:0,soon=(S.deadlines||[]).concat((S.apps||[]).filter(a=>a.d&&!["Offer","Rejected"].includes(a.stage)).map(a=>({t:`${a.f} ${a.r||"application"}`,date:a.d}))).filter(d=>{const n=daysUntil(d.date);return n>=0&&n<=7}).sort((a,b)=>a.date.localeCompare(b.date));
-  const links=[["review","Review queue",rvDue?`${rvDue} missed question${rvDue===1?"":"s"} due`:"All caught up"],["compete","Weekly Gauntlet",g?`Scored ${g.score} this week`:"Not played this week"],["interview","Interview prep",`${ans}/${MOCK_QS.length} questions answered`],["news","The Wire",top?top.h:"This week's news"],["cal","Deadlines",soon.length?`${soon[0].t} ${daysUntil(soon[0].date)===0?"today":"in "+daysUntil(soon[0].date)+" days"}`:"Nothing due this week"],["recruit","Networking",due?`${due} follow-up${due===1?"":"s"} due`:`${S.contacts.length} contacts`]];
-  const keep=["review","interview","cal"];links.splice(0,links.length,...links.filter(l=>keep.includes(l[0])));
+  const soon=(S.deadlines||[]).concat((S.apps||[]).filter(a=>a.d&&!["Offer","Rejected"].includes(a.stage)).map(a=>({t:`${a.f} ${a.r||"application"}`,date:a.d}))).filter(d=>{const n=daysUntil(d.date);return n>=0&&n<=7}).sort((a,b)=>a.date.localeCompare(b.date));
+  const links=[["compete","Weekly Gauntlet",g?`Scored ${g.score} this week`:"Not played this week"],["interview","Interview prep",`${ans}/${MOCK_QS.length} questions answered`],["news","The Wire",top?top.h:"This week's news"],["cal","Deadlines",soon.length?`${soon[0].t} ${daysUntil(soon[0].date)===0?"today":"in "+daysUntil(soon[0].date)+" days"}`:"Nothing due this week"],["recruit","Networking",due?`${due} follow-up${due===1?"":"s"} due`:`${S.contacts.length} contacts`]];
+  const keep=["interview","cal"];links.splice(0,links.length,...links.filter(l=>keep.includes(l[0])));
   $("#homeLinks").innerHTML=links.map(([k,t,d])=>`<button class="hl" data-k="${k}"><span><b>${t}</b><span>${esc(d)}</span></span><span class="arrow" aria-hidden="true">→</span></button>`).join("");
-  $("#homeLinks").querySelectorAll(".hl").forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==="news")toggleWire(true);else if(k==="review"){if(dueReviews().length)runReview();else showTab("train")}else if(k==="cal"){showTab("career");showSub("career","cal")}else if(k==="interview"){showTab("practice");showSub("practice","interview")}else showTab(k)});
+  $("#homeLinks").querySelectorAll(".hl").forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==="news")toggleWire(true);else if(k==="cal"){showTab("career");showSub("career","cal")}else if(k==="interview"){showTab("practice");showSub("practice","interview")}else showTab(k)});
   const av=$("#avBtn");if(av)av.innerHTML=avatar(myId||"me",myName||"You",30)}
 
 /* ---------- settings ---------- */
@@ -2509,16 +2527,9 @@ function renderPlan(){const el=$("#planCard");if(!el)return;if(!S.plan){el.inner
     <div class="pc-tracks">${S.plan.order.map(t=>{const tr=T(t),c=clearedCount(t);return `<button class="pc-t ${c===tr.levels.length?'done':''}" data-act="track|${t}">${tr.name}<small>${c}/${tr.levels.length}</small></button>`}).join("")}</div></div>`;
   $("#planEdit").onclick=()=>onboarding(true);bindRel(el)}
 
-/* ---------- 3. mistake review ---------- */
+/* ---------- 3. missed questions (S.review): no queue to clear any more, they only feed the weak-spot drill ---------- */
 const BOX_DAYS=[1,3,7,14];
 function logAnswer(raw,ok){const hr=new Date().getHours();if(hr<4&&!A().night){A().night=1;save()}if(hr>=5&&hr<7&&!A().early){A().early=1;save()}if(!raw||!raw[0])return;S.review=S.review||{};const k=raw[0];if(!ok){S.review[k]={q:raw,box:0,due:addDaysKey(1)};save()}}
-const dueReviews=()=>Object.values(S.review||{}).filter(r=>r.due<=today());
-function renderReview(){const el=$("#reviewCard");if(!el)return;const all=Object.keys(S.review||{}).length,due=dueReviews().length;
-  el.innerHTML=`<div class="rv"><div><div class="label">Review queue</div><b>${due?`${due} question${due===1?"":"s"} due today`:all?"All caught up":"Nothing to review yet"}</b><span>${all?`Questions you missed come back after 1, 3, 7 and 14 days until they stick. ${all} in your queue.`:"Questions you miss anywhere on the site land here so you can retry them later."}</span></div>${due?`<button class="btn sm" id="rvGo">Review now</button>`:""}</div>`;
-  if(due)$("#rvGo").onclick=runReview}
-function runReview(){const items=dueReviews().slice(0,15);if(!items.length)return;
-  quiz({title:"Review",qs:items.map(r=>r.q),noLog:true,onAnswer:(i,ok)=>{const r=S.review[items[i].q[0]];if(!r)return;if(ok){questEvt("review");A().reviewOk=(A().reviewOk||0)+1;r.box++;if(r.box>=BOX_DAYS.length)delete S.review[items[i].q[0]];else r.due=addDaysKey(BOX_DAYS[r.box])}else{r.box=0;r.due=addDaysKey(1)}save()},
-    finish:c=>{render();return `<h2>${c} of ${items.length} remembered</h2><p>${c===items.length?"Clean sweep.":"Missed ones come back tomorrow."} ${dueReviews().length?dueReviews().length+" still due.":""}</p>`}})}
 
 /* ---------- 2. clubs ---------- */
 const randCode=n=>Array.from({length:n},()=>"abcdefghjkmnpqrstuvwxyz23456789"[rint(31)]).join("");
@@ -3167,7 +3178,7 @@ function renderPracticeCases(){const el=$("#pcases");if(!el)return;const k=profK
   el.querySelectorAll("[data-pcase]").forEach(b=>b.onclick=()=>{const id=b.dataset.pcase;closeAll();showTab("compete");showSub("compete","case");if(caseNow().id===id){casePractice=null}else{casePractice=id}caseTab="case";renderCase()})}
 
 function renderV26(){renderBriefing();renderFocus();renderCerts();renderApps();renderSubUI()}
-function renderFeatures(){renderPlan();renderReview();renderDeals();renderClub();renderDuel();renderChal();renderCal();renderOpenings();renderResume()}
+function renderFeatures(){renderPlan();renderDeals();renderClub();renderDuel();renderChal();renderCal();renderOpenings();renderResume()}
 
 /* ================= v26: stand-out + Pro ================= */
 /* --- seasons, weekly XP, activity events --- */
@@ -3254,7 +3265,7 @@ function runCert(t){const tr=T(t),pool=tr.levels.flatMap(l=>l.q).slice().sort(()
 function renderBriefing(){const el=$("#briefing");if(!el)return;const top=NEWS.slice(0,3);if(!top.length){el.innerHTML="";return}
   el.innerHTML=`<div class="brief-card"><div class="bc-top"><span class="label">Today's briefing</span><button class="flink" data-act="news">All news →</button></div>
    <ol class="bc-list compact">${top.map(n=>`<li><button class="bc-h" data-act="news">${esc(n.h)}</button></li>`).join("")}</ol></div>`;bindRel(el)}
-function focusTasks(){const t=[];const due=dueReviews().length;if(due)t.push([`Clear ${due} review question${due===1?"":"s"}`,"review","Spaced repetition locks in what you missed."]);
+function focusTasks(){const t=[];
   const stats=MOCK_SECTIONS.map(sec=>{const sc=MOCK_QS.filter(q=>q.c===sec&&!q.f).map(q=>S.mockBest[q.id]).filter(Boolean);return{sec,n:sc.length,avg:sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:0}});
   const weak=stats.filter(s=>s.n).sort((a,b)=>a.avg-b.avg)[0],untried=stats.find(s=>!s.n);
   if(weak&&weak.avg<7)t.push([`Raise your ${weak.sec} score (${weak.avg.toFixed(1)}/10)`,`int|${weak.sec}|2`,"Your weakest interview section."]);else if(untried)t.push([`Try your first ${untried.sec} question`,`int|${untried.sec}`,"You haven't been graded here yet."]);
@@ -3366,7 +3377,6 @@ function runAct(a){const [k,...rest]=a.split("|");
   else if(k==="deal"){closeAll();showTab("learn");showSub("learn","deals");const dd=DEALS.find(d=>d.id===rest[0]);if(dd){dealTab=dealTier(dd);renderDeals()}const det=dd&&[...document.querySelectorAll("details.deal")].find(x=>x.querySelector(`[data-deal="${dd.id}"]`));if(det){det.open=true;det.scrollIntoView({block:"center"})}}
   else if(k==="chal"){closeAll();goTool("chal");openChal(CHAL.find(c=>c.id===rest[0]))}
   else if(k==="sub"){closeAll();const v=(TAB_ALIAS[rest[0]]||[rest[0]])[0];showTab(v);showSub(v,rest[1])}
-  else if(k==="review"){closeAll();if(dueReviews().length)runReview();else{showTab("train");toast("Nothing due right now")}}
   else if(k==="duel"){closeAll();showTab("compete");showSub("compete","club");startDuel(randCode(5),true)}
   else if(k==="plan"){closeAll();onboarding(true)}
   else if(k==="q"){closeAll();const q=MOCK_QS.find(x=>x.id===rest[0]);if(q&&q.d===3&&!isPro()){upgrade("Advanced questions are part of Pro");return}mockSec="All";mockDiff=0;mockQ=q;showTab("interview");renderMock()}}
@@ -3394,7 +3404,7 @@ function palIndex(){const it=[];
   CHAL.forEach(c=>it.push({g:"Challenges",l:c.t,s:"Modeling challenge",act:"chal|"+c.id}));
   it.push({g:"Do",l:"Share my profile card",act:"share"},{g:"Do",l:"Who viewed my profile",act:"views"},{g:"Do",l:"Application tracker",act:"sub|recruit|apps"},{g:"Do",l:"Today's briefing",act:"tab|home"});
   FIRM_PACKS.forEach(f=>it.push({g:"Firm packs",l:f,s:"Interview pack · Pro",act:"pack|"+f}));
-  it.push({g:"Do",l:"Review missed questions",act:"review"},{g:"Do",l:"Start a live duel",act:"duel"},{g:"Do",l:"My club",act:"gauntlet"},{g:"Do",l:"AI resume review",act:"sub|recruit|res"},{g:"Do",l:"Recruiting calendar",act:"sub|recruit|cal"},{g:"Do",l:"Modeling challenges",act:"sub|tools|chal"},{g:"Do",l:"Rebuild my plan",act:"plan"});
+  it.push({g:"Do",l:"Start a live duel",act:"duel"},{g:"Do",l:"My club",act:"gauntlet"},{g:"Do",l:"AI resume review",act:"sub|recruit|res"},{g:"Do",l:"Recruiting calendar",act:"sub|recruit|cal"},{g:"Do",l:"Modeling challenges",act:"sub|tools|chal"},{g:"Do",l:"Rebuild my plan",act:"plan"});
   return it}
 function openPalette(){if(!A().search){A().search=1;save()}const p=$("#palette");p.hidden=false;$("#palBg").hidden=false;const inp=$("#palIn");inp.value="";palQuery("");inp.focus();document.body.style.overflow="hidden"}
 function closePalette(silent){const p=$("#palette");if(!p||p.hidden)return;p.hidden=true;$("#palBg").hidden=true;if(ov.hidden&&$("#wire").hidden)document.body.style.overflow="";if(!silent)$("#palBtn").focus()}
@@ -3604,7 +3614,6 @@ const QUEST_POOL=[
  {id:"correct5",t:"Get 5 answers right",n:5,ev:"correct",tier:0},
  {id:"level1",t:"Clear a level",n:1,ev:"level",tier:1},
  {id:"rf8",t:"Score 8+ in one Rapid Fire round",n:8,ev:"rfBest",tier:1,max:true},
- {id:"review3",t:"Remember 3 review questions",n:3,ev:"review",tier:1,need:()=>Object.keys(S.review||{}).length>=3},
  {id:"deal",t:"Finish a deal breakdown",n:1,ev:"deal",tier:1},
  {id:"stars3",t:"Get 3 stars on any level",n:1,ev:"stars3",tier:2},
  {id:"iv7",t:"Score 7+ on an interview answer",n:7,ev:"ivBest",tier:2,max:true},
@@ -3636,7 +3645,6 @@ function renderQuests(){const el=$("#quests");if(!el)return;if(GS().hideQuests){
     else if(g==="rfBest"){showTab("practice");showSub("practice","rapid")}
     else if(g==="ivBest"){showTab("practice");showSub("practice","interview")}
     else if(g==="deal"){showTab("learn");showSub("learn","deals")}
-    else if(g==="review"){if(dueReviews().length)runReview();else{showTab("learn");showSub("learn","tracks")}}
     else{const nx=nextLevel();if(nx)showBrief(nx.tr,nx.i);else{showTab("learn");showSub("learn","tracks")}}})}
 
 /* streak freezes */
@@ -3686,7 +3694,7 @@ function runWeak(tid){const picked=weakPool(tid,8);if(picked.length<3){toast("Cl
   const qs=picked.map(x=>x[1]),name=tid?T(tid).name:"Weak spots";
   quiz({title:tid?`${name} · weak spots`:"Weak-spot drill",qs,onAnswer:(i,ok)=>{advanceReview(qs[i][0],ok);save()},
     finish:c=>{questEvt("weak");setTimeout(render,0);const miss=qs.length-c;
-      return `<div class="label">Weak-spot drill</div><h2 style="margin:6px 0 0">${c} of ${qs.length}</h2><p>${miss===0?"Clean. These spots aren't weak anymore.":`${miss} still shaky. They're in your review queue and will come back until they stick.`}</p>
+      return `<div class="label">Weak-spot drill</div><h2 style="margin:6px 0 0">${c} of ${qs.length}</h2><p>${miss===0?"Clean. These spots aren't weak anymore.":`${miss} still shaky. They'll keep showing up in this drill until they stick.`}</p>
        <div class="actions"><button class="btn" id="wkAgain">New drill</button><button class="ghost" id="wkDone">Done</button></div>`}});}
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("#wkAgain");if(a){runWeak();return}const d=e.target.closest&&e.target.closest("#wkDone");if(d)closePanel()});
 
@@ -3698,7 +3706,7 @@ const EXPLAIN_FREE=1;const explainsToday=()=>((S.explains||{})[today()]||0);cons
     finish:c=>{let html=of(c);if(missed.length&&!opts.isRetest&&GS().retest!==false){const m=missed.slice();
         html+=`<div class="retest"><div><b>Retry ${m.length===1?"the one":"the "+m.length} you missed</b><span>Answering again right away is the fastest way to make it stick.</span></div><button class="btn sm" id="retestBtn" type="button">Retry now</button></div>`;
         setTimeout(()=>{const b=$("#retestBtn");if(b)b.onclick=()=>quiz({title:(opts.title||"Drill")+" · retry",qs:m,isRetest:true,noLog:true,onAnswer:(i,ok)=>{if(ok){S.qstat=S.qstat||{};const s=S.qstat[qKey(m[i][0])];if(s)s.r++;save()}},
-          finish:k=>`<div class="label">Retry</div><h2 style="margin:6px 0 0">${k} of ${m.length}</h2><p>${k===m.length?"Fixed. They'll still come back in review once to make sure it sticks.":"Still tricky. These stay in your review queue."}</p>`})},0)}
+          finish:k=>`<div class="label">Retry</div><h2 style="margin:6px 0 0">${k} of ${m.length}</h2><p>${k===m.length?"Fixed. Nice work.":"Still tricky. The weak-spot drill will bring these back."}</p>`})},0)}
       return html}};
   return _q2(o2)}}
 function addExplain(raw){const fb=$("#fb");if(!fb||fb.querySelector(".xpl"))return;const why=fb.querySelector(".why");if(!why)return;
@@ -3711,8 +3719,8 @@ function addExplain(raw){const fb=$("#fb");if(!fb||fb.querySelector(".xpl"))retu
     const h=`<div class="xpl-out"><div><span class="label">Your mistake</span><p>${esc(r.mistake||"")}</p></div>${r.trick?`<div><span class="label">Remember it</span><p>${esc(r.trick)}</p></div>`:""}</div>`;_expCache.set(key,h);box.innerHTML=h}}
 
 /* surfaces */
-function renderWeakCard(){const el=$("#weakCard");if(!el)return;const n=weakCount(),due=dueReviews().length;
-  el.innerHTML=`<div class="weak"><div><div class="label">Weak-spot drill</div><b>${n?`8 questions built around ${n} you've missed`:"8 questions picked for you"}</b><span>Mixes questions you've missed, review items that are due${due?` (${due} now)`:""} and levels short of 3 stars. Comes back until they stick.</span></div><button class="btn" id="weakGo" type="button">Start drill</button></div>`;
+function renderWeakCard(){const el=$("#weakCard");if(!el)return;const n=weakCount();
+  el.innerHTML=`<div class="weak"><div><div class="label">Weak-spot drill</div><b>${n?`8 questions built around ${n} you've missed`:"8 questions picked for you"}</b><span>Mixes questions you've missed and levels short of 3 stars. They come back until they stick.</span></div><button class="btn" id="weakGo" type="button">Start drill</button></div>`;
   $("#weakGo").onclick=()=>runWeak()}
 QUEST_POOL.splice(6,0,{id:"weak",t:"Finish a weak-spot drill",n:1,ev:"weak",tier:1});
 {const _r2=render;render=function(){_r2();try{renderWeakCard()}catch(e){console.warn(e)}}}
@@ -4227,9 +4235,7 @@ try{(typeof DEALS!=="undefined"?DEALS:[]).forEach(d=>(d.q||[]).forEach(fix))}cat
 try{Object.values(typeof FINALS!=="undefined"?FINALS:{}).forEach(F=>F.rounds.forEach(r=>(r.qs||[]).forEach(fix)))}catch(e){};
 try{QIDX.clear();for(const tr of TRACKS)tr.levels.forEach((L,i)=>L.q.forEach(q=>{if(!QIDX.has(q[0]))QIDX.set(q[0],{tr,i,q})}))}catch(e){}
 const remap=()=>{try{const R=S.review;if(!R)return;let ch=0;for(const k of Object.keys(R)){const r=R[k];const cur=ORIG.get(st(k))||(r&&r.q&&ORIG.get(st(r.q[0])));if(!cur)continue;if(r.q!==cur&&JSON.stringify(r.q)!==JSON.stringify(cur)){r.q=cur;ch=1}if(cur[0]!==k){delete R[k];if(!R[cur[0]])R[cur[0]]=r;ch=1}}if(ch)save()}catch(e){}};
-window.remapReview=remap;remap();
-{const _rr=runReview;runReview=function(){remap();return _rr.apply(this,arguments)}}
-{const _rv=renderReview;renderReview=function(){remap();return _rv.apply(this,arguments)}}
+remap();
 })();
 
 /* ================= PLAN YOUR PATH ================= */

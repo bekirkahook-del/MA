@@ -89,7 +89,7 @@ def page(p):
 {''.join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in ld)}
 {NUNITO}
 </head><body>
-<header class="top"><div class="wrap"><a class="brand" href="/">M<span>&amp;</span>A</a><a class="topcta" href="/">Train free</a></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/">M<span>&amp;</span>A</a><a class="topcta" href="/">Start training</a></div></header>
 <main class="wrap"><p class="crumb"><a href="/">M&amp;A Prep</a> › <a href="/guides/">Guides</a></p><h1>{e(p['h1'])}</h1><div class="lede">{''.join(f'<p>{x}</p>' for x in p['lede'])}</div>{answer_box(p.get('answer'))}{''.join(block(b) for b in p['body'])}
 <h2>More free guides</h2><ul class="more">{more_html}</ul></main>
 <footer><div class="wrap">M&amp;A Prep is a free, game-style way to train for investment banking, private equity, hedge fund, restructuring and consulting interviews. <a href="/">Start training</a>.</div></footer>

@@ -96,7 +96,7 @@ def build():
 {lds}
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/">M<span>&amp;</span>A</a><a class="topcta" href="/">Train free</a></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/">M<span>&amp;</span>A</a><a class="topcta" href="/">Start training</a></div></header>
 <main class="wrap">
 <p class="crumb"><a href="/">M&amp;A Prep</a> › <a href="/tools/">Free tools</a></p>
 <h1>Free finance Excel templates</h1>

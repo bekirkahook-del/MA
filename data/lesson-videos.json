@@ -37,5 +37,31 @@
   "9": "/video/pm/pm_9.mp4",
   "10": "/video/pm/pm_10.mp4",
   "done": "/video/pm/pm_done.mp4"
+ },
+ "rx": {
+  "1": "/video/rx/rx_1.mp4",
+  "2": "/video/rx/rx_2.mp4",
+  "3": "/video/rx/rx_3.mp4",
+  "4": "/video/rx/rx_4.mp4",
+  "5": "/video/rx/rx_5.mp4",
+  "6": "/video/rx/rx_6.mp4",
+  "7": "/video/rx/rx_7.mp4",
+  "8": "/video/rx/rx_8.mp4",
+  "9": "/video/rx/rx_9.mp4",
+  "10": "/video/rx/rx_10.mp4",
+  "done": "/video/rx/rx_done.mp4"
+ },
+ "mc": {
+  "1": "/video/mc/mc_1.mp4",
+  "2": "/video/mc/mc_2.mp4",
+  "3": "/video/mc/mc_3.mp4",
+  "4": "/video/mc/mc_4.mp4",
+  "5": "/video/mc/mc_5.mp4",
+  "6": "/video/mc/mc_6.mp4",
+  "7": "/video/mc/mc_7.mp4",
+  "8": "/video/mc/mc_8.mp4",
+  "9": "/video/mc/mc_9.mp4",
+  "10": "/video/mc/mc_10.mp4",
+  "done": "/video/mc/mc_done.mp4"
  }
 }

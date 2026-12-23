@@ -237,7 +237,7 @@
 
   /* Lesson flow: one step on screen at a time, sliding smoothly to the next:
      lesson → question → lesson → question → ... → results. The questions are the level's real drill
-     (same scoring, stars, review queue), so this replaces "read everything, then quiz". We start the normal
+     (same scoring and stars), so this replaces "read everything, then quiz". We start the normal
      runLevel() and take over the quiz() call it makes, so all scoring stays in app.js. */
   let pending = null;
   const origQuiz = quiz;
@@ -250,12 +250,18 @@
     teach.forEach(c => { steps.push({ t: "L", c }); if (c.ex && window.MA_REPS && window.MA_REPS[key] && window.MAPractice) steps.push({ t: "R" }); for (let k = 0; k < per && qi < Q.length; k++) steps.push({ t: "Q", q: Q[qi], raw: opts.qs[qi], n: qi++ }) });
     while (qi < Q.length) steps.push({ t: "Q", q: Q[qi], raw: opts.qs[qi], n: qi++ });
     const res = []; let s = 0;
+    const again = !!seen()[key]; /* opened from the briefing of a finished lesson: the first Back returns there */
     ev("lesson_open");
+    function back(){
+      if (s > 0) { s--; draw(); if (!s && window.MAVlRow) window.MAVlRow(); return }
+      if (again) window.showBrief(tr, i); else backToTrack(tr);
+    }
     function frame(inner){
       const pct = Math.round(s / steps.length * 100);
       openPanel(`<div class="label">${esc(tr.name)} · Level ${i + 1} · ${esc(tr.levels[i].n)}</div>
         <div class="ls-bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
         <div class="ls-step">${inner}</div>`);
+      lvChrome(tr, back, s > 0 ? "Previous step" : again ? "Level " + (i + 1) + " briefing" : tr.name);
       requestAnimationFrame(() => { const b = panel.querySelector(".ls-bar i"); if (b) b.style.width = Math.round((s + 1) / steps.length * 100) + "%" });
     }
     function next(){ s++; if (s < steps.length) draw(); else done() }
@@ -273,21 +279,24 @@
         const q = st.q;
         frame(`<div class="ls-kind">Question ${st.n + 1} of ${Q.length}</div><div class="q">${q.q}</div>
           <div class="opts">${q.o.map((o, k) => `<button class="opt" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${o}</span></button>`).join("")}</div><div id="lsFb"></div>`);
-        panel.querySelectorAll(".opt").forEach(b => b.onclick = () => {
-          const ok = +b.dataset.k === q.a; res.push(ok);
-          try { if (opts.onAnswer) opts.onAnswer(st.n, ok); if (!opts.noLog) logAnswer(st.raw, ok) } catch (e) {}
+        /* stepping back shows an answered question as it was left; it never counts twice */
+        const mark = (b, first) => {
+          const ok = +b.dataset.k === q.a;
+          if (first) { st.pick = +b.dataset.k; res.push(ok); try { if (opts.onAnswer) opts.onAnswer(st.n, ok); if (!opts.noLog) logAnswer(st.raw, ok) } catch (e) {} }
           panel.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right") });
           if (!ok) b.classList.add("wrong");
           const last = s === steps.length - 1;
           document.getElementById("lsFb").innerHTML = `<div class="why"><b>${ok ? "Correct." : "Not quite."}</b> ${q.w}</div><div class="actions"><button class="btn" id="lsNx">${last ? "See results" : steps[s + 1].t === "L" ? "Next lesson" : "Next question"}</button></div>`;
           const nx = document.getElementById("lsNx"); nx.onclick = next; nx.focus({ preventScroll: true });
-          try { document.getElementById("lsFb").scrollIntoView({ behavior: "smooth", block: "nearest" }) } catch (e) {} });
+          if (first) try { document.getElementById("lsFb").scrollIntoView({ behavior: "smooth", block: "nearest" }) } catch (e) {} };
+        if (st.pick == null) panel.querySelectorAll(".opt").forEach(b => b.onclick = () => mark(b, true));
+        else mark(panel.querySelector(`.opt[data-k="${st.pick}"]`));
       }
     }
     function done(){
       markSeen(key); ev("lesson_done");
       const c = res.filter(Boolean).length;
-      panel.innerHTML = `<button class="close" aria-label="Close">×</button><div class="result">${opts.finish(c)}</div>`; bindClose();
+      panel.innerHTML = `<button class="close" aria-label="Close">×</button><div class="result">${opts.finish(c)}</div>`; bindClose(); lvChrome(tr);
       if (!panel.querySelector(".result .actions")) { panel.querySelector(".result").insertAdjacentHTML("beforeend", `<div class="actions"><button class="btn" id="okb">Done</button></div>`); document.getElementById("okb").onclick = closePanel }
       (panel.querySelector(".result .btn") || panel.querySelector(".close")).focus();
     }

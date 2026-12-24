@@ -47,7 +47,7 @@
   {
    "type": "color",
    "at": "w:Let's-0.05",
-   "todo": "podium board: 'VP PAY \u00b7 YEAR 2' title"
+   "todo": "podium board: 'VP PAY · YEAR 2' title"
   },
   {
    "type": "color",
@@ -91,7 +91,7 @@
   {
    "type": "still",
    "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
-   "at": "w:Level-0.05",
+   "at": "w:Level#2-0.05",
    "move": "push",
    "act": "proud"
   },
@@ -115,31 +115,6 @@
    "y": 1300,
    "lint_ok": true,
    "hide_captions": true
-  },
-  {
-   "kind": "text",
-   "from": "w:Third:-0.05",
-   "to": "w:Jake#2-0.05",
-   "lines": [
-    [
-     "#1 BOUTIQUE $660K",
-     70,
-     "yel"
-    ],
-    [
-     "#2 BULGE $580K",
-     56,
-     "white"
-    ],
-    [
-     "#3 MIDDLE MKT $500K",
-     56,
-     "white"
-    ]
-   ],
-   "zone": "lower",
-   "opaque": true,
-   "source": "Prospect Rock 2025 IB pay survey"
   },
   {
    "kind": "text",
@@ -169,24 +144,25 @@
   {
    "kind": "text",
    "from": "w:The#4-0.05",
-   "to": "w:Level-0.05",
+   "to": "w:Level#2-0.05",
    "lines": [
     [
-     "Survey medians \u00b7 real offers vary",
+     "Survey medians · real offers vary",
      40,
      "white"
     ]
    ],
    "zone": "low",
-   "opaque": true
+   "opaque": true,
+   "caps_free": true
   },
   {
    "kind": "text",
    "from": "w:Always.-0.05",
-   "to": "end",
+   "to": "w:The#4-0.05",
    "lines": [
     [
-     "Jake is fictional \u00b7 AI-generated",
+     "Jake is fictional · AI-generated",
      40,
      "grey"
     ]
@@ -196,13 +172,107 @@
   },
   {
    "kind": "cta",
-   "from": "w:Level-0.05",
+   "from": "w:Level#2-0.05",
    "to": "end",
    "lines": [
     "Comment \"PREP\" for the course",
     "mnaprep.com/play",
-    "Level 1 \u00b7 5 min \u00b7 free to start"
+    "Level 1 · 5 min · free to start"
    ]
+  },
+  {
+   "kind": "text",
+   "zone": "center",
+   "opaque": true,
+   "source": "Prospect Rock 2025 IB pay survey",
+   "from": "w:Let's-0.05",
+   "to": "w:Third:-0.05",
+   "lines": [
+    [
+     "VP PAY · YEAR 2",
+     80,
+     "yel"
+    ],
+    [
+     "RANKED BY BANK TYPE",
+     52,
+     "white"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "zone": "center",
+   "opaque": true,
+   "source": "Prospect Rock 2025 IB pay survey",
+   "from": "w:Third:-0.05",
+   "to": "w:Second:-0.05",
+   "lines": [
+    [
+     "#3 MIDDLE MKT $500K",
+     60,
+     "white"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "zone": "center",
+   "opaque": true,
+   "source": "Prospect Rock 2025 IB pay survey",
+   "from": "w:Second:-0.05",
+   "to": "w:First:-0.05",
+   "lines": [
+    [
+     "#2 BULGE $580K",
+     60,
+     "white"
+    ],
+    [
+     "#3 MIDDLE MKT $500K",
+     60,
+     "white"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "zone": "center",
+   "opaque": true,
+   "source": "Prospect Rock 2025 IB pay survey",
+   "from": "w:First:-0.05",
+   "to": "w:Jake#2-0.05",
+   "lines": [
+    [
+     "#1 BOUTIQUE $660K",
+     80,
+     "yel"
+    ],
+    [
+     "#2 BULGE $580K",
+     60,
+     "white"
+    ],
+    [
+     "#3 MIDDLE MKT $500K",
+     60,
+     "white"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:Level#2-0.05",
+   "to": "end",
+   "lines": [
+    [
+     "Jake is fictional · AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
   }
  ],
  "sfx": [

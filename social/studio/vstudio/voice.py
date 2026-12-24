@@ -115,13 +115,16 @@ _NUM = dict(zero='0', one='1', two='2', three='3', four='4', five='5', six='6', 
             nineteen='19', twenty='20', thirty='30', forty='40', fifty='50', sixty='60', seventy='70', eighty='80', ninety='90')
 
 
+SPOKEN_AS = {'ee-leet': 'elite'}   # APOLLO Dec 24: phonetic spellings the scripts feed TTS; a listener hears the real word
+
+
 def _tokens(words):
     """[[word, start, end], ...] -> [(token, start, end)] with numbers and the site name written one way, so
     "forty-two" = "42", "a hundred sixty K" = "160k" and "mnaprep.com" = "mnaprep dot com"."""
     import re
     out = []
     for w, a, b in words:
-        t = w.lower().replace('\u2019', "'").replace('.com', ' dot com').replace('/', ' slash ')
+        t = SPOKEN_AS.get(w.lower().strip('.,!?:;'), w.lower()).replace('\u2019', "'").replace('.com', ' dot com').replace('/', ' slash ')
         t = re.sub(r'(\d),(\d)', r'\1\2', t).replace('%', ' percent').replace('$', '').replace('&', ' and ').replace("'", '')
         for x in re.sub(r'[^a-z0-9 ]', ' ', t).split():
             x = _NUM.get(x, x)

@@ -1,0 +1,153 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-24/v1/out/v1-bank-pay-rank.mp4",
+ "duration": 29.05,
+ "shots": 11,
+ "rendered": 0,
+ "cached": 11,
+ "segments_drawn": 1,
+ "timings_s": {
+  "voice": 0.3,
+  "shots": 0.0,
+  "composite": 12.3,
+  "audio+mux": 1.4,
+  "total": 27.0
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 29.05
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "29.05 vs 29.05"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.2
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.4
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "12.4 MB"
+  },
+  "_all_pass": true,
+  "every word is heard right": {
+   "pass": true,
+   "value": []
+  },
+  "right text on screen": {
+   "pass": true,
+   "value": []
+  }
+ },
+ "hearing": {
+  "lufs": -14.1,
+  "checked": true,
+  "voice_misses": [],
+  "mix_misses_first": [
+   [
+    "always",
+    "",
+    2.36,
+    2.99
+   ],
+   [
+    "pay",
+    "pei",
+    4.27,
+    4.69
+   ],
+   [
+    "year",
+    "your",
+    17.32,
+    17.73
+   ]
+  ],
+  "mix_misses_left": [],
+  "dips": [
+   [
+    3.92,
+    4.81,
+    0.3
+   ],
+   [
+    16.97,
+    17.85,
+    0.3
+   ],
+   [
+    2.01,
+    3.11,
+    0
+   ]
+  ]
+ },
+ "credits": {
+  "voice_est": 190,
+  "new_stills_est": 0
+ },
+ "captions": [
+  "Jake says the biggest",
+  "banks pay the most.",
+  "Always.",
+  "Let's rank vice",
+  "president pay,",
+  "year two.",
+  "Third:",
+  "middle market.",
+  "$500K.",
+  "Second:",
+  "bulge bracket.",
+  "$580K.",
+  "First:",
+  "the elite boutique.",
+  "$660K.",
+  "Jake wants a bulge",
+  "bracket.",
+  "He's reconsidering.",
+  "First-year associates",
+  "too:",
+  "$400K vs $280K.",
+  "The M&A Prep pay",
+  "page ranks every",
+  "level.",
+  "Level one,",
+  "five minutes,",
+  "free to start:",
+  "mnaprep.com/play"
+ ],
+ "sheet": "/home/user/MA/social/godsquad/2026-12-24/v1/out/v1-bank-pay-rank.sheet.jpg",
+ "build": "1345f22d"
+}

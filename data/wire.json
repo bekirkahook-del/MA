@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T17:01:43Z",
+  "updated": "2026-12-24T17:01:38Z",
   "TICKER_DATE": "Nov 20",
   "TICKER": [
     [
@@ -109,19 +109,10 @@
     ]
   ],
   "RECAP": {
-    "d": "Dec 22",
-    "t": "Dec 22 close: S&P 500 7,318.07, down 0.42%; Dow 49,781.23, down 0.04%; Nasdaq Composite 24,745.98, down 1.08%. The VIX was 17.35 and the 10-year yield 5.02%. Chip stocks led the selling after Congress passed a bill tightening AI chip and chip-equipment export limits to China; Nvidia fell 4.6% after an S&P Global credit-rating cut to AA- (PreMarket Daily, StockTitan). The Conference Board's consumer confidence index fell 10.2 points to 92.2 (StockTitan)."
+    "d": "Dec 23",
+    "t": "Dec 23 close: S&P 500 7,378.44, up 0.82%; Dow 50,106.46, up 0.65%; Nasdaq Composite 25,028.96, up 1.14%. The Philadelphia Semiconductor Index rose 1.74% to 9,831.26 as chip stocks recovered from Tuesday's selloff. November PCE showed core prices up 0.2% on the month and 3.4% on the year, a three-year high; headline PCE was 3.8% on the year (Global Signal, Eurasia Business News, StockTitan)."
   },
   "CAL": [
-    [
-      "Wed Dec 23",
-      "PCE inflation + final Q3 GDP",
-      "US PCE (Nov) is due Wednesday: Oxford Economics expects headline +0.1% and core +0.2% on the month, core 3.3% year over year (Reuters poll). Final Q3 GDP, durable goods and new home sales also land. Trading Economics expects headline PCE flat on the month (after +0.3%), core +0.2%, final Q3 GDP at 4.3% annualized and durable goods -0.5%.",
-      [
-        "Week in Focus, Dec 21-24 (Newsquawk)",
-        "https://www.newsquawk.com/headlines/week-in-focus--21st-24th-december-2026-highlights-include-us-pce-chinese-lpr-tokyo-cpi-minutes-from-rba-and-boc"
-      ]
-    ],
     [
       "Thu Dec 24",
       "Christmas Eve: US markets close early",
@@ -138,6 +129,15 @@
       [
         "Thrive in Markets calendar, week of Dec 21",
         "https://thriveinmarkets.com/calendar/2026-12-21/"
+      ]
+    ],
+    [
+      "Fri Jan 8",
+      "December jobs report",
+      "The Bureau of Labor Statistics releases December payrolls on Friday, January 8, 2027 at 8:30am ET. No consensus forecast was published yet. The Fed's next rate decision is Wednesday, January 27 at 2:00pm ET (Regards of Wall Street).",
+      [
+        "December Jobs Report 2026 (Regards of Wall Street)",
+        "https://www.regardsofwallstreet.com/news/december-jobs-report-2026-january-8-date-forecast"
       ]
     ]
   ],
@@ -168,8 +168,44 @@
       "https://www.atlas-stocks.com/calendar/earnings/next-week"
     ]
   ],
-  "NEWS_DATE": "Dec 23, 2026",
+  "NEWS_DATE": "Dec 24, 2026",
   "NEWS": [
+    {
+      "k": "Markets",
+      "d": "Dec 23",
+      "h": "S&P 500 gains 0.82% to 7,378 and Nasdaq rises 1.14% as chip stocks rebound; Trump warns chip export bill could spark trade war",
+      "w": "The S&P 500 closed at 7,378.44, the Dow rose 0.65% to 50,106.46 and the Nasdaq Composite gained 1.14% to 25,028.96; ten of 11 sectors rose, led by technology (Eurasia Business News). The Philadelphia Semiconductor Index added 1.74% to 9,831.26 after Tuesday's 4.57% drop. President Trump told the Wall Street Journal the chip export bill could 'likely cause a large-scale trade war'; he has not said whether he will sign it and the deadline is January 1. Oil fell more than 3% after Trump said no military action against Iran was planned for now; February Brent settled at $90.65.",
+      "m": "Chip stocks bounced because the bill's fate is now uncertain, a reminder that policy headlines move valuations as much as earnings do.",
+      "a": "Interview point: how would you value a chipmaker whose largest export market could be restricted by law?",
+      "s": [
+        [
+          "Stock Market Today, Dec 23, 2026 (Eurasia Business News)",
+          "https://eurasiabusinessnews.com/2026/12/24/stock-market-today-december-23-2026-wall-street-edges-higher-as-trump-casts-doubt-on-chip-bill/"
+        ],
+        [
+          "Core Inflation Hit a Three-Year High. Stocks Rallied Anyway. (Global Signal)",
+          "https://globalsignalorg.substack.com/p/core-inflation-hit-a-three-year-high"
+        ]
+      ]
+    },
+    {
+      "k": "Economy",
+      "d": "Dec 23",
+      "h": "Core PCE inflation hits 3.4%, a three-year high; headline PCE 3.8% as traders lean toward a January Fed hike",
+      "w": "November core PCE prices rose 0.2% on the month and 3.4% on the year; overall PCE rose 0.1% on the month and 3.8% on the year (StockTitan). The Bloomberg survey had expected core at 3.3% and overall at 3.7%. Before the release, futures priced about an 83% chance of a quarter-point hike in January, after the Dec 9 increase to 4.00%-4.25% (Eurasia Business News). The Fed's next decision is January 27.",
+      "m": "Inflation above forecast keeps the Fed hiking, which raises borrowing costs and lowers what buyers can pay in leveraged deals.",
+      "a": "Interview point: how do higher interest rates change an LBO's returns?",
+      "s": [
+        [
+          "November 2026 PCE inflation preview (StockTitan)",
+          "https://www.stocktitan.net/articles/november-2026-pce-inflation-preview"
+        ],
+        [
+          "Stock Market Today, Dec 23, 2026 (Eurasia Business News)",
+          "https://eurasiabusinessnews.com/2026/12/24/stock-market-today-december-23-2026-wall-street-edges-higher-as-trump-casts-doubt-on-chip-bill/"
+        ]
+      ]
+    },
     {
       "k": "Markets",
       "d": "Dec 22",
@@ -399,77 +435,41 @@
           "https://www.acquisitionsnews.com/top-mergers-and-acquisitions/americas-december-2026"
         ]
       ]
-    },
-    {
-      "k": "Markets",
-      "d": "Dec 14",
-      "h": "Stocks slide 1% as AI financing doubts and Fed hike talk hit tech and banks; Oracle jumps after hours",
-      "w": "The S&P 500 fell 1.2% to 6,984.58, the Dow lost 494.33 points to 48,499.55 and the Nasdaq dropped 1.2% to 23,308.75. Communications (-1.9%) and technology (-1.8%) led declines; only utilities (+0.8%) and consumer discretionary (+0.1%) rose. Regional banks (KRE) fell for an 11th straight session. St. Louis Fed's Musalem said he sees a few more hikes. After the close Oracle reported fiscal Q2 revenue up 38% to $22.1B vs $21.32B expected, with cloud infrastructure up 146%, but free cash flow of -$24.4B and backlog down to $638B from $664B; the stock was about 4% higher after hours.",
-      "m": "The market is pricing two things at once: AI spending that must be financed, and a Fed that is still hiking (target 4.00%-4.25% since Dec 9).",
-      "a": "Interview point: explain why negative free cash flow from data-center capex makes an AI company sensitive to higher rates and credit spreads.",
-      "s": [
-        [
-          "Stock Market Today Dec 14 (etf.net)",
-          "https://etf.net/news/stocks-fall-on-ai-bank-worries-2026-12-14"
-        ],
-        [
-          "How major US stock indexes fared Monday 12/14/2026 (AP via KRMG)",
-          "https://krmg.com/2026/12/14/how-major-us-stock-indexes-fared-monday-12-14-2026/"
-        ]
-      ]
-    },
-    {
-      "k": "Markets",
-      "d": "Dec 14",
-      "h": "Week ahead: Oracle tonight, PPI Tuesday, retail sales Wednesday, ECB and BoE decisions Thursday",
-      "w": "Oracle reports after the close Dec 14. Tuesday brings US PPI for November; Wednesday brings US retail sales, flash PMIs and the Riksbank decision. Thursday has Micron and Nike earnings plus ECB, Bank of England, Norges Bank and Banxico decisions; Friday has the Bank of Japan decision and quad witching.",
-      "m": "Oracle is the first big test of whether tech earnings can steady a market that lost 3.2% in the S&P 500 last week.",
-      "a": "Interview point: explain how a rate hike abroad or at home changes a DCF discount rate and why that hits long-duration tech first.",
-      "s": [
-        [
-          "Newsquawk weekly economic releases, Dec 14-18",
-          "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-13---18th-december-2026"
-        ],
-        [
-          "Newsquawk weekly US earnings estimates, Dec 14-18",
-          "https://www.newsquawk.com/headlines/newsquawk-weekly-us-earnings-estimates-14-18th-december-2026-earnings-highlights-for-the-week-include-orcl-mu-nke"
-        ]
-      ]
     }
   ],
   "NEWS_QUIZ": [
     [
-      "The Nasdaq fell 1.08% on Dec 22 after Congress passed a bill tightening AI chip export limits to China. How does a revenue-limiting regulation hit a chipmaker's valuation?",
+      "Core PCE rose to 3.4% year over year, above the 3.3% survey forecast. What does hotter-than-expected inflation usually do to Fed rate-hike odds?",
       [
-        "It lowers expected future cash flows, which lowers DCF value",
-        "It raises the terminal growth rate",
-        "It lowers the share count",
-        "It removes the discount rate"
+        "Raises them",
+        "Lowers them",
+        "Has no effect",
+        "Ends the meeting calendar"
       ],
       0,
-      "Less expected revenue means smaller projected cash flows, so the present value of the company falls."
+      "Higher inflation pushes the Fed toward more hikes to cool prices."
     ],
     [
-      "Nvidia was cut to AA- by S&P Global Ratings. Who mainly cares about a credit rating?",
+      "Higher interest rates make debt more expensive. How do they affect an LBO's returns, all else equal?",
       [
-        "Lenders and bondholders pricing default risk",
-        "Only equity analysts pricing the P/E",
-        "Only retail traders",
-        "Only the company's auditors"
+        "They lower them",
+        "They raise them",
+        "They remove the need for equity",
+        "They only change taxes"
       ],
       0,
-      "A credit rating signals default risk, so it affects the interest a company pays on debt."
+      "More interest cost means less cash flow to repay debt, so returns fall."
     ],
     [
-      "Capital One is paying $17.00 in cash for Cars.com, about $993M in equity value. What does 'equity value' leave out versus enterprise value?",
+      "A chip export bill could limit a company's biggest market. In a DCF, where does that show up first?",
       [
-        "Net debt",
-        "Revenue",
-        "Taxes",
-        "Management fees"
+        "Lower projected revenue and cash flows",
+        "A higher share count",
+        "A lower tax rate",
+        "A higher terminal growth rate"
       ],
       0,
-      "Equity value is the price for the shares; enterprise value adds net debt (debt minus cash)."
+      "Less expected sales shrinks projected cash flows, so present value falls."
     ]
   ],
   "DEALS_DATE": "Dec 22, 2026",

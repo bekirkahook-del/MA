@@ -63,5 +63,57 @@
   "9": "/video/mc/mc_9.mp4",
   "10": "/video/mc/mc_10.mp4",
   "done": "/video/mc/mc_done.mp4"
+ },
+ "f": {
+  "1": "/video/f/f_1.mp4",
+  "2": "/video/f/f_2.mp4",
+  "3": "/video/f/f_3.mp4",
+  "4": "/video/f/f_4.mp4",
+  "5": "/video/f/f_5.mp4",
+  "6": "/video/f/f_6.mp4",
+  "7": "/video/f/f_7.mp4",
+  "8": "/video/f/f_8.mp4",
+  "9": "/video/f/f_9.mp4",
+  "10": "/video/f/f_10.mp4",
+  "done": "/video/f/f_done.mp4"
+ },
+ "b": {
+  "1": "/video/b/b_1.mp4",
+  "2": "/video/b/b_2.mp4",
+  "3": "/video/b/b_3.mp4",
+  "4": "/video/b/b_4.mp4",
+  "5": "/video/b/b_5.mp4",
+  "6": "/video/b/b_6.mp4",
+  "7": "/video/b/b_7.mp4",
+  "8": "/video/b/b_8.mp4",
+  "9": "/video/b/b_9.mp4",
+  "10": "/video/b/b_10.mp4",
+  "done": "/video/b/b_done.mp4"
+ },
+ "t": {
+  "1": "/video/t/t_1.mp4",
+  "2": "/video/t/t_2.mp4",
+  "3": "/video/t/t_3.mp4",
+  "4": "/video/t/t_4.mp4",
+  "5": "/video/t/t_5.mp4",
+  "6": "/video/t/t_6.mp4",
+  "7": "/video/t/t_7.mp4",
+  "8": "/video/t/t_8.mp4",
+  "9": "/video/t/t_9.mp4",
+  "10": "/video/t/t_10.mp4",
+  "done": "/video/t/t_done.mp4"
+ },
+ "x": {
+  "1": "/video/x/x_1.mp4",
+  "2": "/video/x/x_2.mp4",
+  "3": "/video/x/x_3.mp4",
+  "4": "/video/x/x_4.mp4",
+  "5": "/video/x/x_5.mp4",
+  "6": "/video/x/x_6.mp4",
+  "7": "/video/x/x_7.mp4",
+  "8": "/video/x/x_8.mp4",
+  "9": "/video/x/x_9.mp4",
+  "10": "/video/x/x_10.mp4",
+  "done": "/video/x/x_done.mp4"
  }
 }

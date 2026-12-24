@@ -46,3 +46,4 @@ Balance check = 242,266 limit minus account_get_usage character_count.
 | 2026-12-24 | KUBRICK Jake Ep 7 The bathroom turn: Magellan narrator 146 + Liam (Jake line) 5, 1 take each; 9 new stills Nano Banana 2 (7 x 406 + 2 x 304 = 3,450, charged full price); 4 LTX shots + 4 rigs local (0) | 3,601 | ~70,244 |
 | 2026-12-24 | APOLLO v1 bank-pay-rank ad (critic 92, posts Dec 24 8:30 PM): Liam voice 212; 0 stills | 212 | ~74,653 |
 | 2026-12-24 | ATHENA v2 six-way-tie ranked: Liam voice 191; 0 new stills (rank boards) | 191 | ~73,654 |
+| 2026-12-24 | KUBRICK Jake Ep 8 The staffer: Magellan narrator 141 + Liam (Jake line) 7, 1 take each; 5 new stills Nano Banana 2 (3 x 204 + 2 x 254 = 1,120, 50% MCP price); rigs/talk local (0), 0 LTX | 1,268 | ~68,573 |

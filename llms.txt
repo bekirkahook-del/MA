@@ -130,6 +130,7 @@ Core training, guides and tools are free. Start at https://mnaprep.com/ ; about 
 - ["Why hedge funds?" How to answer (with examples)](https://mnaprep.com/guides/why-hedge-funds-answer/): How to answer "Why hedge funds?" in an interview: what they want to hear, a 3-part answer, sample answers and the reasons that make you sound like a tourist.
 - ["Why restructuring?" How to answer (with examples)](https://mnaprep.com/guides/why-restructuring-answer/): How to answer "Why restructuring?" in a banking interview: what interviewers look for, a 3-part answer, sample answers and the follow-up questions to expect.
 - ["Why sales and trading?" How to answer (with examples)](https://mnaprep.com/guides/why-sales-and-trading-answer/): How to answer "Why sales and trading?" in an interview: sales vs. trading answers, a 3-part structure, sample answers and the market follow-ups that come next.
+- [Finance glossary: interview terms in plain English](https://mnaprep.com/guides/finance-glossary/): Plain-English definitions of the finance terms that come up in investment banking, private equity and hedge fund interviews, each with a full guide.
 
 ## Free tools
 - [M&A deal database](https://mnaprep.com/deals/): the most relevant M&A deals of the last 12 months, searchable, with why each happened.
@@ -145,6 +146,7 @@ Core training, guides and tools are free. Start at https://mnaprep.com/ ; about 
 - [Networking email generator](https://mnaprep.com/tools/networking-email-generator/): Free cold email generator for finance students. Fill in a few details and get a networking email, a LinkedIn note.
 - [Free networking tracker and cold email pack](https://mnaprep.com/tools/networking-templates/): Free Excel networking tracker and 8 fill-in-the-blank cold emails for finance recruiting. Track outreach.
 - [Case competition deck builder](https://mnaprep.com/tools/case-competition-deck-builder/): Turn your case competition file into a consulting-style slide deck: one point per slide, built only from your case, with speaker notes, judge Q&A and PowerPoint/PDF export (storyline preview free, full deck with Pro).
+
 
 
 

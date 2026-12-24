@@ -66,7 +66,7 @@ PATHS = [
         "job": ["corporate-finance-vs-investment-banking", "corporate-finance-vs-corporate-banking", "corporate-banking-vs-investment-banking",
                 "corporate-finance-vs-m-and-a", "capital-allocation"]}),
 ]
-SHARED = ["tell-me-about-yourself-finance", "walk-me-through-your-resume", "behavioral-interview-questions-finance", "questions-to-ask-interviewer-finance",
+SHARED = ["finance-glossary", "tell-me-about-yourself-finance", "walk-me-through-your-resume", "behavioral-interview-questions-finance", "questions-to-ask-interviewer-finance",
           "coffee-chat-questions", "how-to-prepare-for-a-coffee-chat", "mental-math-finance-interviews", "brain-teasers-finance-interviews", "where-business-grads-go"]
 # Google search clicks, Nov 4 - Dec 18, 2026 (own visit tracker). Refresh when the data moves.
 MOST_SEARCHED = ["irr-moic-cheat-sheet", "investment-banking-hours", "private-equity-vs-investment-banking", "wells-fargo-investment-banking-interview",

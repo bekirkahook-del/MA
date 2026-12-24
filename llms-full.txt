@@ -10,7 +10,7 @@ How the income statement, balance sheet and cash flow statement link together, p
 
 M&A Prep › Guides
 Accounting interview questions: the three statements, explained simply
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 Almost every finance interview starts its technicals with accounting, because everything else (valuation, LBOs, merger models) is built on the three statements.
 The income statement shows profit over a period. The balance sheet is a snapshot of what a company owns and owes on one date, and it always balances: assets = liabilities + equity. The cash flow statement starts with net income and explains how cash changed. If you can walk any change through all three statements, you're in good shape.
 ### Short answer
@@ -221,7 +221,7 @@ How a bankruptcy recovery waterfall works: the order creditors are paid, how to 
 
 M&A Prep › Guides
 Bankruptcy recovery waterfall: who gets paid, with an example
-Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 The waterfall is the core idea behind restructuring interview questions. Once you can run one by hand, most RX technicals make sense.
 The example uses illustrative numbers and a simplified order. Real cases add details like administrative claims and negotiated settlements.
 ### Short answer
@@ -268,6 +268,10 @@ Often nothing, because they're paid last. Sometimes they receive a small amount 
 Start with the main guide: Restructuring interview questions.
 Practice these questions with instant feedback, free.
 Start training
+## Sources
+- 11 U.S. Code § 507 (Cornell Law School): the order in which priority claims are paid
+- 11 U.S. Code § 1129 (Cornell Law School): what a court needs before it confirms a plan
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -410,7 +414,7 @@ The bond math that comes up in sales and trading interviews: why prices fall whe
 
 M&A Prep › Guides
 Bond math for interviews: price, yield and duration
-Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 Sales and trading interviews, especially for rates and credit desks, test whether you can reason about bonds quickly (see S&T interview questions).
 Every example below is illustrative and can be done with a pen.
 ### Short answer
@@ -466,6 +470,10 @@ Usually not exactly. Know what it means, which way it moves and how it compares 
 Start with the main guide: Sales and trading interview questions.
 Practice these questions with instant feedback, free.
 Start training
+## Sources
+- SEC Investor Bulletin: When Interest Rates Go Up, Prices of Fixed-Rate Bonds Fall: why bond prices fall when rates rise, with worked prices
+- FINRA: Interest Rate Changes and Duration: the duration rule of thumb
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -1038,7 +1046,7 @@ A clear answer to 'walk me through a DCF', plus WACC, terminal value and the fol
 
 M&A Prep › Guides
 How to walk through a DCF (and the questions that follow)
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 A discounted cash flow (DCF) values a company as the present value of the cash it will generate. The standard answer: project unlevered free cash flow for 5 to 10 years, estimate a terminal value for everything after that, discount both back at WACC to get enterprise value, then bridge to equity value and divide by diluted shares.
 Interviewers then poke at the assumptions: how you get WACC, why terminal value is usually more than half the value, and what happens when inputs change. The questions below cover those follow-ups.
 ### Short answer
@@ -1165,7 +1173,7 @@ How the dividend discount model values a stock, the Gordon growth formula, a two
 
 M&A Prep › Guides
 Dividend discount model (DDM) explained, with examples
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 The dividend discount model (DDM) says a share is worth the value today of all the dividends it will pay in the future.
 It is a DCF where the cash flows are dividends and the discount rate is the cost of equity.
 ### Short answer
@@ -1220,6 +1228,9 @@ What happens if the growth rate is higher than the cost of equity?
 The formula gives a negative or infinite value, which means the assumptions are wrong. Long-term growth must stay below the cost of equity.
 Learn it in 5-minute levels and practice real interview questions, free.
 Start training free →
+## Sources
+- Aswath Damodaran, NYU Stern: Discounted Cash Flow Valuation (PDF): a stock's value as the present value of expected future dividends
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -1281,7 +1292,7 @@ What enterprise value and equity value mean, how to bridge between them, which m
 
 M&A Prep › Guides
 Enterprise value vs. equity value
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 Equity value is what the shareholders' stake is worth: share price × diluted shares. Enterprise value (EV) is what the whole operating business is worth to everyone who funds it, debt and equity together.
 The bridge: EV = equity value + debt + preferred stock + noncontrolling interest − cash. Match multiples to the right numerator: metrics before interest (revenue, EBITDA, EBIT) go with EV; metrics after interest (net income, so P/E) go with equity value.
 ### Short answer
@@ -1503,6 +1514,93 @@ Sources: Exponent: Evercore IB summer analyst interview guide · Glassdoor: Ever
 
 ---
 
+# Finance glossary: interview terms in plain English
+URL: https://mnaprep.com/guides/finance-glossary/
+Plain-English definitions of the finance terms that come up in investment banking, private equity and hedge fund interviews, each with a full guide.
+
+M&A Prep › Guides
+Finance glossary: interview terms in plain English
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
+This glossary defines 60 finance terms that come up in investment banking, private equity and hedge fund interviews. Each definition stands on its own, and each one links to a full guide with examples.
+## Accounting
+Adjusted EBITDAEBITDA after a company also adds back items it calls one-time or non-cash, such as restructuring costs. Check each add-back, because they usually raise the number. Full guide
+Balance sheetThe financial statement that shows what a company owns (assets), what it owes (liabilities) and what is left for shareholders (equity) on one date. Assets always equal liabilities plus equity. Full guide
+Capital expenditures (CapEx)Money a company spends to buy or improve long-lived assets such as buildings and equipment. Full guide
+Cash flow statementThe financial statement that shows how cash moved in and out of a company over a period, split into operating, investing and financing activities. Full guide
+Depreciation and amortization (D&A)The yearly expense for using up long-lived assets: depreciation for physical ones like equipment, amortization for intangible ones like patents. It lowers profit but is not a cash payment. Full guide
+EBIT (Earnings before interest and taxes)Profit before interest and taxes are taken out. It is often close to operating income, but it can also include items below the operating line. Full guide
+EBITDA (Earnings before interest, taxes, depreciation and amortization)Net income with interest, taxes, depreciation and amortization added back. It is used to compare core profit across companies, but it is not cash flow because it ignores capital spending and working capital. Full guide
+GoodwillThe part of an acquisition price above the fair value of the target's identifiable net assets. It sits on the buyer's balance sheet as an intangible asset. Full guide
+Income statementThe financial statement that shows a company's revenue, costs and profit over a period of time, such as a quarter or a year. Full guide
+Net working capital (NWC)Current assets minus current liabilities. In deals and DCFs it usually leaves out cash and debt, so it shows the money tied up in running the business day to day. Full guide
+## Valuation
+BetaA measure of how much a stock tends to move with the overall market. A beta of 1 moves with the market; above 1 moves more. Full guide
+Comparable company analysis (Trading comps)Valuing a company from the multiples that similar public companies trade at today. Full guide
+Cost of equityThe return shareholders require for owning a stock. The usual estimate (CAPM) is the risk-free rate plus beta times the equity risk premium. Full guide
+Diluted sharesThe share count after including shares that options, warrants and convertible securities could create. Full guide
+Discounted cash flow (DCF)A valuation method that forecasts a company's future free cash flow and discounts it back to what it is worth today. Full guide
+Dividend discount model (DDM)A model that values a stock as today's value of all the dividends it is expected to pay. Full guide
+Enterprise value (EV)The value of a company's core business to everyone who funds it: equity value plus debt, preferred stock and noncontrolling interest, minus cash. Full guide
+Equity value (Market capitalization, for a public company)What the shareholders' stake is worth: share price times diluted shares. Full guide
+EV/EBITDAEnterprise value divided by EBITDA. It is popular because both parts are before interest, so companies with different debt levels can be compared. Full guide
+Free cash flow (FCF)The cash a business has left after paying to run and maintain itself. Unlevered free cash flow is before debt payments; levered free cash flow is after them. Full guide
+Net debtA company's total debt minus its cash. Subtract it from enterprise value on the way to equity value. Full guide
+P/E ratio (Price-to-earnings ratio)Share price divided by earnings per share. Unlike EV/EBITDA, it is affected by how much debt a company has. Full guide
+Precedent transactions (Deal comps)Valuing a company from the multiples buyers paid for similar companies in past deals. These often include a premium for control. Full guide
+Terminal valueThe value in a DCF of all the years after the forecast ends, estimated with a perpetual growth rate or an exit multiple. Full guide
+Valuation multipleA company's value divided by one of its numbers, such as EV/EBITDA or price/earnings. It lets you compare companies of different sizes. Full guide
+Weighted average cost of capital (WACC)The average return a company's lenders and shareholders require, weighted by how much of each the company uses. It is the discount rate for unlevered free cash flow. Full guide
+## Mergers and acquisitions
+Accretion and dilutionWhether a deal raises (accretive) or lowers (dilutive) the buyer's earnings per share. Full guide
+Initial public offering (IPO)The first time a company sells its shares to the public. Full guide
+Mergers and acquisitions (M&A)The buying, selling and combining of companies. Full guide
+Pitch bookThe presentation bankers use to win a client or suggest a deal, usually covering the bank, the market, a valuation and options. Full guide
+Pro formaNumbers that show what a company would look like as if a deal had already happened. Full guide
+SynergiesExtra profit two companies expect from combining, through lower costs or higher sales. Full guide
+## Private equity and LBOs
+Carried interest (Carry)The share of a fund's profits paid to its managers. Full guide
+Dividend recapitalization (Dividend recap)When a company borrows money to pay its owners a dividend. It raises IRR by returning cash earlier, but adds debt. Full guide
+Internal rate of return (IRR)The yearly return on an investment, taking into account when the cash went in and came out. The same MOIC means a higher IRR if it happens faster. Full guide
+Leveraged buyout (LBO)Buying a company with a large share of borrowed money, which the company's own cash flow then helps repay. Full guide
+Limited partners and general partners (LPs and GPs)In an investment fund, limited partners (such as pension funds) supply most of the money and general partners run the fund and pick the investments. Full guide
+Multiple on invested capital (MOIC)Money returned divided by money invested. Turning $40M into $100M is a 2.5x MOIC, no matter how long it took. Full guide
+Paper LBOA simplified LBO worked out by hand in an interview, using round numbers to reach a money multiple and a return. Full guide
+Private equity (PE)Investing in companies outside the public stock market, often by buying control, improving the business and selling it years later. Full guide
+Sources and usesA table that shows where the money for a deal comes from (sources) and what it pays for (uses). The two totals must match. Full guide
+Venture capital (VC)Investing in young companies with high growth potential, usually for a minority stake. Full guide
+## Restructuring
+Absolute priority ruleThe bankruptcy principle that a senior class of claims is paid in full before a junior class gets anything, unless creditors agree otherwise. Full guide
+Chapter 11The part of US bankruptcy law that lets a company keep operating while it reorganizes its debts under court supervision. Full guide
+Chapter 7The part of US bankruptcy law in which a company stops operating and a trustee sells its assets to pay creditors. Full guide
+Fulcrum securityThe class of debt where a bankrupt company's value runs out, so it is only partly covered. Its holders often end up owning the reorganized company. Full guide
+Restructuring (RX)Changing a struggling company's debts or operations so it can survive, or so creditors recover as much as possible. Full guide
+## Markets and hedge funds
+DurationA measure of how sensitive a bond's price is to interest rates. With a duration of 7, a one-point rise in rates lowers the price by roughly 7%. Full guide
+Equity research (ER)The job of studying a group of public companies and publishing opinions on whether to buy, hold or sell their stocks. Full guide
+Hedge fundA private investment fund for wealthy individuals and institutions that can use borrowing, short selling and other flexible strategies. Full guide
+Long/short equityA hedge fund strategy that buys stocks expected to rise and shorts stocks expected to fall. Full guide
+Sales and trading (S&T)The part of a bank that buys and sells stocks, bonds and other assets for large clients. Full guide
+Short sellingSelling borrowed shares in the hope of buying them back cheaper. If the price rises instead, the loss has no fixed limit. Full guide
+Stock pitchA short argument for buying or shorting a stock, with a reason it is mispriced, a valuation, catalysts and risks. Full guide
+## Recruiting
+Bulge bracket (BB)The largest global investment banks, which offer lending, trading and deal advice under one roof. Full guide
+Coffee chatA short, informal call or meeting with someone who works where you want to work, used to learn about the job and get known. Full guide
+Coverage groupA bank team that focuses on one industry, such as healthcare or technology. Product groups focus on a type of deal instead. Full guide
+Elite boutique (EB)A smaller investment bank known mainly for advising on large deals rather than lending or trading. Full guide
+SuperdayThe final round of investment banking recruiting: several back-to-back interviews, usually in one day. Full guide
+Target schoolA college that banks recruit from heavily, with on-campus events and many alumni. Other schools are called non-targets. Full guide
+## Common questions
+What finance terms should I know for an investment banking interview?
+Start with the three financial statements, EBITDA, enterprise value, equity value, free cash flow, WACC, DCF, valuation multiples, accretion and dilution, and LBO. Most technical questions are built from these.
+What is the difference between enterprise value and equity value?
+Equity value is what the shareholders' stake is worth. Enterprise value is the whole core business to everyone who funds it: equity value plus debt, preferred stock and noncontrolling interest, minus cash.
+What is the difference between IRR and MOIC?
+MOIC is how many times you got your money back. IRR is the yearly return, so it also depends on how long it took. A 2.0x MOIC is about a 26% IRR over 3 years but about 15% over 5 years.
+Learn these in 5-minute levels and practice real interview questions, free to start.
+Start training →
+
+---
+
 # Finance internships for freshmen and sophomores
 URL: https://mnaprep.com/guides/finance-internships-for-freshmen/
 Where freshmen and sophomores can find finance internships and early programs, what counts as good experience.
@@ -1582,7 +1680,7 @@ What free cash flow is, the formulas for levered and unlevered free cash flow, a
 
 M&A Prep › Guides
 Free cash flow explained simply
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 Free cash flow is the cash a company has left after paying to run and maintain the business. It's the money that could go to investors.
 Bankers care about it because a company is worth the cash it can produce in the future.
 ### Short answer
@@ -1649,6 +1747,9 @@ If depreciation goes up by $10, how does free cash flow change?
 With a 25% tax rate, free cash flow rises by $2.50: net income falls $7.50, but you add back the full $10 of depreciation.
 Learn it in 5-minute levels and practice real interview questions, free.
 Start training free →
+## Sources
+- Aswath Damodaran, NYU Stern: Financial Ratios and Measures: free cash flow to the firm (before debt payments) and to equity (after them)
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -2881,7 +2982,7 @@ How bankers value a company for an IPO, set the price, size the raise and work o
 
 M&A Prep › Guides
 How an IPO is valued and priced: the IPO model explained
-Updated Dec 7, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 An initial public offering (IPO) is when a private company sells shares to the public for the first time and lists on a stock exchange.
 An IPO model answers three questions: what is the company worth, how many shares get sold, and at what price.
 ### Short answer
@@ -2932,6 +3033,10 @@ What is a greenshoe option?
 An option for the underwriters to sell up to 15% more shares than planned if demand is strong, which also helps support the price after the IPO.
 Learn it in 5-minute levels and practice real interview questions, free.
 Start training free →
+## Sources
+- SEC Investor.gov: Initial Public Offering (IPO): what an IPO is
+- U.S. Bureau of Labor Statistics: Securities, Commodities, and Financial Services Sales Agents: bankers' job of estimating what the company is worth
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -3137,7 +3242,7 @@ How a leveraged buyout works, what makes a good LBO candidate, and a step-by-ste
 
 M&A Prep › Guides
 LBO interview questions and a worked paper LBO
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 In a leveraged buyout, a private equity firm buys a company using a lot of borrowed money. The company's own cash flow pays the debt down, and the sponsor earns its return when it sells. Returns come from three levers: EBITDA growth, multiple expansion and debt paydown.
 Worked example: buy $100 of EBITDA at 10x ($1,000), funded with $600 of debt and $400 of equity. In five years EBITDA is $150, you exit at 10x ($1,500), and debt is down to $300. Exit equity is $1,500 − $300 = $1,200, so MOIC is $1,200 ÷ $400 = 3.0x and IRR is about 25%.
 ### Short answer
@@ -3299,7 +3404,7 @@ How long/short equity hedge funds work: short selling, gross vs. net exposure, a
 
 M&A Prep › Guides
 Long/short equity explained: short selling, gross and net exposure
-Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 Long/short equity is one of the most common hedge fund strategies (see what is a hedge fund). Interviewers expect you to explain short selling and exposure clearly.
 All numbers below are illustrative.
 ### Short answer
@@ -3343,6 +3448,10 @@ No. A market-neutral book still has stock-picking risk: if your longs fall and y
 Start with the main guide: What is a hedge fund? Explained simply.
 Practice these questions with instant feedback, free.
 Start training
+## Sources
+- SEC Investor.gov: Short Sales: how a short sale makes or loses money
+- SEC Investor.gov: Hedge Funds: hedge funds' use of leverage and short selling
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -4070,7 +4179,7 @@ A simple comparison of private equity and hedge funds: what they invest in, how 
 
 M&A Prep › Guides
 Private equity vs. hedge funds: what's the difference?
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 Private equity and hedge funds are both investment firms that many students dream of joining, and people often mix them up. They work very differently.
 Here is a plain-English comparison.
 ### Short answer
@@ -4139,6 +4248,10 @@ Which has more job security, PE or a hedge fund?
 Usually PE. Its money is locked up for years, while hedge fund investors can pull money after bad performance, which can shrink teams quickly.
 Practice LBO math, stock pitches and market questions, free.
 Start training free →
+## Sources
+- SEC Investor.gov: Private Equity Funds: private equity's long holding periods and controlling stakes
+- SEC Investor.gov: Hedge Funds: hedge fund strategies, fees and lock-ups
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -4148,7 +4261,7 @@ Private equity vs. venture capital: company stage, ownership, use of debt, how r
 
 M&A Prep › Guides
 Private equity vs. venture capital: the real differences
-Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 Both invest private money in private companies. Almost everything else differs: the companies, the math and the skills.
 If you're comparing PE with banking, start with PE vs IB.
 ### Short answer
@@ -4195,6 +4308,9 @@ Both are competitive. PE has a more structured path through banking. VC hiring i
 Start with the main guide: Private equity vs. investment banking, explained simply.
 Practice these questions with instant feedback, free.
 Start training
+## Sources
+- Kaplan and Strömberg, NBER: Leveraged Buyouts and Private Equity: buyout firms buy control of mature companies; venture firms back young ones and usually don't take control
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -4401,7 +4517,7 @@ Chapter 11 vs Chapter 7, recovery waterfalls, the fulcrum security, liability ma
 
 M&A Prep › Guides
 Restructuring interview questions
-Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 Restructuring (RX) bankers advise companies, or their creditors, when a company has more debt than it can handle. Interviews test how bankruptcy works, who gets paid in what order, and how to value a distressed business.
 Learn the capital stack (secured debt, then unsecured, then equity), how to run a recovery waterfall and why the fulcrum security, the class where value runs out, usually ends up owning the company.
 ### Short answer
@@ -4824,7 +4940,7 @@ What valuation multiples are, how EV/EBITDA, EV/Revenue and P/E work, which to u
 
 M&A Prep › Guides
 Valuation multiples explained: EV/EBITDA, P/E and more
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 A multiple compares a company's value to one of its numbers, like profit. It's how bankers quickly say whether something is cheap or expensive.
 If similar companies sell for 10x their EBITDA, a company with $50M of EBITDA might be worth about $500M.
 ### Short answer
@@ -4866,6 +4982,22 @@ Always compare like with like: LTM against LTM, NTM against NTM.
 - Margins and returns: more profit per dollar of sales usually earns more.
 - Risk: steadier, more predictable businesses usually trade higher.
 - Capital needs: a company that must spend heavily to grow is worth less per dollar of EBITDA.
+## EV/EBITDA multiples by industry
+In January 2026, US companies outside financials traded at about 17x EBITDA overall. Semiconductors were near 35x and oil and gas producers near 5x.
+Industry (US) | EV/EBITDA |
+Semiconductor | 34.8x |
+Software (System & Application) | 24.5x |
+Aerospace/Defense | 21.6x |
+Healthcare Products | 19.8x |
+Restaurant/Dining | 17.5x |
+Machinery | 16.2x |
+Steel | 11.6x |
+Trucking | 10.4x |
+Retail (Grocery and Food) | 8.9x |
+Telecom. Services | 6.5x |
+Oil/Gas (Production and Exploration) | 5.2x |
+Total Market (without financials) | 16.9x |
+Source: Aswath Damodaran, NYU Stern, data as of January 2026, companies with positive EBITDA only. Multiples move with the market, so check current comps before an interview.
 ## Trading comps vs. precedent transactions
 | Trading comps | Precedent transactions |
 Based on | Current public market prices | Prices paid to buy whole companies |
@@ -4878,7 +5010,7 @@ Weakness | Markets can be too high or low today | Old deals may reflect differen
 - Using EV/EBITDA when EBITDA is negative. Use EV/revenue instead.
 ## Common questions
 What is a good EV/EBITDA multiple?
-A good EV/EBITDA multiple depends on the industry. Fast-growing tech companies trade at much higher multiples than slow-growing industries.
+It depends on the industry. In January 2026, US companies outside financials traded at about 17x overall, from about 5x for oil and gas producers to about 35x for semiconductors (NYU Stern data). Compare a company with its own peers, not the whole market.
 Why can't you use EV / net income?
 Net income is after interest, so it only belongs to shareholders. It doesn't match enterprise value, which includes debt holders.
 What are trading comps?
@@ -4891,6 +5023,10 @@ What multiple do you use if EBITDA is negative?
 Use EV/revenue, or an industry metric such as value per subscriber, since a multiple of a negative number has no meaning.
 Learn it in 5-minute levels and practice real interview questions, free.
 Start training free →
+## Sources
+- Aswath Damodaran, NYU Stern: Enterprise Value Multiples by Sector (US), January 2026: the industry table on this page
+- Aswath Damodaran, NYU Stern: Financial Ratios and Measures: how EV/EBITDA is built and why cash is netted out
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -4900,7 +5036,7 @@ What WACC (weighted average cost of capital) means, the formula, a worked exampl
 
 M&A Prep › Guides
 WACC explained simply
-Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 WACC is the average return a company has to pay the people who fund it: its lenders (debt) and its owners (equity). It's weighted by how much of each the company uses.
 In a DCF, WACC is the discount rate. A higher WACC means future cash is worth less today.
 ### Short answer
@@ -4925,6 +5061,21 @@ Weights | Target or market-value mix of debt and equity | Use market values, not
 - Higher interest rates raise both the cost of debt and the risk-free rate, so WACC rises and DCF value falls.
 - Adding some debt usually lowers WACC because debt is cheaper and interest is tax-deductible.
 - Too much debt raises the risk of distress, which pushes both the cost of debt and the cost of equity up.
+## Typical WACC by industry
+In January 2026, the cost of capital for US companies outside financials was about 7.7% overall. Utilities were near 4.4% and semiconductors near 10.6%.
+Industry (US) | Cost of capital |
+Semiconductor | 10.55% |
+Software (System & Application) | 9.34% |
+Drugs (Pharmaceutical) | 7.85% |
+Machinery | 7.70% |
+Aerospace/Defense | 7.60% |
+Retail (Grocery and Food) | 7.24% |
+Restaurant/Dining | 7.16% |
+Oil/Gas (Production and Exploration) | 6.25% |
+Telecom. Services | 5.39% |
+Utility (General) | 4.36% |
+Total Market (without financials) | 7.72% |
+Source: Aswath Damodaran, NYU Stern, data as of January 2026. These are industry averages; a single company's WACC depends on its own beta, debt and tax rate.
 ## Unlevering and relevering beta, step by step
 You can't just use a peer's beta. Each peer has its own debt load, and debt makes equity riskier. So you strip the debt out of each peer's beta (unlever), average the results, then add back the target's own debt (relever).
 ### The two formulas
@@ -4980,6 +5131,10 @@ What discount rate do you use for levered free cash flow?
 The cost of equity, because levered free cash flow belongs only to shareholders. It gives equity value, not enterprise value.
 Learn it in 5-minute levels and practice real interview questions, free.
 Start training free →
+## Sources
+- Aswath Damodaran, NYU Stern: Cost of Equity and Capital (US), January 2026: the industry table on this page
+- Aswath Damodaran, NYU Stern: Financial Ratios and Measures: the cost of capital, cost of equity and after-tax cost of debt formulas
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -5142,7 +5297,7 @@ What hedge funds are, how they invest and make money, the main strategies, and h
 
 M&A Prep › Guides
 What is a hedge fund? Explained simply
-Updated Dec 7, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 A hedge fund is an investment fund that pools money from wealthy people and institutions and tries to earn strong returns in any market, up or down.
 Unlike a normal mutual fund, hedge funds can bet on stocks falling (short selling), use borrowed money and trade almost anything.
 ### Short answer
@@ -5226,6 +5381,9 @@ What is the difference between gross and net exposure?
 Gross exposure adds longs and shorts together. Net exposure subtracts shorts from longs. A fund with equal longs and shorts has high gross but zero net exposure.
 Learn it in 5-minute levels and practice real interview questions, free.
 Start training free →
+## Sources
+- SEC Investor.gov: Hedge Funds: what hedge funds do, who can invest, and typical fees of 1 to 2 percent of assets plus 15 to 20 percent of profits
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -5280,7 +5438,7 @@ What a leveraged buyout is, why private equity firms use debt, and a simple step
 
 M&A Prep › Guides
 What is an LBO? A simple explanation with an example
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 A leveraged buyout (LBO) is when an investor, usually a private equity firm, buys a company using mostly borrowed money. The company's own cash flow pays down that debt over time.
 It's like buying a rental house with a mortgage: the rent pays the loan, and when you sell, you keep the gain.
 ### Short answer
@@ -5341,6 +5499,10 @@ What are the three ways an LBO makes money?
 Growing EBITDA, paying down debt with the company's cash flow, and selling at a higher multiple than the purchase multiple.
 Learn it in 5-minute levels and practice real interview questions, free.
 Start training free →
+## Sources
+- Kaplan and Strömberg, NBER: Leveraged Buyouts and Private Equity: what an LBO is, and debt at 60 to 90 percent of a typical deal (2008 paper)
+- U.S. GAO: Private Equity, Recent Growth in Leveraged Buyouts (PDF): how a buyout is financed; the average 2005 deal used 66 percent debt and 34 percent equity
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -5350,7 +5512,7 @@ What EBITDA means, how to calculate it, why bankers and investors use it so much
 
 M&A Prep › Guides
 What is EBITDA? Simple definition and example
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 EBITDA stands for Earnings Before Interest, Taxes, Depreciation and Amortization. It's a quick way to measure how much money a company's core business makes.
 It ignores how the company is financed (interest), taxes, and non-cash costs (depreciation and amortization), so it's easier to compare companies.
 ### Short answer
@@ -5420,6 +5582,10 @@ Why use EV/EBITDA instead of P/E?
 EBITDA is before interest, so it compares companies with different debt levels on equal terms. Enterprise value matches it because both include debt and equity holders.
 Learn it in 5-minute levels and practice real interview questions, free.
 Start training free →
+## Sources
+- SEC staff guidance: Non-GAAP Financial Measures: the definition of EBITDA, that “earnings” means net income, and why changed versions must be called Adjusted EBITDA
+- Aswath Damodaran, NYU Stern: Financial Ratios and Measures: why EBITDA is only a rough stand-in for cash flow
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -5485,7 +5651,7 @@ What private equity is, how PE firms and funds work, the main types of PE, how a
 
 M&A Prep › Guides
 What is private equity? How private equity firms work
-Updated Dec 7, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 Private equity (PE) is money that buys whole companies, or big stakes in them, outside the stock market. A private equity firm raises that money from big investors like pension funds and universities, buys companies, tries to make them more valuable over about 3 to 7 years, and then sells them for a profit.
 Famous PE firms include Blackstone, KKR, Apollo and Carlyle.
 ### Short answer
@@ -5602,6 +5768,11 @@ What is the difference between DPI and TVPI?
 DPI counts only cash already returned to investors. TVPI adds the estimated value of companies the fund still owns.
 Learn it in 5-minute levels and practice real interview questions, free.
 Start training free →
+## Sources
+- SEC Investor.gov: Private Equity Funds: what a private equity fund does, who can invest and why the money is tied up
+- Congressional Research Service: Private Equity and Capital Markets Policy: how buyouts use debt
+- Kaplan and Strömberg, NBER: Leveraged Buyouts and Private Equity: what an LBO is, and debt at 60 to 90 percent of a typical deal (2008 paper)
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 

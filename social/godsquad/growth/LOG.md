@@ -8,6 +8,19 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-24 (Thu, 1:20 AM ET) PROMETHEUS site run #16: DEMETER (Boston College)
+**Scoreboard:** 41 accounts total, 0 today, 2 in the last 7 d (prev 7 d: 1). Visits Dec 21-23: 29 / 16 / 22 (22 / 11 / 17 cities, no bot day). 0 JS-error visits.
+**Shipped:** deploy Dec 23 04:05 ET. Vanderbilt `89c4e0e2` and the "Start training" header `a1dcfe2a` are live. Phone check (iPhone 13 + IG) on the Vanderbilt page: header button fits, plan bar is 366x71, no JS errors, outcomes section present.
+**Funnel since Dec 21:** guide_gate_shown 25, gate_seen 11, gate_keep 1, gate sign-up clicks 0. guide_bar_shown 22, bar clicks 0. sp_card_first 22, lesson_open 7.
+**Gate re-check (day 3 of the 3-7 window):** 0 clicks from 11 seen on the new copy, and 0 from 8 on the old. Decision rule stays: if still 0 clicks on Dec 28, remove the gate and keep the bar.
+**HELIOS:** held. No new error or layout leak found, and the bar and gate are both still inside their re-check windows.
+**DEMETER: Boston College IB page deepened** (staging `a5fda5e6`), from the BC Career Center's Class of 2025 page:
+- 96.6% employed, in grad school, or in fellowship or service. 76% employed, 20% grad school.
+- Financial services & accounting was the #1 industry at 33%. Median salary $74,000.
+- Select employers include Goldman, JPMorganChase, BofA, Morgan Stanley, Citi and UBS. The figures are university-wide, and the page says so.
+- Texas A&M was skipped: no official Mays outcomes report was found (only third-party figures).
+**Next DEMETER:** Harvard, Texas A&M (look for the Mays career report PDF), Berkeley Haas and UCLA (thin).
+
 ## 2026-12-23 (Wed, 1:20 AM ET) PROMETHEUS site run #15: DEMETER (Vanderbilt) + header copy
 **Scoreboard:** 41 accounts total, 0 today, 2 in the last 7 d (prev 7 d: 3). Visits Dec 21/22: 29 / 16 (22 / 11 cities, no bot day). 0 JS-error visits.
 **Shipped:** deploys Dec 22 20:33 and 22:54 ET. The plan bar fix `435abb90` and Emory `df8a7b66` are live. Live phone check on the Emory page: bar is 366x71 px, no JS errors, outcomes section present.

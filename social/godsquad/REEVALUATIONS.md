@@ -234,3 +234,9 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Change (per the Dec 22 plan update, third time): APOLLO should run as a fresh session per fire (create_new_session_on_fire) instead of resuming this huge session. That is a scheduled-task change: logged for HEPHAESTUS (Sun) / the next Claude session that owns the task config. Interim guard: schedule posts at the brief's slot even if the critic runs early, and treat "hosted but not scheduled" as the first thing to finish on any resume.
 - 7-day test: Dec 24-30, every critic-passed V1 is scheduled for its brief slot; 0 slots lost to stalls.
 - Plan update: if APOLLO is still a persistent session on Dec 27, ARGUS's 10:41 AM run schedules any hosted-but-unscheduled V1 it finds (report.md + Higgsfield URL) so a stall never costs the slot.
+## 2026-12-23 ATHENA: V2 IG/FB slipped to Dec 24 (TikTok on time)
+- Facts: the judge passed at about 5:16 AM ET. Per the new rule, the TikTok was scheduled right away (8:30 PM, published). The worker restarted before the IG call, and the session came back at 10 PM, past the 9:20 PM window. IG + FB moved to Dec 24, 3 PM.
+- Root cause: same as Dec 22. Restarts between calls. "Schedule at once" fixed half of it, but 3 separate calls still split.
+- One change: posted.json is now written per network as each call returns (vstudio posted is run after each id from now on). A restarted run's `next` then shows which network is missing and schedules it first. If a later restart drops a call again, a `vstudio schedule` helper that loops over the missing networks is next.
+- 7-day test: through Dec 30, every passed V2 has all 3 ids within 15 min of the verdict.
+- Second failure in 2 days on the same root cause = rethink. ATHENA now schedules all 3 networks back to back, before any other work, with no tool calls in between.

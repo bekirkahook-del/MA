@@ -112,6 +112,19 @@ def analyze(path, auto=True, words=None):
     except (ValueError, IndexError) as e:
         return {'spec': path, 'draft': draft, 'score_max': 0, 'fails': [{'item': 'BUILD', 'msg': str(e), 'fix': 'fix the anchor word'}],
                 'warns': [], 'auto': [], 'length': round(total, 1), 'words': len(words)}
+    # ---- anchors (ATHENA, Dec 23): "w:Public." also matched the "public" in the hook line and flashed the
+    # answer board in second 1. A shot that resolves earlier than the shot listed before it is almost always
+    # an unnumbered anchor hitting an earlier copy of its word.
+    listed = spec['shots']
+    for k in range(1, len(listed)):
+        a, b = listed[k - 1].get('at', 0), listed[k].get('at', 0)
+        ta, tb = clock(a), clock(b)
+        if tb < ta:
+            ref = str(b)
+            word = ref[2:].split('#')[0].rstrip('+-0123456789.') if ref.startswith('w:') else ref
+            n = sum(1 for w in words if engine._norm(w[0]) == engine._norm(word.split('-')[0])) if ref.startswith('w:') else 0
+            Wn('ANCH', f'shot {k} ({ref}) lands at {tb:.1f}s, before shot {k - 1} ({a}) at {ta:.1f}s'
+               + (f': "{word}" is said {n}x' if n > 1 else ''), 'number the anchor, e.g. w:Word#2, or reorder the shots')
     starts[0] = 0.0
     sec = [round(x * 30) / 30 for x in starts] + [round(total * 30) / 30]
     shots = order

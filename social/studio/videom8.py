@@ -2976,7 +2976,22 @@ def _fit(d, text, size, maxw, path='Inter-Black.otf'):
     return font(size, path)
 
 
-def render(title, sub=None, rows=(), source=None, top=430, out=None, rh=150):
+SAFE_TOP, SAFE_BOT = 470, 1190   # under the "Jake is fictional" chip and above the 1250 caption line, with room for a punch-in
+
+
+def fit(n_rows, sub=True, source=False, top=SAFE_TOP, rh=150):
+    """Largest row height (and the top) that keeps the whole board inside the safe band.
+    Dec 24 judge C1: a 6-row board at top 450 slid under the chip on every punch-in."""
+    top = max(top, SAFE_TOP)
+    head = 92 + (66 if sub else 0) + (60 if source else 0)
+    while rh > 60 and top + head + n_rows * (rh + max(12, rh // 7)) > SAFE_BOT:
+        rh -= 2
+    return top, rh
+
+
+def render(title, sub=None, rows=(), source=None, top=430, out=None, rh=150, safe=True):
+    if safe:
+        top, rh = fit(len(rows), bool(sub), bool(source), top, rh)
     img = Image.new('RGB', (W, H))
     d = ImageDraw.Draw(img)
     _bg(d)
@@ -3239,6 +3254,16 @@ class Capture(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main(verbosity=1, warnings='ignore')
+
+
+class RankboardFit(unittest.TestCase):
+    """Dec 24 judge C1: a 6-row board slid under the fictional chip. Every board fits the safe band."""
+    def test_fits_safe_band(self):
+        import rankboard as r
+        for n in range(1, 8):
+            top, rh = r.fit(n)
+            self.assertGreaterEqual(top, r.SAFE_TOP)
+            self.assertLessEqual(top + 92 + 66 + n * (rh + max(12, rh // 7)), r.SAFE_BOT)
 
 #@@ FILE vstudio/tilemap.py
 """US tile map graphic for vstudio (ATHENA, Dec 21, 2026).

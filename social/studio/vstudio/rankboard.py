@@ -28,7 +28,22 @@ def _fit(d, text, size, maxw, path='Inter-Black.otf'):
     return font(size, path)
 
 
-def render(title, sub=None, rows=(), source=None, top=430, out=None, rh=150):
+SAFE_TOP, SAFE_BOT = 470, 1190   # under the "Jake is fictional" chip and above the 1250 caption line, with room for a punch-in
+
+
+def fit(n_rows, sub=True, source=False, top=SAFE_TOP, rh=150):
+    """Largest row height (and the top) that keeps the whole board inside the safe band.
+    Dec 24 judge C1: a 6-row board at top 450 slid under the chip on every punch-in."""
+    top = max(top, SAFE_TOP)
+    head = 92 + (66 if sub else 0) + (60 if source else 0)
+    while rh > 60 and top + head + n_rows * (rh + max(12, rh // 7)) > SAFE_BOT:
+        rh -= 2
+    return top, rh
+
+
+def render(title, sub=None, rows=(), source=None, top=430, out=None, rh=150, safe=True):
+    if safe:
+        top, rh = fit(len(rows), bool(sub), bool(source), top, rh)
     img = Image.new('RGB', (W, H))
     d = ImageDraw.Draw(img)
     _bg(d)

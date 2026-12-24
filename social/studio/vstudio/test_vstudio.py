@@ -205,3 +205,13 @@ class Capture(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main(verbosity=1, warnings='ignore')
+
+
+class RankboardFit(unittest.TestCase):
+    """Dec 24 judge C1: a 6-row board slid under the fictional chip. Every board fits the safe band."""
+    def test_fits_safe_band(self):
+        import rankboard as r
+        for n in range(1, 8):
+            top, rh = r.fit(n)
+            self.assertGreaterEqual(top, r.SAFE_TOP)
+            self.assertLessEqual(top + 92 + 66 + n * (rh + max(12, rh // 7)), r.SAFE_BOT)

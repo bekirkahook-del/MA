@@ -1,0 +1,20 @@
+{
+ "name": "waiters-sing-empty-chair-bright",
+ "tags": [
+  "restaurant",
+  "birthday",
+  "waiters",
+  "empty chair",
+  "maya",
+  "bright"
+ ],
+ "jake": false,
+ "note": "Ep 7: waiters sing to Maya and an empty chair; mouths close in 2nd half",
+ "frames": 80,
+ "source": "../2026-12-25/ep7-bathroom-turn/shots/s09",
+ "prompt": "bright warm cozy Italian restaurant, three cheerful cartoon waiters in white shirts and black aprons singing happy birthday around a table, one holds a small birthday cake with a lit candle, Maya in a dark red dress smiles politely, an empty chair with an untouched plate of pasta in the foreground, golden string lights",
+ "motion": "the waiters sing happily with open mouths and sway side to side, the candle flame flickers, Maya smiles awkwardly and glances at the empty chair, slow gentle push in toward the empty chair",
+ "kind": "ltx",
+ "jake_id": 0.746,
+ "added": "2026-12-24"
+}

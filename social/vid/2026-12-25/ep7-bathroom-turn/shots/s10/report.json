@@ -1,0 +1,38 @@
+{
+ "still_pick": {
+  "direct": "stills/walk-home-hands-snow.jpg",
+  "crop": null,
+  "text_left": [],
+  "fixed": false
+ },
+ "takes": [
+  {
+   "file": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep6/social/vid/2026-12-25/ep7-bathroom-turn/shots/s10/take-7.raw.mp4",
+   "aes": 6.548,
+   "clip": 0.239,
+   "text": 0.02,
+   "jake": 0.777,
+   "dupes": 0,
+   "warp": 3.11,
+   "drift": 65.6,
+   "blob": 0.012,
+   "eyes": 0.163,
+   "score": -0.655,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep6/social/vid/2026-12-25/ep7-bathroom-turn/shots/s10/take-7.raw.mp4",
+  "aes": 6.548,
+  "clip": 0.239,
+  "text": 0.02,
+  "jake": 0.777,
+  "dupes": 0,
+  "warp": 3.11,
+  "drift": 65.6,
+  "blob": 0.012,
+  "eyes": 0.163,
+  "score": -0.655,
+  "pass": true
+ }
+}

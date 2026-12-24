@@ -223,7 +223,9 @@ def analyze(path, auto=True, words=None):
         small = [(t, z) for t, z in sizes if z < 34 and not str(t).lower().startswith('source') and t not in (p.get('source'), p.get('header'))]
         if small:
             F('C4', f'{kind} card text at {small[0][1]}px: "{small[0][0][:40]}"', 'shorter text or a bigger size (34px minimum)')
-    _stills(shots, sec, words, said, path, F, Wn)
+    _stills(shots, sec, words, said, path, F, Wn, series=bool(spec.get('series')))
+    if spec.get('series'):
+        _fresh(shots, path, F, Wn)
     for s, e, txt, hl in caps:
         bare = txt.strip()
         if engine._norm(bare) in engine.STOP and len(bare.split()) == 1:
@@ -297,7 +299,7 @@ def analyze(path, auto=True, words=None):
             'length': round(total, 1), 'words': len(words), 'voice_credits_est': len(script) // 2 if draft else None}
 
 
-def _stills(shots, sec, words, said, path, F, Wn):
+def _stills(shots, sec, words, said, path, F, Wn, series=False):
     """C3: banned, repeated, mixed rooms/clothes, and Jake staring at us silently while "he" talks."""
     d = layout.db()
     banned, faces = d.get('_banned', {}), d.get('_faces', {})
@@ -328,7 +330,9 @@ def _stills(shots, sec, words, said, path, F, Wn):
     sets = {}
     for b in use:
         sets.setdefault(faces[b]['set'], []).append(b)
-    if len(outfits) > 1:
+    if series and (len(outfits) > 1 or len(sets) > 2):   # story episodes move through rooms on purpose (Bekir, Dec 23: "switch up the shots of jake")
+        Wn('C3', f'{len(sets)} sets, {len(outfits)} outfit notes: check by eye that Jake wears the same clothes')
+    elif len(outfits) > 1:
         F('C3', f'Jake changes clothes: {", ".join(sorted(outfits))}', 'one outfit per video (Dec 10, 11)')
     elif len(sets) > 2:
         F('C3', f'{len(sets)} different rooms/lights: ' + '; '.join(f'{k} ({", ".join(v)})' for k, v in sets.items()), 'stay in two sets at most (docked Dec 11, 14, 15, 21)')
@@ -342,6 +346,59 @@ def _stills(shots, sec, words, said, path, F, Wn):
             if os.path.basename(s0.get('img') or '') == hook:
                 Wn('B3', f'same opening still as {"/".join(p.split(os.sep)[-3:-1])} ({hook}): the covers look identical in the feed', 'open on another face')
                 break
+
+
+BRIGHT_MIN = 0.30   # mean luma of a series shot's still (0-1)
+
+
+def _jake_media(spec_path):
+    """every Jake still/clip an episode spec (and its shots.json) uses, by file name"""
+    out, base = set(), os.path.dirname(spec_path)
+    try:
+        sp = json.load(open(spec_path))
+    except (OSError, ValueError):
+        return out
+    for s in sp.get('shots', []):
+        for k in ('img', 'src'):
+            v = str(s.get(k) or '')
+            if '/lib/jake' in v or ('/lib/shots/' in v and 'jake' in v):
+                out.add(os.path.basename(v) if k == 'img' else v.split('/lib/shots/')[-1].split('/')[0])
+    try:
+        for s in json.load(open(os.path.join(base, 'shots.json'))).get('shots', []):
+            v = str(s.get('direct') or s.get('init') or '')
+            if s.get('jake', True) and '/lib/jake' in v:
+                out.add(os.path.basename(v))
+    except (OSError, ValueError):
+        pass
+    return out
+
+
+def _fresh(shots, path, F, Wn):
+    """FRESH (Bekir, Dec 23, on Ep 6: "u are using alot of the same shots ... switch up the shots of jake"):
+    a series episode (spec "series": true) reuses no Jake still/clip of the last 3 episodes and shows >= 4 distinct Jake angles."""
+    me = os.path.abspath(path)
+    root = os.path.dirname(os.path.dirname(os.path.dirname(me)))
+    prev = [p for p in sorted(glob.glob(os.path.join(root, '20??-??-??', 'ep*', 'spec.json'))) if p < me and p != me][-3:]
+    mine = _jake_media(me)
+    old = set().union(*[_jake_media(p) for p in prev]) if prev else set()
+    again = sorted(mine & old)
+    if again:
+        F('C3', f'Jake shots reused from the last 3 episodes: {", ".join(again)}', 'new stills/angles (FRESH rule, kubrick.md)')
+    jake = {os.path.basename(str(s.get('img'))) for s in shots if '/lib/jake' in str(s.get('img') or '')}
+    jake |= {m for m in mine if not m.endswith(('.jpg', '.png'))}
+    if len(jake | mine) < 4:
+        F('C3', f'only {len(jake | mine)} distinct Jake angles (min 4)', 'add a low angle / over-the-shoulder / profile / wide (FRESH rule)')
+    # BRIGHT: Ep 6's night stills sat at 0.20-0.32 mean luma (aes 4.87); Ep 7's lit sets 0.36-0.56
+    from PIL import Image, ImageStat
+    base = os.path.dirname(me)
+    for k, s in enumerate(shots):
+        f = s.get('img') or (os.path.join(os.path.dirname(str(s.get('src'))), 'still.png') if s.get('src') else '')
+        f = f if os.path.isabs(f) else os.path.join(base, f)
+        if not f or not os.path.exists(f):
+            continue
+        lum = ImageStat.Stat(Image.open(f).convert('L').resize((270, 480))).mean[0] / 255
+        if lum < BRIGHT_MIN:
+            F('C3', f'shot {k} is underexposed (mean luma {lum:.2f} < {BRIGHT_MIN})', 'lift the exposure or pick a lit set (BRIGHT rule, kubrick.md)')
 
 
 # ---------------------------------------------------------------- repairs

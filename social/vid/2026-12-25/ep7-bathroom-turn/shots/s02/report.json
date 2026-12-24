@@ -1,0 +1,38 @@
+{
+ "still_pick": {
+  "direct": "stills/maya-birthday-table-smile.jpg",
+  "crop": null,
+  "text_left": [],
+  "fixed": false
+ },
+ "takes": [
+  {
+   "file": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep6/social/vid/2026-12-25/ep7-bathroom-turn/shots/s02/take-7.raw.mp4",
+   "aes": 6.546,
+   "clip": 0.339,
+   "text": 0.05,
+   "jake": 0.547,
+   "dupes": 0,
+   "warp": 1.21,
+   "drift": 43.3,
+   "blob": 0.01,
+   "eyes": 0.0,
+   "score": 2.988,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep6/social/vid/2026-12-25/ep7-bathroom-turn/shots/s02/take-7.raw.mp4",
+  "aes": 6.546,
+  "clip": 0.339,
+  "text": 0.05,
+  "jake": 0.547,
+  "dupes": 0,
+  "warp": 1.21,
+  "drift": 43.3,
+  "blob": 0.01,
+  "eyes": 0.0,
+  "score": 2.988,
+  "pass": true
+ }
+}

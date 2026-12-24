@@ -1,15 +1,15 @@
 {
- "name": "ep6-quick-question",
- "set": "2026-12-23 12:37",
+ "name": "ep7-bathroom-turn",
+ "set": "2026-12-24 04:24",
  "metrics": {
   "eye": 100.0,
   "aes": 5.32,
   "warp": 0.91,
-  "alive": 50.4,
-  "frozen": 0.4,
+  "alive": 71.7,
+  "frozen": 0.3,
   "first_move": 0.0,
   "longest_still": 0.08,
-  "voice_match": 0.989,
+  "voice_match": 1.0,
   "loud_err": 0.0
  }
 }

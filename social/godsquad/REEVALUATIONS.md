@@ -227,3 +227,10 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Facts (their IG post DgxF1EQAlcw): AI deck from your case file, "every slide makes one point", first deck free, no card. Audience: case competition students.
 - Move: shipped mnaprep's own case comp deck builder (js/casedeck.js, /tools/case-competition-deck-builder/), deploy 2 of Dec 22. Edge vs them: numbers checked against the case (Check/Assumption flags), same account as interview prep.
 - 7-day test (Dec 29): >=10 decks built, >=1 Pro upgrade from the deck limit prompt. If 0 decks: push it in clubs/creator outreach + one video before judging the feature.
+
+## 2026-12-23 APOLLO: third worker stall in three days (~14 h), 12 PM slot missed again
+- Facts: Dec 21 (12 h 46 m), Dec 22 (15.5 h), Dec 23 (~14 h). Today the video passed the critic (92) and was hosted by ~09:55Z; the schedule call ran ~14 h later and the 12 PM slot was gone. The schedule-first rule (Dec 22) did not help: the stall hit between the critic result and the schedule call, which were seconds apart in the plan. Moved to the next clean slot, Dec 24 12 PM.
+- Root cause: [Likely] this persistent APOLLO session's worker is paused/restarted for many hours after ~15-20 min of work each morning; each resume needs a new event. The cause is the long-lived session itself, not a step order.
+- Change (per the Dec 22 plan update, third time): APOLLO should run as a fresh session per fire (create_new_session_on_fire) instead of resuming this huge session. That is a scheduled-task change: logged for HEPHAESTUS (Sun) / the next Claude session that owns the task config. Interim guard: schedule posts at the brief's slot even if the critic runs early, and treat "hosted but not scheduled" as the first thing to finish on any resume.
+- 7-day test: Dec 24-30, every critic-passed V1 is scheduled for its brief slot; 0 slots lost to stalls.
+- Plan update: if APOLLO is still a persistent session on Dec 27, ARGUS's 10:41 AM run schedules any hosted-but-unscheduled V1 it finds (report.md + Higgsfield URL) so a stall never costs the slot.

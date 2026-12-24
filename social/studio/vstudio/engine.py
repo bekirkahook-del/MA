@@ -334,6 +334,8 @@ def cta_line_at(lines, words, s_, e_):
         lo = at[-1] + .2 if at else 0.0
         hit = next((max(0.0, a) for w, a in said if w in keys and a >= lo - .05), None)
         t_ = 0.0 if k == 0 else hit if hit is not None else at[-1] + gfx.CTA_STEP
+        if k:   # APOLLO Dec 23: "mnaprep" is spoken last, so its line waited ~3 s and the box sat half-empty (critic C4
+            t_ = min(t_, at[-1] + gfx.CTA_STEP)   # Dec 22 + 23). A line lands at most one step after the line before it.
         at.append(round(min(t_, max(0.0, e_ - s_ - .4)), 3))
     return at
 

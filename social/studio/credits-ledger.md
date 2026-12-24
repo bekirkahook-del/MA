@@ -42,3 +42,4 @@ Balance check = 242,266 limit minus account_get_usage character_count.
 | 2026-12-22 | ATHENA v2 NYU-wrong ranked: Liam voice 190; 0 new stills (typed rank boards) | 190 | ~74,547 |
 | 2026-12-24 | KUBRICK Jake Ep 6 Quick question: Magellan narrator 135 + Liam (Jake line) 12, 1 take each; 3 LTX shots local (0); rigs/talk local (0) | 147 | |
 | 2026-12-23 | ATHENA v2 public-top5 ranked: Liam voice 187; 0 new stills (rank boards) | 187 | ~74,193 |
+| 2026-12-23 | APOLLO v1 intern-alerts ad (critic 72 -> 92, posted Dec 24 12 PM after a 14 h stall): Liam voice 201; 0 stills | 201 | ~74,865 |

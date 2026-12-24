@@ -69,11 +69,24 @@ def _num_words(n):
     return str(n)
 
 
+_ORD = {'one': 'first', 'two': 'second', 'three': 'third', 'five': 'fifth', 'eight': 'eighth', 'nine': 'ninth',
+        'twelve': 'twelfth'}
+
+
+def _ord_words(n):
+    """31 -> "thirty first", 12 -> "twelfth", 20 -> "twentieth" (spoken ordinal of a day of the month)"""
+    w = _num_words(n).split()
+    last = w[-1]
+    w[-1] = _ORD.get(last) or (last[:-1] + 'ieth' if last.endswith('ty') else last + 'th')
+    return ' '.join(w)
+
+
 def _norm_words(s):
     """Spoken-form words, so Whisper's "47", "8 p m" match a script's "forty-seven", "Eight p.m."
     (Dec 12: Ep 4 scored 0.917 on a perfect read purely on digit/abbreviation spelling)."""
     s = s.lower().replace('-', ' ')
     s = re.sub(r'\b([ap])\.? ?m\b\.?', r'\1m', s)
+    s = re.sub(r'\b(\d{1,2})(st|nd|rd|th)\b', lambda m: _ord_words(m.group(1)), s)   # Dec 24: Whisper's "31st" = "thirty-first"
     s = re.sub(r'\b\d{1,2}\b', lambda m: _num_words(m.group()), s)
     return re.findall(r"[a-z0-9']+", s)
 

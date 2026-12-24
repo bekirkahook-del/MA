@@ -1,0 +1,44 @@
+{
+ "file": "vid/2026-12-26/ep8-the-staffer/out/ep8-the-staffer.mp4",
+ "measured": "2026-12-24 19:02",
+ "aes": 5.227,
+ "warp": 1.77,
+ "alive": 59.0,
+ "frozen": 1.1,
+ "first_move": 0.0,
+ "longest_still": 0.08,
+ "loud_err": 0.1,
+ "voice_match": 1.0,
+ "heard": "monday nine am one staffing email do you have capacity it is always a trap yeah totally he is on a live deal now chloe is not she does not care loudly two am the seamless died hours ago she shares her pizza two solitary creatures form a bond signing target december thirty first",
+ "review": {
+  "one_jake": true,
+  "framing": true,
+  "time_of_day": true,
+  "no_morph": true,
+  "story_clear": true,
+  "jokes_land": true,
+  "hook_1_5s": true,
+  "end_card": true,
+  "grammar_pronunciation": true,
+  "captions_clean": true,
+  "banking_first": true,
+  "characters_talk": true
+ },
+ "review_notes": "Bekir's Dec 23 brief carried into Ep 8: 5 new Jake stills (Nano Banana 2 from the jake-nyc refs, 50% MCP price), all rigged as Living Jake, 0 reused from Ep 5-7, 0 LTX takes (warp came only from Ep 7's 3 LTX clips). 5 distinct Jake angles: front close-up at the desk (face open 1.8x), high-angle look-up from the staffer's POV (talk: 'Yeah. Totally.'), side two-shot with Chloe, over-the-shoulder font critique, low-angle wide on the bullpen floor at 2 AM (bright fluorescents, night only through the window). Every still bright (fluorescent office). Banking A-plot: staffing email, 'Do you have capacity?', live deal, Seamless, signing target Dec 31; Chloe born on screen and kept on-model across 3 stills (her two-shot still was the reference for the other two). Joke beats: 'She does not care. Loudly.' with her 'Slide 47 doesn't match slide 3.' (2.54 s) and PIZZA COUNT: 1 on the whiteboard. No card over a face; CTA on screen 3.8 s. Weak spots, honest: Chloe is not rigged (only Jake acts), so the two-shots move less on her side; the far eye of Jake in the two profile stills is switched off in the rig; tiny sticky notes on Jake's desk carry blurred scribbles; the ending reuses the opening still (other zoom) instead of a new angle; QA OCR flags 2 card transitions (checked by eye: legible); hook card words are not said in the voice.",
+ "eye": 100.0,
+ "score": {
+  "total": 44.3,
+  "vs": "ep7-bathroom-turn",
+  "per_metric": {
+   "eye": 60.0,
+   "aes": 35.2,
+   "warp": 0.0,
+   "alive": 0.0,
+   "frozen": 44.0,
+   "first_move": 60.0,
+   "longest_still": 60.0,
+   "voice_match": 60.0,
+   "loud_err": 46.666666666666664
+  }
+ }
+}

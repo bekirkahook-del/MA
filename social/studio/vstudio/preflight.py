@@ -399,6 +399,49 @@ def _fresh(shots, path, F, Wn):
         lum = ImageStat.Stat(Image.open(f).convert('L').resize((270, 480))).mean[0] / 255
         if lum < BRIGHT_MIN:
             F('C3', f'shot {k} is underexposed (mean luma {lum:.2f} < {BRIGHT_MIN})', 'lift the exposure or pick a lit set (BRIGHT rule, kubrick.md)')
+    _warp_gate(shots, base, F, Wn)
+
+
+def _clip_warp(path, n=72):
+    """vjudge's warp_err (flicker / morph after flow-warping each frame onto the next) of one clip, first n frames"""
+    import sys
+    sys.path.insert(0, os.path.dirname(HERE))
+    import cv2
+    import vjudge
+    cap, fr = cv2.VideoCapture(path), []
+    fps = cap.get(cv2.CAP_PROP_FPS) or 24
+    while len(fr) < n:
+        ok, f = cap.read()
+        if not ok:
+            break
+        fr.append(f)
+    return vjudge.motion(fr, fps)['warp_err'] if len(fr) > 2 else 0.0
+
+
+RIG_WARP = 2.0   # worst per-shot warp of a rigged Living Jake still (Ep 7 + Ep 8 measured 1.1-2.4, median ~1.7)
+
+
+def _warp_gate(shots, base, F, Wn):
+    """WARP (KUBRICK Dec 24, Ep 7's lowest metric: warp 1.81 vs bar 0.91, score 0). Measured per shot: Ep 7's 3 LTX motion
+    takes warp 2.0-3.3, its rigged stills 1.3-1.7 (Ep 8, all rigs, no LTX: 1.1-2.4 per shot, 1.77 overall). A series clip
+    that warps worse than a rigged still (> RIG_WARP) FAILS before the build: swap it for a rigged still with a camera
+    move, or re-take it calmer. Over the ratchet bar but under RIG_WARP = a warning (rigs are there too)."""
+    try:
+        bar = json.load(open(os.path.join(os.path.dirname(HERE), 'ratchet', 'bar.json')))['metrics']['warp']
+    except (OSError, ValueError, KeyError):
+        return
+    for k, s in enumerate(shots):
+        if s.get('type') != 'clip' or not s.get('src'):
+            continue
+        f = s['src'] if os.path.isabs(s['src']) else os.path.join(base, s['src'])
+        if not os.path.exists(f):
+            continue
+        w = _clip_warp(f)
+        if w <= RIG_WARP and w > bar:
+            Wn('C3', f'shot {k} clip warps {w:.2f} (> bar {bar}, as a rigged still does)', 'fine; a rig is no better here')
+        elif w > max(bar, RIG_WARP):
+            F('C3', f'shot {k} clip warps {w:.2f} (> {max(bar, RIG_WARP)}): {"/".join(f.split(os.sep)[-3:-1])}',
+              'a rigged still + camera move, or a calmer take (WARP rule, Ep 7 lowest metric)')
 
 
 # ---------------------------------------------------------------- repairs

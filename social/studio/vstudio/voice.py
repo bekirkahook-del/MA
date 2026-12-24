@@ -127,8 +127,11 @@ def _tokens(words):
         t = SPOKEN_AS.get(w.lower().strip('.,!?:;'), w.lower()).replace('\u2019', "'").replace('.com', ' dot com').replace('/', ' slash ')
         t = re.sub(r'(\d),(\d)', r'\1\2', t).replace('%', ' percent').replace('$', '').replace('&', ' and ').replace("'", '')
         for x in re.sub(r'[^a-z0-9 ]', ' ', t).split():
-            x = _NUM.get(x, x)
+            x = re.sub(r'^(\d+)(st|nd|rd|th)$', r'\1', x)     # KUBRICK Dec 24: Whisper writes "31st" for "thirty-first"
             p = out[-1] if out else None
+            if x in _ORD and p and p[0].isdigit() and int(p[0]) in range(20, 100, 10):
+                x = str(_ORD[x])                                 # "thirty first" -> 30 + 1 -> "31"
+            x = _NUM.get(x, x)
             if x == 'hundred' and p and (p[0] == 'a' or p[0].isdigit()):
                 out[-1] = (str((1 if p[0] == 'a' else int(p[0])) * 100), p[1], b)
             elif x.isdigit() and p and p[0].isdigit() and ((int(p[0]) in range(20, 100, 10) and 0 < int(x) < 10) or
@@ -141,6 +144,7 @@ def _tokens(words):
     return out
 
 
+_ORD = {'first': 1, 'second': 2, 'third': 3, 'fourth': 4, 'fifth': 5, 'sixth': 6, 'seventh': 7, 'eighth': 8, 'ninth': 9}
 SYMBOL_WORDS = {'dollar', 'dollars', 'percent', 'slash', 'dot'}
 
 

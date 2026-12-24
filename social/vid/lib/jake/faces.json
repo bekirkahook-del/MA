@@ -655,6 +655,90 @@
    "outfit": "navy suit, loose tie, phone in hand",
    "look": "camera",
    "mood": "awkward apologetic smile"
+  },
+  "office-staffing-email-hopeful.jpg": {
+   "box": [
+    0.38,
+    0.25,
+    0.76,
+    0.51
+   ],
+   "set": "office-bright",
+   "outfit": "white shirt, loose navy tie",
+   "look": "off-left",
+   "mood": "hopeful proud surprise"
+  },
+  "office-capacity-look-up.jpg": {
+   "box": [
+    0.32,
+    0.32,
+    0.7,
+    0.55
+   ],
+   "set": "office-bright",
+   "outfit": "white shirt, loose navy tie",
+   "look": "camera",
+   "mood": "over-eager nervous smile"
+  },
+  "office-chloe-loud-typing.jpg": {
+   "box": [
+    0.1,
+    0.33,
+    0.48,
+    0.5
+   ],
+   "set": "office-bright",
+   "outfit": "white shirt, loose navy tie",
+   "look": "off-right",
+   "mood": "guilty awkward half-smile",
+   "others": [
+    [
+     0.58,
+     0.3,
+     0.9,
+     0.5
+    ]
+   ]
+  },
+  "office-chloe-font-critique.jpg": {
+   "box": [
+    0.03,
+    0.34,
+    0.45,
+    0.55
+   ],
+   "set": "office-bright",
+   "outfit": "white shirt, loose navy tie",
+   "look": "off-right",
+   "mood": "wincing",
+   "others": [
+    [
+     0.48,
+     0.3,
+     0.8,
+     0.53
+    ]
+   ]
+  },
+  "office-2am-pizza-share.jpg": {
+   "box": [
+    0.63,
+    0.44,
+    0.82,
+    0.57
+   ],
+   "set": "office-bright-night",
+   "outfit": "white shirt sleeves rolled, loose navy tie",
+   "look": "off-left",
+   "mood": "tired happy",
+   "others": [
+    [
+     0.19,
+     0.45,
+     0.4,
+     0.58
+    ]
+   ]
   }
  },
  "office-night-skyline-desk.png": 0.58,

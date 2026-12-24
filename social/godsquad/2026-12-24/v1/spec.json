@@ -1,0 +1,262 @@
+{
+ "title": "$660K vs $580K: guess which bank pays more?",
+ "out": "out/v1-bank-pay-rank.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.3,
+   "keep": 0.18
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24,
+  "skip": 2.5,
+  "floor": 0.3
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "script": "Jake says the biggest banks pay the most. Always. Let's rank vice president pay, year two. Third: middle market. Five hundred K. Second: bulge bracket. Five eighty. First: the ee-leet boutique. Six sixty. Jake wants a bulge bracket. He's reconsidering. First-year associates too: four hundred versus two eighty. The M and A Prep pay page ranks every level. Level one, five minutes, free to start: mnaprep dot com slash play.",
+ "credits": {
+  "voice_est": 190,
+  "new_stills_est": 0
+ },
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/professor-bold-dorm.jpg",
+   "at": 0,
+   "move": "push",
+   "zoom": [
+    1.8,
+    1.0,
+    0.35,
+    1.3
+   ],
+   "act": "proud"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
+   "at": "w:Always.-0.05",
+   "move": "punch",
+   "punch": "w:Always."
+  },
+  {
+   "type": "color",
+   "at": "w:Let's-0.05",
+   "todo": "podium board: 'VP PAY \u00b7 YEAR 2' title"
+  },
+  {
+   "type": "color",
+   "at": "w:Third:-0.05",
+   "todo": "#3 middle market $500K (bronze step)"
+  },
+  {
+   "type": "color",
+   "at": "w:Second:-0.05",
+   "todo": "#2 bulge bracket $580K (silver step)"
+  },
+  {
+   "type": "color",
+   "at": "w:First:-0.05",
+   "todo": "#1 elite boutique $660K (gold step, confetti)"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "at": "w:Jake#2-0.05",
+   "move": "punch",
+   "punch": "w:reconsidering.",
+   "zoom": [
+    1.2,
+    1.2,
+    1.0,
+    0.1
+   ]
+  },
+  {
+   "type": "color",
+   "at": "w:First-year-0.05",
+   "todo": "Associate 1: EB $400K vs BB $280K bars"
+  },
+  {
+   "type": "clip",
+   "src": "cap/pay-table.mp4",
+   "at": "w:The#4-0.05",
+   "todo": "mnaprep.com/tools/investment-banking-pay/: tap Bank type, table scrolls analyst -> MD; <= 3 s"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
+   "at": "w:Level-0.05",
+   "move": "push",
+   "act": "proud"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
+   "at": "w:free-0.05",
+   "move": "punch",
+   "punch": "w:start:"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:Let's-0.05",
+   "lines": [
+    "$660K vs $580K.",
+    "Guess which bank pays more?"
+   ],
+   "y": 1300,
+   "lint_ok": true,
+   "hide_captions": true
+  },
+  {
+   "kind": "text",
+   "from": "w:Third:-0.05",
+   "to": "w:Jake#2-0.05",
+   "lines": [
+    [
+     "#1 BOUTIQUE $660K",
+     70,
+     "yel"
+    ],
+    [
+     "#2 BULGE $580K",
+     56,
+     "white"
+    ],
+    [
+     "#3 MIDDLE MKT $500K",
+     56,
+     "white"
+    ]
+   ],
+   "zone": "lower",
+   "opaque": true,
+   "source": "Prospect Rock 2025 IB pay survey"
+  },
+  {
+   "kind": "text",
+   "from": "w:First-year-0.05",
+   "to": "w:The#4-0.05",
+   "lines": [
+    [
+     "$400K vs $280K",
+     100,
+     "yel"
+    ],
+    [
+     "ASSOCIATE 1",
+     48,
+     "white"
+    ],
+    [
+     "BOUTIQUE vs BULGE",
+     48,
+     "white"
+    ]
+   ],
+   "zone": "lower",
+   "opaque": true,
+   "source": "Prospect Rock 2025 IB pay survey"
+  },
+  {
+   "kind": "text",
+   "from": "w:The#4-0.05",
+   "to": "w:Level-0.05",
+   "lines": [
+    [
+     "Survey medians \u00b7 real offers vary",
+     40,
+     "white"
+    ]
+   ],
+   "zone": "low",
+   "opaque": true
+  },
+  {
+   "kind": "text",
+   "from": "w:Always.-0.05",
+   "to": "end",
+   "lines": [
+    [
+     "Jake is fictional \u00b7 AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  },
+  {
+   "kind": "cta",
+   "from": "w:Level-0.05",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com/play",
+    "Level 1 \u00b7 5 min \u00b7 free to start"
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:Always..end+0.05",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:sixty..end+0.05",
+   "gain": 0.7
+  },
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:reconsidering..end+0.05",
+   "gain": 0.8
+  }
+ ],
+ "captions": {
+  "phrases": [
+   [
+    "ee-leet boutique",
+    "elite boutique"
+   ],
+   [
+    "M and A Prep",
+    "M&A Prep"
+   ],
+   [
+    "mnaprep dot com slash play",
+    "mnaprep.com/play"
+   ],
+   [
+    "Five hundred K.",
+    "$500K."
+   ],
+   [
+    "Five eighty.",
+    "$580K."
+   ],
+   [
+    "Six sixty.",
+    "$660K."
+   ],
+   [
+    "four hundred versus two eighty",
+    "$400K vs $280K"
+   ]
+  ],
+  "highlight": [
+   "$660K.",
+   "Always.",
+   "reconsidering."
+  ]
+ }
+}

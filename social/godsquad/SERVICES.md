@@ -27,3 +27,4 @@ Rotation log (never the same service 2 days running):
 - 2026-12-21: IB pay by level
 - 2026-12-22: Interview guides (accounting interview questions)
 - 2026-12-23: Internship alerts
+- 2026-12-24: IB pay by level (ranked-list angle; Dec 21 version never posted)

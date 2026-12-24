@@ -1,0 +1,157 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-24/v2/out/v2-six-way-tie.mp4",
+ "duration": 29.11,
+ "shots": 14,
+ "rendered": 14,
+ "cached": 0,
+ "segments_drawn": 14,
+ "timings_s": {
+  "voice": 0.3,
+  "shots": 60.0,
+  "composite": 40.2,
+  "audio+mux": 1.5,
+  "total": 112.3
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 29.1
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "29.10 vs 29.11"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.1
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.3
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "16.1 MB"
+  },
+  "_all_pass": false,
+  "every word is heard right": {
+   "pass": false,
+   "value": [
+    "eleventh -> 11th @17.88s",
+    "fifteenth -> 15th @21.64s"
+   ]
+  },
+  "right text on screen": {
+   "pass": true,
+   "value": []
+  }
+ },
+ "hearing": {
+  "lufs": -14.1,
+  "checked": true,
+  "voice_misses": [
+   [
+    "eleventh",
+    "11th",
+    17.88,
+    18.47
+   ],
+   [
+    "fifteenth",
+    "15th",
+    21.64,
+    22.31
+   ]
+  ],
+  "mix_misses_first": [
+   [
+    "fifteenth merry christmas",
+    "15th barry pezmus",
+    21.64,
+    23.25
+   ],
+   [
+    "slash play",
+    "",
+    27.39,
+    28.51
+   ]
+  ],
+  "mix_misses_left": [],
+  "dips": [
+   [
+    21.29,
+    23.37,
+    0.3
+   ],
+   [
+    27.04,
+    28.63,
+    0.3
+   ]
+  ]
+ },
+ "credits": {
+  "voice_est": 170,
+  "new_stills_est": 0
+ },
+ "captions": [
+  "5 business schools.",
+  "One rank.",
+  "Guess which.",
+  "U.S. News 2027,",
+  "undergrad business.",
+  "Tied at number",
+  "six:",
+  "Carnegie Mellon.",
+  "Cornell.",
+  "Indiana.",
+  "North Carolina.",
+  "Texas.",
+  "Five schools,",
+  "one spot.",
+  "Ties share a rank,",
+  "so the next school",
+  "is eleventh:",
+  "USC.",
+  "Jake guessed his",
+  "own school.",
+  "It's fifteenth.",
+  "Merry Christmas,",
+  "Jake.",
+  "Is yours in",
+  "the tie?",
+  "Practice the interview",
+  "at mnaprep.com/play"
+ ],
+ "sheet": "/home/user/MA/social/godsquad/2026-12-24/v2/out/v2-six-way-tie.sheet.jpg",
+ "build": "03081fb0"
+}

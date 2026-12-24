@@ -1,0 +1,55 @@
+{
+ "draft": false,
+ "score_max": 92,
+ "fails": [
+  {
+   "item": "C2",
+   "msg": "doc card reaches x=1080, under the like/share buttons",
+   "fix": "zone \"lower\""
+  },
+  {
+   "item": "F2",
+   "msg": "the voice never says the site",
+   "fix": "last line: \"Try Level 1 free, five minutes: mnaprep dot com slash play.\" (docked in all 3 rounds Dec 21)"
+  }
+ ],
+ "warns": [
+  {
+   "item": "A1",
+   "msg": "5 number card(s) and no source on screen",
+   "fix": "add \"source\": \"...\" to the first number card (Dec 21)"
+  },
+  {
+   "item": "C3",
+   "msg": "07-asleep.png has no face box, so cards cannot avoid his face",
+   "fix": "vstudio faces <still>, then add it to faces.json"
+  },
+  {
+   "item": "C3",
+   "msg": "office-night-skyline-close.png is used twice",
+   "fix": ""
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 1.6s to 4.9s (3.3s, \"Version twenty-four: final final.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 6.7s to 11.3s (4.6s, \"At two forty-seven a.m., waiting on comments\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "F1",
+   "msg": "hook card \"christmas 6 am why is he still at work\" is not what the voice says",
+   "fix": "same words on screen and in the voice (Dec 14)"
+  }
+ ],
+ "auto": [
+  "text card at 23.12s moved to y=951-1430, scaled 0.76 (ended at y=1535)"
+ ],
+ "length": 27.4,
+ "words": 49,
+ "voice_credits_est": null,
+ "secs": 0.3
+}

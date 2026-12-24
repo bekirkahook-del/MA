@@ -1,0 +1,83 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 0.93,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image is a digital illustration of a young woman standing in a large building with a high ceiling and columns. She is wearing a blue coat and a stethoscope ",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 0.97,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image is a digital illustration of a young girl with long dark hair and a big smile on her face. She is standing in a large room with a high ceiling and lar",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c0.png",
+   "aes": 6.455,
+   "clip": 0.331,
+   "text": 0.0,
+   "jake": 0.609,
+   "dupes": 0,
+   "score": 9.281
+  },
+  {
+   "file": "c1.png",
+   "aes": 6.295,
+   "clip": 0.373,
+   "text": 0.0,
+   "jake": 0.629,
+   "dupes": 0,
+   "score": 9.745
+  }
+ ],
+ "still_pick": {
+  "file": "c1.png",
+  "aes": 6.295,
+  "clip": 0.373,
+  "text": 0.0,
+  "jake": 0.629,
+  "dupes": 0,
+  "score": 9.745
+ },
+ "takes": [
+  {
+   "file": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep6/social/vid/2026-12-24/ep6-quick-question/shots/s05/take-7.raw.mp4",
+   "aes": 5.679,
+   "clip": 0.34,
+   "text": 0.06,
+   "jake": 0.552,
+   "dupes": 0,
+   "warp": 1.27,
+   "drift": 24.0,
+   "blob": 0.016,
+   "eyes": 0.021,
+   "score": 5.01,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep6/social/vid/2026-12-24/ep6-quick-question/shots/s05/take-7.raw.mp4",
+  "aes": 5.679,
+  "clip": 0.34,
+  "text": 0.06,
+  "jake": 0.552,
+  "dupes": 0,
+  "warp": 1.27,
+  "drift": 24.0,
+  "blob": 0.016,
+  "eyes": 0.021,
+  "score": 5.01,
+  "pass": true
+ }
+}

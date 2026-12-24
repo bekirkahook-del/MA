@@ -1,0 +1,331 @@
+{
+ "title": "Ep 6: Quick question (nature doc)",
+ "out": "out/ep6-quick-question.mp4",
+ "fps": 24,
+ "grade": "film",
+ "voice": {
+  "file": "vo/vo.mp3",
+  "words": "vo/words.json",
+  "tighten": {
+   "max_gap": 0.45,
+   "keep": 0.3
+  }
+ },
+ "tail": 1.5,
+ "music": {
+  "file": "../../2026-12-08/nyc/music.mp3",
+  "gain": 0.22
+ },
+ "whoosh": "../../lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.12,
+ "cut_punch": 0,
+ "credits": {
+  "voice": 147,
+  "stills_reused": 0,
+  "talk_shots": 1
+ },
+ "sfx": [
+  {
+   "file": "../../lib/sfx/buzz.mp3",
+   "at": "w:Merry-0.2",
+   "gain": 0.4
+  },
+  {
+   "file": "../../lib/sfx/enter.mp3",
+   "at": "w:Version-0.05",
+   "gain": 0.35
+  },
+  {
+   "file": "../../lib/sfx/scratch.mp3",
+   "at": "w:card.+0.05",
+   "gain": 0.25
+  },
+  {
+   "file": "../../lib/sfx/ooh.mp3",
+   "at": "w:worse.",
+   "gain": 0.2
+  }
+ ],
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../lib/jake/office-night-skyline-close.png",
+   "at": 0,
+   "zoom": [
+    1.8,
+    1.0,
+    0.33,
+    1.3
+   ],
+   "act": {
+    "mood": "tired"
+   }
+  },
+  {
+   "type": "still",
+   "img": "../../lib/jake-nyc/07-asleep.png",
+   "at": "w:He",
+   "act": false
+  },
+  {
+   "type": "clip",
+   "src": "../../lib/shots/jake-office-night-turns-to-screen/final.mp4",
+   "at": "w:two-0.25",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s03/final.mp4",
+   "at": "w:the-0.05",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s05/final.mp4",
+   "at": "w:Maya-0.05",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "shots/s06/final.mp4",
+   "at": "w:Be-0.05",
+   "enter": "cut"
+  },
+  {
+   "type": "talk",
+   "img": "../../lib/jake/office-night-skyline-desk.png",
+   "at": "w:I-0.1",
+   "zoom": [
+    1.9,
+    1.9,
+    0.51,
+    1.0
+   ],
+   "latentsync": 0,
+   "body": 0
+  },
+  {
+   "type": "clip",
+   "src": "shots/s05/final.mp4",
+   "start": 1.8,
+   "at": "w:She-0.05",
+   "enter": "cut"
+  },
+  {
+   "type": "clip",
+   "src": "../../lib/shots/md-shadow-falls/final.mp4",
+   "at": "w:Merry-0.2",
+   "enter": "cut"
+  },
+  {
+   "type": "still",
+   "img": "../../lib/jake/office-night-skyline-close.png",
+   "at": "w:Quick-0.05",
+   "zoom": [
+    1.15,
+    1.15,
+    0.3,
+    1.0
+   ],
+   "act": {
+    "mood": "shock"
+   }
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:Version-0.05",
+   "lines": [
+    "Christmas, 6 AM.",
+    "Why is he still at work?"
+   ],
+   "zone": "lower",
+   "note": "Jake is fictional \u00b7 AI-generated",
+   "lint_ok": true
+  },
+  {
+   "kind": "text",
+   "from": "w:Version-0.05",
+   "to": "w:He",
+   "lines": [
+    [
+     "v24 FINAL FINAL",
+     80,
+     "yel"
+    ],
+    [
+     "sent 6:00 AM",
+     48,
+     "white"
+    ]
+   ],
+   "zone": "lower",
+   "hide_captions": true
+  },
+  {
+   "kind": "doc",
+   "from": "w:He",
+   "to": "w:two-0.25",
+   "name": "EP. 6: QUICK QUESTION",
+   "latin": "Analysta insomnis",
+   "place": "Native habitat: his desk, December 25",
+   "zone": "lower",
+   "hide_captions": false
+  },
+  {
+   "kind": "text",
+   "from": "w:two-0.25",
+   "to": "w:the-0.05",
+   "lines": [
+    [
+     "2:47 AM",
+     88,
+     "yel"
+    ],
+    [
+     "waiting on comments",
+     44,
+     "white"
+    ]
+   ],
+   "zone": "top"
+  },
+  {
+   "kind": "text",
+   "from": "w:the-0.05",
+   "to": "w:Maya-0.05",
+   "lines": [
+    [
+     "24-hour pharmacy",
+     60,
+     "white"
+    ],
+    [
+     "2:51 AM",
+     44,
+     "grey"
+    ]
+   ],
+   "zone": "top"
+  },
+  {
+   "kind": "text",
+   "from": "w:Be-0.05",
+   "to": "w:I-0.1",
+   "lines": [
+    [
+     "Engraved:",
+     44,
+     "grey"
+    ],
+    [
+     "\"Be home by 9\"",
+     80,
+     "yel"
+    ]
+   ],
+   "zone": "top"
+  },
+  {
+   "kind": "notif",
+   "from": "w:Merry-0.2",
+   "to": "w:Quick-0.05",
+   "app": "Mail",
+   "who": "Managing Director",
+   "msg": "Merry Christmas. Quick question.",
+   "zone": "top"
+  },
+  {
+   "kind": "text",
+   "from": "w:Quick-0.05",
+   "to": "w:sub-bullets.-0.1",
+   "lines": [
+    [
+     "9:02 AM \u00b7 Quick question:",
+     48,
+     "yel"
+    ],
+    [
+     "1. Re-pull comps",
+     34,
+     "white"
+    ],
+    [
+     "2. Add two precedents",
+     34,
+     "white"
+    ],
+    [
+     "3. Football field: add LBO range",
+     34,
+     "white"
+    ],
+    [
+     "4. Re-check the share count",
+     34,
+     "white"
+    ],
+    [
+     "5. Logos a bit bigger",
+     34,
+     "white"
+    ],
+    [
+     "6. Swap pages 12 and 14",
+     34,
+     "white"
+    ],
+    [
+     "7. Synergies sensitivity",
+     34,
+     "white"
+    ],
+    [
+     "8. Can we have it by noon?",
+     34,
+     "white"
+    ]
+   ],
+   "zone": "lower",
+   "hide_captions": true
+  },
+  {
+   "kind": "cta",
+   "from": "w:sub-bullets.-0.1",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com",
+    "Next episode: The bathroom turn \u00b7 AI-animated"
+   ]
+  }
+ ],
+ "captions": {
+  "replace": {},
+  "highlight": [
+   "final.",
+   "gift.",
+   "nine.",
+   "card.",
+   "worse.",
+   "question."
+  ],
+  "phrases": [
+   [
+    "Version twenty-four: final final.",
+    "v24: FINAL FINAL."
+   ],
+   [
+    "two forty-seven a.m.,",
+    "2:47 AM,"
+   ],
+   [
+    "Be home by nine.",
+    "Be home by 9."
+   ]
+  ]
+ },
+ "clip_push": 0.025
+}

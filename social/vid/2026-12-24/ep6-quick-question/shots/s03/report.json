@@ -1,0 +1,83 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 1.0,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a white paper bag sitting on a countertop in front of a store window. The bag appears to be made of crumpled paper and has a handle on top. The ",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 1.0,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a white paper bag on a table in a library. The bag appears to be made of crumpled paper and has a blank white card inside. The table is in front",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c0.png",
+   "aes": 5.195,
+   "clip": 0.304,
+   "text": 0.01,
+   "jake": 0.0,
+   "dupes": 0,
+   "score": 4.013
+  },
+  {
+   "file": "c1.png",
+   "aes": 5.332,
+   "clip": 0.285,
+   "text": 0.03,
+   "jake": 0.0,
+   "dupes": 0,
+   "score": 3.862
+  }
+ ],
+ "still_pick": {
+  "file": "c0.png",
+  "aes": 5.195,
+  "clip": 0.304,
+  "text": 0.01,
+  "jake": 0.0,
+  "dupes": 0,
+  "score": 4.013
+ },
+ "takes": [
+  {
+   "file": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep6/social/vid/2026-12-24/ep6-quick-question/shots/s03/take-7.raw.mp4",
+   "aes": 4.937,
+   "clip": 0.28,
+   "text": 0.04,
+   "jake": 0.0,
+   "dupes": 0,
+   "warp": 1.17,
+   "drift": 0.0,
+   "blob": 0.029,
+   "eyes": 0.0,
+   "score": 3.026,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep6/social/vid/2026-12-24/ep6-quick-question/shots/s03/take-7.raw.mp4",
+  "aes": 4.937,
+  "clip": 0.28,
+  "text": 0.04,
+  "jake": 0.0,
+  "dupes": 0,
+  "warp": 1.17,
+  "drift": 0.0,
+  "blob": 0.029,
+  "eyes": 0.0,
+  "score": 3.026,
+  "pass": true
+ }
+}

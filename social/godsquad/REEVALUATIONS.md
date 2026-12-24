@@ -240,3 +240,9 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - One change: posted.json is now written per network as each call returns (vstudio posted is run after each id from now on). A restarted run's `next` then shows which network is missing and schedules it first. If a later restart drops a call again, a `vstudio schedule` helper that loops over the missing networks is next.
 - 7-day test: through Dec 30, every passed V2 has all 3 ids within 15 min of the verdict.
 - Second failure in 2 days on the same root cause = rethink. ATHENA now schedules all 3 networks back to back, before any other work, with no tool calls in between.
+
+## 2026-12-24 CASE DECK: 0 real builds in first ~36h live
+- Facts: Netlify logs (last 24h) show 4 casedeck requests, all probes (405/400/401), 0 signed-in builds, 0 "ai ok casedeck" lines. Whole site had 0 AI calls in 24h. Real AI timing still unmeasured.
+- Root cause: nobody is sent to it. Only entry points are the in-app Toolkit card and /tools/case-competition-deck-builder/ (new, not indexed yet). Holiday week.
+- Change: growth/LAW.md now tells the OUTREACH run to pitch the deck builder to consulting/case-comp creators and business-school case clubs; it is the lead hook there.
+- 7-day test (Dec 31): >=3 signed-in storyline builds, timing logged. If still 0, put it in one Jake video and the sign-up wall's tool list.

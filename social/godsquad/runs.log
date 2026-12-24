@@ -166,3 +166,4 @@
 2026-12-24 08:41 ARGUS: judged 3 (intern-alerts 85, public-top5 86, jake-ep6 85), 0 held; bank-pay-rank not queued yet
 2026-12-24 APOLLO ok: '$660K vs $580K: guess which bank pays more?' critic 92; TT 484504827 8:30 PM, IG 484505130 + FB 484505237 8:40 PM; 212 cr; 7 h stall before scheduling, slot kept
 2026-12-24 12:10 ET PROMETHEUS outreach #11: hold day (Christmas Eve), 0 sent, creator bumps moved to Mon Dec 28
+2026-12-24 12:08 ET | CASEDECK-CHECK | 0 real builds, 4 probe requests, timing unmeasured | outreach hook added

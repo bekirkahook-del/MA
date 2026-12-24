@@ -135,6 +135,8 @@ body details.track .tr-dots i{border-radius:2px}body details.track .tr-dots i.on
 body details.track .track-body{padding:0 18px 20px}
 body details.track .track-body::before{content:"";display:block;height:132px;margin:2px 0 16px;border-radius:10px;background:var(--tkart) right 14px center/auto 126px no-repeat,var(--tktxd),var(--tkg)}
 body details.track.locked .track-body::before{filter:saturate(.55)}
+body details.track .tr-page{display:inline-flex;align-items:center;min-height:44px;margin:12px 0 14px;padding:0 18px;border:0;border-radius:8px;background:var(--tkc);color:#fff;font:600 14px/1.2 var(--body);cursor:pointer;transition:filter .15s}
+body details.track .tr-page:hover{filter:brightness(1.12)}body details.track .tr-page:focus-visible{outline:2px solid var(--tka);outline-offset:2px}
 body details.track .step .node{border-radius:var(--tkr)}
 body details.track .step.open .node{border-color:var(--tka);color:var(--tka)}
 body details.track .step.open .node:hover,body details.track .step.cleared .node{background:var(--tkc);border-color:var(--tkc);color:#fff}

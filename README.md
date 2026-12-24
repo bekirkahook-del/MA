@@ -20,7 +20,8 @@ Built by Bekir Kahook, finance student at Ohio State.
 | Tiers + AI limits | `netlify/functions/_lib/common.mjs` (`tierOf()`, `AI_LIMITS`, `rebuildProList()`, `isOwner()`) | `ai.mjs`, `trial.mjs`, `grant.mjs`, `reward.mjs` |
 | Sign-up wall + nudges | `js/gate.js`, `js/grow.js`, `js/firstrun.js` | `netlify/functions/welcome.mjs`, `nurture-mail.mjs`, `hit.mjs` |
 | Questions + lessons | `js/easyq*.js`, `js/hardq*.js`, `js/lessons*.js`, `js/lv-*.js`, `js/reps*.js` | `js/app.js` level engine |
-| Lesson videos | `video/`, `data/lesson-videos.json` (Restructuring and Consulting are made by `tools/lesson-video/`) | `js/vlesson.js` |
+| How Learn teaches (warm-ups, first guess, sure or guessing, fix misses, say it out loud) + the research behind it | `js/teach.js` | hooks in `quiz` (`js/app.js`) and `flow` (`js/lessons.js`) |
+| Lesson videos | `video/`, `data/lesson-videos.json` (all but Investment Banking, Private Equity and Public Markets are made by `tools/lesson-video/`) | `js/vlesson.js` |
 | Look of each track (colors, art, node shapes) | `js/trackstyle.js` | `showTrack` / `lvChrome` in `js/app.js` |
 | Market + deals | `js/companies.js`, `js/marketplus.js`, `js/montecarlo.js`, `js/dealsdb.js`, `js/wire.js` | `netlify/functions/ticker.mjs`, `history.mjs`, `logo.mjs`, `data/wire.json` |
 | Clubs + invites | `js/clubinv.js`, `js/clubmod.js`, `js/clubreward.js`, `js/invite.js`, `js/sharecard.js` | `netlify/functions/club.mjs`, `club-admin.mjs`, `club-reward.mjs`, `refer.mjs` |

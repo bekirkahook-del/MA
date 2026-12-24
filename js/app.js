@@ -1113,6 +1113,7 @@ $(".tabs").addEventListener("keydown",e=>{if(!["ArrowRight","ArrowLeft"].include
 
 /* ---------- render: train ---------- */
 const OPEN=new Set(),YOPEN=new Set();
+let openSet=false; /* the first unfinished track opens once per visit; after that every row stays how the student left it, even all closed */
 function render(){
   const x=totalXP(),r=rankOf(x),nxt=RANKS[r+1];
   $("#rankName").textContent=rankName(r);$("#rankName").title="See the full ladder";fxNum($("#xpText"),x," XP");fxRankCheck(r);$("#xpChip").textContent=x+" XP · "+rankName(r);
@@ -1124,7 +1125,7 @@ function render(){
   /* Foundations first (required), then specialized tracks, then optional bonus tracks (Behavioral, Excel) at the bottom. */
   const relT=["f"],bonusT=BONUS_TRACKS;const pathT=((typeof prof==="function"&&prof().learnTracks)||[]).filter(t=>!relT.includes(t)&&!bonusT.includes(t));const ordered=relT.concat(pathT,ORDER.filter(t=>!relT.includes(t)&&!pathT.includes(t)&&!bonusT.includes(t)),bonusT).map(T);
   $("#mini").innerHTML=ordered.map(tr=>{const c=clearedCount(tr.id),p=Math.round(c/tr.levels.length*100);return `<div class="mini-row"><span>${tr.name}</span><div class="t"><i style="width:${p}%"></i></div><b>${c}/${tr.levels.length}</b></div>`}).join("");
-  if(!OPEN.size){const first=ordered.find(t=>trackUnlocked(t)&&clearedCount(t.id)<t.levels.length);if(first)OPEN.add(first.id)}
+  if(!OPEN.size&&!openSet){const first=ordered.find(t=>trackUnlocked(t)&&clearedCount(t.id)<t.levels.length);if(first)OPEN.add(first.id)}openSet=true;
   $("#tracks").innerHTML=ordered.map((tr,ti)=>{const divider=ti===relT.length?`<div class="tr-divider">Specialized tracks</div>`:ti===ordered.length-bonusT.length?`<div class="tr-divider">Bonus tracks · optional</div>`:"";return divider+(()=>{
     const un=trackUnlocked(tr),c=clearedCount(tr.id),done=c===tr.levels.length;
     const pill=!un?'<span class="pill">Locked</span>':done?'<span class="pill win">Complete</span>':c?`<span class="pill">${c}/${tr.levels.length}</span>`:'<span class="pill go">Start</span>';
@@ -1132,11 +1133,10 @@ function render(){
       return `<div class="step ${cls}"><button class="node" data-t="${tr.id}" data-l="${i}" ${cls==="locked"?'aria-disabled="true"':''} aria-label="Level ${i+1}: ${esc(lvl.n)}, ${cls}">${cl?"✓":i+1}</button><div class="nm">${lvl.n}</div><div class="stars">${cl?starStr(b):""}</div></div>`}).join("");
     const dots=tr.levels.map((_,i)=>`<i class="${cleared(tr.id,i)?'on':''}"></i>`).join("");
     return `<details class="track ${un?'':'locked'}" data-tr="${tr.id}" ${OPEN.has(tr.id)?"open":""}><summary><span class="tr-name">${tr.name}<small>${un?tr.tag:tr.req.why}</small></span><span style="display:flex;gap:14px;align-items:center">${pill}<span class="tr-dots" aria-hidden="true">${dots}</span></span><span class="chev" aria-hidden="true"></span></summary>
-      <div class="track-body"><p>${tr.desc}</p><div class="path-scroll"><div class="path">${steps}</div></div></div></details>`})()}).join("");
+      <div class="track-body"><p>${tr.desc}</p>${un&&SPEC_TRACKS.includes(tr.id)?`<button class="tr-page" data-page="${tr.id}" type="button">Open track page</button>`:""}<div class="path-scroll"><div class="path">${steps}</div></div></div></details>`})()}).join("");
   $("#tracks").querySelectorAll("details.track").forEach(d=>d.addEventListener("toggle",()=>{d.open?OPEN.add(d.dataset.tr):OPEN.delete(d.dataset.tr)}));
-  /* clicking an unlocked specialized track opens that track's own page (Learn list stays the same) */
-  $("#tracks").querySelectorAll("details.track > summary").forEach(sm=>sm.addEventListener("click",e=>{const tr=T(sm.parentElement.dataset.tr);
-    if(!tr||!SPEC_TRACKS.includes(tr.id)||!trackUnlocked(tr))return;e.preventDefault();showTrack(tr.id)}));
+  /* clicking a row only opens or folds it; the button inside goes to a specialized track's own page */
+  $("#tracks").querySelectorAll(".tr-page").forEach(b=>b.onclick=()=>showTrack(b.dataset.page));
   if(curTrack&&!document.querySelector('.view[data-view="track"]').hidden)renderTrackPage();const pool=rapidPool().length;$("#rfBtn").disabled=pool<4;
   $("#rfText").textContent=lv<2?`Starter round: ${pool} questions from the first levels of your ${profKey()==="all"?"":PROFS.find(x=>x[0]===profKey())[1]+" "}tracks. Clear levels to add more. +1 per right answer.`:`${pool} questions in your pool from ${lv} cleared levels. +1 per right answer. Your best: ${S.rapid||0}.`;
   S.xpLog=S.xpLog||{};if(S.xpLog[today()]===undefined){S.xpLog={[today()]:x};save()}
@@ -1190,12 +1190,13 @@ function quiz(opts){const {title,qs,finish}=opts;panel.classList.remove("wide","
       panel.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.k===q.a)x.classList.add("right")});if(!ok)b.classList.add("wrong");
       panel.querySelectorAll(".dots i")[n].className=ok?"ok":"no";
       $("#fb").innerHTML=`<div class="why"><b>${ok?"Correct.":"Not quite."}</b> ${q.w}</div><div class="actions"><button class="btn" id="nx">${n<Q.length-1?"Next question":"See results"}</button></div>`;
+      if(first&&opts.teach)opts.teach.after($("#fb"),qs[n],ok); /* js/teach.js */
       $("#nx").focus();$("#nx").onclick=()=>{n++;if(n<Q.length)draw();else{const c=res.filter(Boolean).length;
         panel.innerHTML=`<button class="close" aria-label="Close">×</button><div class="result">${finish(c)}</div>`;bindClose();if(opts.tr)lvChrome(opts.tr);
         const extra=panel.querySelector(".result .actions");if(!extra){panel.querySelector(".result").insertAdjacentHTML("beforeend",`<div class="actions"><button class="btn" id="okb">Done</button></div>`);$("#okb").onclick=closePanel}
         (panel.querySelector(".result .btn")||panel.querySelector(".close")).focus()}}};
     const was=picked[n]==null?null:panel.querySelector(`.opt[data-k="${picked[n]}"]`);
-    if(was)mark(was);else panel.querySelectorAll(".opt").forEach(b=>b.onclick=()=>mark(b,true))};
+    if(was)mark(was);else panel.querySelectorAll(".opt").forEach(b=>b.onclick=()=>opts.teach?opts.teach.sure(b,()=>mark(b,true)):mark(b,true))};
   draw()}
 
 /* ---------- levels ---------- */
@@ -2376,7 +2377,9 @@ function renderSettings(keep){const st=S.settings;const el=$("#settings");const 
     ${row("Daily XP goal","Shows a progress bar on your rank card.",seg("goal",[["0","Off"],["20","20"],["50","50"],["100","100"]],String(st.goal??"50")))}
     ${row("Rapid Fire length","How long each round lasts.",seg("rf",[["30","30s"],["60","60s"],["90","90s"]],String(st.rf||60)))}
     ${tog("noexp","Hide explanations","Skip the explanation after each answer for faster drills.")}
-    ${tog("retest","Retry misses","At the end of a drill, offer to retry the questions you got wrong.",st.retest!==false)}`],
+    ${tog("retest","Retry misses","At the end of a drill, offer to retry the questions you got wrong.",st.retest!==false)}
+    ${tog("warm","Warm-ups","Before a new level: a few questions from levels you cleared, then one guess about what's next.",st.warm!==false)}
+    ${tog("sure","Sure or guessing","Pick an answer, then say if you're sure. Lucky guesses come back later.",st.sure!==false)}`],
    ["interview","Interview",`
     ${row("Grading style","How tough Claude is when grading.",seg("strict",[["gentle","Encouraging"],["standard","Standard"],["tough","Superday tough"]],st.strict||"standard"))}
     ${row("Answer timer","The clock turns orange after this long.",seg("tgt",[["90","1:30"],["120","2:00"],["150","2:30"],["180","3:00"]],String(st.tgt||150)))}
@@ -2527,8 +2530,8 @@ function renderPlan(){const el=$("#planCard");if(!el)return;if(!S.plan){el.inner
     <div class="pc-tracks">${S.plan.order.map(t=>{const tr=T(t),c=clearedCount(t);return `<button class="pc-t ${c===tr.levels.length?'done':''}" data-act="track|${t}">${tr.name}<small>${c}/${tr.levels.length}</small></button>`}).join("")}</div></div>`;
   $("#planEdit").onclick=()=>onboarding(true);bindRel(el)}
 
-/* ---------- 3. missed questions (S.review): no queue to clear any more, they only feed the weak-spot drill ---------- */
-const BOX_DAYS=[1,3,7,14];
+/* ---------- 3. missed questions (S.review): no queue to clear any more, they feed the weak-spot drill and the warm-ups in js/teach.js ---------- */
+const BOX_DAYS=[1,3,7,14,30];
 function logAnswer(raw,ok){const hr=new Date().getHours();if(hr<4&&!A().night){A().night=1;save()}if(hr>=5&&hr<7&&!A().early){A().early=1;save()}if(!raw||!raw[0])return;S.review=S.review||{};const k=raw[0];if(!ok){S.review[k]={q:raw,box:0,due:addDaysKey(1)};save()}}
 
 /* ---------- 2. clubs ---------- */
@@ -3157,7 +3160,7 @@ const prof=()=>PROFS.find(p=>p[0]===profKey())[2];
 const profSecs=()=>prof().secs||null;
 document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest(".prof-row"))document.querySelectorAll(".prof-menu").forEach(m=>{if(!m.hidden){m.hidden=true;m.previousElementSibling.setAttribute("aria-expanded","false")}})});
 function scrollProfRows(){document.querySelectorAll(".prof-row").forEach(row=>{const on=row.querySelector('[aria-selected="true"]');if(on&&row.clientWidth&&row.scrollWidth>row.clientWidth)row.scrollLeft=Math.max(0,on.offsetLeft-row.offsetLeft-60)})}
-function setProf(k){S.settings.prof=k;save();mockSec="All";if(mockPack&&!profPacks().includes(mockPack))mockPack="";mockQ=null;const p=prof();firmCat=p.firms?"__path":"All";openCat=p.openCat||"All";OPEN.clear();
+function setProf(k){S.settings.prof=k;save();mockSec="All";if(mockPack&&!profPacks().includes(mockPack))mockPack="";mockQ=null;const p=prof();firmCat=p.firms?"__path":"All";openCat=p.openCat||"All";OPEN.clear();openSet=false;
   ["renderProf","render","renderCerts","renderDeals","renderCheats","renderMock","renderChal","renderPracticeCases","renderCompete","renderRoad","renderOpenings","renderFirms"].forEach(f=>{try{if(typeof window[f]==="function")window[f]()}catch(e){console.warn(f,e)}});syncSoon();toast(k==="all"?"Showing every career path":`Showing ${PROFS.find(x=>x[0]===k)[1]}`)}
 function renderProf(){const k=profKey(),p=prof();
   const curName=PROFS.find(x=>x[0]===k)[1];
@@ -3687,7 +3690,7 @@ const advanceReview=(k,ok)=>{const r=(S.review||{})[k];if(!r)return;if(ok){r.box
 function weakPool(tid,n=8){const allow=tid?[tid]:((typeof prof==="function"&&prof().learnTracks)||null);const out=[];
   for(const [k,{tr,i,q}] of QIDX){if(allow&&!allow.includes(tr.id))continue;if(!(cleared(tr.id,i)||levelOpen(tr,i)))continue;
     const s=(S.qstat||{})[qKey(k)]||{r:0,w:0},rv=(S.review||{})[k],stars=S.best[lid(tr.id,i)]||0;
-    const sc=s.w*2-s.r*.8+(rv?3+(rv.due<=today()?2:0):0)+(3-stars)*.6+(s.r+s.w?0:.3)+Math.random()*.9;out.push([sc,q,!!(s.w||rv)])}
+    const sc=s.w*2-s.r*.8+(rv?3+(rv.due<=today()?2:0):0)+(3-stars)*.6+(s.r+s.w?0:.3)+Math.random()*.9;out.push([sc,q,!!(s.w||(rv&&!rv.u))])}
   out.sort((a,b)=>b[0]-a[0]);return out.slice(0,n)}
 function weakCount(tid){return weakPool(tid,99).filter(x=>x[2]).length}
 function runWeak(tid){const picked=weakPool(tid,8);if(picked.length<3){toast("Clear a level first so there's something to drill");return}

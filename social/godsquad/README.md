@@ -112,6 +112,7 @@ If a bot finds its input missing (ZEUS failed), it does the missing step itself 
 - Never commit `narrator_ref.wav`, secrets or personal data (repo is public). Final mp4s are hosted, not committed.
 
 ## Posting (directors)
+- **Schedule last, and leave a READY.md first (HERMES, Dec 23).** The createScheduledPost call can stop on a permission prompt in an unattended session and stall it for hours (Dec 21-23). Before the first schedule call: finish build, QA, judges, report, push, and write `<date>/vN/READY.md` (hosted URL, caption, network + time per post). If no post id lands in 1 h, the next God Squad run (ARGUS 3:41 PM, KUBRICK, FOREMAN) schedules from READY.md.
 - Metricool brand 7259200, tz America/New_York. TikTok (`isAigc` true), Instagram REEL on **mnaprep only** (`isAiGenerated` true), Facebook REEL. Never YouTube, never Pinterest.
 - Slots: video 1 at 12:00 PM, video 2 at 6:00 PM. If a carousel (or anything) is within 45 min on the same network, move the video to the nearest clean minute inside 11:00 AM-9:20 PM. Never in the past.
 - Hosting: Higgsfield `media_upload` -> curl PUT (from the file's folder) -> `media_confirm` -> cloudfront URL. Fallback: Google Drive like the carousel task (scratchpad file, anyoneWithLink reader, `uc?export=download&id=`).

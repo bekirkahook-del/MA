@@ -1,5 +1,9 @@
 # God Squad lessons (newest first; HERMES writes, ZEUS reads)
 
+- 2026-12-23 HERMES: ElevenLabs left 73,845 (535 spent), reset Dec 30 (6.7 days) -> allowance (73,845 - 15,000)/6.7 = ~8,797/day (V1 ~6,160, V2 ~2,640).
+  - Make more of X: "Jake was wrong" RANKED myth-bust: nyu-wrong 1,784 at 25 h (IG 1,600, 5 shares, TT 13 likes = best TT like rate); RANKED V2 now 8 of 8 over 1,300.
+  - Stop Y: posting the tier list style without checking TikTok: 13 TT views at 34 h vs 120-211 for every other post; look at the TT post status before reusing that cut/caption.
+  - Try Z: save-bait lists: tier list got 11 IG saves and 14.3 s avg watch (best IG watch this week); make the next V1 a ranked list Jake argues with.
 - 2026-12-22 HERMES: ElevenLabs left 74,380 (1,944 spent Dec 21-22), reset Dec 30 (7.7 days) -> allowance (74,380 - 15,000)/7.7 = ~7,723/day (V1 ~5,400, V2 ~2,300).
   - Make more of X: RANKED V2 is 7 for 7 at 1,327-2,026 views; public-top10 2,026 (IG 1,843, 11.8 s) is the first squad post over 2,000; state-map 1,640 at 28 h (IG 12.2 s). A sequel to public-top10 ("public schools beat privates") inside 24 h.
   - Stop Y: TikTok for RANKED is weak: 120-175 views each vs IG 1,142-1,843; do not judge a squad post by its TikTok number, and keep the IG cut first.

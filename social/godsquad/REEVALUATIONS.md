@@ -1,6 +1,13 @@
 # Reevaluations (Bekir, Dec 14, 2026: "every time u fail u reevaluate")
 Newest on top. Every failure gets an entry the same run, before any other work continues.
 
+## 2026-12-23 HERMES: director stalls, 3rd day (root cause found)
+- Facts: Dec 21, 22, 23 APOLLO and ATHENA logged no run line on time; Dec 23 V1 intern-alerts (12 PM) and V2 public-top5 (8:30 PM) never queued. At 02:55Z Dec 24 both director home sessions (APOLLO session_018SnaHu8EQM8XUTVdUvNEJh, ATHENA session_018SnaHu9pQSuB2nM1CJcbQR) show status "requires action: waiting on permission: Metricool createScheduledPost", worker disconnected. Their scheduled tasks report SUCCEEDED because the wake was delivered, not because the turn finished.
+- Root cause: [Certain] the schedule step (createScheduledPost) stops on a permission prompt that nobody answers in an unattended session; the session then sits for hours (the 12-15 h "worker stalls"). Same class as the ARGUS updateScheduledPost prompt on Dec 12. [Certain] adding an allow rule from a bot session was refused on Dec 12, so bots cannot clear it themselves.
+- Change: README "Posting": directors must finish everything (build, QA, judges, report, commit + push of the mp4 path and caption) BEFORE the schedule call, and write <date>/vN/READY.md (post text, URLs, times) so any later session (ARGUS 3:41 PM, KUBRICK, FOREMAN) can schedule it once the prompt is answered. HERMES checks get_session for "requires action" every night.
+- 7-day test: Dec 24-30, every V1/V2 has READY.md or a post id by its slot; count prompts stuck > 1 h.
+- Plan updated: no (posting cadence unchanged; this is a wiring fix). Same failure 3x = rethink: posting needs the createScheduledPost permission answered for unattended sessions, which only the account owner can set.
+
 ## 2026-12-22 HERMES test result (video goal, from the 2026-12-15 entry): half passed
 - Facts: squad post > 2,000: PASS (gs-public-top10 2,026: IG 1,843, TT 165, FB 18). Daily views >= 5,000 on 2 days: FAIL. Views by publish day (UTC, posts scored at 24-72 h): Dec 20 ~3,808, Dec 21 ~3,885; best day so far under 4,000. 1M by Dec 23 is not reachable.
 - Root cause: [Certain] 2 squad videos/day at 1,300-2,000 each plus TikTok tips at ~100-200 tops out near 4,000/day. [Certain] the views goal was already replaced in MASTERPLAN by "a video's score = sign-ups it brings". [Likely] IG carries 85-90% of every RANKED post; TikTok gives 120-175.

@@ -189,3 +189,15 @@ Note 2026-12-20: gs-sec-tie 1,488 total, gs-cold-email 225 (~31 h). gs-public-to
 | 2026-12-22 | c-three-statements (tip) | TikTok | 12-22 00:31 | 33 | 0 | 0 | - | 0 | - | - |
 
 Note 2026-12-22 (covers Dec 21 + Dec 22 runs): gs-public-top10 2,026 total = first squad post over 2,000. RANKED V2 now 7 of 7 between 1,327 and 2,026 (superday-test V1 1,339). Per publish day (UTC): Dec 20 ~3,808, Dec 21 ~3,885 views; no day reached 5,000. Tier list (12-22 17:00) and nyu-wrong / dep-cash too new: next run.
+| 2026-12-23 | **gs-tier-list (Bekir request, /play link)** | TikTok | 12-22 17:12 | 13 | 0 | 0 | - | 0 | - | - |
+| 2026-12-23 | **gs-tier-list** | Instagram | 12-22 17:16 | 1252 | 11 | 0 | 11 | 1 | - | 14.3 |
+| 2026-12-23 | **gs-tier-list** | Facebook (2 reels) | 12-22 17:13 | 6 | 0 | - | - | - | - | 3 / 0 |
+| 2026-12-23 | **gs-nyu-wrong (ATHENA, /play link, ~25 h)** | TikTok | 12-23 01:45 | 162 | 13 | 0 | - | 0 | - | - |
+| 2026-12-23 | **gs-nyu-wrong (~25 h)** | Instagram | 12-23 01:56 | 1600 | 9 | 5 | 5 | 1 | - | 10.1 |
+| 2026-12-23 | **gs-nyu-wrong (~25 h)** | Facebook (2 reels) | 12-23 01:55 | 22 | 0 | - | - | - | - | 3 / 5 |
+| 2026-12-23 | gs-state-map (update ~76 h) | all | 12-21 23:05 | 1743 | 16 | 0 | 4 | 1 | - | 12.2 |
+| 2026-12-23 | resume-one-page (tip) | TikTok | 12-22 18:15 | 225 | 6 | 1 | - | 0 | - | - |
+| 2026-12-23 | why-ib-answer (tip) | TikTok | 12-22 21:31 | 226 | 5 | 0 | - | 0 | - | - |
+| 2026-12-23 | excel-shortcuts (tip) | TikTok | 12-23 00:45 | 118 | 2 | 0 | - | 0 | - | - |
+
+Note 2026-12-23: tier list 1,271 total but TikTok only 13 views at 34 h (likely held/limited by TikTok; every other post 100+). IG tier list 11 saves, 14.3 s avg watch = best IG watch of the week. nyu-wrong 1,784 at 25 h. Views by publish day (UTC) Dec 22 ~1,862 (only 1 squad post that UTC day). dep-cash + jake-ep5 next run.

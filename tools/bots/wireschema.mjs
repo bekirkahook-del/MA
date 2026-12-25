@@ -25,6 +25,8 @@ export function wireSchema(w) {
   }
   const ids = (w.DEALS || []).map(d => d && d.id).filter(Boolean), dup = ids.filter((x, i) => ids.indexOf(x) !== i);
   if (dup.length) add("wire-duplicate-deals", "warn", `DEALS has repeated ids: ${[...new Set(dup)].slice(0, 4).join(", ")}`, "DEALS");
+  const notes = (w.DEALS || []).filter(d => d && /\b(this run|sources? read|no strategic rationale)\b/i.test([d.why, d.what, d.say].join(" "))).map(d => d.id);
+  if (notes.length) add("wire-internal-note", "warn", `DEALS has working notes in student-facing text: ${notes.slice(0, 5).join(", ")}. Write the real reason, or leave "why" empty.`, "DEALS");
   return report("wireschema", f, { sections: Object.keys(RULES).length });
 }
 export const scan = (root = ROOT) => wireSchema(readJson(path.join(root, "data/wire.json"), null));

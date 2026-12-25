@@ -44,7 +44,7 @@
       deals:{i:"layers",t:3,h:"Deal breakdowns",l:"Real deals, explained in plain English, with a quiz.",c:()=>[["Deals",num("#dealCount")]]},
       cheats:{i:"doc",t:1,h:"Cheat sheet",l:"The numbers and formulas to have in your head."}},
     practice:{
-      interview:{i:"chat",t:0,h:"Mock interview",l:"One question at a time. Answer out loud or type, then get graded.",c:()=>[["Answered",num("#mockCount")]]},
+      interview:{i:"chat",t:0,h:"Mock interview",l:"One question at a time. Answer out loud or type, then get graded.",c:()=>[["Answered",String(num("#mockCount")||"").replace(/\s*answered$/i,"")]]},
       coffee:{i:"mic",t:1,h:"Coffee chat call",l:"A live voice call with a made-up banker. Keep their rapport up.",x:"+10 to +25 XP per call",c:()=>[["Calls",(S.coffee||[]).length],["Best",bestCoffee()?bestCoffee()+"/10":"—"]]},
       rapid:{i:"bolt",t:2,h:"Rapid Fire",l:"Beat the clock. Quick questions, big streaks.",c:()=>[["Best",num("#sRapid")]]},
       curve:{i:"target",t:3,h:"Curveballs",l:"The weird questions interviewers use to throw you off."},
@@ -176,8 +176,9 @@
     if(!c){c=CAPX[id]={all:false,btn:document.createElement("button")};c.btn.type="button";c.btn.className="pn-more";c.btn.hidden=true;
       c.btn.onclick=()=>{c.all=!c.all;mark()};box.after(c.btn);
       c.mo=new MutationObserver(()=>mark());c.mo.observe(box,{childList:true,subtree:false})}
-    function mark(){c.mo.disconnect();const items=$$(itemSel,box);items.forEach((it,i)=>{if(!c.all&&i>=n)it.setAttribute("data-pn-x","");else it.removeAttribute("data-pn-x")});
-      c.btn.hidden=items.length<=n;c.btn.textContent=c.all?"Show fewer":`Show all ${items.length}`;c.mo.observe(box,{childList:true,subtree:false})}
+    function mark(){c.mo.disconnect();const items=$$(itemSel,box);/* runs every 1.5s, so only touch the page when something really changed */
+      items.forEach((it,i)=>{const hide=!c.all&&i>=n;if(it.hasAttribute("data-pn-x")!==hide)it.toggleAttribute("data-pn-x",hide)});
+      const none=items.length<=n,tx=c.all?"Show fewer":`Show all ${items.length}`;if(c.btn.hidden!==none)c.btn.hidden=none;if(c.btn.textContent!==tx)c.btn.textContent=tx;c.mo.observe(box,{childList:true,subtree:false})}
     mark()}
 
   function foldFooter(){const f=$(".ft-cols");if(!f||f.dataset.pn)return;f.dataset.pn="1";
@@ -190,12 +191,12 @@
     // practice, page by page: keep the main action on screen, tuck the rest one tap away
     fold($("#weakCard"),"🎯 Weak-spot drill");
     fold($("#toolkitCard"),"📊 Your stats & toolkit");
-    const cb=$("#curve .cb-meta");if(cb)cb.setAttribute("data-pn-x","1");
+    const cb=$("#curve .cb-meta");if(cb&&!cb.hasAttribute("data-pn-x"))cb.setAttribute("data-pn-x","1");
     fold($("#emBox"),"📬 Free weekly curveball email");
     fold($("#cbSprint"),"⚡ 60-second mental math sprint");
     const bt=[...document.querySelectorAll("#curve .cb-card")].find(x=>!x.id&&!x.dataset.pn&&/brainteaser/i.test(x.textContent));fold(bt,"🧠 Brainteasers & estimates");
     fold($("#sdCard"),"🎓 Superday simulator");
-    fold($('[data-pane="interview"] .mock-grid'),"Pick a different question");
+    /* the mock interview is not folded here: app.js already tucks the question list away, and folding the whole grid hid the question and the answer box */
     ["dcf","lbo"].forEach(k=>fold($(`[data-pane="${k}"]>p.hint`),"How this model works"));
     {const ff=$("#ffChart");if(ff&&!ff.dataset.pnFf){ff.dataset.pnFf="1";const lb=ff.previousElementSibling;const nx=ff.nextElementSibling;
       const d=document.createElement("details");d.className="pn-fold";d.innerHTML="<summary>📊 Football field: valuation range</summary>";ff.parentNode.insertBefore(d,lb&&lb.classList.contains("label")?lb:ff);

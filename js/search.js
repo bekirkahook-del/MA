@@ -44,7 +44,7 @@
   const CAP={"Guides":6,"Interview questions":6,"Companies":5,"News":3};
   window.palQuery=palQuery=function(raw){
     const q0=norm(raw);
-    if(!q0){const rec=recent().map(r=>({g:"Recent searches",l:r,act:"q|"+r}));
+    if(!q0){const rec=recent().map(r=>({g:"Recent searches",l:r,act:"again|"+r}));
       palItems=rec.concat(palIndex().filter(x=>x.g==="Go to"||x.g==="Do")).slice(0,40);palIdx=0;drawPal();return}
     if(!GUIDES)loadGuides();
     const all=palIndex().concat(GUIDES||[]);
@@ -65,7 +65,8 @@
   const recent=()=>{try{return JSON.parse(LS.get("ma-pal-recent")||"[]").slice(0,4)}catch(e){return []}};
   let lastQ="";
   const remember=q=>{q=String(q||"").trim();if(q.length<2)return;LS.set("ma-pal-recent",JSON.stringify([q].concat(recent().filter(r=>r!==q)).slice(0,4)))};
-  {const _run=runAct;window.runAct=runAct=function(a){if(a&&a.startsWith("q|")){const q=a.slice(2);openPalette();$("#palIn").value=q;palQuery(q);return}
+  {const _run=runAct;window.runAct=runAct=function(a){/* "again|" = redo a recent search. It used to be "q|", the same code interview questions use, so picking a question searched for its id and found nothing */
+    if(a&&a.startsWith("again|")){const q=a.slice(6);openPalette();$("#palIn").value=q;palQuery(q);return}
     if(lastQ)remember($("#palIn")&&$("#palIn").value||lastQ);lastQ="";try{if(window.maEv&&a)maEv("search_pick")}catch(e){}return _run(a)}}
 
   /* ---------- drawing: icons + highlighted matches ---------- */
@@ -76,11 +77,11 @@
     list.innerHTML=palItems.length?palItems.map((x,i)=>{const head=x.g!==g?(g=x.g,`<div class="pal-g">${E(x.g)}</div>`):"";
       return head+`<button class="pal-i ${i===palIdx?"on":""}" data-i="${i}" role="option" aria-selected="${i===palIdx}"><i class="pal-ic" aria-hidden="true">${ICON[x.g]||"•"}</i><span class="pal-t">${hl(x.l,q)}</span>${x.s?`<small>${E(x.s)}</small>`:""}</button>`}).join("")
       :`<div class="pal-empty"><b>No results for “${E($("#palIn").value)}”</b><span>Try a firm (Evercore), a topic (WACC, LBO), a school (Ohio State) or a ticker (NVDA).</span></div>`;
-    list.querySelectorAll(".pal-i").forEach(b=>{b.onclick=()=>{const x=palItems[+b.dataset.i];if(x.act.startsWith("q|")){runAct(x.act);return}closePalette(true);runAct(x.act)};
+    list.querySelectorAll(".pal-i").forEach(b=>{b.onclick=()=>{const x=palItems[+b.dataset.i];if(x.act.startsWith("again|")){runAct(x.act);return}closePalette(true);runAct(x.act)};
       b.onmousemove=()=>{if(palIdx!==+b.dataset.i){palIdx=+b.dataset.i;list.querySelectorAll(".pal-i").forEach((y,j)=>{y.classList.toggle("on",j===palIdx);y.setAttribute("aria-selected",j===palIdx)})}}});
     const on=list.querySelector(".pal-i.on");if(on)on.scrollIntoView({block:"nearest"})};
   /* Enter on a "recent search" row refills the box instead of closing */
-  $("#palIn").addEventListener("keydown",e=>{if(e.key==="Enter"){const x=palItems[palIdx];if(x&&x.act.startsWith("q|")){e.preventDefault();e.stopImmediatePropagation();runAct(x.act)}}},true);
+  $("#palIn").addEventListener("keydown",e=>{if(e.key==="Enter"){const x=palItems[palIdx];if(x&&x.act.startsWith("again|")){e.preventDefault();e.stopImmediatePropagation();runAct(x.act)}}},true);
   $("#palIn").placeholder="Search guides, interview questions, firms, tickers…";
   {const _o=openPalette;window.openPalette=openPalette=function(){loadGuides();return _o.apply(this,arguments)};const pb=$("#palBtn");if(pb)pb.onclick=openPalette}
 

@@ -8,6 +8,8 @@ const q$=s=>document.querySelector(s);
 const nl=t=>esc(String(t||"")).replace(/\n/g,"<br>");
 const INTERVALS=[1,3,7,14,30];
 const ai=async(prompt,tier)=>{await samplePromise;if(!SAMPLE)throw new Error("signin");return SAMPLE.json(prompt,{modelTier:tier||"default"})};
+/* the real reason (daily limit, unconfirmed email) when the server gives one, else the plain fallback */
+const aiWhy=(e,m)=>e&&["limit","unconfirmed","not_granted","capacity"].includes(e.code)&&e.message?esc(e.message):m;
 const aiGate=(name)=>{if(!(window.MA_AUTH&&MA_AUTH.session)){toast("Make a free account to use "+name);window.maOpenAuth&&maOpenAuth("up");return false}return true};
 const proGate=(why)=>{if(isPro())return true;upgrade(why);return false};
 
@@ -82,7 +84,7 @@ function crmEdit(id){
   const d=q$("#ncDel");if(d)d.onclick=()=>{S.ncrm=ncrm().filter(x=>x.id!==c.id);save();crmHome()};
   q$("#ncDraft").onclick=async()=>{read();if(!aiGate("AI drafts"))return;const out=q$("#ncOut");out.innerHTML=`<p class="note">Drafting…</p>`;
     try{const r=await ai(`Write a short, polite networking email from a college student recruiting for finance to ${c.name||"a contact"}${c.role?" ("+c.role+")":""}${c.firm?" at "+c.firm:""}. Current stage: ${c.stage}. Notes: ${c.notes||"none"}. Rules: under 110 words, no flattery, one clear ask (a 15-minute call, or a thank-you if the call is done). Do NOT invent shared experiences; use [brackets] for anything the student must fill in. Return JSON {"subject":string,"body":string}.`,"quick");
-      out.innerHTML=`<div class="why"><b>${esc(r.subject||"")}</b><br>${nl(r.body||"")}</div>`}catch(e){out.innerHTML=`<p class="note">Couldn't draft that right now. Try again.</p>`}}}
+      if(!String(r&&r.body||"").trim())throw new Error("empty");out.innerHTML=`<div class="why"><b>${esc(r.subject||"")}</b><br>${nl(r.body)}</div>`}catch(e){out.innerHTML=`<p class="note">${aiWhy(e,"Couldn't draft that right now. Try again.")}</p>`}}}
 
 /* ---------- AI banker coach (Pro) ---------- */
 function coach(){
@@ -92,8 +94,8 @@ function coach(){
    <div class="actions"><button class="btn" id="cqGo">Ask</button></div><div id="cqOut"></div>`);
   const go=async()=>{const v=q$("#cqIn").value.trim();if(!v)return;if(!aiGate("the coach"))return;const out=q$("#cqOut");out.innerHTML=`<p class="note">Thinking…</p>`;
     try{const r=await ai(`You are an AI coach for college students recruiting in investment banking, private equity and related finance careers. Answer the question accurately and concisely (max 170 words), with numbers where they help. If you are unsure or it depends on the firm, say so. Never claim to be a human or to have worked on Wall Street. Question: ${v.slice(0,1200)}\nReturn JSON {"answer":string,"next":[string,string]}.`);
-      out.innerHTML=`<div class="why">${nl(r.answer||"")}</div>${(r.next||[]).slice(0,2).map(n=>`<button class="ghost sm" data-nx="${esc(n)}" style="margin:6px 6px 0 0">${esc(n)}</button>`).join("")}`;
-      out.querySelectorAll("[data-nx]").forEach(b=>b.onclick=()=>{q$("#cqIn").value=b.dataset.nx;go()})}catch(e){out.innerHTML=`<p class="note">The coach is unavailable right now. Try again in a minute.</p>`}};
+      if(!String(r&&r.answer||"").trim())throw new Error("empty");maAiShape(r,[],["next"]);out.innerHTML=`<div class="why">${nl(r.answer)}</div>${r.next.slice(0,2).map(n=>`<button class="ghost sm" data-nx="${esc(n)}" style="margin:6px 6px 0 0">${esc(n)}</button>`).join("")}`;
+      out.querySelectorAll("[data-nx]").forEach(b=>b.onclick=()=>{q$("#cqIn").value=b.dataset.nx;go()})}catch(e){out.innerHTML=`<p class="note">${aiWhy(e,"The coach is unavailable right now. Try again in a minute.")}</p>`}};
   q$("#cqGo").onclick=go}
 
 /* ---------- entry card ---------- */

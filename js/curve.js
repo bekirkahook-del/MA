@@ -83,7 +83,7 @@
     const [,a,t,u,s1,s2]=dq();
     const fin=good=>{const c=st();if(c.day!==today()){c.day=today();c.dayOk=good;if(good)xp("cb-"+today(),10);else if(window.save)save()}
       res.innerHTML=result(good,a,u,s1,s2);inp.disabled=go.disabled=true;homeCard()};
-    go.onclick=()=>{const v=num(inp.value);if(v===null){inp.focus();return}fin(ok(v,a,t))};
+    go.onclick=()=>{const v=num(inp.value);if(v===null){res.innerHTML=`<span class="cb-meta">Type a number first, like 12 or 7.5.</span>`;inp.focus();return}fin(ok(v,a,t))};
     inp.onkeydown=e=>{if(e.key==="Enter")go.click()};sh.onclick=()=>{if(st().day!==today())fin(false);else res.innerHTML=result(st().dayOk,a,u,s1,s2)}}
 
   /* 60-second mental math sprint */

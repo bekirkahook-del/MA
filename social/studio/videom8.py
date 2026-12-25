@@ -1421,7 +1421,10 @@ def caption(txt, hl, age, y=1250, size=92):
     d = ImageDraw.Draw(img)
     f = font(FONT, size)
     words = txt.split(' ')
-    tw = lambda f_: sum(d.textlength(w, font=f_) for w in words) + d.textlength(' ', font=f_) * (len(words) - 1)
+    # APOLLO Dec 25: the 7 px stroke on both sides ate the space when a long caption shrank its font
+    # ("smallercheck", critic C4): every gap is a space + the stroke width.
+    gap = lambda f_: d.textlength(' ', font=f_) + 8
+    tw = lambda f_: sum(d.textlength(w, font=f_) for w in words) + gap(f_) * (len(words) - 1)
     # safe zone (APOLLO, Dec 10 critic): captions max 820 px wide and nudged 20 px left so they clear the
     # TikTok/Reels right-rail buttons (was 940 px centered = 93% of the width).
     if tw(f) > CAP_MAXW:
@@ -1430,7 +1433,7 @@ def caption(txt, hl, age, y=1250, size=92):
     hls = set(hl if isinstance(hl, (list, tuple, set)) else [hl])
     for w in words:
         d.text((x, y), w, font=f, fill=YEL if w in hls else WHITE, stroke_width=7, stroke_fill=(0, 0, 0, 255))
-        x += d.textlength(w + ' ', font=f)
+        x += d.textlength(w, font=f) + gap(f)
     sc = 0.82 + 0.18 * min(1, age / 0.09) if age < 0.09 else 1.0
     return scale_about(img, sc, (W / 2, y + 50))
 
@@ -3558,7 +3561,7 @@ def _tokens(words):
 
 
 _ORD = {'first': 1, 'second': 2, 'third': 3, 'fourth': 4, 'fifth': 5, 'sixth': 6, 'seventh': 7, 'eighth': 8, 'ninth': 9}
-SYMBOL_WORDS = {'dollar', 'dollars', 'percent', 'slash', 'dot'}
+SYMBOL_WORDS = {'dollar', 'dollars', 'percent', 'slash', 'dot', 'point'}
 
 
 def misheard(words, heard):

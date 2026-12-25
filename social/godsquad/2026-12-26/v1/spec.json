@@ -119,42 +119,37 @@
    "to": "w:One-0.05",
    "lines": [
     [
-     "11% \u2192 28% IRR",
+     "11% → 28% IRR",
      120,
      "yel"
     ]
    ],
    "zone": "center",
    "opaque": true,
-   "source": "mnaprep.com LBO calculator \u00b7 default inputs"
+   "source": "mnaprep.com/tools/lbo-calculator (default inputs)"
   },
   {
    "kind": "text",
    "from": "w:Zero-0.05",
-   "to": "w:Less-0.05",
+   "to": "w:Seven#2-0.05",
    "lines": [
     [
-     "DEBT 0x: 1.7x",
-     80,
+     "DEBT 0x: 1.7x MOIC",
+     90,
      "white"
-    ],
-    [
-     "DEBT 7x: 3.4x",
-     100,
-     "yel"
     ]
    ],
    "zone": "center",
    "opaque": true,
-   "source": "mnaprep.com LBO calculator \u00b7 default inputs"
+   "source": "mnaprep.com/tools/lbo-calculator (default inputs)"
   },
   {
    "kind": "text",
    "from": "w:One-0.05",
-   "to": "end",
+   "to": "w:I-0.05",
    "lines": [
     [
-     "Jake is fictional \u00b7 AI-generated",
+     "Jake is fictional · AI-generated",
      40,
      "grey"
     ]
@@ -169,8 +164,42 @@
    "lines": [
     "Comment \"PREP\" for the course",
     "mnaprep.com/play",
-    "Level 1 \u00b7 5 min \u00b7 free to start"
+    "Level 1 · 5 min · free to start"
    ]
+  },
+  {
+   "kind": "text",
+   "from": "w:Seven#2-0.05",
+   "to": "w:Less-0.05",
+   "lines": [
+    [
+     "DEBT 0x: 1.7x MOIC",
+     70,
+     "white"
+    ],
+    [
+     "DEBT 7x: 3.4x MOIC",
+     100,
+     "yel"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "mnaprep.com/tools/lbo-calculator (default inputs)"
+  },
+  {
+   "kind": "text",
+   "from": "w:Zero-0.05",
+   "to": "end",
+   "lines": [
+    [
+     "Jake is fictional · AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
   }
  ],
  "sfx": [

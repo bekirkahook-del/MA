@@ -1,0 +1,128 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-26/v1/out/v1-lbo-debt.mp4",
+ "duration": 26.37,
+ "shots": 10,
+ "rendered": 0,
+ "cached": 10,
+ "segments_drawn": 0,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 0.0,
+  "composite": 4.3,
+  "audio+mux": 1.2,
+  "total": 13.3
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 26.37
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "26.37 vs 26.37"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.1
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -1.6
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "15.5 MB"
+  },
+  "_all_pass": false,
+  "every word is heard right": {
+   "pass": true,
+   "value": []
+  },
+  "right text on screen": {
+   "pass": false,
+   "value": [
+    "\"Level one,\" @21.13s (23% off)"
+   ]
+  }
+ },
+ "hearing": {
+  "lufs": -14.0,
+  "checked": true,
+  "voice_misses": [],
+  "mix_misses_first": [
+   [
+    "it",
+    "",
+    7.77,
+    7.84
+   ]
+  ],
+  "mix_misses_left": [],
+  "dips": [
+   [
+    7.42,
+    7.96,
+    0.3
+   ]
+  ]
+ },
+ "credits": {
+  "voice_est": 190,
+  "new_stills_est": 0
+ },
+ "captions": [
+  "Same company.",
+  "Same price.",
+  "Same sale.",
+  "The return went",
+  "from 11% to 28%.",
+  "One change.",
+  "Debt.",
+  "I ran it",
+  "in the M&A Prep",
+  "LBO calculator.",
+  "Zero debt:",
+  "1.7x your money.",
+  "Seven times debt:",
+  "3.4x Less equity",
+  "goes in,",
+  "so the gain lands",
+  "on a smaller check.",
+  "More risk,",
+  "too.",
+  "Level one,",
+  "five minutes,",
+  "free to start:",
+  "mnaprep.com/play"
+ ],
+ "sheet": "/home/user/MA/social/godsquad/2026-12-26/v1/out/v1-lbo-debt.sheet.jpg",
+ "build": "81e8d8d8"
+}

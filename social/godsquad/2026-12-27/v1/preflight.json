@@ -1,0 +1,16 @@
+{
+ "draft": false,
+ "score_max": 100,
+ "fails": [],
+ "warns": [],
+ "auto": [
+  "hook card at 0.00s moved to y=963-1430 (ended at y=1497)",
+  "shot 0 (jaw-drop-phone-dorm.jpg) face kept clear: frame [1.22, 0.998], open zoom [1.37, 1.0, 0.494, 1.2]",
+  "shot 7 (eye-twitch-fake-smile.jpg) face kept clear: frame [1.16, 0.985]",
+  "shot 9 (hopeful-phone-sunrise.jpg) face kept clear: frame [1.3, 0.994]"
+ ],
+ "length": 28.5,
+ "words": 71,
+ "voice_credits_est": null,
+ "secs": 0.2
+}

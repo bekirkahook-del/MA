@@ -141,7 +141,23 @@ def _tokens(words):
                 out[-1] = (p[0] + x, p[1], b)
             else:
                 out.append((x, a, b))
-    return out
+    return _clock(out)
+
+
+def _clock(out):
+    """KUBRICK Dec 25: a clock time is written one way. "twelve oh one" (12 oh 1), "12:01" (12 01) and "1201" all -> "1201";
+    "eleven forty" (11 40) and "11:40" -> "1140". Ep 9's perfect read failed QA as '12 oh 1 -> 1201'."""
+    res, i = [], 0
+    while i < len(out):
+        t = out[i]
+        if t[0].isdigit() and 1 <= int(t[0]) <= 12 and len(t[0]) <= 2 and i + 1 < len(out):
+            n = out[i + 1]
+            if n[0] == 'oh' and i + 2 < len(out) and out[i + 2][0].isdigit() and len(out[i + 2][0]) == 1:
+                res.append((t[0] + '0' + out[i + 2][0], t[1], out[i + 2][2])); i += 3; continue
+            if n[0].isdigit() and len(n[0]) == 2 and int(n[0]) < 60 and (n[0][0] == '0' or int(n[0]) % 10 == 0):
+                res.append((t[0] + n[0], t[1], n[2])); i += 2; continue
+        res.append(t); i += 1
+    return res
 
 
 _ORD = {'first': 1, 'second': 2, 'third': 3, 'fourth': 4, 'fifth': 5, 'sixth': 6, 'seventh': 7, 'eighth': 8, 'ninth': 9}

@@ -3182,7 +3182,8 @@ class Hearing(unittest.TestCase):
 
     def test_same_sound_is_not_a_miss(self):
         for a, b in [('about a hundred sixty K', 'about $160K'), ('forty-two states', '42 states'), ('try M and A Prep dot com', 'try MNA prep.com'),
-                     ('ten percent', '10%'), ('he checked it', 'he check it'), ('a dead pan face', 'a deadpan face')]:
+                     ('ten percent', '10%'), ('he checked it', 'he check it'), ('a dead pan face', 'a deadpan face'),
+                     ('Twelve oh one. A photo', '12:01. A photo'), ('Twelve oh one.', '1201.'), ('Eleven forty p.m.', '11:40 p.m.')]:
             self.assertEqual(voice.misheard(self.W(a), self.W(b)), [], (a, b))
 
 
@@ -3558,7 +3559,23 @@ def _tokens(words):
                 out[-1] = (p[0] + x, p[1], b)
             else:
                 out.append((x, a, b))
-    return out
+    return _clock(out)
+
+
+def _clock(out):
+    """KUBRICK Dec 25: a clock time is written one way. "twelve oh one" (12 oh 1), "12:01" (12 01) and "1201" all -> "1201";
+    "eleven forty" (11 40) and "11:40" -> "1140". Ep 9's perfect read failed QA as '12 oh 1 -> 1201'."""
+    res, i = [], 0
+    while i < len(out):
+        t = out[i]
+        if t[0].isdigit() and 1 <= int(t[0]) <= 12 and len(t[0]) <= 2 and i + 1 < len(out):
+            n = out[i + 1]
+            if n[0] == 'oh' and i + 2 < len(out) and out[i + 2][0].isdigit() and len(out[i + 2][0]) == 1:
+                res.append((t[0] + '0' + out[i + 2][0], t[1], out[i + 2][2])); i += 3; continue
+            if n[0].isdigit() and len(n[0]) == 2 and int(n[0]) < 60 and (n[0][0] == '0' or int(n[0]) % 10 == 0):
+                res.append((t[0] + n[0], t[1], n[2])); i += 2; continue
+        res.append(t); i += 1
+    return res
 
 
 _ORD = {'first': 1, 'second': 2, 'third': 3, 'fourth': 4, 'fifth': 5, 'sixth': 6, 'seventh': 7, 'eighth': 8, 'ninth': 9}
@@ -9065,6 +9082,9 @@ def _norm_words(s):
     (Dec 12: Ep 4 scored 0.917 on a perfect read purely on digit/abbreviation spelling)."""
     s = s.lower().replace('-', ' ')
     s = re.sub(r'\b([ap])\.? ?m\b\.?', r'\1m', s)
+    s = re.sub(r'(\d)([ap]m)\b', r'\1 \2', s)                      # Dec 25 (Ep 9): Whisper's "9pm", "40pm"
+    s = re.sub(r'\b(1[0-2]|0?[1-9])[:.]?([0-5]\d)\b', lambda m: _num_words(m.group(1)) + ' ' +
+               ('oh ' + _ONES[int(m.group(2))] if m.group(2)[0] == '0' else _num_words(m.group(2))), s)   # "12:01"/"1201" = "twelve oh one"
     s = re.sub(r'\b(\d{1,2})(st|nd|rd|th)\b', lambda m: _ord_words(m.group(1)), s)   # Dec 24: Whisper's "31st" = "thirty-first"
     s = re.sub(r'\b\d{1,2}\b', lambda m: _num_words(m.group()), s)
     return re.findall(r"[a-z0-9']+", s)

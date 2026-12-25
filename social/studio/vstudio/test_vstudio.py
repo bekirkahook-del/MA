@@ -76,7 +76,8 @@ class Hearing(unittest.TestCase):
 
     def test_same_sound_is_not_a_miss(self):
         for a, b in [('about a hundred sixty K', 'about $160K'), ('forty-two states', '42 states'), ('try M and A Prep dot com', 'try MNA prep.com'),
-                     ('ten percent', '10%'), ('he checked it', 'he check it'), ('a dead pan face', 'a deadpan face')]:
+                     ('ten percent', '10%'), ('he checked it', 'he check it'), ('a dead pan face', 'a deadpan face'),
+                     ('Twelve oh one. A photo', '12:01. A photo'), ('Twelve oh one.', '1201.'), ('Eleven forty p.m.', '11:40 p.m.')]:
             self.assertEqual(voice.misheard(self.W(a), self.W(b)), [], (a, b))
 
 

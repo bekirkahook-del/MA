@@ -43,5 +43,8 @@
  "buried-slide-tower.jpg": {"hands": [{"at": [0.71, 0.66], "r": 0.06, "amp": 0.16, "play": "grip", "hw": 0.0125, "fingers": [[0.7325, 0.648, 0.6846, 0.6386], [0.7367, 0.657, 0.678, 0.654], [0.7367, 0.6714, 0.6846, 0.6714], [0.7367, 0.6855, 0.6888, 0.689]]}]},
  "melting-chair-916.png": {"hands": [{"at": [0.665, 0.77], "r": 0.1, "dy": -0.02, "rot": 5, "piv": [0.71, 0.62]}]},
  "office-chloe-loud-typing.jpg": {"l": {"off": true}, "mood": "awkward"},
- "office-chloe-font-critique.jpg": {"l": {"off": true}, "mood": "shock"}
+ "office-chloe-font-critique.jpg": {"l": {"off": true}, "mood": "shock"},
+ "office-nye-fireworks-chloe.jpg": {"r": {"off": true}, "mood": "tired"},
+ "cab-rearview-driver-judge.jpg": {"mood": "deadpan"},
+ "office-nye-pencils-down.jpg": {"mood": "happy"}
 }

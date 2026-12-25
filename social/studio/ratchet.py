@@ -86,6 +86,9 @@ def _norm_words(s):
     (Dec 12: Ep 4 scored 0.917 on a perfect read purely on digit/abbreviation spelling)."""
     s = s.lower().replace('-', ' ')
     s = re.sub(r'\b([ap])\.? ?m\b\.?', r'\1m', s)
+    s = re.sub(r'(\d)([ap]m)\b', r'\1 \2', s)                      # Dec 25 (Ep 9): Whisper's "9pm", "40pm"
+    s = re.sub(r'\b(1[0-2]|0?[1-9])[:.]?([0-5]\d)\b', lambda m: _num_words(m.group(1)) + ' ' +
+               ('oh ' + _ONES[int(m.group(2))] if m.group(2)[0] == '0' else _num_words(m.group(2))), s)   # "12:01"/"1201" = "twelve oh one"
     s = re.sub(r'\b(\d{1,2})(st|nd|rd|th)\b', lambda m: _ord_words(m.group(1)), s)   # Dec 24: Whisper's "31st" = "thirty-first"
     s = re.sub(r'\b\d{1,2}\b', lambda m: _num_words(m.group()), s)
     return re.findall(r"[a-z0-9']+", s)

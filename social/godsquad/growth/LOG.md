@@ -8,6 +8,16 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-25 (Fri, 1:20 AM ET) PROMETHEUS site run #17: NIKE (invite nudge) + main tests fixed
+**Scoreboard:** **42 accounts total** (+1, Dec 24), 0 today, 3 in the last 7 d (prev 7 d: 1). Visits Dec 22-24: 16 / 22 / 37 (11 / 17 / 22 cities). 1 JS-error visit Dec 24: Facebook's own Android in-app logger (`navigation_performance_logger_android`), not our code, ignored.
+**Sign-ups since Dec 18, by visit:** ig/Phone/in-app 1, direct/Computer 1, src=video cmp=play/Computer 1.
+**Shipped:** deploys Dec 25 00:31 and 00:53 ET. Boston College `a5fda5e6` is live. Phone check: header, bar and outcomes section OK, no errors.
+**NIKE loops (14 d):** invite_nudge shown 3, dismissed 3, clicked 0. No share, club or referral events. K-factor about 0.
+**NIKE change** (staging `dfe4b234`): the invite nudge now opens with a question ("Who else is recruiting this year?") and asks for one send first ("Send my link"). Old copy: "Bring a friend?" + "Invite friends". The reward wording is unchanged and matches refer.mjs (3 friends clear Level 1 = 7 days Pro). Re-check invite_nudge_click 3-7 days after deploy (baseline 0/3).
+**Main tests:** red 2 (videom8 drift again; feedbot test 141 used a fixed Nov 24 date that fell out of the 30-day window). Fixed on main `efdebb99`; 328/0. Repack rule added to godsquad/README.md and a reevaluation filed (same failure twice).
+**Re-checks due:** gate Dec 28 (remove if still 0 clicks). Plan bar Dec 25-29 (baseline 0/74). Invite nudge after the next deploy.
+**DEMETER:** none tonight (NIKE day). Next: Harvard, Texas A&M.
+
 ## 2026-12-24 (Thu, 1:20 AM ET) PROMETHEUS site run #16: DEMETER (Boston College)
 **Scoreboard:** 41 accounts total, 0 today, 2 in the last 7 d (prev 7 d: 1). Visits Dec 21-23: 29 / 16 / 22 (22 / 11 / 17 cities, no bot day). 0 JS-error visits.
 **Shipped:** deploy Dec 23 04:05 ET. Vanderbilt `89c4e0e2` and the "Start training" header `a1dcfe2a` are live. Phone check (iPhone 13 + IG) on the Vanderbilt page: header button fits, plan bar is 366x71, no JS errors, outcomes section present.

@@ -45,29 +45,41 @@
    "punch": "w:map."
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "maps/m0.jpg",
    "at": "w:U.S.-0.05",
-   "todo": "U.S. News 2027 undergrad business title + US map"
+   "move": "push"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "maps/m0.jpg",
+   "at": "w:undergrad-0.05",
+   "move": "punch",
+   "punch": "w:undergrad"
+  },
+  {
+   "type": "still",
+   "img": "maps/mmi.jpg",
    "at": "w:Michigan:-0.05",
-   "todo": "map: Michigan pin lights, T-4"
+   "move": "push"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "maps/min.jpg",
    "at": "w:Indiana:-0.05",
-   "todo": "map: Indiana pin lights, T-6"
+   "move": "push"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "maps/min.jpg",
    "at": "w:Same-0.05",
-   "todo": "Indiana = Cornell side by side, T-6"
+   "move": "push"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "maps/m2.jpg",
    "at": "w:Two-0.05",
-   "todo": "'2 MIDWEST IN THE TOP 10' stamp"
+   "move": "push"
   },
   {
    "type": "still",
@@ -90,14 +102,10 @@
    "punch": "w:known."
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "../../../vid/lib/jake/jaw-drop-phone-dorm.jpg",
    "at": "w:Where-0.05",
-   "todo": "end card background"
-  },
-  {
-   "type": "color",
-   "at": "w:Practice-0.05",
-   "todo": "end card pulse"
+   "move": "push"
   }
  ],
  "cards": [
@@ -115,51 +123,11 @@
   },
   {
    "kind": "text",
-   "from": "w:Michigan:-0.05",
-   "to": "w:Two-0.05",
-   "lines": [
-    [
-     "T-4 MICHIGAN",
-     90,
-     "yel"
-    ],
-    [
-     "T-6 INDIANA = CORNELL",
-     56,
-     "white"
-    ]
-   ],
-   "zone": "lower",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business \u00b7 ties share a rank"
-  },
-  {
-   "kind": "text",
-   "from": "w:Two-0.05",
-   "to": "w:Jake#2-0.05",
-   "lines": [
-    [
-     "2",
-     200,
-     "yel"
-    ],
-    [
-     "MIDWEST IN THE TOP 10",
-     60,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027"
-  },
-  {
-   "kind": "text",
    "from": "w:Coasts-0.05",
    "to": "end",
    "lines": [
     [
-     "Jake is fictional \u00b7 AI-generated",
+     "Jake is fictional · AI-generated",
      40,
      "grey"
     ]
@@ -169,13 +137,113 @@
   },
   {
    "kind": "cta",
-   "from": "w:Where-0.05",
+   "from": "w:Practice-0.05",
    "to": "end",
    "lines": [
     "Comment \"PREP\" for the course",
     "mnaprep.com/play",
-    "Level 1 \u00b7 5 min \u00b7 free to start"
+    "Level 1 · 5 min · free to start"
    ]
+  },
+  {
+   "kind": "text",
+   "from": "w:U.S.-0.05",
+   "to": "w:Michigan:-0.05",
+   "lines": [
+    [
+     "TOP 10 BY STATE",
+     84,
+     "yel"
+    ],
+    [
+     "Jake's map: coasts only",
+     44,
+     "white"
+    ]
+   ],
+   "zone": "lower",
+   "opaque": true,
+   "source": "U.S. News 2027 undergrad business · ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Michigan:-0.05",
+   "to": "w:Indiana:-0.05",
+   "lines": [
+    [
+     "MICHIGAN · T-4",
+     90,
+     "yel"
+    ],
+    [
+     "Ross · Ann Arbor, MI",
+     44,
+     "white"
+    ]
+   ],
+   "zone": "lower",
+   "opaque": true,
+   "source": "U.S. News 2027 undergrad business · ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Indiana:-0.05",
+   "to": "w:Same-0.05",
+   "lines": [
+    [
+     "INDIANA · T-6",
+     90,
+     "yel"
+    ],
+    [
+     "Kelley · Bloomington, IN",
+     44,
+     "white"
+    ]
+   ],
+   "zone": "lower",
+   "opaque": true,
+   "source": "U.S. News 2027 undergrad business · ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Same-0.05",
+   "to": "w:Two-0.05",
+   "lines": [
+    [
+     "INDIANA = CORNELL",
+     84,
+     "yel"
+    ],
+    [
+     "both T-6 · same rank",
+     44,
+     "white"
+    ]
+   ],
+   "zone": "lower",
+   "opaque": true,
+   "source": "U.S. News 2027 undergrad business · ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Two-0.05",
+   "to": "w:Jake#2-0.05",
+   "lines": [
+    [
+     "2",
+     160,
+     "yel"
+    ],
+    [
+     "MIDWEST SCHOOLS IN THE TOP 10",
+     52,
+     "white"
+    ]
+   ],
+   "zone": "lower",
+   "opaque": true,
+   "source": "U.S. News 2027 undergrad business · ties share a rank"
   }
  ],
  "sfx": [

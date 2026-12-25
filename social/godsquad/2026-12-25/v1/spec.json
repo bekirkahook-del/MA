@@ -18,9 +18,9 @@
  },
  "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
  "whoosh_gain": 0.4,
- "script": "I got question one wrong. My roommate didn't. How? Five minutes a night on M and A Prep. Level one: the three statements. A short lesson, then a question. An asset is something the company... I said owes. Wrong. And it tells you why: owing is a liability. An asset is what it owns. I own energy drinks. One level a night. Level one, five minutes, free to start: mnaprep dot com slash play.",
+ "script": "I got question one wrong. My roommate didn't. How? Five minutes a night on M and A Prep. Level one: the three statements. A short lesson, then a question. An asset is something the company... I said owes. Wrong. And it tells you why: owing is a liability. An asset is what it owns. I own energy drinks. One level a night. Level one, five minutes, free to start: M N A prep dot com slash play.",
  "credits": {
-  "voice_est": 200,
+  "voice_est": 238,
   "new_stills_est": 0
  },
  "shots": [
@@ -57,8 +57,8 @@
    "todo": "real mnaprep.com/play: Level 1 lesson, scroll, tap 'Try a question' (framed)",
    "zoom": [
     1.0,
-    1.1,
-    0.36,
+    1.06,
+    0.7,
     2.2
    ]
   },
@@ -88,8 +88,8 @@
   {
    "type": "clip",
    "src": "cap/B.mp4",
-   "at": "w:And#2-0.05",
-   "start": 3.6,
+   "at": "w:And-0.05",
+   "start": 3.75,
    "todo": "same capture: 'Not quite' + why"
   },
   {
@@ -192,7 +192,7 @@
   {
    "kind": "text",
    "from": "w:An#2-0.05",
-   "to": "end",
+   "to": "w:Level#3-0.05",
    "lines": [
     [
      "Jake is fictional \u00b7 AI-generated",
@@ -239,6 +239,14 @@
  "captions": {
   "phrases": [
    [
+    "M &A Prep",
+    "M&A Prep"
+   ],
+   [
+    "mnaprep .com slash play",
+    "mnaprep.com/play"
+   ],
+   [
     "How? Five minutes",
     "How? 5 minutes"
    ],
@@ -247,7 +255,7 @@
     "M&A Prep"
    ],
    [
-    "mnaprep dot com slash play",
+    "M N A prep dot com slash play",
     "mnaprep.com/play"
    ],
    [

@@ -48,6 +48,8 @@ Bekir: "we go all in on pixar style and make the best production team of bots th
 **Bekir, Dec 9: "u will never talk to me about these agents u will do it all by urself."** Bots never message, notify or ask Bekir. Problems get fixed by the squad and logged here, nothing goes to him.
 Six scheduled bots. They make the 2 daily videos (12 PM + 6 PM ET) in the **Pixar-style 3D look only**. PS2 is dead (see top of `social/DAILY.md`).
 
+> **Dec 25, 2026 only:** V1 is already made and scheduled (Level 1 ad, `2026-12-25/v1`, posted.json, 3:00 PM TT / 3:10 PM IG + FB). ZEUS: write V2 only and append it to `2026-12-25/brief.md`; do not touch `v1/`. APOLLO: `vstudio next` says DONE. Delete this line on Dec 26.
+
 ## VIDEO MIX (Bekir, Dec 9 evening: "college rankings vids and vids about mnaprep services ... make them direct advertisements"; BEATS every other line in this file and in the task prompts)
 - **Video 1 = DIRECT AD for one M&A Prep service, starring Pixar Jake** (12 PM). Wherever a task prompt says "Jake Pixar story", it means this ad.
   - 0-1 s: a real student pain in their words ("I bombed my first technical", "I don't know where to start with IB"). Middle: Jake lives the pain (funny, Pixar look), then opens M&A Prep and the **exact feature that fixes it, shown as a real capture of mnaprep.com** (Playwright screenshot or screen recording, 0 credits; if the sign-up wall blocks, capture public tool and guide pages). Last 3 s: hard CTA card "mnaprep.com - free to start - link in bio".

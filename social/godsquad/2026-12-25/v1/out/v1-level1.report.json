@@ -1,0 +1,138 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-25/v1/out/v1-level1.mp4",
+ "duration": 26.67,
+ "shots": 12,
+ "rendered": 3,
+ "cached": 9,
+ "segments_drawn": 3,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 41.9,
+  "composite": 14.0,
+  "audio+mux": 1.2,
+  "total": 64.7
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 26.67
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "26.67 vs 26.67"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.1
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.3
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "14.7 MB"
+  },
+  "_all_pass": true,
+  "every word is heard right": {
+   "pass": true,
+   "value": []
+  },
+  "right text on screen": {
+   "pass": true,
+   "value": []
+  }
+ },
+ "hearing": {
+  "lufs": -14.1,
+  "checked": true,
+  "voice_misses": [],
+  "mix_misses_first": [
+   [
+    "owes",
+    "os",
+    12.73,
+    13.01
+   ],
+   [
+    "1",
+    "",
+    19.35,
+    19.55
+   ]
+  ],
+  "mix_misses_left": [],
+  "dips": [
+   [
+    12.38,
+    13.13,
+    0.3
+   ],
+   [
+    19.0,
+    19.67,
+    0.3
+   ]
+  ]
+ },
+ "credits": {
+  "voice_est": 238,
+  "new_stills_est": 0
+ },
+ "captions": [
+  "I got question 1",
+  "wrong.",
+  "My roommate didn't.",
+  "How? 5 minutes a night",
+  "on M&A Prep.",
+  "Level 1,",
+  "the three statements.",
+  "A short lesson,",
+  "then a question.",
+  "An asset is something",
+  "the company ...",
+  "I said owes.",
+  "Wrong.",
+  "And it tells",
+  "you why.",
+  "Owing is a liability.",
+  "An asset is what",
+  "it owns.",
+  "I own energy drinks.",
+  "One level a night.",
+  "Level 1,",
+  "5 minutes.",
+  "Free to start.",
+  "mnaprep.com/play"
+ ],
+ "sheet": "/home/user/MA/social/godsquad/2026-12-25/v1/out/v1-level1.sheet.jpg",
+ "build": "bda73d87"
+}

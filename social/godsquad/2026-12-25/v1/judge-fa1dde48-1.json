@@ -1,0 +1,21 @@
+{
+ "fails": [
+  {
+   "item": "C1",
+   "t": 7.0,
+   "why": "caption the three statements. cuts into the bottom border of the app screenshot card (7.0-7.5 s); the AI-label chip also sits on Jake head and covers the top of his raised fist at 21.0 s"
+  },
+  {
+   "item": "C2",
+   "t": 13.0,
+   "why": "the question text is sliced in half between the URL bar and the Previous step header, and the green correct answer (A) is hidden under the header while I said owes plays"
+  },
+  {
+   "item": "D1",
+   "t": 23.6,
+   "why": "the spoken URL comes out as one short word that whisper hears as Miniprep.com, not M and A prep, so it does not match the on-screen mnaprep.com/play"
+  }
+ ],
+ "best": "18.0-19.0 s: Jake in his napkin bib over a lone energy can, deadpan I own energy drinks right after an asset is what it owns",
+ "worst": "23.6 s: the CTA URL is mispronounced as miniprep.com"
+}

@@ -19,8 +19,10 @@ const ai=async body=>{const t=await tok();if(!t)throw Object.assign(new Error("S
   try{r=await fetch("/.netlify/functions/casedeck",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+t},body:JSON.stringify(body)})}catch(e){throw Object.assign(new Error("Couldn't reach the server. Check your connection and try again."),{code:"net"})}
   const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||(r.status>=500?"The AI took too long. Try again.":"That didn't go through. Try again."));e.code=j.code||r.status;throw e}return j.result};
 const hard=e=>e&&(["limit","pro","capacity","no_key",400,402,401,403,429].includes(e.code));
-const tryAi=async p=>{try{return await ai(p)}catch(e){if(hard(e))throw e;await new Promise(r=>setTimeout(r,1200));
-  try{return await ai(p)}catch(e2){throw e2&&e2.code==="limit"?e:e2}}}; /* the first try failed on our side: never tell the user they hit their limit */
+const tryAi=async p=>{try{return await ai(p)}catch(e){if(hard(e))throw e;
+  /* "auth" = the server copy that answered was refused by the AI service: give a healthy one time to free up */
+  for(const w of e.code==="auth"?[3000]:[1200]){await new Promise(r=>setTimeout(r,w));
+    try{return await ai(p)}catch(e2){if(!e2||e2.code==="limit")throw e;e=e2;if(e.code!=="auth")throw e}}throw e}}; /* the first try failed on our side: never tell the user they hit their limit */
 const why=e=>e&&e.code&&e.message||"Something went wrong on our side. Try again.";
 const ev=n=>{try{questEvt&&questEvt(n)}catch(e){}};
 const unlock=()=>upgrade("Unlock all six track desks with Pro");

@@ -26,9 +26,28 @@ function parseJSON(text) {
   throw new Error("bad json");
 }
 
+// Dec 25, 2026: the AI service began refusing some calls (401/403). First only while another call was running (3 of 3 refused, against 28 of 28
+// fine one at a time), which looks like one running copy of the function losing its AI access; from 5:54 PM ET every call was refused, which
+// could as well be a spending limit. Cause not confirmed: see "via" below. This copy stays busy while it waits here, so a request to our own
+// address is answered by a different copy. Helps if one copy is bad, does nothing if all are. Passed on 2 times at most.
+// res = this copy's answer, t0 = when it started.
+export async function elsewhere(req, res, name, body, t0) {
+  const hops = Math.abs(Number(req.headers.get("x-ma-hop"))) || 0;
+  if (res.status !== 502 || !body || hops >= 2 || Date.now() - t0 > 8000) return res;
+  if ((await res.clone().json().catch(() => ({}))).code !== "auth") return res;
+  try {
+    const r = await fetch(`${process.env.URL || "https://mnaprep.com"}/.netlify/functions/${name}`, { method: "POST", signal: AbortSignal.timeout(57000 - (Date.now() - t0)),
+      headers: { "content-type": "application/json", authorization: req.headers.get("authorization") || "", "x-ma-hop": String(Math.floor(hops) + 1) }, body: JSON.stringify(body) });
+    const out = await r.json();
+    console.log("ai refused here, asked another copy:", name, r.status);
+    return r.ok ? json(200, out) : res;
+  } catch (e) { console.error("ai other copy", name, String(e)); return res; }
+}
+
 export default async (req, context) => {
   if (req.method !== "POST") return json(405, { error: "POST only" });
-  return runAI(req, context, async () => { const b = await req.json(); return { prompt: typeof b.prompt === "string" ? b.prompt.slice(0, 60000) : "", tier: b.tier === "deck" ? "default" : b.tier, tag: b.tag }; });
+  const t0 = Date.now(); let b;
+  return elsewhere(req, await runAI(req, context, async () => { b = await req.json(); return { prompt: typeof b.prompt === "string" ? b.prompt.slice(0, 60000) : "", tier: b.tier === "deck" ? "default" : b.tier, tag: b.tag }; }), "ai", b, t0);
 };
 
 // Sign-in, daily allowance, model call, JSON answer. `input` = { prompt, tier, tag } or a function returning it (read after sign-in).
@@ -57,9 +76,10 @@ export async function runAI(req, context, input) {
   const mine = `${user.id}_${day}`;
   // A call that fails on our side doesn't use up the person's allowance (free accounts get 1 a day). At most 6 refunds a day
   // per account, and the site-wide counter is never given back: failed calls can still cost money.
+  // A refused call (code "auth") never reached the AI and cost nothing, so it is always given back.
   const failed = async (status, body) => {
     if (prepaid && prepaid.extra) return json(status, body);
-    const back = (async () => { try { if (await hitLimit("ai-refund", user.id, 6, 86400, false)) await unbump("ai_usage", mine); } catch (e) { console.error("ai refund", String(e)); } })();
+    const back = (async () => { try { if (body.code === "auth" || await hitLimit("ai-refund", user.id, 6, 86400, false)) await unbump("ai_usage", mine); } catch (e) { console.error("ai refund", String(e)); } })();
     if (status === 504 && context && context.waitUntil) context.waitUntil(back); // out of time already: reply first
     else await back;
     return json(status, body);
@@ -97,15 +117,18 @@ export async function runAI(req, context, input) {
     try { r = await call(model, budgetMs - (Date.now() - t0), true); } catch (e) { console.error("Anthropic fetch", model, String(e)); r = null; }
   }
   // slow/unavailable model or bad model id: retry once on the fast model if there's time left
-  if ((!r || !r.ok) && model !== FAST && Date.now() - t0 < budgetMs - 4000) {
+  const refused = () => !!r && (r.status === 401 || r.status === 403);
+  if ((!r || !r.ok) && !refused() && model !== FAST && Date.now() - t0 < budgetMs - 4000) {
     if (r) console.error("Anthropic error", model, r.status, (await r.text()).slice(0, 300));
     try { r = await call(FAST, budgetMs - (Date.now() - t0), true); } catch (e) { console.error("Anthropic fetch", FAST, String(e)); r = null; }
   }
   if (!r) return failed(504, { error: "AI took too long. Try again.", code: "upstream" });
   if (!r.ok) {
     const t = await r.text();
-    console.error("Anthropic error", r.status, t.slice(0, 500));
-    return failed(502, { error: r.status === 401 || r.status === 403 ? "AI isn't set up correctly (API key)." : r.status === 429 || r.status === 529 ? "AI is busy right now. Try again in a minute." : "AI service error", code: "upstream" });
+    const via = `${process.env.ANTHROPIC_API_KEY ? "main" : "spare"}-${process.env.ANTHROPIC_BASE_URL ? "gateway" : "direct"}-${r.status}`; // which setup was refused: names only, never a key
+    console.error("Anthropic error", r.status, via, "copy up", Math.round(process.uptime()), "s", t.slice(0, 500));
+    if (refused()) return failed(502, { error: "AI is having trouble right now. Try again in a minute.", code: "auth", via });
+    return failed(502, { error: r.status === 429 || r.status === 529 ? "AI is busy right now. Try again in a minute." : "AI service error", code: "upstream" });
   }
   let out;
   try { out = await r.json(); } catch (e) { console.error("Anthropic body", String(e)); return failed(502, { error: "AI service error", code: "upstream" }); }

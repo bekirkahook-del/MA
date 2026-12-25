@@ -190,3 +190,9 @@ test("a finished deck from the old builder is not reported as unfinished", () =>
   const L = load(), d = { full: true, slides: [{ type: "title" }, { type: "exec", b: ["a"] }, { type: "roadmap", b: [], phases: [{ t: "a" }] }, { type: "options", b: [], table: { head: [], rows: [] } }] };
   assert.deepEqual(J(L.todo(d)), []); d.full = false; assert.deepEqual(J(L.todo(d)), [1, 2, 3]);
 });
+
+test("a refused AI call is asked again once before anyone sees an error", async () => {
+  const no = [502, { error: "AI is having trouble right now. Try again in a minute.", code: "auth" }], ok = [200, { result: { slides: [{ n: 3, h: "", b: ["Fine"], notes: "ok" }] } }];
+  const a = load([no, ok]), d = deck(); await a.fillSlides(d, [2]); assert.deepEqual([...d.slides[2].b], ["Fine"]);
+  await assert.rejects(load([no, no, ok]).fillSlides(deck(), [2]), (e) => e.code === "auth");
+});

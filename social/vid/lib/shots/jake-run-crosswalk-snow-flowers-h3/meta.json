@@ -1,0 +1,22 @@
+{
+ "name": "jake-run-crosswalk-snow-flowers-h3",
+ "tags": [
+  "street",
+  "snow",
+  "run",
+  "flowers",
+  "late",
+  "evening",
+  "crosswalk",
+  "chase"
+ ],
+ "jake": true,
+ "note": "Paid H3 test clip (1,818 cr, Dec 25), first 3 s, polished. Full run cycle; garbled letters on small signs",
+ "frames": 72,
+ "source": "minimax-h3 768p via ElevenLabs, start frame = jake-run-snow-street-flowers-bright/still.png",
+ "prompt": "brightly lit festive New York street in the evening with warm shop windows and holiday lights, low-angle shot of Jake, a young man in a navy suit and coat with messy dark-brown hair and a big round red nose, running toward the camera holding a bouquet of flowers, laptop bag on his hip, snow falling",
+ "motion": "Jake runs a full block toward the camera and over a crosswalk, real run cycle, camera tracks back in front of him",
+ "kind": "minimax-h3",
+ "jake_id": null,
+ "added": "2026-12-25"
+}

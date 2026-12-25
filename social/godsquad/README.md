@@ -168,3 +168,5 @@ PROMETHEUS, HELIOS, NIKE, DEMETER, ARTEMIS, PEITHO get users for mnaprep.com for
 
 ## Backlog drip (Bekir, Dec 15, 2026)
 "space these out for every 3 days post one": the held v1 videos from Dec 10-14 are scheduled every 3 days at 2:00 PM ET (Dec 18, 21, 24, 27, 30) on TikTok, IG Reel, FB Reel. Don't reschedule or duplicate them. ARGUS must not pull them (posted on Bekir's direct override). Future held videos: add to the drip, every 3 days, at 2:00 PM ET.
+
+**Repack rule (Dec 25, 2026):** after any edit under `social/studio/` (vstudio, jakerig, ...), run `python3 social/studio/videom8.py pack` and commit videom8.py in the same commit. `tests/vstudio.test.mjs` fails otherwise (it drifted Dec 22 and Dec 25).

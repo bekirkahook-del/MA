@@ -1,6 +1,12 @@
 # Reevaluations (Bekir, Dec 14, 2026: "every time u fail u reevaluate")
 Newest on top. Every failure gets an entry the same run, before any other work continues.
 
+## 2026-12-25 PROMETHEUS: main tests red twice in 4 days (videom8 drift + feedbot time-bomb)
+- **Facts:** main failed 2 tests on Dec 22 (vstudio cv2 import, videom8 out of date) and again on Dec 25 (videom8 out of date again, plus feedbot test 141).
+- **Root cause:** (1) The video bots edit `social/studio/vstudio/*` without running `videom8.py pack`. No playbook line told them to. (2) feedbot test 141 used a fixed row date (Nov 24) that fell outside the bot's 30-day window on Dec 25.
+- **Change:** repacked videom8 and added a repack rule to `social/godsquad/README.md`. The feedbot test row is now dated relative to now. Main tests are 328/0.
+- **7-day test:** main tests stay green on every growth site run through Jan 1. If videom8 drifts again, add a pack step to the vstudio build script itself.
+
 ## 2026-12-23 HERMES: director stalls, 3rd day (root cause found)
 - Facts: Dec 21, 22, 23 APOLLO and ATHENA logged no run line on time; Dec 23 V1 intern-alerts (12 PM) and V2 public-top5 (8:30 PM) never queued. At 02:55Z Dec 24 both director home sessions (APOLLO session_018SnaHu8EQM8XUTVdUvNEJh, ATHENA session_018SnaHu9pQSuB2nM1CJcbQR) show status "requires action: waiting on permission: Metricool createScheduledPost", worker disconnected. Their scheduled tasks report SUCCEEDED because the wake was delivered, not because the turn finished.
 - Root cause: [Certain] the schedule step (createScheduledPost) stops on a permission prompt that nobody answers in an unattended session; the session then sits for hours (the 12-15 h "worker stalls"). Same class as the ARGUS updateScheduledPost prompt on Dec 12. [Certain] adding an allow rule from a bot session was refused on Dec 12, so bots cannot clear it themselves.

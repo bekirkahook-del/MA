@@ -45,6 +45,12 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 **Staging note:** staging also deletes js/srs.js and tests/srs.test.mjs. That is intentional (`4d13baf3`, review queue removed).
 **Next DEMETER:** Harvard, Boston College, Texas A&M, Berkeley Haas (thin), UCLA (dashboard only).
 
+## 2026-12-25 (Fri, Christmas) PROMETHEUS outreach run #12: holiday hold, 0 sent
+**Replies:** none since Dec 24. Nothing sent on Christmas: cold or bump email today gets buried and reads badly. Creator bumps are still set for Mon Dec 28.
+**Blockers:** none.
+
+---
+
 ## 2026-12-24 (Thu, Christmas Eve) PROMETHEUS outreach run #11: hold day, 0 sent
 **Scoreboard** (Supabase): 41 accounts total, 0 today, 2 in the last 7 d. Email/gso/join visits: 12 all-time (no change).
 **Replies:** none new since Dec 23. Anna has no account yet, and `anna50` is still staged, not live (no deploy since Dec 23 04:05 ET).

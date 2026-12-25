@@ -183,13 +183,14 @@ async function fillSlides(deck,idx,onProg,how){
   if(got.length)saveDeck(deck);if(bad)throw bad;if(!got.length&&idx.length)throw Object.assign(new Error("The AI's answer came back empty. Try again."),{code:"empty"})}
 
 const cut=(v,n)=>String(v==null?"":v).trim().slice(0,n);
+const cutW=(v,n)=>{const s=String(v==null?"":v).trim();return s.length<=n?s:s.slice(0,n-1).replace(/\s+\S*$/,"")+"…"}; /* never mid-word */
 function apply(s,x,title){const A=(v,n)=>(Array.isArray(v)?v:[]).slice(0,n);
   if(title&&cut(x.h,160))s.h=cut(x.h,160);
   s.b=A(x.b,M.kind(s.type)==="table"?2:5).map(v=>cut(v,240)).filter(Boolean);s.notes=cut(x.notes,900);s.src=cut(x.src,90);s.ok=true;
   const kp=A(x.kpis,4).filter(k=>k&&cut(k.v,40)).map(k=>({v:cut(k.v,40),l:cut(k.l,60)}));s.kpis=kp.length>1?kp:null;
   const c=x.chart,it=c?A(c.items,8).filter(q=>q&&isFinite(+q.v)):[];s.chart=it.length>=3?{label:cut(c.label,60),unit:cut(c.unit,20),items:it.map(q=>({k:cut(q.k,28),v:+q.v}))}:null;
   const t=x.table,rw=t?A(t.rows,6).filter(r=>Array.isArray(r)&&r.some(Boolean)):[];s.table=t&&Array.isArray(t.head)&&t.head.length>=2&&rw.length?{head:t.head.slice(0,5).map(v=>cut(v,40)),rows:rw.map(r=>t.head.slice(0,5).map((_,j)=>cut(r[j],160)))}:null;
-  const p=A(x.phases,5).filter(z=>z&&z.t);s.phases=p.length>=2?p.map(z=>({t:cut(z.t,60),when:cut(z.when,40),d:cut(z.d,220)})):null;
+  const p=A(x.phases,5).filter(z=>z&&z.t);s.phases=p.length>=2?p.map(z=>({t:cut(z.t,60),when:cutW(z.when,40),d:cut(z.d,220)})):null;
   const tr=A(x.tree,4).filter(z=>z&&z.t);s.tree=tr.length>=2?tr.map(z=>({t:cut(z.t,80),sub:A(z.sub,3).map(v=>cut(v,110)).filter(Boolean),a:cut(z.a,120)})):null;
   /* one main visual per slide, the one its type asks for */
   const kd=M.kind(s.type);if(kd!=="table")s.table=null;if(kd!=="phases")s.phases=null;if(kd!=="tree")s.tree=null;if(kd!=="bullets"){s.chart=null;s.kpis=null}if(s.chart)s.kpis=null}

@@ -43,6 +43,20 @@ test("a number the case gives is never lost, however the AI writes it", () => {
   for (const v of ["=12*8%*3", "500-120", "(10+12)/2", "Q3 2024 and 7", "n/a", ""]) assert.equal(plain(v, true), v, "left alone: " + v);
 });
 
+test("a company's own figures are never assumed, judgement calls may be", () => {
+  const T = "Harbor Lane (made up). EBITDA is $62 million and net debt is $40 million. Listed peers trade at 8.5x to 10.5x EBITDA. The DCF gives $590 million to $690 million. Bid 1 is $640 million, all cash. Bid 2 is $585 million in cash plus up to $80 million more.", v = (x, src = "") => ({ src, v: x });
+  // what the live AI sent on Dec 25: a buyer the case never describes
+  const m = toModel("ib", { cur: "$", f: { ebitda: v("62", "EBITDA is $62 million"), netDebt: v("40", "net debt is $40 million"), acqNI: v("300"), acqShares: v("100"), acqPrice: v("50"), tgtNI: v("37.2"), dealPrice: v("640", "$640 million"), debtRate: v("6"), tax: v("25"), synergies: v("10") },
+    methods: [{ src: "8.5x to 10.5x", name: "Peers", low: "8.5", high: "10.5", basis: "x EBITDA" }, { src: "", name: "DCF", low: "590", high: "690", basis: "$M" }], offers: [{ src: "", name: "Bid 1", value: "640", cash: "640" }, { src: "", name: "Bid 2", value: "=585+80", cash: "585" }, { src: "", name: "Invented bid", value: "777", cash: "700" }] }, T);
+  assert.deepEqual(globalThis.MA_DECKMATH.ready("ib", m), ["football", "bids"], "no accretion slide out of thin air");
+  for (const id of ["acqNI", "acqShares", "acqPrice", "tgtNI", "synergies"]) assert.equal(m.f[id].v, null, id); assert.equal(m.f.debtRate.v, 6); assert.equal(m.f.ebitda.v, 62);
+  assert.deepEqual(m.t.offers.map((o) => o.name), ["Bid 1", "Bid 2"]); assert.equal(m.t.offers[1].value, 665);
+  const pe = toModel("pe", read({ exit: "13", growth: "8" }), PE.replace("up 9% a year for the last three years", "and growing")); assert.equal(pe.f.exit.v, 13); assert.equal(pe.f.growth.v, 8); assert.equal(pe.f.growth.src, "");
+  const rx = toModel("rx", { cur: "$", f: { ebitda: v("95", "EBITDA is $95 million"), cash: v("45", "$45 million of cash"), burn: v("6", "burning $6 million a month"), spare: v("=45-6*3"), costs: v("20") }, debt: [] }, "EBITDA is $95 million. It has $45 million of cash and is burning $6 million a month. 3 plants lose money.");
+  assert.equal(rx.f.spare.v, 0); assert.equal(rx.f.costs.v, 0); assert.equal(rx.f.cash.v, 45);
+  assert.match(prompts.facts({ track: "ib", text: T, q: "", n: 10 }), /Never assume a company's own figures/);
+});
+
 test("a blank the code can't settle gets a second reading, still one AI use", async () => {
   const text = PE.replace("Capex is $7 million a year.", "Capex fell from $9 million to $7 million a year.");
   let sent = ai(read({ capex: "" }), read(), STORY), r = await call({ action: "storyline", track: "pe", text }, "pro"), j = await r.json();

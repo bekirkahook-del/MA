@@ -205,6 +205,13 @@ function gaps(k,m,text){const D=INPUTS[track(k)],o=tidy(k,m),S=String(text||"").
     if(!seen)return;const one=!unclear&&vals.size===1?[...vals][0]:null;if(x.def&&!one)return;out.push({id,label,found:one?{v:one[0],src:one[1]}:null})});
   const T={debt:["amt"],pl:["was","now"],size:["v"]};D.t.forEach(t=>T[t.id]&&noNum(o.t[t.id],...T[t.id]).forEach(r=>out.push({id:t.id,label:r.name,row:true,found:null})));
   return out}
+/* Dec 25: the Bid Desk assumed a buyer's profit, shares and share price the case never gave, and called the deal "2.8% accretive".
+   A company's own figures come from the case or not at all; only judgement calls (growth, tax, exit, rates, odds) may be assumed. Not used on what the user types. */
+const OWN=["ebitda","netDebt","acqNI","acqShares","acqPrice","tgtNI","dealPrice","synergies","capex","leverage","price","eps","cash","burn","spare","costs"],OWNROWS=["methods","offers","debt","pl"];
+function ground(k,m,text){const o=tidy(k,m),is=known(text),D=INPUTS[track(k)];D.f.forEach(([id,,u])=>{const x=o.f[id];if((id==="spare"||id==="costs")&&/^= /.test(x.src)&&!x.def)x.src="",x.v=null; /* "cash less three months of burn" is a guess, not a case figure */
+    if(OWN.includes(id)&&x.v!==null&&!x.def&&!x.src&&!inUnit(String(text||""),u).some(f=>f.v===x.v))o.f[id]={v:null,src:""}}); /* in the case but not quoted: keep it, marked to check */
+  /* a row goes only if not one of its numbers is in the case */
+  D.t.forEach(t=>{if(OWNROWS.includes(t.id))o.t[t.id]=o.t[t.id].filter(r=>r.src||t.cols.some(([c,,ty])=>ty==="num"&&c!=="rank"&&r[c]!==null&&is(r[c])))});return o}
 const fill=(k,m,text)=>{const o=tidy(k,m);gaps(k,o,text).forEach(g=>{if(g.found)o.f[g.id]={v:g.found.v,src:g.found.src}});return o};
 /* two readings of the same case: keep the first, take from the second what the first lacks */
 const merge=(k,a,b)=>{const D=INPUTS[track(k)],o=tidy(k,a),z=tidy(k,b);D.f.forEach(([id,,u])=>{const x=o.f[id],y=z.f[id];if(u!=="dir"&&y.v!==null&&!y.def&&(x.v===null||x.def||!x.src&&y.src))o.f[id]=y});D.t.forEach(t=>{if(!o.t[t.id].length)o.t[t.id]=z.t[t.id]});return o};
@@ -222,5 +229,5 @@ const kind=t=>isCalc(t)?"calc":(TYPES[t]||[,"bullets"])[1];
 /* only types this track can really show */
 const okType=(k,t,m)=>USE[track(k)].includes(t)||t==="title"||!!view(k,t,m)?t:"analysis";
 
-root.MA_DECKMATH={calc,known,FIG,audit,TYPES,USE,typeName,kind,okType,CUR,TRACKS,INPUTS,VIEWS,track,tidy,vals,lbo,maxEntry,merger,waterfall,npv,view,ready,facts,isCalc,gaps,fill,merge,wrote};
+root.MA_DECKMATH={calc,known,FIG,audit,TYPES,USE,typeName,kind,okType,CUR,TRACKS,INPUTS,VIEWS,track,tidy,vals,lbo,maxEntry,merger,waterfall,npv,view,ready,facts,isCalc,gaps,fill,ground,merge,wrote};
 })(typeof globalThis!=="undefined"?globalThis:window);

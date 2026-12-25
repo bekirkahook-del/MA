@@ -32,7 +32,7 @@ function layout(t, k) {
   const kind = M.kind(t);
   if (kind === "pillars") return `"b" = exactly 3 supporting pillars, each "Pillar: one-line proof"`;
   if (kind === "table") return `"table" with head ${JSON.stringify(head(t, k))} and 3-5 rows${t === "risks" ? " (Impact is High, Medium or Low)" : ""}; cells under 14 words`;
-  if (kind === "phases") return t === "catalysts" ? `"phases" with 3-4 catalysts in time order (t = the event, when = the date or window from the case, d = why it moves the stock)` : `"phases" with 3-4 steps in time order (t = step, when = timing, d = what happens and who owns it)`;
+  if (kind === "phases") return t === "catalysts" ? `"phases" with 3-4 catalysts in time order (t = the event, when = the date or window from the case in at most 5 words, d = why it moves the stock)` : `"phases" with 3-4 steps in time order (t = step, when = timing in at most 5 words, d = what happens and who owns it)`;
   if (kind === "tree") return `"tree": the case question split into 3 branches that do not overlap, each with 2-3 sub-questions, and "a" = what the case shows for that branch in under 12 words`;
   return `"b" = 3-4 bullets (max 16 words each); plus "kpis" with 2-4 big case figures, or "chart" when the case gives at least 3 comparable numbers (not both)`;
 }
@@ -65,7 +65,8 @@ How to fill them:
 - Fill in every input the case gives, even one mentioned once in passing (capital spending, tax, holding period, synergies). A blank is left out of the math, so leaving out a figure the case gives makes the answer wrong.
 - Every "v" and every number column is a string holding a plain number in the unit shown, with no symbols: $1.35 billion in a $M field is "1350", 6% is "6".
 - If a figure has to be worked out from case numbers, write the sum, never the answer: "=12*8%*3". The program does the arithmetic.
-- If the case doesn't give a figure the analysis can't run without, put a sensible assumption and leave "src" as "". The user will see it marked as an assumption. Leave "v" as "" only when the case says nothing about that figure and this case doesn't call for that kind of analysis.
+- Never assume a company's own figures (its EBITDA, profit, shares, share price, debt, cash, savings, or a bid). If the case doesn't give one, leave "v" as "": that analysis is simply skipped.
+- Judgement calls the case leaves open (growth, tax rate, interest rate, exit multiple, holding period, odds) may be a sensible assumption: put it in "v" and leave "src" as "". The user will see it marked as an assumption.
 - Use the asking price or the price being debated as the entry price. For a range, use the midpoint. ${EXTRA[p.track] || ""}
 - "cur" is the case's currency symbol.
 Return JSON {"cur":string,"f":{${D.f.map(([id]) => `"${id}":{"src":string,"v":string}`).join(",")}}${D.t.map((t) => `,"${t.id}":[{"src":string,${t.cols.map(([c]) => `"${c}":string`).join(",")}}]`).join("")}}.`; },
@@ -108,7 +109,7 @@ Return JSON {"scores":[{"s":number,"why":string}] (same order as the criteria),"
 const EXTRA = {
   ib: "Put each valuation method the case gives in methods. A bid's value is its full headline value; cash is only what is certain at closing.",
   hf: "Give three cases named Bull, Base and Bear whose odds add up to 100.", er: "Give three cases named Bull, Base and Bear whose odds add up to 100.",
-  rx: "List debt from first paid to last paid. Claims that rank equally get the same rank number.",
+  rx: "List debt from first paid to last paid. Claims that rank equally get the same rank number. Leave spare cash and bankruptcy costs blank unless the case states them.",
   mc: "Use pl only when the case compares profit in two periods, and list every revenue and cost line so they add up to profit. Use size only when the case asks how big a market is. Use opts for choices the case puts a cost or yearly gain on.",
 };
 function article(w) { return (/^[aeiou]/i.test(w) ? "an " : "a ") + w.toLowerCase(); }
@@ -139,7 +140,7 @@ export function plain(v, big) {
 export const toModel = (track, r, text) => { const D = M.INPUTS[track], x = r && typeof r === "object" ? r : {}, f = {}, F = x.f && typeof x.f === "object" ? x.f : {};
   D.f.forEach(([id, , u]) => { const y = F[id]; if (y && typeof y === "object") f[id] = u === "dir" ? y : { ...y, v: plain(y.v, /M$/.test(u)) }; });
   const rows = (t) => (Array.isArray(x[t.id]) ? x[t.id] : []).filter((q) => q && typeof q === "object").map((q) => ({ ...q, ...Object.fromEntries(t.cols.filter((c) => c[2] === "num").map(([c, l]) => [c, plain(q[c], /\$M/.test(l) || q.basis === "$M")])) }));
-  return M.fill(track, M.audit(track, { cur: x.cur, f, t: Object.fromEntries(D.t.map((t) => [t.id, rows(t)])) }, text), text); };
+  return M.fill(track, M.ground(track, M.audit(track, { cur: x.cur, f, t: Object.fromEntries(D.t.map((t) => [t.id, rows(t)])) }, text), text), text); };
 
 // validates and trims what the browser sends, so a prompt can't be bent into something else
 export function parseInput(body) {

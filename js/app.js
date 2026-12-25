@@ -1018,7 +1018,14 @@ function mergeVal(a,b,aNew,k){if(a===undefined||a===null)return b===undefined?a:
 /* +time/-time logs: keep whichever decision is newest for each id */
 const mergeLog=(a,b)=>{const o=Object.assign({},a||{});for(const [id,v] of Object.entries(b||{}))if(!(id in o)||Math.abs(+v||0)>Math.abs(+o[id]||0))o[id]=v;return o};
 const applyLog=(lists,log)=>{const out=new Set();lists.forEach(l=>(Array.isArray(l)?l:[]).forEach(id=>{if(!(id in log)||log[id]>0)out.add(id)}));Object.entries(log).forEach(([id,v])=>{if(v>0)out.add(id)});return [...out]};
-function mergeState(L,R,lNew){const o={};const lk=L._kt||{},rk=R._kt||{};for(const k of new Set([...Object.keys(L),...Object.keys(R)])){
+/* Reset (Settings > Your data), Dec 25, 2026. Merging only moves progress up, so a reset used to come straight back from the cloud copy
+   or a second device. A reset now stamps _rst (progress) or _clr (everything): when two copies meet, the one that hasn't seen the
+   newest reset drops those fields first. Things that aren't practice progress (Pro, free-trial and free-try records, club, league) stay. */
+const RST_KEYS=["best","placed","rapid","daily","frozen","newsq","mock","mockXP","mockBest","superdays","sdDraft","xpLog","lvlLog","deals","models","certs","cases","casePractice","coffee","quests","questXP","finals","badges","ach","events","review","qstat","qDays","qLast","fcs","wk","rdHist","rankSeen","lastTrack"];
+const CLR_KEEP=["pro","proEver","trialUsed","sdFreeUsed","rw","league","gauntlet","lastSeason","lastSeasonRank","titles","club","clubNo","_fl","_ci","_cn","acq","seeded","onboardSkip","_t","_kt","_synced","_rst","_clr"];
+function dropReset(x,other){const r=(other._rst||0)>(x._rst||0),c=(other._clr||0)>(x._clr||0);if(!r&&!c)return x;const y={};
+  for(const k of Object.keys(x))if(!(c&&!CLR_KEEP.includes(k))&&!(r&&RST_KEYS.includes(k)))y[k]=x[k];return y}
+function mergeState(L,R,lNew){{const l=dropReset(L,R);R=dropReset(R,L);L=l}const o={};const lk=L._kt||{},rk=R._kt||{};for(const k of new Set([...Object.keys(L),...Object.keys(R)])){
     if(k==="_fl"||k==="_ci"||k==="_cn"){o[k]=mergeLog(L[k],R[k]);continue}
     if(k==="_kt"){o[k]=Object.assign({},lk);for(const [x,t] of Object.entries(rk))o[k][x]=Math.max(o[k][x]||0,t||0);continue}
     if(SYNC_WHOLE.includes(k)&&(lk[k]||rk[k])&&lk[k]!==rk[k]){o[k]=((lk[k]||0)>(rk[k]||0)?L[k]:R[k])??L[k]??R[k];continue}
@@ -1037,8 +1044,8 @@ async function cloudPull(){if(!DB||!myId){cloudState="off";renderSyncRow();retur
     let gotNew=false,needPush=!remote;
     if(remote){
       if(S._synced&&S._synced!==myId){S=Object.assign(JSON.parse(S_DEFAULT),remote);gotNew=true}
-      else{const before=stateSig(S),xb=totalXP();const m=mergeState(S,remote,(S._t||0)>=rt);
-        S=Object.assign(JSON.parse(S_DEFAULT),m);gotNew=stateSig(S)!==before&&totalXP()>=xb;needPush=stateSig(S)!==stateSig(Object.assign(JSON.parse(S_DEFAULT),remote))}}
+      else{const before=stateSig(S),xb=totalXP(),rb=S._rst||0;const m=mergeState(S,remote,(S._t||0)>=rt);
+        S=Object.assign(JSON.parse(S_DEFAULT),m);gotNew=stateSig(S)!==before&&(totalXP()>=xb||(S._rst||0)>rb);needPush=stateSig(S)!==stateSig(Object.assign(JSON.parse(S_DEFAULT),remote))}}
     S._synced=myId;
     /* where this account came from (owner's Accounts table): the browser's visitor id ties it to that visitor's first visit + source */
     if(!S.acq){try{const LSg=k=>localStorage.getItem(k)||"",q=new URLSearchParams(location.search);let ref="";try{const h=new URL(document.referrer).hostname.replace(/^www\./,"");if(h&&!/mnaprep\.com$/.test(h))ref=h}catch(e){}
@@ -1228,7 +1235,7 @@ function renderTrackPage(){const el=$("#trackPage"),tr=curTrack&&T(curTrack);if(
   const rows=tr.levels.map((_,i)=>(i===Math.ceil(n/2)&&n>=6?`<div class="vmile ${cur>=i?"done":""}"><i></i>Halfway there</div>`:"")+step(i)).join("");
   el.style.setProperty("--tc",col);el.dataset.tk=tr.id;
   el.innerHTML=`<button class="tp-back" type="button"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3.5M7.5 3.5 3 8l4.5 4.5"/></svg>All tracks</button>
-  <section class="tp-hero"><div class="tp-hero-t"><small>${c===n?"Track complete":c?"In progress":"Ready to start"}</small><h2>${tr.name}</h2><p>${tr.tag}. ${tr.desc}</p>
+  <section class="tp-hero"><div class="tp-hero-t"><small>${c===n?"Track complete":c?"In progress":"Ready to start"}</small><h2 aria-level="1">${tr.name}</h2><p>${tr.tag}. ${tr.desc}</p>
     <div class="tp-hero-b">${cur<n?`<button class="tp-go tp-go-big" data-l="${cur}" type="button">${c?"Continue":"Start"}: ${tr.levels[cur].n}</button>`:""}<button class="tp-diff" type="button">${d} · change</button></div></div>
     <div class="tp-ring" style="--p:${pct}"><div><b>${pct}%</b><small>${c} of ${n} levels</small></div></div></section>
   <div class="tp-stats"><div><b>${c}/${n}</b><small>levels cleared</small></div><div><b>${stars}</b><small>stars earned</small></div><div><b>${DAILY_CAP}</b><small>new levels a day</small></div></div>
@@ -1427,7 +1434,7 @@ function renderCompete(){
   const pk=profKey();const onPath=x=>boardPath==="all"||pk==="all"||x.p.id===myId||(boardMetric==="gauntlet"?(x.p.gPath||"all")===pk:x.p.path===pk);
   const ranked=players.map(p=>({p,v:mVal(p)})).filter(x=>x.v>=0&&(boardMetric!=="xp"||x.v>0||x.p.id===myId)&&onPath(x)).sort((a,b)=>b.v-a.v);
   const myPos=ranked.findIndex(x=>x.p.id===myId);
-  const status=dbState==="off"?"Rankings are available when you sign in. Your progress saves on this device.":dbState==="error"?"Rankings couldn't load right now.":dbState==="readonly"?"You can view the rankings. Posting your stats needs contributor access to this page.":dbState==="loading"?"Loading rankings…":`${players.length} player${players.length===1?"":"s"} on this page.`;
+  const status=dbState==="off"?"Rankings are available when you sign in. Your progress saves on this device.":dbState==="error"?"Rankings couldn't load right now.":dbState==="readonly"?"You can view the rankings. Posting your stats needs contributor access to this page.":dbState==="loading"?"Loading rankings…":`${players.length} player${players.length===1?"":"s"} so far.`;
   $("#cmpMe").innerHTML=`<div class="me-row"><div class="me-id">${avatar(myId||"me",myName||"You",64)}<div><div class="label">Your profile · ${rankName(r)}</div><div class="me-name">${esc(myName||"You")}${S.profile.headline?`<small>${esc(S.profile.headline)}</small>`:""}</div>
      <div class="note">${[S.profile.school,S.profile.grad&&("Class of "+S.profile.grad),S.profile.target&&("Targeting "+S.profile.target)].filter(Boolean).map(esc).join(" · ")||"Add your school, experience and skills so others know who they're up against."}</div></div></div>
      <div class="actions" style="margin:0"><button class="ghost" id="viewsBtn">${viewersOf(myId).length} profile view${viewersOf(myId).length===1?"":"s"}</button><button class="ghost" id="shareBtn">Share card</button><button class="ghost" id="viewMe">View public profile</button><button class="btn sm" id="editMe">Edit profile</button></div></div>
@@ -1452,7 +1459,7 @@ function renderCompete(){
   $("#boardStatus").textContent=status;
   /* podium + "you" card on top of the list (Nov 24, 2026) */
   const podium=ranked.length>=3&&boardMetric!=="schools"?`<div class="bd-pod">${[1,0,2].map(i=>{const x=ranked[i];return `<button class="bd-pp p${i+1}" data-pp="${esc(x.p.id)}">${avatar(x.p.id,displayName(x.p.id),i===0?64:50)}<b>${esc(displayName(x.p.id))}</b><span class="bd-v">${mFmt(x.v)}</span><span class="bd-step">${i+1}</span></button>`}).join("")}</div>`:"";
-  const youCard=myPos>=0&&ranked.length>1&&boardMetric!=="schools"?`<div class="bd-you">${myPos===0?`<b>You're #1</b><span>${ranked[1]?`${mFmt(ranked[0].v-ranked[1].v)} ahead of ${esc(displayName(ranked[1].p.id))}. Keep it.`:""}</span>`:`<b>You're #${myPos+1} of ${ranked.length}</b><span>${mFmt(ranked[myPos-1].v-ranked[myPos].v)} behind <b>${esc(displayName(ranked[myPos-1].p.id))}</b> (#${myPos})</span>`}</div>`:"";
+  const youCard=myPos>=0&&ranked.length>1&&boardMetric!=="schools"?`<div class="bd-you">${myPos===0?`<b>You're #1</b><span>${ranked[1]?`${mFmt(ranked[0].v-ranked[1].v)} ahead of ${esc(displayName(ranked[1].p.id))}. Keep it.`:""}</span>`:`<b>You're #${myPos+1} of ${boardMetric==="xp"&&(pk==="all"||boardPath==="all")?players.length:ranked.length}</b><span>${mFmt(ranked[myPos-1].v-ranked[myPos].v)} behind <b>${esc(displayName(ranked[myPos-1].p.id))}</b> (#${myPos})</span>`}</div>`:"";
   $("#board").innerHTML=ranked.length?`${youCard}${podium}<ol class="board">${ranked.slice(0,25).map((x,i)=>`<li><button class="brow ${x.p.id===myId?'me':''}" data-p="${esc(x.p.id)}"><span class="pos">${i<3?["1st","2nd","3rd"][i]:i+1}</span><span class="avslot"></span><span class="who"><span class="nm"></span><small>${esc([RANKS[x.p.rank||0][0],x.p.school].filter(Boolean).join(" · "))}</small></span><span class="val">${mFmt(x.v)}</span></button></li>`).join("")}</ol>
      ${myPos>=25?`<p class="note">You're #${myPos+1} on ${mLabel.toLowerCase()}.</p>`:""}`:`<p class="note">${boardMetric==="gauntlet"?"No Gauntlet scores this week yet. Be first.":boardMetric==="mock"?"Players appear here after 3 graded interview answers.":"No one on the board yet."}</p>`;
   $("#board").querySelectorAll(".bd-pp").forEach(b=>b.onclick=()=>{const x=ranked.find(r=>r.p.id===b.dataset.pp);if(x)showPlayer(x.p)});
@@ -1826,10 +1833,10 @@ function renderRoad(){let tot=0,dn=0;if(!YOPEN.size&&!renderRoad._o){renderRoad.
 let editId=null;
 function renderCRM(){const real=S.contacts,t=today();
   const due=real.filter(c=>c.next&&c.next<=t&&c.status!=="Referred").length,chats=real.filter(c=>["Chatted","Follow up","Referred"].includes(c.status)).length;
-  $("#crmStats").innerHTML=`<span class="pill go">${real.length} contacts</span><span class="pill ok">${chats} chats</span><span class="pill ${due?'warn':''}">${due} follow-up${due===1?"":"s"} due</span>`;
+  $("#crmStats").innerHTML=`<span class="pill go">${real.length} contact${real.length===1?"":"s"}</span><span class="pill ok">${chats} chat${chats===1?"":"s"}</span><span class="pill ${due?'warn':''}">${due} follow-up${due===1?"":"s"} due</span>`;
   const sorted=[...real].sort((a,b)=>(a.next||"9999").localeCompare(b.next||"9999"));
   const hasEx=real.some(c=>c.ex);
-  $("#crmTbl").innerHTML=real.length?`<table class="crm"><thead><tr><th>Name</th><th>Firm / role</th><th>Status</th><th>Last</th><th>Follow up</th><th>Notes</th><th></th></tr></thead><tbody>${sorted.map(c=>{const od=c.next&&c.next<=t&&c.status!=="Referred";
+  $("#crmTbl").innerHTML=real.length?`<table class="crm"><thead><tr><th>Name</th><th>Firm / role</th><th>Status</th><th>Last</th><th>Follow up</th><th>Notes</th><th aria-label="Actions"></th></tr></thead><tbody>${sorted.map(c=>{const od=c.next&&c.next<=t&&c.status!=="Referred";
     return `<tr class="${od?'overdue':''}"><td><b>${esc(c.name)}</b>${c.ex?'<span class="ex-tag">Example</span>':""}<br><span class="note">${esc(c.conn)}</span></td><td>${esc(c.firm)}<br><span class="note">${esc(c.role)}</span></td><td class="nw">${esc(c.status)}</td><td class="nw">${esc(c.last)}</td><td class="nw">${esc(c.next)}${od?' <span class="pill warn">due</span>':""}</td><td>${esc(c.notes)}</td><td class="nw" data-id="${esc(c.id)}"><button class="rowbtn" data-a="draft">Draft email</button><button class="rowbtn" data-a="edit">Edit</button><button class="rowbtn" data-a="del">Delete</button></td></tr>`}).join("")}</tbody></table>${hasEx?'<p class="note">Rows tagged Example are samples. <button class="rowbtn" id="clrEx">Remove examples</button></p>':""}`
     :`<p class="note">No contacts yet. Add the first alum you plan to email above.</p>`;
   if($("#clrEx"))$("#clrEx").onclick=()=>{S.contacts=S.contacts.filter(c=>!c.ex);save();renderCRM();render()};
@@ -2442,8 +2449,10 @@ function renderSettings(keep){const st=S.settings;const el=$("#settings");const 
   $("#expBtn").onclick=async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(code);toast("Backup code copied")}catch(e){$("#impTxt").value=code;$("#impTxt").select();toast("Select and copy the code in the box")}};
   $("#impBtn").onclick=()=>{try{const o=safeJSON(decodeURIComponent(escape(atob($("#impTxt").value.trim()))));if(!o||typeof o!=="object"||!o.best)throw 0;S=Object.assign(S,o);save();applySettings();applyProUI();render();renderCRM();renderFirms();renderMock();renderSettings(true);toast("Progress restored")}catch(e){toast("That code didn't work. Copy it again and paste the whole thing.")}};
   const confirmIn=(box,label,fn)=>{const b=$(box);b.innerHTML=`<span class="confirm">Sure? <button class="ghost danger" data-y>${label}</button><button class="ghost" data-n>Cancel</button></span>`;b.querySelector("[data-y]").onclick=fn;b.querySelector("[data-n]").onclick=()=>renderSettings(true);b.querySelector("[data-n]").focus()};
-  $("#rstBtn").onclick=()=>confirmIn("#rstBox","Yes, reset",()=>{Object.assign(S,{best:{},rapid:0,daily:{},newsq:{},mock:0,mockXP:0,mockBest:{},xpLog:{}});save();render();renderMock();renderSettings(true);toast("Progress reset")});
-  $("#clrBtn").onclick=()=>confirmIn("#clrBox","Yes, clear all",()=>{const g=S.gauntlet,l=S.league;S={pro:{},grades:{},league:l||{},superdays:[],settings:{},best:{},rapid:0,daily:{},newsq:{},mock:0,mockXP:0,mockBest:{},gauntlet:g,profile:{},road:{},contacts:[],targets:{},seeded:true,xpLog:{}};save();applySettings();applyProUI();render();renderCRM();renderFirms();renderMock();renderSettings(true);toast("Everything cleared")});
+  const wipeState=keys=>{const d=JSON.parse(S_DEFAULT);keys.forEach(k=>{if(k in d)S[k]=d[k];else delete S[k]})};
+  const afterWipe=()=>{["render","renderMock","renderDeals","renderSubUI","renderRoad","renderCRM","renderFirms","renderApps","renderCal","renderPlan","renderCompete"].forEach(f=>{try{if(typeof window[f]==="function")window[f]()}catch(e){}});renderSettings(true);try{syncSoon()}catch(e){}};
+  $("#rstBtn").onclick=()=>confirmIn("#rstBox","Yes, reset",()=>{wipeState(RST_KEYS);S._rst=Date.now();save();afterWipe();toast("Progress reset")});
+  $("#clrBtn").onclick=()=>confirmIn("#clrBox","Yes, clear all",()=>{wipeState(Object.keys(S).filter(k=>!CLR_KEEP.includes(k)));S.seeded=true;S._rst=S._clr=Date.now();save();applySettings();applyProUI();afterWipe();toast("Everything cleared")});
 }
 
 /* FEATURES */
@@ -2725,7 +2734,7 @@ function cheatPop(a){const f=Object.values(CHEATS).flat().find(x=>x[0]===a);if(!
   $("#csPractice").onclick=()=>{closePanel();try{showTab("practice");openGroup("practice","drills")}catch(e){}};$("#csClose").onclick=closePanel}
 function renderCheats(){const el=$("#cheats");if(!el)return;if(window.cheatKey===undefined)window.cheatKey=typeof profKey==="function"?profKey():"all";const k=CHEATS[window.cheatKey]?window.cheatKey:"all";const list=CHEATS[k];if(!el._ck){el._ck=1;el.addEventListener("click",e=>{const b=e.target.closest("[data-ck]");if(b){window.cheatKey=b.dataset.ck;renderCheats();return}const c=e.target.closest("[data-cpop]");if(c)cheatPop(c.dataset.cpop)});el.addEventListener("keydown",e=>{const c=e.target.closest&&e.target.closest("[data-cpop]");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();cheatPop(c.dataset.cpop)}})}
   el.innerHTML=`<p class="hint">${k==="all"?"The formulas that come up most across every path.":`The formulas that come up most in ${PROFS.find(x=>x[0]===k)[1]} interviews.`} Know them cold, then practice them in Practice.</p><div class="cats" role="group" aria-label="Choose a path" style="margin:4px 0 14px">${[["all","All paths"],["ib","Investment Banking"],["pe","Private Equity"],["hf","Hedge Funds & Markets"],["rx","Restructuring"],["mc","Consulting"]].map(([v,l])=>`<button class="chip" type="button" data-ck="${v}" aria-pressed="${v===k}">${l}</button>`).join("")}</div>
-   <dl class="cheat">${list.map(([a,b])=>`<div class="cs-item" role="button" tabindex="0" data-cpop="${esc(a)}" aria-label="Explain ${esc(a)}"><dt>${esc(a)} <span class="cs-more">Explain →</span></dt><dd>${esc(b)}</dd>${CHEAT_SIMPLE[a]?`<dd class="cs-plain"><span>In plain words:</span> ${esc(CHEAT_SIMPLE[a])}</dd>`:""}</div>`).join("")}</dl>`}
+   <div class="cheat">${list.map(([a,b])=>`<div class="cs-item" role="button" tabindex="0" data-cpop="${esc(a)}" aria-label="Explain ${esc(a)}"><b class="ck-t">${esc(a)} <span class="cs-more">Explain →</span></b><span class="ck-d">${esc(b)}</span>${CHEAT_SIMPLE[a]?`<span class="ck-d cs-plain"><span>In plain words:</span> ${esc(CHEAT_SIMPLE[a])}</span>`:""}</div>`).join("")}</div>`}
 
 
 function renderChal(){const el=$("#chal");if(!el)return;const pc=(typeof prof==="function"&&prof().chal)||null;const LIST=pc?CHAL.filter(c=>pc.includes(c.id)):CHAL;const n=LIST.filter(c=>S.models&&S.models[c.id]).length,fr=LIST.filter(c=>!c.pro).length;
@@ -4502,7 +4511,7 @@ function renderPath(){
   const cols=`72px repeat(${tot},minmax(42px,1fr))`;
   const ageRow=Array.from({length:tot},(_,i)=>{const a=rows[0].age+i;return `<span class="pg-age">${tot>16&&i%2?"":a}</span>`}).join("");
   const stageRow=rows.map((r,i)=>`<button class="pg-stage${r.school?" sch":""}${i===pathSel?" on":""}" data-i="${i}" style="--i:${i};grid-column:span ${r.y};--c:${PATH_CAT[r.c][1]}" title="${esc(r.n)}, age ${r.age}–${r.age+r.y}"><b>${esc(r.school?({hs:"HS","Freshman year":"Fr","Sophomore year":"So","Junior year":"Jr","Senior year":"Sr"}[r.k==="hs"?"hs":r.n]||r.n):r.n)}</b><small>${r.y} yr${r.y===1?"":"s"}</small></button>`).join("");
-  const metRows=MET.map(([k,l,c])=>`<span class="pg-lab">${l}</span>`+rows.map((r,i)=>`<span class="pg-cell${i===pathSel?" on":""}" data-i="${i}" style="--i:${i+1};grid-column:span ${r.y};background:color-mix(in srgb, ${c} ${r[k]>0?r[k]*13:0}%, transparent)" title="${l}: ${lvl(r[k])}">${lvl(r[k])}</span>`).join("")).join("");
+  const metRows=MET.map(([k,l,c])=>`<span class="pg-lab">${l}</span>`+rows.map((r,i)=>`<span class="pg-cell${i===pathSel?" on":""}" data-i="${i}" style="--i:${i+1};grid-column:span ${r.y};background:color-mix(in srgb, ${c} ${r[k]>0?r[k]*11:0}%, transparent)" title="${l}: ${lvl(r[k])}">${lvl(r[k])}</span>`).join("")).join("");
   const plSig=JSON.stringify(rows.map(r=>[r.k,r.y,r.age])),plSigNew=plSig!==window._plSig;window._plSig=plSig;
   const detailHTML=sel=>`  <article class="card pl-det pl-swap" style="--c:${PATH_CAT[sel.c][1]}">
     <div class="pl-ch"><div><span class="label">Age ${sel.age}–${sel.age+sel.y} · ${sel.year}–${sel.year+sel.y}</span>${sel.school?`<h3>${esc(sel.n)}</h3>`:`<h3><button class="pl-tt" data-edit="${sel.idx}" title="Edit this step">${esc(sel.n)} <span aria-hidden="true">✎</span></button></h3>`}</div>
@@ -4666,7 +4675,7 @@ function renderPathShare(){const el=$("#plShare");if(!el)return;const P=pathStat
   let cmp="";if(sel){const a=pathStats(P),b=pathStats(sel.P);
     const row=(l,x,y)=>`<tr><th>${l}</th><td>${x}</td><td>${y}</td></tr>`;
     const ageAt=s=>s.buy?`age ${s.buy.age}`:"—";
-    cmp=`<div class="pl-cmp"><h4>You vs ${esc(sel.name)}</h4><div class="tbl-wrap"><table class="pl-ct"><thead><tr><th></th><th>You</th><th>${esc(sel.name)}</th></tr></thead><tbody>
+    cmp=`<div class="pl-cmp"><h4>You vs ${esc(sel.name)}</h4><div class="tbl-wrap"><table class="pl-ct"><thead><tr><th>Compare</th><th>You</th><th>${esc(sel.name)}</th></tr></thead><tbody>
       ${row("Goal",esc(a.goal),esc(b.goal))}
       ${row("First job",esc(a.first?a.first.n:"—"),esc(b.first?b.first.n:"—"))}
       ${row("Reach the buy side",ageAt(a),ageAt(b))}
@@ -4736,7 +4745,7 @@ function renderPathShare(){const el=$("#plShare");if(!el)return;const P=pathStat
 .pg-stage.sch{background:var(--paper)}
 .pg-stage.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
 .pg-cell{font-size:11px;text-align:center;padding:6px 2px;border-radius:5px;color:var(--ink);border:1px solid var(--rule);overflow:hidden;white-space:nowrap}
-.pg-cell.on{border-color:var(--ink-2)}
+.pg-cell.on{border-color:var(--ink-2)}:root[data-theme="dark"] .pg-cell{color:#fff}
 .pg-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 .pg-foot .note{margin:0}
 .pl-det{margin-top:14px;border-top:4px solid var(--c)}
@@ -5018,6 +5027,8 @@ function pplCard(p,why){const nm=realName(p.id),rel=pplRel(p),ex=(p.exp||[]).fin
     :`<button class="btn sm ppl-b" data-fo="${esc(p.id)}">+ Connect</button>`;
   return `<div class="ppl-c"><button class="ppl-who" data-open="${esc(p.id)}">${avatar(p.id,nm,44)}<span><b>${esc(nm)}</b><small>${esc(sub)}</small><em>${esc(why||(m?`${m} mutual connection${m===1?"":"s"}`:""))}</em></span></button>${btn}</div>`}
 function renderPeople(){const el=$("#people");if(!el)return;
+  /* the page redraws itself every 30 s: keep the cursor in the search box if someone is typing */
+  const pf=document.activeElement&&document.activeElement.id==="pplQ"?document.activeElement.selectionStart:null;
   if(dbState!=="on"||!myId){el.innerHTML=`<div class="ppl-head"><div><span class="label">Find people</span><h3>Grow your network</h3></div></div>${window.MA_AUTH&&MA_AUTH.session?`<p class="note">Loading students…</p>`:`<p class="note">Make a free account to search students by name, school or firm and connect with them.</p><div class="actions"><button class="btn sm" type="button" onclick="maOpenAuth('up')">Make a free account</button></div>`}`;return}
   const all=PLAYERS.filter(p=>p.id!==myId&&!p.hidden),inc=all.filter(p=>pplRel(p)==="incoming"),conn=all.filter(p=>pplRel(p)==="connected"),req=all.filter(p=>pplRel(p)==="requested");
   const tabs=[["suggest","People you may know"],["inv",`Invitations${inc.length?` (${inc.length})`:""}`],["conn",`Connections (${conn.length})`],["sent",`Sent (${req.length})`]];
@@ -5028,7 +5039,7 @@ function renderPeople(){const el=$("#people");if(!el)return;
    <div class="ppl-search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pplQ" type="search" placeholder="Search by name, school, firm or club" value="${esc(pplQ)}" aria-label="Search people"></div>
    ${pplQ.trim()?`<p class="note ppl-n">${list.length} result${list.length===1?"":"s"}</p>`:`<nav class="seg ppl-tabs">${tabs.map(([k,l])=>`<button data-pt="${k}" aria-pressed="${pplTab===k}">${l}</button>`).join("")}</nav>`}
    <div class="ppl-grid">${list.length?list.map(x=>pplCard(x.p,x.why)).join(""):`<p class="note">${empty}</p>`}</div>`;
-  const q=$("#pplQ");q.oninput=()=>{pplQ=q.value;const pos=q.selectionStart;renderPeople();const n=$("#pplQ");n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}};
+  const q=$("#pplQ");q.oninput=()=>{pplQ=q.value;renderPeople()};if(pf!==null){q.focus({preventScroll:true});try{q.setSelectionRange(pf,pf)}catch(e){}}
   el.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{pplTab=b.dataset.pt;renderPeople()});
   el.querySelectorAll("[data-fo]").forEach(b=>b.onclick=()=>{pplToggle(b.dataset.fo,true);const p=PLAYERS.find(x=>x.id===b.dataset.fo);toast(p&&pplRel(p)==="connected"?`You're now connected with ${realName(p.id).split(" ")[0]}`:"Request sent")});
   el.querySelectorAll("[data-un]").forEach(b=>b.onclick=()=>pplToggle(b.dataset.un,false));

@@ -19,9 +19,10 @@ biggest = D[0]
 body = f"""<div class="tool"><label for="q">Search {len(D)} deals</label><input id="q" type="search" placeholder="Company, industry or deal type (e.g. pharma, private equity)">
 <div class="seg" id="ind" style="margin-top:10px"><button class="on" data-i="">All</button>{''.join(f'<button data-i="{e(i)}">{e(i)}</button>' for i in inds)}</div></div>
 <div class="tbl"><table id="dt"><thead><tr><th>Deal</th><th>Value</th><th>Announced</th><th>Industry</th><th>Type</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="muted" id="none" role="status" hidden>No deals match. Try a company name, an industry like &quot;healthcare&quot;, or clear the search.</p>
 <p class="muted">Values as reported at announcement (equity value unless noted; "~" means press-reported). Sources include Intellizence, FactSet, Dealroom, Yahoo Finance and M&amp;A Prep's daily Wire. Practice explaining these deals in interviews in the <a href="/#deals">Deals section of the app</a>.</p>"""
 js = r"""const q=document.getElementById("q"),rows=[...document.querySelectorAll("#dt tbody tr")];let ind="";
-function f(){const t=q.value.trim().toLowerCase();rows.forEach(r=>{const s=r.dataset.s;r.hidden=!((!t||t.split(/\s+/).every(w=>s.includes(w)))&&(!ind||s.includes(ind.toLowerCase())))})}
+function f(){const t=q.value.trim().toLowerCase();rows.forEach(r=>{const s=r.dataset.s;r.hidden=!((!t||t.split(/\s+/).every(w=>s.includes(w)))&&(!ind||s.includes(ind.toLowerCase())))});document.getElementById("none").hidden=rows.some(r=>!r.hidden)}
 q.oninput=f;document.getElementById("ind").onclick=e=>{const b=e.target.closest("button");if(!b)return;ind=b.dataset.i;document.querySelectorAll("#ind button").forEach(x=>x.classList.toggle("on",x===b));f()};"""
 faqs = [
  (f"What was the biggest M&A deal of the last 12 months?", f"In this list, the largest is {biggest[0]} and {biggest[1]} at {biggest[3]} ({when(biggest[4])}). {biggest[7]}"),

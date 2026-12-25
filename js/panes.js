@@ -41,7 +41,7 @@
     learn:{
       tracks:{i:"book",t:0,h:"Tracks",l:"Short levels, one idea at a time. Clear them to earn stars.",c:()=>[["Levels",num("#sLevels")],["Stars",num("#sStars")]]},
       certs:{i:"medal",t:2,h:"Certifications",l:"Prove a skill once and keep the badge.",x:"+50 XP per cert",c:()=>[["Earned",keys(S.certs)]]},
-      deals:{i:"layers",t:3,h:"Deal breakdowns",l:"Real deals, explained in plain English, with a quiz.",c:()=>[["Deals",num("#dealCount")]]},
+      deals:{i:"layers",t:3,h:"Deal breakdowns",l:"Real deals, explained in plain English, with a quiz.",c:()=>[["Done",String(num("#dealCount")||"").replace(/\s*done$/i,"")]]},
       cheats:{i:"doc",t:1,h:"Cheat sheet",l:"The numbers and formulas to have in your head."}},
     practice:{
       interview:{i:"chat",t:0,h:"Mock interview",l:"One question at a time. Answer out loud or type, then get graded.",c:()=>[["Answered",String(num("#mockCount")||"").replace(/\s*answered$/i,"")]]},
@@ -113,7 +113,10 @@
   /* ---- banner ---- */
   function heroHTML(c){let chips="";try{chips=(c.c?c.c():[]).filter(x=>x[1]!==""&&x[1]!==undefined&&x[1]!==null).map(([k,v])=>`<div class="pn-chip"><b>${String(v).replace(/[<>&]/g,"")}</b><span>${k}</span></div>`).join("")}catch(e){}
     return `<div class="pn-hero pn-t${c.t||0}${c.x?" pn-has-x":""}" data-pn-hero><div class="pn-ic">${svg(c.i)}</div><div class="pn-tx"><h2>${c.h}</h2><p>${c.l}</p>${c.x?`<span class="pn-xp">${c.x}</span>`:""}</div>${chips?`<div class="pn-chips">${chips}</div>`:""}</div>`}
-  function ensureHero(pane,c){let h=pane.querySelector(":scope>[data-pn-hero]");const html=heroHTML(c);
+  function ensureHero(pane,c){
+    /* the banner already says the page name, so don't repeat it right below */
+    pane.querySelectorAll(".sec-head h2").forEach(x=>{if(x.closest("[data-pn-hero]")===null)x.classList.toggle("pn-dup",x.textContent.trim().toLowerCase()===c.h.toLowerCase())});
+    let h=pane.querySelector(":scope>[data-pn-hero]");const html=heroHTML(c);
     if(!h){pane.insertAdjacentHTML("afterbegin",html);return}
     const tmp=document.createElement("div");tmp.innerHTML=html;const n=tmp.firstChild;
     if(h.innerHTML!==n.innerHTML)h.innerHTML=n.innerHTML}
@@ -147,8 +150,8 @@
     allowed.forEach(pid=>{paneEl(pid).hidden=pid!==sel});
     view.querySelectorAll(".grp-h").forEach(h=>h.hidden=true);
     let row=view.querySelector(`.pn-tabs[data-g="${gid}"]`);
-    if(!row){row=document.createElement("div");row.className="pn-tabs";row.dataset.g=gid;row.setAttribute("role","tablist");const nav=view.querySelector(".subnav");if(nav)nav.after(row);else view.prepend(row)}
-    const html=allowed.map(pid=>{const [ic,lb]=TABLBL[pid]||["star",pid];return `<button type="button" role="tab" data-pid="${pid}" aria-pressed="${pid===sel}">${small(ic)}<span>${lb}</span></button>`}).join("");
+    if(!row){row=document.createElement("div");row.className="pn-tabs";row.dataset.g=gid;row.setAttribute("role","group");row.setAttribute("aria-label","Pages in this section");const nav=view.querySelector(".subnav");if(nav)nav.after(row);else view.prepend(row)}
+    const html=allowed.map(pid=>{const [ic,lb]=TABLBL[pid]||["star",pid];return `<button type="button" data-pid="${pid}" aria-pressed="${pid===sel}">${small(ic)}<span>${lb}</span></button>`}).join("");
     if(row.dataset.sig!==html){row.dataset.sig=html;row.innerHTML=html;
       row.querySelectorAll("button").forEach(b=>b.onclick=()=>{SEL[key]=b.dataset.pid;refine(v,gid);
         if(b.dataset.pid==="dcf"||b.dataset.pid==="lbo"){if(typeof drawTools==="function")setTimeout(()=>{try{drawTools()}catch(e){}},0)}

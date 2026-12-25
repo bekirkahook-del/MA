@@ -143,7 +143,7 @@
     <section class="pro2-earn"><div><span class="label">Or earn it</span><b>Rank up and Pro is on us</b><p>Reach Managing Director and get 3 days of Pro, free. You're ${esc(RANKS[r][0])} now.</p></div><button class="ghost outline" id="proLadder">See the career ladder</button></section>
     <section class="pro2-earn"><div><span class="label">Invite friends</span><b>Invite 3 friends, get a week of Pro</b><p>Share your link, or tell friends to type your email or invite code when they sign up. Every 3 friends who join and clear Level 1 earns you 7 days of Pro (up to 4 weeks). <span id="refStat"></span></p></div><button class="ghost outline" id="refBtn">Copy my invite link</button></section>
     <section class="pro2-promise"><div class="sec-head"><h2>Our promise</h2></div><div class="pro2-pg">${promise.map(([i,t,d])=>`<div><span>${i}</span><b>${t}</b><p>${d}</p></div>`).join("")}</div></section>
-    <section><div class="sec-head"><h2>Free vs Pro vs Max</h2></div><div class="tbl-wrap"><table class="cmp"><thead><tr><th></th><th>Free</th><th>Pro</th><th>Max</th></tr></thead><tbody>${rows.map(([f,a,b,m])=>`<tr><td>${f}</td><td>${cell(a)}</td><td>${cell(b)}</td><td>${cell(m===undefined?b:m)}</td></tr>`).join("")}</tbody></table></div><p class="note">Free members get 1 AI use a day and can check any answer against the key points. Pro raises the daily AI limit to 100, and Max raises it to 400. The 3-day trial and Pro days you earn by ranking up include 20 AI uses a day.</p></section>
+    <section><div class="sec-head"><h2>Free vs Pro vs Max</h2></div><div class="tbl-wrap"><table class="cmp"><thead><tr><th>Feature</th><th>Free</th><th>Pro</th><th>Max</th></tr></thead><tbody>${rows.map(([f,a,b,m])=>`<tr><td>${f}</td><td>${cell(a)}</td><td>${cell(b)}</td><td>${cell(m===undefined?b:m)}</td></tr>`).join("")}</tbody></table></div><p class="note">Free members get 1 AI use a day and can check any answer against the key points. Pro raises the daily AI limit to 100, and Max raises it to 400. The 3-day trial and Pro days you earn by ranking up include 20 AI uses a day.</p></section>
     <div class="club"><div><div class="label">For finance clubs</div><b>Club plan · priced by your member count</b><p>Every member gets Pro (15 AI uses a day each), plus a club leaderboard and an officer view. Get a quote for your club.</p></div><button class="ghost outline" id="clubBtn">Get a quote</button></div>
     <div id="reviews" class="reviews"></div>
     <div class="faq">${[["Can I cancel anytime?","Yes. One click in Settings. You keep Pro until the end of what you paid for."],["Will Pro charge extra for new content?","No. New tracks, packs and features are included as they launch."],["Does Pro help my leaderboard rank?","Never. Rankings are earned. Pro gets you reps and feedback, not points."],["Is the free version limited?","Every track, the daily question, Rapid Fire, the Gauntlet, friends, clubs and your profile stay free forever. AI features are capped at 1 use a day."]].map(([q,a])=>`<details><summary>${q}<span class="chev"></span></summary><p>${a}</p></details>`).join("")}</div>`;
@@ -222,7 +222,7 @@
   const tierOf=b=>{b=b||{};const now=Date.now();if((b.paid||["active","trialing","past_due"].includes(b.status))&&(b.until||0)>now)return b.plan==="season"?"season":(b.plan==="max"||b.plan==="maxyearly")?"max":"pro";if((b.grantUntil||0)>now||(b.clubUntil||0)>now)return"pro";if((b.trialUntil||0)>now||(b.passUntil||0)>now)return"trial";return"free"};
   /* Pro days earned by ranking up are recorded on the server once per rank */
   async function claimPasses(b){const w=RW();let n=0;for(const i of Object.keys(w.got||{})){const L=LADDER[i];if(!L||!L.pass||(b.passes||{})[i])continue;if(Date.now()-w.got[i]>=L.pass*864e5)continue;const r=await authed("pass",{rank:+i,at:w.got[i]});if(r.status===200)n++}return n}
-  window.MA_TIER="free";
+  window.MA_TIER="free";let proSeen=null;
   window.maClubClaim=function(){try{localStorage.removeItem("maClubTry")}catch(e){}return syncBilling()}; /* called by clubmod.js after joining / approval */
   async function syncBilling(again){const A=window.MA_AUTH;if(!A||!A.sb)return;const s=await A.ready;if(!s)return;
     try{const {data}=await A.sb.from("docs").select("data").eq("col","billing").eq("id",s.user.id).maybeSingle();const b=(data&&data.data)||{};
@@ -239,7 +239,10 @@
       else if(S.pro&&(S.pro.paid||S.pro.plan==="trial"))S.pro={};
       if(b.trialStart)S.trialUsed=b.trialStart;
       if((b.passUntil||0)>(RW().passUntil||0))RW().passUntil=b.passUntil;
-      save();applyProUI();renderPro();try{render()}catch(e){}gateAI();return live||tier==="trial"||(b.clubUntil||0)>Date.now()}catch(e){}}
+      save();applyProUI();renderPro();try{render()}catch(e){}
+      /* Pro just turned on or off: redraw the pages that show locks (a member used to keep seeing PRO locks until a reload) */
+      {const p=isPro();if(proSeen!==p){proSeen=p;["renderPlan","renderDeals","renderChal","renderOpenings","renderCal","renderApps","renderCRM","renderClub","renderDuel"].forEach(f=>{try{if(typeof window[f]==="function"&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value))window[f]()}catch(e){}})}}
+      gateAI();return live||tier==="trial"||(b.clubUntil||0)>Date.now()}catch(e){}}
   {const _ip2=isPro;isPro=function(){if(S.pro&&S.pro.paid&&(S.pro.until||0)<Date.now()&&!((S.rw&&S.rw.passUntil||0)>Date.now()))return false;return _ip2()}}
   document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("#proCancel");if(c&&S.pro&&S.pro.paid){e.preventDefault();e.stopImmediatePropagation();maPortal()}},true);
   (async()=>{const q=new URLSearchParams(location.search).get("checkout");

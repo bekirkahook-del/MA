@@ -34,7 +34,7 @@
 @media (max-width:370px){.top-r .probtn{display:none!important}}
 .top .brand{font-family:"Nunito",var(--display)!important;font-weight:900!important;font-stretch:normal!important;letter-spacing:.06em!important;font-size:31px!important;line-height:1}
 .acct-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;margin:0 0 18px;background:var(--sheet)}
-.acct-row span{font-size:13.5px;color:var(--ink-2)}.acct-row b{color:var(--ink);font-weight:600}
+#settings .acct-row{grid-column:1/-1}.acct-row span{font-size:13.5px;color:var(--ink-2);overflow-wrap:anywhere;min-width:0}.acct-row b{color:var(--ink);font-weight:600}
 .acct-row button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--rule);background:none;color:var(--ink);border-radius:4px;padding:7px 14px;cursor:pointer}
 .acct-row button:hover{border-color:var(--bad);color:var(--bad)}`;
   const st=document.createElement("style");st.id="hdr-polish";st.textContent=css;document.head.appendChild(st);

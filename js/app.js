@@ -1167,6 +1167,10 @@ function renderDaily(){const k=today(),done=k in S.daily,d=new Date(),el=$("#dai
 
 /* ---------- panel + generic quiz ---------- */
 const ov=$("#overlay"),panel=$("#panel");let lastFocus=null,timerH=null;
+/* One Enter press must do one thing. When a keydown handler opens a panel (search, a deal row), focus lands on its × button and the
+   browser would then "click" × with the same press, so the panel closed the moment it opened. If focus moved during the press, stop there. */
+{let at=null;window.addEventListener("keydown",e=>{at=e.key==="Enter"?document.activeElement:null},true);
+ window.addEventListener("keydown",e=>{const n=document.activeElement;if(e.key==="Enter"&&at&&n!==at&&n&&n!==document.body)e.preventDefault()})}
 function openPanel(html){lastFocus=document.activeElement;panel.classList.remove("wide","li-panel","vl-panel");delete panel.dataset.tk;panel.innerHTML=`<button class="close" aria-label="Close">×</button>`+html;ov.hidden=false;document.body.style.overflow="hidden";bindClose();const f=panel.querySelector(".btn,.opt");(f||panel.querySelector(".close")).focus()}
 function bindClose(){panel.querySelector(".close").onclick=closePanel}
 /* Every level and lesson screen calls lvChrome(track, back, label) right after it draws. It adds the bar with the back button
@@ -1395,10 +1399,15 @@ $("#rfBtn").onclick=()=>{const pool=rapidPool().sort(()=>Math.random()-.5);let t
 /* ---------- compete: profiles, gauntlet, leaderboards ---------- */
 /* Pro badges come from a server-written list (views/_pro), not from what each browser says about itself */
 let PRO_LIST=null,PRO_AT=0;
+/* Everyone's browser reads everyone's player record, so one malformed record must never break the page for the rest: fix the types on the way in. */
+const PL_NUM=["xp","rank","levels","stars","rapid","streak","mockAvg","mockN","gScore","gCorrect","wkXP","seasonPts","lScore","updated"],PL_STR=["gWeek","gPath","pk","school","grad","target","headline","major","location","about","linkedin","handshake","open","wk","season","rival","club","clubName","lMonth"],PL_ARR=["offers","exp","skills","follows","badges","titles","clubInv","clubs"],PL_OBJ=["tracks","endorse","certs"];
+function cleanPlayer(p){PL_NUM.forEach(k=>{if(k in p&&!(typeof p[k]==="number"&&isFinite(p[k])))p[k]=+p[k]||0});PL_STR.forEach(k=>{if(k in p&&typeof p[k]!=="string")p[k]=typeof p[k]==="number"?String(p[k]):""});
+  PL_ARR.forEach(k=>{if(k in p&&!Array.isArray(p[k]))p[k]=[]});PL_OBJ.forEach(k=>{if(k in p&&(!p[k]||typeof p[k]!=="object"||Array.isArray(p[k])))p[k]={}});
+  p.events=(Array.isArray(p.events)?p.events:[]).filter(e=>e&&typeof e.t==="string"&&e.t&&+e.at>0).slice(0,15);return p}
 function proFix(p){if(PRO_LIST&&p){const e=PRO_LIST[p.id],ok=!!e&&(e.until||0)>Date.now();p.pro=ok;p.founder=ok&&!!e.f}return p}
 async function loadProList(){if(Date.now()-PRO_AT<5*60e3)return;PRO_AT=Date.now();try{const A=window.MA_AUTH;if(!A||!A.sb)return;const {data}=await A.sb.from("docs").select("data").eq("col","views").eq("id","_pro").maybeSingle();
   if(!data||!data.data||!data.data.list)return;PRO_LIST=data.data.list;PLAYERS.forEach(proFix);try{renderCompete()}catch(e){}}catch(e){}}
-let boardPath="mine",DB=null,USER=null,myId=null,PLAYERS=[],NAMES={},lastSync="",syncT=null,boardMetric="xp",dbState="loading";
+let boardPath="mine",boardPicked=false,DB=null,USER=null,myId=null,PLAYERS=[],NAMES={},lastSync="",syncT=null,boardMetric="xp",dbState="loading";
 const capUse=n=>(window.claude&&typeof window.claude.use==="function")?window.claude.use(n).catch(()=>null):Promise.resolve(null);
 function isoWeek(d=new Date()){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear();const w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return y+"-W"+String(w).padStart(2,"0")}
 function seeded(seed){let h=0;for(const c of seed)h=(Math.imul(h,31)+c.charCodeAt(0))|0;return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296}}
@@ -1424,14 +1433,17 @@ async function initCompete(){
   renderHome();
   if(USER.can){try{const w=await USER.can("data.write");if(w===false)dbState="readonly"}catch(e){}}
   initReviews();initViews();initSubs();cloudPull();
-  DB.collection("players").limit(300).onSnapshot(async snap=>{PLAYERS=snap.docs.map(d=>proFix({id:d.id,...d.data()}));loadProList();if(dbState==="loading")dbState="on";
+  DB.collection("players").limit(300).onSnapshot(async snap=>{PLAYERS=snap.docs.map(d=>proFix(cleanPlayer({id:d.id,...d.data()})));loadProList();if(dbState==="loading")dbState="on";
     await loadNames(PLAYERS.map(p=>p.id));renderCompete()},()=>{dbState="error";renderCompete()});
   syncSoon()}
 function renderCompete(){
   const me=myStats(),r=me.rank,gDone=S.gauntlet[isoWeek()];
   const players=PLAYERS.slice();if(myId&&!players.find(p=>p.id===myId))players.push({id:myId,...me});
   const [mLabel,mVal,mFmt]=METRICS[boardMetric];
-  const pk=profKey();const onPath=x=>boardPath==="all"||pk==="all"||x.p.id===myId||(boardMetric==="gauntlet"?(x.p.gPath||"all")===pk:x.p.path===pk);
+  const pk=profKey();const pkOf=p=>p.pk||(typeof p.path==="string"?p.path:"");
+  /* start on "your path" only when there are people on it; until then show everyone */
+  if(!boardPicked)boardPath=players.filter(p=>p.id!==myId&&pkOf(p)===pk).length>=2?"mine":"all";
+  const onPath=x=>boardPath==="all"||pk==="all"||x.p.id===myId||(boardMetric==="gauntlet"?(x.p.gPath||"all")===pk:pkOf(x.p)===pk);
   const ranked=players.map(p=>({p,v:mVal(p)})).filter(x=>x.v>=0&&(boardMetric!=="xp"||x.v>0||x.p.id===myId)&&onPath(x)).sort((a,b)=>b.v-a.v);
   const myPos=ranked.findIndex(x=>x.p.id===myId);
   const status=dbState==="off"?"Rankings are available when you sign in. Your progress saves on this device.":dbState==="error"?"Rankings couldn't load right now.":dbState==="readonly"?"You can view the rankings. Posting your stats needs contributor access to this page.":dbState==="loading"?"Loading rankings…":`${players.length} player${players.length===1?"":"s"} so far.`;
@@ -1454,7 +1466,7 @@ function renderCompete(){
   renderLeague();if(typeof renderClub==="function")renderClub();if(!$("#caseBox").dataset.built)renderCase();else renderCaseBoards();
   if(boardMetric==="schools")setTimeout(()=>{$("#board").innerHTML=schoolsHTML()},0);
   $("#boardTabs").innerHTML=(profKey()==="all"?"":`<span class="seg bp-seg" role="group" aria-label="Who to show"><button data-bp="mine" aria-pressed="${boardPath==="mine"}">${prof().short} path</button><button data-bp="all" aria-pressed="${boardPath==="all"}">Everyone</button></span>`)+Object.entries(METRICS).map(([k,[l]])=>`<button class="chip" data-m="${k}" aria-pressed="${k===boardMetric}">${l}</button>`).join("");
-  $("#boardTabs").querySelectorAll("[data-bp]").forEach(b=>b.onclick=()=>{boardPath=b.dataset.bp;renderCompete()});
+  $("#boardTabs").querySelectorAll("[data-bp]").forEach(b=>b.onclick=()=>{boardPath=b.dataset.bp;boardPicked=true;renderCompete()});
   $("#boardTabs").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{boardMetric=b.dataset.m;renderCompete();$(`#boardTabs [data-m="${boardMetric}"]`).focus()});
   $("#boardStatus").textContent=status;
   /* podium + "you" card on top of the list (Nov 24, 2026) */
@@ -1544,41 +1556,6 @@ function showPlayer(p){
   panel.querySelectorAll(".endorse").forEach(btn=>btn.onclick=()=>{const sk=btn.dataset.sk;S.profile.endorse=S.profile.endorse||{};const cur=new Set(S.profile.endorse[id]||[]);cur.has(sk)?cur.delete(sk):cur.add(sk);
     if(cur.size)S.profile.endorse[id]=[...cur];else delete S.profile.endorse[id];save();syncProfile();showPlayer(p)});
 }
-
-function editProfile(){const pr=S.profile;const exp=(pr.exp&&pr.exp.length?pr.exp:[{t:"",o:"",s:"",e:"",d:""}]).map(e=>({...e}));let skills=[...(pr.skills||[])];
-  const expRow=(e,i)=>`<div class="exp-row" data-i="${i}"><input data-f="t" maxlength="60" placeholder="Title (e.g. Analyst)" value="${esc(e.t)}" aria-label="Title"><input data-f="o" maxlength="60" placeholder="Organization" value="${esc(e.o)}" aria-label="Organization"><input data-f="s" maxlength="20" placeholder="Start (Sep 2025)" value="${esc(e.s)}" aria-label="Start"><input data-f="e" maxlength="20" placeholder="End (blank = Present)" value="${esc(e.e)}" aria-label="End"><textarea data-f="d" maxlength="300" placeholder="What you did, with a result" aria-label="Description">${esc(e.d)}</textarea><button type="button" class="ghost rm" data-rm="${i}">Remove</button></div>`;
-  openPanel(`<div class="label">Public profile</div><h2>Edit profile</h2><p class="sub">Everything here shows on your profile to everyone who can open this page.</p>
-   <form id="pf" class="pform">
-    <label class="full">Headline<input id="pHead" maxlength="100" value="${esc(pr.headline||"")}" placeholder="Finance student · Aspiring M&A analyst"></label>
-    <label>School<input id="pSchool" maxlength="60" value="${esc(pr.school||"")}"></label>
-    <label>Class year<input id="pGrad" maxlength="4" inputmode="numeric" value="${esc(pr.grad||"")}"></label>
-    <label>Major<input id="pMajor" maxlength="60" value="${esc(pr.major||"")}" placeholder="Finance"></label>
-    <label>Location<input id="pLoc" maxlength="40" value="${esc(pr.location||"")}" placeholder="City, State"></label>
-    <label>Target<select id="pTarget">${["","Investment banking","Private equity","Hedge funds","Equity research","Sales & trading","Restructuring","Not sure yet"].map(o=>`<option ${o===(pr.target||"")?"selected":""} value="${o}">${o||"Choose…"}</option>`).join("")}</select></label>
-    <label>Open to<select id="pOpen">${OPEN_TO.map(o=>`<option ${o===(pr.open||"")?"selected":""} value="${o}">${o||"Not now"}</option>`).join("")}</select></label>
-    <div class="full"><div class="label" style="margin-bottom:8px">Profile banner ${isPro()?"":"(Pro)"}</div><div class="bannerpick" id="bPick">${[[null,"Default"],[210,"Navy"],[150,"Forest"],[280,"Plum"],[350,"Crimson"],[30,"Copper"],["gold","Gold"]].map(([v,n])=>`<button type="button" class="bp ${v==="gold"?"gold":""}" data-b="${v}" aria-pressed="${(S.profile.banner??null)===v}" aria-label="${n}" title="${n}" style="--h:${typeof v==="number"?v:hueOf(myId||"me")}" ${isPro()?"":"disabled"}></button>`).join("")}</div>${isPro()?"":`<button type="button" class="ghost" id="bPro" style="padding-left:0">Unlock custom banners with Pro →</button>`}</div>
-    <label class="full">About<textarea id="pAbout" maxlength="600" placeholder="What draws you to finance, what you're working on, what you're looking for.">${esc(pr.about||"")}</textarea></label>
-    <div class="full"><div class="label" style="margin-bottom:8px">Experience</div><div id="expRows">${exp.map(expRow).join("")}</div><button type="button" class="ghost" id="addExp" style="padding-left:0">+ Add experience</button></div>
-    <div class="full"><div class="label" style="margin-bottom:8px">Skills (up to 10)</div><div class="skill-pick" id="skillPick"></div>
-      <div style="display:flex;gap:8px;margin-top:8px"><input id="skNew" maxlength="30" placeholder="Add a skill" aria-label="Add a skill"><button type="button" class="ghost" id="skAdd">Add</button></div></div>
-    <div class="actions full"><button class="btn" type="submit">Save profile</button><button class="ghost" type="button" id="pCancel">Cancel</button></div>
-   </form>`);
-  panel.classList.add("wide");
-  const readExp=()=>[...panel.querySelectorAll(".exp-row")].map(r=>{const o={};r.querySelectorAll("[data-f]").forEach(f=>o[f.dataset.f]=f.value.trim());return o});
-  const drawExp=list=>{$("#expRows").innerHTML=list.map(expRow).join("");panel.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const l=readExp();l.splice(+b.dataset.rm,1);drawExp(l.length?l:[{t:"",o:"",s:"",e:"",d:""}])})};
-  drawExp(exp);
-  $("#addExp").onclick=()=>{const l=readExp();if(l.length>=5){toast("Up to 5 experiences");return}l.push({t:"",o:"",s:"",e:"",d:""});drawExp(l);panel.querySelector(`.exp-row[data-i="${l.length-1}"] input`).focus()};
-  const drawSkills=()=>{const all=[...new Set([...skills,...SKILL_SUGGEST])];$("#skillPick").innerHTML=all.map(s=>`<button type="button" class="chip" data-sk="${esc(s)}" aria-pressed="${skills.includes(s)}">${esc(s)}</button>`).join("");
-    $("#skillPick").querySelectorAll("[data-sk]").forEach(b=>b.onclick=()=>{const s=b.dataset.sk;if(skills.includes(s))skills=skills.filter(x=>x!==s);else if(skills.length<10)skills.push(s);else toast("Up to 10 skills");drawSkills()})};
-  drawSkills();
-  $("#skAdd").onclick=()=>{const v=$("#skNew").value.trim();if(!v)return;if(skills.length>=10){toast("Up to 10 skills");return}if(!skills.includes(v))skills.push(v);$("#skNew").value="";drawSkills()};
-  $("#skNew").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#skAdd").click()}});
-  let bsel=S.profile.banner??null;panel.querySelectorAll(".bp").forEach(b=>b.onclick=()=>{const v=b.dataset.b;bsel=v==="null"?null:v==="gold"?"gold":+v;panel.querySelectorAll(".bp").forEach(x=>x.setAttribute("aria-pressed",x===b))});
-  if($("#bPro"))$("#bPro").onclick=()=>{closePanel();showTab("pro")};
-  $("#pCancel").onclick=closePanel;
-  $("#pf").onsubmit=e=>{e.preventDefault();
-    S.profile={...S.profile,banner:isPro()?bsel:(S.profile.banner??null),headline:$("#pHead").value.trim(),school:$("#pSchool").value.trim(),grad:$("#pGrad").value.replace(/\D/g,"").slice(0,4),major:$("#pMajor").value.trim(),location:$("#pLoc").value.trim(),target:$("#pTarget").value,open:$("#pOpen").value,about:$("#pAbout").value.trim(),exp:readExp().filter(x=>x.t||x.o).slice(0,5),skills:skills.slice(0,10)};
-    save();syncProfile();toast(dbState==="on"?"Profile saved and posted":"Profile saved on this device");showPlayer({id:myId||"me",...myStats()});renderCompete()}}
 
 /* ---------- motion & delight ---------- */
 const fxCalm=()=>!!(S.settings.calm||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches));
@@ -3426,7 +3403,7 @@ function palIndex(){const it=[];
   it.push({g:"Do",l:"Share my profile card",act:"share"},{g:"Do",l:"Who viewed my profile",act:"views"},{g:"Do",l:"Application tracker",act:"sub|recruit|apps"},{g:"Do",l:"Today's briefing",act:"tab|home"});
   it.push({g:"Do",l:"Dark mode, colors and text size",s:"Settings · theme light appearance font",act:"set|appearance"},{g:"Do",l:"Back up or reset my progress",s:"Settings · export download delete data",act:"set|data"},{g:"Do",l:"Billing and cancel Pro",s:"Settings · membership plan refund",act:"set|membership"},{g:"Do",l:"Email settings",s:"Settings · unsubscribe notifications",act:"set|email"});
   FIRM_PACKS.forEach(f=>it.push({g:"Firm packs",l:f,s:"Interview pack · Pro",act:"pack|"+f}));
-  it.push({g:"Do",l:"Start a live duel",act:"duel"},{g:"Do",l:"My club",act:"gauntlet"},{g:"Do",l:"AI resume review",act:"sub|recruit|res"},{g:"Do",l:"Recruiting calendar",act:"sub|recruit|cal"},{g:"Do",l:"Modeling challenges",act:"sub|tools|chal"},{g:"Do",l:"Rebuild my plan",act:"plan"});
+  it.push({g:"Do",l:"Start a live duel",act:"duel"},{g:"Do",l:"My club",act:"sub|compete|club"},{g:"Do",l:"AI resume review",act:"sub|recruit|res"},{g:"Do",l:"Recruiting calendar",act:"sub|recruit|cal"},{g:"Do",l:"Modeling challenges",act:"sub|tools|chal"},{g:"Do",l:"Rebuild my plan",act:"plan"});
   return it}
 function openPalette(){if(!A().search){A().search=1;save()}const p=$("#palette");p.hidden=false;$("#palBg").hidden=false;const inp=$("#palIn");inp.value="";palQuery("");inp.focus();document.body.style.overflow="hidden"}
 function closePalette(silent){const p=$("#palette");if(!p||p.hidden)return;p.hidden=true;$("#palBg").hidden=true;if(ov.hidden&&$("#wire").hidden)document.body.style.overflow="";if(!silent)$("#palBtn").focus()}
@@ -3455,7 +3432,7 @@ function coLoad(){if(window.CO_RAW)return Promise.resolve();if(coP)return coP;co
 {const go=()=>(window.requestIdleCallback||(f=>setTimeout(f,2000)))(()=>coLoad(),{timeout:5000});document.readyState==="complete"?go():window.addEventListener("load",go,{once:true})} /* after the load event, so it never delays it */
 function coList(){if(CO)return CO;if(!window.CO_RAW){coLoad();return []}CO=window.CO_RAW.split("\n").map(l=>{const [s,n,e,se,i,c]=l.split("|");return{s,n,e:CO_EX[+e],sec:CO_SEC[+se]||"",ind:CO_IND[+i]||"",ctry:CO_CTRY[+c]||"",sl:s.toLowerCase(),nl:n.toLowerCase()}});return CO}
 function coSearch(q,limit=40){q=q.trim().toLowerCase();if(!q)return[];const out=[];const wre=new RegExp("(^|[^a-z0-9])"+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
-  for(const c of coList()){let sc=0;if(c.sl===q)sc=1000;else if(c.sl.startsWith(q))sc=700-c.s.length;else if(c.nl.startsWith(q))sc=600-c.n.length/10;else if(wre.test(c.nl))sc=400-c.n.length/10;else if(q.length>=3&&c.nl.includes(q))sc=200;else if(q.length>=3&&(c.ind.toLowerCase().includes(q)||c.sec.toLowerCase().includes(q)))sc=100;if(sc)out.push([sc,c])}
+  for(const c of coList()){let sc=0;if(c.sl===q)sc=1000;else if(c.sl.startsWith(q))sc=700-c.s.length;else if(c.nl.startsWith(q))sc=600-c.n.length/10;else if(wre.test(c.nl))sc=400-c.n.length/10;else if(q.length>=3&&c.nl.includes(q))sc=200;else if(q.length>=5&&c.nl.replace(/[^a-z0-9]/g,"").startsWith(q.replace(/[^a-z0-9]/g,"")))sc=590-c.n.length/10;else if(q.length>=3&&(c.ind.toLowerCase().includes(q)||c.sec.toLowerCase().includes(q)))sc=100;if(sc)out.push([sc,c])}
   return out.sort((a,b)=>b[0]-a[0]).slice(0,limit).map(x=>x[1])}
 const coBy=s=>coList().find(c=>c.s===s);
 function showCompany(sym,fromList){if(TICKER.find(t=>t[0]===sym))return showQuote(sym,fromList);if(!window.CO_RAW){coLoad().then(()=>{if(window.CO_RAW)showCompany(sym,fromList)});return}const c=coBy(sym);if(!c)return;const w=(S.watch||[]).includes(sym);
@@ -3545,7 +3522,9 @@ function openMarkets(sym){if(sym)return showQuote(sym);
     $("#mkList").querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>showQuote(b.dataset.q,true));
     $("#mkList").querySelectorAll("[data-star]").forEach(b=>b.onclick=()=>{toggleWatch(b.dataset.star);draw();const n=$(`#mkList [data-star="${CSS.escape(b.dataset.star)}"]`);if(n)n.focus()})};
   $("#mkQ").oninput=e=>{mktQ=e.target.value;draw()};
-  $("#mkQ").onkeydown=e=>{if(e.key==="Enter"){const f=$("#mkList [data-q]");if(f)f.click()}};
+  /* preventDefault matters: opening a row moves focus to the × button, and the same Enter press would then close it again */
+  $("#mkQ").onkeydown=e=>{if(e.key!=="Enter"||e.isComposing)return;e.preventDefault();const v=mktQ.trim().toUpperCase(),all=[...$("#mkList").querySelectorAll(".mk-main")];if(!v)return;
+    const f=all.find(b=>(b.dataset.q||b.dataset.co||"").toUpperCase()===v)||all[0]||$("#mkList .mk-look");if(f)f.click()};
   $("#mkSort").onclick=()=>{mktSort=mktSort==="default"?"up":mktSort==="up"?"down":"default";$("#mkSort").textContent=(mktSort==="up"?"Biggest gainers":mktSort==="down"?"Biggest losers":"Default order")+" ⇅";draw()};
   $("#mkOnly").onchange=e=>{S.settings.tapeWatch=e.target.checked;save();renderTape();if(e.target.checked&&!(S.watch||[]).length)toast("Star a few symbols first")};
   panel.querySelectorAll("[data-mq]").forEach(b=>b.onclick=()=>showQuote(b.dataset.mq,true));
@@ -4652,7 +4631,7 @@ Return JSON: {"score100": integer 0-100 (sum of categories), "categories": [{"na
 let pathCmp=null;
 const pathPublic=()=>{const P=S.path;if(!P||!P.share||!P.steps||!P.steps.length)return null;return {a:+P.age||18,st:P.status,g:P.goal,lv:P.leave||0,s:P.steps.slice(0,12).map(x=>({r:x.r,y:+x.y||1})),t:today()}};
 const pathFromPub=pp=>pp&&Array.isArray(pp.s)?{age:+pp.a||18,status:PATH_STAT[pp.st]?pp.st:"c1",goal:PATH_GOALS[pp.g]?pp.g:"pe",leave:pp.lv||"",steps:pp.s.filter(x=>PATH_ROLES[x.r]).map(x=>({r:x.r,y:Math.max(1,Math.min(12,+x.y||1))}))}:null;
-{const _ms=myStats;myStats=function(){const o=_ms.apply(this,arguments);o.path=pathPublic();return o}}
+{const _ms=myStats;myStats=function(){const o=_ms.apply(this,arguments);o.pk=typeof o.path==="string"?o.path:profKey();o.path=pathPublic();return o}} /* pk = career path picked at the top (leaderboard filter); path = the shared career plan */
 function pathStats(P){const T=pathTimeline(P),car=T.rows.filter(r=>!r.school);const lv=+P.leave;
   const end=lv&&lv<T.endAge?lv:T.endAge;const hard=car.reduce((a,r)=>a+(r.hrs>=4?Math.max(0,Math.min(r.y,end-r.age)):0),0);
   const buy=car.find(r=>r.c==="buy");const last=car.filter(r=>r.age<end).slice(-1)[0];

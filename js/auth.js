@@ -180,7 +180,7 @@
         finally{go.disabled=false}};
       setTimeout(()=>{if(!ei.value)ei.focus()},30)};
     /* returns "" on success, or a friendly error */
-    async function sendLink(e){try{const r=await fetch("/.netlify/functions/signin-link",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:e,type:"magic"})});const j=await r.json().catch(()=>({}));if(r.status===429)return "Just a sec, we already sent one. Check your inbox, or try again in a minute.";if(j.ok)return ""}catch(_){}
+    async function sendLink(e){try{const r=await fetch("/.netlify/functions/signin-link",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:e,type:"magic"})});const j=await r.json().catch(()=>({}));if(r.status===429)return "Too many sign-in emails just now. Check your inbox for the last one, use Google, or try again in a few minutes.";if(j.ok)return ""}catch(_){}
     try{const {error}=await sb.auth.signInWithOtp({email:e,options:{shouldCreateUser:true,emailRedirectTo:location.origin}});
       if(!error)return "";if(/rate|seconds|too many/i.test(error.message))return "Just a sec, we already sent one. Check your inbox, or try again in a minute.";return error.message||"Couldn't send the link."}
       catch(x){return "Couldn't reach the server. Check your connection and try again."}}

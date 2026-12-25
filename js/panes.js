@@ -220,6 +220,13 @@
   const tick=()=>{try{setup()}catch(e){console.warn("panes",e)}};
   // panes render after boot and re-render on tab changes, so re-check lightly while a pane is on screen
   setTimeout(tick,500);
-  setInterval(()=>{if(!document.hidden)tick()},1500);
+  /* Level rows: open on the level you're up to, and fade the right edge while more levels are hidden there. */
+  const railEdge=r=>r.classList.toggle("more",r.scrollWidth-r.clientWidth-r.scrollLeft>8);
+  const rails=()=>document.querySelectorAll("#tracks details[open] .path-scroll").forEach(r=>{if(!r.clientWidth)return;
+    if(!r.dataset.at){r.dataset.at="1";const s=r.querySelector(".step.open");if(s&&!r.scrollLeft)r.scrollLeft=Math.max(0,s.offsetLeft-r.clientWidth/2+s.offsetWidth/2)}railEdge(r)});
+  document.addEventListener("scroll",e=>{const r=e.target;if(r.classList&&r.classList.contains("path-scroll"))railEdge(r)},{capture:true,passive:true});
+  document.addEventListener("toggle",e=>{if(e.target.matches&&e.target.matches("#tracks details"))rails()},true);
+  document.addEventListener("click",()=>setTimeout(rails,60));window.addEventListener("resize",rails);
+  setInterval(()=>{if(!document.hidden){tick();rails()}},1500);
   document.addEventListener("click",()=>setTimeout(tick,250),true);
 })();

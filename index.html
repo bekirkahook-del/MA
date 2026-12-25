@@ -563,7 +563,10 @@ details[open]>summary .chev{transform:rotate(-135deg);margin-bottom:0}
 .track-body{padding:0 4px 20px}
 .track-body p{margin:0 0 6px;color:var(--ink-2);font-size:13.5px;max-width:62ch}
 .track.locked .tr-name{color:var(--lock)}
-.path-scroll{margin-top:10px}
+.path-scroll{margin-top:10px;scrollbar-width:thin}
+/* level row: no empty star line before the first star, and a faded edge while there are more levels to the right */
+.path:not(:has(.step.cleared)) .stars{display:none}
+.path-scroll.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
 .step{width:120px}
 .step:not(:last-child)::after{top:17px;left:calc(50% + 22px);width:calc(100% - 44px);height:1px}
 .node{width:36px;height:36px;border-width:1.5px;font-family:var(--mono);font-size:13px;font-weight:600}

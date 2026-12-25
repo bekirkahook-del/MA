@@ -43,3 +43,6 @@ Bekir, Dec 12: Ep 3 "sucked ... not about banking at all". The A-plot of every e
 
 # Always one ahead
 Keep the next episode's script locked and its new shots rendered before today's airs. The box is a 4-core CPU: ~20 min per new non-Jake shot, ~17 min per Jake take. Library reuse is how episodes get fast.
+
+## VOICE: funnier, more relatable, Bekir's age (Bekir, Dec 25, 2026: "do better with appealing to people my age and take our humor and relatability up a notch"; BEATS older tone lines)
+Follow `social/godsquad/VOICE.md` on every episode. Series-specific: the nature-doc narrator stays deadpan about absurd banking rituals (the contrast is the joke); Jake's on-screen line is the funniest beat; each episode brings a NEW joke engine (the series decayed when every episode had the same tone); use his phone as a stage (group chat roasting him, Mom calling, Maya's read receipts, the MD's 'u up?'-energy texts); caption ends with a question people want to answer ("rate my Christmas 1-10", "worst thing you've missed for work?"). Run the VOICE.md checklist before voicing.

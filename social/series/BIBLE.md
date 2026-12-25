@@ -37,3 +37,6 @@ Bekir, Dec 11, 2026: "1 of these vids a day keep the series going and make a sto
 Before planning a shot: `python3 social/studio/shotlib.py find <words>`; reuse any library shot that fits (0 render). After review, add every approved shot: `shotlib.py add <shotdir> <name> --tags ...`.
 
 Write the next 2 scripts ahead so one is always ready; plan.json goes in social/vid/<air date>/epN-<slug>/.
+
+## VOICE: funnier, more relatable, Bekir's age (Bekir, Dec 25, 2026: "do better with appealing to people my age and take our humor and relatability up a notch"; BEATS older tone lines)
+Follow `social/godsquad/VOICE.md` on every episode. Series-specific: the nature-doc narrator stays deadpan about absurd banking rituals (the contrast is the joke); Jake's on-screen line is the funniest beat; each episode brings a NEW joke engine (the series decayed when every episode had the same tone); use his phone as a stage (group chat roasting him, Mom calling, Maya's read receipts, the MD's 'u up?'-energy texts); caption ends with a question people want to answer ("rate my Christmas 1-10", "worst thing you've missed for work?"). Run the VOICE.md checklist before voicing.

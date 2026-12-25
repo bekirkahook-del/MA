@@ -1,5 +1,8 @@
 # Daily TikTok run (@bluechipfinancial, via Metricool brand 7259200)
 
+## VOICE (Bekir, Dec 25, 2026: "appeal to people my age and take our humor and relatability up a notch"; BEATS older tone lines)
+- Every post follows `social/godsquad/VOICE.md`: written like a funny 20-year-old in a finance club, hook = the viewer's pain as a question/POV, first laugh by 3 s, real college-life details, comment bait people answer, zero cringe slang. Run its checklist.
+
 ## CAROUSEL HOOK GATE (Bekir, Dec 22, 2026: "they don't have any hooks. They just say your resume is 2 pages long"; BEATS older slide-1 lines)
 - Slide 1 AND caption line 1 of every carousel/slide post = a question, conflict or curiosity aimed at the viewer, <= 10 words, never a flat statement ("Is your resume too long?", not "Your resume is 2 pages long"). Code: `python3 social/studio/copygate.py --carousel <spec>` (render.js and tabledeck.js run it first and refuse to render on a fail, exit 3); posts JSON with `"format":"carousel","slide1":...` fail copygate too. Show, don't tell: `python3 social/gen/resumedeck.py mock|flags <date>` (fictional mock resume / red vs green flag lines). Already-rendered white slides: `python3 social/studio/hookfix.py IN OUT "Hook *blue*"` repaints slide 1. Tests: `tests/carouselhook.test.mjs`.
 

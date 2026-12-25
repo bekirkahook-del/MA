@@ -94,6 +94,7 @@ If a bot finds its input missing (ZEUS failed), it does the missing step itself 
 - **ZEUS:** use a core EARLY pick first, a LAST CALL pick only if the video posts within its "peak in ~X h". The radar says what's hot, never what's true: every number still needs its own source URL.
 
 ## Story rules (ZEUS writes, directors check)
+- **VOICE (Bekir, Dec 25: "appeal to people my age, humor and relatability up a notch"):** every brief and script follows `social/godsquad/VOICE.md` (college-student voice, laugh by 3 s, deadpan, real college-life details, comment bait people answer; hook stays a question/POV, never a joke setup). ARGUS scores its checklist as part of the 80 bar.
 - **Video 1 = Jake story**, Pixar 3D, a sequel or remix of a top-6 post (DAILY.md list) unless LESSONS.md names a newer winner. Real student pain in second 1, one real fix with an action or a number, 2+ real joke beats (write 10, keep the best 2-3).
 - **Video 2 = RANKED or big market story** (school lists, IPOs, deals, comp). Our own graphics carry the numbers; 1-2 Pixar stills for the host or reactions.
 - 25-40 s. 10 hooks per video; `python3 social/studio/copygate.py` must give the hook 5/5. Title scores >= 70 on `python3 social/studio/radar.py score "<title>"`.

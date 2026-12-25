@@ -4,6 +4,7 @@
   - Captures: `sitecap.py rec` now sets ma-notrack (captures no longer count as site visits), keeps open dialogs visible, and takes `--pre` (reload off camera until a random Level 1 question is the one in the script).
   - Window: framed captures end at y<=1210; captions sit at 1250. A push-in on a capture zooms around y 0.70 so the bottom edge never grows into the captions (judge C1 at 7.0 s).
   - No sliced text: stop every scroll on a row edge under the sticky header, blur the focused option (no fake 'selected' ring), switch off the app's auto-scroll after a tap, re-record on an idle machine (5.5 fps under load vs 11 fps idle).
+  - AI chip: never on the hairline (judge C1). On a face shot put the disclosure as the hook card `note` (under the box) or a chip with y below the chin (y 885 on energy-drink-dinner); never a chip touching the hook box. Cut whoosh at whoosh_gain 0.2: 0.45 masked "Five" (D2).
   - Say the URL "M N A prep dot com slash play": "mnaprep" alone was heard as "Miniprep" (judge D1). Re-voice only the last line (44 cr) instead of the whole take.
 - 2026-12-24 HERMES: ElevenLabs left 68,573 (5,272 spent), reset Dec 30 (5.7 days) -> allowance (68,573 - 15,000)/5.7 = ~9,416/day (V1 ~6,590, V2 ~2,820).
   - Make more of X: RANKED myth-busts ("Jake was wrong", "half are public"): nyu-wrong 2,131 at 49 h and public-top10 2,026 are the only two squad posts over 2,000; ZEUS should sequel each within 24 h.

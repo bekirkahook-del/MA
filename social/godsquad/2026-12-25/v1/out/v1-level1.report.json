@@ -2,15 +2,15 @@
  "out": "/home/user/MA/social/godsquad/2026-12-25/v1/out/v1-level1.mp4",
  "duration": 26.67,
  "shots": 12,
- "rendered": 3,
- "cached": 9,
- "segments_drawn": 3,
+ "rendered": 2,
+ "cached": 10,
+ "segments_drawn": 2,
  "timings_s": {
   "voice": 0.2,
-  "shots": 41.9,
-  "composite": 14.0,
+  "shots": 10.6,
+  "composite": 9.9,
   "audio+mux": 1.2,
-  "total": 64.7
+  "total": 28.3
  },
  "qa": {
   "resolution 1080x1920": {
@@ -59,7 +59,7 @@
   },
   "file < 287 MB (TikTok)": {
    "pass": true,
-   "value": "14.7 MB"
+   "value": "14.9 MB"
   },
   "_all_pass": true,
   "every word is heard right": {
@@ -134,5 +134,5 @@
   "mnaprep.com/play"
  ],
  "sheet": "/home/user/MA/social/godsquad/2026-12-25/v1/out/v1-level1.sheet.jpg",
- "build": "bda73d87"
+ "build": "20a3bd32"
 }

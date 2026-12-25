@@ -21,4 +21,7 @@ Roommate + "one level a night" + energy drinks are Jake's fiction (labeled on sc
 energy-drink-dinner (face, hook card) -> punch "didn't." + rimshot -> color 5 MIN / A NIGHT -> **cap/A** (real: lesson, scroll, tap Try a question, framed, slow push) -> cringe-laptop-email-lit -> **cap/B** (real: question, tap lands on "said owes") -> facepalm-dorm-night-lit + buzz on "Wrong." -> **cap/B** from 3.6 s ("Not quite" + why) -> color ASSET = OWNS / LIABILITY = OWES -> energy-drink-dinner punch "drinks." + scratch -> send-proud-dorm -> cheer-dorm-fistpump end card.
 Preflight 100. Voice 194 cr (one Liam take) + 44 cr re-voice of the last 2 lines (judge 1 D1: "mnaprep" heard as "Miniprep"). Judge 1 (first build) 85: C1 caption on capture edge + chip on fist, C2 sliced question, D1 URL; all fixed in round 1 (re-recorded captures, chip ends at end card). Captions: v1/caption.txt (copygate ALL PASS). TikTok commercialContentOwnBrand + isAigc; IG/FB firstCommentText mnaprep.com/play.
 
+
+Final (Dec 25 ~00:35 ET): build 20a3bd32 judge 100 (round 2 after Bekir "up ur standards": judges 85 -> 90 -> 95 -> 100). Fixes: re-recorded captures (no sliced text, header pinned), URL line re-voiced, AI chip under his chin and inside the hook note, cut whoosh 0.45 -> 0.2. Voice 238 cr total. Scheduled TT 485179449 3:00 PM, IG 485179682 + FB 485179697 3:10 PM.
+
 ## V2: ZEUS writes below this line.

@@ -133,7 +133,8 @@
    ],
    "y": 1300,
    "lint_ok": true,
-   "hide_captions": true
+   "hide_captions": true,
+   "note": "Jake is fictional · AI-generated"
   },
   {
    "kind": "text",
@@ -177,7 +178,7 @@
   },
   {
    "kind": "text",
-   "from": "w:My-0.05",
+   "from": "w:How-0.05",
    "to": "w:Five-0.12",
    "lines": [
     [

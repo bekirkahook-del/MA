@@ -1,0 +1,11 @@
+{
+ "fails": [
+  {
+   "item": "C1",
+   "t": 7.0,
+   "why": "rank card covers the bottom row of the state map (HI/TX/FL), TX half hidden, 7-16 s"
+  }
+ ],
+ "best": "11-14 s MI then IN light red, INDIANA = CORNELL card",
+ "worst": "map bottom row under the card; map shifts 7-9 s"
+}

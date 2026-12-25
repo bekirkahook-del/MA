@@ -48,3 +48,4 @@ Balance check = 242,266 limit minus account_get_usage character_count.
 | 2026-12-24 | ATHENA v2 six-way-tie ranked: Liam voice 191; 0 new stills (rank boards) | 191 | ~73,654 |
 | 2026-12-24 | KUBRICK Jake Ep 8 The staffer: Magellan narrator 141 + Liam (Jake line) 7, 1 take each; 5 new stills Nano Banana 2 (3 x 204 + 2 x 254 = 1,120, 50% MCP price); rigs/talk local (0), 0 LTX | 1,268 | ~68,573 |
 | 2026-12-25 | APOLLO v1 for Dec 26, lbo-debt ad (critic 82, posts Dec 26 12 PM; built a day early on a backlog day): Liam voice 191; 0 stills | 191 | ~74,462 |
+| 2026-12-25 | ATHENA v2 (Dec 26 buffer) midwest-top10: Liam voice 190; 0 new stills (tile maps) | 190 | ~73,464 |

@@ -13,7 +13,7 @@ is the running log of what got better with each video. Read both before every bu
 | No 2D puppet mouth (warping a still to fake speech) | "Puppet still horrible" |
 | Head motion calm: about HeyGen's level (~2.6 px/frame on the desk shot) | "u move the head around too much" |
 | Motion must be smooth after the hook (true 30 fps, no repeated frames) | "make v8s motion smoother after the heygen hook" |
-| Talking: HeyGen only on the hook, free engine everywhere else | "pick best and cheapest option" |
+| Talking: free engine everywhere, no paid HeyGen hooks (Dec 25; the "best and cheapest" call, updated with view data) | "While minimizing costs", "Ok I like it" |
 | Free over paid where quality allows; measure before claiming "better" | "better than heygen ... and free" / "ur certian" |
 | Voice = ElevenLabs Liam (TX3LPaxmHKxFdv7VOQHJ, eleven_multilingual_v2), 1 take | picked Dec 7 |
 | Never vidIQ | "no fuck vid iq" |
@@ -29,7 +29,7 @@ Example spec: `social/vid/2026-12-07/bigeast/liam/spec.json`. Spec reference: `s
 |---|---|---|
 | Voice | `vstudio/voice.py` | ElevenLabs file + its word timings (copy `words` from the run status). Pauses > 0.3 s cut to 0.18 s. |
 | Timeline | `vstudio/engine.py` Clock | every time is a word anchor: `w:Georgetown`, `w:Is#2-0.05`, `w:129.end`, `end-1.5` |
-| Hook talking shot | `clip` shot of a HeyGen render | ElevenLabs flow: still node + audio node (upload the hook slice via raw.githubusercontent URL) -> `heygen-avatar6-turbo`. ~1,500 cr for up to 5 s (billed in ~5 s blocks). Keep the hook line under 5 s. |
+| Hook talking shot (RETIRED Dec 25, kept for reference) | `clip` shot of a HeyGen render | ElevenLabs flow: still node + audio node (upload the hook slice via raw.githubusercontent URL) -> `heygen-avatar6-turbo`. ~1,500 cr for up to 5 s (billed in ~5 s blocks). Keep the hook line under 5 s. |
 | Other talking shots | `talk` shot | `talk/lips.py` (HeyGen-learned mouth shapes + HeyGen motion bank for eyes/brows/head at 45%) -> `vstudio/body.py` (lean/sway/breath at 40%, desk never moves) -> `talk/latentsync_cpu.py` (LatentSync 1.5 redraws the mouth; SyncNet 2.2 -> 6.1) -> motion-interpolated to 30 fps. ~3 min CPU per talking second. |
 | Reaction / B-roll | `still` shot | `jakerig/`: living Jake (eyes, blink, brows, head, body, hair, hands; the reaction lands on the stressed word) + push/pan/punch/shake camera. 0 credits, ~10-20 s per shot. He reacts, he does not talk. Stills without a rig fall back to `still2motion.py`. |
 | Graphics | `vstudio/gfx.py` | hook, title, rank (lower third or center), text, suspense, cta. Captions dodge busy zones. Numbers typed, never AI-drawn. |

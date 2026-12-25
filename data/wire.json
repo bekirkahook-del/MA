@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T17:01:38Z",
+  "updated": "2026-12-25T16:56:33Z",
   "TICKER_DATE": "Nov 20",
   "TICKER": [
     [
@@ -114,15 +114,6 @@
   },
   "CAL": [
     [
-      "Thu Dec 24",
-      "Christmas Eve: US markets close early",
-      "US markets close early at 1 p.m. ET on Christmas Eve; weekly jobless claims are due the same day. The Santa Claus rally window (through Jan 5) starts that day.",
-      [
-        "The Week Ahead (Finviz)",
-        "https://finviz.com/news/434897/the-week-ahead-inflation-gdp-data-close-out-christmas-week"
-      ]
-    ],
-    [
       "Fri Dec 25",
       "Christmas Day: US markets closed",
       "US markets are closed for Christmas.",
@@ -168,7 +159,7 @@
       "https://www.atlas-stocks.com/calendar/earnings/next-week"
     ]
   ],
-  "NEWS_DATE": "Dec 24, 2026",
+  "NEWS_DATE": "Dec 25, 2026",
   "NEWS": [
     {
       "k": "Markets",

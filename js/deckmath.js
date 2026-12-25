@@ -187,6 +187,7 @@ function audit(k,m,text){const o=tidy(k,m),is=known(text),D=INPUTS[track(k)];
 const HINT={ebitda:/\bEBITDA\b/i,growth:/\bEBITDA\b[^.]*\b(?:up|grow\w*|grew)\b/i,entry:/\bask(?:s|ed|ing)?\b/i,leverage:/\bdebt\b|\bleverage\b/i,rate:/\binterest\b/i,debtRate:/\binterest\b|\bborrow/i,capex:/\bcap\s?-?ex\b|\bcapital (?:expenditures?|spending)\b/i,
   tax:/\btax(?:es)? (?:rate|at)\b|\btaxed at\b/i,years:/\bhold(?:s|ing)?\b/i,target:/\bIRR\b|\btarget return\b|\bhurdle\b/i,netDebt:/\bnet debt\b/i,synergies:/\bsynerg/i,cash:/\bcash\b/i,burn:/\bburn/i,costs:/\b(?:bankruptcy|admin\w*|restructuring|professional) (?:costs?|fees)\b/i,
   price:/\btrad(?:es?|ing) at\b|\bshare price\b/i,eps:/\bEPS\b|\bearnings per share\b/i,disc:/\bdiscount rate\b|\bcost of capital\b|\bWACC\b/i};
+const TABLE=/^[^.\d]{0,30}(?:[:=|\t]|\(\s*(?:[$€£¥₹]\s?M|%|x)\s*\))[^\d.]{0,12}\d/; /* what follows the name of a figure in a table row */
 const OTHERS=/\b(?:rivals?|competitors?|peers?|industry|sector|comparable|similar|average|typical(?:ly)?|last year|previously|used to)\b/i; /* maybe someone else's figure, or an old one: ask, don't assume */
 /* figures in t that are in this input's unit, as numbers in that unit */
 function inUnit(t,u){const L=[];if(u==="yrs"){for(const m of t.matchAll(/(\d+(?:\.\d+)?)[- ]years?\b/gi))L.push({v:+m[1],at:m.index});return L}
@@ -195,8 +196,11 @@ function inUnit(t,u){const L=[];if(u==="yrs"){for(const m of t.matchAll(/(\d+(?:
 /* inputs the case gives but the model doesn't have: [{id,label,found:{v,src}|null}]. found only when the wording leaves one possible number. */
 function gaps(k,m,text){const D=INPUTS[track(k)],o=tidy(k,m),S=String(text||"").split(/(?<=[.!?;])\s+|\n+/).filter(s=>/\d/.test(s)),out=[];
   D.f.forEach(([id,label,u])=>{const x=o.f[id],h=HINT[id];if(!h||x.cleared||!(x.v===null||x.def))return;const vals=new Map();let seen=false,unclear=false;
-    S.forEach(s=>{const hit=h.exec(s);if(!hit)return;const all=inUnit(s,u);if(!all.length)return;seen=true;
-      const end=hit.index+hit[0].length,rest=s.slice(end),stop=rest.search(/,\s|\band\b|;/),lim=end+(stop<0?rest.length:stop),near=all.filter(f=>f.at>=hit.index&&f.at<lim),pick=near.length===1?near[0]:!near.length&&all.length===1?all[0]:null;
+    S.forEach(s=>{const hit=h.exec(s);if(!hit)return;const end=hit.index+hit[0].length,rest=s.slice(end),row=TABLE.exec(rest);let all=inUnit(s,u);
+      /* an exhibit line: "Capex ($M): 7", "Tax rate | 25". One number is an answer; several are years side by side, so ask */
+      if(!all.length&&row){const N=[...rest.matchAll(/\d[\d,]*(?:\.\d+)?/g)];all=N.map(x=>({v:parseFloat(x[0].replace(/,/g,"")),at:end+x.index}))}
+      if(!all.length)return;seen=true;
+      const stop=rest.search(/,\s|\band\b|;/),lim=end+(stop<0?rest.length:stop),near=all.filter(f=>f.at>=hit.index&&f.at<lim),pick=near.length===1?near[0]:!near.length&&all.length===1?all[0]:null;
       if(pick&&!OTHERS.test(s))vals.set(pick.v,vals.get(pick.v)||s.trim().slice(0,150));else unclear=true});
     if(!seen)return;const one=!unclear&&vals.size===1?[...vals][0]:null;if(x.def&&!one)return;out.push({id,label,found:one?{v:one[0],src:one[1]}:null})});
   const T={debt:["amt"],pl:["was","now"],size:["v"]};D.t.forEach(t=>T[t.id]&&noNum(o.t[t.id],...T[t.id]).forEach(r=>out.push({id:t.id,label:r.name,row:true,found:null})));

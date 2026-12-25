@@ -158,9 +158,16 @@ test("a number missing from the math is found or reported, and never guessed wro
   const pe = J(M.tidy("pe", SAMPLES.pe.m)); pe.f.capex = { v: null, src: "" }; const cap = (s) => { const g = M.gaps("pe", pe, s).find((x) => x.id === "capex"); return g ? g.found && g.found.v : "none"; };
   assert.equal(cap("Capex is $7 million."), 7); assert.equal(cap("A $7M capital spending plan is under way."), 7); assert.equal(cap("Capex is $7 million. Later it says capex is $7 million."), 7);
   assert.equal(cap("Capex fell from $9 million to $7 million."), null); assert.equal(cap("Capex is $7 million. Capex is $8 million."), null); assert.equal(cap("A rival spends $12 million on capex."), null, "someone else's number");
+  for (const s of ["Capex a year ($M): 7.", "Capex ($M) 7", "Capex: 7", "Capex | 7", "Capital expenditures ($M) | 7"]) assert.equal(cap(s), 7, "exhibit line: " + s);
+  assert.equal(cap("Capex ($M): 5 6 7"), null, "several years side by side: ask"); assert.equal(cap("Capex plans will be reviewed in 2 years."), "none");
   assert.equal(cap("Capex is not disclosed."), "none"); assert.equal(cap("Revenue is $310 million."), "none");
   assert.match(M.view("pe", "returns", pe).note, /no capex \(none was entered/); assert.doesNotMatch(M.view("pe", "returns", M.tidy("pe", SAMPLES.pe.m)).note, /none was entered/);
   const rx = J(M.tidy("rx", SAMPLES.rx.m)); rx.t.debt[1].amt = null; assert.ok(M.view("rx", "recovery", rx).note.includes(rx.t.debt[1].name)); assert.ok(M.gaps("rx", rx, SAMPLES.rx.t).some((g) => g.label === rx.t.debt[1].name), "a claim with no amount is named");
+});
+
+test("the judge sees the calculated tables and charts that are on the slide", () => {
+  const { M, SAMPLES, brief } = load(), b = brief({ track: "pe", model: M.tidy("pe", SAMPLES.pe.m), title: "T", answer: "A", slides: [{ h: "t", type: "title" }, { h: "R", type: "returns", b: ["Too low"] }, { h: "B", type: "bridge", b: ["x"] }] }, true);
+  assert.match(b.slides[1].body, /Table \(IRR by entry and exit multiple\)[\s\S]*12\.0x \| 13\.8% \| 16\.5% \| 18\.9%/); assert.match(b.slides[2].body, /Chart .*EBITDA growth \$310M/); assert.ok(b.slides[1].body.length <= 900);
 });
 
 test("a blank slide from the AI stays on the to-do list", async () => {

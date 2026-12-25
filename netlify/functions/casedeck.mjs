@@ -10,7 +10,7 @@ const M = globalThis.MA_DECKMATH;
 
 const MAXC = 60000;
 const clean = (v, n) => String(v == null ? "" : v).replace(/"""/g, "''").slice(0, n);
-const RULES = `Rules: use ONLY facts and numbers that appear in the case text or in the calculated results. Never invent a number, company fact, quote or source, and never do your own arithmetic: quote a calculated result exactly as given or leave the figure out. If a point needs a figure nobody gave you, write it as an assumption and start that line with "Assumption:". Action titles are full sentences that state the takeaway (max 14 words), never topic labels. Write in plain, direct business English.`;
+const RULES = `Rules: use ONLY facts and numbers that appear in the case text or in the calculated results. Never invent a number, company fact, quote or source, and never do your own arithmetic: quote a calculated result exactly as given or leave the figure out. Keep every number tied to exactly what the case says it measures: if the case says EBITDA grew 9%, never say revenue did. If a point needs a figure nobody gave you, write it as an assumption and start that line with "Assumption:". Action titles are full sentences that state the takeaway (max 14 words), never topic labels. Write in plain, direct business English.`;
 
 // who reads the deck and what a strong one does, per track
 const GUIDE = {

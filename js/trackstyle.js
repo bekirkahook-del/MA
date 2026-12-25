@@ -219,6 +219,8 @@ ${page("ib")} .vline::before{background:linear-gradient(90deg,#C99A34 1px,transp
   #trackPage[data-tk] .tp-hero{padding:22px 20px;min-height:0}
 }
 @media print{.lv-bar{display:none}}
+/* Dec 25: on short screens (in-app browsers) the lesson panel scrolls and its text showed through the overlay's 24px top padding above the sticky bar; pin the bar to the overlay's top edge instead */
+#overlay .lv-bar{top:calc(-24px - env(safe-area-inset-top,0px))}
 `;
 const st=document.createElement("style");st.id="trackstyle";st.textContent=css;document.head.appendChild(st);
 window.MATrackLook={K,ART};

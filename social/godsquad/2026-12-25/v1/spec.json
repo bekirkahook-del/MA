@@ -17,7 +17,7 @@
   "floor": 0.3
  },
  "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
- "whoosh_gain": 0.4,
+ "whoosh_gain": 0.2,
  "script": "I got question one wrong. My roommate didn't. How? Five minutes a night on M and A Prep. Level one: the three statements. A short lesson, then a question. An asset is something the company... I said owes. Wrong. And it tells you why: owing is a liability. An asset is what it owns. I own energy drinks. One level a night. Level one, five minutes, free to start: M N A prep dot com slash play.",
  "credits": {
   "voice_est": 238,
@@ -137,20 +137,6 @@
   },
   {
    "kind": "text",
-   "from": "w:My-0.05",
-   "to": "w:M-0.05",
-   "lines": [
-    [
-     "Jake is fictional \u00b7 AI-generated",
-     40,
-     "grey"
-    ]
-   ],
-   "zone": "top",
-   "opaque": true
-  },
-  {
-   "kind": "text",
    "from": "w:Five-0.05",
    "to": "w:M-0.05",
    "lines": [
@@ -167,7 +153,7 @@
    ],
    "zone": "center",
    "opaque": true,
-   "source": "mnaprep.com/play (Level 1 \u00b7 5 min)"
+   "source": "mnaprep.com/play (Level 1 · 5 min)"
   },
   {
    "kind": "text",
@@ -191,11 +177,55 @@
   },
   {
    "kind": "text",
+   "from": "w:My-0.05",
+   "to": "w:Five-0.12",
+   "lines": [
+    [
+     "Jake is fictional · AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true,
+   "y": 885
+  },
+  {
+   "kind": "text",
    "from": "w:An#2-0.05",
+   "to": "w:I#3-0.05",
+   "lines": [
+    [
+     "Jake is fictional · AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  },
+  {
+   "kind": "text",
+   "from": "w:I#3-0.05",
+   "to": "w:One#3-0.05",
+   "lines": [
+    [
+     "Jake is fictional · AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true,
+   "y": 885
+  },
+  {
+   "kind": "text",
+   "from": "w:One#3-0.05",
    "to": "w:Level#3-0.05",
    "lines": [
     [
-     "Jake is fictional \u00b7 AI-generated",
+     "Jake is fictional · AI-generated",
      40,
      "grey"
     ]
@@ -210,7 +240,7 @@
    "lines": [
     "Comment \"PREP\" for the course",
     "mnaprep.com/play",
-    "Level 1 \u00b7 5 min \u00b7 free to start"
+    "Level 1 · 5 min · free to start"
    ],
    "line_at": [
     0,

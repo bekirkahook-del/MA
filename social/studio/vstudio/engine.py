@@ -754,6 +754,17 @@ def overlay_at(sec, caps, cards):
     return res
 
 
+def settled_frame(s, e, caps, cards, fps):
+    """The frame to check an item at: its middle, moved later while a card is still popping in (first 0.25 s) or a
+    caption still growing (first 0.1 s). Dec 25: the middle of a caption fell 0.16 s into a card's pop-in, where the
+    built frame and the redrawn one differ by a frame of animation, and a right video failed as "33% off"."""
+    busy = [(c[0], c[0] + 0.25) for c in cards] + [(c[0], c[0] + 0.1) for c in caps]
+    n = int((s + e) / 2 * fps)
+    while any(a <= n / fps < b for a, b in busy) and (n + 1) / fps < e - 0.05:
+        n += 1
+    return n
+
+
 def text_check(path, caps, cards, fps, total, pref='lower'):
     """Does the finished video show the right words? At the middle of every caption and card, compare the solid text
     pixels of the real frame with what belongs there. Returns [(second, text, share wrong in the worst strip)].
@@ -762,9 +773,9 @@ def text_check(path, caps, cards, fps, total, pref='lower'):
     CAP_PREF = pref          # the renderers run in their own processes, so this one has to be told too
     want = {}
     for s, e, txt, *_ in caps:
-        want.setdefault(int((s + e) / 2 * fps), txt)
+        want.setdefault(settled_frame(s, e, caps, cards, fps), txt)
     for s, e, kind, p in cards:
-        want.setdefault(int((s + min(e, total)) / 2 * fps), f'{kind} card')
+        want.setdefault(settled_frame(s, min(e, total), caps, cards, fps), f'{kind} card')
     last = int(total * fps) - 1
     want = {n: t for n, t in want.items() if 0 <= n <= last}
     _OV.clear()

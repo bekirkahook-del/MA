@@ -1,0 +1,16 @@
+{
+ "fails": [
+  {
+   "item": "C1",
+   "t": 2.5,
+   "why": "The Jake is fictional AI-generated chip sits across Jake hairline just above his eyebrows in the 1.5-3.4 s close-up"
+  },
+  {
+   "item": "D2",
+   "t": 3.6,
+   "why": "The transition whoosh from 3.2 to 3.9 s is as loud as the voice and lands on Five; five gets 0.21-0.61 confidence transcribed alone"
+  }
+ ],
+ "best": "18.0-19.0 s: I own energy drinks, the knife-and-fork energy-drink dinner pays off the asset = owns lesson",
+ "worst": "5.0-9.5 s: product-tour narration over a scrolling wall of lesson text nobody can read in time; the roommate from the hook never comes back"
+}

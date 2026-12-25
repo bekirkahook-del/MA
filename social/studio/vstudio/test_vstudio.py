@@ -215,3 +215,16 @@ class RankboardFit(unittest.TestCase):
             top, rh = r.fit(n)
             self.assertGreaterEqual(top, r.SAFE_TOP)
             self.assertLessEqual(top + 92 + 66 + n * (rh + max(12, rh // 7)), r.SAFE_BOT)
+
+
+class TextCheckFrame(unittest.TestCase):
+    """Dec 25: the on-screen text check sampled a caption's middle while a card was still popping in."""
+
+    def test_skips_card_pop_in(self):
+        import engine as E
+        n = E.settled_frame(2.6, 4.6, [(2.6, 4.6, 'x', [])], [(3.44, 4.44, 'text', {})], 30)
+        self.assertGreaterEqual(n / 30, 3.44 + 0.25)
+
+    def test_middle_when_nothing_moves(self):
+        import engine as E
+        self.assertEqual(E.settled_frame(0, 2, [(0, 2, 'y', [])], [], 30), 30)

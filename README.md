@@ -18,6 +18,7 @@ Built by Bekir Kahook, finance student at Ohio State.
 | Login + data sync | `js/auth.js`, `js/backend.js` | Supabase table `docs` (`supabase/schema.sql`) |
 | Pro, billing | `js/rewards.js`, `js/pro-plus.js` | `netlify/functions/checkout.mjs`, `stripe-webhook.mjs`, `pro-sync.mjs`, `portal.mjs` |
 | Tiers + AI limits | `netlify/functions/_lib/common.mjs` (`tierOf()`, `AI_LIMITS`, `rebuildProList()`, `isOwner()`) | `ai.mjs`, `trial.mjs`, `grant.mjs`, `reward.mjs` |
+| Track desks (Pro only): one per career path | `js/casedeck.js` (screens, editor, judge; loads the next three when opened), `js/deckmath.js` (all the math, shared with the server), `js/deckdraw.js` (slide and document layout), `js/deckout.js` (PowerPoint, Word, Excel, PDF) | `netlify/functions/casedeck.mjs` (prompts, Pro check) → `runAI()` in `ai.mjs` |
 | Sign-up wall + nudges | `js/gate.js`, `js/grow.js`, `js/firstrun.js` | `netlify/functions/welcome.mjs`, `nurture-mail.mjs`, `hit.mjs` |
 | Questions + lessons | `js/easyq*.js`, `js/hardq*.js`, `js/lessons*.js`, `js/lv-*.js`, `js/reps*.js` | `js/app.js` level engine |
 | How Learn teaches (warm-ups, first guess, sure or guessing, fix misses, say it out loud) + the research behind it | `js/teach.js` | hooks in `quiz` (`js/app.js`) and `flow` (`js/lessons.js`) |

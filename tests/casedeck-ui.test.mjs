@@ -1,4 +1,4 @@
-// Case comp deck builder, browser side: every invented figure is flagged, and a line the user cleared stays cleared.
+// Track desks, browser side: every invented figure is flagged, a line the user cleared stays cleared, layouts fit, exports are valid.
 // Run: node --test tests/casedeck-ui.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -7,7 +7,7 @@ import vm from "node:vm";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const code = fs.readFileSync(path.join(root, "js/casedeck.js"), "utf8");
+const read = (n) => fs.readFileSync(path.join(root, `js/${n}.js`), "utf8"), code = read("casedeck"), base = ["deckmath", "deckdraw", "deckout"].map(read);
 const SRC = "Luma Coffee had revenue of $96 million in 2024 and $1,250 thousand of debt. Churn is 7%. It has 40 stores.";
 
 function load(replies = []) {
@@ -15,10 +15,10 @@ function load(replies = []) {
   const c = vm.createContext({ window: win, document: { querySelector: () => null, createElement: el, head: el(), body: el(), readyState: "complete" }, location: { hash: "", search: "" }, URLSearchParams, console: { ...console, error() {} }, // app.js isn't loaded here
     setTimeout: (f) => f(), localStorage: { getItem: () => null, setItem() {} },
     fetch: async (_, o) => { sent.push(JSON.parse(o.body)); const [status, body] = replies.shift(); return { ok: status < 400, status, json: async () => body }; } });
-  c.MA_AUTH = win.MA_AUTH; vm.runInContext(code, c);
-  return { ...win.MA_CASEDECK, sent };
+  c.MA_AUTH = win.MA_AUTH; base.forEach((b) => vm.runInContext(b, c)); vm.runInContext(code, c);
+  return { ...win.MA_CASEDECK, sent, M: c.MA_DECKMATH, D: c.MA_DECKDRAW, O: c.MA_DECKOUT };
 }
-const deck = (o = {}) => ({ title: "Luma should franchise", answer: "Franchise to grow past $96 million.", src: SRC, q: "", slides: [{ h: "t", type: "title" }, { h: "Franchising wins", type: "exec" }, { h: "Revenue climbs", type: "analysis" }], ...o });
+const deck = (o = {}) => ({ track: "mc", title: "Luma should franchise", answer: "Franchise to grow past $96 million.", src: SRC, q: "", slides: [{ h: "t", type: "title" }, { h: "Franchising wins", type: "exec" }, { h: "Revenue climbs", type: "analysis" }], ...o });
 
 test("title, recommendation and slide titles with a made-up figure are flagged", () => {
   const { flags } = load(), d = deck({ title: "Luma reaches $140 million", answer: "Franchise to hit 88 stores." });
@@ -73,7 +73,7 @@ test("rewriting one slide leaves lines the user already cleared alone", async ()
 });
 
 test("the Check mark is never sent back to the AI", async () => {
-  const { fillSlides, sent } = load([[200, { result: { slides: [] } }]]);
+  const { fillSlides, sent } = load([[200, { result: { slides: [{ n: 3, b: ["Fine"] }] } }]]);
   const d = deck({ title: "Check: Luma hits 88", answer: "Check: Go to 88" }); d.slides[2].h = "Check: 88 stores by 2031";
   await fillSlides(d, [2]);
   assert.equal(sent[0].deck.title, "Luma hits 88"); assert.equal(sent[0].deck.answer, "Go to 88"); assert.equal(sent[0].deck.slides[2].h, "88 stores by 2031");
@@ -86,4 +86,77 @@ test("our failure is never reported as the user's limit", async () => {
   const b = load([limit]); // a real limit still says so, with no retry
   await assert.rejects(b.fillSlides(deck(), [2]), (e) => e.code === "limit");
   assert.equal(b.sent.length, 1);
+});
+
+const J = (x) => JSON.parse(JSON.stringify(x)); // values from the vm context have their own Array and Object
+/* a deck that uses every slide type of a track, with long text */
+const long = "Raise prices in the forty cafes that face no rival within two miles, then widen the test once churn holds for eight weeks";
+function every(L, k) {
+  const { M } = L, model = M.tidy(k, L.SAMPLES[k].m), row = (n) => Array.from({ length: n }, () => "Loses about eight weeks of trading in the overlap cities");
+  return { track: k, model, title: "The family should take the all-cash bid and push for a break fee", answer: long + ".", q: L.SAMPLES[k].q, who: "Team Four, Example University", src: L.SAMPLES[k].t, slides: [{ type: "title", h: "t", b: [] }].concat(M.USE[k].concat(Array.from(M.ready(k, model))).map((type) => { const kd = M.kind(type);
+    return { type, h: "This action title runs to fourteen words so that it wraps onto a second line", b: ["Price: " + long, "Certainty: " + long, "People: " + long], notes: long + ".", src: "Case text", table: kd === "table" ? { head: ["Option", "For", "Against", "Verdict"], rows: Array.from({ length: 5 }, () => row(4)) } : null,
+      phases: kd === "phases" ? Array.from({ length: 4 }, () => ({ t: "Negotiate the reverse break fee", when: "Weeks 1 to 4", d: long })) : null, tree: kd === "tree" ? Array.from({ length: 3 }, () => ({ t: "Is demand falling in the core cafes?", sub: [long, "Prices", "Visits"], a: "Sales rose from $156 million to $158 million" })) : null }; })) };
+}
+const TRACKS = ["ib", "pe", "hf", "er", "rx", "mc"];
+
+test("every slide type of every track stays on the page and text fits its box", () => {
+  const L = load();
+  for (const k of TRACKS) { const d = every(L, k);
+    d.slides.forEach((s, i) => { const boxes = L.D.spec(d, s, i); assert.ok(boxes.length > 2, k + s.type);
+      for (const b of boxes) { if (b.k === "line") continue; const h = b.h || 0; assert.ok(b.x >= 0 && b.y >= 0 && b.x + b.w <= 960.5 && b.y + h <= 540.5, `${k} ${s.type} ${b.k} off the page: ${JSON.stringify([b.x, b.y, b.w, h])}`); assert.ok(!Number.isNaN(b.x + b.y + b.w + h), k + s.type);
+        if (b.k === "text") assert.ok(L.D.rows(b.t, b.w, b.z) * b.z * 1.22 <= h + b.z * 0.4, `${k} ${s.type} text overflows at ${b.z}pt: ${b.t.slice(0, 40)}`);
+        if (b.k === "list") assert.ok(b.items.reduce((t, x) => t + L.D.rows(x.t, b.w - 18, b.z) * b.z * 1.22 + b.gap, 0) <= h + 20, `${k} ${s.type} list overflows`); }
+      assert.doesNotMatch(L.D.slideHTML(d, s, i, true), /undefined|NaN|\[object/, k + s.type); });
+    assert.doesNotMatch(L.D.docHTML(d, true), /undefined|NaN|\[object/, k); assert.doesNotMatch(L.O.outline(d), /undefined|NaN|\[object/, k); }
+});
+
+test("each sample fills every calculated slide its desk promises, except market size", () => {
+  const L = load();
+  for (const k of TRACKS) assert.deepEqual(J(L.M.VIEWS[k].map((v) => v[0]).filter((t) => !L.M.ready(k, L.SAMPLES[k].m).includes(t))), { ib: ["accretion"], mc: ["sizing"] }[k] || [], k);
+  for (const k of TRACKS) assert.ok(L.SAMPLES[k].t.length > 600 && /made up/.test(L.SAMPLES[k].t), k);
+});
+
+test("the numbers in each sample really are in its text", () => {
+  const L = load();
+  for (const k of TRACKS) { const a = L.M.audit(k, L.SAMPLES[k].m, L.SAMPLES[k].t), bad = [];
+    L.M.INPUTS[k].f.forEach(([id, , u]) => { const x = a.f[id]; if (u !== "dir" && x.v !== null && !x.src && !x.def) bad.push(id + " " + x.v); });
+    L.M.INPUTS[k].t.forEach((t) => a.t[t.id].forEach((r) => { if (!r.src) bad.push(t.id + " " + r.name); }));
+    assert.deepEqual(bad, { pe: ["exit 11"], hf: ["cases Bull", "cases Base", "cases Bear"], er: ["cases Bull", "cases Base", "cases Bear"], rx: ["base 5.75"] }[k] || [], k); } // scenarios and the midpoint multiple are the team's own calls
+});
+
+test("the storyline becomes a deck: unknown types are safe and calculated slides appear exactly once", () => {
+  const L = load(), slides = ["title", "exec", "returns", "returns", "evil", "constructor", "football", "risks"].map((type, i) => ({ h: "Point " + i, type }));
+  const d = L.start({ text: L.SAMPLES.pe.t, q: "", n: 8 }, "pe", { title: "T", answer: "A", slides, model: L.SAMPLES.pe.m }), t = J(d.slides.map((s) => s.type));
+  assert.deepEqual(t, ["title", "exec", "returns", "analysis", "analysis", "analysis", "analysis", "sources", "bridge", "risks"]);
+  assert.throws(() => L.start({ text: "x" }, "pe", { slides: [{ h: "a" }] }), /too short/);
+});
+
+test("changing an input marks only the lines that quote a result that no longer holds", () => {
+  const L = load(), d = every(L, "pe"), irr = L.M.view("pe", "returns", d.model).kpis[0].v;
+  d.slides = d.slides.slice(0, 3); d.slides[1].h = `At the asking price we earn ${irr}`; d.slides[1].b = ["EBITDA is $48 million", "Debt is 5.5x"]; d.slides[2].h = "Clinics are sticky"; d.slides[2].b = []; d.title = "T"; d.answer = "A";
+  const old = { ...d, model: d.model }; d.model = L.M.tidy("pe", { ...d.model, f: { ...d.model.f, entry: { v: 10, src: "Your number" } } });
+  assert.equal(L.flags.stale(d, old), 1); assert.equal(d.slides[1].h, `Check: At the asking price we earn ${irr}`); assert.deepEqual(J(d.slides[1].b), ["EBITDA is $48 million", "Debt is 5.5x"]);
+});
+
+test("a calculated result can be quoted without a flag, a made-up one can't", () => {
+  const L = load(), d = every(L, "rx"); d.slides = [d.slides[0], { type: "analysis", h: "x", b: ["Debt is 11.1x EBITDA", "Debt is 9.4x EBITDA"], notes: "" }];
+  L.flags.body(d, [1]); assert.deepEqual(J(d.slides[1].b), ["Debt is 11.1x EBITDA", "Check: Debt is 9.4x EBITDA"]);
+});
+
+test("if one part fails, everything already written is kept", async () => {
+  const bad = [502, { error: "AI service error", code: "upstream" }], ok = (n) => [200, { result: { slides: [{ n, h: "", b: ["Fine"], notes: "ok" }] } }];
+  const L = load([ok(2), bad, bad]), d = every(L, "mc"); d.slides = d.slides.slice(0, 5); d.slides.forEach((s) => { s.b = []; });
+  await assert.rejects(L.fillSlides(d, [1, 2, 3, 4]), (e) => e.code === "upstream");
+  assert.deepEqual(J(d.slides[1].b), ["Fine"]); assert.equal(d.slides[1].ok, true); assert.equal(d.slides[4].ok, undefined);
+});
+
+test("Word and Excel files are well-formed for every track", async () => {
+  const L = load(), balanced = (x, name) => { const st = []; for (const m of x.replace(/<\?[^>]*\?>/g, "").matchAll(/<(\/?)([\w:]+)([^<>]*?)(\/?)>/g)) { if (m[4]) continue; if (m[1]) assert.equal(st.pop(), m[2], name); else st.push(m[2]); } assert.equal(st.length, 0, name); };
+  for (const k of TRACKS) { const d = every(L, k); d.title = 'Sam & Co <"best">'; d.qa = [{ q: "Why?", a: "Because." }];
+    for (const files of [await L.O.docxFiles(d), L.O.xlsxFiles(k, d.model)]) for (const [n, x] of Object.entries(files)) { balanced(x, k + n); assert.doesNotMatch(x, /undefined|NaN|\[object/, k + n); } }
+});
+
+test("a finished deck from the old builder is not reported as unfinished", () => {
+  const L = load(), d = { full: true, slides: [{ type: "title" }, { type: "exec", b: ["a"] }, { type: "roadmap", b: [], phases: [{ t: "a" }] }, { type: "options", b: [], table: { head: [], rows: [] } }] };
+  assert.deepEqual(J(L.todo(d)), []); d.full = false; assert.deepEqual(J(L.todo(d)), [1, 2, 3]);
 });

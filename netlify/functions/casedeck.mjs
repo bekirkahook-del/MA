@@ -1,37 +1,128 @@
-// Case comp deck builder: the prompts live here, and the Pro paywall is checked here (not only in the browser).
-// Free accounts may run "storyline" only (1 AI use). "slides", "qa" need Pro (any paid, trial, granted or club tier).
-// Each call is passed to ai.mjs, which does sign-in, the daily AI allowance, the global cap and the model call.
-import aiHandler from "./ai.mjs";
+// Track deck builder: the prompts live here, and the Pro paywall is checked here (not only in the browser).
+// One deck type per career path (js/deckmath.js: TRACKS). The AI reads the case and writes; it never does the math:
+// step 1 pulls inputs out of the case, code calculates (deckmath), step 2 writes the storyline around those results.
+// Everything here needs Pro (any paid, trial, granted or club tier): Bekir, Dec 25, 2026, "make them all paywalled".
+// Each call goes through ai.mjs, which does sign-in, the daily AI allowance, the global cap and the model call.
+import { runAI } from "./ai.mjs";
 import { json, getUser, getBilling, tierOf, isOwnerUser } from "./_lib/common.mjs";
+import "../../js/deckmath.js";
+const M = globalThis.MA_DECKMATH;
 
-const MAXC = 24000;
-const RULES = `Rules: use ONLY facts and numbers that appear in the case text. Never invent a number, company fact, quote or source. If something needs a figure the case does not give, write it as an assumption and start that line with "Assumption:". Action titles are full sentences that state the takeaway (max 14 words), never topic labels.`;
-const SHAPE = `{"n":number (slide number),"b":[string] (3-4 bullets, max 15 words each),"notes":string (what the presenter says, 2-3 sentences),"chart":{"label":string,"unit":string,"items":[{"k":string,"v":number}]}|null,"table":{"head":[string],"rows":[[string]]}|null,"phases":[{"t":string,"when":string,"d":string}]|null}`;
-const LAYOUT = `Layout per type: exec = "b" holds exactly 3 supporting pillars (each "Pillar: one-line proof"); options = "table" comparing 2-4 options (head like ["Option","Pros","Cons","Verdict"]); risks = "table" with head ["Risk","Impact","Mitigation"] (Impact is High/Medium/Low); roadmap = "phases" with 3-4 phases; situation/analysis/financials = bullets plus "chart" ONLY when the case gives at least 3 comparable numbers; recommendation = bullets. Keep table cells under 12 words.`;
-const TYPES = new Set(["title", "exec", "situation", "analysis", "options", "recommendation", "financials", "risks", "roadmap"]);
+const MAXC = 60000;
 const clean = (v, n) => String(v == null ? "" : v).replace(/"""/g, "''").slice(0, n);
+const RULES = `Rules: use ONLY facts and numbers that appear in the case text or in the calculated results. Never invent a number, company fact, quote or source, and never do your own arithmetic: quote a calculated result exactly as given or leave the figure out. If a point needs a figure nobody gave you, write it as an assumption and start that line with "Assumption:". Action titles are full sentences that state the takeaway (max 14 words), never topic labels. Write in plain, direct business English.`;
+
+// who reads the deck and what a strong one does, per track
+const GUIDE = {
+  ib: "The reader is the client: a founder, CEO or board. Tell them what to do, what the company is worth and how to get the deal closed. Weigh headline value against certainty, name the terms you would push for, and lay out the process.",
+  pe: "The reader is your fund's investment committee. Say bid or pass, at what price, and what has to be true to earn the target return. If the returns at this price miss the target, say so plainly and use the most the fund can pay. Every value creation lever must be something management could start in 100 days.",
+  hf: "The reader is a portfolio manager with three minutes. Say long or short, the target and the edge: what the market believes, what you believe instead, and the dated event that closes the gap. Being honest about what would prove you wrong wins the room.",
+  er: "The readers are investors and a review committee. Give the rating and 12-month target up front, tie estimates to business drivers, show what is priced in today, and list the risks to the call in both directions.",
+  rx: "The reader is the board (or a creditor group) of a company that cannot carry its debt. Be clear about how much debt the business can support, which claim is the fulcrum, how long the cash lasts, and which path (out-of-court exchange, amend and extend, prepackaged or full Chapter 11, sale) gets enough creditors to agree. Always give a fallback.",
+  mc: "The reader is the client's CEO. Answer the question first, then prove it with three reasons that do not overlap. Compare real options on the same criteria, show the economics, and end with a plan that has owners and early results.",
+};
+const HEADS = {
+  options: { ib: ["Alternative", "Value to the client", "Certainty", "Verdict"], rx: ["Path", "Who gets what", "Speed and cost", "Holdout risk"], mc: ["Option", "For", "Against", "Verdict"] },
+  risks: ["Risk", "Impact", "Mitigation"], plan: ["Lever", "What we do", "Effect on EBITDA"], diligence: ["Question", "How we check it", "Walk away if"],
+  variant: ["The market thinks", "We think", "Why we're right"], wrong: ["What would prove us wrong", "How we'd see it", "What we'd do"], creditors: ["Group", "What they want", "Leverage they have"],
+};
+const head = (t, k) => (Array.isArray(HEADS[t]) ? HEADS[t] : (HEADS[t] || {})[k] || HEADS.options.mc);
+function layout(t, k) {
+  if (M.isCalc(t)) return `calculated slide: the numbers are already drawn for you. "b" = 1-2 short lines saying what the result means for the decision. Leave table, chart, kpis, phases and tree empty`;
+  const kind = M.kind(t);
+  if (kind === "pillars") return `"b" = exactly 3 supporting pillars, each "Pillar: one-line proof"`;
+  if (kind === "table") return `"table" with head ${JSON.stringify(head(t, k))} and 3-5 rows${t === "risks" ? " (Impact is High, Medium or Low)" : ""}; cells under 14 words`;
+  if (kind === "phases") return t === "catalysts" ? `"phases" with 3-4 catalysts in time order (t = the event, when = the date or window from the case, d = why it moves the stock)` : `"phases" with 3-4 steps in time order (t = step, when = timing, d = what happens and who owns it)`;
+  if (kind === "tree") return `"tree": the case question split into 3 branches that do not overlap, each with 2-3 sub-questions, and "a" = what the case shows for that branch in under 12 words`;
+  return `"b" = 3-4 bullets (max 16 words each); plus "kpis" with 2-4 big case figures, or "chart" when the case gives at least 3 comparable numbers (not both)`;
+}
+const shapes = {
+  slide: `{"n":number (slide number),"h":string (action title),"b":[string],"kpis":[{"v":string (the figure with its unit),"l":string (what it is, max 6 words)}],"chart":{"label":string,"unit":string,"items":[{"k":string,"v":number}]},"table":{"head":[string],"rows":[[string]]},"phases":[{"t":string,"when":string,"d":string}],"tree":[{"t":string,"sub":[string],"a":string}],"notes":string (NOTES),"src":string (where the evidence is in the case, e.g. an exhibit or section the case itself names; otherwise "Case text")}`,
+};
+const caseBlock = (p) => `Question to answer: ${p.q || "(not given: infer the central question from the case)"}
+CASE TEXT:
+"""${p.text}"""`;
+/* Dec 25: a real test wrote "12.0x exit" for a return calculated at 11.0x. Both figures exist, so no check could catch it. Now the AI is told the inputs. */
+const used = (p) => { const D = M.INPUTS[p.track], u = (x) => x.replace("$", p.model.cur);
+  return D.f.filter(([id]) => p.model.f[id] && p.model.f[id].v !== null).map(([id, label, un]) => `${label} ${p.model.f[id].v}${un === "dir" ? "" : " " + u(un)}`)
+    .concat(D.t.flatMap((t) => p.model.t[t.id].map((r) => `${r.name} (${t.cols.slice(1).filter(([c]) => r[c] !== null && r[c] !== "").map(([c, l]) => `${u(l)}: ${r[c]}`).join(", ")})`))).join("; "); };
+const mathBlock = (p) => { const L = p.model ? M.facts(p.track, p.model) : [];
+  return L.length ? `CALCULATED RESULTS (done by code from the case inputs; treat as correct):\n${clean(L.join("\n"), 6000)}\nInputs behind these results (if you say what a result is based on, use exactly these): ${clean(used(p), 1800)}` : `CALCULATED RESULTS: none (the case doesn't give enough numbers). Do not state returns, valuations or paybacks of your own.`; };
+const assumed = (p) => { const L = []; if (!p.model) return ""; const D = M.INPUTS[p.track];
+  D.f.forEach(([id, label, u]) => { const x = p.model.f[id]; if (u !== "dir" && x && x.v !== null && !x.src) L.push(`${label} ${x.v}${u}`); });
+  D.t.forEach((t) => p.model.t[t.id].forEach((r) => { if (!r.src) L.push(`${t.label}: ${r.name}`); }));
+  return L.length ? `\nThese inputs are the team's assumptions, not case facts (say so if you mention them): ${clean(L.join("; "), 900)}` : ""; };
 
 export const prompts = {
-  storyline: ({ q, text, n }) => `You are a top-tier strategy consultant coaching a student team for a business case competition.
-Case question: ${q || "(not given: infer the central question from the case)"}
-CASE TEXT:
-"""${text}"""
-Write the deck storyline using the pyramid principle: answer first, then the support. ${n} slides total. Slide 1 is the title slide, slide 2 the executive summary, include at least one options slide, one risks slide, and end with a roadmap / next steps slide. ${RULES}
-Return JSON {"title":string (deck title, max 10 words),"answer":string (the recommendation in one sentence),"slides":[{"h":string (action title),"type":"title"|"exec"|"situation"|"analysis"|"options"|"recommendation"|"financials"|"risks"|"roadmap"}]} with exactly ${n} slides.`,
-  slides: ({ text, deck, idx }) => `You are building slides for a student business case competition deck titled "${deck.title}". Recommendation: ${deck.answer}
-CASE TEXT:
-"""${text}"""
-Write these slides (keep each action title exactly as given):
-${idx.map((i) => `${i + 1}. [${deck.slides[i].type}] ${deck.slides[i].h}`).join("\n")}
-${LAYOUT} ${RULES}
-Return JSON {"slides":[${SHAPE}]}.`,
-  qa: ({ text, deck }) => `You are a demanding judge at a business case competition (a partner at a strategy consulting firm). The team recommends: ${deck.answer}
-Their storyline: ${deck.slides.slice(1).map((s, i) => `${i + 2}. ${s.h}`).join(" | ")}
-CASE TEXT:
-"""${text.slice(0, 16000)}"""
-Write the 6 toughest questions you would ask in Q&A, each with a strong 2-3 sentence answer the team can give, using only facts from the case. ${RULES}
-Return JSON {"qa":[{"q":string,"a":string}]}.`,
+  facts: (p) => { const D = M.INPUTS[p.track];
+    return `You are pulling the numbers out of a case so that a program can build the financial analysis for ${article(M.TRACKS[p.track].deck)} (${M.TRACKS[p.track].name}).
+${caseBlock(p)}
+Fill in these inputs.
+Single inputs ("f"):
+${D.f.map(([id, l, u]) => `- ${id}: ${l}${u === "dir" ? " (Long or Short, whichever the case supports)" : u ? ` (${u})` : ""}`).join("\n")}${D.t.map((t) => `\nTable "${t.id}": ${t.label}, up to ${t.max} rows. Columns: ${t.cols.map(([c, l, ty]) => `${c} = ${l}${Array.isArray(ty) ? ` (${ty.join(" or ")})` : ty === "num" ? "" : " (text, max 8 words)"}`).join(", ")}`).join("")}
+How to fill them:
+- Every "v" and every number column is a string holding a plain number in the unit shown, with no symbols: $1.35 billion in a $M field is "1350", 6% is "6".
+- "src" is the exact words in the case the number comes from (max 15 words).
+- If a figure has to be worked out from case numbers, write the sum, never the answer: "=12*8%*3". The program does the arithmetic.
+- If the case doesn't give a figure the analysis can't run without, put a sensible assumption and leave "src" as "". The user will see it marked as an assumption. If it isn't needed, leave "v" as "".
+- Use the asking price or the price being debated as the entry price. For a range, use the midpoint. ${EXTRA[p.track] || ""}
+- "cur" is the case's currency symbol.
+Return JSON {"cur":string,"f":{${D.f.map(([id]) => `"${id}":{"v":string,"src":string}`).join(",")}}${D.t.map((t) => `,"${t.id}":[{${t.cols.map(([c]) => `"${c}":string`).join(",")},"src":string}]`).join("")}}.`; },
+
+  storyline: (p) => { const T = M.TRACKS[p.track], calc = p.model ? M.ready(p.track, p.model) : [];
+    return `You are ${T.judge}, helping a student build ${article(T.deck)} on this case. ${GUIDE[p.track]}
+${caseBlock(p)}
+${mathBlock(p)}${assumed(p)}
+Write the storyline, answer first, then the support. Exactly ${p.n} slides. Slide 1 is type "title", slide 2 is type "exec". Read in order, the titles alone must tell the whole story, and each slide makes one point the others don't.
+Slide types you may use: ${M.USE[p.track].map((t) => `${t} (${M.typeName(p.track, t)})`).join(", ")}.${calc.length ? `
+Include exactly one slide of each of these calculated types, and make its title say what the result means: ${calc.map((t) => `${t} (${M.typeName(p.track, t)})`).join(", ")}.` : ""}
+${RULES}
+Return JSON {"title":string (deck title, max 10 words),"answer":string (the recommendation in one sentence, max 30 words),"slides":[{"h":string (action title),"type":string}]}.`; },
+
+  slides: (p) => { const T = M.TRACKS[p.track], d = p.deck;
+    return `You are writing slides for ${article(T.deck)} titled "${d.title}". ${GUIDE[p.track]}
+Recommendation: ${d.answer}
+Full storyline: ${d.slides.slice(1).map((s, i) => `${i + 2}. ${s.h || "(new slide)"}`).join(" | ")}
+${caseBlock(p)}
+${mathBlock(p)}${assumed(p)}
+Write these slides:
+${p.idx.map((i) => { const s = d.slides[i]; return `${i + 1}. [${s.type}] ${s.h ? s.h : "(write the action title: make a point the other slides don't)"}\n   Layout: ${layout(s.type, p.track)}.${p.how ? `\n   What it says now: ${s.body || "(empty)"}` : ""}`; }).join("\n")}
+${p.how ? `The team wants this change: "${p.how}". Make it, and keep everything else that works. You may improve the title.` : `Return each given title in "h" unchanged.`}
+Don't repeat evidence that belongs on another slide. ${RULES}
+Return JSON {"slides":[${shapes.slide.replace("NOTES", T.out === "doc" ? "the paragraph that sits under this heading in the written " + T.deck.toLowerCase() + ": 2-4 plain sentences that make the argument and don't just repeat the bullets" : "what the presenter says, 2-3 spoken sentences")}]}. Leave a list empty when the layout doesn't use it.`; },
+
+  qa: (p) => { const T = M.TRACKS[p.track], d = p.deck;
+    return `You are ${T.judge}, judging ${article(T.deck)} presented by students. You are fair, specific and hard to impress: 5 is an average student deck, 8 wins most rooms, 10 is professional work.
+They recommend: ${d.answer}
+THE DECK:
+${d.slides.map((s, i) => (i ? `${i + 1}. [${s.type}] ${s.h}\n${s.body || ""}` : "")).filter(Boolean).join("\n")}
+${caseBlock(p)}
+${mathBlock(p)}
+1) Score each of these, 1 to 10, with one sentence on why: ${T.crit.map((c, i) => `${i + 1}. ${c}`).join("; ")}.
+2) Name the 3 changes that would raise the score most. Each is about one slide (its number) and says what is wrong and exactly what to change, as an instruction the student can follow.
+3) Ask the 6 hardest questions you would ask in the room, each with a strong 2-3 sentence answer the student can give.
+${RULES}
+Return JSON {"scores":[{"s":number,"why":string}] (same order as the criteria),"fixes":[{"n":number (slide number),"issue":string (max 18 words),"fix":string (max 35 words)}],"qa":[{"q":string,"a":string}]}.`; },
 };
+const EXTRA = {
+  ib: "Put each valuation method the case gives in methods. A bid's value is its full headline value; cash is only what is certain at closing.",
+  hf: "Give three cases named Bull, Base and Bear whose odds add up to 100.", er: "Give three cases named Bull, Base and Bear whose odds add up to 100.",
+  rx: "List debt from first paid to last paid. Claims that rank equally get the same rank number.",
+  mc: "Use pl only when the case compares profit in two periods, and list every revenue and cost line so they add up to profit. Use size only when the case asks how big a market is. Use opts for choices the case puts a cost or yearly gain on.",
+};
+function article(w) { return (/^[aeiou]/i.test(w) ? "an " : "a ") + w.toLowerCase(); }
+
+// JSON schemas for guaranteed-valid answers (every object closed, no optional keys)
+const S = { type: "string" }, N = { type: "number" }, A = (items) => ({ type: "array", items }), O = (properties) => ({ type: "object", properties, required: Object.keys(properties), additionalProperties: false });
+export const schemas = {
+  facts: (p) => { const D = M.INPUTS[p.track]; return O({ cur: S, f: O(Object.fromEntries(D.f.map(([id]) => [id, O({ v: S, src: S })]))), ...Object.fromEntries(D.t.map((t) => [t.id, A(O({ ...Object.fromEntries(t.cols.map(([c]) => [c, S])), src: S }))])) }); },
+  storyline: () => O({ title: S, answer: S, slides: A(O({ h: S, type: S })) }),
+  slides: () => O({ slides: A(O({ n: N, h: S, b: A(S), kpis: A(O({ v: S, l: S })), chart: O({ label: S, unit: S, items: A(O({ k: S, v: N })) }), table: O({ head: A(S), rows: A(A(S)) }), phases: A(O({ t: S, when: S, d: S })), tree: A(O({ t: S, sub: A(S), a: S })), notes: S, src: S })) }),
+  qa: () => O({ scores: A(O({ s: N, why: S })), fixes: A(O({ n: N, issue: S, fix: S })), qa: A(O({ q: S, a: S })) }),
+};
+// the AI's flat answer -> the model shape deckmath uses, with every number checked against the case text
+export const toModel = (track, r, text) => { const D = M.INPUTS[track], x = r && typeof r === "object" ? r : {};
+  return M.audit(track, { cur: x.cur, f: x.f, t: Object.fromEntries(D.t.map((t) => [t.id, x[t.id]])) }, text); };
 
 // validates and trims what the browser sends, so a prompt can't be bent into something else
 export function parseInput(body) {
@@ -39,16 +130,18 @@ export function parseInput(body) {
   if (!["storyline", "slides", "qa"].includes(action)) return { error: "Unknown action" };
   const text = clean(body.text, MAXC).trim();
   if (text.length < 300) return { error: "Add the case text first (at least a few paragraphs)." };
-  const out = { action, text, q: clean(body.q, 300), n: Math.min(15, Math.max(6, Math.round(+body.n || 10))) };
+  const track = M.track(body.track);
+  const out = { action, track, text, q: clean(body.q, 300), n: Math.min(15, Math.max(6, Math.round(+body.n || 10))) };
   if (action !== "storyline") {
+    out.model = body.model && typeof body.model === "object" ? M.tidy(track, body.model) : null;
     const d = body.deck || {};
-    const slides = (Array.isArray(d.slides) ? d.slides : []).slice(0, 15).map((s) => ({ h: clean(s && s.h, 160), type: TYPES.has(s && s.type) ? s.type : "analysis" }));
+    const slides = (Array.isArray(d.slides) ? d.slides : []).slice(0, 20).map((s, i) => ({ h: clean(s && s.h, 160), type: i ? M.okType(track, String((s && s.type) || ""), out.model) : "title", body: clean(s && s.body, 900) }));
     if (slides.length < 2) return { error: "Missing storyline" };
     out.deck = { title: clean(d.title, 120), answer: clean(d.answer, 300), slides };
     if (action === "slides") {
       const idx = [...new Set((Array.isArray(body.idx) ? body.idx : []).map(Number))].filter((i) => Number.isInteger(i) && i > 0 && i < slides.length).slice(0, 3);
       if (!idx.length) return { error: "No slides to write" };
-      out.idx = idx;
+      out.idx = idx; out.how = clean(body.how, 240).trim();
     }
   }
   return out;
@@ -60,15 +153,20 @@ export default async (req, context) => {
   try { body = await req.json(); } catch (e) { return json(400, { error: "Bad request" }); }
   const p = parseInput(body);
   if (p.error) return json(400, { error: p.error });
-  if (p.action !== "storyline") {
-    const user = await getUser(req);
-    if (!user || !user.id) return json(401, { error: "Sign in to use AI features", code: "not_granted" });
-    let plan = "free";
-    try { plan = (await isOwnerUser(user)) ? "owner" : tierOf(await getBilling(user.id)); } catch (e) {}
-    if (plan === "free") return json(402, { error: "The full deck is part of Pro.", code: "pro" });
-  }
-  const prompt = prompts[p.action](p);
-  const headers = new Headers({ "content-type": "application/json" });
-  for (const h of ["authorization", "x-forwarded-for", "x-nf-client-connection-ip", "user-agent"]) { const v = req.headers.get(h); if (v) headers.set(h, v); }
-  return aiHandler(new Request(req.url, { method: "POST", headers, body: JSON.stringify({ prompt, tier: "default", tag: "casedeck-" + p.action }) }), context);
+  const user = await getUser(req);
+  if (!user || !user.id) return json(401, { error: "Sign in to use AI features", code: "not_granted" });
+  let plan = "free";
+  try { plan = (await isOwnerUser(user)) ? "owner" : tierOf(await getBilling(user.id)); } catch (e) {}
+  if (plan === "free") return json(402, { error: "Track desks are part of Pro.", code: "pro" });
+  const ask = (step, more) => runAI(req, context, { prompt: prompts[step](p), schema: schemas[step](p), tier: "deck", tag: `casedeck-${step}-${p.track}`, ...more });
+  if (p.action !== "storyline") return ask(p.action, { maxTokens: 9000, budgetMs: 45000 });
+  // storyline = read the numbers, calculate, then write. Counts as one AI use; both halves fit inside Netlify's 60s.
+  const r1 = await ask("facts", { maxTokens: 6000, budgetMs: 22000 });
+  if (!r1.ok) return r1;
+  const a = await r1.json();
+  p.model = toModel(p.track, a.result, p.text);
+  const r2 = await ask("storyline", { maxTokens: 6000, budgetMs: 28000, prepaid: { left: a.left } });
+  if (!r2.ok) return r2;
+  const b = await r2.json();
+  return json(200, { ...b, result: { ...b.result, track: p.track, model: p.model } });
 };

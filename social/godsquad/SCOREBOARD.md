@@ -201,3 +201,17 @@ Note 2026-12-22 (covers Dec 21 + Dec 22 runs): gs-public-top10 2,026 total = fir
 | 2026-12-23 | excel-shortcuts (tip) | TikTok | 12-23 00:45 | 118 | 2 | 0 | - | 0 | - | - |
 
 Note 2026-12-23: tier list 1,271 total but TikTok only 13 views at 34 h (likely held/limited by TikTok; every other post 100+). IG tier list 11 saves, 14.3 s avg watch = best IG watch of the week. nyu-wrong 1,784 at 25 h. Views by publish day (UTC) Dec 22 ~1,862 (only 1 squad post that UTC day). dep-cash + jake-ep5 next run.
+| 2026-12-24 | **gs-dep-cash** | TikTok | 12-23 14:31 | 95 | 2 | 0 | - | 0 | - | - |
+| 2026-12-24 | **gs-dep-cash** | Instagram | 12-23 14:42 | 275 | 5 | 0 | 1 | 1 | - | 7.2 |
+| 2026-12-24 | **gs-dep-cash** | Facebook (2 reels) | 12-23 14:40 | 91 | 1 | - | - | - | - | 3 / 1 |
+| 2026-12-24 | jake-ep5 (KUBRICK series, ~28 h) | TikTok | 12-23 23:03 | 251 | 6 | 0 | - | 0 | - | - |
+| 2026-12-24 | jake-ep5 (~28 h) | Instagram | 12-23 23:07 | 1387 | 12 | 5 | 6 | 1 | - | 11.1 |
+| 2026-12-24 | jake-ep5 (~28 h) | Facebook (2 reels) | 12-23 23:05 | 160 | 0 | - | - | - | - | 4 / 0 |
+| 2026-12-24 | **gs-public-top5 (TikTok only so far, ~25 h)** | TikTok | 12-24 01:31 | 115 | 3 | 0 | - | 0 | - | - |
+| 2026-12-24 | **gs-nyu-wrong (update ~49 h)** | all | 12-23 01:45 | 2131 | 28 | 7 | 6 | 1 | - | 10.4 |
+| 2026-12-24 | **gs-tier-list (update ~58 h)** | all | 12-22 17:12 | 1346 | 14 | 1 | 12 | 1 | - | 14.2 |
+| 2026-12-24 | ev-vs-equity-value (tip) | TikTok | 12-23 17:09 | 84 | 2 | 0 | - | 0 | - | - |
+| 2026-12-24 | open-a-10k (tip) | TikTok | 12-23 21:03 | 84 | 1 | 0 | - | 0 | - | - |
+| 2026-12-24 | recent-deal-answer (tip) | TikTok | 12-24 00:32 | 173 | 2 | 0 | - | 0 | - | - |
+
+Note 2026-12-24: gs-nyu-wrong crossed 2,000 at 49 h (2,131) = 2nd squad post over 2,000, both RANKED "public/myth" angle. dep-cash quiz V1 461 total (IG 275, 7.2 s). jake-ep5 1,798 at 28 h. public-top5 IG/FB not in Metricool yet (Dec 24 IG/FB slots full per ZEUS). Tier list TT still 17 views at 58 h.

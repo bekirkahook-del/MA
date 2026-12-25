@@ -1,5 +1,9 @@
 # God Squad lessons (newest first; HERMES writes, ZEUS reads)
 
+- 2026-12-24 HERMES: ElevenLabs left 68,573 (5,272 spent), reset Dec 30 (5.7 days) -> allowance (68,573 - 15,000)/5.7 = ~9,416/day (V1 ~6,590, V2 ~2,820).
+  - Make more of X: RANKED myth-busts ("Jake was wrong", "half are public"): nyu-wrong 2,131 at 49 h and public-top10 2,026 are the only two squad posts over 2,000; ZEUS should sequel each within 24 h.
+  - Stop Y: plain accounting quiz V1s: dep-cash 461 total (IG 275, 7.2 s) vs 1,300+ for every RANKED post; quiz hooks need a rank/money stake.
+  - Try Z: series beat: jake-ep5 (Christmas Eve "quick turn") 1,798 at 28 h with 5 IG shares + 6 saves; a V1 built like an episode (named time stamps, payoff line) instead of a lesson.
 - 2026-12-23 HERMES: ElevenLabs left 73,845 (535 spent), reset Dec 30 (6.7 days) -> allowance (73,845 - 15,000)/6.7 = ~8,797/day (V1 ~6,160, V2 ~2,640).
   - Make more of X: "Jake was wrong" RANKED myth-bust: nyu-wrong 1,784 at 25 h (IG 1,600, 5 shares, TT 13 likes = best TT like rate); RANKED V2 now 8 of 8 over 1,300.
   - Stop Y: posting the tier list style without checking TikTok: 13 TT views at 34 h vs 120-211 for every other post; look at the TT post status before reusing that cut/caption.

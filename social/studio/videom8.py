@@ -3371,7 +3371,7 @@ def font(size, path='Inter-Black.otf'):
     return ImageFont.truetype(_D + path, size)
 
 
-def render(lit=(), hot=(), badge=None, dim=False, top=400, out=None):
+def render(lit=(), hot=(), badge=None, dim=False, top=450, out=None):  # 450: clear of the fictional chip on a push-in (Dec 25)
     """lit: states in yellow; hot: states filled red (e.g. 'close, not in'); dim: grey states brighter
     (the '42 with zero' beat); badge: {state: 'x2'} chip on a tile."""
     img = Image.new('RGB', (W, H))
@@ -3406,9 +3406,10 @@ if __name__ == '__main__':
     p.add_argument('--hot', default='')
     p.add_argument('--badge', default='')
     p.add_argument('--dim', action='store_true')
+    p.add_argument('--top', type=int, default=450)
     a = p.parse_args()
     sp = lambda s: [x for x in s.split(',') if x]
-    render(sp(a.lit), sp(a.hot), dict(kv.split('=') for kv in sp(a.badge)), a.dim, out=a.out)
+    render(sp(a.lit), sp(a.hot), dict(kv.split('=') for kv in sp(a.badge)), a.dim, top=a.top, out=a.out)
 
 #@@ FILE vstudio/voice.py
 """Voice track: word timings (ElevenLabs alignment, or local faster-whisper) + pause tightening.

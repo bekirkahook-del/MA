@@ -157,6 +157,12 @@
         /* Dec 12, 2026 (HELIOS): the gate had no way past it (14 d: 115 shown, 2 clicks, 1 sign-up). Guests can now read on,
            as the Nov 21 note above always promised; the sticky bar still asks them to sign up. Revert = drop data-gate-keep. */
         g.querySelector("[data-gate-keep]").onclick=()=>{ev("guide_gate_keep");w.classList.remove("lock");g.remove();try{flush()}catch(e){}};
+        /* Dec 23, 2026: a link to a section or glossary term in the folded half (contents list, search result, AI answer) landed in the
+           220px box. Open the text for those readers and leave the sign-up card after it. Revert = drop this block. */
+        const hop=()=>{try{const t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
+          if(!t||!w.contains(t)||!w.classList.contains("lock"))return;
+          w.classList.remove("lock");g.querySelector("[data-gate-keep]").remove();ev("guide_gate_hash");t.scrollIntoView()}catch(e){}};
+        hop();addEventListener("hashchange",hop);
         try{const ld=document.createElement("script");ld.type="application/ld+json";ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Article","headline":document.title,"isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".gw-pw"}});document.head.appendChild(ld)}catch(e){}
         ev("guide_gate_shown");
         /* Dec 16, 2026 (HELIOS): guide_gate_shown fires on page load, so it counts readers who never reach the gate. Count real sightings too. */

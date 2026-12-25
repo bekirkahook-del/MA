@@ -287,9 +287,10 @@
           if (!ok) b.classList.add("wrong");
           const last = s === steps.length - 1;
           document.getElementById("lsFb").innerHTML = `<div class="why"><b>${ok ? "Correct." : "Not quite."}</b> ${q.w}</div><div class="actions"><button class="btn" id="lsNx">${last ? "See results" : steps[s + 1].t === "L" ? "Next lesson" : "Next question"}</button></div>`;
+          if (first && opts.teach) opts.teach.after(document.getElementById("lsFb"), st.raw, ok); /* js/teach.js */
           const nx = document.getElementById("lsNx"); nx.onclick = next; nx.focus({ preventScroll: true });
           if (first) try { document.getElementById("lsFb").scrollIntoView({ behavior: "smooth", block: "nearest" }) } catch (e) {} };
-        if (st.pick == null) panel.querySelectorAll(".opt").forEach(b => b.onclick = () => mark(b, true));
+        if (st.pick == null) panel.querySelectorAll(".opt").forEach(b => b.onclick = () => opts.teach ? opts.teach.sure(b, () => mark(b, true)) : mark(b, true));
         else mark(panel.querySelector(`.opt[data-k="${st.pick}"]`));
       }
     }

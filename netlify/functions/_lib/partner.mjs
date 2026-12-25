@@ -18,6 +18,7 @@ export const PARTNERS = {
   kenzo50: { name: "Kenzo", plans: ["monthly"], percent: 50, coupon: "MNA_KENZO50", payCents: 250, holdDays: 7, ownerEnv: "KENZO_EMAILS" },
   naram50: { name: "Naram", plans: ["monthly"], percent: 50, coupon: "MNA_NARAM50", payCents: 250, holdDays: 7, ownerEnv: "NARAM_EMAILS" },
   jamari50: { name: "Jamari", plans: ["monthly"], percent: 50, coupon: "MNA_JAMARI50", payCents: 250, holdDays: 7, ownerEnv: "JAMARI_EMAILS" },
+  anna50: { name: "Anna", plans: ["monthly"], percent: 50, coupon: "MNA_ANNA50", payCents: 250, holdDays: 7, ownerEnv: "ANNA_EMAILS" },
 };
 export const partnerOf = (c) => {
   const k = String(c || "").trim().toLowerCase();

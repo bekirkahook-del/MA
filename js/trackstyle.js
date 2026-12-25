@@ -135,6 +135,8 @@ body details.track .tr-dots i{border-radius:2px}body details.track .tr-dots i.on
 body details.track .track-body{padding:0 18px 20px}
 body details.track .track-body::before{content:"";display:block;height:132px;margin:2px 0 16px;border-radius:10px;background:var(--tkart) right 14px center/auto 126px no-repeat,var(--tktxd),var(--tkg)}
 body details.track.locked .track-body::before{filter:saturate(.55)}
+body details.track .tr-page{display:inline-flex;align-items:center;min-height:44px;margin:12px 0 14px;padding:0 18px;border:0;border-radius:8px;background:var(--tkc);color:#fff;font:600 14px/1.2 var(--body);cursor:pointer;transition:filter .15s}
+body details.track .tr-page:hover{filter:brightness(1.12)}body details.track .tr-page:focus-visible{outline:2px solid var(--tka);outline-offset:2px}
 body details.track .step .node{border-radius:var(--tkr)}
 body details.track .step.open .node{border-color:var(--tka);color:var(--tka)}
 body details.track .step.open .node:hover,body details.track .step.cleared .node{background:var(--tkc);border-color:var(--tkc);color:#fff}
@@ -217,6 +219,8 @@ ${page("ib")} .vline::before{background:linear-gradient(90deg,#C99A34 1px,transp
   #trackPage[data-tk] .tp-hero{padding:22px 20px;min-height:0}
 }
 @media print{.lv-bar{display:none}}
+/* Dec 25: on short screens (in-app browsers) the lesson panel scrolls and its text showed through the overlay's 24px top padding above the sticky bar; pin the bar to the overlay's top edge instead */
+#overlay .lv-bar{top:calc(-24px - env(safe-area-inset-top,0px))}
 `;
 const st=document.createElement("style");st.id="trackstyle";st.textContent=css;document.head.appendChild(st);
 window.MATrackLook={K,ART};

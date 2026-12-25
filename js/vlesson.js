@@ -1,4 +1,4 @@
-/* Video mini-lessons (Investment Banking, Private Equity, Public Markets, Restructuring, Consulting).
+/* Video mini-lessons, on all 9 tracks (TRACKS below).
    Before each level: an optional video card (player left, what the level covers right), then the normal brief + drill.
    Once watched or skipped, the brief shows a "Video lesson" row so it can be rewatched any time.
    After the last level of the track: a short congrats video under the results.
@@ -6,7 +6,7 @@
    Wraps window.showBrief (outermost), never edits lessons.js. Watched state is per-browser (localStorage). */
 (function () {
   "use strict";
-  var MAN = null, TRACK = null, cur = null, LAST = -1, TRACKS = { ib: 1, pe: 1, pm: 1, rx: 1, mc: 1 };
+  var MAN = null, TRACK = null, cur = null, LAST = -1, TRACKS = { f: 1, b: 1, t: 1, x: 1, ib: 1, pe: 1, pm: 1, rx: 1, mc: 1 };
   var KEY = "ma-vlesson";
   function seen() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
   function mark(k) { try { var s = seen(); s[k] = Date.now(); localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
@@ -17,6 +17,7 @@
       .then(function (j) { MAN = j || {}; cb(MAN); }).catch(function () { MAN = {}; cb(MAN); });
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function plain(h) { var t = document.createElement("textarea"); t.innerHTML = h; return t.value; } /* level names can hold &amp; */
   function fmt(sec) { sec = Math.round(sec); return Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2); }
   var DUR = {}; /* url -> seconds, filled as videos load */
 
@@ -141,11 +142,11 @@
   /* The pre-level video card. o: {tr, i, url, go(skipped)} */
   function card(o) {
     var tr = o.tr, i = o.i, lv = (tr.levels && tr.levels[i]) || {}, n = tr.levels ? tr.levels.length : 0;
-    var title = lv.n || "Video lesson", tps = topics(lv), dn = drillN(tr), pn = passOf(tr);
+    var title = plain(lv.n || "Video lesson"), sub = plain(lv.sub || ""), tps = topics(lv), dn = drillN(tr), pn = passOf(tr);
     var html = '<div class="vl-card">' + player(o.url, title) +
       '<div class="vl-info">' +
         '<div class="label">' + esc((tr.name || "Lesson") + " · Level " + (i + 1) + (n ? " of " + n : "")) + '</div>' +
-        '<h2>' + esc(title) + '</h2>' + (lv.sub ? '<p class="sub">' + esc(lv.sub) + '</p>' : '') +
+        '<h2>' + esc(title) + '</h2>' + (sub ? '<p class="sub">' + esc(sub) + '</p>' : '') +
         (tps.length ? '<ul class="vl-cover-list">' + tps.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + '</ul>' : '') +
         '<div class="vl-facts"><span class="vl-fact" id="vlFactV">' + IC_CLOCK + '<span>Video' + (DUR[o.url] ? " · " + fmt(DUR[o.url]) : "") + '</span></span>' +
           (dn ? '<span class="vl-fact">' + IC_Q + '<span>' + dn + ' questions' + (pn ? " · " + pn + " to clear" : "") + '</span></span>' : '') + '</div>' +

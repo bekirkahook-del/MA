@@ -118,6 +118,22 @@ export async function bump(col, id, uid, limit) {
   return n + 1;
 }
 
+// Gives one count from bump() back (e.g. an AI call that failed on our side). Compare-and-swap on the value just read,
+// so parallel refunds and new calls never overwrite each other. Best effort: false means nothing was given back.
+export async function unbump(col, id) {
+  const row = `${SB_URL}/rest/v1/docs?col=eq.${encodeURIComponent(col)}&id=eq.${encodeURIComponent(id)}`;
+  for (let i = 0; i < 8; i++) {
+    const g = await fetch(row + "&select=data", { headers: svcH(), signal: AbortSignal.timeout(2000) });
+    if (!g.ok) return false;
+    const rows = await g.json(), n = Number(rows[0] && rows[0].data && rows[0].data.n) || 0;
+    if (n < 1) return false;
+    const w = await fetch(`${row}&data->>n=eq.${n}`, { method: "PATCH", headers: { ...svcH(), Prefer: "return=representation" }, body: JSON.stringify({ data: { n: n - 1 }, updated_at: new Date().toISOString() }), signal: AbortSignal.timeout(2000) });
+    if (!w.ok) return false;
+    if ((await w.json()).length) return true;
+  }
+  return false;
+}
+
 // Shared rate limiter across all function instances: at most `max` hits per `windowSec` for (name, who).
 // `who` is hashed before storage (no raw IPs in the database). Fails OPEN on infrastructure errors so an outage
 // never takes the site down; pass failOpen=false for endpoints that spend money.

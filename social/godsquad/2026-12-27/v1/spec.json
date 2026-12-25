@@ -19,7 +19,7 @@
  "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
  "whoosh_gain": 0.2,
  "credits": {
-  "voice_est": 240,
+  "voice_est": 205,
   "new_stills_est": 0
  },
  "script": "Class of twenty twenty-nine. I thought I had a year. Wrong. I typed my grad year into M and A Prep's recruiting timeline. It's open now. Not next year. Now. The main window runs through sophomore spring: applications, HireVues, Superdays. My roommate's a freshman. His says nine months. He's smug about it. I'm writing my resume tonight. Type your grad year. Free, no sign-up: M N A prep dot com slash timeline.",
@@ -90,7 +90,7 @@
    "type": "clip",
    "src": "cap/C.mp4",
    "at": "w:His-0.05",
-   "start": 0.15,
+   "start": 0.3,
    "todo": "grad year 2030 -> '9 months until your main application window opens (Oct 2027)' (reveal ~0.8 s)"
   },
   {
@@ -167,24 +167,20 @@
  "captions": {
   "phrases": [
    [
-    "twenty twenty-nine",
-    "2029"
-   ],
-   [
-    "M and A Prep's",
-    "M&A Prep's"
-   ],
-   [
     "M &A Prep's",
     "M&A Prep's"
    ],
    [
-    "M N A prep dot com slash timeline",
+    "M &A prep .com slash timeline",
     "mnaprep.com/timeline"
    ],
    [
-    "mnaprep .com slash timeline",
-    "mnaprep.com/timeline"
+    "higher views",
+    "HireVues"
+   ],
+   [
+    "super days",
+    "Superdays"
    ],
    [
     "nine months",

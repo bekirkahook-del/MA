@@ -155,7 +155,8 @@ async function build(o){
   const prog=(m,p)=>out.innerHTML=`<p class="cd-prog">${E(m)}</p><div class="cd-pbar"><i style="width:${Math.round(p*100)}%"></i></div>`;
   try{prog("Pulling out the numbers, running the math and planning the story…",.08);
     deck=start(o,k,await tryAi({action:"storyline",track:k,q:o.q,text:o.text,n:o.n}));saveDeck(deck);
-    await fillSlides(deck,todo(deck),(d,n)=>prog(`Writing it up (${d} of ${n} parts done)…`,.3+.7*d/n));
+    await fillSlides(deck,todo(deck),(d,n)=>prog(`Writing it up (${d} of ${n} parts done)…`,.3+.65*d/n));
+    const rest=todo(deck);if(rest.length){prog("Finishing the last parts…",.96);try{await fillSlides(deck,rest)}catch(e){console.error(e)}} /* the page offers "Finish writing" if this didn't get them all */
     deck.full=true;saveDeck(deck);ev("casedeck");show(deck)
   }catch(e){console.error(e);if(e&&e.code==="pro"){out.innerHTML="";unlock()}else if(deck)show(deck,1,why(e));else out.innerHTML=`<p class="note">${E(why(e))}</p>`}
   finally{if(btn)btn.disabled=false}}
@@ -176,7 +177,7 @@ async function fillSlides(deck,idx,onProg,how){
   let done=0,bad=null;const got=[];onProg&&onProg(0,groups.length);
   await Promise.all(groups.map(async g=>{try{
     const r=await tryAi({action:"slides",track:deck.track,text:deck.src||"",q:deck.q||"",model:deck.model,deck:brief(deck,how?g:[]),idx:g,how:how||""});
-    (r&&r.slides||[]).forEach(x=>{const i=(+x.n||0)-1;if(g.includes(i)){apply(deck.slides[i],x,!!how||!deck.slides[i].h);got.push(i)}})}catch(e){bad=bad||e}
+    (r&&r.slides||[]).forEach(x=>{const i=(+x.n||0)-1;if(g.includes(i)&&M.wrote(deck.slides[i].type,x)){apply(deck.slides[i],x,!!how||!deck.slides[i].h);got.push(i)}})}catch(e){bad=bad||e}
     done++;onProg&&onProg(done,groups.length)}));
   flags.body(deck,got);if(how||got.some(i=>deck.slides[i].isNew)){flags.heads(deck,got);got.forEach(i=>delete deck.slides[i].isNew)}
   if(got.length)saveDeck(deck);if(bad)throw bad;if(!got.length&&idx.length)throw Object.assign(new Error("The AI's answer came back empty. Try again."),{code:"empty"})}
@@ -184,7 +185,7 @@ async function fillSlides(deck,idx,onProg,how){
 const cut=(v,n)=>String(v==null?"":v).trim().slice(0,n);
 function apply(s,x,title){const A=(v,n)=>(Array.isArray(v)?v:[]).slice(0,n);
   if(title&&cut(x.h,160))s.h=cut(x.h,160);
-  s.b=A(x.b,5).map(v=>cut(v,240)).filter(Boolean);s.notes=cut(x.notes,900);s.src=cut(x.src,90);s.ok=true;
+  s.b=A(x.b,M.kind(s.type)==="table"?2:5).map(v=>cut(v,240)).filter(Boolean);s.notes=cut(x.notes,900);s.src=cut(x.src,90);s.ok=true;
   const kp=A(x.kpis,4).filter(k=>k&&cut(k.v,40)).map(k=>({v:cut(k.v,40),l:cut(k.l,60)}));s.kpis=kp.length>1?kp:null;
   const c=x.chart,it=c?A(c.items,8).filter(q=>q&&isFinite(+q.v)):[];s.chart=it.length>=3?{label:cut(c.label,60),unit:cut(c.unit,20),items:it.map(q=>({k:cut(q.k,28),v:+q.v}))}:null;
   const t=x.table,rw=t?A(t.rows,6).filter(r=>Array.isArray(r)&&r.some(Boolean)):[];s.table=t&&Array.isArray(t.head)&&t.head.length>=2&&rw.length?{head:t.head.slice(0,5).map(v=>cut(v,40)),rows:rw.map(r=>t.head.slice(0,5).map((_,j)=>cut(r[j],160)))}:null;
@@ -211,7 +212,7 @@ const flags=(()=>{
     /* the user changed an input: lines quoting a result that no longer holds get marked */
     stale(d,old){const a=make(old),b=make(d),f=v=>!v||warn(v)||a.bad(v)||!b.bad(v)?v:"Check: "+v;let n=0;const g=v=>{const r=f(v);if(r!==v)n++;return r};d.title=g(d.title);d.answer=g(d.answer);d.slides.forEach((s,i)=>i&&each(s,g));(d.qa||[]).forEach(x=>{x.q=g(x.q);x.a=g(x.a)});return n}}})();
 /* what the AI gets back: the same story without our Check marks. full = slides that also need their text */
-const bodyOf=(d,s)=>{const L=[],v=M.isCalc(s.type)?M.view(d.track,s.type,d.model):null;(v&&v.kpis||s.kpis||[]).forEach(k=>L.push(`${k.v} (${k.l})`));L.push(...(s.b||[]));if(s.table)L.push(s.table.head.join(" | "),...s.table.rows.map(r=>r.join(" | ")));(s.phases||[]).forEach(p=>L.push(`${p.t}, ${p.when}: ${p.d}`));(s.tree||[]).forEach(b=>L.push(`${b.t}: ${b.sub.join("; ")} -> ${b.a}`));if(s.chart)L.push(`Chart ${s.chart.label}: ${s.chart.items.map(x=>`${x.k} ${x.v}`).join(", ")}`);return L.map(x=>String(x).replace(/Check:\s*/gi,"")).filter(Boolean).join("\n").slice(0,900)};
+const bodyOf=(d,s)=>{const L=[],v=M.isCalc(s.type)?M.view(d.track,s.type,d.model):null;(v&&v.kpis||s.kpis||[]).forEach(k=>L.push(`${k.v} (${k.l})`));L.push(...(s.b||[]));/* the calculated table or chart is on the slide too: without it the judge says it's missing */if(v&&v.table)L.push(`Table${v.cap?` (${v.cap})`:""}: ${v.table.head.join(" | ")}`,...v.table.rows.map(r=>r.join(" | ")));if(v&&v.chart)L.push(`Chart (${v.chart.label}): ${v.chart.items.map(x=>`${x.k} ${x.t||`${x.a} to ${x.b}`}`).join(", ")}`);if(s.table)L.push(s.table.head.join(" | "),...s.table.rows.map(r=>r.join(" | ")));(s.phases||[]).forEach(p=>L.push(`${p.t}, ${p.when}: ${p.d}`));(s.tree||[]).forEach(b=>L.push(`${b.t}: ${b.sub.join("; ")} -> ${b.a}`));if(s.chart)L.push(`Chart ${s.chart.label}: ${s.chart.items.map(x=>`${x.k} ${x.v}`).join(", ")}`);return L.map(x=>String(x).replace(/Check:\s*/gi,"")).filter(Boolean).join("\n").slice(0,900)};
 const brief=(d,full)=>({title:unflag(d.title),answer:unflag(d.answer),slides:d.slides.map((z,i)=>({h:unflag(z.h),type:z.type,body:full&&(full===true||full.includes(i))?bodyOf(d,z):""}))});
 const toCheck=d=>{const L=[];if(warn(d.title)||warn(d.answer))L.push(0);d.slides.forEach((s,i)=>{if(!i)return;let n=s.chart&&s.chart.check?1:0;const c=JSON.parse(JSON.stringify(s));each(c,v=>{if(warn(v))n++;return v});for(;n>0;n--)L.push(i)});return L};
 
@@ -222,6 +223,7 @@ function show(d,at,said){norm(d);const k=d.track,T=M.TRACKS[k],can=pro(),left=ca
   panelAt0(`<div class="cd-root"><div class="label">${E(T.desk)} · ${E(T.deck)}</div><h2 data-m="title">${E(d.title)}</h2><p class="sub" data-m="answer">${E(d.answer)}</p>
    ${can?"":`<div class="cd-card" style="border-left:3px solid var(--brass)"><p>You can read this, but editing and exporting need Pro.</p><button class="btn sm" id="cdUp">Unlock with Pro</button></div>`}
    ${left.length?`<div class="cd-card" style="border-left:3px solid var(--brass)"><p>${left.length} ${left.length===1?"part still needs":"parts still need"} writing. Everything done so far is saved.</p><button class="btn sm" id="cdFin">Finish writing</button></div>`:""}
+   <div id="cdGap" aria-live="polite"></div>
    <div class="cd-row" style="justify-content:space-between;margin:10px 0"><div class="cd-seg" role="group" aria-label="View"><button data-v="slides">Slides</button><button data-v="doc">Write-up</button></div><div class="cd-row"><button class="ghost sm" id="cdChk"></button><label>Style <select class="cd-in" id="cdTh2" style="width:auto;padding:5px">${Object.entries(D.THEMES).map(([id,v])=>`<option value="${id}"${id===d.theme?" selected":""}>${v.name}</option>`).join("")}</select></label></div></div>
    <div id="cdMsg" aria-live="polite">${said?`<p class="note">${E(said)}</p>`:""}</div><div id="cdMain"></div>
    ${d.model||M.VIEWS[k].length?`<details class="cd-card" id="cdNumBox"><summary>The numbers behind it</summary><p>Change one and every calculated slide updates. Text that quotes an old result gets marked "Check".</p><div id="cdNums"></div></details>`:""}
@@ -229,7 +231,7 @@ function show(d,at,said){norm(d);const k=d.track,T=M.TRACKS[k],can=pro(),left=ca
    <div class="actions" style="flex-wrap:wrap" id="cdEx"></div></div>`);
   const $=s=>panel.querySelector(s),msg=(m,undo)=>{const el=$("#cdMsg");el.innerHTML=m?`<p class="note">${E(m)}${undo?` <button class="ghost sm" id="cdUndo">Undo</button>`:""}</p>`:"";if(undo)$("#cdUndo").onclick=()=>{undo();msg("")}};
   const count=()=>{const L=toCheck(d),b=$("#cdChk");b.hidden=!L.length;b.textContent=`${L.length} ${L.length===1?"line":"lines"} to check`;b.onclick=()=>{view="slides";i=L.find(x=>x>i)??L[0];main();msg('Lines marked "Check" or "Assumption" use a figure that is in neither your case nor the calculated results. Fix or confirm it, then delete the mark.')}};
-  const edits=box=>{box.querySelectorAll("[data-p]").forEach(el=>{el.oninput=()=>{put(d,el.dataset.p,el.textContent.replace(/\s+/g," ").trim());if(el.dataset.p==="title"||el.dataset.p==="answer")panel.querySelectorAll(`[data-m="${el.dataset.p}"]`).forEach(x=>x.textContent=d[el.dataset.p]);el.dataset.dirty=1;persist()};
+  const edits=box=>{box.querySelectorAll("[data-p]").forEach(el=>{el.oninput=()=>{put(d,el.dataset.p,el.textContent.replace(/\s+/g," ").trim());if(el.dataset.p==="title"||el.dataset.p==="answer")panel.querySelectorAll(`[data-m="${el.dataset.p}"]`).forEach(x=>x.textContent=d[el.dataset.p]);el.dataset.dirty=1;const w=warn(el.textContent);el.classList.toggle("cd-w",w);if(!w&&el.style.fontStyle==="italic")el.style.fontStyle=el.style.color="";persist()};
     el.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();el.blur()}};el.onblur=()=>{if(el.dataset.dirty&&view==="slides")setTimeout(()=>{if(!box.contains(document.activeElement)||!document.activeElement.dataset.p)main()},0);else count()}})};
   const thumbs=()=>`<div class="cd-strip" role="group" aria-label="Slides">${d.slides.map((s,j)=>`<button data-go="${j}" aria-current="${j===i}" aria-label="Slide ${j+1}: ${E(s.h||(j?"New slide":d.title))}">${D.slideHTML(d,s,j,false)}${j+1}${toCheck({...d,title:"",answer:"",slides:d.slides.map((x,q)=>q===j?x:{b:[]})}).length?" <i>Check</i>":""}</button>`).join("")}</div>`;
   const types=()=>M.VIEWS[k].filter(v=>M.view(k,v[0],d.model)&&!d.slides.some(s=>s.type===v[0])).map(v=>[v[0],v[1]]).concat(M.USE[k].map(t=>[t,M.typeName(k,t)]));
@@ -259,13 +261,18 @@ function show(d,at,said){norm(d);const k=d.track,T=M.TRACKS[k],can=pro(),left=ca
         d.slides.forEach((s,j)=>s.fid=j);d.judge=sc.length===T.crit.length?{scores:sc,fixes:(r.fixes||[]).slice(0,3).map(x=>({fid:(+x.n||0)-1,issue:cut(x.issue,180),fix:cut(x.fix,300)})).filter(x=>x.fid>0&&x.fid<d.slides.length)}:null;
         d.qa=(r&&r.qa||[]).slice(0,8).map(x=>({q:cut(x.q,240),a:cut(x.a,700)})).filter(x=>x.q);flags.qa(d);persist();judge();count()}catch(e){console.error(e);b.disabled=false;b.textContent=J?"Judge it again":"Judge my work";msg(why(e));$("#cdMsg").scrollIntoView&&$("#cdMsg").scrollIntoView({block:"center"})}}}
   const ex={ppt:["PowerPoint",()=>O.pptx(d),"casedeck_dl"],doc:["Word",()=>O.docx(d),"casedeck_doc"],pdf:["PDF",()=>O.printPdf(d,view==="doc").then(()=>toast('Choose "Save as PDF" in the print window')),"casedeck_pdf"],xl:["Excel model",()=>O.xlsx(d),"casedeck_xl"],txt:["Copy as text",async()=>{await navigator.clipboard.writeText(O.outline(d));toast("Copied")},"casedeck_txt"]};
+  /* a number the case gives but the math doesn't have makes the answer wrong, so it is said at the top, before anything else */
+  const gapBar=()=>{const el=$("#cdGap");if(!can||!d.model||!d.src){el.innerHTML="";return}const G=M.gaps(k,d.model,d.src),none=!M.ready(k,d.model).length,names=G.map(g=>g.label+(g.found?` (the case says "${g.found.src.slice(0,80)}")`:"")).join(", ");
+    const t=G.length?`The case mentions ${G.length===1?"a number":"numbers"} the math doesn't have: ${names}. The results are off until you add ${G.length===1?"it":"them"}.`:none?`There weren't enough numbers in the case for the calculated ${T.out==="doc"?"sections":"slides"}. They need ${M.VIEWS[k].map(v=>v[2]).filter((v,j,a)=>a.indexOf(v)===j).join(", or ")}.`:"";
+    el.innerHTML=t?`<div class="cd-card" style="border-left:3px solid var(--brass)"><p>${E(t)}</p><button class="btn sm" id="cdGapGo">Add the numbers</button></div>`:"";
+    if(t)$("#cdGapGo").onclick=()=>{const b=$("#cdNumBox");b.open=true;const g=G.find(x=>!x.row),inp=g&&b.querySelector(`[data-nf="${g.id}"]`);(inp||b).scrollIntoView&&(inp||b).scrollIntoView({block:"center"});if(inp)inp.focus()}};
   const exBar=()=>{const L=[T.out==="doc"?"doc":"ppt",T.out==="doc"?"ppt":"doc","pdf","xl","txt"].filter(x=>x!=="xl"||M.ready(k,d.model).length);$("#cdEx").innerHTML=L.map((x,j)=>`<button class="${j?"ghost":"btn"}" data-ex="${x}">${j||x==="txt"?"":"Download "}${ex[x][0]}</button>`).join("")+`<button class="ghost" id="cdNew">Back to the desks</button>`;panel.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>run(b,ex[b.dataset.ex][1],ex[b.dataset.ex][2]));$("#cdNew").onclick=()=>draw(k)};
-  main();judge();exBar();
+  main();judge();exBar();gapBar();
   if($("#cdUp"))$("#cdUp").onclick=unlock;
   panel.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=d.view=b.dataset.v;persist();main()});
   $("#cdTh2").onchange=e=>{d.theme=e.target.value;if(can)persist();main()};
   if($("#cdFin"))$("#cdFin").onclick=async()=>{const b=$("#cdFin");if(!d.src){msg("This one has no case text saved with it. Start a new one with the same case.");return}b.disabled=true;try{await fillSlides(d,todo(d),(x,n)=>b.textContent=`Writing… ${x}/${n}`);d.full=true;persist();show(d)}catch(e){console.error(e);show(d,i,why(e))}};
-  const nb=$("#cdNums");if(nb){if(can){let old=null;bindNums(nb,k,()=>d.model||M.tidy(k,null),x=>{old=old||{...d,model:d.model};d.model=M.tidy(k,x)},()=>{const n=old?flags.stale(d,old):0;old=null;persist();main();exBar();panel.querySelectorAll("[data-m]").forEach(x=>x.textContent=d[x.dataset.m]);if(n)msg(`${n} ${n===1?"line quotes":"lines quote"} a result that just changed. ${n===1?"It's":"They're"} marked "Check".`)})}else nb.innerHTML=numsHTML(k,d.model||M.tidy(k,null),false)}}
+  const nb=$("#cdNums");if(nb){if(can){let old=null;bindNums(nb,k,()=>d.model||M.tidy(k,null),x=>{old=old||{...d,model:d.model};d.model=M.tidy(k,x)},()=>{const n=old?flags.stale(d,old):0;old=null;persist();main();exBar();gapBar();panel.querySelectorAll("[data-m]").forEach(x=>x.textContent=d[x.dataset.m]);if(n)msg(`${n} ${n===1?"line quotes":"lines quote"} a result that just changed. ${n===1?"It's":"They're"} marked "Check".`)})}else nb.innerHTML=numsHTML(k,d.model||M.tidy(k,null),false)}}
 
 /* ---------- entry: Toolkit card + #casedeck / ?tool=casedeck deep links ---------- */
 function addCard(){const k=q$("#toolkitCard .kit");if(!k||k.querySelector("[data-cd]"))return;const b=document.createElement("button");b.dataset.cd="1";

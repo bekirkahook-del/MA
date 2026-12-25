@@ -10,7 +10,7 @@ const M = globalThis.MA_DECKMATH;
 
 const MAXC = 60000;
 const clean = (v, n) => String(v == null ? "" : v).replace(/"""/g, "''").slice(0, n);
-const RULES = `Rules: use ONLY facts and numbers that appear in the case text or in the calculated results. Never invent a number, company fact, quote or source, and never do your own arithmetic: quote a calculated result exactly as given or leave the figure out. If a point needs a figure nobody gave you, write it as an assumption and start that line with "Assumption:". Action titles are full sentences that state the takeaway (max 14 words), never topic labels. Write in plain, direct business English.`;
+const RULES = `Rules: use ONLY facts and numbers that appear in the case text or in the calculated results. Never invent a number, company fact, quote or source, and never do your own arithmetic: quote a calculated result exactly as given or leave the figure out. Keep every number tied to exactly what the case says it measures: if the case says EBITDA grew 9%, never say revenue did. If a point needs a figure nobody gave you, write it as an assumption and start that line with "Assumption:". Action titles are full sentences that state the takeaway (max 14 words), never topic labels. Write in plain, direct business English.`;
 
 // who reads the deck and what a strong one does, per track
 const GUIDE = {
@@ -57,17 +57,18 @@ export const prompts = {
   facts: (p) => { const D = M.INPUTS[p.track];
     return `You are pulling the numbers out of a case so that a program can build the financial analysis for ${article(M.TRACKS[p.track].deck)} (${M.TRACKS[p.track].name}).
 ${caseBlock(p)}
-Fill in these inputs.
+${p.missed ? `A first reading of this case left these blank: ${p.missed}. Read the case again, line by line, and fill in everything it gives.\n` : ""}Fill in these inputs.
 Single inputs ("f"):
 ${D.f.map(([id, l, u]) => `- ${id}: ${l}${u === "dir" ? " (Long or Short, whichever the case supports)" : u ? ` (${u})` : ""}`).join("\n")}${D.t.map((t) => `\nTable "${t.id}": ${t.label}, up to ${t.max} rows. Columns: ${t.cols.map(([c, l, ty]) => `${c} = ${l}${Array.isArray(ty) ? ` (${ty.join(" or ")})` : ty === "num" ? "" : " (text, max 8 words)"}`).join(", ")}`).join("")}
 How to fill them:
+- "src" comes first: find the exact words in the case that give the figure (max 15 words) and copy them. Then put the number from those words in "v".
+- Fill in every input the case gives, even one mentioned once in passing (capital spending, tax, holding period, synergies). A blank is left out of the math, so leaving out a figure the case gives makes the answer wrong.
 - Every "v" and every number column is a string holding a plain number in the unit shown, with no symbols: $1.35 billion in a $M field is "1350", 6% is "6".
-- "src" is the exact words in the case the number comes from (max 15 words).
 - If a figure has to be worked out from case numbers, write the sum, never the answer: "=12*8%*3". The program does the arithmetic.
-- If the case doesn't give a figure the analysis can't run without, put a sensible assumption and leave "src" as "". The user will see it marked as an assumption. If it isn't needed, leave "v" as "".
+- If the case doesn't give a figure the analysis can't run without, put a sensible assumption and leave "src" as "". The user will see it marked as an assumption. Leave "v" as "" only when the case says nothing about that figure and this case doesn't call for that kind of analysis.
 - Use the asking price or the price being debated as the entry price. For a range, use the midpoint. ${EXTRA[p.track] || ""}
 - "cur" is the case's currency symbol.
-Return JSON {"cur":string,"f":{${D.f.map(([id]) => `"${id}":{"v":string,"src":string}`).join(",")}}${D.t.map((t) => `,"${t.id}":[{${t.cols.map(([c]) => `"${c}":string`).join(",")},"src":string}]`).join("")}}.`; },
+Return JSON {"cur":string,"f":{${D.f.map(([id]) => `"${id}":{"src":string,"v":string}`).join(",")}}${D.t.map((t) => `,"${t.id}":[{"src":string,${t.cols.map(([c]) => `"${c}":string`).join(",")}}]`).join("")}}.`; },
 
   storyline: (p) => { const T = M.TRACKS[p.track], calc = p.model ? M.ready(p.track, p.model) : [];
     return `You are ${T.judge}, helping a student build ${article(T.deck)} on this case. ${GUIDE[p.track]}
@@ -88,7 +89,7 @@ ${mathBlock(p)}${assumed(p)}
 Write these slides:
 ${p.idx.map((i) => { const s = d.slides[i]; return `${i + 1}. [${s.type}] ${s.h ? s.h : "(write the action title: make a point the other slides don't)"}\n   Layout: ${layout(s.type, p.track)}.${p.how ? `\n   What it says now: ${s.body || "(empty)"}` : ""}`; }).join("\n")}
 ${p.how ? `The team wants this change: "${p.how}". Make it, and keep everything else that works. You may improve the title.` : `Return each given title in "h" unchanged.`}
-Don't repeat evidence that belongs on another slide. ${RULES}
+Write all ${p.idx.length}: "slides" must have exactly ${p.idx.length} item${p.idx.length > 1 ? "s" : ""}, numbered ${p.idx.map((i) => i + 1).join(", ")}, and none of them blank. Every slide needs its "notes". Don't repeat evidence that belongs on another slide. ${RULES}
 Return JSON {"slides":[${shapes.slide.replace("NOTES", T.out === "doc" ? "the paragraph that sits under this heading in the written " + T.deck.toLowerCase() + ": 2-4 plain sentences that make the argument and don't just repeat the bullets" : "what the presenter says, 2-3 spoken sentences")}]}. Leave a list empty when the layout doesn't use it.`; },
 
   qa: (p) => { const T = M.TRACKS[p.track], d = p.deck;
@@ -115,14 +116,30 @@ function article(w) { return (/^[aeiou]/i.test(w) ? "an " : "a ") + w.toLowerCas
 // JSON schemas for guaranteed-valid answers (every object closed, no optional keys)
 const S = { type: "string" }, N = { type: "number" }, A = (items) => ({ type: "array", items }), O = (properties) => ({ type: "object", properties, required: Object.keys(properties), additionalProperties: false });
 export const schemas = {
-  facts: (p) => { const D = M.INPUTS[p.track]; return O({ cur: S, f: O(Object.fromEntries(D.f.map(([id]) => [id, O({ v: S, src: S })]))), ...Object.fromEntries(D.t.map((t) => [t.id, A(O({ ...Object.fromEntries(t.cols.map(([c]) => [c, S])), src: S }))])) }); },
+  facts: (p) => { const D = M.INPUTS[p.track]; return O({ cur: S, f: O(Object.fromEntries(D.f.map(([id]) => [id, O({ src: S, v: S })]))), ...Object.fromEntries(D.t.map((t) => [t.id, A(O({ src: S, ...Object.fromEntries(t.cols.map(([c]) => [c, S])) }))])) }); },
   storyline: () => O({ title: S, answer: S, slides: A(O({ h: S, type: S })) }),
   slides: () => O({ slides: A(O({ n: N, h: S, b: A(S), kpis: A(O({ v: S, l: S })), chart: O({ label: S, unit: S, items: A(O({ k: S, v: N })) }), table: O({ head: A(S), rows: A(A(S)) }), phases: A(O({ t: S, when: S, d: S })), tree: A(O({ t: S, sub: A(S), a: S })), notes: S, src: S })) }),
   qa: () => O({ scores: A(O({ s: N, why: S })), fixes: A(O({ n: N, issue: S, fix: S })), qa: A(O({ q: S, a: S })) }),
 };
+/* Numbers the way people write them -> plain numbers: "$7 million" or "7M" -> 7, "1.35 billion" -> 1350 (in a $M field), "12.0x EBITDA" -> 12.0,
+   "10x to 12x" -> the midpoint. Sums ("=12*8%*3") and anything unclear pass through untouched. big = the field is in millions. */
+const ONE = "[$€£¥₹]?\\s*([-−]?(?:\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+))\\s*(%|percent|times|thousand|million|billion|mm|bn|bps|[xkmb])?(?![\\w.])";
+const LEAD = "^\\s*(?:about|around|roughly|approx\\.?|approximately|nearly|over|up to|~)?\\s*";
+const RANGE = new RegExp(`${LEAD}${ONE}\\s*(?:-|–|—|to)\\s*${ONE}\\D*$`, "i"), SINGLE = new RegExp(`${LEAD}${ONE}[^\\d+*/()]*$`, "i");
+export function plain(v, big) {
+  if (typeof v !== "string" || /^\s*=/.test(v) || !/\d/.test(v)) return v;
+  const size = (u) => ({ billion: 1000, bn: 1000, b: 1000, million: 1, mm: 1, m: 1, thousand: 0.001, k: 0.001 })[String(u || "").toLowerCase()];
+  const one = (n, u) => { const x = parseFloat(String(n).replace(/,/g, "").replace("−", "-")), s = size(u); return s === undefined ? (/bps/i.test(u || "") ? x / 100 : x) : big ? +(x * s).toFixed(6) : null; };
+  let m = RANGE.exec(v);
+  if (m) { const u2 = m[4], u1 = m[2] || u2, a = one(m[1], u1), b = one(m[3], u2); return a === null || b === null || a > b ? v : `=(${a}+${b})/2`; } // 500-120 is a subtraction, not a range
+  m = SINGLE.exec(v); if (!m) return v;
+  const x = one(m[1], m[2]); return x === null ? v : String(x);
+}
 // the AI's flat answer -> the model shape deckmath uses, with every number checked against the case text
-export const toModel = (track, r, text) => { const D = M.INPUTS[track], x = r && typeof r === "object" ? r : {};
-  return M.audit(track, { cur: x.cur, f: x.f, t: Object.fromEntries(D.t.map((t) => [t.id, x[t.id]])) }, text); };
+export const toModel = (track, r, text) => { const D = M.INPUTS[track], x = r && typeof r === "object" ? r : {}, f = {}, F = x.f && typeof x.f === "object" ? x.f : {};
+  D.f.forEach(([id, , u]) => { const y = F[id]; if (y && typeof y === "object") f[id] = u === "dir" ? y : { ...y, v: plain(y.v, /M$/.test(u)) }; });
+  const rows = (t) => (Array.isArray(x[t.id]) ? x[t.id] : []).filter((q) => q && typeof q === "object").map((q) => ({ ...q, ...Object.fromEntries(t.cols.filter((c) => c[2] === "num").map(([c, l]) => [c, plain(q[c], /\$M/.test(l) || q.basis === "$M")])) }));
+  return M.fill(track, M.audit(track, { cur: x.cur, f, t: Object.fromEntries(D.t.map((t) => [t.id, rows(t)])) }, text), text); };
 
 // validates and trims what the browser sends, so a prompt can't be bent into something else
 export function parseInput(body) {
@@ -158,14 +175,36 @@ export default async (req, context) => {
   let plan = "free";
   try { plan = (await isOwnerUser(user)) ? "owner" : tierOf(await getBilling(user.id)); } catch (e) {}
   if (plan === "free") return json(402, { error: "Track desks are part of Pro.", code: "pro" });
-  const ask = (step, more) => runAI(req, context, { prompt: prompts[step](p), schema: schemas[step](p), tier: "deck", tag: `casedeck-${step}-${p.track}`, ...more });
-  if (p.action !== "storyline") return ask(p.action, { maxTokens: 9000, budgetMs: 45000 });
+  const t0 = Date.now(), left = () => 55000 - (Date.now() - t0); // Netlify stops us at 60s
+  const ask = (step, more, q = p) => runAI(req, context, { prompt: prompts[step](q), schema: schemas[step](q), tier: "deck", tag: `casedeck-${step}-${p.track}`, ...more });
+  if (p.action === "qa") return ask("qa", { maxTokens: 9000, budgetMs: 45000 });
+  if (p.action === "slides") { // the AI sometimes hands back a blank slide and calls it done (2 of 7 live tries on Dec 25): ask again for just those
+    const r = await ask("slides", { maxTokens: 9000, budgetMs: 45000 });
+    if (!r.ok) return r;
+    const a = await r.json(), good = (x, idx) => ((x && Array.isArray(x.slides) && x.slides) || []).filter((s) => s && idx.includes(+s.n - 1) && M.wrote(p.deck.slides[+s.n - 1].type, s));
+    let got = good(a.result, p.idx);
+    const miss = p.idx.filter((i) => !got.some((s) => +s.n === i + 1));
+    if (miss.length && left() > 12000) {
+      console.log("casedeck blank slides", p.track, miss.length, "of", p.idx.length);
+      const r2 = await ask("slides", { maxTokens: 9000, budgetMs: left(), prepaid: { left: a.left, extra: true } }, { ...p, idx: miss });
+      if (r2.ok) got = got.concat(good((await r2.json()).result, miss));
+    }
+    return json(200, { ...a, result: { ...a.result, slides: got } });
+  }
   // storyline = read the numbers, calculate, then write. Counts as one AI use; both halves fit inside Netlify's 60s.
   const r1 = await ask("facts", { maxTokens: 6000, budgetMs: 22000 });
   if (!r1.ok) return r1;
   const a = await r1.json();
   p.model = toModel(p.track, a.result, p.text);
-  const r2 = await ask("storyline", { maxTokens: 6000, budgetMs: 28000, prepaid: { left: a.left } });
+  // something the case gives is still blank, or nothing could be calculated: read it once more before building a story on it
+  const miss = M.gaps(p.track, p.model, p.text), none = !M.ready(p.track, p.model).length;
+  if ((miss.length || none) && left() > 39000) {
+    const blank = M.INPUTS[p.track].f.filter(([id]) => p.model.f[id].v === null).map((x) => x[1]).concat(miss.filter((g) => g.row).map((g) => g.label));
+    console.log("casedeck second reading", p.track, miss.map((g) => g.id).join(",") || "nothing to calculate");
+    const again = await ask("facts", { maxTokens: 6000, budgetMs: left() - 27000, prepaid: { left: a.left, extra: true } }, { ...p, missed: clean(blank.join(", "), 400) || "the tables" });
+    if (again.ok) p.model = M.merge(p.track, p.model, toModel(p.track, (await again.json()).result, p.text));
+  }
+  const r2 = await ask("storyline", { maxTokens: 6000, budgetMs: Math.min(28000, left()), prepaid: { left: a.left } });
   if (!r2.ok) return r2;
   const b = await r2.json();
   return json(200, { ...b, result: { ...b.result, track: p.track, model: p.model } });

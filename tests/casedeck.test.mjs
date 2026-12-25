@@ -2,7 +2,7 @@
 import test, { beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { installBackend, user, post, setEnv, UID } from "./helpers.mjs";
-import handler, { parseInput, prompts, schemas, toModel } from "../netlify/functions/casedeck.mjs";
+import handler, { parseInput, prompts, schemas, toModel, plain } from "../netlify/functions/casedeck.mjs";
 
 const CASE = "Luma Coffee case. Revenue was $96 million in 2024, $81 million in 2023 and $70 million in 2022. ".repeat(6);
 const DECK = { title: "Luma should franchise", answer: "Franchise new markets.", slides: [{ h: "t", type: "title" }, { h: "Franchising wins", type: "exec" }, { h: "Options compared", type: "options" }] };
@@ -23,12 +23,48 @@ test("everything is paywalled: a free account is refused before any AI call", as
   assert.equal(be.get ? be.get("ai_usage", UID(1)) : undefined, undefined);
 });
 
+// a private equity case, and what the live AI sent back for it on Dec 25, 2026: capex blank although the case gives it
+const PE = "Pinecrest Veterinary (made up) owns 84 animal clinics in 9 states. Revenue is $310 million and EBITDA is $48 million, up 9% a year for the last three years. Capex is $7 million a year. The tax rate is 25%. The founder is asking 12.0x EBITDA. Lenders have offered debt of 5.5x EBITDA at 9.5% interest. Your fund holds companies for 5 years and needs a 20% IRR. Similar clinic groups have been sold at 10x to 12x EBITDA.";
+const read = (over = {}) => ({ cur: "$", f: Object.fromEntries(Object.entries({ ebitda: "48", growth: "9", entry: "12.0", leverage: "5.5", rate: "9.5", capex: "7", tax: "25", years: "5", exit: "=(10+12)/2", target: "20", ...over }).map(([k, v]) => [k, { src: "", v }])) });
+const irr = (m) => globalThis.MA_DECKMATH.view("pe", "returns", m).kpis.map((k) => k.v);
+// answers the AI gives, in order; a number = an HTTP error. Returns the requests it was sent.
+const ai = (...replies) => { const inner = globalThis.fetch, sent = [];
+  globalThis.fetch = async (u, o) => { if (!String(u).includes("api.anthropic.com")) return inner(u, o); sent.push(JSON.parse(o.body)); const r = replies.shift();
+    return typeof r === "number" ? new Response("{}", { status: r }) : new Response(JSON.stringify({ content: [{ type: "text", text: typeof r === "string" ? r : JSON.stringify(r) }], stop_reason: "end_turn" }), { status: 200 }); };
+  return sent; };
+
+test("a number the case gives is never lost, however the AI writes it", () => {
+  for (const v of ["7", "7M", "$7M", "$7 million", "$7 million a year", "about $7 million", "0.007 billion", "", "null"]) assert.equal(toModel("pe", read({ capex: v }), PE).f.capex.v, 7, v);
+  const right = irr(toModel("pe", read(), PE)); assert.equal(right[0], "16.5%");
+  assert.deepEqual(irr(toModel("pe", read({ capex: "" }), PE)), right, "the live failure: blank capex gave 17.8% and a price $15M too high");
+  assert.deepEqual(irr(toModel("pe", read({ entry: "12.0x EBITDA", target: "20% IRR", years: "5 years", growth: "9% a year", exit: "10x to 12x" }), PE)), right);
+  const m = toModel("pe", read({ capex: "" }), PE); assert.match(m.f.capex.src, /Capex is \$7 million/, "a number the code found shows its line too");
+  assert.equal(plain("1.35 billion", true), "1350"); assert.equal(plain("$42.50 per share", false), "42.5"); assert.equal(plain("250 bps", false), "2.5"); assert.equal(plain("10-12", false), "=(10+12)/2");
+  for (const v of ["=12*8%*3", "500-120", "(10+12)/2", "Q3 2024 and 7", "n/a", ""]) assert.equal(plain(v, true), v, "left alone: " + v);
+});
+
+test("a blank the code can't settle gets a second reading, still one AI use", async () => {
+  const text = PE.replace("Capex is $7 million a year.", "Capex fell from $9 million to $7 million a year.");
+  let sent = ai(read({ capex: "" }), read(), STORY), r = await call({ action: "storyline", track: "pe", text }, "pro"), j = await r.json();
+  assert.equal(sent.length, 3); assert.match(sent[1].messages[0].content, /left these blank: Capex a year/); assert.equal(j.result.model.f.capex.v, 7); assert.equal(j.left, 99);
+  sent = ai(read({ capex: "" }), 529, STORY); r = await call({ action: "storyline", track: "pe", text }, "pro"); j = await r.json();
+  assert.equal(r.status, 200, "a failed second reading never loses the first"); assert.equal(j.result.model.f.ebitda.v, 48); assert.equal(j.result.model.f.capex.v, null); assert.equal(j.left, 98);
+});
+
+test("a blank slide is never passed off as written: only the missing ones are asked for again", async () => {
+  const s = (n, o = {}) => ({ n, h: "T", b: [], kpis: [], table: { head: [], rows: [] }, phases: [], tree: [], notes: "", src: "", ...o }), T = { table: { head: ["A", "B"], rows: [["x", "y"]] } };
+  let sent = ai({ slides: [s(2, { b: ["Fine"] }), s(3)] }, { slides: [s(3, T)] }), r = await call({ action: "slides", text: CASE, deck: DECK, idx: [1, 2] }, "pro"), j = await r.json();
+  assert.equal(sent.length, 2); assert.match(sent[1].messages[0].content, /exactly 1 item, numbered 3,/); assert.deepEqual(j.result.slides.map((x) => x.n), [2, 3]); assert.equal(j.left, 99);
+  sent = ai({ slides: [s(2, { b: ["Fine"] })] }, { slides: [s(3)] }); r = await call({ action: "slides", text: CASE, deck: DECK, idx: [1, 2] }, "pro"); j = await r.json();
+  assert.equal(sent.length, 2, "one retry, not a loop"); assert.deepEqual(j.result.slides.map((x) => x.n), [2]);
+});
+
 test("storyline reads the numbers, calculates, then writes, and counts as one AI use", async () => {
   const facts = JSON.stringify({ cur: "$", f: { ebitda: { v: "96", src: "EBITDA was $96 million" }, exit: { v: "9", src: "invented quote" } } });
   let n = 0; const inner = globalThis.fetch, sent = [];
-  globalThis.fetch = async (u, o) => { if (!String(u).includes("api.anthropic.com")) return inner(u, o); sent.push(JSON.parse(o.body)); return new Response(JSON.stringify({ content: [{ type: "text", text: n++ ? STORY : facts }], stop_reason: "end_turn" }), { status: 200 }); };
+  globalThis.fetch = async (u, o) => { if (!String(u).includes("api.anthropic.com")) return inner(u, o); sent.push(JSON.parse(o.body)); return new Response(JSON.stringify({ content: [{ type: "text", text: n++ > 1 ? STORY : facts }], stop_reason: "end_turn" }), { status: 200 }); };
   const r = await call({ action: "storyline", track: "pe", text: CASE, n: 10 }, "pro"), j = await r.json();
-  assert.equal(r.status, 200); assert.equal(sent.length, 2);
+  assert.equal(r.status, 200); assert.equal(sent.length, 3, "nothing could be calculated, so it reads twice"); assert.equal(n, 3);
   assert.equal(j.result.title, "Luma should franchise"); assert.equal(j.result.track, "pe");
   assert.equal(j.result.model.f.ebitda.v, 96); assert.equal(j.result.model.f.ebitda.src, "EBITDA was $96 million");
   assert.equal(j.result.model.f.exit.src, "", "a number that isn't in the case is an assumption, whatever the AI claims");

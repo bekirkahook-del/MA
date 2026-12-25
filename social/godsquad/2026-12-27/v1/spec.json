@@ -81,7 +81,7 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/ghosted-stare-dorm.jpg",
+   "img": "../../../vid/lib/jake/lbo-vibes-shrug.jpg",
    "at": "w:My#2-0.05",
    "move": "push",
    "act": "deadpan"
@@ -95,15 +95,15 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "img": "../../../vid/lib/jake/foamfinger-slump-dorm.jpg",
    "at": "w:He's-0.05",
    "move": "punch",
    "punch": "w:smug",
-   "act": "awkward"
+   "act": "sad"
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
+   "img": "../../../vid/lib/jake/backpack-dig-dorm.jpg",
    "at": "w:I'm-0.05",
    "move": "punch",
    "punch": "w:tonight",
@@ -111,7 +111,7 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/hopeful-phone-sunrise.jpg",
+   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
    "at": "w:Type-0.05",
    "move": "push",
    "act": "happy"

@@ -17,7 +17,7 @@ After accept, the bar takes the better value of each metric, so it can only go u
 
 Machine metrics (measured on the delivered mp4, 1080x1920):
   aes          LAION aesthetic, mean of 8 frames (Bekir's eye matched it on Dec 9)          higher, step 0.15
-  warp         flicker / morph error after optical-flow warp (vjudge)                       lower,  step 10%
+  mess         flicker / morph per unit of real motion (vjudge; plain `warp` until Dec 25)   lower,  step 10%
   alive        % of frame moving on its own (not just a camera move) (vjudge)               higher, step 10%
   frozen       % of frame steps with ~no change (vjudge)                                    lower,  step 2 pts
   first_move   seconds until the picture first changes (hook: motion inside 1.5 s)         lower,  step 0.25 s
@@ -27,7 +27,7 @@ Machine metrics (measured on the delivered mp4, 1080x1920):
 Eye review (review.json, filled in by the director after looking at every frame; pass/fail):
   one_jake, framing (no edge-cut faces/hands, subject 40-60%), time_of_day, no_morph, story_clear, jokes_land (2),
   hook_1_5s, end_card, grammar_pronunciation, captions_clean.  eye = % passed. higher, step 10 pts.
-Weights: eye 40%, aes 15%, warp 10%, alive 8%, frozen 5%, first_move 6%, longest_still 6%, voice_match 7%, loud_err 3%.
+Weights: eye 40%, aes 15%, mess 10%, alive 8%, frozen 5%, first_move 6%, longest_still 6%, voice_match 7%, loud_err 3%.
 """
 import argparse, json, os, re, subprocess, sys, time
 
@@ -41,7 +41,7 @@ PY = os.path.expanduser('~/.venvs/jv/bin/python')
 SPEC = {
     'eye':           (0.40, +1, 10.0, 'abs'),
     'aes':           (0.15, +1, 0.15, 'abs'),
-    'warp':          (0.10, -1, 0.10, 'rel'),
+    'mess':          (0.10, -1, 0.10, 'rel'),
     'alive':         (0.08, +1, 0.10, 'rel'),
     'frozen':        (0.05, -1, 2.0, 'abs'),
     'first_move':    (0.06, -1, 0.25, 'abs'),
@@ -148,7 +148,8 @@ def measure(a):
     m['aes'] = round(float(np.mean(v)), 3)
     del lm
     mo = VJ.motion(fr, fps)
-    m['warp'], m['alive'], m['frozen'] = mo['warp_err'], mo['alive%'], mo['frozen%']
+    m['mess'], m['alive'], m['frozen'] = mo['mess'], mo['alive%'], mo['frozen%']
+    m['warp'] = mo['warp_err']                    # kept for the record; not scored: it charged a video for moving
     del fr
     m['first_move'], m['longest_still'] = stills(a.mp4, fps)
     q = vqa.check(a.mp4)

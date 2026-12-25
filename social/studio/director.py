@@ -12,15 +12,16 @@ For every shot (each heavy step its own process; 15 GB box):
               HARD GATES: no text left, <=30% photoreal faces, Jake id >= 0.78 (if Jake is in the shot)
               -> shotscore.py ranks survivors (aesthetic + scene match + Jake id + dupes)
               no survivor -> 2 more seeds; still nothing -> stop and report (never ship a flawed still)
-  2. MOTION   ltx: LTX take (frames to cover the narration line) -> idlock.py (Jake's face locked to the still,
-                   acting from the take) -> shotscore --video; gate Jake id >= 0.74 and flicker <= 4.0;
-                   fail -> second take; both fail -> rig
+  2. MOTION   ltx: a generated take. FastWan 2.2 5B first (motion/: real walking, running, reaching), then LTX 2B,
+                   then the rig. Each take -> shotscore --video -> passes(): Jake on model, eyes, blobs, and warp
+                   judged against how much the shot really moves; fail -> next seed, then next animator
+                   "engine": "wan"|"ltx" picks one; an "end" picture needs LTX
               rig: animate.py (faces alive + depth camera; nothing can morph). Used for holds and close-ups.
   3. FINISH   polish.py: Real-ESRGAN x4 -> 1080x1920, 24 fps, exact frame count
 Writes <project>/shots/<id>/{still.png, take.mp4, final.mp4, report.json} and a review sheet per shot.
 
 shots.json: {"shots": [{"id","kind":"ltx|rig","frames":N,"jake":true,"prompt","init","strengths":[..],
-              "motion","cam":"push","fx":""}...]}
+              "motion","cam":"push","fx":"","engine":""}...]}   (kind "ltx" = any generated take; old name kept)
 """
 import argparse, glob, json, math, os, shutil, subprocess, sys
 
@@ -28,6 +29,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PY = os.path.expanduser('~/.venvs/jv/bin/python')
 JV = os.path.expanduser('~/.cache/talk/JoyVASA')
 LTX_MAX = 97   # frames (~4 s); longer takes are stretched in finish()
+TAIL = 4       # spare frames every take carries past the cut
+SEEDS = {'wan': [7, 21], 'ltx': [7, 21, 42]}
+SAME, SAME_SURE = 0.875, 0.90        # likeness to the shot's own still (shotscore `same`): strangers 0.86, Jake 0.89+
 JAKE_STILL, JAKE_TAKE = 0.86, 0.84   # vs canonical refs: owned stills 0.96+, student set 0.82-0.90, off-model 0.78-0.84
 
 
@@ -149,60 +153,121 @@ def make_still(sh_, d, log, rep):
     return out
 
 
+# Few-step video models paint the face they know best unless told otherwise (Dec 25, 2026: without this Jake turned into
+# a stranger by frame 2; "big round red nose" turned him into a clown). Say what he looks like, in plain shapes.
+JAKE_LOOK = ('The young man has a long oval face, a very large bulbous rounded nose with a soft pink tip, big ears that '
+             'stick out, thick straight dark eyebrows, big round eyes with amber-brown irises, a few freckles and messy '
+             'tousled dark-brown hair. ')
+
+
+def wan_take(sh_, still, raw, need, seed, log):
+    """FastWan 2.2 5B (motion/): real body movement, 0 credits. No end pin, so nothing to cut off at the end."""
+    sh([PY, '-m', 'motion', still, raw, '--frames', need + TAIL, '--seeds', seed, '--prompt',
+        f"3D animated film, soft cinematic lighting. "
+        f"{JAKE_LOOK if sh_.get('jake', True) else ''}{sh_['prompt']}. {sh_['motion']}. Natural soft colors."], log, cwd=HERE)
+
+
+def ltx_take(sh_, still, raw, need, seed, log):
+    """LTX-Video 2B: gentler and closer to the still. Kept as the second choice, and for shots with an end picture."""
+    # pinned takes snap back to the end keyframe in their last ~10 frames (Bekir, Dec 10: "lagged eyes??"):
+    # render ~35% longer and keep only the first frames (polish --max), so the snap-back is cut off
+    end = sh_.get('end', 'same')
+    over = 1.35 if end else 1.0
+    nf = min(int(math.ceil((need * over + 4 - 1) / 8.0)) * 8 + 1, LTX_MAX)   # 113-frame takes restarted the box twice
+    # Dec 10 A/B (Ep 2 s01, same seed): the 1024-px refine pass = ~13 of ~20 min per take; after polish the
+    # base-only take is only a bit softer. Refine kept for Jake shots (close scrutiny), skipped for the rest.
+    jk = sh_.get('jake', True)
+    sh([PY, f'{HERE}/ltx_i2v.py', still, raw, '--frames', nf, '--seed', seed, '--end', end,
+        '--refine', sh_.get('refine', 1 if jk else 0),
+        '--neg-extra', 'blue eyes, green eyes, changing eye color' if jk else '', '--prompt',
+        f"Pixar 3D animated feature film shot, every character is a Pixar cartoon character. {sh_['prompt']}"
+        f"{', Jake has warm amber-brown eyes' if jk else ''}. "
+        f"{sh_['motion']}. Smooth natural motion, consistent character, cinematic."], log)
+
+
+WEIGHTS = {'wan': '~/.cache/wan5/transformer/diffusion_pytorch_model.safetensors',
+           'ltx': '~/.cache/ltx/ltxv-2b-0.9.8-distilled.safetensors'}
+TAKE = {'wan': wan_take, 'ltx': ltx_take}
+
+
+def installed():
+    return [e for e in TAKE if os.path.exists(os.path.expanduser(WEIGHTS[e]))]
+
+
+def engines(sh_, have):
+    """Which animators to try for a shot, best first. A shot can name one ("engine": "ltx")."""
+    if sh_.get('engine'):
+        return [e for e in [sh_['engine']] if e in have]
+    if sh_.get('end', 'same') not in ('same', ''):       # it must land on a given picture: only LTX can do that
+        return [e for e in ('ltx',) if e in have]
+    return [e for e in ('wan', 'ltx') if e in have]
+
+
+MESS = 1.2     # leftover change allowed per unit of real motion (clean library shots 0.46-1.28, H3's real run 0.97)
+
+
+def warp_limit(own, floor=4.0):
+    """How much leftover change is fine for a shot that moves this much. Shared with vstudio's preflight."""
+    return max(floor, MESS * own)
+
+
+def passes(s, sh_):
+    """Hard gates on one scored take."""
+    if sh_.get('jake', True):
+        on_model = s['same'] >= SAME if 'same' in s else s.get('jake', 1) >= sh_.get('jake_gate', JAKE_TAKE)
+        if not on_model or s.get('eyes', 0) > 0.2:
+            return False
+    # drift is noisy with light changes (stairs 32.8 clean, walk 8.4 jeans): scored, reviewed by eye, not gated
+    return s.get('warp', 0) <= warp_limit(s.get('own', 0)) and s.get('drift', 0) <= 99 and s.get('blob', 0) <= 0.07
+
+
+def likeness(s):
+    return s.get('same', s.get('jake', 0))
+
+
+def score_takes(sh_, d, still, files, log):
+    """Score raw takes (and face-locked ones; the lock is not always better: big head turns, backlight), best first."""
+    out = sh([PY, f'{HERE}/shotscore.py', '--video', '--prompt', sh_['prompt'],
+              *(['--still', still] if sh_.get('jake', True) else []), *files], log, cwd=JV).stdout
+    rows = [json.loads(l) for l in out.splitlines() if l.startswith('{')]
+    for r in rows:
+        r['file'] = os.path.join(d, r['file'])
+    return sorted(rows, key=lambda r: -(r['score'] + (3 * likeness(r) if sh_.get('jake', True) else 0)))
+
+
 def make_motion(sh_, d, still, log, rep):
     out = os.path.join(d, 'take.mp4')
     if os.path.exists(out):
         return out
-    need = int(sh_['frames'])
-    if sh_.get('kind', 'ltx') == 'ltx':
-        # pinned takes snap back to the end keyframe in their last ~10 frames (Bekir, Dec 10: "lagged eyes??"):
-        # render ~35% longer and keep only the first frames (polish --max), so the snap-back is cut off
-        over = 1.35 if sh_.get('end', 'same') else 1.0
-        nf = min(int(math.ceil((need * over + 4 - 1) / 8.0)) * 8 + 1, LTX_MAX)   # 113-frame takes restarted the box twice
-        takes = []
-        for seed in sh_.get('seeds', [7, 21, 42] if sh_.get('jake', True) else [7, 21]):
-            raw = os.path.join(d, f'take-{seed}.raw.mp4'); lk = os.path.join(d, f'take-{seed}.mp4')
-            if not os.path.exists(raw):
-                # pin the still at both ends by default (Dec 10: unpinned takes lost Jake's face, the MD's folder and
-                # the crowd's hands); action shots that must END somewhere else set "end": "" or an end keyframe path
-                endk = sh_.get('end', 'same')
-                # Dec 10 A/B (Ep 2 s01, same seed): the 1024-px refine pass = ~13 of ~20 min per take; after polish the
-                # base-only take is only a bit softer. Refine kept for Jake shots (close scrutiny), skipped for the rest.
-                rf = sh_.get('refine', 1 if sh_.get('jake', True) else 0)
-                jk = sh_.get('jake', True)
-                sh([PY, f'{HERE}/ltx_i2v.py', still, raw, '--frames', nf, '--seed', seed, '--end', endk, '--refine', rf,
-                    '--neg-extra', 'blue eyes, green eyes, changing eye color' if jk else '', '--prompt',
-                    f"Pixar 3D animated feature film shot, every character is a Pixar cartoon character. {sh_['prompt']}"
-                    f"{', Jake has warm amber-brown eyes' if jk else ''}. "
-                    f"{sh_['motion']}. Smooth natural motion, consistent character, cinematic."], log)
-            if not os.path.exists(raw):
-                continue
-            if sh_.get('jake', True) and sh_.get('lock') and not os.path.exists(lk):   # idlock off by default: Bekir saw the pasted face lag
-                sh([PY, f'{HERE}/idlock.py', still, raw, lk], log, cwd=JV)
-            # score the raw take AND the face-locked one; the lock is not always better (big head turns, backlight)
-            vs = [v for v in (raw, lk) if os.path.exists(v)]
-            sc = sh([PY, f'{HERE}/shotscore.py', '--video', '--prompt', sh_['prompt'], *vs], log, cwd=JV).stdout
-            rows = [json.loads(l) for l in sc.splitlines() if l.startswith('{')]
-            for r_ in rows:
-                r_['file'] = os.path.join(d, r_['file'])
-            s = max(rows, key=lambda r_: r_['score'] + (3 * r_['jake'] if sh_.get('jake', True) else 0)) if rows else {}
-            src = s.get('file', raw)
-            s['pass'] = ((s.get('jake', 1) >= sh_.get('jake_gate', JAKE_TAKE) or not sh_.get('jake', True)) and s.get('warp', 0) <= 4.0
-                         and s.get('drift', 0) <= 99 and s.get('blob', 0) <= 0.07
-                         and (s.get('eyes', 0) <= 0.2 or not sh_.get('jake', True)))   # drift is noisy with light changes (stairs 32.8 clean, walk 8.4 jeans): scored, reviewed by eye, not gated
-            takes.append(s)
-            # early stop vs the shot's OWN still (Dec 11): student-set stills score ~0.85, so the absolute 0.86 bar
-            # forced all 3 seeds (~17 min each) on every student-Jake shot even when take 1 matched its still
-            stop_at = min(sh_.get('jake_gate', JAKE_STILL), (rep.get('still_pick') or {}).get('jake', 1.0) - 0.03)
-            if s['pass'] and (not sh_.get('jake', True) or s.get('jake', 0) >= stop_at):   # anchored takes don't drift: first clean pass wins
-                break                                # clearly good first take (or no Jake to drift): save ~15 min
-        rep['takes'] = takes
-        good = [t for t in takes if t['pass']]
-        if good:
-            best = max(good, key=lambda t: t['score'])
-            shutil.copy(best['file'], out); rep['take_pick'] = best
-            return out
-        rep['fallback'] = 'rig (no LTX take passed)'
+    need, jake = int(sh_['frames']), sh_.get('jake', True)
+    if sh_.get('kind', 'ltx') != 'rig':
+        rep['takes'] = takes = []
+        for name in engines(sh_, installed()):
+            for seed in sh_.get('seeds', SEEDS[name] if jake else SEEDS[name][:2]):
+                raw = os.path.join(d, f'take-{name}-{seed}.raw.mp4'); lk = os.path.join(d, f'take-{name}-{seed}.mp4')
+                if not os.path.exists(raw):
+                    TAKE[name](sh_, still, raw, need, seed, log)
+                if not os.path.exists(raw):
+                    continue
+                if jake and sh_.get('lock') and not os.path.exists(lk):   # idlock off by default: Bekir saw the pasted face lag
+                    sh([PY, f'{HERE}/idlock.py', still, raw, lk], log, cwd=JV)
+                rows = score_takes(sh_, d, still, [v for v in (raw, lk) if os.path.exists(v)], log)
+                if not rows:
+                    continue
+                s = {**rows[0], 'engine': name, 'seed': seed}
+                s['pass'] = passes(s, sh_)
+                takes.append(s)
+                # early stop vs the shot's OWN still (Dec 11): student-set stills score ~0.85, so the absolute 0.86 bar
+                # forced all 3 seeds (~17 min each) on every student-Jake shot even when take 1 matched its still
+                stop_at = min(sh_.get('jake_gate', JAKE_STILL), (rep.get('still_pick') or {}).get('jake', 1.0) - 0.03)
+                if s['pass'] and (not jake or likeness(s) >= (SAME_SURE if 'same' in s else stop_at)):
+                    break                            # clearly good take (or no Jake to drift): save ~15 min
+            good = [t for t in takes if t['pass']]
+            if good:                                 # a better animator passed: never spend time on the next one
+                best = max(good, key=lambda t: t['score'])
+                shutil.copy(best['file'], out); rep['take_pick'] = best
+                return out
+        rep['fallback'] = 'rig (no generated take passed)'
     dur = need / 24.0 + 0.2
     sh([PY, f'{HERE}/animate.py', still, out, '--dur', f'{dur:.2f}', '--fps', 24, '--cam', sh_.get('cam', 'push'),
         '--amt', sh_.get('amt', 1.0), '--fx', sh_.get('fx', ''), '--faces', sh_.get('faces', 'none')],
@@ -301,9 +366,10 @@ def preflight():
             __import__(m)
         except ImportError:
             missing.append(m)
-    for f in (PY, os.path.join(HERE, 'ltx_i2v.py'), os.path.expanduser('~/.cache/ltx/ltxv-2b-0.9.8-distilled.safetensors')):
-        if not os.path.exists(f):
-            missing.append(f)
+    if not os.path.exists(PY):
+        missing.append(PY)
+    if not installed():                              # one animator is enough to work; the rig needs no weights
+        missing.append('an animator (' + ' or '.join(WEIGHTS.values()) + ')')
     if shutil.which('ffmpeg') is None:
         missing.append('ffmpeg')
     if missing:

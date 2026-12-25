@@ -10,7 +10,8 @@ mkdir -p "$ROOT"
 if [ ! -x "$VENV/bin/python" ]; then
   python3 -m venv "$VENV"
   "$VENV/bin/pip" install -q --upgrade pip
-  "$VENV/bin/pip" install -q torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+  # Pinned Dec 25, 2026: torch 2.16 dropped torch.jit.load, and shotscore's judge (pyiqa laion_aes, CLIP) needs it.
+  "$VENV/bin/pip" install -q torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
   "$VENV/bin/pip" install -q num2words cmudict transformers librosa omegaconf tyro rich pykalman imageio imageio-ffmpeg \
     scikit-image scipy pyyaml tqdm opencv-python-headless onnxruntime onnx einops matplotlib moviepy
 fi

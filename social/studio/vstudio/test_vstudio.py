@@ -157,6 +157,29 @@ class Preflight(unittest.TestCase):
         self.assertLessEqual({'A5', 'C1', 'C3', 'E3', 'F2'}, {f['item'] for f in bad['fails']})
 
 
+class WarpGate(unittest.TestCase):
+    """Mess is judged next to movement: numbers are real clips measured on Dec 25, 2026."""
+
+    def fails(self, warp, own):
+        got = []; keep = preflight._clip_motion; preflight._clip_motion = lambda f: (warp, own)
+        try:
+            preflight._warp_gate([{'type': 'clip', 'src': os.path.abspath(__file__)}, {'type': 'still'}], '', lambda *a: got.append(a), None)
+        finally:
+            preflight._clip_motion = keep
+        return len(got)
+
+    def test_a_clean_run_passes(self):
+        self.assertEqual(self.fails(5.84, 6.05), 0)          # MiniMax H3, real run cycle
+        self.assertEqual(self.fails(3.11, 2.71), 0)          # our LTX run
+
+    def test_mess_without_movement_fails(self):
+        self.assertEqual(self.fails(2.37, 1.43), 1)          # md-shadow-falls
+        self.assertEqual(self.fails(5.84, 1.0), 1)
+
+    def test_calm_clips_pass(self):
+        self.assertEqual(self.fails(1.6, 0.2), 0)
+
+
 class Act(unittest.TestCase):
     def test_a_mood_he_cannot_play_is_flagged_and_a_real_one_is_not(self):
         src = os.path.join(SQUAD, '2026-12-21', 'v2', 'spec.json')

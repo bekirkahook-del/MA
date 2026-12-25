@@ -402,10 +402,9 @@ def _fresh(shots, path, F, Wn):
     _warp_gate(shots, base, F, Wn)
 
 
-def _clip_warp(path, n=72):
-    """vjudge's warp_err (flicker / morph after flow-warping each frame onto the next) of one clip, first n frames"""
-    import sys
-    sys.path.insert(0, os.path.dirname(HERE))
+def _clip_motion(path, n=72):
+    """(warp, own) of one clip's first n frames: what flicker/morph is left after following the motion, and how much
+    things really move (vjudge)."""
     import cv2
     import vjudge
     cap, fr = cv2.VideoCapture(path), []
@@ -415,33 +414,33 @@ def _clip_warp(path, n=72):
         if not ok:
             break
         fr.append(f)
-    return vjudge.motion(fr, fps)['warp_err'] if len(fr) > 2 else 0.0
+    cap.release()
+    if len(fr) < 3:
+        return 0.0, 0.0
+    m = vjudge.motion(fr, fps)
+    return m['warp_err'], m['own']
 
 
 RIG_WARP = 2.0   # worst per-shot warp of a rigged Living Jake still (Ep 7 + Ep 8 measured 1.1-2.4, median ~1.7)
 
 
 def _warp_gate(shots, base, F, Wn):
-    """WARP (KUBRICK Dec 24, Ep 7's lowest metric: warp 1.81 vs bar 0.91, score 0). Measured per shot: Ep 7's 3 LTX motion
-    takes warp 2.0-3.3, its rigged stills 1.3-1.7 (Ep 8, all rigs, no LTX: 1.1-2.4 per shot, 1.77 overall). A series clip
-    that warps worse than a rigged still (> RIG_WARP) FAILS before the build: swap it for a rigged still with a camera
-    move, or re-take it calmer. Over the ratchet bar but under RIG_WARP = a warning (rigs are there too)."""
-    try:
-        bar = json.load(open(os.path.join(os.path.dirname(HERE), 'ratchet', 'bar.json')))['metrics']['warp']
-    except (OSError, ValueError, KeyError):
-        return
+    """WARP (KUBRICK Dec 24; made fair Dec 25). A series clip that is messier than a rigged still FAILS before the build,
+    but only when the mess is more than its own movement explains. The first version failed every clip over RIG_WARP, so
+    it threw out real running and walking (MiniMax H3's clean run: warp 5.8, motion 6.1) and taught the bots to ship
+    near-still shots."""
+    from director import warp_limit
     for k, s in enumerate(shots):
         if s.get('type') != 'clip' or not s.get('src'):
             continue
         f = s['src'] if os.path.isabs(s['src']) else os.path.join(base, s['src'])
         if not os.path.exists(f):
             continue
-        w = _clip_warp(f)
-        if w <= RIG_WARP and w > bar:
-            Wn('C3', f'shot {k} clip warps {w:.2f} (> bar {bar}, as a rigged still does)', 'fine; a rig is no better here')
-        elif w > max(bar, RIG_WARP):
-            F('C3', f'shot {k} clip warps {w:.2f} (> {max(bar, RIG_WARP)}): {"/".join(f.split(os.sep)[-3:-1])}',
-              'a rigged still + camera move, or a calmer take (WARP rule, Ep 7 lowest metric)')
+        w, own = _clip_motion(f)
+        most = warp_limit(own, RIG_WARP)
+        if w > most:
+            F('C3', f'shot {k} clip warps {w:.2f} (> {most:.2f} for how much it moves, {own:.2f}): {"/".join(f.split(os.sep)[-3:-1])}',
+              'another take (next seed), or a rigged still + camera move')
 
 
 # ---------------------------------------------------------------- repairs

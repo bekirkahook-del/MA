@@ -4,12 +4,13 @@
  "metrics": {
   "eye": 100.0,
   "aes": 5.32,
-  "warp": 0.91,
+  "mess": 0.91,
   "alive": 71.7,
   "frozen": 0.3,
   "first_move": 0.0,
   "longest_still": 0.08,
   "voice_match": 1.0,
   "loud_err": 0.0
- }
+ },
+ "note": "Dec 25: warp became mess (per unit of real motion). Ep 2-9 re-measured: 0.98 0.91 1.07 1.34 1.11 1.31 1.77 1.94, so the bar stays 0.91."
 }

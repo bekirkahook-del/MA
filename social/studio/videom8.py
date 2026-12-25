@@ -8,7 +8,7 @@
   python3 social/studio/videom8.py check                 is this file the same as the code in the folders? (exit 1 = no)
   python3 social/studio/videom8.py pack                  copy the newest code from the folders into this file
 
-The folders (vstudio/, jakerig/, still2motion.py, ...) stay the place to edit; run `pack` after an edit. Everything under a `#@@ FILE`
+The folders (vstudio/, jakerig/, motion/, still2motion.py, ...) stay the place to edit; run `pack` after an edit. Everything under a `#@@ FILE`
 line is that file as it is. The code needs the repo around it (Jake's stills and rigs in social/vid/lib/jake, fonts, sounds).
 """
 import glob, os, subprocess, sys
@@ -16,7 +16,7 @@ import glob, os, subprocess, sys
 ME = os.path.abspath(__file__)
 HERE = os.path.dirname(ME)
 MARK = '#@@ FILE '
-FOLDERS = ('vstudio', 'jakerig', '')                       # '' = the single tools next to this file; the retired ps2/ look is left out on purpose
+FOLDERS = ('vstudio', 'jakerig', 'motion', '')                       # '' = the single tools next to this file; the retired ps2/ look is left out on purpose
 
 
 def names():
@@ -2864,10 +2864,9 @@ def _fresh(shots, path, F, Wn):
     _warp_gate(shots, base, F, Wn)
 
 
-def _clip_warp(path, n=72):
-    """vjudge's warp_err (flicker / morph after flow-warping each frame onto the next) of one clip, first n frames"""
-    import sys
-    sys.path.insert(0, os.path.dirname(HERE))
+def _clip_motion(path, n=72):
+    """(warp, own) of one clip's first n frames: what flicker/morph is left after following the motion, and how much
+    things really move (vjudge)."""
     import cv2
     import vjudge
     cap, fr = cv2.VideoCapture(path), []
@@ -2877,33 +2876,33 @@ def _clip_warp(path, n=72):
         if not ok:
             break
         fr.append(f)
-    return vjudge.motion(fr, fps)['warp_err'] if len(fr) > 2 else 0.0
+    cap.release()
+    if len(fr) < 3:
+        return 0.0, 0.0
+    m = vjudge.motion(fr, fps)
+    return m['warp_err'], m['own']
 
 
 RIG_WARP = 2.0   # worst per-shot warp of a rigged Living Jake still (Ep 7 + Ep 8 measured 1.1-2.4, median ~1.7)
 
 
 def _warp_gate(shots, base, F, Wn):
-    """WARP (KUBRICK Dec 24, Ep 7's lowest metric: warp 1.81 vs bar 0.91, score 0). Measured per shot: Ep 7's 3 LTX motion
-    takes warp 2.0-3.3, its rigged stills 1.3-1.7 (Ep 8, all rigs, no LTX: 1.1-2.4 per shot, 1.77 overall). A series clip
-    that warps worse than a rigged still (> RIG_WARP) FAILS before the build: swap it for a rigged still with a camera
-    move, or re-take it calmer. Over the ratchet bar but under RIG_WARP = a warning (rigs are there too)."""
-    try:
-        bar = json.load(open(os.path.join(os.path.dirname(HERE), 'ratchet', 'bar.json')))['metrics']['warp']
-    except (OSError, ValueError, KeyError):
-        return
+    """WARP (KUBRICK Dec 24; made fair Dec 25). A series clip that is messier than a rigged still FAILS before the build,
+    but only when the mess is more than its own movement explains. The first version failed every clip over RIG_WARP, so
+    it threw out real running and walking (MiniMax H3's clean run: warp 5.8, motion 6.1) and taught the bots to ship
+    near-still shots."""
+    from director import warp_limit
     for k, s in enumerate(shots):
         if s.get('type') != 'clip' or not s.get('src'):
             continue
         f = s['src'] if os.path.isabs(s['src']) else os.path.join(base, s['src'])
         if not os.path.exists(f):
             continue
-        w = _clip_warp(f)
-        if w <= RIG_WARP and w > bar:
-            Wn('C3', f'shot {k} clip warps {w:.2f} (> bar {bar}, as a rigged still does)', 'fine; a rig is no better here')
-        elif w > max(bar, RIG_WARP):
-            F('C3', f'shot {k} clip warps {w:.2f} (> {max(bar, RIG_WARP)}): {"/".join(f.split(os.sep)[-3:-1])}',
-              'a rigged still + camera move, or a calmer take (WARP rule, Ep 7 lowest metric)')
+        w, own = _clip_motion(f)
+        most = warp_limit(own, RIG_WARP)
+        if w > most:
+            F('C3', f'shot {k} clip warps {w:.2f} (> {most:.2f} for how much it moves, {own:.2f}): {"/".join(f.split(os.sep)[-3:-1])}',
+              'another take (next seed), or a rigged still + camera move')
 
 
 # ---------------------------------------------------------------- repairs
@@ -3261,6 +3260,29 @@ class Preflight(unittest.TestCase):
         self.assertGreaterEqual(good['score_max'], preflight.GATE)              # critic: 92
         self.assertLessEqual(bad['score_max'], 80)                              # critic: 72
         self.assertLessEqual({'A5', 'C1', 'C3', 'E3', 'F2'}, {f['item'] for f in bad['fails']})
+
+
+class WarpGate(unittest.TestCase):
+    """Mess is judged next to movement: numbers are real clips measured on Dec 25, 2026."""
+
+    def fails(self, warp, own):
+        got = []; keep = preflight._clip_motion; preflight._clip_motion = lambda f: (warp, own)
+        try:
+            preflight._warp_gate([{'type': 'clip', 'src': os.path.abspath(__file__)}, {'type': 'still'}], '', lambda *a: got.append(a), None)
+        finally:
+            preflight._clip_motion = keep
+        return len(got)
+
+    def test_a_clean_run_passes(self):
+        self.assertEqual(self.fails(5.84, 6.05), 0)          # MiniMax H3, real run cycle
+        self.assertEqual(self.fails(3.11, 2.71), 0)          # our LTX run
+
+    def test_mess_without_movement_fails(self):
+        self.assertEqual(self.fails(2.37, 1.43), 1)          # md-shadow-falls
+        self.assertEqual(self.fails(5.84, 1.0), 1)
+
+    def test_calm_clips_pass(self):
+        self.assertEqual(self.fails(1.6, 0.2), 0)
 
 
 class Act(unittest.TestCase):
@@ -5970,6 +5992,772 @@ if __name__ == '__main__':
 # python3 "$here/sheet.py" "$out" "$@"
 # python3 "$here/check.py" "$@"
 
+#@@ FILE motion/__init__.py
+
+#@@ FILE motion/__main__.py
+"""One still + words -> a moving clip, on this box, 0 credits.
+
+  cd social/studio && ~/.venvs/jv/bin/python -m motion still.png take.mp4 --prompt "..." [--frames 73] [--seeds 7,21]
+
+Several seeds write take-7.mp4, take-21.mp4. Frames are rounded up to 4k+1 (17 to 121 = 0.7 to 5 s at 24 fps).
+"""
+import argparse
+import os
+import sys
+
+from . import sampler
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog='motion', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('still'); ap.add_argument('out')
+    ap.add_argument('--prompt', required=True)
+    ap.add_argument('--frames', type=int, default=73)
+    ap.add_argument('--seeds', default='7')
+    ap.add_argument('--size', default='544x960', help='544x960 is what polish.py takes in; sides divide by 32')
+    ap.add_argument('--raw-color', action='store_true', help="keep the model's own colours")
+    ap.add_argument('--echo', type=int, default=0, help='how many extra times every frame looks at the still (keeps faces)')
+    a = ap.parse_args(argv)
+    width, height = map(int, a.size.lower().split('x'))
+    frames = sampler.fit_frames(a.frames)
+    sampler.grid(width, height, frames)                    # bad sizes fail here, not ten minutes in
+    if not os.path.exists(a.still):
+        sys.exit(f'motion: no such still: {a.still}')
+    from . import wan
+    if not wan.ready():
+        sys.exit(f'motion: weights missing in {wan.HOME} (run social/studio/setup_film.sh)')
+    wan.generate(a.still, a.prompt, a.out, width, height, frames, [int(s) for s in a.seeds.split(',')],
+                 hold_color=not a.raw_color, echo=a.echo)
+
+
+if __name__ == '__main__':
+    main()
+
+#@@ FILE motion/color.py
+"""Hold the still's light. Few-step models push contrast and saturation up from the second frame on.
+
+The first moments of a take show the same scene as the still, so an overall change there is the model's doing, not the
+story's. Compare the same spots in the still and in those early frames, find one `lift` for the middle tones and one
+`sat` for colour strength, and undo them in every frame. They are never re-measured later in the take, so a real change
+(a door opens, he runs into shade) stays in.
+
+Black and white are pinned and hue never turns. Tried and dropped on Dec 25, 2026 (Jake snow run), all looked worse:
+matching averages per channel (purple suit), matching tones by rank (grey sky as Jake grew in frame), a free 3x4 colour
+matrix (washed-out blacks, orange roses).
+"""
+import numpy as np
+
+EARLY = (3, 9)            # frames that still look like the still, but already carry the model's push
+CELL = 16                 # spots are CELL x CELL averages, so a pixel or two of movement does not matter
+KEEP = 0.6                # fit on the best-agreeing spots; the rest moved (legs, flowers, traffic)
+LIFT, SAT = (-0.6, 0.6), (0.6, 1.5)          # limits; inside them darker always stays darker
+SAT_SHARE = 0.5           # undo half the saturation push: all of it left the navy suit grey
+
+
+def _lab(f):
+    import cv2
+    return cv2.cvtColor(f.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
+
+
+def _spots(f):
+    import cv2
+    h, w = f.shape[:2]
+    return cv2.resize(_lab(f), (w // CELL, h // CELL), interpolation=cv2.INTER_AREA).reshape(-1, 3)
+
+
+def bend(lab, lift, sat):
+    """Middle tones up by `lift` (0 and 100 stay put), colour strength times `sat`."""
+    out = lab * np.array([1, sat, sat], lab.dtype)
+    out[..., 0] += lift * lab[..., 0] * (100 - lab[..., 0]) / 100
+    return out
+
+
+def measure(still, early):
+    """-> (lift, sat) that bring the early frames back to the still; spots that moved are thrown out."""
+    x = np.concatenate([_spots(f) for f in early]).astype(np.float64)
+    y = np.tile(_spots(still).astype(np.float64), (len(early), 1))
+    ok = np.ones(len(x), bool); lift, sat = 0.0, 1.0
+    for _ in range(8):
+        a, b = x[ok], y[ok]
+        hump = a[:, 0] * (100 - a[:, 0]) / 100
+        lift = float(np.clip((hump * (b[:, 0] - a[:, 0])).sum() / max((hump ** 2).sum(), 1e-6), *LIFT))
+        sat = float(np.clip((a[:, 1:] * b[:, 1:]).sum() / max((a[:, 1:] ** 2).sum(), 1e-6), *SAT))
+        miss = np.linalg.norm(bend(x, lift, sat) - y, axis=1)
+        ok = miss <= np.quantile(miss, KEEP)
+    return lift, 1 + SAT_SHARE * (sat - 1)
+
+
+def undo(frame, fix, amount=1.0):
+    import cv2
+    lift, sat = fix
+    lab = bend(_lab(frame), amount * lift, 1 + amount * (sat - 1)).astype(np.float32)
+    return (cv2.cvtColor(lab, cv2.COLOR_LAB2RGB).clip(0, 1) * 255).round().astype(np.uint8)
+
+
+def hold(still, frames):
+    """Yield frames with the push undone. Frame 0 is the still itself; the fix eases in over frames 1-4,
+    in step with the model's own drift, so there is no visible jump."""
+    head, fix = [], None
+    for f in frames:
+        if fix is not None:
+            yield undo(f, fix)
+            continue
+        head.append(f)
+        if len(head) == EARLY[1]:
+            fix = measure(still, head[EARLY[0]:])
+            yield from _eased(head, fix)
+    if fix is None and head:                       # a very short take
+        yield from _eased(head, measure(still, head[1:] or head))
+
+
+def _eased(head, fix):
+    for j, h in enumerate(head):
+        yield h if j == 0 else undo(h, fix, min(1.0, j / 4))
+
+#@@ FILE motion/echo.py
+"""Keep the hero on model: every frame looks harder at the still.
+
+In self-attention each patch of the clip gathers information from every other patch. Listing the still's patches n more
+times gives them (1 + n) times the say, which is the same as adding log(1 + n) to their scores. No weights change, and
+it costs a few percent of time. `where` limits the echo to some patches, such as the face.
+"""
+import torch
+from diffusers.models.attention_dispatch import dispatch_attention_fn
+
+
+def turn(x, cos, sin):
+    """Rotary position code, same numbers as diffusers' WanAttnProcessor."""
+    a, b = x.unflatten(-1, (-1, 2)).unbind(-1)
+    c, s = cos[..., 0::2], sin[..., 1::2]
+    return torch.stack((a * c - b * s, a * s + b * c), -1).flatten(-2).type_as(x)
+
+
+class Echo:
+    """Self-attention for a Wan block. where: still patch numbers to repeat; n = 0 gives the stock result."""
+    _attention_backend = None
+    _parallel_config = None
+
+    def __init__(self, where, n):
+        self.where, self.n = where, n
+
+    def __call__(self, attn, hidden_states, encoder_hidden_states=None, attention_mask=None, rotary_emb=None):
+        q = attn.norm_q(attn.to_q(hidden_states)).unflatten(2, (attn.heads, -1))
+        k = attn.norm_k(attn.to_k(hidden_states)).unflatten(2, (attn.heads, -1))
+        v = attn.to_v(hidden_states).unflatten(2, (attn.heads, -1))
+        if rotary_emb is not None:
+            q, k = turn(q, *rotary_emb), turn(k, *rotary_emb)
+        if self.n:
+            k = torch.cat([k] + [k[:, self.where]] * self.n, 1)
+            v = torch.cat([v] + [v[:, self.where]] * self.n, 1)
+        out = dispatch_attention_fn(q, k, v, attn_mask=attention_mask, dropout_p=0.0, is_causal=False)
+        return attn.to_out[1](attn.to_out[0](out.flatten(2, 3).type_as(q)))
+
+
+def patches(shape, box=None, patch=2):
+    """Still patch numbers inside box (x0, y0, x1, y1 as shares of the picture); the whole still without one."""
+    h, w = shape[1] // patch, shape[2] // patch
+    grid = torch.arange(h * w).view(h, w)
+    if box:
+        x0, y0, x1, y1 = box
+        grid = grid[int(y0 * h):max(int(y0 * h) + 1, -int(-y1 * h // 1)), int(x0 * w):max(int(x0 * w) + 1, -int(-x1 * w // 1))]
+    return grid.reshape(-1)
+
+
+def listen(net, where, n):
+    for b in net.blocks:
+        b.attn1.processor = Echo(where, n)
+
+#@@ FILE motion/fastconv.py
+"""Same maths, faster on this CPU: a causal 3D convolution done as one 2D convolution over stacked frames.
+
+A (kt, kh, kw) kernel over time is the same sum as a (kh, kw) kernel whose input channels are the kt neighbouring
+frames side by side. PyTorch runs the 2D form on the chip's AMX units; measured Dec 25, 2026 on the 4-core box, one
+512-channel layer: 1234 ms -> 266 ms. The weights are not changed, only regrouped, so the picture is the same.
+"""
+import types
+
+import torch
+import torch.nn.functional as F
+
+
+def stacked(x, weight, bias, pad_h, pad_w):
+    """x (1, C, T+kt-1, H, W), weight (O, C, kt, kh, kw) -> (1, O, T, H, W); no padding in time."""
+    o, c, kt, kh, kw = weight.shape
+    t = x.shape[2] - kt + 1
+    f = x[0].transpose(0, 1)                                       # frames first
+    s = f if kt == 1 else torch.cat([f[i:i + t] for i in range(kt)], 1)
+    w = weight.transpose(1, 2).reshape(o, kt * c, kh, kw)
+    y = F.conv2d(s.contiguous(memory_format=torch.channels_last), w.contiguous(memory_format=torch.channels_last),
+                 bias, padding=(pad_h, pad_w))
+    return y.transpose(0, 1)[None]
+
+
+def _forward(self, x, cache_x=None):
+    left, right, top, bottom, before, _ = self._padding
+    if cache_x is not None and before > 0:
+        x = torch.cat([cache_x.to(x.device), x], 2)
+        before -= cache_x.shape[2]
+    if before > 0:
+        x = F.pad(x, (0, 0, 0, 0, before, 0))
+    return stacked(x, self.weight, self.bias, top, left)
+
+
+def speed_up(vae):
+    """Swap the slow layers of a diffusers Wan VAE in place. Returns how many were swapped."""
+    from diffusers.models.autoencoders.autoencoder_kl_wan import WanCausalConv3d
+    n = 0
+    for m in vae.modules():
+        if isinstance(m, WanCausalConv3d) and m.stride == (1, 1, 1) and m.dilation == (1, 1, 1) and m.groups == 1:
+            m.forward = types.MethodType(_forward, m)
+            n += 1
+    return n
+
+#@@ FILE motion/pixels.py
+"""Latents -> frames for the Wan 2.2 VAE, laid out for a CPU.
+
+Same weights and same maths as diffusers' WanDecoder3d (test_motion.py checks the two agree). What changes is memory:
+frames stay (time, channels, height, width) in channels-last from the first layer to the last, so the chip spends its
+time on the convolutions instead of on moving data around. Works on one latent frame at a time (1 frame out for the
+first, 4 for each after it) and remembers the last two frames each layer saw, which is all a causal layer needs.
+"""
+import torch
+import torch.nn.functional as F
+
+CL = torch.channels_last
+
+
+class Conv:
+    """Causal 3D convolution as one 2D convolution over stacked neighbour frames."""
+
+    def __init__(self, m, dtype):
+        o, c, kt, kh, kw = m.weight.shape
+        self.kt, self.pad = kt, (kh // 2, kw // 2)
+        self.w = m.weight.transpose(1, 2).reshape(o, kt * c, kh, kw).to(dtype).contiguous(memory_format=CL)
+        self.b = m.bias.to(dtype)
+        self.past = None
+
+    def __call__(self, x):
+        n = self.kt - 1
+        if n:
+            if self.past is None:
+                self.past = x.new_zeros((n, *x.shape[1:])).contiguous(memory_format=CL)
+            f = torch.cat([self.past, x])
+            self.past = f[-n:].clone(memory_format=CL)
+            x = torch.cat([f[i:i + x.shape[0]] for i in range(self.kt)], 1)
+        return F.conv2d(x, self.w, self.b, padding=self.pad)
+
+
+class Norm:
+    """Scale every pixel's channel vector to length one, then by a learned weight per channel."""
+
+    def __init__(self, m, dtype):
+        self.g = (m.gamma.float().flatten() * m.scale).to(dtype).view(1, -1, 1, 1)
+
+    def __call__(self, x):
+        n = torch.linalg.vector_norm(x, dim=1, keepdim=True, dtype=torch.float32).clamp_min(1e-12)
+        return x.mul(n.reciprocal_().to(x.dtype)).mul_(self.g)
+
+
+class Res:
+    def __init__(self, m, dtype):
+        self.n1, self.c1, self.n2, self.c2 = Norm(m.norm1, dtype), Conv(m.conv1, dtype), Norm(m.norm2, dtype), Conv(m.conv2, dtype)
+        self.skip = Conv(m.conv_shortcut, dtype) if hasattr(m.conv_shortcut, 'weight') else None
+
+    def __call__(self, x):
+        y = self.c1(F.silu(self.n1(x), inplace=True))
+        y = self.c2(F.silu(self.n2(y), inplace=True))
+        return y.add_(self.skip(x) if self.skip else x)
+
+
+class Attn:
+    def __init__(self, m, dtype):
+        self.n, self.m = Norm(m.norm, dtype), m.to(dtype)
+
+    def __call__(self, x):
+        t, c, h, w = x.shape
+        q, k, v = self.m.to_qkv(self.n(x)).flatten(2).transpose(1, 2).contiguous().chunk(3, -1)
+        y = F.scaled_dot_product_attention(q[:, None], k[:, None], v[:, None])[:, 0].transpose(1, 2).reshape(t, c, h, w)
+        return self.m.proj(y).add_(x)
+
+
+def weave(parts):
+    """[first half-steps, second half-steps] -> one clip in time order."""
+    return torch.stack(parts, 1).flatten(0, 1).contiguous(memory_format=CL)
+
+
+class Up:
+    """Residual blocks, then double the picture (and, in two of the three stages, the frame rate)."""
+
+    def __init__(self, m, dtype):
+        self.res = [Res(r, dtype) for r in m.resnets]
+        self.up = m.upsampler
+        if self.up is None:
+            return
+        s = m.avg_shortcut
+        self.time = Conv(self.up.time_conv, dtype) if s.factor_t == 2 else None
+        self.conv = self.up.resample[1].to(dtype).to(memory_format=CL)
+        # which input channel feeds each output channel/row/column, per half-step (DupUp3D written as a lookup)
+        o = torch.arange(s.out_channels * s.factor) // s.repeats
+        o = o.view(s.out_channels, s.factor_t, s.factor_s ** 2)
+        self.pick = [o[:, a].reshape(-1) for a in range(s.factor_t)]
+
+    def shortcut(self, x, first):
+        halves = [F.pixel_shuffle(x[:, p], 2) for p in (self.pick[-1:] if first else self.pick)]
+        return halves[0] if len(halves) == 1 else weave(halves)
+
+    def __call__(self, x, first):
+        y = x
+        for r in self.res:
+            y = r(y)
+        if self.up is None:
+            return y
+        if self.time is not None and not first:            # the very first frame is never doubled in time
+            y = weave(self.time(y).chunk(2, 1))
+        y = self.conv(F.interpolate(y, scale_factor=2, mode='nearest'))
+        return y.add_(self.shortcut(x, first))
+
+
+class Decoder:
+    def __init__(self, vae, dtype=torch.bfloat16):
+        d = vae.decoder
+        self.dtype = dtype
+        self.post, self.head = Conv(vae.post_quant_conv, dtype), Conv(d.conv_in, dtype)
+        mid = d.mid_block
+        self.mid = [Res(mid.resnets[0], dtype)]
+        for a, r in zip(mid.attentions, mid.resnets[1:]):
+            self.mid += [Attn(a, dtype), Res(r, dtype)]
+        self.ups = [Up(u, dtype) for u in d.up_blocks]
+        self.norm, self.tail = Norm(d.norm_out, dtype), Conv(d.conv_out, dtype)
+        p = vae.config.patch_size or 1
+        self.patch = p
+        self.order = torch.tensor([c * p * p + col * p + row for c in range(3) for row in range(p) for col in range(p)])
+
+    @torch.no_grad()
+    def __call__(self, lat):
+        """lat (1, C, T, h, w), already un-normalised -> yields float frames (3, H, W) in -1..1."""
+        for c in self._convs():
+            c.past = None
+        for i in range(lat.shape[2]):
+            x = lat[0, :, i:i + 1].transpose(0, 1).to(self.dtype).contiguous(memory_format=CL)
+            x = self.head(self.post(x))
+            for m in self.mid:
+                x = m(x)
+            for u in self.ups:
+                x = u(x, i == 0)
+            x = self.tail(F.silu(self.norm(x), inplace=True)).float()
+            yield from F.pixel_shuffle(x[:, self.order], self.patch).clamp_(-1, 1)
+
+    def _convs(self):
+        todo = [self.post, self.head, self.tail]
+        for r in [m for m in self.mid if isinstance(m, Res)] + [r for u in self.ups for r in u.res]:
+            todo += [r.c1, r.c2] + ([r.skip] if r.skip else [])
+        return todo + [u.time for u in self.ups if getattr(u, 'time', None) is not None]
+
+#@@ FILE motion/sampler.py
+"""Few-step sampler for FastWan 2.2 5B. Pure tensor math: no model files, so it is unit tested (test_motion.py).
+
+The model was distilled (DMD) to jump straight to a clean clip at three noise levels. Each step: guess the clean clip,
+then mix fresh noise back in at the next, lower level. The still is frame 1 and is never noised: it goes back in
+before and after every step, and its tokens are told "time 0" (already clean). That is what keeps Jake on model.
+"""
+import torch
+
+STEPS = (1000, 757, 522)          # the noise levels it was trained at (FastVideo model card)
+
+
+def grid(width, height, frames, spatial=16, temporal=4):
+    """Pixels -> latent size. Sides must divide by 32 (16x VAE, 2x2 patches); frames must be 4k+1."""
+    if width % 32 or height % 32:
+        raise ValueError(f'{width}x{height}: both sides must divide by 32')
+    if (frames - 1) % temporal:
+        raise ValueError(f'{frames} frames: must be 4k+1')
+    return (frames - 1) // temporal + 1, height // spatial, width // spatial
+
+
+def fit_frames(need, lo=17, hi=121):
+    """Smallest 4k+1 count that covers `need`, inside what the model was trained on."""
+    n = -(-(max(1, need) - 1) // 4) * 4 + 1
+    return min(max(n, lo), hi)
+
+
+def token_times(t, shape, patch=2):
+    """One time per token: 0 for the still's tokens, t for every other frame."""
+    f, h, w = shape
+    per = (h // patch) * (w // patch)
+    out = torch.full((1, f * per), float(t))
+    out[:, :per] = 0
+    return out
+
+
+def sample(model, still, shape, generator, steps=STEPS, dtype=torch.float32, on_step=None):
+    """model(x, times) -> velocity. still: (1, C, 1, h, w) clean latent. Returns the clean latent clip."""
+    c = still.shape[1]
+    f, h, w = shape
+
+    def noise():
+        return torch.randn((1, c, f, h, w), generator=generator, dtype=torch.float32)
+
+    x = noise()
+    for i, t in enumerate(steps):
+        x[:, :, :1] = still
+        v = model(x.to(dtype), token_times(t, shape)).float()
+        clean = x - (t / 1000.0) * v
+        clean[:, :, :1] = still
+        if i + 1 < len(steps):
+            s = steps[i + 1] / 1000.0
+            x = (1 - s) * clean + s * noise()
+        else:
+            x = clean
+        if on_step:
+            on_step(i + 1, len(steps))
+    return x
+
+#@@ FILE motion/test_motion.py
+"""python3 social/studio/motion/test_motion.py  -- no model files needed, runs in seconds."""
+import os, sys, unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+try:
+    import torch
+except ImportError:
+    print('SKIP needs torch'); sys.exit(0)
+from motion import color as K, fastconv as C, sampler as S
+import numpy as np
+
+
+class Sampler(unittest.TestCase):
+    def test_grid(self):
+        self.assertEqual(S.grid(704, 1280, 121), (31, 80, 44))
+        for bad in ((700, 1280, 121), (704, 1280, 120)):
+            with self.assertRaises(ValueError):
+                S.grid(*bad)
+
+    def test_fit_frames(self):
+        self.assertEqual([S.fit_frames(n) for n in (1, 17, 18, 72, 73, 500)], [17, 17, 21, 73, 73, 121])
+        self.assertTrue(all(S.fit_frames(n) % 4 == 1 and S.fit_frames(n) >= n for n in range(1, 122)))
+
+    def test_still_tokens_are_time_zero(self):
+        t = S.token_times(757, (3, 8, 4))
+        self.assertEqual(t.shape, (1, 24))
+        self.assertTrue((t[0, :8] == 0).all() and (t[0, 8:] == 757).all())
+
+    def test_perfect_model_gives_the_exact_clip(self):
+        g = torch.Generator().manual_seed(1)
+        target = torch.randn(1, 4, 3, 8, 4, generator=g); still = target[:, :, :1].clone(); seen = []
+
+        def oracle(x, times):                       # velocity = noise - clean, read back from x at this time
+            s = float(times[0, -1]) / 1000; seen.append(times[0, -1].item())
+            self.assertTrue(torch.equal(x[:, :, :1], still))        # the still is never noised
+            return (x - target) / s
+
+        out = S.sample(oracle, still, (3, 8, 4), torch.Generator().manual_seed(2))
+        self.assertTrue(torch.allclose(out, target, atol=1e-4))
+        self.assertEqual(seen, [1000, 757, 522])
+
+    def test_still_survives_a_bad_model(self):
+        still = torch.ones(1, 4, 1, 8, 4)
+        out = S.sample(lambda x, t: torch.randn_like(x) * 9, still, (3, 8, 4), torch.Generator().manual_seed(3))
+        self.assertTrue(torch.equal(out[:, :, :1], still))
+
+    def test_same_seed_same_clip(self):
+        still = torch.zeros(1, 4, 1, 8, 4); f = lambda x, t: x * 0.5
+        a, b, c = (S.sample(f, still, (3, 8, 4), torch.Generator().manual_seed(s)) for s in (5, 5, 6))
+        self.assertTrue(torch.equal(a, b)); self.assertFalse(torch.equal(a, c))
+
+
+class FastConv(unittest.TestCase):
+    def test_same_numbers_as_conv3d(self):
+        for k, p in (((3, 3, 3), 1), ((3, 1, 1), 0), ((1, 1, 1), 0), ((1, 3, 3), 1)):
+            c = torch.nn.Conv3d(6, 5, k, padding=(0, p, p)); x = torch.randn(1, 6, 7, 10, 8)
+            with torch.no_grad():
+                self.assertTrue(torch.allclose(C.stacked(x, c.weight, c.bias, p, p), c(x), atol=1e-5), k)
+
+    def test_real_layer_with_and_without_memory(self):
+        try:
+            from diffusers.models.autoencoders.autoencoder_kl_wan import WanCausalConv3d
+        except ImportError:
+            self.skipTest('needs diffusers')
+        c = WanCausalConv3d(6, 5, 3, padding=1); x = torch.randn(1, 6, 4, 10, 8)
+        with torch.no_grad():
+            want = [c(x), c(x, x[:, :, :1]), c(x, x[:, :, :2])]
+            self.assertEqual(C.speed_up(torch.nn.Sequential(c)), 1)
+            got = [c(x), c(x, x[:, :, :1]), c(x, x[:, :, :2])]
+        for a, b in zip(want, got):
+            self.assertEqual(a.shape, b.shape); self.assertTrue(torch.allclose(a, b, atol=1e-5))
+
+
+class Pixels(unittest.TestCase):
+    def test_same_picture_as_diffusers(self):
+        """Our CPU decoder against the original, on a tiny random network with the real one's layout."""
+        try:
+            from diffusers import AutoencoderKLWan
+        except ImportError:
+            self.skipTest('needs diffusers')
+        from motion.pixels import Decoder
+        torch.manual_seed(0)
+        v = AutoencoderKLWan(base_dim=8, decoder_base_dim=8, z_dim=4, dim_mult=[1, 2, 4, 4], num_res_blocks=2,
+                             temperal_downsample=[False, True, True], is_residual=True, in_channels=12, out_channels=12,
+                             patch_size=2, scale_factor_temporal=4, scale_factor_spatial=16,
+                             latents_mean=[0.] * 4, latents_std=[1.] * 4).eval()
+        z = torch.randn(1, 4, 4, 6, 4)
+        with torch.no_grad():
+            want = v.decode(z, return_dict=False)[0][0].transpose(0, 1)
+        d = Decoder(v, torch.float32)
+        got = torch.stack(list(d(z)))
+        self.assertEqual(got.shape, want.shape)                               # 1 + 4 x 3 frames
+        self.assertLess((got - want).abs().max().item(), 1e-4)
+        self.assertGreater(want.std().item(), 0.1)                            # not two blank clips agreeing
+        self.assertTrue(torch.equal(torch.stack(list(d(z))), got))            # no memory left from the last clip
+
+
+class StillEcho(unittest.TestCase):
+    def setUp(self):
+        try:
+            from diffusers import WanTransformer3DModel
+        except ImportError:
+            self.skipTest('needs diffusers')
+        torch.manual_seed(0)
+        self.net = WanTransformer3DModel(patch_size=(1, 2, 2), num_attention_heads=2, attention_head_dim=12, in_channels=4,
+                                         out_channels=4, text_dim=16, freq_dim=32, ffn_dim=32, num_layers=2).eval()
+        self.shape = (3, 8, 4)
+        x, words = torch.randn(1, 4, 3, 8, 4), torch.randn(1, 5, 16)
+
+        def run():
+            with torch.no_grad():
+                return self.net(hidden_states=x, timestep=S.token_times(757, self.shape), encoder_hidden_states=words,
+                                return_dict=False)[0]
+        self.run_ = run
+
+    def test_no_echo_is_the_stock_network(self):
+        from motion import echo as E
+        want = self.run_(); E.listen(self.net, E.patches(self.shape), 0)
+        self.assertTrue(torch.allclose(self.run_(), want, atol=1e-5))
+
+    def test_echo_equals_a_louder_still(self):
+        """Listing the still's patches n more times must equal adding log(1 + n) to their attention scores."""
+        from motion import echo as E
+        plain = self.run_(); where = E.patches(self.shape)
+        E.listen(self.net, where, 3); got = self.run_()
+
+        class Biased(E.Echo):
+            def __call__(self, attn, x, encoder_hidden_states=None, attention_mask=None, rotary_emb=None):
+                m = torch.zeros(x.shape[1], x.shape[1]); m[:, where] = float(np.log(4))
+                return super().__call__(attn, x, None, m, rotary_emb)
+        for b in self.net.blocks:
+            b.attn1.processor = Biased(where, 0)
+        self.assertTrue(torch.allclose(got, self.run_(), atol=1e-5))
+        self.assertFalse(torch.allclose(got, plain, atol=1e-3))
+
+    def test_patches_in_a_box(self):
+        from motion import echo as E
+        self.assertEqual(E.patches((3, 8, 4)).tolist(), list(range(8)))                      # 4 rows x 2 columns
+        self.assertEqual(E.patches((3, 8, 4), (0.5, 0.0, 1.0, 0.5)).tolist(), [1, 3])
+        self.assertEqual(len(E.patches((3, 8, 4), (0.1, 0.1, 0.11, 0.11))), 1)               # never empty
+
+
+class Color(unittest.TestCase):
+    def setUp(self):
+        try:
+            import cv2
+        except ImportError:
+            self.skipTest('needs cv2')
+        r = np.random.default_rng(0)
+        small = r.integers(40, 200, (12, 8, 3), np.uint8)
+        self.still = cv2.resize(small, (256, 384), interpolation=cv2.INTER_CUBIC)
+        self.push = lambda f: np.clip((f.astype(np.float32) - 128) * 1.2 + 128, 0, 255).astype(np.uint8)
+        self.err = lambda a, b: float(np.abs(a.astype(float) - b.astype(float)).mean())
+
+    def test_undoes_the_push_and_leaves_frame_one(self):
+        out = list(K.hold(self.still, [self.still] + [self.push(self.still)] * 14))
+        self.assertEqual(len(out), 15)
+        self.assertTrue(np.array_equal(out[0], self.still))
+        self.assertLess(self.err(out[-1], self.still), 0.7 * self.err(self.push(self.still), self.still))
+
+    def test_black_white_and_hue_stay(self):
+        ramp = np.repeat(np.arange(256, dtype=np.uint8)[None, :, None], 3, 2)
+        for fix in ((0.6, 0.6), (-0.6, 1.5)):
+            out = K.undo(ramp, fix)[0, :, 0].astype(int)
+            self.assertEqual((out[0], out[-1]), (0, 255)); self.assertTrue((np.diff(out) >= 0).all())
+        red = np.full((4, 4, 3), (190, 30, 40), np.uint8); lab = K._lab(red)[0, 0]; new = K._lab(K.undo(red, (0.3, 0.8)))[0, 0]
+        self.assertAlmostEqual(np.arctan2(*lab[1:]), np.arctan2(*new[1:]), delta=0.05)
+
+    def test_clean_take_stays_as_it_is(self):
+        out = list(K.hold(self.still, [self.still] * 12))
+        self.assertLess(max(self.err(f, self.still) for f in out), 1.0)
+
+    def test_moving_things_do_not_steer_the_fix(self):
+        moved = self.still.copy(); moved[100:260, 60:180] = (250, 20, 20)     # a red coat walks in
+        out = list(K.hold(self.still, [self.still] + [moved] * 12))
+        self.assertLess(self.err(out[-1][:90], self.still[:90]), 3.0)
+
+    def test_a_real_change_later_stays(self):
+        dark = (self.still * 0.4).astype(np.uint8)
+        out = list(K.hold(self.still, [self.still] * 10 + [dark] * 3))
+        self.assertLess(self.err(out[-1], dark), 2.0)
+
+    def test_short_take(self):
+        self.assertEqual(len(list(K.hold(self.still, [self.still] * 3))), 3)
+        self.assertEqual(list(K.hold(self.still, [])), [])
+
+
+class Command(unittest.TestCase):
+    def test_bad_input_fails_before_any_weights_load(self):
+        from motion.__main__ import main
+        with self.assertRaises(ValueError):
+            main(['x.png', 'y.mp4', '--prompt', 'p', '--size', '540x960'])
+        with self.assertRaises(SystemExit):
+            main(['/no/such.png', 'y.mp4', '--prompt', 'p'])
+
+
+if __name__ == '__main__':
+    unittest.main()
+
+#@@ FILE motion/wan.py
+"""FastWan 2.2 TI2V 5B on a plain CPU: one still + words in, a moving clip out. Apache 2.0, 0 credits.
+
+Three stages, one big net in memory at a time (15 GB box): words (11 GB) -> motion (10 GB) -> pixels (3 GB).
+"""
+import gc, hashlib, os, time
+
+import numpy as np
+import torch
+
+from . import color, fastconv, pixels, sampler
+
+HOME = os.path.expanduser(os.environ.get('WAN5_DIR', '~/.cache/wan5'))
+FPS = 24
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+def words(prompt):
+    """Text -> embeddings, cached on disk by prompt, so a second seed never reloads the 11 GB text net."""
+    path = os.path.join(HOME, 'emb', hashlib.sha1(prompt.encode()).hexdigest() + '.pt')
+    if os.path.exists(path):
+        try:
+            return torch.load(path)
+        except Exception:
+            os.remove(path)                        # half-written by a killed run
+    from transformers import AutoTokenizer, UMT5EncoderModel
+    tok = AutoTokenizer.from_pretrained(os.path.join(HOME, 'tokenizer'))
+    net = UMT5EncoderModel.from_pretrained(os.path.join(HOME, 'text_encoder'), dtype=torch.bfloat16).eval()
+    t = tok([prompt], padding='max_length', max_length=512, truncation=True, return_tensors='pt')
+    n = int(t.attention_mask.sum())
+    with torch.no_grad():
+        e = net(t.input_ids[:, :n], attention_mask=t.attention_mask[:, :n])[0]
+    out = torch.zeros(1, 512, e.shape[-1], dtype=torch.bfloat16)
+    out[:, :n] = e
+    del net
+    gc.collect()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    torch.save(out, path + '.tmp')
+    os.replace(path + '.tmp', path)
+    return out
+
+
+def load_vae(dtype=torch.bfloat16):
+    from diffusers import AutoencoderKLWan
+    vae = AutoencoderKLWan.from_pretrained(os.path.join(HOME, 'vae'), torch_dtype=dtype).eval()
+    fastconv.speed_up(vae)
+    return vae
+
+
+def stats(vae):
+    m = torch.tensor(vae.config.latents_mean).view(1, -1, 1, 1, 1)
+    s = torch.tensor(vae.config.latents_std).view(1, -1, 1, 1, 1)
+    return m, s
+
+
+def cover(path, width, height):
+    """Open a still and crop it to fill the frame (never stretch)."""
+    from PIL import Image
+    im = Image.open(path).convert('RGB')
+    k = max(width / im.width, height / im.height)
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    x, y = (im.width - width) // 2, (im.height - height) // 2
+    return im.crop((x, y, x + width, y + height))
+
+
+def encode(vae, image):
+    px = torch.from_numpy(np.asarray(image).copy()).permute(2, 0, 1)[None, :, None].float() / 127.5 - 1
+    m, s = stats(vae)
+    with torch.no_grad():
+        return (vae.encode(px.to(vae.dtype)).latent_dist.mode().float() - m) / s
+
+
+def decode(vae, lat):
+    """Latent clip -> frames, yielded as they are made, so a long clip never sits in memory."""
+    m, s = stats(vae)
+    for f in pixels.Decoder(vae)(lat * s + m):
+        yield ((f + 1) * 127.5).round().byte().permute(1, 2, 0).numpy()
+
+
+def write(path, frames):
+    """Near-lossless mp4, under a temporary name until it is whole: a killed run never leaves half a take behind."""
+    import imageio.v2 as imageio
+    tmp = os.path.splitext(path)[0] + '.part.mp4'
+    with imageio.get_writer(tmp, fps=FPS, codec='libx264', macro_block_size=1,
+                            output_params=['-crf', '10', '-pix_fmt', 'yuv420p']) as w:
+        for f in frames:
+            w.append_data(f)
+    os.replace(tmp, path)
+
+
+def ready():
+    """Are the weights on this box?"""
+    need = ('tokenizer', 'text_encoder/config.json', 'vae/diffusion_pytorch_model.safetensors',
+            'transformer/diffusion_pytorch_model.safetensors')
+    return all(os.path.exists(os.path.join(HOME, n)) for n in need)
+
+
+def load_motion():
+    from diffusers import WanTransformer3DModel
+    return WanTransformer3DModel.from_pretrained(os.path.join(HOME, 'transformer'), torch_dtype=torch.bfloat16).eval()
+
+
+def generate(still, prompt, out, width=544, height=960, frames=73, seeds=(7,), keep_latents=False, hold_color=True,
+             echo=0):
+    """One still, one prompt, any number of seeds (the big nets load once). Returns the clips written."""
+    shape = sampler.grid(width, height, frames)
+    torch.set_num_threads(os.cpu_count() or 4)
+    t0 = time.time()
+    emb = words(prompt); log(f'words {time.time() - t0:.0f}s')
+    t = time.time()
+    picture = cover(still, width, height)
+    vae = load_vae(); first = encode(vae, picture); del vae; gc.collect()
+    log(f'still {time.time() - t:.0f}s')
+    t = time.time(); net = load_motion(); log(f'load {time.time() - t:.0f}s')
+    if echo:
+        from . import echo as still_echo
+        still_echo.listen(net, still_echo.patches(shape), echo)
+
+    def model(x, times):
+        with torch.no_grad():
+            return net(hidden_states=x, timestep=times, encoder_hidden_states=emb, return_dict=False)[0]
+
+    lats = []
+    for seed in seeds:
+        t = time.time()
+        g = torch.Generator().manual_seed(seed)
+        lats.append(sampler.sample(model, first, shape, g, dtype=torch.bfloat16,
+                                   on_step=lambda i, n: log(f'  seed {seed} step {i}/{n} {time.time() - t:.0f}s')))
+        if keep_latents:
+            torch.save(lats[-1], f'{os.path.splitext(out)[0]}-{seed}.lat.pt')
+    del net, model
+    gc.collect()
+    vae = load_vae(); made = []
+    for seed, lat in zip(seeds, lats):
+        t = time.time()
+        path = out if len(seeds) == 1 else f'{os.path.splitext(out)[0]}-{seed}.mp4'
+        shots = decode(vae, lat)
+        write(path, color.hold(np.asarray(picture), shots) if hold_color else shots)
+        made.append(path)
+        log(f'pixels {time.time() - t:.0f}s -> {path}')
+    log(f'total {time.time() - t0:.0f}s')
+    return made
+
 #@@ FILE animate.py
 #!/usr/bin/env python3
 """animate: our own image-to-video engine. One AI still -> a living, moving 1080x1920 shot, on CPU, 0 credits.
@@ -6492,15 +7280,16 @@ For every shot (each heavy step its own process; 15 GB box):
               HARD GATES: no text left, <=30% photoreal faces, Jake id >= 0.78 (if Jake is in the shot)
               -> shotscore.py ranks survivors (aesthetic + scene match + Jake id + dupes)
               no survivor -> 2 more seeds; still nothing -> stop and report (never ship a flawed still)
-  2. MOTION   ltx: LTX take (frames to cover the narration line) -> idlock.py (Jake's face locked to the still,
-                   acting from the take) -> shotscore --video; gate Jake id >= 0.74 and flicker <= 4.0;
-                   fail -> second take; both fail -> rig
+  2. MOTION   ltx: a generated take. FastWan 2.2 5B first (motion/: real walking, running, reaching), then LTX 2B,
+                   then the rig. Each take -> shotscore --video -> passes(): Jake on model, eyes, blobs, and warp
+                   judged against how much the shot really moves; fail -> next seed, then next animator
+                   "engine": "wan"|"ltx" picks one; an "end" picture needs LTX
               rig: animate.py (faces alive + depth camera; nothing can morph). Used for holds and close-ups.
   3. FINISH   polish.py: Real-ESRGAN x4 -> 1080x1920, 24 fps, exact frame count
 Writes <project>/shots/<id>/{still.png, take.mp4, final.mp4, report.json} and a review sheet per shot.
 
 shots.json: {"shots": [{"id","kind":"ltx|rig","frames":N,"jake":true,"prompt","init","strengths":[..],
-              "motion","cam":"push","fx":""}...]}
+              "motion","cam":"push","fx":"","engine":""}...]}   (kind "ltx" = any generated take; old name kept)
 """
 import argparse, glob, json, math, os, shutil, subprocess, sys
 
@@ -6508,6 +7297,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PY = os.path.expanduser('~/.venvs/jv/bin/python')
 JV = os.path.expanduser('~/.cache/talk/JoyVASA')
 LTX_MAX = 97   # frames (~4 s); longer takes are stretched in finish()
+TAIL = 4       # spare frames every take carries past the cut
+SEEDS = {'wan': [7, 21], 'ltx': [7, 21, 42]}
+SAME, SAME_SURE = 0.875, 0.90        # likeness to the shot's own still (shotscore `same`): strangers 0.86, Jake 0.89+
 JAKE_STILL, JAKE_TAKE = 0.86, 0.84   # vs canonical refs: owned stills 0.96+, student set 0.82-0.90, off-model 0.78-0.84
 
 
@@ -6629,60 +7421,121 @@ def make_still(sh_, d, log, rep):
     return out
 
 
+# Few-step video models paint the face they know best unless told otherwise (Dec 25, 2026: without this Jake turned into
+# a stranger by frame 2; "big round red nose" turned him into a clown). Say what he looks like, in plain shapes.
+JAKE_LOOK = ('The young man has a long oval face, a very large bulbous rounded nose with a soft pink tip, big ears that '
+             'stick out, thick straight dark eyebrows, big round eyes with amber-brown irises, a few freckles and messy '
+             'tousled dark-brown hair. ')
+
+
+def wan_take(sh_, still, raw, need, seed, log):
+    """FastWan 2.2 5B (motion/): real body movement, 0 credits. No end pin, so nothing to cut off at the end."""
+    sh([PY, '-m', 'motion', still, raw, '--frames', need + TAIL, '--seeds', seed, '--prompt',
+        f"3D animated film, soft cinematic lighting. "
+        f"{JAKE_LOOK if sh_.get('jake', True) else ''}{sh_['prompt']}. {sh_['motion']}. Natural soft colors."], log, cwd=HERE)
+
+
+def ltx_take(sh_, still, raw, need, seed, log):
+    """LTX-Video 2B: gentler and closer to the still. Kept as the second choice, and for shots with an end picture."""
+    # pinned takes snap back to the end keyframe in their last ~10 frames (Bekir, Dec 10: "lagged eyes??"):
+    # render ~35% longer and keep only the first frames (polish --max), so the snap-back is cut off
+    end = sh_.get('end', 'same')
+    over = 1.35 if end else 1.0
+    nf = min(int(math.ceil((need * over + 4 - 1) / 8.0)) * 8 + 1, LTX_MAX)   # 113-frame takes restarted the box twice
+    # Dec 10 A/B (Ep 2 s01, same seed): the 1024-px refine pass = ~13 of ~20 min per take; after polish the
+    # base-only take is only a bit softer. Refine kept for Jake shots (close scrutiny), skipped for the rest.
+    jk = sh_.get('jake', True)
+    sh([PY, f'{HERE}/ltx_i2v.py', still, raw, '--frames', nf, '--seed', seed, '--end', end,
+        '--refine', sh_.get('refine', 1 if jk else 0),
+        '--neg-extra', 'blue eyes, green eyes, changing eye color' if jk else '', '--prompt',
+        f"Pixar 3D animated feature film shot, every character is a Pixar cartoon character. {sh_['prompt']}"
+        f"{', Jake has warm amber-brown eyes' if jk else ''}. "
+        f"{sh_['motion']}. Smooth natural motion, consistent character, cinematic."], log)
+
+
+WEIGHTS = {'wan': '~/.cache/wan5/transformer/diffusion_pytorch_model.safetensors',
+           'ltx': '~/.cache/ltx/ltxv-2b-0.9.8-distilled.safetensors'}
+TAKE = {'wan': wan_take, 'ltx': ltx_take}
+
+
+def installed():
+    return [e for e in TAKE if os.path.exists(os.path.expanduser(WEIGHTS[e]))]
+
+
+def engines(sh_, have):
+    """Which animators to try for a shot, best first. A shot can name one ("engine": "ltx")."""
+    if sh_.get('engine'):
+        return [e for e in [sh_['engine']] if e in have]
+    if sh_.get('end', 'same') not in ('same', ''):       # it must land on a given picture: only LTX can do that
+        return [e for e in ('ltx',) if e in have]
+    return [e for e in ('wan', 'ltx') if e in have]
+
+
+MESS = 1.2     # leftover change allowed per unit of real motion (clean library shots 0.46-1.28, H3's real run 0.97)
+
+
+def warp_limit(own, floor=4.0):
+    """How much leftover change is fine for a shot that moves this much. Shared with vstudio's preflight."""
+    return max(floor, MESS * own)
+
+
+def passes(s, sh_):
+    """Hard gates on one scored take."""
+    if sh_.get('jake', True):
+        on_model = s['same'] >= SAME if 'same' in s else s.get('jake', 1) >= sh_.get('jake_gate', JAKE_TAKE)
+        if not on_model or s.get('eyes', 0) > 0.2:
+            return False
+    # drift is noisy with light changes (stairs 32.8 clean, walk 8.4 jeans): scored, reviewed by eye, not gated
+    return s.get('warp', 0) <= warp_limit(s.get('own', 0)) and s.get('drift', 0) <= 99 and s.get('blob', 0) <= 0.07
+
+
+def likeness(s):
+    return s.get('same', s.get('jake', 0))
+
+
+def score_takes(sh_, d, still, files, log):
+    """Score raw takes (and face-locked ones; the lock is not always better: big head turns, backlight), best first."""
+    out = sh([PY, f'{HERE}/shotscore.py', '--video', '--prompt', sh_['prompt'],
+              *(['--still', still] if sh_.get('jake', True) else []), *files], log, cwd=JV).stdout
+    rows = [json.loads(l) for l in out.splitlines() if l.startswith('{')]
+    for r in rows:
+        r['file'] = os.path.join(d, r['file'])
+    return sorted(rows, key=lambda r: -(r['score'] + (3 * likeness(r) if sh_.get('jake', True) else 0)))
+
+
 def make_motion(sh_, d, still, log, rep):
     out = os.path.join(d, 'take.mp4')
     if os.path.exists(out):
         return out
-    need = int(sh_['frames'])
-    if sh_.get('kind', 'ltx') == 'ltx':
-        # pinned takes snap back to the end keyframe in their last ~10 frames (Bekir, Dec 10: "lagged eyes??"):
-        # render ~35% longer and keep only the first frames (polish --max), so the snap-back is cut off
-        over = 1.35 if sh_.get('end', 'same') else 1.0
-        nf = min(int(math.ceil((need * over + 4 - 1) / 8.0)) * 8 + 1, LTX_MAX)   # 113-frame takes restarted the box twice
-        takes = []
-        for seed in sh_.get('seeds', [7, 21, 42] if sh_.get('jake', True) else [7, 21]):
-            raw = os.path.join(d, f'take-{seed}.raw.mp4'); lk = os.path.join(d, f'take-{seed}.mp4')
-            if not os.path.exists(raw):
-                # pin the still at both ends by default (Dec 10: unpinned takes lost Jake's face, the MD's folder and
-                # the crowd's hands); action shots that must END somewhere else set "end": "" or an end keyframe path
-                endk = sh_.get('end', 'same')
-                # Dec 10 A/B (Ep 2 s01, same seed): the 1024-px refine pass = ~13 of ~20 min per take; after polish the
-                # base-only take is only a bit softer. Refine kept for Jake shots (close scrutiny), skipped for the rest.
-                rf = sh_.get('refine', 1 if sh_.get('jake', True) else 0)
-                jk = sh_.get('jake', True)
-                sh([PY, f'{HERE}/ltx_i2v.py', still, raw, '--frames', nf, '--seed', seed, '--end', endk, '--refine', rf,
-                    '--neg-extra', 'blue eyes, green eyes, changing eye color' if jk else '', '--prompt',
-                    f"Pixar 3D animated feature film shot, every character is a Pixar cartoon character. {sh_['prompt']}"
-                    f"{', Jake has warm amber-brown eyes' if jk else ''}. "
-                    f"{sh_['motion']}. Smooth natural motion, consistent character, cinematic."], log)
-            if not os.path.exists(raw):
-                continue
-            if sh_.get('jake', True) and sh_.get('lock') and not os.path.exists(lk):   # idlock off by default: Bekir saw the pasted face lag
-                sh([PY, f'{HERE}/idlock.py', still, raw, lk], log, cwd=JV)
-            # score the raw take AND the face-locked one; the lock is not always better (big head turns, backlight)
-            vs = [v for v in (raw, lk) if os.path.exists(v)]
-            sc = sh([PY, f'{HERE}/shotscore.py', '--video', '--prompt', sh_['prompt'], *vs], log, cwd=JV).stdout
-            rows = [json.loads(l) for l in sc.splitlines() if l.startswith('{')]
-            for r_ in rows:
-                r_['file'] = os.path.join(d, r_['file'])
-            s = max(rows, key=lambda r_: r_['score'] + (3 * r_['jake'] if sh_.get('jake', True) else 0)) if rows else {}
-            src = s.get('file', raw)
-            s['pass'] = ((s.get('jake', 1) >= sh_.get('jake_gate', JAKE_TAKE) or not sh_.get('jake', True)) and s.get('warp', 0) <= 4.0
-                         and s.get('drift', 0) <= 99 and s.get('blob', 0) <= 0.07
-                         and (s.get('eyes', 0) <= 0.2 or not sh_.get('jake', True)))   # drift is noisy with light changes (stairs 32.8 clean, walk 8.4 jeans): scored, reviewed by eye, not gated
-            takes.append(s)
-            # early stop vs the shot's OWN still (Dec 11): student-set stills score ~0.85, so the absolute 0.86 bar
-            # forced all 3 seeds (~17 min each) on every student-Jake shot even when take 1 matched its still
-            stop_at = min(sh_.get('jake_gate', JAKE_STILL), (rep.get('still_pick') or {}).get('jake', 1.0) - 0.03)
-            if s['pass'] and (not sh_.get('jake', True) or s.get('jake', 0) >= stop_at):   # anchored takes don't drift: first clean pass wins
-                break                                # clearly good first take (or no Jake to drift): save ~15 min
-        rep['takes'] = takes
-        good = [t for t in takes if t['pass']]
-        if good:
-            best = max(good, key=lambda t: t['score'])
-            shutil.copy(best['file'], out); rep['take_pick'] = best
-            return out
-        rep['fallback'] = 'rig (no LTX take passed)'
+    need, jake = int(sh_['frames']), sh_.get('jake', True)
+    if sh_.get('kind', 'ltx') != 'rig':
+        rep['takes'] = takes = []
+        for name in engines(sh_, installed()):
+            for seed in sh_.get('seeds', SEEDS[name] if jake else SEEDS[name][:2]):
+                raw = os.path.join(d, f'take-{name}-{seed}.raw.mp4'); lk = os.path.join(d, f'take-{name}-{seed}.mp4')
+                if not os.path.exists(raw):
+                    TAKE[name](sh_, still, raw, need, seed, log)
+                if not os.path.exists(raw):
+                    continue
+                if jake and sh_.get('lock') and not os.path.exists(lk):   # idlock off by default: Bekir saw the pasted face lag
+                    sh([PY, f'{HERE}/idlock.py', still, raw, lk], log, cwd=JV)
+                rows = score_takes(sh_, d, still, [v for v in (raw, lk) if os.path.exists(v)], log)
+                if not rows:
+                    continue
+                s = {**rows[0], 'engine': name, 'seed': seed}
+                s['pass'] = passes(s, sh_)
+                takes.append(s)
+                # early stop vs the shot's OWN still (Dec 11): student-set stills score ~0.85, so the absolute 0.86 bar
+                # forced all 3 seeds (~17 min each) on every student-Jake shot even when take 1 matched its still
+                stop_at = min(sh_.get('jake_gate', JAKE_STILL), (rep.get('still_pick') or {}).get('jake', 1.0) - 0.03)
+                if s['pass'] and (not jake or likeness(s) >= (SAME_SURE if 'same' in s else stop_at)):
+                    break                            # clearly good take (or no Jake to drift): save ~15 min
+            good = [t for t in takes if t['pass']]
+            if good:                                 # a better animator passed: never spend time on the next one
+                best = max(good, key=lambda t: t['score'])
+                shutil.copy(best['file'], out); rep['take_pick'] = best
+                return out
+        rep['fallback'] = 'rig (no generated take passed)'
     dur = need / 24.0 + 0.2
     sh([PY, f'{HERE}/animate.py', still, out, '--dur', f'{dur:.2f}', '--fps', 24, '--cam', sh_.get('cam', 'push'),
         '--amt', sh_.get('amt', 1.0), '--fx', sh_.get('fx', ''), '--faces', sh_.get('faces', 'none')],
@@ -6781,9 +7634,10 @@ def preflight():
             __import__(m)
         except ImportError:
             missing.append(m)
-    for f in (PY, os.path.join(HERE, 'ltx_i2v.py'), os.path.expanduser('~/.cache/ltx/ltxv-2b-0.9.8-distilled.safetensors')):
-        if not os.path.exists(f):
-            missing.append(f)
+    if not os.path.exists(PY):
+        missing.append(PY)
+    if not installed():                              # one animator is enough to work; the rig needs no weights
+        missing.append('an animator (' + ' or '.join(WEIGHTS.values()) + ')')
     if shutil.which('ffmpeg') is None:
         missing.append('ffmpeg')
     if missing:
@@ -9013,7 +9867,7 @@ After accept, the bar takes the better value of each metric, so it can only go u
 
 Machine metrics (measured on the delivered mp4, 1080x1920):
   aes          LAION aesthetic, mean of 8 frames (Bekir's eye matched it on Dec 9)          higher, step 0.15
-  warp         flicker / morph error after optical-flow warp (vjudge)                       lower,  step 10%
+  mess         flicker / morph per unit of real motion (vjudge; plain `warp` until Dec 25)   lower,  step 10%
   alive        % of frame moving on its own (not just a camera move) (vjudge)               higher, step 10%
   frozen       % of frame steps with ~no change (vjudge)                                    lower,  step 2 pts
   first_move   seconds until the picture first changes (hook: motion inside 1.5 s)         lower,  step 0.25 s
@@ -9023,7 +9877,7 @@ Machine metrics (measured on the delivered mp4, 1080x1920):
 Eye review (review.json, filled in by the director after looking at every frame; pass/fail):
   one_jake, framing (no edge-cut faces/hands, subject 40-60%), time_of_day, no_morph, story_clear, jokes_land (2),
   hook_1_5s, end_card, grammar_pronunciation, captions_clean.  eye = % passed. higher, step 10 pts.
-Weights: eye 40%, aes 15%, warp 10%, alive 8%, frozen 5%, first_move 6%, longest_still 6%, voice_match 7%, loud_err 3%.
+Weights: eye 40%, aes 15%, mess 10%, alive 8%, frozen 5%, first_move 6%, longest_still 6%, voice_match 7%, loud_err 3%.
 """
 import argparse, json, os, re, subprocess, sys, time
 
@@ -9037,7 +9891,7 @@ PY = os.path.expanduser('~/.venvs/jv/bin/python')
 SPEC = {
     'eye':           (0.40, +1, 10.0, 'abs'),
     'aes':           (0.15, +1, 0.15, 'abs'),
-    'warp':          (0.10, -1, 0.10, 'rel'),
+    'mess':          (0.10, -1, 0.10, 'rel'),
     'alive':         (0.08, +1, 0.10, 'rel'),
     'frozen':        (0.05, -1, 2.0, 'abs'),
     'first_move':    (0.06, -1, 0.25, 'abs'),
@@ -9144,7 +9998,8 @@ def measure(a):
     m['aes'] = round(float(np.mean(v)), 3)
     del lm
     mo = VJ.motion(fr, fps)
-    m['warp'], m['alive'], m['frozen'] = mo['warp_err'], mo['alive%'], mo['frozen%']
+    m['mess'], m['alive'], m['frozen'] = mo['mess'], mo['alive%'], mo['frozen%']
+    m['warp'] = mo['warp_err']                    # kept for the record; not scored: it charged a video for moving
     del fr
     m['first_move'], m['longest_still'] = stills(a.mp4, fps)
     q = vqa.check(a.mp4)
@@ -9483,13 +10338,19 @@ Per candidate (all standard, open models, CPU):
   text    CLIP zero-shot "has written words/letters" on 4 tiles, max prob (FLUX loves fake signage)
   jake    best face match to Jake's reference faces (jake_face.py); videos: the MIN over 3 frames, so
           a take where his face drifts loses
+  same    (--still) is it the SAME face as in the shot's own still? Every face is cropped alike and made equally soft
+          first, so size and blur do not count. Dec 25, 2026: `jake` gave a stranger 0.746 and true Jake 0.700 at
+          544x960, and the still itself only 0.769; `same` read clown nose 0.77, strangers 0.86, true Jake 0.89-0.93.
   dupes   other faces that also look like Jake (ghost/duplicate)
-  warp    (videos) flicker/morph error from vjudge
+  warp    (videos) flicker/morph error from vjudge; own = how much things really move (read warp next to it)
   eyes    (videos) worst share of green/blue iris pixels over sampled frames (eyefix.offcolor); Jake's are amber
   blob    (videos) biggest featureless object that swallows detail mid-take (Dec 10, s13 copier: a sheet of paper
           grew to a quarter of the frame and parked over the copier; warp read 3.2 and passed). Share of the frame
           that was textured in frame 0 and is now flat AND a different colour. Clean shots 0.00-0.05, that one 0.107.
-score = aes + 12*clip - 3*text + 6*(jake-0.8) - 2*dupes - 0.3*warp - 20*max(0, blob-0.05)   (prints JSON, best first)
+score = aes + 12*clip - 3*text + 6*(jake-0.8) - 2*dupes - 0.3*max(0, warp-own) - 20*max(0, blob-0.05)   (JSON, best first)
+        with --still, 6*(same-0.88) takes the place of 6*(jake-0.8). Only warp ABOVE the real motion costs points:
+        over 25 library shots clean movement leaves about as much warp as there is motion, so a flat fee on warp
+        always picked the take that moved least.
 """
 import argparse, glob, json, os, sys
 import numpy as np
@@ -9529,6 +10390,28 @@ def blob(allf, W=135, H=240):
     return round(float(best), 3)
 
 
+def soft_face(rgb, fa, k=0.6, small=96):
+    """Tight crop of the biggest face, squeezed to `small` px and back up: every candidate ends up equally soft."""
+    faces = fa.get(cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), flag_do_landmark_2d_106=False, direction='large-small')
+    if not faces:
+        return None
+    x0, y0, x1, y1 = max(faces, key=lambda f: f.bbox[2] - f.bbox[0]).bbox
+    cx, cy, r = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) * k
+    c = rgb[int(max(0, cy - r)):int(cy + r), int(max(0, cx - r)):int(cx + r)]
+    if min(c.shape[:2]) < 24:
+        return None
+    return cv2.resize(cv2.resize(c, (small, small), interpolation=cv2.INTER_AREA), (224, 224), interpolation=cv2.INTER_CUBIC)
+
+
+def same_face(ims, still, fa, emb):
+    """Mean likeness of the take's faces to the still's own face (0-1). None when the still shows no face."""
+    ref = soft_face(still, fa)
+    got = [c for c in (soft_face(im, fa) for im in ims) if c is not None]
+    if ref is None or not got:
+        return None
+    return round(float((emb(got) @ emb([ref])[0]).mean()), 3)
+
+
 def wardrobe_drift(ims, fa, emb, ref, JF):
     """Did his clothes change during the take? (Dec 10, walk shot: navy suit trousers turned into light-blue jeans.)
     Region under Jake's face (2x face width, 4x face height), mean Lab colour per frame, max delta-E vs frame 0."""
@@ -9557,6 +10440,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('files', nargs='+'); ap.add_argument('--prompt', required=True)
     ap.add_argument('--video', action='store_true')
+    ap.add_argument('--still', default='', help="the shot's still: adds `same`")
     a = ap.parse_args()
     torch.set_num_threads(os.cpu_count() or 4)
     import pyiqa
@@ -9602,7 +10486,12 @@ def main():
                  jake=round(min(J), 3), dupes=int(max(D)))
         if a.video:
             fr, allf = frames(f)
-            r['warp'] = vj.motion(allf[:33], 24)['warp_err']
+            mo = vj.motion(allf[:33], 24)
+            r['warp'], r['own'] = mo['warp_err'], mo['own']
+            if a.still:
+                same = same_face(frames(f, 7)[0][1:], np.asarray(Image.open(a.still).convert('RGB')), fa, emb)
+                if same is not None:
+                    r['same'] = same
             r['drift'] = wardrobe_drift(ims, fa, emb, ref, JF)
             r['blob'] = blob(allf)
             import eyefix as EF                        # Dec 10 "lagged eyes??": blue/green iris drift = reject the take
@@ -9610,8 +10499,9 @@ def main():
             ev = [x for x in ev if x is not None]
             # drift vs the take's own pinned ends (= the still's irises), not an absolute: a still's own tint is fine
             r['eyes'] = round(max(ev) - min(ev[0], ev[-1]), 3) if len(ev) >= 2 else 0.0
-        r['score'] = round(r['aes'] + 12 * r['clip'] - 3 * r['text'] + 6 * (r['jake'] - 0.8) - 2 * r['dupes']
-                           - 0.3 * r.get('warp', 0) - 0.15 * max(0, r.get('drift', 0) - 6)
+        who = 6 * (r['same'] - 0.88) if 'same' in r else 6 * (r['jake'] - 0.8)
+        r['score'] = round(r['aes'] + 12 * r['clip'] - 3 * r['text'] + who - 2 * r['dupes']
+                           - 0.3 * max(0, r.get('warp', 0) - r.get('own', 0)) - 0.15 * max(0, r.get('drift', 0) - 6)
                            - 20 * max(0, r.get('blob', 0) - 0.05), 3)
         rows.append(r)
         print(json.dumps(r), flush=True)
@@ -10391,6 +11281,139 @@ for f in sorted(set(json.load(open(idx))['weight_map'].values())):
 c = os.path.join(D, 'config.json'); cfg = json.load(open(c)); cfg['torch_dtype'] = 'bfloat16'; json.dump(cfg, open(c, 'w'), indent=1)
 print('t5 ok')
 
+#@@ FILE test_director.py
+"""python3 social/studio/test_director.py  -- the director's choices, with every heavy tool faked. Runs in a second."""
+import json, os, shutil, sys, tempfile, unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import director as D
+
+
+def write(path, text):
+    with open(path, 'w') as f:
+        f.write(text)
+
+
+def read(path):
+    with open(path) as f:
+        return f.read()
+
+
+GOOD = dict(score=5.0, jake=0.9, eyes=0.0, warp=2.0, own=3.0, blob=0.0, drift=1.0)
+
+
+class Engines(unittest.TestCase):
+    def test_order(self):
+        both = ['wan', 'ltx']
+        self.assertEqual(D.engines({}, both), ['wan', 'ltx'])
+        self.assertEqual(D.engines({'end': 'same'}, both), ['wan', 'ltx'])       # the old default pin is not a picture
+        self.assertEqual(D.engines({'end': ''}, both), ['wan', 'ltx'])
+        self.assertEqual(D.engines({'end': '/x/end.png'}, both), ['ltx'])        # must land on a picture
+        self.assertEqual(D.engines({'engine': 'ltx'}, both), ['ltx'])
+        self.assertEqual(D.engines({}, ['ltx']), ['ltx'])                        # box without the new weights
+        self.assertEqual(D.engines({'engine': 'wan'}, ['ltx']), [])
+
+
+class Gates(unittest.TestCase):
+    def test_each_gate(self):
+        self.assertTrue(D.passes(GOOD, {}))
+        for bad in ({'jake': 0.5}, {'eyes': 0.5}, {'blob': 0.2}, {'warp': 9.0}, {'drift': 120}):
+            self.assertFalse(D.passes({**GOOD, **bad}, {}), bad)
+
+    def test_same_face_beats_the_old_absolute_score(self):
+        """Dec 25: at 544x960 true Jake read jake 0.70 / same 0.92, a stranger jake 0.75 / same 0.86."""
+        self.assertTrue(D.passes({**GOOD, 'jake': 0.70, 'same': 0.92}, {}))
+        self.assertFalse(D.passes({**GOOD, 'jake': 0.95, 'same': 0.86}, {}))
+
+    def test_no_jake_no_face_gate(self):
+        self.assertTrue(D.passes({**GOOD, 'jake': 0.0, 'eyes': 1.0}, {'jake': False}))
+
+    def test_real_running_is_not_mess(self):
+        self.assertTrue(D.passes({**GOOD, 'warp': 6.15, 'own': 6.77}, {}))       # H3's real run, Dec 25
+        self.assertFalse(D.passes({**GOOD, 'warp': 6.15, 'own': 1.0}, {}))       # same mess, nothing moving
+
+
+class Words(unittest.TestCase):
+    def test_jake_is_described_only_when_he_is_there(self):
+        got = []; keep = D.sh; D.sh = lambda args, log, cwd=None: got.append(list(map(str, args)))
+        try:
+            shot = {'prompt': 'a street', 'motion': 'he runs'}
+            D.wan_take(shot, 's.png', 'o.mp4', 48, 7, 'log'); D.wan_take({**shot, 'jake': False}, 's.png', 'o.mp4', 48, 7, 'log')
+        finally:
+            D.sh = keep
+        self.assertIn('bulbous', got[0][-1]); self.assertNotIn('bulbous', got[1][-1])
+        self.assertIn('a street. he runs.', got[1][-1]); self.assertEqual(got[0][got[0].index('--frames') + 1], '52')
+
+
+class Motion(unittest.TestCase):
+    """make_motion with fake animators and a fake judge."""
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp(); self.made = []; self.scores = {}
+        self.keep = (D.TAKE, D.installed, D.score_takes, D.sh)
+
+        def animator(name):
+            def take(sh_, still, raw, need, seed, log):
+                self.made.append((name, seed))
+                if self.scores.get((name, seed), GOOD) is not None:
+                    write(raw, f'{name}{seed}')
+            return take
+
+        def judge(sh_, d, still, files, log):
+            _, name, seed = os.path.basename(files[0]).split('.')[0].split('-')
+            return [{**GOOD, **(self.scores.get((name, int(seed))) or {}), 'file': files[0]}]
+
+        def tool(args, log, cwd=None):
+            if 'animate.py' in str(args[1]):
+                self.made.append('rig'); write(args[3], 'rig')
+
+        D.TAKE = {'wan': animator('wan'), 'ltx': animator('ltx')}
+        D.installed, D.score_takes, D.sh = (lambda: ['wan', 'ltx']), judge, tool
+
+    def tearDown(self):
+        D.TAKE, D.installed, D.score_takes, D.sh = self.keep
+        shutil.rmtree(self.d)
+
+    def run_(self, **shot):
+        self.rep = {}
+        out = D.make_motion({'id': 's', 'frames': 48, 'prompt': 'p', 'motion': 'm', **shot}, self.d, 's.png', 'log', self.rep)
+        json.dumps(self.rep)                                                    # the report must stay writable
+        return read(out)
+
+    def test_first_clean_take_wins(self):
+        self.assertEqual(self.run_(), 'wan7'); self.assertEqual(self.made, [('wan', 7)])
+        self.assertEqual(self.rep['take_pick']['engine'], 'wan')
+
+    def test_bad_take_tries_next_seed_then_next_animator_then_rig(self):
+        bad = {'jake': 0.3}
+        self.scores = {('wan', 7): bad}
+        self.assertEqual(self.run_(), 'wan21')
+        shutil.rmtree(self.d); os.makedirs(self.d); self.made.clear()
+        self.scores = {('wan', 7): bad, ('wan', 21): None}                      # None = the animator crashed
+        self.assertEqual(self.run_(), 'ltx7')
+        shutil.rmtree(self.d); os.makedirs(self.d); self.made.clear()
+        self.scores = {(e, s): bad for e in ('wan', 'ltx') for s in (7, 21, 42)}
+        self.assertEqual(self.run_(), 'rig'); self.assertIn('fallback', self.rep); self.assertEqual(len(self.made), 6)
+
+    def test_passing_but_off_model_keeps_looking_and_takes_the_best(self):
+        self.scores = {('wan', 7): {'jake': 0.845, 'score': 3.0}, ('wan', 21): {'jake': 0.85, 'score': 4.0}}
+        self.assertEqual(self.run_(), 'wan21'); self.assertNotIn(('ltx', 7), self.made)
+
+    def test_unsure_likeness_tries_once_more(self):
+        self.scores = {('wan', 7): {'same': 0.88, 'score': 3.0}, ('wan', 21): {'same': 0.93, 'score': 4.0}}
+        self.assertEqual(self.run_(), 'wan21')
+
+    def test_rig_shot_never_wakes_an_animator(self):
+        self.assertEqual(self.run_(kind='rig'), 'rig'); self.assertEqual(self.made, ['rig'])
+
+    def test_second_run_costs_nothing(self):
+        self.run_(); self.made.clear(); self.run_(); self.assertEqual(self.made, [])
+
+
+if __name__ == '__main__':
+    unittest.main()
+
 #@@ FILE vjudge.py
 #!/usr/bin/env python3
 """vjudge: score any short video clip the same way, so "better" is measured, not claimed.
@@ -10475,9 +11498,14 @@ def motion(frames, fps):
     # 48-68 here (Ep 5: 9 cuts = 1.47 -> 2.14 mean, the whole "warp got worse"). Steps whose plain frame
     # difference is a cut (>= 15 and >= 8x the median) are left out of warp_err and counted in `cuts`.
     w = np.array(werr); cut = (d >= 15) & (d >= 8 * med) if len(d) else np.zeros(0, bool)
-    keep = w[~cut] if (~cut).any() else w
+    steps = ~cut if (~cut).any() else np.ones(len(w), bool)
+    keep, real = w[steps], np.array(own)[steps]
+    # Dec 25: warp alone punishes movement. Over 25 library shots clean motion leaves about as much warp as there is
+    # motion (0.46-1.28 per unit, MiniMax H3's real run 0.97), so `mess` reads it per unit of real motion. Below one
+    # unit it is plain warp: flicker on a still picture has no excuse.
+    mess = float(np.mean(keep)) / max(1.0, float(np.mean(real))) if len(keep) else 0.0
     return {'move': round(float(np.mean(mv)), 2), 'own': round(float(np.mean(own)), 2),
-            'alive%': round(float(np.mean(alive)), 1), 'warp_err': round(float(np.mean(keep)), 2),
+            'alive%': round(float(np.mean(alive)), 1), 'warp_err': round(float(np.mean(keep)), 2), 'mess': round(mess, 2),
             'cuts': int(cut.sum()), 'frozen%': round(float((d < 0.15 * med).mean() * 100), 1)}
 
 
@@ -10602,7 +11630,18 @@ if __name__ == '__main__':
 # # director.py itself runs on the system python3 (stretch/stillness/camera_push use cv2)
 # pip install -q opencv-python-headless numpy pillow
 # 
-# # 1. LTX-Video 2B 0.9.8 distilled (ltx_i2v.py): single-file weights + T5-XXL encoder; configs come from the HF hub
+# # 1a. FastWan 2.2 TI2V 5B (motion/): the first-choice animator. Apache 2.0, 23 GB. Pinned to the commit it was tested on.
+# W5="$HF/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers/resolve/3e187042a324f6f5fb68fd22110a78725253de8f"
+# for f in tokenizer/special_tokens_map.json tokenizer/spiece.model tokenizer/tokenizer.json tokenizer/tokenizer_config.json \
+#          text_encoder/config.json text_encoder/model.safetensors.index.json \
+#          text_encoder/model-0000{1,2,3}-of-00003.safetensors \
+#          vae/config.json vae/diffusion_pytorch_model.safetensors \
+#          transformer/config.json transformer/diffusion_pytorch_model.safetensors; do
+#   get "$W5/$f" ~/.cache/wan5/$f
+# done
+# ~/.venvs/jv/bin/python social/studio/motion/test_motion.py
+# 
+# # 1b. LTX-Video 2B 0.9.8 distilled (ltx_i2v.py): single-file weights + T5-XXL encoder; configs come from the HF hub
 # get "$HF/Lightricks/LTX-Video/resolve/main/ltxv-2b-0.9.8-distilled.safetensors" ~/.cache/ltx/ltxv-2b-0.9.8-distilled.safetensors
 # get "$HF/Lightricks/LTX-Video-0.9.7-distilled/resolve/main/text_encoder/config.json" ~/.cache/ltx/t5/config.json
 # ~/.venvs/jv/bin/python social/studio/t5_fetch.py   # HF ships 4 fp32 shards now (single file 404s): fetched + cast to bf16

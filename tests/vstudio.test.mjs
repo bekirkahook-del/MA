@@ -22,6 +22,14 @@ test('living Jake python checks', { skip: cv ? false : 'needs python3 with pillo
   assert.equal(r.status, 0, r.stderr.slice(-3000));
 });
 
+// The motion engine (social/studio/motion) and the director's choices. Neither needs model files; motion skips without torch.
+for (const [name, path] of [['motion engine', 'motion/test_motion.py'], ['director', 'test_director.py']]) {
+  test(`${name} python checks`, { skip: ready ? false : 'needs python3 with pillow + numpy' }, () => {
+    const r = spawnSync('python3', [fileURLToPath(new URL(`../social/studio/${path}`, import.meta.url))], { encoding: 'utf8', timeout: 110000 });
+    assert.equal(r.status, 0, (r.stdout + r.stderr).slice(-1500));
+  });
+}
+
 // One file with all the video code (Bekir, Dec 21, 2026: "commit the cumulative code into a file called videom8").
 const one = fileURLToPath(new URL('../social/studio/videom8.py', import.meta.url));
 

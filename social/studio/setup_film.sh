@@ -15,7 +15,18 @@ bash social/studio/talk/setup.sh
 # director.py itself runs on the system python3 (stretch/stillness/camera_push use cv2)
 pip install -q opencv-python-headless numpy pillow
 
-# 1. LTX-Video 2B 0.9.8 distilled (ltx_i2v.py): single-file weights + T5-XXL encoder; configs come from the HF hub
+# 1a. FastWan 2.2 TI2V 5B (motion/): the first-choice animator. Apache 2.0, 23 GB. Pinned to the commit it was tested on.
+W5="$HF/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers/resolve/3e187042a324f6f5fb68fd22110a78725253de8f"
+for f in tokenizer/special_tokens_map.json tokenizer/spiece.model tokenizer/tokenizer.json tokenizer/tokenizer_config.json \
+         text_encoder/config.json text_encoder/model.safetensors.index.json \
+         text_encoder/model-0000{1,2,3}-of-00003.safetensors \
+         vae/config.json vae/diffusion_pytorch_model.safetensors \
+         transformer/config.json transformer/diffusion_pytorch_model.safetensors; do
+  get "$W5/$f" ~/.cache/wan5/$f
+done
+~/.venvs/jv/bin/python social/studio/motion/test_motion.py
+
+# 1b. LTX-Video 2B 0.9.8 distilled (ltx_i2v.py): single-file weights + T5-XXL encoder; configs come from the HF hub
 get "$HF/Lightricks/LTX-Video/resolve/main/ltxv-2b-0.9.8-distilled.safetensors" ~/.cache/ltx/ltxv-2b-0.9.8-distilled.safetensors
 get "$HF/Lightricks/LTX-Video-0.9.7-distilled/resolve/main/text_encoder/config.json" ~/.cache/ltx/t5/config.json
 ~/.venvs/jv/bin/python social/studio/t5_fetch.py   # HF ships 4 fp32 shards now (single file 404s): fetched + cast to bf16

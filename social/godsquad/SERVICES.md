@@ -29,3 +29,4 @@ Rotation log (never the same service 2 days running):
 - 2026-12-23: Internship alerts
 - 2026-12-24: IB pay by level (ranked-list angle; Dec 21 version never posted)
 - 2026-12-25: App Level 1 (mnaprep.com/play), real screen captures of the lesson + question 1
+- 2026-12-26: LBO calculator (shocking-number angle, debt 0x vs 7x)

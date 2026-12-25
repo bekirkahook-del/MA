@@ -6,9 +6,9 @@ The radar says what's hot, never what's true: every number in a video still need
 Samples: 26.
 
 ## ZEUS: ride now (core audience, before the peak)
-1. **Tmap Mobility** (EARLY, news-name, 3 samples) - "Goldman Sachs to become largest shareholder of Korean navigation service provider Tmap Mobility" https://news.google.com/search?q=Tmap%20Mobility
-2. **JPM** (EARLY, news-name, 8 samples) - "ETF League Tables: JPMorgan ETFs Take In $454M" https://news.google.com/search?q=JPM
-3. **NASDAQ** (EARLY, news-name, 26 samples) - "Price to earnings ratio of Coller Secondaries Private Equity Opportunities Fund Class D Shares – NASDAQ:CESBX" https://news.google.com/search?q=NASDAQ
+1. **Hedge Fund Legend Reveals His 2-Step Trading Rule** (EARLY, youtube, 4 samples) - "27x this channel's normal views/hour, 22 h old" https://youtube.com/watch?v=fY5MjgKEjps
+2. **Inside the AI Chip Hedge Fund Trade that Made (and Lost) Billions** (EARLY, youtube, 4 samples) - "7.1x this channel's normal views/hour, 24 h old" https://youtube.com/watch?v=MxNHn7xWyDg
+3. **China Made a Survival Show for Finance Interns** (EARLY, youtube, 10 samples) - "64.4x this channel's normal views/hour, 69 h old" https://youtube.com/watch?v=UPAXTABAbNo
 
 ## ZEUS: last call (peak is close)
 None.
@@ -16,32 +16,32 @@ None.
 ## Board
 | Stage | Topic | Growth | Call | Fit | Sources | Based on | Source URL |
 |---|---|---|---|---|---|---|---|
-| EARLY | Tmap Mobility | +727010%/day | ride now | core | news-name | 3 samples | https://news.google.com/search?q=Tmap%20Mobility |
-| EARLY | JPM | +1829685%/day | ride now | core | news-name | 8 samples | https://news.google.com/search?q=JPM |
-| EARLY | NASDAQ | +483%/day | ride now | core | news-name | 26 samples | https://news.google.com/search?q=NASDAQ |
-| EARLY | Goldman | +391%/day | ride now | core | news-name | 25 samples | https://news.google.com/search?q=Goldman |
-| EARLY | NYSE | +104%/day | ride now | core | news-name | 10 samples | https://news.google.com/search?q=NYSE |
-| EARLY | $AGLT | +323%/day | ride now | near | stocktwits, ticker | 26 samples | https://stocktwits.com/symbol/AGLT |
-| EARLY | $USAR | +1791%/day | ride now | near | stocktwits | 10 samples | https://stocktwits.com/symbol/USAR |
-| EARLY | $MP | +232%/day | ride now | near | stocktwits | 10 samples | https://stocktwits.com/symbol/MP |
-| EARLY | $NUAI | +408%/day | ride now | near | stocktwits | 12 samples | https://stocktwits.com/symbol/NUAI |
-| EARLY | $JEPQ | +114%/day | ride now | near | stocktwits | 24 samples | https://stocktwits.com/symbol/JEPQ |
-| EARLY | $MRNA | +234%/day | ride now | near | ticker | 18 samples | https://finance.yahoo.com/quote/MRNA |
-| EARLY | superday express | +34%/day | ride now | core | autocomplete | 26 samples | https://www.google.com/search?q=superday%20express |
-| EARLY | wall street today | +46%/day | ride now | core | autocomplete | 26 samples | https://www.google.com/search?q=wall%20street%20today |
-| EARLY | finance major uf | +32%/day | ride now | core | autocomplete | 26 samples | https://www.google.com/search?q=finance%20major%20uf |
-| EARLY | superday pizza | +32%/day | ride now | core | autocomplete | 26 samples | https://www.google.com/search?q=superday%20pizza |
-| SPIKE | #jobs | +66%/day | ride now | near | mastodon | 26 samples | https://mastodon.social/tags/jobs |
-| EARLY | $ONDS | +235%/day | ride now | near | ticker | 14 samples | https://finance.yahoo.com/quote/ONDS |
-| EARLY | $ZEC-USD | +584%/day | ride now | near | ticker | 9 samples | https://finance.yahoo.com/quote/ZEC-USD |
+| EARLY | Hedge Fund Legend Reveals His 2-Step Trading Rule | +45373261693694%/day | ride now | core | youtube | 4 samples | https://youtube.com/watch?v=fY5MjgKEjps |
+| EARLY | Inside the AI Chip Hedge Fund Trade that Made (and Lost) Billions | +1912493641744%/day | ride now | core | youtube | 4 samples | https://youtube.com/watch?v=MxNHn7xWyDg |
+| EARLY | SHOPPERS FILL THE CART, CANCEL THE HOUSE: The Job Market Warning | +44136714346343864%/day | ride now | near | youtube | 4 samples | https://youtube.com/watch?v=TkVcq1Z7gTA |
+| EARLY | Learn Business Analyst Full Course / Business Analyst Tutorial For Beg | +2894676264175923%/day | ride now | near | youtube | 5 samples | https://youtube.com/watch?v=t-oDTPakyGM |
+| EARLY | Must Read Finance Books in 2027 | +2815788299710211%/day | ride now | near | youtube | 7 samples | https://youtube.com/watch?v=-aFlo6oyjpU |
+| EARLY | JPM | +5129%/day | ride now | core | news-name | 9 samples | https://news.google.com/search?q=JPM |
+| EARLY | S&P | +136170%/day | ride now | near | news-name | 7 samples | https://news.google.com/search?q=S%26P |
+| EARLY | Goldman | +464%/day | ride now | core | news-name | 26 samples | https://news.google.com/search?q=Goldman |
+| EARLY | NASDAQ | +402%/day | ride now | core | news-name | 25 samples | https://news.google.com/search?q=NASDAQ |
+| EARLY | IPOs | +145%/day | ride now | core | news-name | 22 samples | https://news.google.com/search?q=IPOs |
+| EARLY | $OMER | +28110%/day | ride now | near | stocktwits | 3 samples | https://stocktwits.com/symbol/OMER |
+| EARLY | $ZEC.X | +1063%/day | ride now | near | stocktwits | 10 samples | https://stocktwits.com/symbol/ZEC.X |
+| EARLY | finance major umd | +95%/day | ride now | core | autocomplete | 15 samples | https://www.google.com/search?q=finance%20major%20umd |
+| EARLY | finance major gmu | +90%/day | ride now | core | autocomplete | 15 samples | https://www.google.com/search?q=finance%20major%20gmu |
+| EARLY | $TAO.X | +200%/day | ride now | near | stocktwits | 17 samples | https://stocktwits.com/symbol/TAO.X |
+| EARLY | $HL | +89%/day | ride now | near | stocktwits | 22 samples | https://stocktwits.com/symbol/HL |
+| EARLY | $JASMY.X | +87%/day | ride now | near | stocktwits | 23 samples | https://stocktwits.com/symbol/JASMY.X |
+| EARLY | finance major requirements umd | +79%/day | ride now | core | autocomplete | 15 samples | https://www.google.com/search?q=finance%20major%20requirements%20umd |
 
 ## Too late (peaked or fading: do not chase)
-- JPMorgan Chase (PEAK, news-name)
-- Growth (PEAK, news-name)
-- $UUUU (PEAK, stocktwits)
-- $XIFR (FADING, ticker)
-- $UEC (FADING, ticker)
+- NYSE (PEAK, news-name)
+- wall street oasis (FADING, autocomplete)
+- Daily Stock Market News (23 December 2026): Crude Oil Jumps, Nvidia Downgrade, SJVN, Maruti (FADING, youtube)
+- Clean Bank Statements With Claude in Excel & Power Query (FADING, youtube)
 - List of S&P 500 companies (FADING, wikipedia)
+- JPMorgan Chase (FADING, news-name)
 
-Sources that answered: autocomplete, google-trends, stocktwits, bluesky, yahoo-trending, hackernews, youtube, wikipedia, mastodon, google-news. Signals: autocomplete 73, google-trends 10, stocktwits 20, bluesky 10, ticker 15, news-volume 10, youtube 1, wikipedia 7, mastodon 12, news-name 15.
+Sources that answered: autocomplete, stocktwits, google-trends, yahoo-trending, bluesky, hackernews, youtube, wikipedia, mastodon, google-news. Signals: autocomplete 73, stocktwits 20, google-trends 10, ticker 15, bluesky 10, youtube 63, news-volume 10, wikipedia 7, mastodon 12, news-name 15.
 

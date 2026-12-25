@@ -79,7 +79,7 @@ test("real repo: non-target question is located and stays watch with one report"
   const c=B.repoContext();
   const found=c.locate("From a 'non-target' school, the biggest lever is usually:");
   assert.ok(found,"question should be found in js/");
-  const r=B.run([row({question:"From a 'non-target' school, the biggest lever is usually:",at:new Date(Date.now()-864e5).toISOString()})],{...c,now:new Date()},{});
+  const r=B.run([row({question:"From a 'non-target' school, the biggest lever is usually:",at:new Date(Date.now()-864e5).toISOString()})],{...c,now:new Date()},{}); // dated relative to now: a fixed date ages out of the 30-day window
   assert.ok(["watch","ignore"].includes(r.items[0].verdict));
 });
 test("signed and decimal answers are NOT duplicates (+$20 vs -$20, 1.0x vs 10x)",()=>{

@@ -26,7 +26,7 @@
  "shots": [
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/professor-bold-dorm.jpg",
+   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
    "at": 0,
    "move": "push",
    "zoom": [
@@ -39,7 +39,7 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
+   "img": "../../../vid/lib/jake/send-proud-dorm.jpg",
    "at": "w:Coasts-0.05",
    "move": "punch",
    "punch": "w:map."

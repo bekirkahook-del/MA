@@ -97,6 +97,8 @@ function npv(cost,gain,rate,years){let v=-cost;for(let t=1;t<=years;t++)v+=gain/
 
 /* ---------- views: what a calculated slide shows. {kpis:[{v,l}], table:{head,rows,hi}, chart, note} ----------
    chart kinds: bar {items:[{k,v,t}]}, range {items:[{k,lo,hi,a,b}],marks:[{v,t}]}, bridge {items:[{k,v,t,total}]} */
+const noNum=(rows,...c)=>(rows||[]).filter(r=>r.name&&!has(...c.map(x=>r[x])));
+const left=(rows,...c)=>{const L=noNum(rows,...c);return L.length?` Left out because a number is missing: ${L.map(r=>r.name).join(", ")}.`:""};
 const CALC={
   football(i){const F=(i.methods||[]).filter(m=>has(m.low,m.high)&&(m.basis==="$M"||has(i.ebitda))).map(m=>{const k=m.basis==="$M"?1:i.ebitda,lo=Math.min(m.low,m.high)*k,hi=Math.max(m.low,m.high)*k;return {k:m.name,lo,hi,a:$m(lo),b:$m(hi)}});
     if(F.length<2)return null;
@@ -115,7 +117,7 @@ const CALC={
     const steps=[-1,0,1],ex=steps.map(s=>i.exit+s).filter(x=>x>0),en=steps.map(s=>i.entry+s).filter(x=>x>0&&x*.95>i.leverage);
     return {kpis:[{v:pc(r.irr),l:`IRR over ${r.years} years, in at ${XI(i.entry)}, out at ${XI(i.exit)}`},{v:X(r.moic,2),l:"money multiple (MOIC)"}].concat(has(i.target)?[{v:mx?X(mx):"None",l:mx?`most you can pay for ${pc(i.target,0)} IRR (${$m(mx*i.ebitda)})`:`no price earns ${pc(i.target,0)} IRR with this debt`}]:[]),
       table:{head:["Entry \\ exit"].concat(ex.map(x=>XI(x))),rows:en.map(a=>[XI(a)].concat(ex.map(b=>pc(lbo({...i,entry:a,exit:b}).irr)))),hi:[en.indexOf(i.entry),ex.indexOf(i.exit)+1]},cap:"IRR by entry and exit multiple",
-      note:`Assumes ${n(i.growth,1)}% yearly EBITDA growth, all free cash flow pays down debt, D&A equal to capex, no fees, same debt at every price.`+(r.neg?" Cash flow is negative in at least one year.":"")}},
+      note:`Assumes ${n(i.growth,1)}% yearly EBITDA growth, all free cash flow pays down debt, ${has(i.capex)?"D&A equal to capex":"no capex (none was entered, so the return looks better than it is)"}, no fees, same debt at every price.`+(r.neg?" Cash flow is negative in at least one year.":"")}},
   sources(i){const r=lbo(i);if(!r)return null;const T=v=>[$m(v),pc(v/r.ev*100,0),X(v/i.ebitda)];
     return {kpis:[{v:$m(r.ev),l:`purchase price (${XI(i.entry)} EBITDA)`},{v:$m(r.eq),l:`equity check (${pc(r.eq/r.ev*100,0)})`},{v:isFinite(r.cover)?X(r.cover):"n/a",l:"EBITDA / interest, year 1 debt"}],
       table:{head:["Sources and uses","Amount","% of total","x EBITDA"],rows:[["Source: debt"].concat(T(r.debt0)),["Source: sponsor equity"].concat(T(r.eq)),["Use: buy the company"].concat(T(r.ev))]},note:"Fees left out."}},
@@ -134,14 +136,14 @@ const CALC={
   capstack(i){const D=(i.debt||[]).filter(d=>has(d.amt)&&d.amt>0).map(d=>({...d,rank:num(d.rank)||99})).sort((a,b)=>a.rank-b.rank);if(D.length<2)return null;
     const tot=D.reduce((s,d)=>s+d.amt,0),R=D.every(d=>has(d.rate)),int=D.reduce((s,d)=>s+d.amt*(num(d.rate)||0)/100,0),e=i.ebitda>0;let cum=0;
     return {kpis:[{v:$m(tot),l:"total debt and claims"}].concat(e?[{v:X(tot/i.ebitda),l:"debt / EBITDA"}]:[],int>0&&e?[{v:X(i.ebitda/int),l:`EBITDA / interest of ${$m(int)}`}]:[],has(i.cash,i.burn)&&i.burn>0?[{v:`${n(i.cash/i.burn,1)} months`,l:"of cash left at today's burn"}]:[]).slice(0,4),
-      table:{head:["Claim, paid in this order","Amount"].concat(R?["Interest"]:[],e?["Adds up to (x EBITDA)"]:[]),rows:D.map((d,j)=>{cum+=d.amt;const last=!D[j+1]||D[j+1].rank!==d.rank;return [d.name,$m(d.amt)].concat(R?[pc(d.rate)]:[],e?[last?X(cum/i.ebitda):"shared"]:[])})},note:""}},
+      table:{head:["Claim, paid in this order","Amount"].concat(R?["Interest"]:[],e?["Adds up to (x EBITDA)"]:[]),rows:D.map((d,j)=>{cum+=d.amt;const last=!D[j+1]||D[j+1].rank!==d.rank;return [d.name,$m(d.amt)].concat(R?[pc(d.rate)]:[],e?[last?X(cum/i.ebitda):"shared"]:[])})},note:left(i.debt,"amt").trim()}},
   recovery(i){const D=(i.debt||[]).filter(d=>has(d.amt)&&d.amt>0).map(d=>({...d,rank:num(d.rank)||99})).sort((a,b)=>a.rank-b.rank);if(D.length<2||!(i.ebitda>0))return null;
     const cs=[["Low",i.low],["Base",i.base],["High",i.high]].filter(c=>has(c[1]));if(!cs.length)return null;
     const W=cs.map(([k,m])=>{const ev=i.ebitda*m,net=Math.max(0,ev+(num(i.spare)||0)-(num(i.costs)||0));return {k,m,ev,net,...waterfall(net,D)}});
     const b=W.find(w=>w.k==="Base")||W[0],ix=D.findIndex((d,j)=>b.pay[j]<d.amt-.005),f=ix<0?null:D[ix];
     return {kpis:[{v:$m(b.ev),l:`${b.k.toLowerCase()} enterprise value (${XI(b.m)})`},{v:f?f.name:"None",l:f?"fulcrum security: first claim not paid in full":"every claim is paid in full"}].concat([{v:$m(b.left),l:"left for shareholders"}]),
       table:{head:["Claim","Owed"].concat(W.map(w=>`${w.k} (${XI(w.m)})`)),rows:D.map((d,j)=>[d.name,$m(d.amt)].concat(W.map(w=>pc(w.pay[j]/d.amt*100,0)))),hiRow:ix<0?undefined:ix},cap:"Recovery by claim (% of what is owed)",
-      note:`Value to share = EBITDA x multiple`+(num(i.spare)?` + ${$m(i.spare)} spare cash`:"")+(num(i.costs)?` - ${$m(i.costs)} costs`:"")+". Claims with the same rank share equally by size."}},
+      note:`Value to share = EBITDA x multiple`+(num(i.spare)?` + ${$m(i.spare)} spare cash`:"")+(num(i.costs)?` - ${$m(i.costs)} costs`:"")+". Claims with the same rank share equally by size."+left(i.debt,"amt")}},
   economics(i){const y=Math.round(num(i.years)||5),O=(i.opts||[]).filter(o=>has(o.cost,o.gain));if(!O.length||y<1||y>30)return null;const r=has(i.disc)?i.disc:10;
     const L=O.map(o=>({...o,npv:npv(o.cost,o.gain,r,y),pay:o.gain>0?o.cost/o.gain:null})),best=[...L].sort((a,b)=>b.npv-a.npv)[0];
     return {kpis:[{v:best.name,l:"highest value created"},{v:$m(best.npv),l:`NPV over ${y} years at ${pc(r,0)}`}].concat(best.pay!==null&&best.cost>0?[{v:`${n(best.pay,1)} years`,l:"payback"}]:[]),
@@ -149,9 +151,9 @@ const CALC={
   profit(i){const L=(i.pl||[]).filter(l=>has(l.was,l.now));if(!L.some(l=>l.kind==="Revenue")||!L.some(l=>l.kind==="Cost"))return null;
     const P=w=>L.reduce((s,l)=>s+(l.kind==="Revenue"?1:-1)*l[w],0),a=P("was"),b=P("now"),D=L.map(l=>({k:l.name,v:(l.kind==="Revenue"?1:-1)*(l.now-l.was)})).filter(x=>Math.abs(x.v)>.0049).sort((x,y)=>Math.abs(y.v)-Math.abs(x.v)),R=w=>L.filter(l=>l.kind==="Revenue").reduce((s,l)=>s+l[w],0);
     return {kpis:[{v:`${$m(a)} to ${$m(b)}`,l:"profit, before and after"}].concat(a>0?[{v:sg((b/a-1)*100),l:"change in profit"}]:[],R("was")>0&&R("now")>0?[{v:`${pc(a/R("was")*100)} to ${pc(b/R("now")*100)}`,l:"profit margin"}]:[]),
-      chart:{kind:"bridge",label:"What moved profit",items:[{k:"Before",v:a,t:$m(a),total:true}].concat(D.map(x=>({...x,t:(x.v>0?"+":"")+$m(x.v)})),[{k:"After",v:b,t:$m(b),total:true}])},note:"A cost that rises shows as a drop in profit."}},
+      chart:{kind:"bridge",label:"What moved profit",items:[{k:"Before",v:a,t:$m(a),total:true}].concat(D.map(x=>({...x,t:(x.v>0?"+":"")+$m(x.v)})),[{k:"After",v:b,t:$m(b),total:true}])},note:"A cost that rises shows as a drop in profit."+left(i.pl,"was","now")}},
   sizing(i){const S=(i.size||[]).filter(s=>has(s.v));if(S.length<2)return null;let t=1;const R=S.map(s=>{const p=/%/.test(s.unit);t*=p?s.v/100:s.v;return [s.name,p?pc(s.v,s.v%1?1:0):n(s.v,2)+(s.unit?` ${s.unit}`:""),n(t,t<100?2:0)]});
-    return {kpis:[{v:n(t,t<100?2:0),l:"market size, in the units of the lines below"}],table:{head:["Step","Number","Running total"],rows:R},note:"Each line multiplies the one before it."}}};
+    return {kpis:[{v:n(t,t<100?2:0),l:"market size, in the units of the lines below"}],table:{head:["Step","Number","Running total"],rows:R},note:"Each line multiplies the one before it."+left(i.size,"v")}}};
 /* which calculated slides each track can have, in deck order; label = what the user sees */
 const LBO="EBITDA, growth, entry and exit multiples, debt and interest rate",CAS="today's share price and at least two cases with EPS and P/E";
 /* [type, name, what it needs] */
@@ -179,6 +181,33 @@ function audit(k,m,text){const o=tidy(k,m),is=known(text),D=INPUTS[track(k)];
   D.f.forEach(([id,,u])=>{const x=o.f[id];if(u!=="dir"&&x.v!==null&&!x.def&&!x.mine&&!ok(x.v,x.src))x.src=""});
   D.t.forEach(t=>o.t[t.id].forEach(r=>{if(t.cols.some(([c,,ty])=>ty==="num"&&c!=="rank"&&r[c]!==null&&!ok(r[c],r.src)))r.src=""}));return o}
 
+/* ---------- did the reader miss a number the case gives? ----------
+   Dec 25, 2026: a live run left capex blank, the math counted it as zero, and the memo told the fund it could pay $15M too much.
+   A blank is only safe if the case really doesn't give the figure. HINT = how a case words an input; only wording that can't mean something else. */
+const HINT={ebitda:/\bEBITDA\b/i,growth:/\bEBITDA\b[^.]*\b(?:up|grow\w*|grew)\b/i,entry:/\bask(?:s|ed|ing)?\b/i,leverage:/\bdebt\b|\bleverage\b/i,rate:/\binterest\b/i,debtRate:/\binterest\b|\bborrow/i,capex:/\bcap\s?-?ex\b|\bcapital (?:expenditures?|spending)\b/i,
+  tax:/\btax(?:es)? (?:rate|at)\b|\btaxed at\b/i,years:/\bhold(?:s|ing)?\b/i,target:/\bIRR\b|\btarget return\b|\bhurdle\b/i,netDebt:/\bnet debt\b/i,synergies:/\bsynerg/i,cash:/\bcash\b/i,burn:/\bburn/i,costs:/\b(?:bankruptcy|admin\w*|restructuring|professional) (?:costs?|fees)\b/i,
+  price:/\btrad(?:es?|ing) at\b|\bshare price\b/i,eps:/\bEPS\b|\bearnings per share\b/i,disc:/\bdiscount rate\b|\bcost of capital\b|\bWACC\b/i};
+const OTHERS=/\b(?:rivals?|competitors?|peers?|industry|sector|comparable|similar|average|typical(?:ly)?|last year|previously|used to)\b/i; /* maybe someone else's figure, or an old one: ask, don't assume */
+/* figures in t that are in this input's unit, as numbers in that unit */
+function inUnit(t,u){const L=[];if(u==="yrs"){for(const m of t.matchAll(/(\d+(?:\.\d+)?)[- ]years?\b/gi))L.push({v:+m[1],at:m.index});return L}
+  for(const m of t.matchAll(FIG)){const v=parseFloat(m[2].replace(/,/g,"")),q=String(m[3]||"").trim().toLowerCase(),k=mult(q),ok=u==="$M"?m[1]&&k>=1e6:u==="M"?!m[1]&&k>=1e6:u==="$"?m[1]&&k===1:u==="%"?q==="%"||q==="percent":/^x/.test(u)?q==="x":false;if(isFinite(v)&&ok)L.push({v:u==="$M"||u==="M"?rd(v*k/1e6,6):v,at:m.index})}
+  return L}
+/* inputs the case gives but the model doesn't have: [{id,label,found:{v,src}|null}]. found only when the wording leaves one possible number. */
+function gaps(k,m,text){const D=INPUTS[track(k)],o=tidy(k,m),S=String(text||"").split(/(?<=[.!?;])\s+|\n+/).filter(s=>/\d/.test(s)),out=[];
+  D.f.forEach(([id,label,u])=>{const x=o.f[id],h=HINT[id];if(!h||x.cleared||!(x.v===null||x.def))return;const vals=new Map();let seen=false,unclear=false;
+    S.forEach(s=>{const hit=h.exec(s);if(!hit)return;const all=inUnit(s,u);if(!all.length)return;seen=true;
+      const end=hit.index+hit[0].length,rest=s.slice(end),stop=rest.search(/,\s|\band\b|;/),lim=end+(stop<0?rest.length:stop),near=all.filter(f=>f.at>=hit.index&&f.at<lim),pick=near.length===1?near[0]:!near.length&&all.length===1?all[0]:null;
+      if(pick&&!OTHERS.test(s))vals.set(pick.v,vals.get(pick.v)||s.trim().slice(0,150));else unclear=true});
+    if(!seen)return;const one=!unclear&&vals.size===1?[...vals][0]:null;if(x.def&&!one)return;out.push({id,label,found:one?{v:one[0],src:one[1]}:null})});
+  const T={debt:["amt"],pl:["was","now"],size:["v"]};D.t.forEach(t=>T[t.id]&&noNum(o.t[t.id],...T[t.id]).forEach(r=>out.push({id:t.id,label:r.name,row:true,found:null})));
+  return out}
+const fill=(k,m,text)=>{const o=tidy(k,m);gaps(k,o,text).forEach(g=>{if(g.found)o.f[g.id]={v:g.found.v,src:g.found.src}});return o};
+/* two readings of the same case: keep the first, take from the second what the first lacks */
+const merge=(k,a,b)=>{const D=INPUTS[track(k)],o=tidy(k,a),z=tidy(k,b);D.f.forEach(([id,,u])=>{const x=o.f[id],y=z.f[id];if(u!=="dir"&&y.v!==null&&!y.def&&(x.v===null||x.def||!x.src&&y.src))o.f[id]=y});D.t.forEach(t=>{if(!o.t[t.id].length)o.t[t.id]=z.t[t.id]});return o};
+/* did the AI really write this slide? A blank one must never count as done. */
+const wrote=(type,x)=>{const L=v=>Array.isArray(v)?v:[],t=v=>String(v==null?"":v).trim(),b=L(x&&x.b).some(t),kd=kind(type);if(!x)return false;
+  return kd==="table"?L(x.table&&x.table.rows).some(r=>L(r).some(t)):kd==="phases"?L(x.phases).filter(p=>p&&t(p.t)).length>1:kd==="tree"?L(x.tree).filter(p=>p&&t(p.t)).length>1:kd==="calc"?b||t(x.notes).length>20:b};
+
 /* ---------- slide types. kind = how it is drawn ---------- */
 const TYPES={exec:["Executive summary","pillars"],situation:["Situation","bullets"],analysis:["Analysis","bullets"],financials:["Financials","bullets"],recommendation:["Recommendation","bullets"],options:["Options compared","table"],risks:["Risks","table"],roadmap:["Timeline","phases"],
   thesis:["Investment thesis","pillars"],plan:["Value creation plan","table"],diligence:["Diligence plan","table"],variant:["Variant view","table"],catalysts:["Catalysts","phases"],wrong:["What makes us wrong","table"],creditors:["Who wants what","table"],tree:["Issue tree","tree"]};
@@ -189,5 +218,5 @@ const kind=t=>isCalc(t)?"calc":(TYPES[t]||[,"bullets"])[1];
 /* only types this track can really show */
 const okType=(k,t,m)=>USE[track(k)].includes(t)||t==="title"||!!view(k,t,m)?t:"analysis";
 
-root.MA_DECKMATH={calc,known,FIG,audit,TYPES,USE,typeName,kind,okType,CUR,TRACKS,INPUTS,VIEWS,track,tidy,vals,lbo,maxEntry,merger,waterfall,npv,view,ready,facts,isCalc};
+root.MA_DECKMATH={calc,known,FIG,audit,TYPES,USE,typeName,kind,okType,CUR,TRACKS,INPUTS,VIEWS,track,tidy,vals,lbo,maxEntry,merger,waterfall,npv,view,ready,facts,isCalc,gaps,fill,merge,wrote};
 })(typeof globalThis!=="undefined"?globalThis:window);

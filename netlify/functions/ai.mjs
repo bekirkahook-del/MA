@@ -33,7 +33,8 @@ export default async (req, context) => {
 
 // Sign-in, daily allowance, model call, JSON answer. `input` = { prompt, tier, tag } or a function returning it (read after sign-in).
 // Server-side callers (casedeck.mjs) may add: schema (JSON schema the answer must follow), maxTokens, budgetMs, and
-// prepaid: { left } for the second half of one user action (counted once for the person, both times for the site).
+// prepaid: { left } for the second half of one user action (counted once for the person, both times for the site);
+// prepaid.extra = an optional retry: if it fails the person keeps what the first call made, so nothing is given back.
 // Never pass those from the browser.
 export async function runAI(req, context, input) {
   if (!(process.env.ANTHROPIC_API_KEY || process.env.AnthropicAPIKeyMNA)) return json(503, { error: "AI isn't set up yet", code: "no_key" });
@@ -57,6 +58,7 @@ export async function runAI(req, context, input) {
   // A call that fails on our side doesn't use up the person's allowance (free accounts get 1 a day). At most 6 refunds a day
   // per account, and the site-wide counter is never given back: failed calls can still cost money.
   const failed = async (status, body) => {
+    if (prepaid && prepaid.extra) return json(status, body);
     const back = (async () => { try { if (await hitLimit("ai-refund", user.id, 6, 86400, false)) await unbump("ai_usage", mine); } catch (e) { console.error("ai refund", String(e)); } })();
     if (status === 504 && context && context.waitUntil) context.waitUntil(back); // out of time already: reply first
     else await back;

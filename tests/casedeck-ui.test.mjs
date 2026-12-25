@@ -150,6 +150,24 @@ test("if one part fails, everything already written is kept", async () => {
   assert.deepEqual(J(d.slides[1].b), ["Fine"]); assert.equal(d.slides[1].ok, true); assert.equal(d.slides[4].ok, undefined);
 });
 
+test("a number missing from the math is found or reported, and never guessed wrong", () => {
+  const { M, SAMPLES } = load();
+  for (const k of Object.keys(SAMPLES)) { const t = SAMPLES[k].t, m = M.tidy(k, SAMPLES[k].m); assert.equal(M.gaps(k, m, t).length, 0, k + ": no false alarm");
+    M.INPUTS[k].f.forEach(([id, , u]) => { const v = m.f[id].v; if (v === null || u === "dir") return; const z = J(m); z.f[id] = { v: null, src: "" };
+      const g = M.gaps(k, z, t).find((x) => x.id === id); if (g && g.found) assert.equal(g.found.v, v, k + " " + id); if (k === "pe" && id !== "exit") assert.ok(g && g.found, "recovered: " + id); }); }
+  const pe = J(M.tidy("pe", SAMPLES.pe.m)); pe.f.capex = { v: null, src: "" }; const cap = (s) => { const g = M.gaps("pe", pe, s).find((x) => x.id === "capex"); return g ? g.found && g.found.v : "none"; };
+  assert.equal(cap("Capex is $7 million."), 7); assert.equal(cap("A $7M capital spending plan is under way."), 7); assert.equal(cap("Capex is $7 million. Later it says capex is $7 million."), 7);
+  assert.equal(cap("Capex fell from $9 million to $7 million."), null); assert.equal(cap("Capex is $7 million. Capex is $8 million."), null); assert.equal(cap("A rival spends $12 million on capex."), null, "someone else's number");
+  assert.equal(cap("Capex is not disclosed."), "none"); assert.equal(cap("Revenue is $310 million."), "none");
+  assert.match(M.view("pe", "returns", pe).note, /no capex \(none was entered/); assert.doesNotMatch(M.view("pe", "returns", M.tidy("pe", SAMPLES.pe.m)).note, /none was entered/);
+  const rx = J(M.tidy("rx", SAMPLES.rx.m)); rx.t.debt[1].amt = null; assert.ok(M.view("rx", "recovery", rx).note.includes(rx.t.debt[1].name)); assert.ok(M.gaps("rx", rx, SAMPLES.rx.t).some((g) => g.label === rx.t.debt[1].name), "a claim with no amount is named");
+});
+
+test("a blank slide from the AI stays on the to-do list", async () => {
+  const L = load([[200, { result: { slides: [{ n: 2, h: "", b: ["Fine"], notes: "ok" }, { n: 3, h: "", b: [], notes: "" }] } }]]), d = every(L, "mc"); d.full = true; d.slides = d.slides.slice(0, 3); d.slides.forEach((s) => { s.b = []; s.notes = ""; delete s.ok; ["table", "phases", "tree"].forEach((x) => delete s[x]); });
+  await L.fillSlides(d, [1, 2]); assert.deepEqual(J(L.todo(d)), [2]);
+});
+
 test("Word and Excel files are well-formed for every track", async () => {
   const L = load(), balanced = (x, name) => { const st = []; for (const m of x.replace(/<\?[^>]*\?>/g, "").matchAll(/<(\/?)([\w:]+)([^<>]*?)(\/?)>/g)) { if (m[4]) continue; if (m[1]) assert.equal(st.pop(), m[2], name); else st.push(m[2]); } assert.equal(st.length, 0, name); };
   for (const k of TRACKS) { const d = every(L, k); d.title = 'Sam & Co <"best">'; d.qa = [{ q: "Why?", a: "Because." }];

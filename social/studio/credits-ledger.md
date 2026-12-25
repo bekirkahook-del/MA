@@ -50,3 +50,4 @@ Balance check = 242,266 limit minus account_get_usage character_count.
 | 2026-12-25 | APOLLO v1 for Dec 26, lbo-debt ad (critic 82, posts Dec 26 12 PM; built a day early on a backlog day): Liam voice 191; 0 stills | 191 | ~74,462 |
 | 2026-12-25 | ATHENA v2 (Dec 26 buffer) midwest-top10: Liam voice 190; 0 new stills (tile maps) | 190 | ~73,464 |
 | 2026-12-25 | Bekir OK'd test: minimax-h3 768p 5 s, Jake snow run, against our LTX take of the same still (start frame) | 1,818 | 64,712 (measured after; ~1,015 more left the balance in the same window, not from this test) |
+| 2026-12-25 | KUBRICK Jake Ep 9 Fire drill: Magellan narrator 138 + Liam (Jake line) 11, 1 take each; 6 new stills Nano Banana 2.1 (3 x 204 + 254 + 2 x 102 = 1,070, 50% MCP price; 1 discounted image slot left); rigs/talk local (0), 0 LTX | 1,219 | ~67,354 |

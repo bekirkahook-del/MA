@@ -9,7 +9,7 @@ sees), runs optional JS steps between shots, then turns tall screenshots into sm
   python3 social/studio/sitecap.py shot <url> <out.png> [--js "code run before the shot"]...
   python3 social/studio/sitecap.py pan <tall.png> <out.mp4> --y0 0 --y1 700 --t 7 [--hold 0.6] [--framed]
   python3 social/studio/sitecap.py find <tall.png> --red|--green   # rows with feedback colors
-  python3 social/studio/sitecap.py rec <url> <out.mp4> --steps steps.json --t 14 [--vh 326] [--scroll-to '#mode']
+  python3 social/studio/sitecap.py rec <url> <out.mp4> --steps steps.json --t 14 [--vh 326] [--scroll-to '#mode'] [--pre pre.json]
       steps.json = [{"t": 4.8, "tap": "[data-m=pct]"}, {"t": 7.6, "type": "54\n"}, {"t": 9, "js": "..."}]
       Real interactive screen recording (Dec 12 critic: a passive screenshot is not a demo): high-res
       viewport frames ~8-12 fps, a visible tap ripple on every tap, typed keys, assembled to 30 fps.
@@ -32,7 +32,8 @@ CLEAN = r"""async () => {
   for (const e of document.querySelectorAll('body *')) {
     const cs = getComputedStyle(e);
     if ((cs.position === 'fixed' || cs.position === 'sticky') && e.offsetHeight < 600 &&
-        !/M&A|Train free/.test(e.textContent.slice(0, 40))) e.style.display = 'none';
+        !/M&A|Train free/.test(e.textContent.slice(0, 40)) &&
+        !e.closest('[role=dialog]') && !e.querySelector('[role=dialog]')) e.style.display = 'none';   // keep open dialogs (the Level 1 panel), Dec 25
   }
 }"""
 
@@ -44,6 +45,7 @@ const [url, out, steps] = [process.argv[2], process.argv[3], JSON.parse(process.
   const c = await b.newContext({viewport: {width: 390, height: 693}, deviceScaleFactor: %f,
     isMobile: true, hasTouch: true,
     userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});
+  await c.addInitScript(() => { try { localStorage.setItem('ma-notrack', '1'); localStorage.setItem('ma-notice', '1'); } catch (e) {} });   // captures never count as visits (Dec 25)
   const p = await c.newPage();
   p.on('dialog', d => d.accept());
   await p.goto(url, {waitUntil: 'load', timeout: 60000});
@@ -169,16 +171,28 @@ const {chromium} = require('playwright');
 const fs = require('fs');
 const [url, dir, steps, T, VH, scrollTo] = [process.argv[2], process.argv[3], JSON.parse(process.argv[4]),
   parseFloat(process.argv[5]), parseInt(process.argv[6]), process.argv[7]];
+const PRE = process.argv[8] ? JSON.parse(process.argv[8]) : null;   // {js: [...], until: 'expr', tries: 40}: set up off camera (Dec 25)
 (async () => {
   const b = await chromium.launch();
   const c = await b.newContext({viewport: {width: 390, height: VH}, deviceScaleFactor: %f, isMobile: true, hasTouch: true,
     userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});
+  await c.addInitScript(() => { try { localStorage.setItem('ma-notrack', '1'); localStorage.setItem('ma-notice', '1'); } catch (e) {} });   // captures never count as visits (Dec 25)
   const p = await c.newPage();
   p.on('dialog', d => d.accept());
   await p.goto(url, {waitUntil: 'load', timeout: 60000});
   await p.waitForTimeout(2500);
   const clean = %s;
   await p.evaluate(clean);
+  if (PRE) {   // random content (Level 1 draws its questions from a pool): reload until the screen we want is up
+    let ok = false;
+    for (let k = 0; k < (PRE.tries || 40) && !ok; k++) {
+      if (k) { await p.goto(url, {waitUntil: 'load', timeout: 60000}); await p.waitForTimeout(2500); await p.evaluate(clean); }
+      for (const j of PRE.js || []) { try { await p.evaluate(j); } catch (e) {} await p.waitForTimeout(PRE.wait || 900); }
+      ok = !PRE.until || await p.evaluate(PRE.until).catch(() => false);
+    }
+    if (!ok) { console.error('pre: screen never came up'); process.exit(3); }
+    await p.evaluate(clean);
+  }
   await p.evaluate(() => { window.__tap = sel => { const e = document.querySelector(sel); if (!e) return;
     const r = e.getBoundingClientRect(), d = document.createElement('div');
     d.style.cssText = `position:fixed;left:${r.left + r.width / 2 - 22}px;top:${r.top + r.height / 2 - 22}px;width:44px;height:44px;border-radius:50%%;background:rgba(255,200,0,.55);border:3px solid #ffb700;z-index:99999;pointer-events:none;transition:transform .45s,opacity .45s`;
@@ -209,12 +223,12 @@ const [url, dir, steps, T, VH, scrollTo] = [process.argv[2], process.argv[3], JS
 """ % (SCALE, CLEAN)
 
 
-def rec(url, out, steps, t, vh=326, scroll_to=''):
+def rec(url, out, steps, t, vh=326, scroll_to='', pre=None):
     d = tempfile.mkdtemp(prefix='sitecap-rec-')
     with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False) as f:
         f.write(REC_NODE)
     try:
-        subprocess.run(['node', f.name, url, d, json.dumps(steps), str(t), str(vh), scroll_to or ''], check=True)
+        subprocess.run(['node', f.name, url, d, json.dumps(steps), str(t), str(vh), scroll_to or '', json.dumps(pre) if pre else ''], check=True)
     finally:
         os.unlink(f.name)
     stamps = json.load(open(os.path.join(d, 'stamps.json')))
@@ -307,6 +321,7 @@ if __name__ == '__main__':
     g.add_argument('--red', action='store_true'); g.add_argument('--green', action='store_true')
     r = sp.add_parser('rec'); r.add_argument('url'); r.add_argument('out'); r.add_argument('--steps', required=True)
     r.add_argument('--t', type=float, required=True); r.add_argument('--vh', type=int, default=326); r.add_argument('--scroll-to', default='')
+    r.add_argument('--pre', default='', help='JSON file {js: [...], until: expr, tries: n}: off-camera setup, reload until until() is true')
     fr = sp.add_parser('frame'); fr.add_argument('src'); fr.add_argument('out'); fr.add_argument('--wy', type=int); fr.add_argument('--wh', type=int); fr.add_argument('--url'); fr.add_argument('--push', type=float, default=1.0)
     for x in (q, fr):
         x.add_argument('--cut-rows', action='store_true', help='keep the exact window even if it slices a row')
@@ -316,7 +331,7 @@ if __name__ == '__main__':
     elif a.cmd == 'pan':
         pan(a.src, a.out, a.y0, a.y1, a.t, hold=a.hold, framed=a.framed, wy=a.wy, wh=a.wh, url=a.url, whole_rows=not a.cut_rows)
     elif a.cmd == 'rec':
-        rec(a.url, a.out, json.load(open(a.steps)), a.t, a.vh, a.scroll_to)
+        rec(a.url, a.out, json.load(open(a.steps)), a.t, a.vh, a.scroll_to, json.load(open(a.pre)) if a.pre else None)
     elif a.cmd == 'frame':
         frame(a.src, a.out, a.wy, a.wh, a.url, push=a.push, whole_rows=not a.cut_rows)
     else:

@@ -104,3 +104,6 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 
 ## Trend radar = PYTHIA (Bekir, Dec 17, 2026: "build out a trend bot", "that knows a trend before it peaks, scan all of social media")
 - `social/godsquad/trends/radar.mjs` calls each finance topic's spot on its S-curve (EARLY = ride now, LAST CALL = peak close, PEAK/FADING = too late) from 10 free sources + vidIQ. Samples every 2 h (GitHub Action `trend-radar.yml`) + scheduled task "God Squad: PYTHIA" 3:17 AM ET. Writes `social/godsquad/trends/RADAR.md`; ZEUS reads it first. Lives under social/ so its pushes never cost Netlify credits. Docs: `social/godsquad/trends/README.md`. Tests: `tests/trends.test.mjs`.
+
+## No chores for Bekir (Bekir, Dec 24, 2026)
+- **"Never ask me to do some bullshit like that again."** Never hand Bekir manual setup steps (re-save keys, edit network secrets, install extensions, restart apps, run prompts). Find a path that uses what the apps already have (e.g. DueBack's Twilio keys live in Vercel: the `sms-check` cron uses them and saves results to Supabase `ops_checks`).

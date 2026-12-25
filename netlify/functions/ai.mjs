@@ -2,7 +2,7 @@
 // Netlify env vars: ANTHROPIC_API_KEY + ANTHROPIC_BASE_URL (injected by Netlify AI Gateway; or set your own key), SUPABASE_SERVICE_ROLE_KEY (required: the daily limit fails closed without it),
 // AI_GLOBAL_DAILY (optional, hard cap on AI calls per day across ALL users, default 3000),
 // AI_MODEL_QUICK / AI_MODEL_DEFAULT / AI_MODEL_COMPLEX (optional overrides).
-import { json, getUser, getBilling, tierOf, AI_LIMITS, isOwnerUser, isConfirmed, bump, hitLimit, tooMany, clientIp } from "./_lib/common.mjs";
+import { json, getUser, getBilling, tierOf, AI_LIMITS, isOwnerUser, isConfirmed, bump, unbump, hitLimit, tooMany, clientIp } from "./_lib/common.mjs";
 // Netlify cuts synchronous functions off at ~10s, so a slow model writing a long JSON answer got killed mid-request
 // (interview grading, coffee chat, resume review "never worked"). Everything now runs on the fast model by default;
 // set AI_MODEL_DEFAULT / AI_MODEL_COMPLEX to override only if the function timeout has been raised.
@@ -43,13 +43,22 @@ export default async (req, context) => {
   try { plan = owner ? "owner" : tierOf(await getBilling(user.id)); } catch (e) {}
   const limit = AI_LIMITS[plan] ?? AI_LIMITS.free;
   const day = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }); // calendar day in Eastern time: AI allowance resets at midnight ET, not 7pm
+  const mine = `${user.id}_${day}`;
+  // A call that fails on our side doesn't use up the person's allowance (free accounts get 1 a day). At most 6 refunds a day
+  // per account, and the site-wide counter is never given back: failed calls can still cost money.
+  const failed = async (status, body) => {
+    const back = (async () => { try { if (await hitLimit("ai-refund", user.id, 6, 86400, false)) await unbump("ai_usage", mine); } catch (e) { console.error("ai refund", String(e)); } })();
+    if (status === 504 && context && context.waitUntil) context.waitUntil(back); // out of time already: reply first
+    else await back;
+    return json(status, body);
+  };
   let left;
   try {
     // atomic daily counters: one per account, one for the whole site (a hard ceiling on the Anthropic bill)
-    const used = await bump("ai_usage", `${user.id}_${day}`, user.id, limit);
-    if (used === null) return json(429, { error: plan === "free" ? `You've used today's ${limit} free AI uses. Pro gives you ${AI_LIMITS.pro} a day.` : plan === "club" ? `You've used today's ${limit} AI uses on your club plan. They reset tomorrow.` : plan === "trial" ? `You've used today's ${limit} trial AI uses. Upgrade for more.` : plan === "pro" ? `You've used today's ${limit} Pro AI uses. Max gives ${AI_LIMITS.max} a day.` : "Daily AI limit reached. Try again tomorrow.", code: "limit", plan, limit });
+    const used = await bump("ai_usage", mine, user.id, limit);
+    if (used === null) return json(429, { error: plan === "free" ? `You've used today's ${limit} free AI use${limit === 1 ? "" : "s"}. Pro gives you ${AI_LIMITS.pro} a day.` : plan === "club" ? `You've used today's ${limit} AI uses on your club plan. They reset tomorrow.` : plan === "trial" ? `You've used today's ${limit} trial AI uses. Upgrade for more.` : plan === "pro" ? `You've used today's ${limit} Pro AI uses. Max gives ${AI_LIMITS.max} a day.` : "Daily AI limit reached. Try again tomorrow.", code: "limit", plan, limit });
     left = limit - used;
-    if (!owner && (await bump("ai_usage", `global_${day}`, null, GLOBAL_DAILY)) === null) return json(503, { error: "AI is at capacity for today. Try again tomorrow.", code: "capacity" });
+    if (!owner && (await bump("ai_usage", `global_${day}`, null, GLOBAL_DAILY)) === null) return failed(503, { error: "AI is at capacity for today. Try again tomorrow.", code: "capacity" });
   } catch (e) { console.error("ai limit", String(e)); return json(503, { error: "AI is unavailable right now. Try again in a minute.", code: "upstream" }); }
 
   const model = Object.hasOwn(MODELS, body.tier) ? MODELS[body.tier] : MODELS.default;
@@ -75,15 +84,16 @@ export default async (req, context) => {
     if (r) console.error("Anthropic error", model, r.status, (await r.text()).slice(0, 300));
     try { r = await call(FAST, BUDGET_MS - (Date.now() - t0)); } catch (e) { console.error("Anthropic fetch", FAST, String(e)); r = null; }
   }
-  if (!r) return json(504, { error: "AI took too long. Try again.", code: "upstream" });
+  if (!r) return failed(504, { error: "AI took too long. Try again.", code: "upstream" });
   if (!r.ok) {
     const t = await r.text();
     console.error("Anthropic error", r.status, t.slice(0, 500));
-    return json(502, { error: r.status === 401 || r.status === 403 ? "AI isn't set up correctly (API key)." : r.status === 429 || r.status === 529 ? "AI is busy right now. Try again in a minute." : "AI service error", code: "upstream" });
+    return failed(502, { error: r.status === 401 || r.status === 403 ? "AI isn't set up correctly (API key)." : r.status === 429 || r.status === 529 ? "AI is busy right now. Try again in a minute." : "AI service error", code: "upstream" });
   }
-  const out = await r.json();
+  let out;
+  try { out = await r.json(); } catch (e) { console.error("Anthropic body", String(e)); return failed(502, { error: "AI service error", code: "upstream" }); }
   console.log("ai ok", String(body.tag || "-").slice(0, 40), Date.now() - t0, "ms", (out.usage && out.usage.output_tokens) || 0, "out tokens", out.stop_reason || "");
   const text = (out.content || []).filter((c) => c.type === "text").map((c) => c.text).join("");
   try { return json(200, { result: parseJSON(text), plan, left }); }
-  catch (e) { return json(502, { error: "AI returned an unreadable answer. Try again.", code: "parse" }); }
+  catch (e) { return failed(502, { error: "AI returned an unreadable answer. Try again.", code: "parse" }); }
 };

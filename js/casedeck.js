@@ -16,7 +16,8 @@ const ai=async body=>{const t=await tok();if(!t)throw Object.assign(new Error("s
   const r=await fetch("/.netlify/functions/casedeck",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+t},body:JSON.stringify(body)});
   const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||(r.status>=500?"AI took too long. Try again.":"AI request failed"));e.code=j.code||r.status;throw e}return j.result};
 const hard=e=>e&&(e.code==="limit"||e.code==="pro"||e.code===400||e.code===402||e.code===401||e.code===403||e.code===429||e.message==="signin");
-const tryAi=async p=>{try{return await ai(p)}catch(e){if(hard(e))throw e;await new Promise(r=>setTimeout(r,1200));return ai(p)}};
+const tryAi=async p=>{try{return await ai(p)}catch(e){if(hard(e))throw e;await new Promise(r=>setTimeout(r,1200));
+  try{return await ai(p)}catch(e2){throw e2&&e2.code==="limit"?e:e2}}}; /* the first try failed on our side: never tell the user they hit their limit */
 
 /* ---------- saved decks (last 10, on this device) ---------- */
 const loadAll=()=>{try{const a=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(a))return a}catch(e){}
@@ -39,7 +40,7 @@ const css=`.cd-g{display:grid;gap:10px}.cd-in{width:100%;font:inherit;border:1px
 .cd-s *{box-sizing:border-box}.cd-s .acc{position:absolute;left:0;top:0;right:0;height:2.2%}
 .cd-s h4{font-size:4.6cqw;line-height:1.2;margin:1% 0 3%;outline:none;font-weight:700}.cd-s [contenteditable]:focus{background:#FFF7D6;outline:none}
 .cd-s ul{margin:0;padding-left:4%;font-size:3.1cqw}.cd-s li{margin:0 0 1.2%}.cd-s .n{position:absolute;right:3%;bottom:2.5%;font-size:2.2cqw}.cd-s .ft{position:absolute;left:5%;bottom:2.5%;font-size:2cqw;opacity:.7}
-.cd-s .as{font-style:italic}.cd-s.t{display:flex;flex-direction:column;justify-content:center;color:#fff}.cd-s.t h4{color:#fff;font-size:6.5cqw}.cd-s.t .cd-sub{font-size:3.4cqw;color:#E6EAF3;margin-top:2%;line-height:1.35}
+.cd-s .as,.cd-qa .as{font-style:italic}.cd-qa .as{color:var(--brass)}.cd-s.t [contenteditable]:focus{color:#13203B}.cd-s.t{display:flex;flex-direction:column;justify-content:center;color:#fff}.cd-s.t h4{color:#fff;font-size:6.5cqw}.cd-s.t .cd-sub{font-size:3.4cqw;color:#E6EAF3;margin-top:2%;line-height:1.35}
 .cd-two{display:flex;gap:4%}.cd-two>div{flex:1;min-width:0}
 .cd-ans{border-radius:3px;padding:2.5% 3%;font-size:3.3cqw;font-weight:700;margin-bottom:3%}
 .cd-pil{display:flex;gap:3%}.cd-pil>div{flex:1;border-top:3px solid;padding-top:2%;font-size:2.9cqw}
@@ -103,6 +104,7 @@ async function build(o){
     if(slides.length<4)throw new Error("short storyline");
     slides[0].type="title";
     const deck={id:"d"+Date.now(),title:String(sl.title||"Case recommendation").slice(0,120),answer:String(sl.answer||"").slice(0,300),who:o.who,q:o.q,theme:o.theme||"navy",slides,full:false,qa:null,src:o.text};
+    flags.head(deck);
     if(!full){saveDeck(deck);try{questEvt&&questEvt("casedeck")}catch(e){}show(deck);return}
     await fillSlides(deck,deck.slides.map((s,i)=>i).filter(i=>deck.slides[i].type!=="title"),(d,n)=>prog(`Writing the slides (${d} of ${n} batches done)…`,.15+.8*d/n));
     deck.full=true;saveDeck(deck);
@@ -118,10 +120,10 @@ async function fillSlides(deck,idx,onProg){
   const groups=[];for(let i=0;i<idx.length;i+=BATCH)groups.push(idx.slice(i,i+BATCH));
   let done=0;onProg&&onProg(0,groups.length);
   await Promise.all(groups.map(async g=>{
-    const r=await tryAi({action:"slides",text:deck.src||"",deck:{title:deck.title,answer:deck.answer,slides:deck.slides.map(z=>({h:z.h,type:z.type}))},idx:g});
+    const r=await tryAi({action:"slides",text:deck.src||"",deck:brief(deck),idx:g});
     (r&&r.slides||[]).forEach(x=>{const i=(+x.n||0)-1;if(g.includes(i))apply(deck.slides[i],x)});
     done++;onProg&&onProg(done,groups.length)}));
-  flagNumbers(deck)}
+  flags.body(deck,idx)}
 
 function apply(s,x){
   s.b=(Array.isArray(x.b)?x.b:[]).slice(0,5).map(v=>String(v).slice(0,220));
@@ -130,45 +132,57 @@ function apply(s,x){
   const t=x.table;s.table=t&&Array.isArray(t.head)&&Array.isArray(t.rows)&&t.head.length>=2&&t.rows.length?{head:t.head.slice(0,4).map(v=>String(v).slice(0,40)),rows:t.rows.slice(0,5).map(r=>t.head.slice(0,4).map((_,j)=>String((r||[])[j]==null?"":r[j]).slice(0,140)))}:null;
   const p=x.phases;s.phases=Array.isArray(p)&&p.length>=2?p.slice(0,4).map(z=>({t:String(z.t||"").slice(0,50),when:String(z.when||"").slice(0,40),d:String(z.d||"").slice(0,180)})):null}
 
-/* a figure that appears nowhere in the case is flagged instead of silently shipped */
-function flagNumbers(deck){
-  const norm=x=>x.replace(/,/g,"").replace(/\.$/,"");
-  const nums=new Set((String(deck.src||"").match(/\d[\d,.]*/g)||[]).map(norm));
-  const bad=str=>(String(str).match(/\d[\d,.]*/g)||[]).map(norm).filter(x=>x.length>1&&!nums.has(x)).length>0;
-  const fix=v=>/^(Assumption|Check):/i.test(v)||!bad(v)?v:"Check: "+v;
-  deck.slides.forEach(s=>{s.b=(s.b||[]).map(fix);
-    if(s.table)s.table.rows=s.table.rows.map(r=>r.map(c=>bad(c)&&!/^(Assumption|Check):/i.test(c)?"Check: "+c:c));
-    if(s.phases)s.phases.forEach(p=>{p.d=fix(p.d)});
-    if(s.chart&&s.chart.items.some(it=>!nums.has(norm(String(it.v)))))s.chart.check=true})}
+/* ---------- a figure that appears nowhere in the case is flagged, never silently shipped ----------
+   Runs once, on text the AI just wrote (head = storyline, body = the slides just written, qa = judge Q&A), so a line
+   the user checked and cleared is not flagged again when another slide is rewritten. */
+const warn=v=>/^(Assumption|Check):/i.test(v), unflag=v=>String(v||"").replace(/^Check:\s*/i,"");
+const flags=(()=>{
+  const key=x=>String(Math.abs(parseFloat(String(x).replace(/,/g,"")))); /* 1,250 = 1250, 96.0 = 96 */
+  const FIG=/([$€£¥]\s?)?(\d[\d,.]*)(\s?(?:%|(?:percent|bps|pp|x|thousand|million|billion|[mb]n?|k)\b))?/gi;
+  const make=d=>{
+    const known=new Set((`${d.src||""} ${d.q||""}`.match(/\d[\d,.]*/g)||[]).map(key)), miss=v=>!known.has(key(v));
+    /* one digit alone just counts things ("3 pillars"); with a unit it is a figure ("5%", "$3") */
+    const bad=v=>[...String(v||"").matchAll(FIG)].some(m=>miss(m[2])&&(m[1]||m[3]||m[2].replace(/\D/g,"").length>1));
+    return {miss,bad,mark:v=>!v||warn(v)||!bad(v)?v:"Check: "+v}};
+  return {
+    head(d){const {mark}=make(d);d.title=mark(d.title);d.answer=mark(d.answer);d.slides.forEach((s,i)=>{if(i)s.h=mark(s.h)})},
+    body(d,idx){const {miss,bad,mark}=make(d);idx.forEach(i=>{const s=d.slides[i];
+      s.b=(s.b||[]).map(mark);s.notes=mark(s.notes);
+      if(s.table)s.table.rows=s.table.rows.map(r=>r.map(mark));
+      if(s.phases)s.phases.forEach(p=>{p.t=mark(p.t);p.d=mark(p.d)}); /* "when" is the plan's own timeline, not a case fact */
+      if(s.chart&&(bad(s.chart.label)||s.chart.items.some(it=>miss(it.v)||bad(it.k))))s.chart.check=true})},
+    qa(d){const {mark}=make(d);(d.qa||[]).forEach(x=>{x.q=mark(x.q);x.a=mark(x.a)})}}})();
+/* what the AI gets back: the same storyline without our Check marks */
+const brief=d=>({title:unflag(d.title),answer:unflag(d.answer),slides:d.slides.map(z=>({h:unflag(z.h),type:z.type}))});
 
 /* ---------- preview ---------- */
-const warn=v=>/^(Assumption|Check):/i.test(v);
 function bodyHTML(d,s,i){const T=th(d),c="#"+T.accent,dk="#"+T.dark,w="#"+T.warn;
   const li=(arr,p)=>`<ul>${arr.map((b,j)=>`<li contenteditable data-p="${i}.${p}.${j}"${warn(b)?` class="as" style="color:${w}"`:""}>${E(b)}</li>`).join("")}</ul>`;
   const chart=s.chart?`<div class="cd-ch"><div class="cap" style="color:${dk}">${E(s.chart.label)}${s.chart.unit?` (${E(s.chart.unit)})`:""}${s.chart.check?` <span style="color:${w}">· Check figures</span>`:""}</div><div class="cd-bars">${(()=>{const mx=Math.max(...s.chart.items.map(x=>Math.abs(x.v)))||1;return s.chart.items.map(x=>`<div><span>${E(x.v)}</span><u style="height:${Math.max(3,Math.abs(x.v)/mx*85)}%;background:${c}"></u><span>${E(x.k)}</span></div>`).join("")})()}</div></div>`:"";
-  if(s.type==="exec")return `<div class="cd-ans" style="background:#${T.soft};color:${dk}">${E(d.answer)}</div><div class="cd-pil">${(s.b.length?s.b:["",""]).slice(0,3).map((b,j)=>`<div style="border-top:3px solid ${c}" contenteditable data-p="${i}.b.${j}"${warn(b)?` class="as"`:""}>${E(b)}</div>`).join("")}</div>`;
+  if(s.type==="exec")return `<div class="cd-ans${warn(d.answer)?" as":""}" style="background:#${T.soft};color:${warn(d.answer)?w:dk}" contenteditable data-p="answer">${E(d.answer)}</div><div class="cd-pil">${(s.b.length?s.b:["",""]).slice(0,3).map((b,j)=>`<div style="border-top:3px solid ${c}" contenteditable data-p="${i}.b.${j}"${warn(b)?` class="as"`:""}>${E(b)}</div>`).join("")}</div>`;
   if(s.table)return `<table class="cd-tb"><tr>${s.table.head.map(h=>`<th style="background:${dk}">${E(h)}</th>`).join("")}</tr>${s.table.rows.map((r,ri)=>`<tr>${r.map((v,ci)=>`<td contenteditable data-p="${i}.t.${ri}.${ci}"${warn(v)?` style="color:${w};font-style:italic"`:""}>${E(v)}</td>`).join("")}</tr>`).join("")}</table>${s.b.length&&s.table.rows.length<4?`<div style="margin-top:3%">${li(s.b.slice(0,2),"b")}</div>`:""}`;
   if(s.phases)return `<div class="cd-ph">${s.phases.map((p,j)=>`<div><b style="background:${j===0?dk:c}" contenteditable data-p="${i}.ph.${j}.t">${E(p.t)}</b><i contenteditable data-p="${i}.ph.${j}.when">${E(p.when)}</i><span contenteditable data-p="${i}.ph.${j}.d"${warn(p.d)?` style="color:${w};font-style:italic"`:""}>${E(p.d)}</span></div>`).join("")}</div>`;
   if(chart)return `<div class="cd-two"><div>${li(s.b,"b")}</div><div>${chart}</div></div>`;
   return li(s.b,"b")}
 function slideHTML(d,s,i,locked){const T=th(d);
-  if(s.type==="title"||i===0)return `<div class="cd-s t" style="background:#${T.dark}"><h4 contenteditable data-p="title">${E(d.title)}</h4><div class="cd-sub">${E(d.answer)}</div>${d.who?`<div class="cd-sub" style="margin-top:8%">${E(d.who)}</div>`:""}</div>`;
-  return `<div class="cd-s"><div class="acc" style="background:#${T.accent}"></div><h4 style="color:#${T.dark}" contenteditable data-p="${i}.h">${E(s.h)}</h4>${locked?`<ul><li>Supporting proof from your case</li><li>Chart, table or roadmap for this point</li><li>Speaker notes</li></ul><div class="cd-lock">🔒 Full slide with Pro</div>`:bodyHTML(d,s,i)}<span class="ft" style="color:#${T.muted}">${E(d.who||"")}</span><span class="n" style="color:#${T.muted}">${i+1}</span></div>`}
+  if(s.type==="title"||i===0)return `<div class="cd-s t" style="background:#${T.dark}"><h4 contenteditable data-p="title"${warn(d.title)?` class="as"`:""}>${E(d.title)}</h4><div class="cd-sub${warn(d.answer)?" as":""}" contenteditable data-p="answer">${E(d.answer)}</div>${d.who?`<div class="cd-sub" style="margin-top:8%">${E(d.who)}</div>`:""}</div>`;
+  return `<div class="cd-s"><div class="acc" style="background:#${T.accent}"></div><h4 style="color:#${warn(s.h)?T.warn:T.dark}"${warn(s.h)?` class="as"`:""} contenteditable data-p="${i}.h">${E(s.h)}</h4>${locked?`<ul><li>Supporting proof from your case</li><li>Chart, table or roadmap for this point</li><li>Speaker notes</li></ul><div class="cd-lock">🔒 Full slide with Pro</div>`:bodyHTML(d,s,i)}<span class="ft" style="color:#${T.muted}">${E(d.who||"")}</span><span class="n" style="color:#${T.muted}">${i+1}</span></div>`}
 
 function show(d){
   const full=d.full&&pro(), locked=!d.full;
-  openPanel(`<div class="label">Case comp deck</div><h2>${E(d.title)}</h2><p class="sub">${E(d.answer)}</p>
-  ${locked?`<div class="cd-qa" style="border-left:3px solid var(--brass)"><b>Your storyline is ready. Unlock the full deck with Pro.</b><p>Pro writes every slide from your case (charts, option and risk tables, a roadmap), adds speaker notes and the questions judges will ask, and exports to PowerPoint and PDF.</p><div class="actions" style="margin:8px 0 0"><button class="btn" id="cdUp">${pro()?"Build the full deck":"Unlock with Pro"}</button></div></div>`
-  :`<p class="cd-meta">Click any title, bullet or table cell to edit it. Italic lines marked "Assumption" or "Check" use a figure not found in your case: verify or replace them before you present.</p>`}
+  openPanel(`<div class="label">Case comp deck</div><h2 data-m="title">${E(d.title)}</h2><p class="sub" data-m="answer">${E(d.answer)}</p>
+  ${locked?`<div class="cd-qa" style="border-left:3px solid var(--brass)"><b>Your storyline is ready. Unlock the full deck with Pro.</b><p>Pro writes every slide from your case (charts, option and risk tables, a roadmap), adds speaker notes and the questions judges will ask, and exports to PowerPoint and PDF.</p><div class="actions" style="margin:8px 0 0"><button class="btn" id="cdUp">${pro()?"Build the full deck":"Unlock with Pro"}</button></div></div>${[d.title,d.answer,...d.slides.map(x=>x.h)].some(warn)?`<p class="cd-meta">Lines marked "Check" use a figure not found in your case.</p>`:""}`
+  :`<p class="cd-meta">Click any text to edit it. Anything marked "Assumption" or "Check" (speaker notes and Q&amp;A too) uses a figure not found in your case: verify or replace it, then delete the mark, before you present.</p>`}
   <div class="cd-row" style="margin:10px 0"><label>Style <select class="cd-in" id="cdTh2" style="width:auto;padding:5px">${Object.entries(THEMES).map(([k,v])=>`<option value="${k}"${k===d.theme?" selected":""}>${v.name}</option>`).join("")}</select></label></div>
   <div class="cd-slides">${d.slides.map((s,i)=>`<div class="cd-wrap">${slideHTML(d,s,i,locked)}${!locked&&i>0?`<textarea class="cd-notes" rows="2" data-notes="${i}" placeholder="Speaker notes">${E(s.notes||"")}</textarea><div class="cd-tools"><button class="ghost sm" data-re="${i}">↻ Rewrite slide</button></div>`:""}</div>`).join("")}</div>
-  ${d.qa&&d.qa.length?`<div class="label">Judge Q&amp;A prep</div>${d.qa.map(x=>`<div class="cd-qa"><b>${E(x.q)}</b><p>${E(x.a)}</p></div>`).join("")}`:""}
+  ${d.qa&&d.qa.length?`<div class="label">Judge Q&amp;A prep</div>${d.qa.map((x,j)=>`<div class="cd-qa"><b contenteditable data-p="qa.${j}.q"${warn(x.q)?` class="as"`:""}>${E(x.q)}</b><p contenteditable data-p="qa.${j}.a"${warn(x.a)?` class="as"`:""}>${E(x.a)}</p></div>`).join("")}`:""}
   <div class="actions" style="flex-wrap:wrap">${locked?"":`<button class="btn" id="cdDl">Download PowerPoint</button><button class="ghost" id="cdPdf">Download PDF</button><button class="ghost" id="cdTxt">Copy outline</button>${d.qa&&d.qa.length?"":`<button class="ghost" id="cdQa">Prep judge Q&amp;A</button>`}`}<button class="ghost" id="cdNew">New deck</button></div><div id="cdMsg"></div>`);
   panel.classList.add("wide");
   const persist=()=>saveDeck(d);
   q$("#cdTh2").onchange=e=>{d.theme=e.target.value;persist();show(d)};
   panel.querySelectorAll("[data-p]").forEach(el=>el.oninput=()=>{const v=el.textContent.trim(),p=el.dataset.p.split(".");
-    if(p[0]==="title")d.title=v;else{const s=d.slides[+p[0]];if(!s)return;
+    if(p[0]==="title"||p[0]==="answer"){d[p[0]]=v;panel.querySelectorAll(`[data-p="${p[0]}"],[data-m="${p[0]}"]`).forEach(x=>{if(x!==el)x.textContent=v})}
+    else if(p[0]==="qa"){if(d.qa&&d.qa[+p[1]])d.qa[+p[1]][p[2]]=v}else{const s=d.slides[+p[0]];if(!s)return;
       if(p[1]==="h")s.h=v;else if(p[1]==="b")s.b[+p[2]]=v;else if(p[1]==="t"&&s.table)s.table.rows[+p[2]][+p[3]]=v;else if(p[1]==="ph"&&s.phases)s.phases[+p[2]][p[3]]=v}
     persist()});
   panel.querySelectorAll("[data-notes]").forEach(el=>el.oninput=()=>{d.slides[+el.dataset.notes].notes=el.value;persist()});
@@ -184,8 +198,8 @@ function show(d){
     q$("#cdPdf").onclick=()=>{if(gate())printPdf(d)};
     q$("#cdTxt").onclick=async()=>{if(!gate())return;try{await navigator.clipboard.writeText(outline(d));toast("Outline copied")}catch(e){toast("Couldn't copy. Try again.")}};
     const qa=q$("#cdQa");if(qa)qa.onclick=async()=>{if(!gate())return;qa.disabled=true;qa.textContent="Thinking like a judge…";
-      try{const r=await tryAi({action:"qa",text:d.src||"",deck:{title:d.title,answer:d.answer,slides:d.slides.map(z=>({h:z.h,type:z.type}))}});
-        d.qa=(r&&r.qa||[]).slice(0,8).map(x=>({q:String(x.q||"").slice(0,240),a:String(x.a||"").slice(0,600)})).filter(x=>x.q);persist();show(d)}
+      try{const r=await tryAi({action:"qa",text:d.src||"",deck:brief(d)});
+        d.qa=(r&&r.qa||[]).slice(0,8).map(x=>({q:String(x.q||"").slice(0,240),a:String(x.a||"").slice(0,600)})).filter(x=>x.q);flags.qa(d);persist();show(d)}
       catch(e){console.error(e);qa.disabled=false;qa.textContent="Prep judge Q&A";msg(e&&e.code==="limit"?e.message:"Q&A prep is busy right now. Try again in a minute.")}};
     panel.querySelectorAll("[data-re]").forEach(b=>b.onclick=async()=>{if(!gate())return;const i=+b.dataset.re;b.disabled=true;b.textContent="Rewriting…";
       try{await fillSlides(d,[i]);persist();show(d)}catch(e){console.error(e);b.disabled=false;b.textContent="↻ Rewrite slide";msg(e&&e.code==="limit"?e.message:"Couldn't rewrite that slide. Try again.")}});
@@ -213,23 +227,23 @@ function printPdf(d){
 
 function loadLib(){return window.PptxGenJS?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="/vendor/pptxgen.bundle.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 async function pptx(d){
-  await loadLib();const P=new PptxGenJS();P.layout="LAYOUT_WIDE";P.title=d.title;P.company=d.who||"";
+  await loadLib();const P=new PptxGenJS();P.layout="LAYOUT_WIDE";P.title=unflag(d.title);P.company=d.who||"";
   const T=th(d),F="Calibri",W=13.333;
   const txt=(v,o)=>({text:v,options:Object.assign({color:warn(v)?T.warn:T.text,italic:warn(v)},o||{})});
   const foot=(sl,i)=>{sl.addText(String(i+1),{x:W-1.1,y:7.0,w:0.6,h:0.3,fontFace:F,fontSize:10,color:T.muted,align:"right"});if(d.who)sl.addText(d.who,{x:0.5,y:7.0,w:6,h:0.3,fontFace:F,fontSize:9,color:T.muted})};
   const head=(sl,s)=>{sl.addShape(P.ShapeType.rect,{x:0,y:0,w:W,h:0.12,fill:{color:T.accent},line:{color:T.accent}});
-    sl.addText(s.h,{x:0.5,y:0.3,w:W-1,h:1.05,fontFace:F,fontSize:24,bold:true,color:T.dark,valign:"top",fit:"shrink"})};
+    sl.addText(s.h,{x:0.5,y:0.3,w:W-1,h:1.05,fontFace:F,fontSize:24,bold:true,color:warn(s.h)?T.warn:T.dark,italic:warn(s.h),valign:"top",fit:"shrink"})};
   const fs=(arr,w)=>{const n=arr.join(" ").length*(12.3/w);return n>900?13:n>650?14:n>450?16:18};
   const bullets=(sl,arr,x,y,w,h)=>{if(arr.length)sl.addText(arr.map(b=>txt(b,{bullet:true})),{x,y,w,h,fontFace:F,fontSize:fs(arr,w),valign:"top",paraSpaceAfter:10})};
   d.slides.forEach((s,i)=>{const sl=P.addSlide();if(s.notes)sl.addNotes(s.notes);
     if(i===0||s.type==="title"){sl.background={color:T.dark};
-      sl.addText(d.title,{x:0.7,y:2.0,w:W-1.4,h:1.3,fontFace:F,fontSize:38,bold:true,color:"FFFFFF",fit:"shrink"});
-      if(d.answer)sl.addText(d.answer,{x:0.7,y:3.4,w:W-1.4,h:1.1,fontFace:F,fontSize:18,color:"E6EAF3",fit:"shrink"});
+      sl.addText(d.title,{x:0.7,y:2.0,w:W-1.4,h:1.3,fontFace:F,fontSize:38,bold:true,color:"FFFFFF",italic:warn(d.title),fit:"shrink"});
+      if(d.answer)sl.addText(d.answer,{x:0.7,y:3.4,w:W-1.4,h:1.1,fontFace:F,fontSize:18,color:"E6EAF3",italic:warn(d.answer),fit:"shrink"});
       if(d.who)sl.addText(d.who,{x:0.7,y:6.3,w:W-1.4,h:0.5,fontFace:F,fontSize:14,color:"C9D3EA"});return}
     head(sl,s);
     if(s.type==="exec"){
       sl.addShape(P.ShapeType.rect,{x:0.5,y:1.5,w:W-1,h:1.0,fill:{color:T.soft},line:{color:T.soft}});
-      sl.addText(d.answer,{x:0.7,y:1.5,w:W-1.4,h:1.0,fontFace:F,fontSize:18,bold:true,color:T.dark,valign:"middle",fit:"shrink"});
+      sl.addText(d.answer,{x:0.7,y:1.5,w:W-1.4,h:1.0,fontFace:F,fontSize:18,bold:true,color:warn(d.answer)?T.warn:T.dark,italic:warn(d.answer),valign:"middle",fit:"shrink"});
       const pil=s.b.slice(0,3),pw=(W-1-0.5*(pil.length-1))/Math.max(1,pil.length);
       pil.forEach((b,j)=>{const x=0.5+j*(pw+0.5);sl.addShape(P.ShapeType.rect,{x,y:2.9,w:pw,h:0.08,fill:{color:T.accent},line:{color:T.accent}});
         const m=String(b).match(/^([^:]{2,40}):\s*(.*)$/);
@@ -250,8 +264,8 @@ async function pptx(d){
     }else bullets(sl,s.b,0.5,1.6,W-1,4.9);
     foot(sl,i)});
   if(d.qa&&d.qa.length){const sl=P.addSlide();head(sl,{h:"Appendix: questions we expect from the judges"});
-    sl.addText(d.qa.flatMap(x=>[{text:x.q,options:{bold:true,color:T.dark,breakLine:true}},{text:x.a,options:{color:T.text,breakLine:true,paraSpaceAfter:8}}]),{x:0.5,y:1.45,w:W-1,h:5.4,fontFace:F,fontSize:d.qa.map(x=>x.q+x.a).join(" ").length>1600?11:13,valign:"top"});foot(sl,d.slides.length)}
-  await P.writeFile({fileName:(d.title||"case-deck").replace(/[^\w\- ]+/g,"").trim().slice(0,60)+".pptx"});
+    sl.addText(d.qa.flatMap(x=>[txt(x.q,{bold:true,color:warn(x.q)?T.warn:T.dark,breakLine:true}),txt(x.a,{breakLine:true,paraSpaceAfter:8})]),{x:0.5,y:1.45,w:W-1,h:5.4,fontFace:F,fontSize:d.qa.map(x=>x.q+x.a).join(" ").length>1600?11:13,valign:"top"});foot(sl,d.slides.length)}
+  await P.writeFile({fileName:(unflag(d.title)||"case-deck").replace(/[^\w\- ]+/g,"").trim().slice(0,60)+".pptx"});
   try{questEvt&&questEvt("casedeck_dl")}catch(e){}}
 
 /* ---------- entry: Toolkit card + #casedeck / ?tool=casedeck deep links ---------- */
@@ -262,5 +276,5 @@ try{addCard()}catch(e){}
 const want=()=>location.hash==="#casedeck"||new URLSearchParams(location.search).get("tool")==="casedeck";
 const open=()=>{if(want())setTimeout(home,400)};
 window.addEventListener("hashchange",open);if(document.readyState==="complete")open();else window.addEventListener("load",open);
-window.MA_CASEDECK={home,show,build,pptx,outline,printPdf};
+window.MA_CASEDECK={home,show,build,pptx,outline,printPdf,fillSlides,flags};
 })();

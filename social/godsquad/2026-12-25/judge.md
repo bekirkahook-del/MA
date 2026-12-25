@@ -23,3 +23,13 @@
   - The ending is a CTA card (mnaprep.com, next episode, AI-animated). No stats to check.
   - −19: the waiters at ~24-26 s are near-identical clone faces; Jake's face proportions drift between shots (huge nose close-up at ~13 s); the restaurant and street scenes drift toward a flatter look than the office shots.
 - No video is missing: both directors' slots and the 6 PM episode are queued.
+
+## ARGUS PM run, Dec 25, 3:41 PM ET
+
+- **No new video to judge.**
+- **Still queued:**
+  - Jake ep7: TT 483656963, IG 483657422, FB 483657598, 6:00 PM. Judged this morning at 81, passed, left queued.
+- **Already published:**
+  - question-1: TT 7723335114062581022, IG DhYmrCDOYym, FB 1198707429373181.
+  - six-way-tie: posted at 12 PM.
+- **Next to judge:** the Dec 26 videos (11% to 28% at 12 PM, Midwest top 10 at 8:30 PM) are already queued. The Dec 26 AM run will judge them.

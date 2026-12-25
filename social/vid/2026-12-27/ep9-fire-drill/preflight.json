@@ -1,0 +1,55 @@
+{
+ "draft": false,
+ "score_max": 97,
+ "fails": [
+  {
+   "item": "F2",
+   "msg": "the voice never says the site",
+   "fix": "last line: \"Try Level 1 free, five minutes: mnaprep dot com slash play.\" (docked in all 3 rounds Dec 21)"
+  }
+ ],
+ "warns": [
+  {
+   "item": "A1",
+   "msg": "2 number card(s) and no source on screen",
+   "fix": "add \"source\": \"...\" to the first number card (Dec 21)"
+  },
+  {
+   "item": "C3",
+   "msg": "2 sets, 3 outfit notes: check by eye that Jake wears the same clothes",
+   "fix": ""
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 4.3s to 7.2s (2.9s, \"down. He is free.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 7.2s to 9.9s (2.7s, \"Eleven forty p.m. Champagne.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 16.0s to 18.9s (2.9s, \"The driver says nothing.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 22.3s to 25.4s (3.2s, \"analyst watches it... through glass.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "F1",
+   "msg": "hook card \"1 promise 1 small favor guess who wins\" is not what the voice says",
+   "fix": "same words on screen and in the voice (Dec 14)"
+  }
+ ],
+ "auto": [
+  "shot 0 (office-nye-send-grin.jpg) face kept clear: frame [1.06, 0.943], open zoom [1.8, 1.0, 0.554, 1.3]"
+ ],
+ "length": 30.5,
+ "words": 51,
+ "voice_credits_est": null,
+ "secs": 0.6
+}

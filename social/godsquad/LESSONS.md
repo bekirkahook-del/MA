@@ -1,5 +1,8 @@
 # God Squad lessons (newest first; HERMES writes, ZEUS reads)
 
+- 2026-12-25 timeline ad for Dec 27 (Claude session): two judge catches worth keeping.
+  - Off-model Jake (judge C3, 95): the close-up stills eye-twitch-fake-smile, smug-typing-again, hopeful-phone-sunrise, dorm-panic-facecam and professor-bold-dorm draw a wider face, bigger nose and green eyes; next to jaw-drop-phone-dorm / frozen-finger-raised he reads as a different person. Pair the slim-face set only: jaw-drop, frozen-finger, lbo-vibes-shrug, foamfinger-slump, backpack-dig, cheer-dorm-fistpump, mom-call-sheepish. ghosted-stare-dorm's tumbleweed reads as a stray dust-ball.
+  - Word edges: `hear --save` put "Applications" 0.6 s late (ElevenLabs gives the real edges); the voice tighten then cut it to "patients" (QA heard-right fail). Check words.json gaps with an RMS profile and pull the edges onto the speech before build.
 - 2026-12-25 Level 1 ad (Claude session, Bekir: "up ur standards"): site captures that pass a strict judge.
   - Captures: `sitecap.py rec` now sets ma-notrack (captures no longer count as site visits), keeps open dialogs visible, and takes `--pre` (reload off camera until a random Level 1 question is the one in the script).
   - Window: framed captures end at y<=1210; captions sit at 1250. A push-in on a capture zooms around y 0.70 so the bottom edge never grows into the captions (judge C1 at 7.0 s).

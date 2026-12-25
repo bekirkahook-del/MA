@@ -6,9 +6,9 @@ The radar says what's hot, never what's true: every number in a video still need
 Samples: 26.
 
 ## ZEUS: ride now (core audience, before the peak)
-1. **Hedge Fund Legend Reveals His 2-Step Trading Rule** (EARLY, youtube, 4 samples) - "27x this channel's normal views/hour, 22 h old" https://youtube.com/watch?v=fY5MjgKEjps
-2. **Inside the AI Chip Hedge Fund Trade that Made (and Lost) Billions** (EARLY, youtube, 4 samples) - "7.1x this channel's normal views/hour, 24 h old" https://youtube.com/watch?v=MxNHn7xWyDg
-3. **China Made a Survival Show for Finance Interns** (EARLY, youtube, 10 samples) - "64.4x this channel's normal views/hour, 69 h old" https://youtube.com/watch?v=UPAXTABAbNo
+1. **Hedge Fund Portfolio Manager: Huge Pay, Brutal Pressure #shorts** (NEW, youtube, 1 sample) - "4.5x this channel's normal views/hour, 1 h old" https://youtube.com/watch?v=NEPEjXecdwM
+2. **IPOs** (EARLY, news-name, 23 samples) - "Upcoming IPOs and Other Issues in Nepal: The SEBON Pipeline" https://news.google.com/search?q=IPOs
+3. **Price** (EARLY, news-name, 18 samples) - "ESBL Share Price Today - Escorts Investment Bank Ltd" https://news.google.com/search?q=Price
 
 ## ZEUS: last call (peak is close)
 None.
@@ -16,32 +16,32 @@ None.
 ## Board
 | Stage | Topic | Growth | Call | Fit | Sources | Based on | Source URL |
 |---|---|---|---|---|---|---|---|
-| EARLY | Hedge Fund Legend Reveals His 2-Step Trading Rule | +45373261693694%/day | ride now | core | youtube | 4 samples | https://youtube.com/watch?v=fY5MjgKEjps |
-| EARLY | Inside the AI Chip Hedge Fund Trade that Made (and Lost) Billions | +1912493641744%/day | ride now | core | youtube | 4 samples | https://youtube.com/watch?v=MxNHn7xWyDg |
-| EARLY | SHOPPERS FILL THE CART, CANCEL THE HOUSE: The Job Market Warning | +44136714346343864%/day | ride now | near | youtube | 4 samples | https://youtube.com/watch?v=TkVcq1Z7gTA |
-| EARLY | Learn Business Analyst Full Course / Business Analyst Tutorial For Beg | +2894676264175923%/day | ride now | near | youtube | 5 samples | https://youtube.com/watch?v=t-oDTPakyGM |
-| EARLY | Must Read Finance Books in 2027 | +2815788299710211%/day | ride now | near | youtube | 7 samples | https://youtube.com/watch?v=-aFlo6oyjpU |
-| EARLY | JPM | +5129%/day | ride now | core | news-name | 9 samples | https://news.google.com/search?q=JPM |
-| EARLY | S&P | +136170%/day | ride now | near | news-name | 7 samples | https://news.google.com/search?q=S%26P |
-| EARLY | Goldman | +464%/day | ride now | core | news-name | 26 samples | https://news.google.com/search?q=Goldman |
-| EARLY | NASDAQ | +402%/day | ride now | core | news-name | 25 samples | https://news.google.com/search?q=NASDAQ |
-| EARLY | IPOs | +145%/day | ride now | core | news-name | 22 samples | https://news.google.com/search?q=IPOs |
-| EARLY | $OMER | +28110%/day | ride now | near | stocktwits | 3 samples | https://stocktwits.com/symbol/OMER |
-| EARLY | $ZEC.X | +1063%/day | ride now | near | stocktwits | 10 samples | https://stocktwits.com/symbol/ZEC.X |
-| EARLY | finance major umd | +95%/day | ride now | core | autocomplete | 15 samples | https://www.google.com/search?q=finance%20major%20umd |
-| EARLY | finance major gmu | +90%/day | ride now | core | autocomplete | 15 samples | https://www.google.com/search?q=finance%20major%20gmu |
-| EARLY | $TAO.X | +200%/day | ride now | near | stocktwits | 17 samples | https://stocktwits.com/symbol/TAO.X |
-| EARLY | $HL | +89%/day | ride now | near | stocktwits | 22 samples | https://stocktwits.com/symbol/HL |
-| EARLY | $JASMY.X | +87%/day | ride now | near | stocktwits | 23 samples | https://stocktwits.com/symbol/JASMY.X |
-| EARLY | finance major requirements umd | +79%/day | ride now | core | autocomplete | 15 samples | https://www.google.com/search?q=finance%20major%20requirements%20umd |
+| RISING | How to Backtest Trading Strategies Using AI / Kite MCP | +21757049409%/day | ride now | near | youtube | 2 samples | https://youtube.com/watch?v=NJgRuCgcVkw |
+| RISING | S&P JUST DOWNGRADED NVIDIA — And It Has Nothing To Do With Chips! | +161733406%/day | ride now | near | youtube | 2 samples | https://youtube.com/watch?v=kW7JeaSgR_I |
+| EARLY | Ian Lance / ‘It’s time for investors to back Britain’ / MoneyWeek Talk | +277871%/day | ride now | near | youtube | 9 samples | https://youtube.com/watch?v=tnB-GD-Z2M0 |
+| EARLY | Can John Healey fix the UK economy? | +156359%/day | ride now | near | youtube | 9 samples | https://youtube.com/watch?v=juoCegLYHHM |
+| RISING | Why Ex-Aetna CEO Wants to End Employer Health Plans / WSJ Leadership I | +2779%/day | ride now | near | youtube | 2 samples | https://youtube.com/watch?v=i2WuMdczWqM |
+| EARLY | IPOs | +314%/day | ride now | core | news-name | 23 samples | https://news.google.com/search?q=IPOs |
+| EARLY | Price | +202%/day | ride now | core | news-name | 18 samples | https://news.google.com/search?q=Price |
+| EARLY | NASDAQ | +230%/day | ride now | core | news-name | 26 samples | https://news.google.com/search?q=NASDAQ |
+| EARLY | Fund | +1235%/day | ride now | near | news-name | 16 samples | https://news.google.com/search?q=Fund |
+| SPIKE | #jobs | +96%/day | ride now | near | mastodon | 26 samples | https://mastodon.social/tags/jobs |
+| EARLY | $UEC | +10507%/day | ride now | near | ticker | 4 samples | https://finance.yahoo.com/quote/UEC |
+| NEW | CESVX | +0%/day | watch / ride | core | news-name | 1 sample | https://news.google.com/search?q=CESVX |
+| EARLY | $PNUT.X | +434%/day | ride now | near | stocktwits | 13 samples | https://stocktwits.com/symbol/PNUT.X |
+| EARLY | $VRTX | +971%/day | ride now | near | stocktwits | 9 samples | https://stocktwits.com/symbol/VRTX |
+| EARLY | $JASMY.X | +136%/day | ride now | near | stocktwits | 24 samples | https://stocktwits.com/symbol/JASMY.X |
+| EARLY | finance major iowa state | +59%/day | ride now | core | autocomplete | 20 samples | https://www.google.com/search?q=finance%20major%20iowa%20state |
+| EARLY | $CRVS | +83%/day | ride now | near | stocktwits | 23 samples | https://stocktwits.com/symbol/CRVS |
+| EARLY | finance internships des moines | +53%/day | ride now | core | autocomplete | 20 samples | https://www.google.com/search?q=finance%20internships%20des%20moines |
 
 ## Too late (peaked or fading: do not chase)
-- NYSE (PEAK, news-name)
-- wall street oasis (FADING, autocomplete)
-- Daily Stock Market News (23 December 2026): Crude Oil Jumps, Nvidia Downgrade, SJVN, Maruti (FADING, youtube)
-- Clean Bank Statements With Claude in Excel & Power Query (FADING, youtube)
-- List of S&P 500 companies (FADING, wikipedia)
-- JPMorgan Chase (FADING, news-name)
+- Hedge Fund Legend Reveals His 2-Step Trading Rule (PEAK, youtube)
+- SHOPPERS FILL THE CART, CANCEL THE HOUSE: The Job Market Warning (PEAK, youtube)
+- Must Read Finance Books in 2027 (PEAK, youtube)
+- Learn Business Analyst Full Course | Business Analyst Tutorial For Beginners 2026-27 | Intellipaat (PEAK, youtube)
+- Why is Japan’s stock market outperforming? (PEAK, youtube)
+- $UUUU (FADING, stocktwits)
 
-Sources that answered: autocomplete, stocktwits, google-trends, yahoo-trending, bluesky, hackernews, youtube, wikipedia, mastodon, google-news. Signals: autocomplete 73, stocktwits 20, google-trends 10, ticker 15, bluesky 10, youtube 63, news-volume 10, wikipedia 7, mastodon 12, news-name 15.
+Sources that answered: autocomplete, google-trends, bluesky, stocktwits, yahoo-trending, hackernews, youtube, wikipedia, mastodon, google-news. Signals: autocomplete 73, google-trends 10, bluesky 10, stocktwits 20, ticker 15, youtube 60, news-volume 10, wikipedia 7, mastodon 12, news-name 15.
 

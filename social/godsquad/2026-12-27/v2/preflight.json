@@ -1,13 +1,7 @@
 {
  "draft": false,
- "score_max": 95,
- "fails": [
-  {
-   "item": "C4",
-   "msg": "orphan caption \"it.\" at 6.3s",
-   "fix": "add a \"phrases\" pair that keeps it with the next word (Dec 13)"
-  }
- ],
+ "score_max": 100,
+ "fails": [],
  "warns": [],
  "auto": [
   "hook card at 0.00s moved to y=1030-1311 (ended at y=1581)",

@@ -4,13 +4,13 @@
  "shots": 14,
  "rendered": 0,
  "cached": 14,
- "segments_drawn": 8,
+ "segments_drawn": 2,
  "timings_s": {
   "voice": 0.2,
   "shots": 0.0,
-  "composite": 19.1,
-  "audio+mux": 1.3,
-  "total": 29.0
+  "composite": 9.0,
+  "audio+mux": 1.5,
+  "total": 19.8
  },
  "qa": {
   "resolution 1080x1920": {
@@ -98,8 +98,7 @@
   "for engineers.",
   "Business?",
   "Never.",
-  "Four people hearted",
-  "it.",
+  "Four people hearted it.",
   "U.S. News 2027,",
   "undergrad business.",
   "Number one:",
@@ -121,5 +120,5 @@
   "at mnaprep.com/play"
  ],
  "sheet": "/home/user/MA/social/godsquad/2026-12-27/v2/out/v2-mit-wrong.sheet.jpg",
- "build": "98201dc5"
+ "build": "f5d0ebaa"
 }

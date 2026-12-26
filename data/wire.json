@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T16:56:33Z",
+  "updated": "2026-12-26T16:54:50Z",
   "TICKER_DATE": "Nov 20",
   "TICKER": [
     [
@@ -109,23 +109,50 @@
     ]
   ],
   "RECAP": {
-    "d": "Dec 23",
-    "t": "Dec 23 close: S&P 500 7,378.44, up 0.82%; Dow 50,106.46, up 0.65%; Nasdaq Composite 25,028.96, up 1.14%. The Philadelphia Semiconductor Index rose 1.74% to 9,831.26 as chip stocks recovered from Tuesday's selloff. November PCE showed core prices up 0.2% on the month and 3.4% on the year, a three-year high; headline PCE was 3.8% on the year (Global Signal, Eurasia Business News, StockTitan)."
+    "d": "Dec 24",
+    "t": "Dec 24 close (1pm ET half-day): S&P 500 7,430.93, up 0.7%; Dow 50,539.15, up 0.9%; Nasdaq Composite 25,187.15, up 0.6%; Russell 2000 2,701.40, up 0.5%. All 11 S&P sectors rose; 438 stocks rose and 60 fell, and volume was light at about 10.42 billion shares. The VIX fell 5.4% to 14.83 and the 10-year yield was near 5.03% (AP via La Nacion, Kalkine)."
   },
   "CAL": [
     [
-      "Fri Dec 25",
-      "Christmas Day: US markets closed",
-      "US markets are closed for Christmas.",
+      "Wed Dec 30",
+      "FOMC minutes",
+      "The Fed releases minutes of its latest policy meeting at 2:00pm ET. No consensus applies to minutes; read them for how many officials favored more hikes.",
       [
-        "Thrive in Markets calendar, week of Dec 21",
-        "https://thriveinmarkets.com/calendar/2026-12-21/"
+        "Newsquawk weekly calendar, Dec 28-Jan 1",
+        "https://www.newsquawk.com/headlines/weekly-economic-calendar-28th---1st-january-2027"
+      ]
+    ],
+    [
+      "Thu Dec 31",
+      "Jobless claims",
+      "Weekly initial jobless claims are due; no consensus forecast was published on the source page.",
+      [
+        "Newsquawk weekly calendar, Dec 28-Jan 1",
+        "https://www.newsquawk.com/headlines/weekly-economic-calendar-28th---1st-january-2027"
+      ]
+    ],
+    [
+      "Fri Jan 1",
+      "New Year's Day: markets closed",
+      "Friday, January 1 is a global market holiday for New Year's Day.",
+      [
+        "Newsquawk weekly calendar, Dec 28-Jan 1",
+        "https://www.newsquawk.com/headlines/weekly-economic-calendar-28th---1st-january-2027"
       ]
     ],
     [
       "Fri Jan 8",
       "December jobs report",
       "The Bureau of Labor Statistics releases December payrolls on Friday, January 8, 2027 at 8:30am ET. No consensus forecast was published yet. The Fed's next rate decision is Wednesday, January 27 at 2:00pm ET (Regards of Wall Street).",
+      [
+        "December Jobs Report 2026 (Regards of Wall Street)",
+        "https://www.regardsofwallstreet.com/news/december-jobs-report-2026-january-8-date-forecast"
+      ]
+    ],
+    [
+      "Wed Jan 27",
+      "Fed rate decision",
+      "The Fed's next rate decision is Wednesday, January 27 at 2:00pm ET (Regards of Wall Street).",
       [
         "December Jobs Report 2026 (Regards of Wall Street)",
         "https://www.regardsofwallstreet.com/news/december-jobs-report-2026-january-8-date-forecast"
@@ -159,8 +186,26 @@
       "https://www.atlas-stocks.com/calendar/earnings/next-week"
     ]
   ],
-  "NEWS_DATE": "Dec 25, 2026",
+  "NEWS_DATE": "Dec 26, 2026",
   "NEWS": [
+    {
+      "k": "Markets",
+      "d": "Dec 24",
+      "h": "S&P 500 rises 0.7% to 7,430.93 in Christmas Eve half-day as US-China extend trade truce to July 10, 2027",
+      "w": "The S&P 500 gained 52.49 points to 7,430.93, its highest close in six weeks, the Dow rose 432.69 points to 50,539.15 and the Nasdaq Composite added 158.19 to 25,187.15; all 11 sectors rose, led by communication services (+1.2%) (Kalkine, AP via La Nacion). Kalkine ties the gains to the US and China agreeing to extend their trade truce by six months, through July 10, 2027. Volume was light, about 10.42 billion shares versus an 18.6 billion 20-day average, and the Philadelphia Semiconductor index fell 4.4% over the holiday-shortened week.",
+      "m": "Thin holiday volume means moves can be exaggerated, but a trade-truce extension removes a tariff risk that analysts price into cyclical and chip valuations.",
+      "a": "Interview point: how does a six-month trade truce change how you set a company's revenue assumptions?",
+      "s": [
+        [
+          "How major US stock indexes fared Thursday 12/24/2026 (AP via La Nacion)",
+          "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-thursday-12242026-nid24122026/"
+        ],
+        [
+          "Why did the S&P 500 rise 0.71% to 7,430.93 in the Christmas Eve half-day session (Kalkine)",
+          "https://kalkine.com/news/general-news/why-did-the-sp-500-rise-071-to-743093-in-the-christmas-eve-half-day-session"
+        ]
+      ]
+    },
     {
       "k": "Markets",
       "d": "Dec 23",
@@ -412,20 +457,6 @@
           "https://finviz.com/news/433929/stocks-stumble-again-as-dow-nasdaq-turn-red-for-2026"
         ]
       ]
-    },
-    {
-      "k": "M&A",
-      "d": "Dec 15",
-      "h": "AstraZeneca agrees $10.1B Rhythm deal; Advent-led group and Haveli strike PE deals",
-      "w": "AstraZeneca agreed to buy Rhythm Pharmaceuticals for $10.1B. Advent, GIM and WCAS agreed to buy Trimble's Transportation & Logistics business for $2.2B, and Haveli Investments agreed to take Tecsys private for about $620M (C$897M). Union Pacific's $85B Norfolk Southern deal remains in regulatory review after the regulator accepted 54 condition requests.",
-      "m": "Sponsors are still active in carve-outs and small take-privates even as rates rise.",
-      "a": "Interview point: explain why PE firms favor carve-outs of non-core divisions.",
-      "s": [
-        [
-          "Top M&A in the Americas, December 2026 (Acquisitions News)",
-          "https://www.acquisitionsnews.com/top-mergers-and-acquisitions/americas-december-2026"
-        ]
-      ]
     }
   ],
   "NEWS_QUIZ": [
@@ -452,15 +483,15 @@
       "More interest cost means less cash flow to repay debt, so returns fall."
     ],
     [
-      "A chip export bill could limit a company's biggest market. In a DCF, where does that show up first?",
+      "The US and China extended their trade truce to July 10, 2027. In a DCF, a lower chance of new tariffs mainly changes which input?",
       [
-        "Lower projected revenue and cash flows",
-        "A higher share count",
-        "A lower tax rate",
-        "A higher terminal growth rate"
+        "Projected revenue and margins",
+        "The share count",
+        "The tax code",
+        "The terminal year's calendar"
       ],
       0,
-      "Less expected sales shrinks projected cash flows, so present value falls."
+      "Fewer tariff shocks make sales and margin forecasts less risky."
     ]
   ],
   "DEALS_DATE": "Dec 22, 2026",

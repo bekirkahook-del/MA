@@ -24,7 +24,7 @@
  "shots": [
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
+   "img": "../../../vid/lib/jake/send-proud-dorm.jpg",
    "at": 0,
    "move": "push",
    "zoom": [
@@ -36,49 +36,67 @@
    "act": "proud"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c0.jpg",
    "at": "w:Business?-0.05",
-   "todo": "group chat: Jake's text 'MIT is only for engineers. business? never' bubble"
+   "move": "punch",
+   "punch": "w:Never."
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c4.jpg",
    "at": "w:Four-0.05",
-   "todo": "4 hearts pop on the bubble, one by one"
+   "move": "punch",
+   "punch": "w:hearted"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/b0.jpg",
    "at": "w:U.S.-0.05",
-   "todo": "U.S. News 2027 undergrad business title board"
+   "move": "punch",
+   "punch": "w:undergrad"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/b1.jpg",
    "at": "w:one:-0.05",
-   "todo": "#1 Wharton"
+   "move": "punch",
+   "punch": "w:Wharton."
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/b2.jpg",
    "at": "w:two:-0.05",
-   "todo": "#2 MIT Sloan, gold border"
+   "move": "punch",
+   "punch": "w:MIT.#2"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/b3.jpg",
    "at": "w:Ahead-0.05",
-   "todo": "MIT tile slides above Berkeley (#3)"
+   "move": "punch",
+   "punch": "w:Berkeley."
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/b4.jpg",
    "at": "w:Ahead#2-0.05",
-   "todo": "... above NYU (T-4)"
+   "move": "punch",
+   "punch": "w:NYU."
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/b5.jpg",
    "at": "w:Ahead#3-0.05",
-   "todo": "... above Michigan (T-4)"
+   "move": "punch",
+   "punch": "w:Michigan."
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c0x.jpg",
    "at": "w:The#2-0.05",
-   "todo": "group chat: hearts vanish one by one"
+   "move": "punch",
+   "punch": "w:unhearted"
   },
   {
    "type": "still",
@@ -89,20 +107,23 @@
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/facepalm-dorm-night.jpg",
+   "img": "boards/cl.jpg",
    "at": "w:Jake#2-0.05",
    "move": "punch",
-   "punch": "w:chat#3"
+   "punch": "w:left"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "../../../vid/lib/jake/facepalm-dorm-night.jpg",
    "at": "w:Drop-0.05",
-   "todo": "end card background"
+   "move": "punch",
+   "punch": "w:Is#2"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "../../../vid/lib/jake/professor-bold-dorm.jpg",
    "at": "w:Practice-0.05",
-   "todo": "end card pulse"
+   "move": "push"
   }
  ],
  "cards": [
@@ -120,31 +141,11 @@
   },
   {
    "kind": "text",
-   "from": "w:two:-0.05",
-   "to": "w:The#2-0.05",
-   "lines": [
-    [
-     "#2 MIT SLOAN",
-     100,
-     "yel"
-    ],
-    [
-     "AHEAD OF BERKELEY, NYU, MICHIGAN",
-     44,
-     "white"
-    ]
-   ],
-   "zone": "lower",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business"
-  },
-  {
-   "kind": "text",
    "from": "w:Business?-0.05",
    "to": "end",
    "lines": [
     [
-     "Jake is fictional \u00b7 AI-generated",
+     "Jake is fictional · AI-generated",
      40,
      "grey"
     ]
@@ -154,13 +155,33 @@
   },
   {
    "kind": "cta",
-   "from": "w:Drop-0.05",
+   "from": "w:Practice-0.05",
    "to": "end",
    "lines": [
     "Comment \"PREP\" for the course",
     "mnaprep.com/play",
-    "Level 1 \u00b7 5 min \u00b7 free to start"
+    "Level 1 · 5 min · free to start"
    ]
+  },
+  {
+   "kind": "text",
+   "from": "w:Ahead-0.05",
+   "to": "w:The#2-0.05",
+   "lines": [
+    [
+     "#2 MIT",
+     110,
+     "yel"
+    ],
+    [
+     "ahead of Berkeley, NYU, Michigan",
+     44,
+     "white"
+    ]
+   ],
+   "zone": "lower",
+   "opaque": true,
+   "source": "U.S. News 2027 undergrad business"
   }
  ],
  "sfx": [

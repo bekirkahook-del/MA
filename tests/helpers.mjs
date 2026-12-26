@@ -56,4 +56,5 @@ export function installBackend({ users = {}, rpc = true, stripeSub = null, anthr
 export const UID = (n) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 export const user = (n, over = {}) => ({ id: UID(n), email: `u${n}@example.com`, email_confirmed_at: "2026-11-01T00:00:00Z", created_at: "2026-10-01T00:00:00Z", ...over });
 export const post = (path, body, token, extra = {}) => new Request("https://mnaprep.com/.netlify/functions/" + path, { method: "POST", headers: { "content-type": "application/json", ...(token ? { authorization: "Bearer " + token } : {}), ...extra }, body: typeof body === "string" ? body : JSON.stringify(body ?? {}) });
-export const setEnv = () => { Object.assign(process.env, { SUPABASE_SERVICE_ROLE_KEY: "sb_secret_testkey", STRIPE_SECRET_KEY: "sk_test_x", ANTHROPIC_API_KEY: "ak_test" }); delete process.env.SUPABASE_SERVICE_ROLE_KEY_good; };
+let keyNo = 0; // a refused AI key is remembered by the running copy, so every test gets its own
+export const setEnv = () => { Object.assign(process.env, { SUPABASE_SERVICE_ROLE_KEY: "sb_secret_testkey", STRIPE_SECRET_KEY: "sk_test_x", ANTHROPIC_API_KEY: "ak_test" + ++keyNo }); delete process.env.SUPABASE_SERVICE_ROLE_KEY_good; };

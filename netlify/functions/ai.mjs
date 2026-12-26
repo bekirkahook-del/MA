@@ -26,18 +26,35 @@ function parseJSON(text) {
   throw new Error("bad json");
 }
 
-// Dec 25, 2026: the AI service began refusing some calls (401/403). First only while another call was running (3 of 3 refused, against 28 of 28
-// fine one at a time), which looks like one running copy of the function losing its AI access; from 5:54 PM ET every call was refused, which
-// could as well be a spending limit. Cause not confirmed: see "via" below. This copy stays busy while it waits here, so a request to our own
-// address is answered by a different copy. Helps if one copy is bad, does nothing if all are. Passed on 2 times at most.
+// Which key to use. Netlify hands each request a fresh AI key as NETLIFY_AI_GATEWAY_KEY and copies it to ANTHROPIC_API_KEY, except when the
+// two already differ: then the old copy stays. So the gateway's own pair goes first. A key we set ourselves (no ANTHROPIC_BASE_URL) still wins.
+export function aiKeys(e = process.env) {
+  const strip = (u) => String(u || "https://api.anthropic.com").replace(/\/+$/, "");
+  const main = e.ANTHROPIC_API_KEY && { key: e.ANTHROPIC_API_KEY, base: strip(e.ANTHROPIC_BASE_URL), name: e.ANTHROPIC_BASE_URL ? "main-gateway" : "main-direct" };
+  const gate = e.NETLIFY_AI_GATEWAY_KEY && e.NETLIFY_AI_GATEWAY_URL && { key: e.NETLIFY_AI_GATEWAY_KEY, base: strip(e.NETLIFY_AI_GATEWAY_URL), name: "fresh-gateway" };
+  const spare = e.AnthropicAPIKeyMNA && { key: e.AnthropicAPIKeyMNA, base: strip(e.ANTHROPIC_BASE_URL), name: e.ANTHROPIC_BASE_URL ? "spare-gateway" : "spare-direct" };
+  const list = main && !e.ANTHROPIC_BASE_URL ? [main] : [main && gate, main].filter(Boolean);
+  if (!list.length && spare) list.push(spare);
+  return list.filter((k, n) => list.findIndex((x) => x.key === k.key && x.base === k.base) === n);
+}
+// Dec 25, 2026: 58 calls were refused (401, empty reply) between 5:32 and 5:59 PM ET, during heavy testing (about 250 calls in an hour), none in the
+// other 23 hours. Three running copies went bad one after another, each about 15 minutes after it started; a quiet copy was still fine at 20 minutes.
+// Not credits (1,859 left). Why a copy keeps a dead key is not known: the "Anthropic error" line below logs the key's age and whether Netlify sent a new one.
+// A copy that was refused is remembered (dead) and passes its requests on at once, without spending anyone's allowance, until its key changes.
+const MAX_HOPS = 4, dead = new Map(), seenKeys = new Map(); // key -> when it was refused / first used. Memory of this copy only, never logged
+const hopsOf = (req) => Math.floor(Math.abs(Number(req.headers.get("x-ma-hop"))) || 0);
+const isDead = (k) => Date.now() - (dead.get(k.key) || 0) < 10 * 60000;
+const REFUSED = { error: "AI is having trouble right now. Try again in a minute.", code: "auth" };
+
+// This copy stays busy while it waits here, so a request to our own address is answered by a different copy.
 // res = this copy's answer, t0 = when it started.
 export async function elsewhere(req, res, name, body, t0) {
-  const hops = Math.abs(Number(req.headers.get("x-ma-hop"))) || 0;
-  if (res.status !== 502 || !body || hops >= 2 || Date.now() - t0 > 8000) return res;
+  const hops = hopsOf(req);
+  if (res.status !== 502 || !body || hops >= MAX_HOPS || Date.now() - t0 > 8000) return res;
   if ((await res.clone().json().catch(() => ({}))).code !== "auth") return res;
   try {
     const r = await fetch(`${process.env.URL || "https://mnaprep.com"}/.netlify/functions/${name}`, { method: "POST", signal: AbortSignal.timeout(57000 - (Date.now() - t0)),
-      headers: { "content-type": "application/json", authorization: req.headers.get("authorization") || "", "x-ma-hop": String(Math.floor(hops) + 1) }, body: JSON.stringify(body) });
+      headers: { "content-type": "application/json", authorization: req.headers.get("authorization") || "", "x-ma-hop": String(hops + 1) }, body: JSON.stringify(body) });
     const out = await r.json();
     console.log("ai refused here, asked another copy:", name, r.status);
     return r.ok ? json(200, out) : res;
@@ -56,7 +73,8 @@ export default async (req, context) => {
 // prepaid.extra = an optional retry: if it fails the person keeps what the first call made, so nothing is given back.
 // Never pass those from the browser.
 export async function runAI(req, context, input) {
-  if (!(process.env.ANTHROPIC_API_KEY || process.env.AnthropicAPIKeyMNA)) return json(503, { error: "AI isn't set up yet", code: "no_key" });
+  const keys = aiKeys();
+  if (!keys.length) return json(503, { error: "AI isn't set up yet", code: "no_key" });
   if (!hasSvc()) return json(503, { error: "AI isn't set up yet", code: "no_key" }); // never run without the usage limit
   const user = await getUser(req);
   if (!user || !user.id) return json(401, { error: "Sign in to use AI features", code: "not_granted" });
@@ -65,6 +83,7 @@ export async function runAI(req, context, input) {
   try { body = typeof input === "function" ? await input() : input; } catch (e) { return json(400, { error: "Bad request" }); }
   const { prompt, schema, prepaid, maxTokens = MAX_TOKENS, budgetMs = BUDGET_MS } = body;
   if (!prompt) return json(400, { error: "Empty prompt" });
+  if (hopsOf(req) < MAX_HOPS && keys.every(isDead)) return json(502, { ...REFUSED, via: "known" }); // nothing counted: elsewhere() asks another copy
   // burst limit (the daily allowance below is the real quota): 20 calls a minute per account, 60 a minute per IP
   if (!prepaid && (!(await hitLimit("ai-u", user.id, 20, 60, false)) || !(await hitLimit("ai-ip", clientIp(req, context), 120, 60, false)))) return tooMany();
   // pay tier decides the daily AI allowance
@@ -95,11 +114,10 @@ export async function runAI(req, context, input) {
 
   const model = Object.hasOwn(MODELS, body.tier) ? MODELS[body.tier] : MODELS.default;
   const t0 = Date.now();
-  // Netlify AI Gateway injects ANTHROPIC_API_KEY + ANTHROPIC_BASE_URL (billed in Netlify credits) when no own key is set.
-  const base = (process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com").replace(/\/+$/, "");
-  const call = (m, ms, plain) => fetch(base + "/v1/messages", {
+  let used = keys.find((k) => !isDead(k)) || keys[0];
+  const ask = (k, m, ms, plain) => fetch(k.base + "/v1/messages", {
     method: "POST",
-    headers: { "x-api-key": (process.env.ANTHROPIC_API_KEY || process.env.AnthropicAPIKeyMNA), "anthropic-version": "2023-06-01", "content-type": "application/json" },
+    headers: { "x-api-key": k.key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
     body: JSON.stringify({
       model: m,
       max_tokens: maxTokens,
@@ -109,6 +127,17 @@ export async function runAI(req, context, input) {
     }),
     signal: AbortSignal.timeout(ms),
   });
+  const call = async (m, ms, plain) => {
+    if (!seenKeys.has(used.key)) seenKeys.set(used.key, Date.now());
+    let res = await ask(used, m, ms, plain);
+    if (res.status === 401 || res.status === 403) {
+      dead.set(used.key, Date.now());
+      const other = keys.find((k) => !isDead(k));
+      if (other) { console.error("ai key refused, trying the other one:", used.name, "->", other.name); used = other; res = await ask(used, m, Math.max(1000, ms - (Date.now() - t0)), plain); if (res.status === 401 || res.status === 403) dead.set(used.key, Date.now()); }
+    }
+    if (res.ok) dead.delete(used.key);
+    return res;
+  };
   let r;
   try { r = await call(model, budgetMs); }
   catch (e) { console.error("Anthropic fetch", model, String(e)); r = null; }
@@ -125,9 +154,9 @@ export async function runAI(req, context, input) {
   if (!r) return failed(504, { error: "AI took too long. Try again.", code: "upstream" });
   if (!r.ok) {
     const t = await r.text();
-    const via = `${process.env.ANTHROPIC_API_KEY ? "main" : "spare"}-${process.env.ANTHROPIC_BASE_URL ? "gateway" : "direct"}-${r.status}`; // which setup was refused: names only, never a key
-    console.error("Anthropic error", r.status, via, "copy up", Math.round(process.uptime()), "s", t.slice(0, 500));
-    if (refused()) return failed(502, { error: "AI is having trouble right now. Try again in a minute.", code: "auth", via });
+    const via = `${used.name}-${r.status}`, sec = (at) => Math.round((Date.now() - (at || Date.now())) / 1000), e = process.env; // names and yes/no only, never a key
+    console.error("Anthropic error", r.status, via, "| copy up", Math.round(process.uptime()), "s | key in use", sec(seenKeys.get(used.key)), "s | keys seen", seenKeys.size, "| fresh key given:", !!e.NETLIFY_AI_GATEWAY_KEY, "| same as main:", e.NETLIFY_AI_GATEWAY_KEY === e.ANTHROPIC_API_KEY, "|", t.slice(0, 500));
+    if (refused()) return failed(502, { ...REFUSED, via });
     return failed(502, { error: r.status === 429 || r.status === 529 ? "AI is busy right now. Try again in a minute." : "AI service error", code: "upstream" });
   }
   let out;

@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { installBackend, user, post, setEnv, J } from "./helpers.mjs";
-import ai, { runAI } from "../netlify/functions/ai.mjs";
+import ai, { runAI, aiKeys } from "../netlify/functions/ai.mjs";
 
 const setup = (reply) => { setEnv(); const sent = []; const be = installBackend({ users: { free: user(1) } }); const inner = globalThis.fetch;
   globalThis.fetch = async (url, o = {}) => { if (!String(url).includes("api.anthropic.com")) return inner(url, o); const b = JSON.parse(o.body); sent.push(b); return reply(b, sent.length); };
@@ -44,21 +44,22 @@ test("refused by the AI service: another copy of the function answers instead", 
   assert.equal(seen[0].h.get("x-ma-hop"), "1"); assert.match(seen[0].h.get("authorization"), /^Bearer .+/);
 });
 
-test("two bad copies in a row still end in an answer", async () => {
-  let n = 0; setup(() => (++n < 3 ? refused() : good()));
-  const inner = globalThis.fetch; globalThis.fetch = (url, o = {}) => (String(url).startsWith("https://mnaprep.com/") ? ai(new Request(url, o), ctx) : inner(url, o));
-  const r = await ai(req(), ctx); assert.equal(r.status, 200); assert.deepEqual((await r.json()).result, { a: 1 }); assert.equal(n, 3);
-  setup(refused); n = 0; const again = globalThis.fetch; globalThis.fetch = (url, o = {}) => { if (!String(url).startsWith("https://mnaprep.com/")) return again(url, o); n++; return ai(new Request(url, o), ctx); };
-  assert.equal((await ai(req(), ctx)).status, 502); assert.equal(n, 2, "all copies bad: it stops after 2");
+test("bad copies in a row still end in an answer", async () => {
+  // every hand-off lands on another copy, which has its own key
+  const copies = () => { let hops = 0; const inner = globalThis.fetch; globalThis.fetch = (url, o = {}) => { if (!String(url).startsWith("https://mnaprep.com/")) return inner(url, o); process.env.ANTHROPIC_API_KEY += "-copy" + ++hops; return ai(new Request(url, o), ctx); }; return () => hops; };
+  let n = 0; setup(() => (++n < 5 ? refused() : good())); let hops = copies();
+  const r = await ai(req(), ctx); assert.equal(r.status, 200); assert.deepEqual((await r.json()).result, { a: 1 }); assert.equal(n, 5); assert.equal(hops(), 4);
+  setup(refused); hops = copies();
+  assert.equal((await ai(req(), ctx)).status, 502); assert.equal(hops(), 4, "all copies bad: it stops after 4");
 });
 
 test("it is never passed on forever, and a lasting refusal reads like a hiccup and costs nobody a use", async () => {
   setup(refused); let seen = hop(refused);
-  const p = post("ai", { prompt: "hi" }, "free"), h = new Headers(p.headers); h.set("x-ma-hop", "2");
+  const p = post("ai", { prompt: "hi" }, "free"), h = new Headers(p.headers); h.set("x-ma-hop", "4");
   let r = await ai(new Request(p.url, { method: "POST", headers: h, body: JSON.stringify({ prompt: "hi" }) }), ctx);
-  assert.equal(r.status, 502); assert.equal(seen.length, 0, "the second hand-off is the last");
+  assert.equal(r.status, 502); assert.equal((await r.clone().json()).via.replace("gateway", "direct"), "main-direct-401"); assert.equal(seen.length, 0, "the fourth hand-off is the last");
   for (let k = 0; k < 9; k++) { r = await ai(req(), ctx); assert.equal(r.status, 502, "try " + k + ": still not out of uses"); }
-  const j = await r.json(); assert.equal(j.code, "auth"); assert.doesNotMatch(j.error, /API key/i); assert.match(j.via, /^(main|spare)-(gateway|direct)-401$/);
+  const j = await r.json(); assert.equal(j.code, "auth"); assert.doesNotMatch(j.error, /API key/i); assert.equal(j.via, "known");
 });
 
 test("other failures are not passed on", async () => {
@@ -81,4 +82,36 @@ test("signed-out callers never reach the AI", async () => {
   const { sent } = setup(() => good());
   assert.equal((await ai(post("ai", { prompt: "hi" }), ctx)).status, 401);
   assert.equal(sent.length, 0);
+});
+
+test("Netlify's freshest key goes first, and a key set by hand still wins", () => {
+  const gate = { NETLIFY_AI_GATEWAY_KEY: "new", NETLIFY_AI_GATEWAY_URL: "https://x/.netlify/ai/" };
+  assert.deepEqual(aiKeys({ ...gate, ANTHROPIC_API_KEY: "old", ANTHROPIC_BASE_URL: "https://x/.netlify/ai/" }).map((k) => [k.key, k.base]), [["new", "https://x/.netlify/ai"], ["old", "https://x/.netlify/ai"]]);
+  assert.equal(aiKeys({ ...gate, ANTHROPIC_API_KEY: "new", ANTHROPIC_BASE_URL: "https://x/.netlify/ai" }).length, 1);
+  assert.deepEqual(aiKeys({ ...gate, ANTHROPIC_API_KEY: "mine" }).map((k) => [k.key, k.base]), [["mine", "https://api.anthropic.com"]]);
+  assert.deepEqual(aiKeys({ AnthropicAPIKeyMNA: "s" }).map((k) => k.key), ["s"]); assert.equal(aiKeys({}).length, 0);
+});
+
+test("a copy that was refused passes the next request on at once and counts nothing", async () => {
+  const { sent } = setup(refused), seen = hop(() => J(200, { result: { a: 1 }, plan: "free", left: 0 })), key = process.env.ANTHROPIC_API_KEY;
+  assert.equal((await ai(req(), ctx)).status, 200); assert.equal(sent.length, 1);
+  assert.equal((await ai(req(), ctx)).status, 200); assert.equal(sent.length, 1, "the dead key isn't tried again"); assert.equal(seen.length, 2);
+  const again = setup(() => good()); assert.notEqual(process.env.ANTHROPIC_API_KEY, key); // a renewed key is used straight away
+  assert.equal((await ai(req(), ctx)).status, 200); assert.equal(again.sent.length, 1);
+});
+
+test("Netlify's old key is refused, its fresh one isn't: same copy, one answer, no detour", async () => {
+  setup(() => good()); const old = process.env.ANTHROPIC_API_KEY, tried = [], inner = globalThis.fetch;
+  Object.assign(process.env, { ANTHROPIC_BASE_URL: "https://mnaprep.com/.netlify/ai/", NETLIFY_AI_GATEWAY_URL: "https://mnaprep.com/.netlify/ai/", NETLIFY_AI_GATEWAY_KEY: "fresh-1" });
+  globalThis.fetch = async (url, o = {}) => { if (!String(url).includes("/.netlify/ai/")) return inner(url, o); const k = new Headers(o.headers).get("x-api-key"); tried.push(k); return k === "fresh-1" ? good() : J(401, {}); };
+  try { assert.equal((await ai(req(), ctx)).status, 200); assert.deepEqual(tried, ["fresh-1"]); assert.notEqual(old, "fresh-1"); }
+  finally { for (const k of ["ANTHROPIC_BASE_URL", "NETLIFY_AI_GATEWAY_URL", "NETLIFY_AI_GATEWAY_KEY"]) delete process.env[k]; }
+});
+
+test("the last copy in line always tries for real, even with a key that was refused before", async () => {
+  setup(refused); process.env.ANTHROPIC_API_KEY = "expired-2"; hop(refused); await ai(req(), ctx);
+  const { sent } = setup(() => good()); process.env.ANTHROPIC_API_KEY = "expired-2";
+  const p = post("ai", { prompt: "hi" }, "free"), h = new Headers(p.headers); h.set("x-ma-hop", "4");
+  const r = await ai(new Request(p.url, { method: "POST", headers: h, body: JSON.stringify({ prompt: "hi" }) }), ctx);
+  assert.equal(r.status, 200); assert.equal(sent.length, 1);
 });

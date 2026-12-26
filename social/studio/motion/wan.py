@@ -137,7 +137,7 @@ def generate(still, prompt, out, width=544, height=960, frames=73, seeds=(7,), k
         t = time.time()
         path = out if len(seeds) == 1 else f'{os.path.splitext(out)[0]}-{seed}.mp4'
         shots = decode(vae, lat)
-        write(path, color.hold(np.asarray(picture), shots) if hold_color else shots)
+        write(path, color.hold(shots) if hold_color else shots)
         made.append(path)
         log(f'pixels {time.time() - t:.0f}s -> {path}')
     log(f'total {time.time() - t0:.0f}s')

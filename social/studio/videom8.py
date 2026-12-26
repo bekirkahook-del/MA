@@ -6034,24 +6034,35 @@ if __name__ == '__main__':
     main()
 
 #@@ FILE motion/color.py
-"""Hold the still's light. Few-step models push contrast and saturation up from the second frame on.
+"""Hold the still's light through the whole take. Cost: a few seconds of CPU per take, 0 credits.
 
-The first moments of a take show the same scene as the still, so an overall change there is the model's doing, not the
-story's. Compare the same spots in the still and in those early frames, find one `lift` for the middle tones and one
-`sat` for colour strength, and undo them in every frame. They are never re-measured later in the take, so a real change
-(a door opens, he runs into shade) stays in.
+Few-step video models let the light slide: contrast jumps on the second frame, and some takes sink or dip for a second
+(Jake snow run, Dec 25, 2026: middle tones -30 to -58 of 255, while MiniMax H3 stays within 5 on the same still).
 
-Black and white are pinned and hue never turns. Tried and dropped on Dec 25, 2026 (Jake snow run), all looked worse:
-matching averages per channel (purple suit), matching tones by rank (grey sky as Jake grew in frame), a free 3x4 colour
-matrix (washed-out blacks, orange roses).
+How: follow the same spots of the scene from frame to frame and look at how they changed. First undo what they all did
+together (one tone curve, black stays black). Then a small colour table takes care of colours that turned on their own:
+"spots of this colour drifted there, bring that colour back". Spots that get covered or leave the frame are thrown out.
+Every STEP frames the last fixed frame becomes the new yardstick, so spots never have to be followed for long.
+
+A story shot whose light really changes (sunrise, a shadow falls) must keep it: use raw colour there (`--raw-color`,
+or `"light": "live"` on the shot in director.py).
+
+Tried and dropped, all looked worse: matching averages per channel (purple suit), matching tones by rank (grey sky as
+Jake grew in frame), a free 3x4 colour matrix (washed-out blacks, orange roses), one fix measured on the first frames
+only (missed the slow slide after them), one saturation knob for everything (it alone made the roses rust brown).
 """
 import numpy as np
 
-EARLY = (3, 9)            # frames that still look like the still, but already carry the model's push
-CELL = 16                 # spots are CELL x CELL averages, so a pixel or two of movement does not matter
-KEEP = 0.6                # fit on the best-agreeing spots; the rest moved (legs, flowers, traffic)
-LIFT, SAT = (-0.6, 0.6), (0.6, 1.5)          # limits; inside them darker always stays darker
-SAT_SHARE = 0.5           # undo half the saturation push: all of it left the navy suit grey
+W, H = 136, 240           # size for following spots; tall takes are 544x960
+STEP = 8                  # frames until a fresh yardstick
+KEEP = 0.6                # fit on the best-agreeing spots
+FEW = 0.05                # fewer spots than this share: no trust, keep the last fix
+LIMIT = np.array([[-0.65, -0.3], [2.0, 0.3]])                 # lift, white
+LO, CELLS = np.array([0.0, -100, -100]), (14, 22, 22)       # colour table: Lab from black / -100 / -100 ...
+SIZE = np.array([8.0, 10, 10])                              # ... in steps of this size
+TRUST = 6.0               # a colour seen on fewer spots than this mostly keeps the plain fix
+SMOOTH = 1.0              # frames; takes the jitter out of the fix
+NONE = np.zeros(2)
 
 
 def _lab(f):
@@ -6059,60 +6070,138 @@ def _lab(f):
     return cv2.cvtColor(f.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
 
 
-def _spots(f):
-    import cv2
-    h, w = f.shape[:2]
-    return cv2.resize(_lab(f), (w // CELL, h // CELL), interpolation=cv2.INTER_AREA).reshape(-1, 3)
-
-
-def bend(lab, lift, sat):
-    """Middle tones up by `lift` (0 and 100 stay put), colour strength times `sat`."""
-    out = lab * np.array([1, sat, sat], lab.dtype)
-    out[..., 0] += lift * lab[..., 0] * (100 - lab[..., 0]) / 100
+def bend(lab, fix):
+    """Middle tones up by `lift`, everything brighter by `white`; colour itself is the table's job.
+    The lift curve L(1+a)/(1+aL) keeps black and white in place and can never swap dark and light."""
+    lift, white = fix
+    out = lab.copy()
+    out[..., 0] *= (1 + white) * (1 + lift) / (1 + lift * lab[..., 0] / 100)
     return out
 
 
-def measure(still, early):
-    """-> (lift, sat) that bring the early frames back to the still; spots that moved are thrown out."""
-    x = np.concatenate([_spots(f) for f in early]).astype(np.float64)
-    y = np.tile(_spots(still).astype(np.float64), (len(early), 1))
-    ok = np.ones(len(x), bool); lift, sat = 0.0, 1.0
-    for _ in range(8):
-        a, b = x[ok], y[ok]
-        hump = a[:, 0] * (100 - a[:, 0]) / 100
-        lift = float(np.clip((hump * (b[:, 0] - a[:, 0])).sum() / max((hump ** 2).sum(), 1e-6), *LIFT))
-        sat = float(np.clip((a[:, 1:] * b[:, 1:]).sum() / max((a[:, 1:] ** 2).sum(), 1e-6), *SAT))
-        miss = np.linalg.norm(bend(x, lift, sat) - y, axis=1)
-        ok = miss <= np.quantile(miss, KEEP)
-    return lift, 1 + SAT_SHARE * (sat - 1)
+def _corners(lab):
+    """The 8 table cells around each colour and how much each counts."""
+    at = np.clip((lab.reshape(-1, 3) - LO) / SIZE, 0, np.array(CELLS) - 1.001).astype(np.float32)
+    low = at.astype(np.int32); part = at - low
+    for c in range(8):
+        step = np.array([c >> 2 & 1, c >> 1 & 1, c & 1], np.int32)
+        i = low + step
+        yield (i[:, 0] * CELLS[1] + i[:, 1]) * CELLS[2] + i[:, 2], np.abs(1 - step - part).prod(1)
 
 
-def undo(frame, fix, amount=1.0):
+def table(x, y):
+    """Colour table from matched spots: what to add to a colour like `x` to land on `y`. Zero where nothing was seen."""
+    n, gap, ok = int(np.prod(CELLS)), y - x, np.ones(len(x))
+
+    def spread(v):                                             # soft neighbours, so the table has no steps
+        v = v.reshape(*CELLS, -1)
+        for ax in range(3):
+            p = np.moveaxis(np.pad(v, [(1, 1) if a == ax else (0, 0) for a in range(4)]), ax, 0)
+            v = np.moveaxis((p[:-2] + 4 * p[1:-1] + p[2:]) / 6, 0, ax)
+        return v.reshape(n, -1)
+
+    for loose in (24, 16, 10, 10):                             # vote loosely first, then tighten
+        tot = np.zeros((n, 4))
+        for i, w in _corners(x):
+            for k, v in enumerate((gap[:, 0], gap[:, 1], gap[:, 2], 1.0)):
+                tot[:, k] += np.bincount(i, w * ok * v, n)
+        tot = spread(tot); tab = tot[:, :3] / (tot[:, 3:] + TRUST)
+        miss = np.linalg.norm(gap - look_up(tab, x), axis=1)
+        ok = 1 / (1 + (miss / loose) ** 2) ** 2                # same colour, own story: counts for little
+    return tab.astype(np.float32)
+
+
+def look_up(tab, lab):
+    return sum(tab[i] * w[:, None] for i, w in _corners(lab)).reshape(lab.shape)
+
+
+def undo(frame, fix, tab=None):
     import cv2
-    lift, sat = fix
-    lab = bend(_lab(frame), amount * lift, 1 + amount * (sat - 1)).astype(np.float32)
+    lab = bend(_lab(frame), fix).astype(np.float32)
+    if tab is not None:
+        lab = lab + look_up(tab, lab).astype(np.float32)
+    lab[..., 0] = lab[..., 0].clip(0, 100)
     return (cv2.cvtColor(lab, cv2.COLOR_LAB2RGB).clip(0, 1) * 255).round().astype(np.uint8)
 
 
-def hold(still, frames):
-    """Yield frames with the push undone. Frame 0 is the still itself; the fix eases in over frames 1-4,
-    in step with the model's own drift, so there is no visible jump."""
-    head, fix = [], None
-    for f in frames:
-        if fix is not None:
-            yield undo(f, fix)
-            continue
-        head.append(f)
-        if len(head) == EARLY[1]:
-            fix = measure(still, head[EARLY[0]:])
-            yield from _eased(head, fix)
-    if fix is None and head:                       # a very short take
-        yield from _eased(head, measure(still, head[1:] or head))
+def fit(x, y):
+    """The tone fix that brings Lab spots `x` back to `y`, judged on the spots that agree with each other."""
+    x, y = x[:, 0], y[:, 0]; ok = np.ones(len(x), bool); fix = NONE
+    for _ in range(8):
+        a, b = x[ok], y[ok]
+        # new + lift*old*new = (1+white)(1+lift)*old is a straight line in (gain, lift): plain least squares
+        base = np.stack([a, -a * b / 100], 1)
+        pinch = np.eye(2) * len(a)                             # a pinch of "no change", for flat scenes
+        gain, lift = np.linalg.solve(base.T @ base + pinch, base.T @ b + pinch @ [1, 0])
+        lift = np.clip(lift, *LIMIT[:, 0]); fix = np.clip([lift, gain / (1 + lift) - 1], *LIMIT)
+        miss = np.abs(bend(x[:, None], fix)[:, 0] - y)
+        ok = miss <= np.quantile(miss, KEEP)
+    return fix
 
 
-def _eased(head, fix):
-    for j, h in enumerate(head):
-        yield h if j == 0 else undo(h, fix, min(1.0, j / 4))
+class Spots:
+    """Where every spot of a start frame went, frame after frame."""
+
+    def __init__(self, small):
+        self.y, self.x = np.mgrid[0:H, 0:W].astype(np.float32)
+        self.ok = np.ones((H, W), bool); self.last = self._shape(small)
+
+    @staticmethod
+    def _shape(small):
+        """Local contrast only: following a spot must not depend on how bright the frame is."""
+        import cv2
+        return cv2.createCLAHE(3, (6, 10)).apply(cv2.cvtColor(small, cv2.COLOR_RGB2GRAY))
+
+    def follow(self, small):
+        import cv2
+        flow = lambda a, b: cv2.calcOpticalFlowFarneback(a, b, None, 0.5, 4, 15, 3, 5, 1.2, 0)
+        at = lambda f, x, y: [cv2.remap(f[..., k], x, y, cv2.INTER_LINEAR) for k in (0, 1)]
+        new = self._shape(small)
+        dx, dy = at(flow(self.last, new), self.x, self.y)
+        x, y = self.x + dx, self.y + dy
+        bx, by = at(flow(new, self.last), x, y)                # and back again: must land where it started
+        self.ok &= (np.hypot(dx + bx, dy + by) < 0.7) & (x > 1) & (x < W - 2) & (y > 1) & (y < H - 2)
+        self.x, self.y, self.last = x, y, new
+
+    def pick(self, lab):
+        import cv2
+        return cv2.remap(lab, self.x, self.y, cv2.INTER_LINEAR)[self.ok]
+
+
+def measure(frames):
+    """One tone fix and one colour table per frame; frame 0 is the still and stays as it is."""
+    import cv2
+    small = [cv2.resize(f, (W, H), interpolation=cv2.INTER_AREA) for f in frames]
+    soft = [cv2.GaussianBlur(_lab(s), (0, 0), 1.5) for s in small]
+    fixes, tabs = [NONE], [np.zeros((int(np.prod(CELLS)), 3), np.float32)]
+    for i in range(1, len(frames)):
+        if (i - 1) % STEP == 0:
+            ref = bend(soft[i - 1], fixes[-1]).astype(np.float32); ref += look_up(tabs[-1], ref).astype(np.float32)
+            spots = Spots(small[i - 1])
+        spots.follow(small[i])
+        if spots.ok.mean() < FEW:
+            fixes.append(fixes[-1]); tabs.append(tabs[-1]); continue
+        x, y = spots.pick(soft[i]), ref[spots.ok]
+        fixes.append(fit(x, y)); tabs.append(table(bend(x, fixes[-1]), y))
+    return np.array(fixes), np.array(tabs)
+
+
+def steady(v):
+    """Smooth over time, frame 0 left out."""
+    out, t = v.copy(), np.arange(1, len(v))
+    for i in t:
+        w = np.exp(-0.5 * ((t - i) / SMOOTH) ** 2)
+        out[i] = np.tensordot(w / w.sum(), v[1:], 1)
+    return out
+
+
+def hold(frames):
+    """Frames (frame 0 = the still) with light and colour held. Returns a list of the same length."""
+    frames = list(frames)
+    if len(frames) < 2:
+        return frames
+    fixes, tabs = map(steady, measure(frames))
+    return frames[:1] + [undo(*job) for job in zip(frames[1:], fixes[1:], tabs[1:])]
 
 #@@ FILE motion/echo.py
 """Keep the hero on model: every frame looks harder at the still.
@@ -6556,48 +6645,72 @@ class StillEcho(unittest.TestCase):
 
 
 class Color(unittest.TestCase):
+    """A made-up street: blotchy backdrop that slowly slides, a dark coat that grows like someone running closer."""
+
     def setUp(self):
         try:
             import cv2
         except ImportError:
             self.skipTest('needs cv2')
         r = np.random.default_rng(0)
-        small = r.integers(40, 200, (12, 8, 3), np.uint8)
-        self.still = cv2.resize(small, (256, 384), interpolation=cv2.INTER_CUBIC)
-        self.push = lambda f: np.clip((f.astype(np.float32) - 128) * 1.2 + 128, 0, 255).astype(np.uint8)
+        wide = cv2.resize(r.integers(30, 230, (48, 40, 3), np.uint8), (640, 768), interpolation=cv2.INTER_CUBIC)
+
+        def scene(i, n=30):
+            f = wide[10:490, 10 + i:282 + i].copy(); k = 30 + 3 * i
+            f[240 - k:240 + 2 * k, 136 - k // 2:136 + k // 2] = (20, 24, 40)
+            return f
+        self.clip = [scene(i) for i in range(30)]
         self.err = lambda a, b: float(np.abs(a.astype(float) - b.astype(float)).mean())
 
-    def test_undoes_the_push_and_leaves_frame_one(self):
-        out = list(K.hold(self.still, [self.still] + [self.push(self.still)] * 14))
-        self.assertEqual(len(out), 15)
-        self.assertTrue(np.array_equal(out[0], self.still))
-        self.assertLess(self.err(out[-1], self.still), 0.7 * self.err(self.push(self.still), self.still))
+    @staticmethod
+    def dim(f, k):
+        return (255 * (f / 255.0) ** (1 + k)).round().astype(np.uint8)
 
-    def test_black_white_and_hue_stay(self):
+    def worst(self, bad):
+        out = K.hold(bad); self.assertEqual(len(out), len(bad)); self.assertTrue(np.array_equal(out[0], self.clip[0]))
+        return max(self.err(o, c) for o, c in zip(out, self.clip)), max(self.err(o, c) for o, c in zip(bad, self.clip))
+
+    def test_slow_slide_is_undone(self):
+        got, was = self.worst([self.dim(f, 0.6 * i / 29) for i, f in enumerate(self.clip)])
+        self.assertGreater(was, 20); self.assertLess(got, 0.35 * was)
+
+    def test_jump_on_frame_two_is_undone(self):
+        got, was = self.worst([self.clip[0]] + [self.dim(f, 0.5) for f in self.clip[1:]])
+        self.assertLess(got, 0.35 * was)
+
+    def test_dip_and_back_is_undone(self):
+        got, was = self.worst([self.dim(f, 0.7 * np.exp(-((i - 14) / 5) ** 2)) for i, f in enumerate(self.clip)])
+        self.assertLess(got, 0.35 * was)
+
+    def test_clean_take_with_a_growing_dark_coat_stays(self):
+        self.assertLess(self.worst(self.clip)[0], 2.0)
+
+    def test_black_and_hue_stay_and_darker_stays_darker(self):
         ramp = np.repeat(np.arange(256, dtype=np.uint8)[None, :, None], 3, 2)
-        for fix in ((0.6, 0.6), (-0.6, 1.5)):
+        for fix in K.LIMIT:
             out = K.undo(ramp, fix)[0, :, 0].astype(int)
-            self.assertEqual((out[0], out[-1]), (0, 255)); self.assertTrue((np.diff(out) >= 0).all())
-        red = np.full((4, 4, 3), (190, 30, 40), np.uint8); lab = K._lab(red)[0, 0]; new = K._lab(K.undo(red, (0.3, 0.8)))[0, 0]
+            self.assertEqual(out[0], 0); self.assertTrue((np.diff(out) >= 0).all())
+        red = np.full((4, 4, 3), (190, 30, 40), np.uint8); lab = K._lab(red)[0, 0]
+        new = K._lab(K.undo(red, (0.1, 0)))[0, 0]
         self.assertAlmostEqual(np.arctan2(*lab[1:]), np.arctan2(*new[1:]), delta=0.05)
 
-    def test_clean_take_stays_as_it_is(self):
-        out = list(K.hold(self.still, [self.still] * 12))
-        self.assertLess(max(self.err(f, self.still) for f in out), 1.0)
+    def test_one_colour_that_turned_comes_back(self):
+        import cv2
+        def paint(f, i, rgb):
+            f = f.copy(); cv2.circle(f, (60, 90 + i), 34, rgb, -1); return f       # a red ball, no other red around
+        good = [paint(f, i, (200, 25, 40)) for i, f in enumerate(self.clip)]
+        bad = good[:1] + [paint(f, i + 1, (165, 60, 20)) for i, f in enumerate(self.clip[1:])]
+        out = K.hold(bad)
+        for i in (3, 15, 29):
+            self.assertLess(self.err(out[i][70 + i:110 + i, 40:80], good[i][70 + i:110 + i, 40:80]), 15)      # was 30
+        self.assertLess(self.err(out[29][300:], good[29][300:]), 3.0)              # and the rest is left alone
 
-    def test_moving_things_do_not_steer_the_fix(self):
-        moved = self.still.copy(); moved[100:260, 60:180] = (250, 20, 20)     # a red coat walks in
-        out = list(K.hold(self.still, [self.still] + [moved] * 12))
-        self.assertLess(self.err(out[-1][:90], self.still[:90]), 3.0)
+    def test_nothing_left_to_follow_keeps_the_last_fix(self):
+        r = np.random.default_rng(1); noise = [r.integers(0, 255, self.clip[0].shape, np.uint8) for _ in range(4)]
+        self.assertEqual(len(K.hold(self.clip[:3] + noise)), 7)
 
-    def test_a_real_change_later_stays(self):
-        dark = (self.still * 0.4).astype(np.uint8)
-        out = list(K.hold(self.still, [self.still] * 10 + [dark] * 3))
-        self.assertLess(self.err(out[-1], dark), 2.0)
-
-    def test_short_take(self):
-        self.assertEqual(len(list(K.hold(self.still, [self.still] * 3))), 3)
-        self.assertEqual(list(K.hold(self.still, [])), [])
+    def test_short_takes(self):
+        self.assertEqual([len(K.hold(self.clip[:n])) for n in (0, 1, 2, 3)], [0, 1, 2, 3])
 
 
 class Command(unittest.TestCase):
@@ -6752,7 +6865,7 @@ def generate(still, prompt, out, width=544, height=960, frames=73, seeds=(7,), k
         t = time.time()
         path = out if len(seeds) == 1 else f'{os.path.splitext(out)[0]}-{seed}.mp4'
         shots = decode(vae, lat)
-        write(path, color.hold(np.asarray(picture), shots) if hold_color else shots)
+        write(path, color.hold(shots) if hold_color else shots)
         made.append(path)
         log(f'pixels {time.time() - t:.0f}s -> {path}')
     log(f'total {time.time() - t0:.0f}s')
@@ -7429,8 +7542,11 @@ JAKE_LOOK = ('The young man has a long oval face, a very large bulbous rounded n
 
 
 def wan_take(sh_, still, raw, need, seed, log):
-    """FastWan 2.2 5B (motion/): real body movement, 0 credits. No end pin, so nothing to cut off at the end."""
-    sh([PY, '-m', 'motion', still, raw, '--frames', need + TAIL, '--seeds', seed, '--prompt',
+    """FastWan 2.2 5B (motion/): real body movement, 0 credits. No end pin, so nothing to cut off at the end.
+    `echo` makes every frame listen to the still a bit more: better likeness, same movement (Dec 25). `"light": "live"`
+    is for shots where the light itself is the story (sunrise, a shadow falls); all others hold the still's light."""
+    sh([PY, '-m', 'motion', still, raw, '--frames', need + TAIL, '--seeds', seed, '--echo', sh_.get('echo', 2),
+        *(['--raw-color'] if sh_.get('light') == 'live' else []), '--prompt',
         f"3D animated film, soft cinematic lighting. "
         f"{JAKE_LOOK if sh_.get('jake', True) else ''}{sh_['prompt']}. {sh_['motion']}. Natural soft colors."], log, cwd=HERE)
 
@@ -7494,8 +7610,9 @@ def likeness(s):
 
 
 def score_takes(sh_, d, still, files, log):
-    """Score raw takes (and face-locked ones; the lock is not always better: big head turns, backlight), best first."""
-    out = sh([PY, f'{HERE}/shotscore.py', '--video', '--prompt', sh_['prompt'],
+    """Score raw takes (and face-locked ones; the lock is not always better: big head turns, backlight), best first.
+    Only the frames the cut keeps are judged: an LTX take runs longer on purpose and its tail is thrown away."""
+    out = sh([PY, f'{HERE}/shotscore.py', '--video', '--use', int(sh_['frames']) + TAIL, '--prompt', sh_['prompt'],
               *(['--still', still] if sh_.get('jake', True) else []), *files], log, cwd=JV).stdout
     rows = [json.loads(l) for l in out.splitlines() if l.startswith('{')]
     for r in rows:
@@ -10361,9 +10478,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 
-def frames(path, n=3):
+def frames(path, n=3, use=0):
+    """n frames spread over the clip, and all of them. `use`: read only the first `use` frames (the part the cut keeps)."""
     cap = cv2.VideoCapture(path); fr = []
-    while True:
+    while not use or len(fr) < use:
         ok, f = cap.read()
         if not ok:
             break
@@ -10390,26 +10508,29 @@ def blob(allf, W=135, H=240):
     return round(float(best), 3)
 
 
-def soft_face(rgb, fa, k=0.6, small=96):
-    """Tight crop of the biggest face, squeezed to `small` px and back up: every candidate ends up equally soft."""
-    faces = fa.get(cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), flag_do_landmark_2d_106=False, direction='large-small')
-    if not faces:
-        return None
-    x0, y0, x1, y1 = max(faces, key=lambda f: f.bbox[2] - f.bbox[0]).bbox
-    cx, cy, r = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) * k
-    c = rgb[int(max(0, cy - r)):int(cy + r), int(max(0, cx - r)):int(cx + r)]
-    if min(c.shape[:2]) < 24:
-        return None
-    return cv2.resize(cv2.resize(c, (small, small), interpolation=cv2.INTER_AREA), (224, 224), interpolation=cv2.INTER_CUBIC)
+def soft_faces(rgb, fa, k=0.9, small=96):
+    """Every face with its hair and ears, biggest first, squeezed to `small` px and back up: all end up equally soft.
+    Crop 0.9 measured Dec 25 on whole takes: strangers 0.84-0.85, Jake 0.89-0.93 (0.6 let them overlap)."""
+    out = []
+    for f in sorted(fa.get(cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), flag_do_landmark_2d_106=False, direction='large-small'),
+                    key=lambda f: f.bbox[0] - f.bbox[2]):
+        x0, y0, x1, y1 = f.bbox
+        cx, cy, r = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) * k
+        c = rgb[int(max(0, cy - r)):int(cy + r), int(max(0, cx - r)):int(cx + r)]
+        if min(c.shape[:2]) >= 24:
+            out.append(cv2.resize(cv2.resize(c, (small, small), interpolation=cv2.INTER_AREA), (224, 224),
+                                  interpolation=cv2.INTER_CUBIC))
+    return out
 
 
 def same_face(ims, still, fa, emb):
-    """Mean likeness of the take's faces to the still's own face (0-1). None when the still shows no face."""
-    ref = soft_face(still, fa)
-    got = [c for c in (soft_face(im, fa) for im in ims) if c is not None]
-    if ref is None or not got:
+    """Does the still's main face stay itself through the take (0-1)? In each frame the closest face counts, so a second
+    person in the shot is no problem. None when the still shows no face."""
+    ref = soft_faces(still, fa)[:1]
+    got = [c for c in (soft_faces(im, fa) for im in ims) if c]
+    if not ref or not got:
         return None
-    return round(float((emb(got) @ emb([ref])[0]).mean()), 3)
+    return round(float(np.mean([float((emb(c) @ emb(ref)[0]).max()) for c in got])), 3)
 
 
 def wardrobe_drift(ims, fa, emb, ref, JF):
@@ -10440,6 +10561,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('files', nargs='+'); ap.add_argument('--prompt', required=True)
     ap.add_argument('--video', action='store_true')
+    ap.add_argument('--use', type=int, default=0, help='takes: judge only the first N frames, the part the cut keeps')
     ap.add_argument('--still', default='', help="the shot's still: adds `same`")
     a = ap.parse_args()
     torch.set_num_threads(os.cpu_count() or 4)
@@ -10462,7 +10584,7 @@ def main():
         import vjudge as vj
     rows = []
     for f in a.files:
-        ims = frames(f)[0] if a.video else [np.asarray(Image.open(f).convert('RGB'))]
+        ims, allf = frames(f, use=a.use) if a.video else ([np.asarray(Image.open(f).convert('RGB'))], [])
         A, Cl, T, J, D = [], [], [], [], []
         for im in ims:
             x = torch.from_numpy(im).permute(2, 0, 1)[None].float() / 255
@@ -10485,11 +10607,10 @@ def main():
         r = dict(file=os.path.basename(f), aes=round(np.mean(A), 3), clip=round(np.mean(Cl), 3), text=round(max(T), 2),
                  jake=round(min(J), 3), dupes=int(max(D)))
         if a.video:
-            fr, allf = frames(f)
-            mo = vj.motion(allf[:33], 24)
+            mo = vj.motion(allf, 24)
             r['warp'], r['own'] = mo['warp_err'], mo['own']
             if a.still:
-                same = same_face(frames(f, 7)[0][1:], np.asarray(Image.open(a.still).convert('RGB')), fa, emb)
+                same = same_face([allf[i] for i in np.linspace(0, len(allf) - 1, 9).astype(int)[1:]], np.asarray(Image.open(a.still).convert('RGB')), fa, emb)
                 if same is not None:
                     r['same'] = same
             r['drift'] = wardrobe_drift(ims, fa, emb, ref, JF)
@@ -11346,6 +11467,28 @@ class Words(unittest.TestCase):
         self.assertIn('a street. he runs.', got[1][-1]); self.assertEqual(got[0][got[0].index('--frames') + 1], '52')
 
 
+    def test_light_is_held_unless_the_story_is_the_light(self):
+        got = []; keep = D.sh; D.sh = lambda args, log, cwd=None: got.append(list(map(str, args)))
+        try:
+            shot = {'prompt': 'a desk', 'motion': 'the sun comes up'}
+            D.wan_take(shot, 's.png', 'o.mp4', 48, 7, 'log'); D.wan_take({**shot, 'light': 'live'}, 's.png', 'o.mp4', 48, 7, 'log')
+        finally:
+            D.sh = keep
+        self.assertEqual(['--raw-color' in g for g in got], [False, True])
+        self.assertEqual(got[0][got[0].index('--echo') + 1], '2')
+
+    def test_only_the_frames_the_cut_keeps_are_judged(self):
+        got = []; keep = D.sh
+        class Out: stdout = 'noise\n{"file": "a.mp4", "score": 1.0}\n{"file": "b.mp4", "score": 2.0}\nBEST {}'
+        D.sh = lambda args, log, cwd=None: got.append(list(map(str, args))) or Out
+        try:
+            rows = D.score_takes({'prompt': 'p', 'frames': 40, 'jake': False}, '/d', 's.png', ['/d/a.mp4', '/d/b.mp4'], 'log')
+        finally:
+            D.sh = keep
+        self.assertEqual([r['file'] for r in rows], ['/d/b.mp4', '/d/a.mp4'])
+        self.assertEqual(got[0][got[0].index('--use') + 1], '44'); self.assertNotIn('--still', got[0])
+
+
 class Motion(unittest.TestCase):
     """make_motion with fake animators and a fake judge."""
 
@@ -11614,23 +11757,28 @@ if __name__ == '__main__':
 
 #@@ FILE setup_film.sh | shell
 # #!/bin/bash
-# # setup_film.sh: rebuild the zero-credit film pipeline's model caches on a fresh container (~40 GB, 30-60 min).
-# # Inventory of the Dec 10 machine (du): ltx 15G, sdxl 10G, flux 8.1G, huggingface 2.9G, talk 1.4G, clip 0.9G,
-# # animate/w 0.6G. Sources below were reconstructed from the code; if one 404s, the code comment that loads the file
-# # names what it needs. Run from the repo root. Idempotent: every step skips what exists.
+# # setup_film.sh: rebuild the zero-credit film pipeline's model caches on a fresh container. Run from the repo root.
+# #
+# #   bash social/studio/setup_film.sh            what the director needs to animate stills we own (~40 GB)
+# #   bash social/studio/setup_film.sh stills     + FLUX, to draw new stills here (18 GB more)
+# #   bash social/studio/setup_film.sh ltx        + LTX-Video, for shots with an "end" picture (15 GB more, 6 with stills)
+# #
+# # Take only the parts the episode needs: a cloud box holds about 70 GB, so everything at once does not fit (Dec 25).
+# # If a link 404s, the comment in the code that loads the file names what it needs. Every step skips what exists.
 # set -e
+# for part in "$@"; do case "$part" in stills|ltx) ;; *) echo "setup_film: no part called '$part' (stills, ltx)"; exit 2 ;; esac; done
 # HF="https://huggingface.co"
 # get() { [ -s "$2" ] || { mkdir -p "$(dirname "$2")"; curl -fL --retry 4 -o "$2.part" "$1" && mv "$2.part" "$2"; }; }
 # 
 # # 0. talk venv + JoyVASA/LivePortrait + insightface (also the ~/.venvs/jv python every studio script uses)
 # bash social/studio/talk/setup.sh
-# ~/.venvs/jv/bin/pip install -q "diffusers>=0.32" transformers accelerate gguf sentencepiece pyiqa open_clip_torch timm einops \
+# ~/.venvs/jv/bin/pip install -q "diffusers>=0.36" transformers accelerate gguf sentencepiece pyiqa open_clip_torch timm einops \
 #   opencv-python-headless imageio imageio-ffmpeg faster-whisper
 # 
 # # director.py itself runs on the system python3 (stretch/stillness/camera_push use cv2)
 # pip install -q opencv-python-headless numpy pillow
 # 
-# # 1a. FastWan 2.2 TI2V 5B (motion/): the first-choice animator. Apache 2.0, 23 GB. Pinned to the commit it was tested on.
+# # 1. FastWan 2.2 TI2V 5B (motion/): the animator. Apache 2.0, 23 GB. Pinned to the commit it was tested on.
 # W5="$HF/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers/resolve/3e187042a324f6f5fb68fd22110a78725253de8f"
 # for f in tokenizer/special_tokens_map.json tokenizer/spiece.model tokenizer/tokenizer.json tokenizer/tokenizer_config.json \
 #          text_encoder/config.json text_encoder/model.safetensors.index.json \
@@ -11641,41 +11789,57 @@ if __name__ == '__main__':
 # done
 # ~/.venvs/jv/bin/python social/studio/motion/test_motion.py
 # 
-# # 1b. LTX-Video 2B 0.9.8 distilled (ltx_i2v.py): single-file weights + T5-XXL encoder; configs come from the HF hub
-# get "$HF/Lightricks/LTX-Video/resolve/main/ltxv-2b-0.9.8-distilled.safetensors" ~/.cache/ltx/ltxv-2b-0.9.8-distilled.safetensors
-# get "$HF/Lightricks/LTX-Video-0.9.7-distilled/resolve/main/text_encoder/config.json" ~/.cache/ltx/t5/config.json
-# ~/.venvs/jv/bin/python social/studio/t5_fetch.py   # HF ships 4 fp32 shards now (single file 404s): fetched + cast to bf16
-# for f in spiece.model tokenizer_config.json special_tokens_map.json; do
-#   get "$HF/Lightricks/LTX-Video-0.9.7-distilled/resolve/main/tokenizer/$f" ~/.cache/ltx/t5/$f || true
-# done
+# # 2. The checks: sign finder (flawcheck.py), depth (animate.py), Jake's face (jake_face.py), look + scene match (shotscore.py)
 # ~/.venvs/jv/bin/python - <<'EOF'
 # from huggingface_hub import snapshot_download as s
-# s('Lightricks/LTX-Video-0.9.7-distilled', allow_patterns=['*.json', '*.txt'])
-# s('Lightricks/ltxv-spatial-upscaler-0.9.7')
 # s('florence-community/Florence-2-large')
 # s('depth-anything/Depth-Anything-V2-Small-hf')
 # EOF
-# 
-# # 2. FLUX.1-schnell GGUF Q5_K_S (flux_stills.py) + CLIP-L/VAE/scheduler configs (ostris/Flex.1-alpha layout)
-# get "$HF/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q5_K_S.gguf" ~/.cache/flux/flux1-schnell-Q5_K_S.gguf
-# for f in text_encoder/config.json text_encoder/model.safetensors vae/config.json vae/diffusion_pytorch_model.safetensors \
-#          scheduler/scheduler_config.json tokenizer/tokenizer_config.json tokenizer/special_tokens_map.json \
-#          tokenizer/vocab.json tokenizer/merges.txt transformer/config.json; do
-#   get "$HF/ostris/Flex.1-alpha/resolve/main/$f" ~/.cache/flux/$f || true
-# done
-# 
-# # 3. SDXL base + LCM LoRA + IP-Adapter plus-face ViT-H (jake_face.py, flawcheck.py inpaint)
-# get "$HF/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/sd_xl_base_1.0.safetensors" ~/.cache/sdxl/sd_xl_base_1.0.safetensors
-# get "$HF/latent-consistency/lcm-lora-sdxl/resolve/main/pytorch_lora_weights.safetensors" ~/.cache/sdxl/lcm-lora-sdxl.safetensors
-# get "$HF/h94/IP-Adapter/resolve/main/sdxl_models/ip-adapter-plus-face_sdxl_vit-h.safetensors" ~/.cache/sdxl/ip/sdxl_models/ip-adapter-plus-face_sdxl_vit-h.safetensors
 # for f in config.json model.safetensors; do
 #   get "$HF/h94/IP-Adapter/resolve/main/models/image_encoder/$f" ~/.cache/sdxl/ip/models/image_encoder/$f
 # done
-# 
-# # 4. OpenAI CLIP ViT-L/14 (shotscore clip/text) + Real-ESRGAN compact nets (polish.py)
 # get "https://openaipublic.azureedge.net/clip/models/b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836/ViT-L-14.pt" ~/.cache/clip/ViT-L-14.pt
+# 
+# # 3. SDXL base + LCM LoRA + IP-Adapter plus-face ViT-H (jake_face.py redraw, flawcheck.py paint-out)
+# get "$HF/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/sd_xl_base_1.0.safetensors" ~/.cache/sdxl/sd_xl_base_1.0.safetensors
+# get "$HF/latent-consistency/lcm-lora-sdxl/resolve/main/pytorch_lora_weights.safetensors" ~/.cache/sdxl/lcm-lora-sdxl.safetensors
+# get "$HF/h94/IP-Adapter/resolve/main/sdxl_models/ip-adapter-plus-face_sdxl_vit-h.safetensors" ~/.cache/sdxl/ip/sdxl_models/ip-adapter-plus-face_sdxl_vit-h.safetensors
+# 
+# # 4. Real-ESRGAN compact nets (polish.py)
 # get "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-animevideov3.pth" ~/.cache/animate/w/realesr-animevideov3.pth
 # get "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth" ~/.cache/animate/w/realesr-general-x4v3.pth
+# 
+# # --- extra parts, by name ---------------------------------------------------------------------------------------------
+# t5() {   # T5-XXL text encoder, shared by FLUX stills and LTX (9.5 GB as bf16)
+#   get "$HF/Lightricks/LTX-Video-0.9.7-distilled/resolve/main/text_encoder/config.json" ~/.cache/ltx/t5/config.json
+#   ~/.venvs/jv/bin/python social/studio/t5_fetch.py   # HF ships 4 fp32 shards now (single file 404s): fetched + cast to bf16
+#   for f in spiece.model tokenizer_config.json special_tokens_map.json; do
+#     get "$HF/Lightricks/LTX-Video-0.9.7-distilled/resolve/main/tokenizer/$f" ~/.cache/ltx/t5/$f || true
+#   done
+# }
+# 
+# flux() {   # FLUX.1-schnell GGUF Q5_K_S (flux_stills.py) + CLIP-L/VAE/scheduler configs (ostris/Flex.1-alpha layout)
+#   get "$HF/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q5_K_S.gguf" ~/.cache/flux/flux1-schnell-Q5_K_S.gguf
+#   for f in text_encoder/config.json text_encoder/model.safetensors vae/config.json vae/diffusion_pytorch_model.safetensors \
+#            scheduler/scheduler_config.json tokenizer/tokenizer_config.json tokenizer/special_tokens_map.json \
+#            tokenizer/vocab.json tokenizer/merges.txt transformer/config.json; do
+#     get "$HF/ostris/Flex.1-alpha/resolve/main/$f" ~/.cache/flux/$f || true
+#   done
+# }
+# 
+# ltx() {   # LTX-Video 2B 0.9.8 distilled (ltx_i2v.py): second-choice animator, the only one that lands on an "end" picture
+#   get "$HF/Lightricks/LTX-Video/resolve/main/ltxv-2b-0.9.8-distilled.safetensors" ~/.cache/ltx/ltxv-2b-0.9.8-distilled.safetensors
+#   ~/.venvs/jv/bin/python - <<'EOF'
+# from huggingface_hub import snapshot_download as s
+# s('Lightricks/LTX-Video-0.9.7-distilled', allow_patterns=['*.json', '*.txt'])
+# s('Lightricks/ltxv-spatial-upscaler-0.9.7')
+# EOF
+# }
+# 
+# for part in "$@"; do
+#   t5
+#   case "$part" in stills) flux ;; ltx) ltx ;; esac
+# done
 # 
 # # pyiqa (laion_aes, musiq, topiq) downloads its own weights on first use into ~/.cache/torch/hub/pyiqa
 # echo "setup_film: done. Smoke test: python3 social/studio/director.py <proj>/shots.json --only s01"

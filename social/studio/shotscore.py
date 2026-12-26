@@ -33,9 +33,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 
-def frames(path, n=3):
+def frames(path, n=3, use=0):
+    """n frames spread over the clip, and all of them. `use`: read only the first `use` frames (the part the cut keeps)."""
     cap = cv2.VideoCapture(path); fr = []
-    while True:
+    while not use or len(fr) < use:
         ok, f = cap.read()
         if not ok:
             break
@@ -62,26 +63,29 @@ def blob(allf, W=135, H=240):
     return round(float(best), 3)
 
 
-def soft_face(rgb, fa, k=0.6, small=96):
-    """Tight crop of the biggest face, squeezed to `small` px and back up: every candidate ends up equally soft."""
-    faces = fa.get(cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), flag_do_landmark_2d_106=False, direction='large-small')
-    if not faces:
-        return None
-    x0, y0, x1, y1 = max(faces, key=lambda f: f.bbox[2] - f.bbox[0]).bbox
-    cx, cy, r = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) * k
-    c = rgb[int(max(0, cy - r)):int(cy + r), int(max(0, cx - r)):int(cx + r)]
-    if min(c.shape[:2]) < 24:
-        return None
-    return cv2.resize(cv2.resize(c, (small, small), interpolation=cv2.INTER_AREA), (224, 224), interpolation=cv2.INTER_CUBIC)
+def soft_faces(rgb, fa, k=0.9, small=96):
+    """Every face with its hair and ears, biggest first, squeezed to `small` px and back up: all end up equally soft.
+    Crop 0.9 measured Dec 25 on whole takes: strangers 0.84-0.85, Jake 0.89-0.93 (0.6 let them overlap)."""
+    out = []
+    for f in sorted(fa.get(cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), flag_do_landmark_2d_106=False, direction='large-small'),
+                    key=lambda f: f.bbox[0] - f.bbox[2]):
+        x0, y0, x1, y1 = f.bbox
+        cx, cy, r = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) * k
+        c = rgb[int(max(0, cy - r)):int(cy + r), int(max(0, cx - r)):int(cx + r)]
+        if min(c.shape[:2]) >= 24:
+            out.append(cv2.resize(cv2.resize(c, (small, small), interpolation=cv2.INTER_AREA), (224, 224),
+                                  interpolation=cv2.INTER_CUBIC))
+    return out
 
 
 def same_face(ims, still, fa, emb):
-    """Mean likeness of the take's faces to the still's own face (0-1). None when the still shows no face."""
-    ref = soft_face(still, fa)
-    got = [c for c in (soft_face(im, fa) for im in ims) if c is not None]
-    if ref is None or not got:
+    """Does the still's main face stay itself through the take (0-1)? In each frame the closest face counts, so a second
+    person in the shot is no problem. None when the still shows no face."""
+    ref = soft_faces(still, fa)[:1]
+    got = [c for c in (soft_faces(im, fa) for im in ims) if c]
+    if not ref or not got:
         return None
-    return round(float((emb(got) @ emb([ref])[0]).mean()), 3)
+    return round(float(np.mean([float((emb(c) @ emb(ref)[0]).max()) for c in got])), 3)
 
 
 def wardrobe_drift(ims, fa, emb, ref, JF):
@@ -112,6 +116,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('files', nargs='+'); ap.add_argument('--prompt', required=True)
     ap.add_argument('--video', action='store_true')
+    ap.add_argument('--use', type=int, default=0, help='takes: judge only the first N frames, the part the cut keeps')
     ap.add_argument('--still', default='', help="the shot's still: adds `same`")
     a = ap.parse_args()
     torch.set_num_threads(os.cpu_count() or 4)
@@ -134,7 +139,7 @@ def main():
         import vjudge as vj
     rows = []
     for f in a.files:
-        ims = frames(f)[0] if a.video else [np.asarray(Image.open(f).convert('RGB'))]
+        ims, allf = frames(f, use=a.use) if a.video else ([np.asarray(Image.open(f).convert('RGB'))], [])
         A, Cl, T, J, D = [], [], [], [], []
         for im in ims:
             x = torch.from_numpy(im).permute(2, 0, 1)[None].float() / 255
@@ -157,11 +162,10 @@ def main():
         r = dict(file=os.path.basename(f), aes=round(np.mean(A), 3), clip=round(np.mean(Cl), 3), text=round(max(T), 2),
                  jake=round(min(J), 3), dupes=int(max(D)))
         if a.video:
-            fr, allf = frames(f)
-            mo = vj.motion(allf[:33], 24)
+            mo = vj.motion(allf, 24)
             r['warp'], r['own'] = mo['warp_err'], mo['own']
             if a.still:
-                same = same_face(frames(f, 7)[0][1:], np.asarray(Image.open(a.still).convert('RGB')), fa, emb)
+                same = same_face([allf[i] for i in np.linspace(0, len(allf) - 1, 9).astype(int)[1:]], np.asarray(Image.open(a.still).convert('RGB')), fa, emb)
                 if same is not None:
                     r['same'] = same
             r['drift'] = wardrobe_drift(ims, fa, emb, ref, JF)

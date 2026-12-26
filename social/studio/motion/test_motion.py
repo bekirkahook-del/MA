@@ -141,48 +141,72 @@ class StillEcho(unittest.TestCase):
 
 
 class Color(unittest.TestCase):
+    """A made-up street: blotchy backdrop that slowly slides, a dark coat that grows like someone running closer."""
+
     def setUp(self):
         try:
             import cv2
         except ImportError:
             self.skipTest('needs cv2')
         r = np.random.default_rng(0)
-        small = r.integers(40, 200, (12, 8, 3), np.uint8)
-        self.still = cv2.resize(small, (256, 384), interpolation=cv2.INTER_CUBIC)
-        self.push = lambda f: np.clip((f.astype(np.float32) - 128) * 1.2 + 128, 0, 255).astype(np.uint8)
+        wide = cv2.resize(r.integers(30, 230, (48, 40, 3), np.uint8), (640, 768), interpolation=cv2.INTER_CUBIC)
+
+        def scene(i, n=30):
+            f = wide[10:490, 10 + i:282 + i].copy(); k = 30 + 3 * i
+            f[240 - k:240 + 2 * k, 136 - k // 2:136 + k // 2] = (20, 24, 40)
+            return f
+        self.clip = [scene(i) for i in range(30)]
         self.err = lambda a, b: float(np.abs(a.astype(float) - b.astype(float)).mean())
 
-    def test_undoes_the_push_and_leaves_frame_one(self):
-        out = list(K.hold(self.still, [self.still] + [self.push(self.still)] * 14))
-        self.assertEqual(len(out), 15)
-        self.assertTrue(np.array_equal(out[0], self.still))
-        self.assertLess(self.err(out[-1], self.still), 0.7 * self.err(self.push(self.still), self.still))
+    @staticmethod
+    def dim(f, k):
+        return (255 * (f / 255.0) ** (1 + k)).round().astype(np.uint8)
 
-    def test_black_white_and_hue_stay(self):
+    def worst(self, bad):
+        out = K.hold(bad); self.assertEqual(len(out), len(bad)); self.assertTrue(np.array_equal(out[0], self.clip[0]))
+        return max(self.err(o, c) for o, c in zip(out, self.clip)), max(self.err(o, c) for o, c in zip(bad, self.clip))
+
+    def test_slow_slide_is_undone(self):
+        got, was = self.worst([self.dim(f, 0.6 * i / 29) for i, f in enumerate(self.clip)])
+        self.assertGreater(was, 20); self.assertLess(got, 0.35 * was)
+
+    def test_jump_on_frame_two_is_undone(self):
+        got, was = self.worst([self.clip[0]] + [self.dim(f, 0.5) for f in self.clip[1:]])
+        self.assertLess(got, 0.35 * was)
+
+    def test_dip_and_back_is_undone(self):
+        got, was = self.worst([self.dim(f, 0.7 * np.exp(-((i - 14) / 5) ** 2)) for i, f in enumerate(self.clip)])
+        self.assertLess(got, 0.35 * was)
+
+    def test_clean_take_with_a_growing_dark_coat_stays(self):
+        self.assertLess(self.worst(self.clip)[0], 2.0)
+
+    def test_black_and_hue_stay_and_darker_stays_darker(self):
         ramp = np.repeat(np.arange(256, dtype=np.uint8)[None, :, None], 3, 2)
-        for fix in ((0.6, 0.6), (-0.6, 1.5)):
+        for fix in K.LIMIT:
             out = K.undo(ramp, fix)[0, :, 0].astype(int)
-            self.assertEqual((out[0], out[-1]), (0, 255)); self.assertTrue((np.diff(out) >= 0).all())
-        red = np.full((4, 4, 3), (190, 30, 40), np.uint8); lab = K._lab(red)[0, 0]; new = K._lab(K.undo(red, (0.3, 0.8)))[0, 0]
+            self.assertEqual(out[0], 0); self.assertTrue((np.diff(out) >= 0).all())
+        red = np.full((4, 4, 3), (190, 30, 40), np.uint8); lab = K._lab(red)[0, 0]
+        new = K._lab(K.undo(red, (0.1, 0)))[0, 0]
         self.assertAlmostEqual(np.arctan2(*lab[1:]), np.arctan2(*new[1:]), delta=0.05)
 
-    def test_clean_take_stays_as_it_is(self):
-        out = list(K.hold(self.still, [self.still] * 12))
-        self.assertLess(max(self.err(f, self.still) for f in out), 1.0)
+    def test_one_colour_that_turned_comes_back(self):
+        import cv2
+        def paint(f, i, rgb):
+            f = f.copy(); cv2.circle(f, (60, 90 + i), 34, rgb, -1); return f       # a red ball, no other red around
+        good = [paint(f, i, (200, 25, 40)) for i, f in enumerate(self.clip)]
+        bad = good[:1] + [paint(f, i + 1, (165, 60, 20)) for i, f in enumerate(self.clip[1:])]
+        out = K.hold(bad)
+        for i in (3, 15, 29):
+            self.assertLess(self.err(out[i][70 + i:110 + i, 40:80], good[i][70 + i:110 + i, 40:80]), 15)      # was 30
+        self.assertLess(self.err(out[29][300:], good[29][300:]), 3.0)              # and the rest is left alone
 
-    def test_moving_things_do_not_steer_the_fix(self):
-        moved = self.still.copy(); moved[100:260, 60:180] = (250, 20, 20)     # a red coat walks in
-        out = list(K.hold(self.still, [self.still] + [moved] * 12))
-        self.assertLess(self.err(out[-1][:90], self.still[:90]), 3.0)
+    def test_nothing_left_to_follow_keeps_the_last_fix(self):
+        r = np.random.default_rng(1); noise = [r.integers(0, 255, self.clip[0].shape, np.uint8) for _ in range(4)]
+        self.assertEqual(len(K.hold(self.clip[:3] + noise)), 7)
 
-    def test_a_real_change_later_stays(self):
-        dark = (self.still * 0.4).astype(np.uint8)
-        out = list(K.hold(self.still, [self.still] * 10 + [dark] * 3))
-        self.assertLess(self.err(out[-1], dark), 2.0)
-
-    def test_short_take(self):
-        self.assertEqual(len(list(K.hold(self.still, [self.still] * 3))), 3)
-        self.assertEqual(list(K.hold(self.still, [])), [])
+    def test_short_takes(self):
+        self.assertEqual([len(K.hold(self.clip[:n])) for n in (0, 1, 2, 3)], [0, 1, 2, 3])
 
 
 class Command(unittest.TestCase):

@@ -62,6 +62,28 @@ class Words(unittest.TestCase):
         self.assertIn('a street. he runs.', got[1][-1]); self.assertEqual(got[0][got[0].index('--frames') + 1], '52')
 
 
+    def test_light_is_held_unless_the_story_is_the_light(self):
+        got = []; keep = D.sh; D.sh = lambda args, log, cwd=None: got.append(list(map(str, args)))
+        try:
+            shot = {'prompt': 'a desk', 'motion': 'the sun comes up'}
+            D.wan_take(shot, 's.png', 'o.mp4', 48, 7, 'log'); D.wan_take({**shot, 'light': 'live'}, 's.png', 'o.mp4', 48, 7, 'log')
+        finally:
+            D.sh = keep
+        self.assertEqual(['--raw-color' in g for g in got], [False, True])
+        self.assertEqual(got[0][got[0].index('--echo') + 1], '2')
+
+    def test_only_the_frames_the_cut_keeps_are_judged(self):
+        got = []; keep = D.sh
+        class Out: stdout = 'noise\n{"file": "a.mp4", "score": 1.0}\n{"file": "b.mp4", "score": 2.0}\nBEST {}'
+        D.sh = lambda args, log, cwd=None: got.append(list(map(str, args))) or Out
+        try:
+            rows = D.score_takes({'prompt': 'p', 'frames': 40, 'jake': False}, '/d', 's.png', ['/d/a.mp4', '/d/b.mp4'], 'log')
+        finally:
+            D.sh = keep
+        self.assertEqual([r['file'] for r in rows], ['/d/b.mp4', '/d/a.mp4'])
+        self.assertEqual(got[0][got[0].index('--use') + 1], '44'); self.assertNotIn('--still', got[0])
+
+
 class Motion(unittest.TestCase):
     """make_motion with fake animators and a fake judge."""
 

@@ -161,8 +161,11 @@ JAKE_LOOK = ('The young man has a long oval face, a very large bulbous rounded n
 
 
 def wan_take(sh_, still, raw, need, seed, log):
-    """FastWan 2.2 5B (motion/): real body movement, 0 credits. No end pin, so nothing to cut off at the end."""
-    sh([PY, '-m', 'motion', still, raw, '--frames', need + TAIL, '--seeds', seed, '--prompt',
+    """FastWan 2.2 5B (motion/): real body movement, 0 credits. No end pin, so nothing to cut off at the end.
+    `echo` makes every frame listen to the still a bit more: better likeness, same movement (Dec 25). `"light": "live"`
+    is for shots where the light itself is the story (sunrise, a shadow falls); all others hold the still's light."""
+    sh([PY, '-m', 'motion', still, raw, '--frames', need + TAIL, '--seeds', seed, '--echo', sh_.get('echo', 2),
+        *(['--raw-color'] if sh_.get('light') == 'live' else []), '--prompt',
         f"3D animated film, soft cinematic lighting. "
         f"{JAKE_LOOK if sh_.get('jake', True) else ''}{sh_['prompt']}. {sh_['motion']}. Natural soft colors."], log, cwd=HERE)
 
@@ -226,8 +229,9 @@ def likeness(s):
 
 
 def score_takes(sh_, d, still, files, log):
-    """Score raw takes (and face-locked ones; the lock is not always better: big head turns, backlight), best first."""
-    out = sh([PY, f'{HERE}/shotscore.py', '--video', '--prompt', sh_['prompt'],
+    """Score raw takes (and face-locked ones; the lock is not always better: big head turns, backlight), best first.
+    Only the frames the cut keeps are judged: an LTX take runs longer on purpose and its tail is thrown away."""
+    out = sh([PY, f'{HERE}/shotscore.py', '--video', '--use', int(sh_['frames']) + TAIL, '--prompt', sh_['prompt'],
               *(['--still', still] if sh_.get('jake', True) else []), *files], log, cwd=JV).stdout
     rows = [json.loads(l) for l in out.splitlines() if l.startswith('{')]
     for r in rows:

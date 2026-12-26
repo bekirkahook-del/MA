@@ -1,5 +1,9 @@
 # God Squad lessons (newest first; HERMES writes, ZEUS reads)
 
+- 2026-12-25 HERMES: ElevenLabs left 64,712 (3,861 spent), reset Dec 30 (4.7 days) -> allowance (64,712 - 15,000)/4.7 = ~10,600/day (V1 ~7,420, V2 ~3,180).
+  - Make more of X: RANKED myth-bust V2: public-top5 1,883 (IG 1,669); 9 of 9 RANKED over 1,300, 2 over 2,000. Keep V2 on this format through New Year.
+  - Stop Y: tool-plug V1s (intern alerts 399, dep-cash quiz 461, bank pay 527 at 25 h): 3 in a row under 600; the V1 slot loses ~1,000+ views a day vs RANKED.
+  - Try Z: series episode in the V1 slot (jake-ep5 1,958 at 76 h, 7 IG saves); jake-ep6 IG stuck at 25 views, so check IG reach on ep7 before judging the series.
 - 2026-12-25 timeline ad for Dec 27 (Claude session): two judge catches worth keeping.
   - Off-model Jake (judge C3, 95): the close-up stills eye-twitch-fake-smile, smug-typing-again, hopeful-phone-sunrise, dorm-panic-facecam and professor-bold-dorm draw a wider face, bigger nose and green eyes; next to jaw-drop-phone-dorm / frozen-finger-raised he reads as a different person. Pair the slim-face set only: jaw-drop, frozen-finger, lbo-vibes-shrug, foamfinger-slump, backpack-dig, cheer-dorm-fistpump, mom-call-sheepish. ghosted-stare-dorm's tumbleweed reads as a stray dust-ball.
   - Word edges: `hear --save` put "Applications" 0.6 s late (ElevenLabs gives the real edges); the voice tighten then cut it to "patients" (QA heard-right fail). Check words.json gaps with an RMS profile and pull the edges onto the speech before build.

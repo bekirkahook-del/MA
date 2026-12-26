@@ -215,3 +215,21 @@ Note 2026-12-23: tier list 1,271 total but TikTok only 13 views at 34 h (likely 
 | 2026-12-24 | recent-deal-answer (tip) | TikTok | 12-24 00:32 | 173 | 2 | 0 | - | 0 | - | - |
 
 Note 2026-12-24: gs-nyu-wrong crossed 2,000 at 49 h (2,131) = 2nd squad post over 2,000, both RANKED "public/myth" angle. dep-cash quiz V1 461 total (IG 275, 7.2 s). jake-ep5 1,798 at 28 h. public-top5 IG/FB not in Metricool yet (Dec 24 IG/FB slots full per ZEUS). Tier list TT still 17 views at 58 h.
+| 2026-12-25 | **gs-intern-alerts** | TikTok | 12-24 17:05 | 92 | 3 | 0 | - | 0 | - | - |
+| 2026-12-25 | **gs-intern-alerts** | Instagram | 12-24 17:14 | 299 | 6 | 2 | 6 | 1 | - | 5.4 |
+| 2026-12-25 | **gs-intern-alerts** | Facebook (2 reels) | 12-24 17:12 | 8 | 0 | - | - | - | - | 1 / 0 |
+| 2026-12-25 | **gs-public-top5** | TikTok (update) | 12-24 01:31 | 161 | 4 | 0 | - | 0 | - | - |
+| 2026-12-25 | **gs-public-top5** | Instagram | 12-24 20:05 | 1669 | 4 | 2 | 2 | 1 | - | 11.7 |
+| 2026-12-25 | **gs-public-top5** | Facebook (2 reels) | 12-24 20:03 | 53 | 0 | - | - | - | - | 2 / 3 |
+| 2026-12-25 | jake-ep6 (KUBRICK series, ~28 h) | TikTok | 12-24 23:04 | 74 | 2 | 1 | - | 0 | - | - |
+| 2026-12-25 | jake-ep6 (~28 h) | Instagram | 12-24 23:05 | 25 | 3 | 1 | 2 | 1 | - | 10.1 |
+| 2026-12-25 | jake-ep6 (~28 h) | Facebook (2 reels) | 12-24 23:04 | 110 | 1 | - | - | - | - | 3 / 2 |
+| 2026-12-25 | **gs-bank-pay-rank (~25 h)** | TikTok | 12-25 01:31 | 69 | 2 | 0 | - | 0 | - | - |
+| 2026-12-25 | **gs-bank-pay-rank (~25 h)** | Instagram | 12-25 01:41 | 456 | 4 | 5 | 2 | 1 | - | 12.6 |
+| 2026-12-25 | **gs-bank-pay-rank (~25 h)** | Facebook (2 reels) | 12-25 01:40 | 2 | 0 | - | - | - | - | 0 / 0 |
+| 2026-12-25 | jake-ep5 (update ~76 h) | all | 12-23 23:03 | 1958 | 19 | 5 | 7 | 1 | - | 11.5 |
+| 2026-12-25 | explain-ebitda (tip) | TikTok | 12-24 16:09 | 162 | 4 | 0 | - | 0 | - | - |
+| 2026-12-25 | ib-recruiting-early (tip) | TikTok | 12-24 21:05 | 143 | 2 | 0 | - | 0 | - | - |
+| 2026-12-25 | paper-lbo (tip) | TikTok | 12-25 00:02 | 118 | 4 | 0 | - | 0 | - | - |
+
+Note 2026-12-25 (Christmas, low-traffic days): public-top5 1,883 (RANKED 9/9 >1,300). Money/tool V1s low: intern-alerts 399, bank-pay-rank 527 at 25 h (IG 12.6 s watch, 5 shares). jake-ep6 IG only 25 views at 28 h vs ep5 1,542: IG likely limited this reel; check before reusing its audio/caption.

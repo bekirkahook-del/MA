@@ -104,6 +104,7 @@ sys.exit(main(sys.argv[1:]))
   python3 social/studio/vstudio posted    <DATE/v1 folder> tiktok=<id> ...   mark it scheduled
   python3 social/studio/vstudio faces     <still.jpg> [out.jpg]              draw a still's face box to check it by eye
   python3 social/studio/vstudio check     <video.mp4>          QA only
+  python3 social/studio/vstudio ahead     <YYYY-MM-DD> [days]  which V1/V2 are already scheduled (done = skip the build)
 """
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -111,12 +112,19 @@ sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) 
 
 
 def main(argv):
-    cmds = ('next', 'pick', 'preflight', 'stills', 'build', 'plan', 'hear', 'brief', 'judge', 'posted', 'faces', 'check')
+    cmds = ('next', 'pick', 'preflight', 'stills', 'build', 'plan', 'hear', 'brief', 'judge', 'posted', 'faces', 'check', 'ahead')
     if not argv or argv[0] not in cmds or (len(argv) < 2 and argv[0] != 'stills'):
         print(__doc__); return 2
     cmd, args = argv[0], [a for a in argv[1:] if not a.startswith('--')]
     path = args[0] if args else None
     jobs = int(argv[argv.index('--jobs') + 1]) if '--jobs' in argv else 2
+    if cmd == 'ahead':
+        import pipeline
+        root = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'godsquad')
+        rows = pipeline.ahead(root, path, int(args[1]) if len(args) > 1 else 3)
+        for r in rows:
+            print(*r)
+        return 0
     if cmd == 'check':
         import vqa
         r = vqa.check(path)
@@ -2459,6 +2467,31 @@ def posted(d, pairs):
     json.dump({**_load(p, {}), **ids}, open(p, 'w'), indent=1)
     return ids
 
+
+NETS = ('tiktok', 'instagram', 'facebook')
+
+
+def ahead(root, start, days=3):
+    """Which of the next `days` dates already have V1/V2 scheduled on all 3 networks (posted.json).
+    Returns [(date, kind, 'done'|'part'|'built'|'brief'|'none')]. APOLLO/ATHENA read it first:
+    'done' = skip; anything else = the next D-1 buffer to build (Dec 26: Dec 26+27 V1 were done, no build)."""
+    import datetime as _dt
+    d0 = _dt.date.fromisoformat(start)
+    out = []
+    for i in range(days):
+        day = (d0 + _dt.timedelta(days=i)).isoformat()
+        for kind in ('v1', 'v2'):
+            f = os.path.join(root, day, kind)
+            ids = _load(os.path.join(f, 'posted.json'), {})
+            n = sum(1 for k in NETS if ids.get(k))
+            if n == 3: st = 'done'
+            elif n: st = 'part'
+            elif os.path.exists(os.path.join(f, 'builds.json')): st = 'built'
+            elif os.path.exists(os.path.join(root, day, 'brief.md')): st = 'brief'
+            else: st = 'none'
+            out.append((day, kind, st))
+    return out
+
 #@@ FILE vstudio/preflight.py
 """Preflight: score a video against RUBRIC.md from its spec, before any credits or render time are spent.
 
@@ -3309,6 +3342,22 @@ class Capture(unittest.TestCase):
         self.assertTrue(ok[a] and ok[b] and ok[a + h - 1] and ok[b + h - 1])
         self.assertLess(abs(a - 430) + abs(b - 1240), 120)
 
+
+
+class Ahead(unittest.TestCase):
+    def test_states(self):
+        import tempfile, pipeline
+        r = tempfile.mkdtemp()
+        os.makedirs(os.path.join(r, '2026-01-01', 'v1')); os.makedirs(os.path.join(r, '2026-01-01', 'v2'))
+        json.dump({'tiktok': '1', 'instagram': '2', 'facebook': '3'}, open(os.path.join(r, '2026-01-01', 'v1', 'posted.json'), 'w'))
+        json.dump({'tiktok': '1'}, open(os.path.join(r, '2026-01-01', 'v2', 'posted.json'), 'w'))
+        os.makedirs(os.path.join(r, '2026-01-02'))
+        open(os.path.join(r, '2026-01-02', 'brief.md'), 'w').write('x')
+        st = {(d, k): s for d, k, s in pipeline.ahead(r, '2026-01-01', 3)}
+        self.assertEqual(st[('2026-01-01', 'v1')], 'done')
+        self.assertEqual(st[('2026-01-01', 'v2')], 'part')
+        self.assertEqual(st[('2026-01-02', 'v1')], 'brief')
+        self.assertEqual(st[('2026-01-03', 'v2')], 'none')
 
 if __name__ == '__main__':
     unittest.main(verbosity=1, warnings='ignore')

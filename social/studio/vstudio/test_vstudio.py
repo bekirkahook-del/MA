@@ -204,6 +204,22 @@ class Capture(unittest.TestCase):
         self.assertLess(abs(a - 430) + abs(b - 1240), 120)
 
 
+
+class Ahead(unittest.TestCase):
+    def test_states(self):
+        import tempfile, pipeline
+        r = tempfile.mkdtemp()
+        os.makedirs(os.path.join(r, '2026-01-01', 'v1')); os.makedirs(os.path.join(r, '2026-01-01', 'v2'))
+        json.dump({'tiktok': '1', 'instagram': '2', 'facebook': '3'}, open(os.path.join(r, '2026-01-01', 'v1', 'posted.json'), 'w'))
+        json.dump({'tiktok': '1'}, open(os.path.join(r, '2026-01-01', 'v2', 'posted.json'), 'w'))
+        os.makedirs(os.path.join(r, '2026-01-02'))
+        open(os.path.join(r, '2026-01-02', 'brief.md'), 'w').write('x')
+        st = {(d, k): s for d, k, s in pipeline.ahead(r, '2026-01-01', 3)}
+        self.assertEqual(st[('2026-01-01', 'v1')], 'done')
+        self.assertEqual(st[('2026-01-01', 'v2')], 'part')
+        self.assertEqual(st[('2026-01-02', 'v1')], 'brief')
+        self.assertEqual(st[('2026-01-03', 'v2')], 'none')
+
 if __name__ == '__main__':
     unittest.main(verbosity=1, warnings='ignore')
 

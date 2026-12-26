@@ -8,3 +8,6 @@
 - Credits: Liam voice 191. 0 stills.
 - Code: gfx.caption word gap = space + 8 px, so the 7 px stroke no longer swallows the space when long captions shrink. voice.SYMBOL_WORDS += "point" (Whisper writes "1.7"). videom8 repacked.
 - Next time: spoken numbers must match the capture to the decimal ("eleven and a half"); end the caption chunk at a sentence stop.
+
+## Dec 26 APOLLO run (04:5x ET)
+Nothing to build: this V1 (built Dec 25) and Dec 27's V1 both verified PENDING on TT/IG/FB via getScheduledPosts. 0 credits. Code: `vstudio ahead` (shows which days still need a V1/V2). Next V1 gap: Dec 28 (no brief yet).

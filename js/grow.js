@@ -184,7 +184,12 @@
        offers the plan (the one thing that converts: ~15 of 22 signups) once they've scrolled a bit or stayed 10s. */
     const stick=()=>{if(!guest()||SS.get("ma-gw-gbx")||document.querySelector(".gw-sbar"))return;
       const b=document.createElement("div");b.className="gw-sbar";b.setAttribute("role","region");b.setAttribute("aria-label","Your plan");
-      b.innerHTML=`<span><b>Your plan:</b> a step-by-step path to an offer, in 30 seconds.</span><a href="${href("bar")}">Build my plan →</a><button type="button" aria-label="Dismiss">×</button>`;
+      /* Dec 26, 2026: 154 shown since Nov 20, 0 clicks (tracking verified with a real click). The bar was generic and landed on an
+         empty plan form. On school guides it now names the school and opens that school's plan pre-filled (/?plan=). */
+      const h1t=(document.querySelector("h1")||{}).textContent||"";const smb=h1t.match(/\b(?:from|at)\s+(.{2,60}?)\s*$/i);const sch=smb?smb[1].trim():"";
+      const bh=sch?`/?plan=${encodeURIComponent(sch)}&utm_source=guide&utm_campaign=${encodeURIComponent(slug)}&cta=bar`:href("bar");
+      b.innerHTML=sch?`<span><b>Your ${E0(sch)} plan:</b> first steps in 30 seconds.</span><a href="${bh}">See my plan →</a><button type="button" aria-label="Dismiss">×</button>`
+        :`<span><b>Your plan:</b> a step-by-step path to an offer, in 30 seconds.</span><a href="${bh}">Build my plan →</a><button type="button" aria-label="Dismiss">×</button>`;
       b.querySelector("a").addEventListener("click",()=>{ev("guide_bar_click");flush()});
       b.querySelector("button").onclick=()=>{SS.set("ma-gw-gbx","1");ev("guide_bar_dismiss");b.remove()};
       document.body.appendChild(b);ev("guide_bar_shown")};

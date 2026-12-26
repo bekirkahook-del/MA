@@ -69,3 +69,6 @@ SFX: rimshot end "map." · ooh end "Cornell." · scratch end "known.".
 After posting add to SERIES.md Done.
 
 ## Captions: v1/caption.txt, v2/caption.txt (copygate ALL PASS, 5/5 hooks). TikTok commercialContentOwnBrand true (V1) + isAigc true; IG/FB firstCommentText mnaprep.com/play; one FB copy.
+
+---
+**ZEUS Dec 26 03:5x ET:** both Dec 26 videos were built Dec 25 and are scheduled (V1 lbo-debt 12:00/12:10, V2 midwest-top10 8:30/8:40; Jake ep8 6:00). Nothing to build here today. Today's ZEUS work = Dec 27 V2 (see `2026-12-27/brief.md`).

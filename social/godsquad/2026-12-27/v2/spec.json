@@ -1,0 +1,196 @@
+{
+ "title": "MIT only for engineers? It's #2. Jake was wrong.",
+ "out": "out/v2-mit-wrong.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.3,
+   "keep": 0.18
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "script": "Jake told the group chat MIT is only for engineers. Business? Never. Four people hearted it. U.S. News 2027, undergrad business. Number one: Wharton. Number two: MIT. Ahead of Berkeley. Ahead of NYU. Ahead of Michigan. The group chat unhearted it. All four. Jake left the chat. Drop your school below. Is it ahead of yours? Practice the interview at mnaprep dot com slash play.",
+ "credits": {
+  "voice_est": 170,
+  "new_stills_est": 0
+ },
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
+   "at": 0,
+   "move": "push",
+   "zoom": [
+    1.8,
+    1.0,
+    0.35,
+    1.3
+   ],
+   "act": "proud"
+  },
+  {
+   "type": "color",
+   "at": "w:Business?-0.05",
+   "todo": "group chat: Jake's text 'MIT is only for engineers. business? never' bubble"
+  },
+  {
+   "type": "color",
+   "at": "w:Four-0.05",
+   "todo": "4 hearts pop on the bubble, one by one"
+  },
+  {
+   "type": "color",
+   "at": "w:U.S.-0.05",
+   "todo": "U.S. News 2027 undergrad business title board"
+  },
+  {
+   "type": "color",
+   "at": "w:one:-0.05",
+   "todo": "#1 Wharton"
+  },
+  {
+   "type": "color",
+   "at": "w:two:-0.05",
+   "todo": "#2 MIT Sloan, gold border"
+  },
+  {
+   "type": "color",
+   "at": "w:Ahead-0.05",
+   "todo": "MIT tile slides above Berkeley (#3)"
+  },
+  {
+   "type": "color",
+   "at": "w:Ahead#2-0.05",
+   "todo": "... above NYU (T-4)"
+  },
+  {
+   "type": "color",
+   "at": "w:Ahead#3-0.05",
+   "todo": "... above Michigan (T-4)"
+  },
+  {
+   "type": "color",
+   "at": "w:The#2-0.05",
+   "todo": "group chat: hearts vanish one by one"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/jaw-drop-phone-dorm.jpg",
+   "at": "w:All-0.05",
+   "move": "punch",
+   "punch": "w:four.#2"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/facepalm-dorm-night.jpg",
+   "at": "w:Jake#2-0.05",
+   "move": "punch",
+   "punch": "w:chat#3"
+  },
+  {
+   "type": "color",
+   "at": "w:Drop-0.05",
+   "todo": "end card background"
+  },
+  {
+   "type": "color",
+   "at": "w:Practice-0.05",
+   "todo": "end card pulse"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:U.S.-0.05",
+   "lines": [
+    "MIT is only",
+    "for engineers?"
+   ],
+   "y": 1300,
+   "lint_ok": true,
+   "hide_captions": true
+  },
+  {
+   "kind": "text",
+   "from": "w:two:-0.05",
+   "to": "w:The#2-0.05",
+   "lines": [
+    [
+     "#2 MIT SLOAN",
+     100,
+     "yel"
+    ],
+    [
+     "AHEAD OF BERKELEY, NYU, MICHIGAN",
+     44,
+     "white"
+    ]
+   ],
+   "zone": "lower",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business"
+  },
+  {
+   "kind": "text",
+   "from": "w:Business?-0.05",
+   "to": "end",
+   "lines": [
+    [
+     "Jake is fictional \u00b7 AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  },
+  {
+   "kind": "cta",
+   "from": "w:Drop-0.05",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com/play",
+    "Level 1 \u00b7 5 min \u00b7 free to start"
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:it..end+0.05",
+   "gain": 0.6
+  },
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:Michigan..end+0.05",
+   "gain": 0.8
+  },
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:chat#3.end+0.05",
+   "gain": 0.85
+  }
+ ],
+ "captions": {
+  "phrases": [
+   [
+    "mnaprep dot com slash play",
+    "mnaprep.com/play"
+   ]
+  ],
+  "highlight": [
+   "MIT.",
+   "unhearted",
+   "chat."
+  ]
+ }
+}

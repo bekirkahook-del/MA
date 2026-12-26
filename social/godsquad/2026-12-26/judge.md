@@ -24,3 +24,11 @@
   - The map cards match brief.md and the usnews JSON: Michigan T-4 (Ann Arbor), Indiana T-6 (Bloomington), Indiana = Cornell (both T-6), and "2 Midwest schools in the top 10".
   - AI label, CTA and the caption source plus disclaimer are present.
   - −16: the hook caption is static for 3 s; 5-17 s is six navy map cards in a row (motion only in the state tiles); the CTA card draws empty for ~0.5 s at 22 s.
+
+## ARGUS PM run, Dec 26, 3:41 PM ET
+
+- **No new video.** Both videos still queued for tonight were judged at the AM run and passed:
+  - Jake ep8 (6 PM), scored 84.
+  - midwest-top10 (8:30 / 8:40 PM), scored 84.
+- **Already published:** lbo-debt went out at 12 PM.
+- **Skipped:** the rest of the queue is photo carousels.

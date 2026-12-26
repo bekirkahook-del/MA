@@ -41,10 +41,10 @@
     learn:{
       tracks:{i:"book",t:0,h:"Tracks",l:"Short levels, one idea at a time. Clear them to earn stars.",c:()=>[["Levels",num("#sLevels")],["Stars",num("#sStars")]]},
       certs:{i:"medal",t:2,h:"Certifications",l:"Prove a skill once and keep the badge.",x:"+50 XP per cert",c:()=>[["Earned",keys(S.certs)]]},
-      deals:{i:"layers",t:3,h:"Deal breakdowns",l:"Real deals, explained in plain English, with a quiz.",c:()=>[["Deals",num("#dealCount")]]},
+      deals:{i:"layers",t:3,h:"Deal breakdowns",l:"Real deals, explained in plain English, with a quiz.",c:()=>[["Done",String(num("#dealCount")||"").replace(/\s*done$/i,"")]]},
       cheats:{i:"doc",t:1,h:"Cheat sheet",l:"The numbers and formulas to have in your head."}},
     practice:{
-      interview:{i:"chat",t:0,h:"Mock interview",l:"One question at a time. Answer out loud or type, then get graded.",c:()=>[["Answered",num("#mockCount")]]},
+      interview:{i:"chat",t:0,h:"Mock interview",l:"One question at a time. Answer out loud or type, then get graded.",c:()=>[["Answered",String(num("#mockCount")||"").replace(/\s*answered$/i,"")]]},
       coffee:{i:"mic",t:1,h:"Coffee chat call",l:"A live voice call with a made-up banker. Keep their rapport up.",x:"+10 to +25 XP per call",c:()=>[["Calls",(S.coffee||[]).length],["Best",bestCoffee()?bestCoffee()+"/10":"—"]]},
       rapid:{i:"bolt",t:2,h:"Rapid Fire",l:"Beat the clock. Quick questions, big streaks.",c:()=>[["Best",num("#sRapid")]]},
       curve:{i:"target",t:3,h:"Curveballs",l:"The weird questions interviewers use to throw you off."},
@@ -113,7 +113,10 @@
   /* ---- banner ---- */
   function heroHTML(c){let chips="";try{chips=(c.c?c.c():[]).filter(x=>x[1]!==""&&x[1]!==undefined&&x[1]!==null).map(([k,v])=>`<div class="pn-chip"><b>${String(v).replace(/[<>&]/g,"")}</b><span>${k}</span></div>`).join("")}catch(e){}
     return `<div class="pn-hero pn-t${c.t||0}${c.x?" pn-has-x":""}" data-pn-hero><div class="pn-ic">${svg(c.i)}</div><div class="pn-tx"><h2>${c.h}</h2><p>${c.l}</p>${c.x?`<span class="pn-xp">${c.x}</span>`:""}</div>${chips?`<div class="pn-chips">${chips}</div>`:""}</div>`}
-  function ensureHero(pane,c){let h=pane.querySelector(":scope>[data-pn-hero]");const html=heroHTML(c);
+  function ensureHero(pane,c){
+    /* the banner already says the page name, so don't repeat it right below */
+    pane.querySelectorAll(".sec-head h2").forEach(x=>{if(x.closest("[data-pn-hero]")===null)x.classList.toggle("pn-dup",x.textContent.trim().toLowerCase()===c.h.toLowerCase())});
+    let h=pane.querySelector(":scope>[data-pn-hero]");const html=heroHTML(c);
     if(!h){pane.insertAdjacentHTML("afterbegin",html);return}
     const tmp=document.createElement("div");tmp.innerHTML=html;const n=tmp.firstChild;
     if(h.innerHTML!==n.innerHTML)h.innerHTML=n.innerHTML}
@@ -147,8 +150,8 @@
     allowed.forEach(pid=>{paneEl(pid).hidden=pid!==sel});
     view.querySelectorAll(".grp-h").forEach(h=>h.hidden=true);
     let row=view.querySelector(`.pn-tabs[data-g="${gid}"]`);
-    if(!row){row=document.createElement("div");row.className="pn-tabs";row.dataset.g=gid;row.setAttribute("role","tablist");const nav=view.querySelector(".subnav");if(nav)nav.after(row);else view.prepend(row)}
-    const html=allowed.map(pid=>{const [ic,lb]=TABLBL[pid]||["star",pid];return `<button type="button" role="tab" data-pid="${pid}" aria-pressed="${pid===sel}">${small(ic)}<span>${lb}</span></button>`}).join("");
+    if(!row){row=document.createElement("div");row.className="pn-tabs";row.dataset.g=gid;row.setAttribute("role","group");row.setAttribute("aria-label","Pages in this section");const nav=view.querySelector(".subnav");if(nav)nav.after(row);else view.prepend(row)}
+    const html=allowed.map(pid=>{const [ic,lb]=TABLBL[pid]||["star",pid];return `<button type="button" data-pid="${pid}" aria-pressed="${pid===sel}">${small(ic)}<span>${lb}</span></button>`}).join("");
     if(row.dataset.sig!==html){row.dataset.sig=html;row.innerHTML=html;
       row.querySelectorAll("button").forEach(b=>b.onclick=()=>{SEL[key]=b.dataset.pid;refine(v,gid);
         if(b.dataset.pid==="dcf"||b.dataset.pid==="lbo"){if(typeof drawTools==="function")setTimeout(()=>{try{drawTools()}catch(e){}},0)}
@@ -176,8 +179,9 @@
     if(!c){c=CAPX[id]={all:false,btn:document.createElement("button")};c.btn.type="button";c.btn.className="pn-more";c.btn.hidden=true;
       c.btn.onclick=()=>{c.all=!c.all;mark()};box.after(c.btn);
       c.mo=new MutationObserver(()=>mark());c.mo.observe(box,{childList:true,subtree:false})}
-    function mark(){c.mo.disconnect();const items=$$(itemSel,box);items.forEach((it,i)=>{if(!c.all&&i>=n)it.setAttribute("data-pn-x","");else it.removeAttribute("data-pn-x")});
-      c.btn.hidden=items.length<=n;c.btn.textContent=c.all?"Show fewer":`Show all ${items.length}`;c.mo.observe(box,{childList:true,subtree:false})}
+    function mark(){c.mo.disconnect();const items=$$(itemSel,box);/* runs every 1.5s, so only touch the page when something really changed */
+      items.forEach((it,i)=>{const hide=!c.all&&i>=n;if(it.hasAttribute("data-pn-x")!==hide)it.toggleAttribute("data-pn-x",hide)});
+      const none=items.length<=n,tx=c.all?"Show fewer":`Show all ${items.length}`;if(c.btn.hidden!==none)c.btn.hidden=none;if(c.btn.textContent!==tx)c.btn.textContent=tx;c.mo.observe(box,{childList:true,subtree:false})}
     mark()}
 
   function foldFooter(){const f=$(".ft-cols");if(!f||f.dataset.pn)return;f.dataset.pn="1";
@@ -190,12 +194,12 @@
     // practice, page by page: keep the main action on screen, tuck the rest one tap away
     fold($("#weakCard"),"🎯 Weak-spot drill");
     fold($("#toolkitCard"),"📊 Your stats & toolkit");
-    const cb=$("#curve .cb-meta");if(cb)cb.setAttribute("data-pn-x","1");
+    const cb=$("#curve .cb-meta");if(cb&&!cb.hasAttribute("data-pn-x"))cb.setAttribute("data-pn-x","1");
     fold($("#emBox"),"📬 Free weekly curveball email");
     fold($("#cbSprint"),"⚡ 60-second mental math sprint");
     const bt=[...document.querySelectorAll("#curve .cb-card")].find(x=>!x.id&&!x.dataset.pn&&/brainteaser/i.test(x.textContent));fold(bt,"🧠 Brainteasers & estimates");
     fold($("#sdCard"),"🎓 Superday simulator");
-    fold($('[data-pane="interview"] .mock-grid'),"Pick a different question");
+    /* the mock interview is not folded here: app.js already tucks the question list away, and folding the whole grid hid the question and the answer box */
     ["dcf","lbo"].forEach(k=>fold($(`[data-pane="${k}"]>p.hint`),"How this model works"));
     {const ff=$("#ffChart");if(ff&&!ff.dataset.pnFf){ff.dataset.pnFf="1";const lb=ff.previousElementSibling;const nx=ff.nextElementSibling;
       const d=document.createElement("details");d.className="pn-fold";d.innerHTML="<summary>📊 Football field: valuation range</summary>";ff.parentNode.insertBefore(d,lb&&lb.classList.contains("label")?lb:ff);
@@ -216,6 +220,13 @@
   const tick=()=>{try{setup()}catch(e){console.warn("panes",e)}};
   // panes render after boot and re-render on tab changes, so re-check lightly while a pane is on screen
   setTimeout(tick,500);
-  setInterval(()=>{if(!document.hidden)tick()},1500);
+  /* Level rows: open on the level you're up to, and fade the right edge while more levels are hidden there. */
+  const railEdge=r=>r.classList.toggle("more",r.scrollWidth-r.clientWidth-r.scrollLeft>8);
+  const rails=()=>document.querySelectorAll("#tracks details[open] .path-scroll").forEach(r=>{if(!r.clientWidth)return;
+    if(!r.dataset.at){r.dataset.at="1";const s=r.querySelector(".step.open");if(s&&!r.scrollLeft)r.scrollLeft=Math.max(0,s.offsetLeft-r.clientWidth/2+s.offsetWidth/2)}railEdge(r)});
+  document.addEventListener("scroll",e=>{const r=e.target;if(r.classList&&r.classList.contains("path-scroll"))railEdge(r)},{capture:true,passive:true});
+  document.addEventListener("toggle",e=>{if(e.target.matches&&e.target.matches("#tracks details"))rails()},true);
+  document.addEventListener("click",()=>setTimeout(rails,60));window.addEventListener("resize",rails);
+  setInterval(()=>{if(!document.hidden){tick();rails()}},1500);
   document.addEventListener("click",()=>setTimeout(tick,250),true);
 })();

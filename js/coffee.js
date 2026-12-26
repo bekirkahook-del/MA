@@ -215,7 +215,7 @@ ${transcript()}
 Also rate how warmly ${p.first} feels about this student right now as "rapport", 0-100 (it was ${Math.round(chat.rapport)} last turn; move it gradually, up 5-20 for a clear intro, specific questions or real follow-ups, down 5-20 for generic questions, rambling, asking for a job too early, or ignoring what they said).
 Return ONLY JSON: {"reply": what ${p.first} says next, "rapport": integer 0-100}`;
     let reply=null;
-    try{const r=await SAMPLE.json(prompt,{modelTier:"default"});reply=String(r.reply||"Sorry, go on.").slice(0,800);
+    try{const r=await SAMPLE.json(prompt,{modelTier:"default"});if(!r||!String(r.reply||"").trim())throw new Error("That didn't go through. Try again.");reply=String(r.reply).slice(0,800);
       const rp=Math.max(0,Math.min(100,Math.round(+r.rapport)));if(isFinite(rp)&&r.rapport!==undefined){chat.rapport=rp;chat.peak=Math.max(chat.peak,rp)}
       chat.log.push({who:"them",t:reply})}
     catch(e){chat.n--;chat.log.pop();const c=e&&e.code;if(typeof toast==="function")toast(c==="rate_limited"||c===429?"Busy right now. Try again in a minute.":(e&&e.message&&e.message!=="AI request failed")?e.message:"That didn't go through. Try again.");
@@ -235,7 +235,7 @@ Transcript:
 ${transcript()}
 
 Return ONLY JSON: {"score": integer 1-10, "verdict": one short sentence, "refer": "yes", "maybe" or "no" (after this call, would the banker pass the student's resume along or refer them? "yes" only for a call that earned it), "refer_why": one short sentence on why, "parts": {"intro": 1-10, "questions": 1-10, "listening": 1-10, "tone": 1-10, "close": 1-10}, "strengths": [1-3 short strings], "improve": [1-3 short, specific fixes], "best_question": the student's best question quoted exactly, or "", "try_asking": [2 better questions they could ask next time, tailored to this banker], "thank_you": a short thank-you email (about 70 words) from the student that mentions one specific thing ${p.first} said}`;
-    try{const r=await SAMPLE.json(prompt,{modelTier:"default"});r.score=Math.max(1,Math.min(10,Math.round(+r.score||0)));chat.grade=r;
+    try{const r=maAiShape(await SAMPLE.json(prompt,{modelTier:"default"}),["score"],["strengths","improve","try_asking"]);if(!r.parts||typeof r.parts!=="object")r.parts={};r.score=Math.max(1,Math.min(10,Math.round(+r.score||0)));chat.grade=r;
       const prevBest=(S.coffee||[]).reduce((m,h)=>Math.max(m,h.sc||0),0);
       r.refer=["yes","maybe","no"].includes(String(r.refer||"").toLowerCase())?String(r.refer).toLowerCase():"";const entry={t:Date.now(),sc:r.score,m:p.mood,rp:Math.round(chat.peak),rf:r.refer||undefined};
       S.coffee=(S.coffee||[]).concat([entry]).slice(-30);

@@ -16,7 +16,7 @@
   function toPro(){try{if(typeof showTab==="function"){showTab("pro");scrollTo(0,0);return}}catch(e){}location.hash="pro"}
 
   /* Built-in codes are known here; database codes (Dec 21, 2026) are checked with the server once per page load. */
-  var BUILTIN=["arjun50","kenzo50","naram50","jamari50"],checked={};
+  var BUILTIN=["arjun50","kenzo50","naram50","jamari50","anna50"],checked={};
   function verify(c,cb){if(BUILTIN.indexOf(c)>=0||checked[c]===true)return cb(true);if(checked[c]===false)return cb(false);
     fetch("/.netlify/functions/partner-code?c="+encodeURIComponent(c)).then(function(r){return r.ok}).catch(function(){return null}).then(function(ok){
       if(ok===false){checked[c]=false;try{localStorage.removeItem("maPromo")}catch(e){}}else checked[c]=true;cb(ok!==false)})}

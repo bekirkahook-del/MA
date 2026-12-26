@@ -184,7 +184,12 @@
        offers the plan (the one thing that converts: ~15 of 22 signups) once they've scrolled a bit or stayed 10s. */
     const stick=()=>{if(!guest()||SS.get("ma-gw-gbx")||document.querySelector(".gw-sbar"))return;
       const b=document.createElement("div");b.className="gw-sbar";b.setAttribute("role","region");b.setAttribute("aria-label","Your plan");
-      b.innerHTML=`<span><b>Your plan:</b> a step-by-step path to an offer, in 30 seconds.</span><a href="${href("bar")}">Build my plan →</a><button type="button" aria-label="Dismiss">×</button>`;
+      /* Dec 26, 2026: 154 shown since Nov 20, 0 clicks (tracking verified with a real click). The bar was generic and landed on an
+         empty plan form. On school guides it now names the school and opens that school's plan pre-filled (/?plan=). */
+      const h1t=(document.querySelector("h1")||{}).textContent||"";const smb=h1t.match(/\b(?:from|at)\s+(.{2,60}?)\s*$/i);const sch=smb?smb[1].trim():"";
+      const bh=sch?`/?plan=${encodeURIComponent(sch)}&utm_source=guide&utm_campaign=${encodeURIComponent(slug)}&cta=bar`:href("bar");
+      b.innerHTML=sch?`<span><b>Your ${E0(sch)} plan:</b> first steps in 30 seconds.</span><a href="${bh}">See my plan →</a><button type="button" aria-label="Dismiss">×</button>`
+        :`<span><b>Your plan:</b> a step-by-step path to an offer, in 30 seconds.</span><a href="${bh}">Build my plan →</a><button type="button" aria-label="Dismiss">×</button>`;
       b.querySelector("a").addEventListener("click",()=>{ev("guide_bar_click");flush()});
       b.querySelector("button").onclick=()=>{SS.set("ma-gw-gbx","1");ev("guide_bar_dismiss");b.remove()};
       document.body.appendChild(b);ev("guide_bar_shown")};
@@ -248,10 +253,12 @@
     if(!guest()){invNudge(n);return}[1,3].forEach(k=>{if(n>=k&&!LS.get("ma-gw-p"+k)){LS.set("ma-gw-p"+k,"1");setTimeout(()=>popup(k),2200)}})}
   /* Dec 15, 2026 (NIKE): signed-in players got no invite ask at all (K = 0, 0 invite opens). After their 1st and 3rd level
      clear, one small card offers the existing invite sheet. Reward copy matches refer.mjs (3 friends who clear Level 1 = 7 days of Pro). */
+  /* Dec 25, 2026: nudge opened flat ("Bring a friend?") and led with the 3-friend ask; 14 d: 3 shown, 3 dismissed, 0 clicks.
+     Now a question hook + one send first, reward unchanged (refer.mjs: 3 friends clear L1 = 7 days Pro). */
   function invNudge(n){try{if(typeof window.maInvite!=="function"||document.querySelector(".gw-ov,.gw-inv,.pl-card"))return;
     const k=[3,1].find(m=>n>=m&&!LS.get("ma-gw-inv"+m));if(!k)return;LS.set("ma-gw-inv"+k,"1");
     setTimeout(()=>{if(document.querySelector(".gw-ov,.gw-inv,.pl-card")){try{localStorage.removeItem("ma-gw-inv"+k)}catch(e){};return}const c=document.createElement("div");c.className="gw-inv";c.setAttribute("role","status");
-      c.innerHTML=`<b>${k===1?"Level 1 cleared":"3 levels cleared"}. Bring a friend?</b><span>Every 3 friends who join and clear Level 1 gets you 7 days of Pro.</span><button type="button" class="go">Invite friends</button><button type="button" class="x" aria-label="Close">×</button>`;
+      c.innerHTML=`<b>${k===1?"Level 1 cleared":"3 levels cleared"}. Who else is recruiting this year?</b><span>Send them your link. When 3 friends join and clear Level 1, you get 7 days of Pro.</span><button type="button" class="go">Send my link</button><button type="button" class="x" aria-label="Close">×</button>`;
       c.querySelector(".go").onclick=()=>{ev("invite_nudge_click");c.remove();try{maInvite({mode:"friends"})}catch(e){}};
       c.querySelector(".x").onclick=()=>{ev("invite_nudge_dismiss");c.remove()};
       document.body.appendChild(c);ev("invite_nudge_shown");setTimeout(()=>{if(c.isConnected)c.remove()},20000)},2400)}catch(e){}}

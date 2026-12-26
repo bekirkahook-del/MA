@@ -112,7 +112,7 @@
   /* ---------- interactive helpers: tooltip, sparkline, line chart ---------- */
   let FILT={src:"",dev:""},METRIC="visits";
   const MET={visits:"Visits",people:"Unique people",new:"New people"};
-  const tipEl=document.createElement("div");tipEl.id="msTip";tipEl.setAttribute("role","tooltip");document.body.appendChild(tipEl);
+  const tipEl=document.createElement("div");tipEl.id="msTip";tipEl.setAttribute("aria-hidden","true");document.body.appendChild(tipEl);
   const tip=(h,x,y)=>{tipEl.innerHTML=h;tipEl.style.opacity=1;const w=tipEl.offsetWidth,hh=tipEl.offsetHeight;let l=x+14,t=y-hh-12;if(l+w>innerWidth-8)l=x-w-14;if(t<8)t=y+18;tipEl.style.left=Math.max(8,l)+"px";tipEl.style.top=t+"px"};
   const untip=()=>{tipEl.style.opacity=0};
   document.addEventListener("pointermove",e=>{const t=e.target;if(!t||!t.closest)return;const el=t.closest("[data-tip]");if(el)tip(esc(el.dataset.tip),e.clientX,e.clientY);else if(!t.closest(".ms-chart"))untip()});

@@ -96,7 +96,7 @@
     if (lead.length) R.sections.push({ t: "Leadership & Activities", ents: lead.map(fixEnt) });
     else { R.sections.push({ t: "Leadership & Activities", ents: [{ head: [{ l: ph("Investment / finance club"), r: ph("City, ST") }, { l: ph("Title"), r: ph("Mon 20XX – Present") }], bullets: [ph("What you led or built, with a number")] }] }); fixes.push("Added a Leadership & Activities section (finance club, sport, student org)."); }
     if (bulletFix) fixes.push(`Rewrote ${bulletFix} bullet${bulletFix > 1 ? "s" : ""} to start with action verbs and drop weak phrasing.`);
-    if (numPh) fixes.push(`Marked ${numPh} bullet${numPh > 1 ? "s" : ""} that need a number (yellow): add $, %, counts or sizes.`);
+    if (numPh) fixes.push(`Marked ${numPh} bullet${numPh > 1 ? "s that need" : " that needs"} a number (yellow): add $, %, counts or sizes.`);
     if (cut) fixes.push(`Trimmed ${cut} extra bullet${cut > 1 ? "s" : ""} (max 4 per role keeps it to one page).`);
     // Skills & interests
     const sk = (S.sec.skills || []).map(l => l.replace(BUL, "").replace(/\s+/g, " ").trim());

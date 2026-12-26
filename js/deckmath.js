@@ -44,7 +44,7 @@ const track=k=>Object.hasOwn(TRACKS,k)?k:"mc";
 const INPUTS={
   ib:{f:[["ebitda","EBITDA","$M"],["netDebt","Net debt","$M"],["acqNI","Buyer net income","$M"],["acqShares","Buyer shares","M"],["acqPrice","Buyer share price","$"],["tgtNI","Target net income","$M"],["dealPrice","Purchase price (equity)","$M"],["debtRate","Interest rate on new debt","%"],["tax","Tax rate","%",25],["synergies","Yearly pre-tax synergies","$M"]],
     t:[{id:"methods",label:"Valuation ranges",max:6,cols:[["name","Method"],["low","Low","num"],["high","High","num"],["basis","In",["x EBITDA","$M"]]]},
-       {id:"offers",label:"Bids or asking price",max:5,cols:[["name","Bid"],["value","Total value ($M)","num"],["cash","Certain at close ($M)","num"]]}]},
+       {id:"offers",label:"Bids or asking price",max:5,cols:[["name","Bid"],["value","Total value ($M)","num"],["cash","Paid at closing ($M)","num"]]}]},
   pe:{f:[["ebitda","EBITDA today","$M"],["growth","EBITDA growth a year","%"],["entry","Entry multiple","x"],["leverage","Debt","x EBITDA"],["rate","Interest rate","%"],["capex","Capex a year","$M"],["tax","Tax rate","%",25],["years","Years held","yrs",5],["exit","Exit multiple","x"],["target","Target IRR","%",20]],t:[]},
   hf:{f:[["price","Share price today","$"],["eps","EPS today","$"],["dir","Direction","dir","Long"]],
     t:[{id:"cases",label:"Scenarios",max:4,cols:[["name","Case"],["eps","EPS","num"],["mult","P/E","num"],["prob","Odds %","num"],["why","What happens"]]}]},
@@ -105,10 +105,13 @@ const CALC={
     const O=(i.offers||[]).filter(o=>has(o.value)),lo=Math.max(...F.map(f=>f.lo)),hi=Math.min(...F.map(f=>f.hi)),kp=[];
     if(hi>=lo)kp.push({v:`${$m(lo)} to ${$m(hi)}`,l:"where every method overlaps"});
     O.slice(0,3).forEach(o=>kp.push({v:$m(o.value)+(i.ebitda>0?` (${X(o.value/i.ebitda)})`:""),l:o.name}));
-    return {kpis:kp.slice(0,4),chart:{kind:"range",label:"Enterprise value by method",items:F,marks:O.map(o=>({v:o.value,t:o.name}))},note:"Multiples are times EBITDA. Bids are shown at their full headline value."}},
+    const say=hi>=lo?O.map(o=>`${o.name} at ${$m(o.value)} is ${o.value>hi?`${$m(o.value-hi)} ABOVE the overlap`:o.value<lo?`${$m(lo-o.value)} BELOW the overlap`:"INSIDE the overlap"}`):["the methods do not all overlap: there is no single range they agree on"];
+    return {say,kpis:kp.slice(0,4),chart:{kind:"range",label:"Enterprise value by method",items:F,marks:O.map(o=>({v:o.value,t:o.name}))},note:"Multiples are times EBITDA. Bids are shown at their full headline value."}},
   bids(i){const O=(i.offers||[]).filter(o=>has(o.value));if(O.length<2)return null;const best=Math.max(...O.map(o=>o.value)),C=O.some(o=>has(o.cash));
-    return {table:{head:["Bid","Total value"].concat(i.ebitda>0?["x EBITDA"]:[],C?["Certain at close","Certain %"]:[],["vs. top bid"]),rows:O.map(o=>[o.name,$m(o.value)].concat(i.ebitda>0?[X(o.value/i.ebitda)]:[],C?[has(o.cash)?$m(o.cash):"n/a",has(o.cash)&&o.value?pc(o.cash/o.value*100,0):"n/a"]:[],[o.value===best?"Top":sg((o.value/best-1)*100)]))},
-      note:C?"Certain at close leaves out earnouts and anything paid later.":""}},
+    const K=O.filter(o=>has(o.cash)),mc=Math.max(...K.map(o=>o.cash)),top=(L,f,x)=>L.filter(o=>o[f]===x).map(o=>o.name).join(" and ");
+    const say=[`highest total value: ${top(O,"value",best)}`].concat(K.length>1?[`most money paid at closing: ${top(K,"cash",mc)}`]:[]);
+    return {say,table:{head:["Bid","Total value"].concat(i.ebitda>0?["x EBITDA"]:[],C?["Paid at closing","% paid at closing"]:[],["vs. top bid"]),rows:O.map(o=>[o.name,$m(o.value)].concat(i.ebitda>0?[X(o.value/i.ebitda)]:[],C?[has(o.cash)?$m(o.cash):"n/a",has(o.cash)&&o.value?pc(o.cash/o.value*100,0):"n/a"]:[],[o.value===best?"Top":sg((o.value/best-1)*100)]))},
+      note:C?"Paid at closing leaves out earnouts and anything paid later. It doesn't say how likely each deal is to close.":""}},
   accretion(i){const r=merger(i);if(!r)return null;const row=(k,a,b)=>[k,$p(a.eps),sg(a.acc),$p(b.eps),sg(b.acc)],R=[row("All stock",r.stock,r.stockS)];if(r.cash)R.push(row("All cash, new debt",r.cash,r.cashS));
     const syn=has(i.synergies)&&i.synergies>0,cut=x=>syn?x:x.slice(0,3);
     return {kpis:[{v:$p(r.eps),l:"buyer EPS today"}].concat(r.pePaid&&r.peBuyer?[{v:`${X(r.pePaid)} vs. ${X(r.peBuyer)}`,l:"P/E paid vs. buyer's own P/E"}]:[],[{v:`${n(r.newShares,1)}M`,l:"new shares if all stock"}]),
@@ -163,7 +166,7 @@ const isCalc=t=>Object.hasOwn(CALC,t);
 function view(k,type,m){if(!isCalc(type)||!VIEWS[track(k)].some(v=>v[0]===type))return null;const c=m&&m.cur;cur=CUR.includes(c)?c:"$";try{return CALC[type](vals(k,m))}catch(e){return null}}
 const ready=(k,m)=>VIEWS[track(k)].map(v=>v[0]).filter(t=>view(k,t,m));
 /* every calculated result as plain lines: goes to the AI as the only results it may quote, and to the figure checker */
-function facts(k,m){const L=[];ready(k,m).forEach(t=>{const v=view(k,t,m);(v.kpis||[]).forEach(x=>L.push(`[${t}] ${x.l}: ${x.v}`));
+function facts(k,m){const L=[];ready(k,m).forEach(t=>{const v=view(k,t,m);(v.say||[]).forEach(x=>L.push(`[${t}] ${x}`));(v.kpis||[]).forEach(x=>L.push(`[${t}] ${x.l}: ${x.v}`));
   if(v.table)v.table.rows.forEach(r=>L.push(`[${t}] ${r.map((c,j)=>j?`${v.table.head[j]} ${c}`:(v.cap?`${v.cap}, ${v.table.head[0]} `:"")+c).join("; ")}`));
   if(v.chart)v.chart.items.forEach(x=>L.push(`[${t}] ${x.k}: ${x.t||`${x.a} to ${x.b}`}`))});return [...new Set(L)]}
 
@@ -205,6 +208,13 @@ function gaps(k,m,text){const D=INPUTS[track(k)],o=tidy(k,m),S=String(text||"").
     if(!seen)return;const one=!unclear&&vals.size===1?[...vals][0]:null;if(x.def&&!one)return;out.push({id,label,found:one?{v:one[0],src:one[1]}:null})});
   const T={debt:["amt"],pl:["was","now"],size:["v"]};D.t.forEach(t=>T[t.id]&&noNum(o.t[t.id],...T[t.id]).forEach(r=>out.push({id:t.id,label:r.name,row:true,found:null})));
   return out}
+/* Dec 25: the Bid Desk assumed a buyer's profit, shares and share price the case never gave, and called the deal "2.8% accretive".
+   A company's own figures come from the case or not at all; only judgement calls (growth, tax, exit, rates, odds) may be assumed. Not used on what the user types. */
+const OWN=["ebitda","netDebt","acqNI","acqShares","acqPrice","tgtNI","dealPrice","synergies","capex","leverage","price","eps","cash","burn","spare","costs"],OWNROWS=["methods","offers","debt","pl"];
+function ground(k,m,text){const o=tidy(k,m),is=known(text),D=INPUTS[track(k)];D.f.forEach(([id,,u])=>{const x=o.f[id];if((id==="spare"||id==="costs")&&/^= /.test(x.src)&&!x.def)x.src="",x.v=null; /* "cash less three months of burn" is a guess, not a case figure */
+    if(OWN.includes(id)&&x.v!==null&&!x.def&&!x.src&&!inUnit(String(text||""),u).some(f=>f.v===x.v))o.f[id]={v:null,src:""}}); /* in the case but not quoted: keep it, marked to check */
+  /* a row goes only if not one of its numbers is in the case */
+  D.t.forEach(t=>{if(OWNROWS.includes(t.id))o.t[t.id]=o.t[t.id].filter(r=>r.src||t.cols.some(([c,,ty])=>ty==="num"&&c!=="rank"&&r[c]!==null&&is(r[c])))});return o}
 const fill=(k,m,text)=>{const o=tidy(k,m);gaps(k,o,text).forEach(g=>{if(g.found)o.f[g.id]={v:g.found.v,src:g.found.src}});return o};
 /* two readings of the same case: keep the first, take from the second what the first lacks */
 const merge=(k,a,b)=>{const D=INPUTS[track(k)],o=tidy(k,a),z=tidy(k,b);D.f.forEach(([id,,u])=>{const x=o.f[id],y=z.f[id];if(u!=="dir"&&y.v!==null&&!y.def&&(x.v===null||x.def||!x.src&&y.src))o.f[id]=y});D.t.forEach(t=>{if(!o.t[t.id].length)o.t[t.id]=z.t[t.id]});return o};
@@ -222,5 +232,5 @@ const kind=t=>isCalc(t)?"calc":(TYPES[t]||[,"bullets"])[1];
 /* only types this track can really show */
 const okType=(k,t,m)=>USE[track(k)].includes(t)||t==="title"||!!view(k,t,m)?t:"analysis";
 
-root.MA_DECKMATH={calc,known,FIG,audit,TYPES,USE,typeName,kind,okType,CUR,TRACKS,INPUTS,VIEWS,track,tidy,vals,lbo,maxEntry,merger,waterfall,npv,view,ready,facts,isCalc,gaps,fill,merge,wrote};
+root.MA_DECKMATH={calc,known,FIG,audit,TYPES,USE,typeName,kind,okType,CUR,TRACKS,INPUTS,VIEWS,track,tidy,vals,lbo,maxEntry,merger,waterfall,npv,view,ready,facts,isCalc,gaps,fill,ground,merge,wrote};
 })(typeof globalThis!=="undefined"?globalThis:window);

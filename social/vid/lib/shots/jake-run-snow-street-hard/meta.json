@@ -1,0 +1,24 @@
+{
+ "name": "jake-run-snow-street-hard",
+ "tags": [
+  "run",
+  "late",
+  "flowers",
+  "snow",
+  "street",
+  "nyc",
+  "holiday",
+  "date",
+  "action"
+ ],
+ "jake": true,
+ "note": "Dec 26 motion engine: full run at the camera, coat and tie fly, ends in close-up",
+ "frames": 49,
+ "source": "test/run/shots/r01",
+ "prompt": "3D animated film, soft cinematic lighting with a warm glow from behind. The young man has a long oval face, a very large bulbous rounded nose with a soft pink tip, big ears that stick out, thick straight dark eyebrows, big round eyes with amber-brown irises, a few freckles and messy tousled dark-brown hair. He sprints at full speed straight toward the camera along the snowy sidewalk, late and worried, breathing hard. His knees drive high, each foot pushes off the ground, his body bobs with every stride, his free arm pumps, his open navy coat streams behind him, his tie whips over his shoulder, the brown leather bag bounces on his hip and the pink and red roses shake in his hand. The camera glides backward in front of him at the same speed, so the street lamps, shop windows and parked yellow taxis slide away behind him. Light snow falls. Natural soft colors.",
+ "motion": "(in the prompt)",
+ "kind": "ltx",
+ "jake_id": 0.916,
+ "engine": "wan",
+ "added": "2026-12-26"
+}

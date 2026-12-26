@@ -6060,7 +6060,7 @@ FEW = 0.05                # fewer spots than this share: no trust, keep the last
 LIMIT = np.array([[-0.65, -0.3], [2.0, 0.3]])                 # lift, white
 LO, CELLS = np.array([0.0, -100, -100]), (14, 22, 22)       # colour table: Lab from black / -100 / -100 ...
 SIZE = np.array([8.0, 10, 10])                              # ... in steps of this size
-TRUST = 6.0               # a colour seen on fewer spots than this mostly keeps the plain fix
+TRUST = 3.0               # a colour seen on fewer spots than this mostly keeps the plain fix
 SMOOTH = 1.0              # frames; takes the jitter out of the fix
 NONE = np.zeros(2)
 
@@ -6091,7 +6091,8 @@ def _corners(lab):
 
 def table(x, y):
     """Colour table from matched spots: what to add to a colour like `x` to land on `y`. Zero where nothing was seen."""
-    n, gap, ok = int(np.prod(CELLS)), y - x, np.ones(len(x))
+    x, y = x[::2], y[::2]                                      # half the spots say the same
+    n, gap, ok, near = int(np.prod(CELLS)), y - x, np.ones(len(x)), list(_corners(x))
 
     def spread(v):                                             # soft neighbours, so the table has no steps
         v = v.reshape(*CELLS, -1)
@@ -6102,11 +6103,11 @@ def table(x, y):
 
     for loose in (24, 16, 10, 10):                             # vote loosely first, then tighten
         tot = np.zeros((n, 4))
-        for i, w in _corners(x):
+        for i, w in near:
             for k, v in enumerate((gap[:, 0], gap[:, 1], gap[:, 2], 1.0)):
                 tot[:, k] += np.bincount(i, w * ok * v, n)
         tot = spread(tot); tab = tot[:, :3] / (tot[:, 3:] + TRUST)
-        miss = np.linalg.norm(gap - look_up(tab, x), axis=1)
+        miss = np.linalg.norm(gap - sum(tab[i] * w[:, None] for i, w in near), axis=1)
         ok = 1 / (1 + (miss / loose) ** 2) ** 2                # same colour, own story: counts for little
     return tab.astype(np.float32)
 
@@ -6118,8 +6119,9 @@ def look_up(tab, lab):
 def undo(frame, fix, tab=None):
     import cv2
     lab = bend(_lab(frame), fix).astype(np.float32)
-    if tab is not None:
-        lab = lab + look_up(tab, lab).astype(np.float32)
+    if tab is not None:                                    # looked up at half size: 4x faster, no visible difference
+        h, w = lab.shape[:2]; half = cv2.resize(lab, (max(1, w // 2), max(1, h // 2)), interpolation=cv2.INTER_AREA)
+        lab += cv2.resize(look_up(tab, half).astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR)
     lab[..., 0] = lab[..., 0].clip(0, 100)
     return (cv2.cvtColor(lab, cv2.COLOR_LAB2RGB).clip(0, 1) * 255).round().astype(np.uint8)
 
@@ -7412,7 +7414,7 @@ JV = os.path.expanduser('~/.cache/talk/JoyVASA')
 LTX_MAX = 97   # frames (~4 s); longer takes are stretched in finish()
 TAIL = 4       # spare frames every take carries past the cut
 SEEDS = {'wan': [7, 21], 'ltx': [7, 21, 42]}
-SAME, SAME_SURE = 0.875, 0.90        # likeness to the shot's own still (shotscore `same`): strangers 0.86, Jake 0.89+
+SAME, SAME_SURE, KEEPS = 0.885, 0.91, 0.80     # shotscore `same`: strangers 0.85-0.87, Jake 0.90-0.97; `keeps`: 0.91+
 JAKE_STILL, JAKE_TAKE = 0.86, 0.84   # vs canonical refs: owned stills 0.96+, student set 0.82-0.90, off-model 0.78-0.84
 
 
@@ -7598,7 +7600,7 @@ def warp_limit(own, floor=4.0):
 def passes(s, sh_):
     """Hard gates on one scored take."""
     if sh_.get('jake', True):
-        on_model = s['same'] >= SAME if 'same' in s else s.get('jake', 1) >= sh_.get('jake_gate', JAKE_TAKE)
+        on_model = s['same'] >= SAME and s.get('keeps', 1) >= KEEPS if 'same' in s else s.get('jake', 1) >= sh_.get('jake_gate', JAKE_TAKE)
         if not on_model or s.get('eyes', 0) > 0.2:
             return False
     # drift is noisy with light changes (stairs 32.8 clean, walk 8.4 jeans): scored, reviewed by eye, not gated
@@ -7625,6 +7627,8 @@ def make_motion(sh_, d, still, log, rep):
     if os.path.exists(out):
         return out
     need, jake = int(sh_['frames']), sh_.get('jake', True)
+    for old in ('takes', 'take_pick', 'fallback'):           # a rerun must not carry the last run's verdict
+        rep.pop(old, None)
     if sh_.get('kind', 'ltx') != 'rig':
         rep['takes'] = takes = []
         for name in engines(sh_, installed()):
@@ -7792,7 +7796,7 @@ def main():
         if not fin:
             print(f"[{sh_['id']}] FAIL finish", flush=True); continue
         sheet(d, fin)
-        print(f"[{sh_['id']}] done {json.dumps(rep.get('take_pick', {}).get('jake', rep.get('fallback', 'rig')))}", flush=True)
+        print(f"[{sh_['id']}] done {json.dumps(likeness(rep['take_pick']) if rep.get('take_pick') else rep.get('fallback', 'rig'))}", flush=True)
     print('ALLDONE', flush=True)
 
 
@@ -7989,8 +7993,11 @@ def offcolor(bgr, fa):
         return None
     faces = fa.get(bgr, flag_do_landmark_2d_106=False, direction='large-small')
     l, r = np.array(faces[0].kps[0]), np.array(faces[0].kps[1]); d = float(np.linalg.norm(r - l))
-    area = 2 * np.pi * (0.12 * d) ** 2              # typical iris area at this face size
-    return round(float((m > 0.5).sum()) / area, 3)
+    area = np.pi * (0.12 * d) ** 2                  # typical iris area at this face size
+    # Dec 26: the eye that is less off counts. A drift paints both irises; on a turned head the far eye point can sit on
+    # the wall behind him, and one green folder threw out a clean take.
+    ys, xs = np.nonzero(m > 0.5); left = np.hypot(xs - l[0], ys - l[1]) < np.hypot(xs - r[0], ys - r[1])
+    return round(float(min(left.sum(), (~left).sum())) / area, 3)
 
 
 def recolor(bgr, m, hue, sat):
@@ -10391,10 +10398,11 @@ def add(a):
     spec = {}
     if os.path.exists(shots):
         spec = next((s for s in json.load(open(shots))['shots'] if s['id'] == os.path.basename(src)), {})
+    pick = rep.get('take_pick') or {}
     meta = dict(name=a.name, tags=[t.strip().lower() for t in a.tags.split(',') if t.strip()], jake=a.jake,
                 note=a.note, frames=frames(os.path.join(d, 'final.mp4')), source=os.path.relpath(src, os.path.dirname(LIB)),
                 prompt=spec.get('prompt', ''), motion=spec.get('motion', ''), kind=spec.get('kind', 'ltx'),
-                jake_id=(rep.get('take_pick') or {}).get('jake'), added=time.strftime('%Y-%m-%d'))
+                jake_id=pick.get('same', pick.get('jake')), engine=pick.get('engine', ''), added=time.strftime('%Y-%m-%d'))
     json.dump(meta, open(os.path.join(d, 'meta.json'), 'w'), indent=1)
     print(f"shotlib: added {a.name} ({meta['frames']} frames, tags {', '.join(meta['tags'])})")
 
@@ -10457,7 +10465,8 @@ Per candidate (all standard, open models, CPU):
           a take where his face drifts loses
   same    (--still) is it the SAME face as in the shot's own still? Every face is cropped alike and made equally soft
           first, so size and blur do not count. Dec 25, 2026: `jake` gave a stranger 0.746 and true Jake 0.700 at
-          544x960, and the still itself only 0.769; `same` read clown nose 0.77, strangers 0.86, true Jake 0.89-0.93.
+          544x960, and the still itself only 0.769; `same` reads strangers 0.85-0.87, true Jake 0.90-0.97.
+  keeps   (--still) and does that face last to the end? A turned head is fine, a swapped one is not (see same_face)
   dupes   other faces that also look like Jake (ghost/duplicate)
   warp    (videos) flicker/morph error from vjudge; own = how much things really move (read warp next to it)
   eyes    (videos) worst share of green/blue iris pixels over sampled frames (eyefix.offcolor); Jake's are amber
@@ -10465,7 +10474,7 @@ Per candidate (all standard, open models, CPU):
           grew to a quarter of the frame and parked over the copier; warp read 3.2 and passed). Share of the frame
           that was textured in frame 0 and is now flat AND a different colour. Clean shots 0.00-0.05, that one 0.107.
 score = aes + 12*clip - 3*text + 6*(jake-0.8) - 2*dupes - 0.3*max(0, warp-own) - 20*max(0, blob-0.05)   (JSON, best first)
-        with --still, 6*(same-0.88) takes the place of 6*(jake-0.8). Only warp ABOVE the real motion costs points:
+        with --still, 6*(same-0.89) takes the place of 6*(jake-0.8). Only warp ABOVE the real motion costs points:
         over 25 library shots clean movement leaves about as much warp as there is motion, so a flat fee on warp
         always picked the take that moved least.
 """
@@ -10523,14 +10532,35 @@ def soft_faces(rgb, fa, k=0.9, small=96):
     return out
 
 
-def same_face(ims, still, fa, emb):
-    """Does the still's main face stay itself through the take (0-1)? In each frame the closest face counts, so a second
-    person in the shot is no problem. None when the still shows no face."""
+def same_face(allf, still, fa, emb):
+    """Does the still's main face stay itself? -> (same, keeps), 0-1 each; None when the still or the take has no face.
+
+    same   likeness to the still in frames 3-9. A few-step model that turns someone into a stranger does it at once,
+           before the pose has changed; later a mere turn of the head scores like a stranger (Dec 26: a clean two-person
+           take fell from 0.98 to 0.78 as Jake turned to profile). Strangers 0.85-0.87, true takes 0.90-0.97.
+    keeps  worst later frame against the closest face seen so far in the take. A turn builds up in steps and stays high
+           (0.91+); a swap halfway is a jump.
+    In every frame the closest face counts, so a second person in the shot is no problem."""
     ref = soft_faces(still, fa)[:1]
-    got = [c for c in (soft_faces(im, fa) for im in ims) if c]
-    if not ref or not got:
+    if not ref:
         return None
-    return round(float(np.mean([float((emb(c) @ emb(ref)[0]).max()) for c in got])), 3)
+    seen = [np.asarray(emb(ref))[0]]
+
+    def near(i, known):
+        faces = soft_faces(allf[i], fa)
+        if not faces:
+            return None, None
+        e = np.asarray(emb(faces)); like = (e @ np.stack(known).T).max(1); j = int(like.argmax())
+        return float(like[j]), e[j]
+    early = [x for x in (near(i, seen[:1])[0] for i in range(3, min(10, len(allf)), 2)) if x is not None]
+    if not early:
+        return None
+    keeps = 1.0
+    for i in range(4, len(allf), 4):
+        like, e = near(i, seen)
+        if like is not None:
+            keeps = min(keeps, like); seen.append(e)
+    return round(float(np.mean(early)), 3), round(keeps, 3)
 
 
 def wardrobe_drift(ims, fa, emb, ref, JF):
@@ -10610,9 +10640,9 @@ def main():
             mo = vj.motion(allf, 24)
             r['warp'], r['own'] = mo['warp_err'], mo['own']
             if a.still:
-                same = same_face([allf[i] for i in np.linspace(0, len(allf) - 1, 9).astype(int)[1:]], np.asarray(Image.open(a.still).convert('RGB')), fa, emb)
+                same = same_face(allf, np.asarray(Image.open(a.still).convert('RGB')), fa, emb)
                 if same is not None:
-                    r['same'] = same
+                    r['same'], r['keeps'] = same
             r['drift'] = wardrobe_drift(ims, fa, emb, ref, JF)
             r['blob'] = blob(allf)
             import eyefix as EF                        # Dec 10 "lagged eyes??": blue/green iris drift = reject the take
@@ -10620,7 +10650,7 @@ def main():
             ev = [x for x in ev if x is not None]
             # drift vs the take's own pinned ends (= the still's irises), not an absolute: a still's own tint is fine
             r['eyes'] = round(max(ev) - min(ev[0], ev[-1]), 3) if len(ev) >= 2 else 0.0
-        who = 6 * (r['same'] - 0.88) if 'same' in r else 6 * (r['jake'] - 0.8)
+        who = 6 * (r['same'] - 0.89) if 'same' in r else 6 * (r['jake'] - 0.8)
         r['score'] = round(r['aes'] + 12 * r['clip'] - 3 * r['text'] + who - 2 * r['dupes']
                            - 0.3 * max(0, r.get('warp', 0) - r.get('own', 0)) - 0.15 * max(0, r.get('drift', 0) - 6)
                            - 20 * max(0, r.get('blob', 0) - 0.05), 3)
@@ -11446,6 +11476,8 @@ class Gates(unittest.TestCase):
         """Dec 25: at 544x960 true Jake read jake 0.70 / same 0.92, a stranger jake 0.75 / same 0.86."""
         self.assertTrue(D.passes({**GOOD, 'jake': 0.70, 'same': 0.92}, {}))
         self.assertFalse(D.passes({**GOOD, 'jake': 0.95, 'same': 0.86}, {}))
+        self.assertTrue(D.passes({**GOOD, 'same': 0.966, 'keeps': 0.91}, {}))    # turns to profile, still Jake (Dec 26)
+        self.assertFalse(D.passes({**GOOD, 'same': 0.966, 'keeps': 0.70}, {}))   # someone else halfway through
 
     def test_no_jake_no_face_gate(self):
         self.assertTrue(D.passes({**GOOD, 'jake': 0.0, 'eyes': 1.0}, {'jake': False}))
@@ -11544,14 +11576,110 @@ class Motion(unittest.TestCase):
         self.assertEqual(self.run_(), 'wan21'); self.assertNotIn(('ltx', 7), self.made)
 
     def test_unsure_likeness_tries_once_more(self):
-        self.scores = {('wan', 7): {'same': 0.88, 'score': 3.0}, ('wan', 21): {'same': 0.93, 'score': 4.0}}
+        self.scores = {('wan', 7): {'same': 0.89, 'score': 3.0}, ('wan', 21): {'same': 0.93, 'score': 4.0}}
         self.assertEqual(self.run_(), 'wan21')
+
+    def test_a_rerun_forgets_the_old_verdict(self):
+        rep = {'fallback': 'rig (no generated take passed)', 'take_pick': {'seed': 1}}
+        D.make_motion({'id': 's', 'frames': 48, 'prompt': 'p', 'motion': 'm'}, self.d, 's.png', 'log', rep)
+        self.assertNotIn('fallback', rep); self.assertEqual(rep['take_pick']['seed'], 7)
 
     def test_rig_shot_never_wakes_an_animator(self):
         self.assertEqual(self.run_(kind='rig'), 'rig'); self.assertEqual(self.made, ['rig'])
 
     def test_second_run_costs_nothing(self):
         self.run_(); self.made.clear(); self.run_(); self.assertEqual(self.made, [])
+
+
+if __name__ == '__main__':
+    unittest.main()
+
+#@@ FILE test_shotscore.py
+"""Checks for shotscore's likeness rule with made-up faces (no weights). Run: ~/.venvs/jv/bin/python social/studio/test_shotscore.py"""
+import os, sys, unittest
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    import shotscore as S
+except ImportError as e:                                   # the judge needs torch; a plain machine has none
+    print('skipped: needs', e.name); sys.exit(0)
+
+
+def unit(deg):
+    """A face as a direction: the further apart two directions, the less alike the faces."""
+    return np.array([np.cos(np.radians(deg)), np.sin(np.radians(deg))])
+
+
+class SameFace(unittest.TestCase):
+    """A frame here is just the list of face directions in it."""
+
+    def setUp(self):
+        self.keep = S.soft_faces; S.soft_faces = lambda frame, fa: list(frame)
+
+    def tearDown(self):
+        S.soft_faces = self.keep
+
+    def look(self, frames, still=(0,)):
+        return S.same_face(frames, still, None, lambda faces: np.stack([unit(d) for d in faces]))
+
+    def test_same_person(self):
+        self.assertEqual(self.look([[0]] * 48), (1.0, 1.0))
+
+    def test_stranger_from_the_first_frames(self):
+        same, keeps = self.look([[0], [15]] + [[30]] * 46)
+        self.assertLess(same, 0.88)
+
+    def test_slow_turn_of_the_head_is_fine(self):
+        same, keeps = self.look([[max(0, i - 12)] for i in range(48)])          # ends 35 degrees off: 0.82 to the still
+        self.assertGreater(same, 0.99); self.assertGreater(keeps, 0.95)
+
+    def test_swap_halfway_is_caught(self):
+        same, keeps = self.look([[0]] * 24 + [[50]] * 24)
+        self.assertGreater(same, 0.99); self.assertLess(keeps, 0.7)
+
+    def test_second_person_and_missing_faces_do_not_matter(self):
+        self.assertEqual(self.look([[0, 80]] * 5 + [[80, 0]] * 20 + [[]] * 10), (1.0, 1.0))
+        self.assertIsNone(self.look([[]] * 20)); self.assertIsNone(self.look([[0]] * 20, still=()))
+
+    def test_short_take(self):
+        self.assertEqual(self.look([[0]] * 5), (1.0, 1.0)); self.assertIsNone(self.look([[0]] * 2))
+
+
+class EyeColour(unittest.TestCase):
+    """A drawn cartoon face; the fake detector says where the eyes are."""
+
+    def face(self, iris, far_eye=(120, 100)):
+        import cv2
+        im = np.full((300, 300, 3), (150, 180, 225), np.uint8)                 # skin, BGR
+        im[:, :70] = (90, 200, 90)                                             # a green folder on the wall
+        for x in (120, 200):
+            cv2.circle(im, (x, 100), 24, (245, 245, 245), -1); cv2.circle(im, (x, 100), 13, iris, -1)
+            cv2.circle(im, (x, 100), 6, (10, 10, 10), -1)
+        face = type('Face', (), dict(kps=[far_eye, (200, 100)], bbox=(70, 20, 270, 260)))
+        return im, type('Finder', (), dict(get=lambda self, *a, **k: [face]))()
+
+    def share(self, *a):
+        import eyefix
+        return eyefix.offcolor(*self.face(*a))
+
+    def test_amber_is_fine_green_and_blue_are_caught(self):
+        self.assertLess(self.share((30, 100, 190)), 0.05)
+        self.assertGreater(self.share((60, 170, 60)), 0.25); self.assertGreater(self.share((200, 120, 40)), 0.25)
+
+    def test_far_eye_point_on_the_wall_is_no_eye(self):
+        self.assertIn(self.share((30, 100, 190), (45, 100)), (None, 0.0))
+
+
+class UsedFrames(unittest.TestCase):
+    def test_only_the_first_frames_are_read(self):
+        import cv2, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            w = cv2.VideoWriter(d + '/a.mp4', cv2.VideoWriter_fourcc(*'mp4v'), 24, (64, 64))
+            for i in range(20):
+                w.write(np.full((64, 64, 3), i * 10, np.uint8))
+            w.release()
+            self.assertEqual(len(S.frames(d + '/a.mp4', use=8)[1]), 8); self.assertEqual(len(S.frames(d + '/a.mp4')[1]), 20)
 
 
 if __name__ == '__main__':

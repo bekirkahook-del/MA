@@ -41,6 +41,8 @@ class Gates(unittest.TestCase):
         """Dec 25: at 544x960 true Jake read jake 0.70 / same 0.92, a stranger jake 0.75 / same 0.86."""
         self.assertTrue(D.passes({**GOOD, 'jake': 0.70, 'same': 0.92}, {}))
         self.assertFalse(D.passes({**GOOD, 'jake': 0.95, 'same': 0.86}, {}))
+        self.assertTrue(D.passes({**GOOD, 'same': 0.966, 'keeps': 0.91}, {}))    # turns to profile, still Jake (Dec 26)
+        self.assertFalse(D.passes({**GOOD, 'same': 0.966, 'keeps': 0.70}, {}))   # someone else halfway through
 
     def test_no_jake_no_face_gate(self):
         self.assertTrue(D.passes({**GOOD, 'jake': 0.0, 'eyes': 1.0}, {'jake': False}))
@@ -139,8 +141,13 @@ class Motion(unittest.TestCase):
         self.assertEqual(self.run_(), 'wan21'); self.assertNotIn(('ltx', 7), self.made)
 
     def test_unsure_likeness_tries_once_more(self):
-        self.scores = {('wan', 7): {'same': 0.88, 'score': 3.0}, ('wan', 21): {'same': 0.93, 'score': 4.0}}
+        self.scores = {('wan', 7): {'same': 0.89, 'score': 3.0}, ('wan', 21): {'same': 0.93, 'score': 4.0}}
         self.assertEqual(self.run_(), 'wan21')
+
+    def test_a_rerun_forgets_the_old_verdict(self):
+        rep = {'fallback': 'rig (no generated take passed)', 'take_pick': {'seed': 1}}
+        D.make_motion({'id': 's', 'frames': 48, 'prompt': 'p', 'motion': 'm'}, self.d, 's.png', 'log', rep)
+        self.assertNotIn('fallback', rep); self.assertEqual(rep['take_pick']['seed'], 7)
 
     def test_rig_shot_never_wakes_an_animator(self):
         self.assertEqual(self.run_(kind='rig'), 'rig'); self.assertEqual(self.made, ['rig'])

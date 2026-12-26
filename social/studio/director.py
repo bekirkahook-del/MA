@@ -31,7 +31,7 @@ JV = os.path.expanduser('~/.cache/talk/JoyVASA')
 LTX_MAX = 97   # frames (~4 s); longer takes are stretched in finish()
 TAIL = 4       # spare frames every take carries past the cut
 SEEDS = {'wan': [7, 21], 'ltx': [7, 21, 42]}
-SAME, SAME_SURE = 0.875, 0.90        # likeness to the shot's own still (shotscore `same`): strangers 0.86, Jake 0.89+
+SAME, SAME_SURE, KEEPS = 0.885, 0.91, 0.80     # shotscore `same`: strangers 0.85-0.87, Jake 0.90-0.97; `keeps`: 0.91+
 JAKE_STILL, JAKE_TAKE = 0.86, 0.84   # vs canonical refs: owned stills 0.96+, student set 0.82-0.90, off-model 0.78-0.84
 
 
@@ -217,7 +217,7 @@ def warp_limit(own, floor=4.0):
 def passes(s, sh_):
     """Hard gates on one scored take."""
     if sh_.get('jake', True):
-        on_model = s['same'] >= SAME if 'same' in s else s.get('jake', 1) >= sh_.get('jake_gate', JAKE_TAKE)
+        on_model = s['same'] >= SAME and s.get('keeps', 1) >= KEEPS if 'same' in s else s.get('jake', 1) >= sh_.get('jake_gate', JAKE_TAKE)
         if not on_model or s.get('eyes', 0) > 0.2:
             return False
     # drift is noisy with light changes (stairs 32.8 clean, walk 8.4 jeans): scored, reviewed by eye, not gated
@@ -244,6 +244,8 @@ def make_motion(sh_, d, still, log, rep):
     if os.path.exists(out):
         return out
     need, jake = int(sh_['frames']), sh_.get('jake', True)
+    for old in ('takes', 'take_pick', 'fallback'):           # a rerun must not carry the last run's verdict
+        rep.pop(old, None)
     if sh_.get('kind', 'ltx') != 'rig':
         rep['takes'] = takes = []
         for name in engines(sh_, installed()):
@@ -411,7 +413,7 @@ def main():
         if not fin:
             print(f"[{sh_['id']}] FAIL finish", flush=True); continue
         sheet(d, fin)
-        print(f"[{sh_['id']}] done {json.dumps(rep.get('take_pick', {}).get('jake', rep.get('fallback', 'rig')))}", flush=True)
+        print(f"[{sh_['id']}] done {json.dumps(likeness(rep['take_pick']) if rep.get('take_pick') else rep.get('fallback', 'rig'))}", flush=True)
     print('ALLDONE', flush=True)
 
 

@@ -37,6 +37,7 @@ Built by Bekir Kahook, finance student at Ohio State.
 | God Squad (agents) | `social/godsquad/README.md`, `growth/growth.mjs`, `store/plutus.mjs` | `tests/godsquad.test.mjs`, `tests/growth.test.mjs` |
 | Video maker (spec -> finished short) | `social/studio/vstudio/` (`engine.py`, `pipeline.py` = `next` step machine, `preflight.py`, `layout.py`, `acting.py` = director) | `social/studio/jakerig/`, `social/godsquad/<date>/v1/spec.json`, `social/studio/vstudio/test_vstudio.py` |
 | All video code in one file (Bekir, Dec 21) | `social/studio/videom8.py` (packed copy of `vstudio/`, `jakerig/` and the single tools; `pack` after every edit, `unpack`, `check`) | `tests/vstudio.test.mjs` |
+| Motion engine (still + words -> real action, 0 credits) | `social/studio/motion/` (`wan.py` = generate, `sampler.py`, `pixels.py` decoder, `echo.py` likeness, `color.py` light hold), chosen by `social/studio/director.py`, judged by `shotscore.py` | `motion/test_motion.py`, `test_director.py`, `test_shotscore.py` |
 | Living Jake (animation of every still) | `social/studio/jakerig/` (`act.py` acting, `rig.py` drawing, `bake.py` + `neural.py` once per still, `check.py` every frame) | `vstudio/engine.py`, `social/vid/lib/jake/rigs/` + `rigs.json`, `social/studio/jakerig/test_rig.py` |
 | Deploy | `tools/deploy.sh`, `tools/queue.sh`, `netlify.toml` | `staging` branch -> `main` |
 | Tests | `tests/*.test.mjs` (`tests/helpers.mjs`) | the modules above |

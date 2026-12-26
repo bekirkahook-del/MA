@@ -42,10 +42,11 @@ def add(a):
     spec = {}
     if os.path.exists(shots):
         spec = next((s for s in json.load(open(shots))['shots'] if s['id'] == os.path.basename(src)), {})
+    pick = rep.get('take_pick') or {}
     meta = dict(name=a.name, tags=[t.strip().lower() for t in a.tags.split(',') if t.strip()], jake=a.jake,
                 note=a.note, frames=frames(os.path.join(d, 'final.mp4')), source=os.path.relpath(src, os.path.dirname(LIB)),
                 prompt=spec.get('prompt', ''), motion=spec.get('motion', ''), kind=spec.get('kind', 'ltx'),
-                jake_id=(rep.get('take_pick') or {}).get('jake'), added=time.strftime('%Y-%m-%d'))
+                jake_id=pick.get('same', pick.get('jake')), engine=pick.get('engine', ''), added=time.strftime('%Y-%m-%d'))
     json.dump(meta, open(os.path.join(d, 'meta.json'), 'w'), indent=1)
     print(f"shotlib: added {a.name} ({meta['frames']} frames, tags {', '.join(meta['tags'])})")
 

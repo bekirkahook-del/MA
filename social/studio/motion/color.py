@@ -24,7 +24,7 @@ FEW = 0.05                # fewer spots than this share: no trust, keep the last
 LIMIT = np.array([[-0.65, -0.3], [2.0, 0.3]])                 # lift, white
 LO, CELLS = np.array([0.0, -100, -100]), (14, 22, 22)       # colour table: Lab from black / -100 / -100 ...
 SIZE = np.array([8.0, 10, 10])                              # ... in steps of this size
-TRUST = 6.0               # a colour seen on fewer spots than this mostly keeps the plain fix
+TRUST = 3.0               # a colour seen on fewer spots than this mostly keeps the plain fix
 SMOOTH = 1.0              # frames; takes the jitter out of the fix
 NONE = np.zeros(2)
 
@@ -55,7 +55,8 @@ def _corners(lab):
 
 def table(x, y):
     """Colour table from matched spots: what to add to a colour like `x` to land on `y`. Zero where nothing was seen."""
-    n, gap, ok = int(np.prod(CELLS)), y - x, np.ones(len(x))
+    x, y = x[::2], y[::2]                                      # half the spots say the same
+    n, gap, ok, near = int(np.prod(CELLS)), y - x, np.ones(len(x)), list(_corners(x))
 
     def spread(v):                                             # soft neighbours, so the table has no steps
         v = v.reshape(*CELLS, -1)
@@ -66,11 +67,11 @@ def table(x, y):
 
     for loose in (24, 16, 10, 10):                             # vote loosely first, then tighten
         tot = np.zeros((n, 4))
-        for i, w in _corners(x):
+        for i, w in near:
             for k, v in enumerate((gap[:, 0], gap[:, 1], gap[:, 2], 1.0)):
                 tot[:, k] += np.bincount(i, w * ok * v, n)
         tot = spread(tot); tab = tot[:, :3] / (tot[:, 3:] + TRUST)
-        miss = np.linalg.norm(gap - look_up(tab, x), axis=1)
+        miss = np.linalg.norm(gap - sum(tab[i] * w[:, None] for i, w in near), axis=1)
         ok = 1 / (1 + (miss / loose) ** 2) ** 2                # same colour, own story: counts for little
     return tab.astype(np.float32)
 
@@ -82,8 +83,9 @@ def look_up(tab, lab):
 def undo(frame, fix, tab=None):
     import cv2
     lab = bend(_lab(frame), fix).astype(np.float32)
-    if tab is not None:
-        lab = lab + look_up(tab, lab).astype(np.float32)
+    if tab is not None:                                    # looked up at half size: 4x faster, no visible difference
+        h, w = lab.shape[:2]; half = cv2.resize(lab, (max(1, w // 2), max(1, h // 2)), interpolation=cv2.INTER_AREA)
+        lab += cv2.resize(look_up(tab, half).astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR)
     lab[..., 0] = lab[..., 0].clip(0, 100)
     return (cv2.cvtColor(lab, cv2.COLOR_LAB2RGB).clip(0, 1) * 255).round().astype(np.uint8)
 

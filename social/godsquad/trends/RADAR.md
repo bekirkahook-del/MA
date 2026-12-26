@@ -1,4 +1,4 @@
-# Trend Radar 2026-12-25
+# Trend Radar 2026-12-26
 
 Calls each topic's spot on its S-curve. EARLY = growth speeding up, ride now. LAST CALL = still growing but slowing, the peak is close: make it today or skip. PEAK/FADING = too late.
 Growth = how fast the topic's buzz grows per day (+15%/day or more counts as growing). Built from 2-hourly samples + daily history where a source gives it.
@@ -6,9 +6,9 @@ The radar says what's hot, never what's true: every number in a video still need
 Samples: 26.
 
 ## ZEUS: ride now (core audience, before the peak)
-1. **Hedge Fund Portfolio Manager: Huge Pay, Brutal Pressure #shorts** (RISING, youtube, 2 samples) - "6x this channel's normal views/hour, 5 h old" https://youtube.com/watch?v=NEPEjXecdwM
-2. **IPO** (SPIKE, news-volume + mastodon, 26 samples) https://news.google.com/search?q=IPO
-3. **IPOs** (EARLY, news-name, 24 samples) - "How AI Is Changing Law Work, Talent Wars, and Why IPOs Take Months" https://news.google.com/search?q=IPOs
+1. **SpaceX** (EARLY, news-name, 3 samples) - "SpaceX Has Been Public for 6 Months. Here's What a $1,000 IPO Investment Is Worth Now -- and What Comes Next." https://news.google.com/search?q=SpaceX
+2. **Key** (EARLY, news-name, 25 samples) - "Key facts: SoftBank pauses SB Energy IPO; expenses more than double, default insurance hits 2009 high" https://news.google.com/search?q=Key
+3. **CESPX** (NEW, news-name, 1 sample) - "Coller Secondaries Private Equity Opportunities Fund Class I Shares Earnings and Revenue – NASDAQ:CESPX" https://news.google.com/search?q=CESPX
 
 ## ZEUS: last call (peak is close)
 None.
@@ -16,32 +16,32 @@ None.
 ## Board
 | Stage | Topic | Growth | Call | Fit | Sources | Based on | Source URL |
 |---|---|---|---|---|---|---|---|
-| RISING | A Quantitative Finance Story | +3794797%/day | ride now | near | youtube | 2 samples | https://youtube.com/watch?v=wiA5P2DDaYk |
-| RISING | Hedge Fund Portfolio Manager: Huge Pay, Brutal Pressure #shorts | +619%/day | ride now | core | youtube | 2 samples | https://youtube.com/watch?v=NEPEjXecdwM |
-| SPIKE | IPO | +95%/day | ride now | core | news-volume, mastodon | 26 samples | https://news.google.com/search?q=IPO |
-| EARLY | $MA | +3323433%/day | ride now | near | stocktwits | 8 samples | https://stocktwits.com/symbol/MA |
-| EARLY | $WMT | +963729%/day | ride now | near | stocktwits | 7 samples | https://stocktwits.com/symbol/WMT |
-| LAST CALL | Why Ex-Aetna CEO Wants to End Employer Health Plans / WSJ Leadership I | +80%/day | peak in ~1 h | near | youtube | 3 samples | https://youtube.com/watch?v=i2WuMdczWqM |
-| EARLY | $UMAC | +563797%/day | ride now | near | stocktwits | 6 samples | https://stocktwits.com/symbol/UMAC |
-| EARLY | IPOs | +312%/day | ride now | core | news-name | 24 samples | https://news.google.com/search?q=IPOs |
-| NEW | Daily Current Affairs / 20th–22nd December 2026 / Banking, SSC & Other | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=Q2ennT9D9CI |
-| RISING | SpaceX | +191%/day | ride now | core | news-name | 2 samples | https://news.google.com/search?q=SpaceX |
-| SPIKE | #jobs | +258%/day | ride now | near | mastodon | 26 samples | https://mastodon.social/tags/jobs |
-| RISING | The Future of Economics - Day 25 | +175%/day | ride now | near | youtube | 2 samples | https://youtube.com/watch?v=BWG3NpqoTp8 |
-| EARLY | $PNUT.X | +1538%/day | ride now | near | stocktwits | 14 samples | https://stocktwits.com/symbol/PNUT.X |
-| SPIKE | #economy | +106%/day | ride now | near | mastodon | 26 samples | https://mastodon.social/tags/economy |
-| EARLY | $GLW | +26593%/day | ride now | near | stocktwits | 5 samples | https://stocktwits.com/symbol/GLW |
-| SPIKE | #careers | +119%/day | ride now | near | mastodon | 26 samples | https://mastodon.social/tags/careers |
-| SPIKE | #finance | +118%/day | ride now | near | mastodon | 26 samples | https://mastodon.social/tags/finance |
-| SPIKE | #investing | +143%/day | ride now | near | mastodon | 26 samples | https://mastodon.social/tags/investing |
+| EARLY | State College, Pennsylvania | +6003338%/day | ride now | near | wikipedia | daily history | https://en.wikipedia.org/wiki/State_College%2C_Pennsylvania |
+| EARLY | SpaceX | +247%/day | ride now | core | news-name | 3 samples | https://news.google.com/search?q=SpaceX |
+| EARLY | Key | +209%/day | ride now | core | news-name | 25 samples | https://news.google.com/search?q=Key |
+| EARLY | $LUNC.X | +5970%/day | ride now | near | stocktwits | 3 samples | https://stocktwits.com/symbol/LUNC.X |
+| EARLY | $OKTA | +19816%/day | ride now | near | ticker | 3 samples | https://finance.yahoo.com/quote/OKTA |
+| EARLY | Support | +79%/day | ride now | near | news-name | 3 samples | https://news.google.com/search?q=Support |
+| RISING | $JNJ | +7025%/day | ride now | near | stocktwits | 2 samples | https://stocktwits.com/symbol/JNJ |
+| NEW | CESPX | +0%/day | watch / ride | core | news-name | 1 sample | https://news.google.com/search?q=CESPX |
+| EARLY | Billion | +15%/day | ride now | near | news-name | 25 samples | https://news.google.com/search?q=Billion |
+| EARLY | $RDDT | +96%/day | ride now | near | stocktwits | 22 samples | https://stocktwits.com/symbol/RDDT |
+| EARLY | $ZETA | +68%/day | ride now | near | stocktwits | 26 samples | https://stocktwits.com/symbol/ZETA |
+| EARLY | $AVAX.X | +64%/day | ride now | near | stocktwits | 26 samples | https://stocktwits.com/symbol/AVAX.X |
+| EARLY | $SPCX | +173%/day | ride now | near | ticker | 22 samples | https://finance.yahoo.com/quote/SPCX |
+| EARLY | $BTC-USD | +84%/day | ride now | near | ticker | 26 samples | https://finance.yahoo.com/quote/BTC-USD |
+| EARLY | $ETH-USD | +141%/day | ride now | near | ticker | 26 samples | https://finance.yahoo.com/quote/ETH-USD |
+| EARLY | $^IXIC | +60%/day | ride now | near | ticker | 26 samples | https://finance.yahoo.com/quote/^IXIC |
+| EARLY | wall street journal prime rate | +27%/day | ride now | core | autocomplete | 26 samples | https://www.google.com/search?q=wall%20street%20journal%20prime%20rate |
+| EARLY | wall street oasis | +51%/day | ride now | core | autocomplete | 23 samples | https://www.google.com/search?q=wall%20street%20oasis |
 
 ## Too late (peaked or fading: do not chase)
-- Hedge Fund Legend Reveals His 2-Step Trading Rule (PEAK, youtube)
-- Inside the AI Chip Hedge Fund Trade that Made (and Lost) Billions (PEAK, youtube)
-- S&P JUST DOWNGRADED NVIDIA — And It Has Nothing To Do With Chips! (PEAK, youtube)
-- SHOPPERS FILL THE CART, CANCEL THE HOUSE: The Job Market Warning (PEAK, youtube)
-- How to Backtest Trading Strategies Using AI | Kite MCP (PEAK, youtube)
-- Must Read Finance Books in 2027 (PEAK, youtube)
+- superday express (PEAK, autocomplete)
+- superday pizza (PEAK, autocomplete)
+- finance major uf (PEAK, autocomplete)
+- finance major requirements fsu (PEAK, autocomplete)
+- finance internships chicago (PEAK, autocomplete)
+- finance major requirements iu (PEAK, autocomplete)
 
-Sources that answered: autocomplete, stocktwits, google-trends, yahoo-trending, bluesky, hackernews, wikipedia, youtube, mastodon, google-news. Signals: autocomplete 73, youtube 56, stocktwits 20, google-trends 10, ticker 15, bluesky 10, news-volume 10, wikipedia 7, mastodon 12, news-name 15.
+Sources that answered: autocomplete, bluesky, google-trends, stocktwits, yahoo-trending, hackernews, youtube, wikipedia, mastodon, google-news. Signals: autocomplete 73, bluesky 10, google-trends 10, stocktwits 20, ticker 15, news-volume 10, youtube 1, wikipedia 8, mastodon 12, news-name 15.
 

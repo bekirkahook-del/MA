@@ -130,7 +130,7 @@
   {
    "kind": "hook",
    "from": 0,
-   "to": "w:U.S.-0.05",
+   "to": "w:Business?-0.05",
    "lines": [
     "MIT is only",
     "for engineers?"
@@ -162,26 +162,6 @@
     "mnaprep.com/play",
     "Level 1 · 5 min · free to start"
    ]
-  },
-  {
-   "kind": "text",
-   "from": "w:Ahead-0.05",
-   "to": "w:The#2-0.05",
-   "lines": [
-    [
-     "#2 MIT",
-     110,
-     "yel"
-    ],
-    [
-     "ahead of Berkeley, NYU, Michigan",
-     44,
-     "white"
-    ]
-   ],
-   "zone": "lower",
-   "opaque": true,
-   "source": "U.S. News 2027 undergrad business"
   }
  ],
  "sfx": [

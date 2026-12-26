@@ -1,0 +1,35 @@
+# Keeps social/studio/videom8.py in sync with the studio folders (Dec 26, 2026). The video bots edit
+# social/studio/** without repacking, which turned tests/vstudio.test.mjs red on Dec 22 and Dec 25.
+# Writes only social/ (Netlify skips social/, so this never costs a deploy).
+name: videom8-pack
+on:
+  push:
+    branches: [main]
+    paths: ["social/studio/**", "!social/studio/videom8.py"]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: videom8-pack
+  cancel-in-progress: false
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 social/studio/videom8.py pack
+      - name: commit repack
+        run: |
+          git config user.name "videom8-pack"
+          git config user.email "videom8-pack@users.noreply.github.com"
+          git add social/studio/videom8.py
+          git diff --cached --quiet && exit 0
+          git commit -m "videom8: repack after studio change"
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done
+          exit 1

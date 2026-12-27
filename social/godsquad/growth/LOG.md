@@ -8,6 +8,18 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-27 (Sun, 1:20 AM ET) PROMETHEUS site run #19: DEMETER (Texas A&M)
+**Scoreboard:** 42 accounts total, 0 today, **1 in the last 7 d** (prev 7 d: 2). Visits Dec 24-26: 37 / 10 / 13 (22 / 9 / 13 cities). 0 JS-error visits Dec 25-26.
+**Shipped:** deploy Dec 26 04:01 ET. The invite nudge `dfe4b234` and the school-named plan bar `9afaaa2e` are live. Live phone check (Wharton): the bar shows the school version (366x54), no JS errors. The videom8 auto-repack workflow has already fired once (`1372877f`).
+**Since Dec 26:** guide_bar_shown 5, guide_cta_shown 5, gate_seen 1, all with 0 clicks. Too early to judge. Re-check the bar Dec 29 to Jan 2 (baseline 0/154). The invite nudge has had no level clears since the deploy.
+**HELIOS:** held. The bar fix needs its 3-day window, and no errors appeared.
+**DEMETER: Texas A&M IB page deepened** (staging `3f594dca`), from Mays' 2024-25 annual report:
+- 77% of bachelor's grads (Dec 2024 + May 2025) had offers or further education at graduation. Average bachelor's starting salary $73,962.
+- Finance is the largest declared major: 1,014 of 5,712 undergrads. 75% did an internship, co-op or study/work abroad.
+- Programs: Aggies on Wall Street, Deal Makers in M&A, Corporate Finance Program, Reveille and Tanner funds, and TRIP (Bloomberg's "one of the fastest routes to energy trading"). The page says the figures are school-wide, not banking-only.
+**Pages with sourced outcomes:** NYU, Ross, Duke, Georgetown, Cornell, Wharton, Emory, Vanderbilt, Boston College, Texas A&M (+13 earlier). **Next:** Harvard (look for an official OCS source), UCLA and Haas (thin).
+**Watch:** sign-ups were 1 in 7 days. Traffic is about 10-37 visits a day with no paid or social push. If this holds by Dec 30, file a reevaluation (third flat week).
+
 ## 2026-12-26 (Sat, 1:20 AM ET) PROMETHEUS site run #18: HELIOS (guide plan bar names the school)
 **Scoreboard:** 42 accounts total, 0 today, 2 in the last 7 d (prev 7 d: 2). Visits Dec 23-25: 22 / 37 / 10 (17 / 22 / 9 cities). 0 JS-error visits Dec 25.
 **Deploys:** none since Dec 25 00:53 ET. Bekir's manual "deploy" on Dec 25 at 13:13 ET was refused by the 2/day cap. The invite nudge `dfe4b234` is still staged.

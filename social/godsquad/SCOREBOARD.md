@@ -233,3 +233,20 @@ Note 2026-12-24: gs-nyu-wrong crossed 2,000 at 49 h (2,131) = 2nd squad post ove
 | 2026-12-25 | paper-lbo (tip) | TikTok | 12-25 00:02 | 118 | 4 | 0 | - | 0 | - | - |
 
 Note 2026-12-25 (Christmas, low-traffic days): public-top5 1,883 (RANKED 9/9 >1,300). Money/tool V1s low: intern-alerts 399, bank-pay-rank 527 at 25 h (IG 12.6 s watch, 5 shares). jake-ep6 IG only 25 views at 28 h vs ep5 1,542: IG likely limited this reel; check before reusing its audio/caption.
+| 2026-12-26 | **gs-six-way-tie** | TikTok | 12-25 17:06 | 64 | 2 | 0 | - | 0 | - | - |
+| 2026-12-26 | **gs-six-way-tie** | Instagram | 12-25 17:11 | 1210 | 11 | 0 | 5 | 1 | - | 7.5 |
+| 2026-12-26 | **gs-six-way-tie** | Facebook (2 reels) | 12-25 17:10 | 145 | 0 | - | - | - | - | 1 / 0 |
+| 2026-12-26 | question-1 Level 1 ad (Bekir ask, /play) | TikTok | 12-25 20:04 | 72 | 1 | 0 | - | 0 | - | - |
+| 2026-12-26 | question-1 Level 1 ad | Instagram | 12-25 20:11 | 176 | 5 | 0 | 4 | 1 | - | 4.0 |
+| 2026-12-26 | question-1 Level 1 ad | Facebook (2 reels) | 12-25 20:10 | 32 | 0 | - | - | - | - | 4 / 1 |
+| 2026-12-26 | jake-ep7 (KUBRICK series, ~28 h) | TikTok | 12-25 23:03 | 134 | 2 | 0 | - | 0 | - | - |
+| 2026-12-26 | jake-ep7 (~28 h) | Instagram | 12-25 23:06 | 213 | 5 | 1 | 2 | 1 | - | 6.9 |
+| 2026-12-26 | jake-ep7 (~28 h) | Facebook (2 reels) | 12-25 23:04 | 387 | 2 | - | - | - | - | 2 / 2 |
+| 2026-12-26 | **gs-bank-pay-rank (update ~49 h)** | all | 12-25 01:31 | 1466 | 10 | 8 | 5 | 1 | - | 10.1 |
+| 2026-12-26 | **gs-intern-alerts (update ~58 h)** | all | 12-24 17:05 | 982 | 15 | 5 | 14 | 1 | - | 5.5 |
+| 2026-12-26 | **gs-public-top5 (update ~72 h)** | all | 12-24 01:31 | 2017 | 10 | 2 | 2 | 1 | - | 11.6 |
+| 2026-12-26 | walk-me-through (tip) | TikTok | 12-25 16:04 | 148 | 3 | 0 | - | 0 | - | - |
+| 2026-12-26 | enterprise-value (tip) | TikTok | 12-25 18:31 | 112 | 1 | 0 | - | 0 | - | - |
+| 2026-12-26 | resume-finance (tip) | TikTok | 12-25 21:31 | 260 | 6 | 0 | - | 0 | - | - |
+
+Note 2026-12-26: public-top5 2,017 = 3rd squad post over 2,000 (all RANKED). V1 tool plugs grew late on IG: bank-pay-rank 527 -> 1,466 (25 -> 49 h, 8 IG shares), intern-alerts 399 -> 982 (14 IG saves). Judge V1s at 48 h, not 24 h. Series ep6/ep7 IG weak (55, 213) after ep5 1,551.

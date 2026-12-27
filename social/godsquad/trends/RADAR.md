@@ -6,9 +6,9 @@ The radar says what's hot, never what's true: every number in a video still need
 Samples: 26.
 
 ## ZEUS: ride now (core audience, before the peak)
-1. **Trader vs. Hedge Fund PM: Pay, Pressure & AI’s Future #shorts** (EARLY, youtube, 3 samples) - "3.2x this channel's normal views/hour, 18 h old" https://youtube.com/watch?v=WeprraDsS1I
-2. **IPOs** (EARLY, news-name, 9 samples) - "Asset quality woes may put brakes on lender IPOs in 2027" https://news.google.com/search?q=IPOs
-3. **JPMorgan** (SPIKE, news-volume, 26 samples) https://news.google.com/search?q=JPMorgan
+1. **IPOs** (EARLY, news-name, 10 samples) - "More IPOs, but delistings also seen rising in 2027" https://news.google.com/search?q=IPOs
+2. **Wall Street** (SPIKE, news-name, 26 samples) - "Forget the Magnificent Seven. Wall Street Crowns AI Giants as Tech's 2027 Champs. -- WSJ" https://news.google.com/search?q=Wall%20Street
+3. **Anthropic** (EARLY, news-name, 26 samples) - "Anthropic and SpaceX Set Records, and Stock Prices Soar 460%: How 2026 Will Be Remembered in the IPO Market" https://news.google.com/search?q=Anthropic
 
 ## ZEUS: last call (peak is close)
 None.
@@ -16,32 +16,32 @@ None.
 ## Board
 | Stage | Topic | Growth | Call | Fit | Sources | Based on | Source URL |
 |---|---|---|---|---|---|---|---|
-| EARLY | Trader vs. Hedge Fund PM: Pay, Pressure & AI’s Future #shorts | +34994516603%/day | ride now | core | youtube | 3 samples | https://youtube.com/watch?v=WeprraDsS1I |
-| EARLY | Friday Investment Satsang with Parimal & Gaurav | +20137242498524%/day | ride now | near | youtube | 8 samples | https://youtube.com/watch?v=LvV8eoHNuAI |
-| EARLY | Best Mutual Funds to Invest in 2027 / Flexi, Mid, Small & Large Cap (M | +8598050666512%/day | ride now | near | youtube | 4 samples | https://youtube.com/watch?v=dTehvdqSZHg |
-| EARLY | A Quantitative Finance Story | +5058246619931%/day | ride now | near | youtube | 8 samples | https://youtube.com/watch?v=wiA5P2DDaYk |
-| EARLY | How to Get a Paid Internship in 2027 ( Zero Experience) | +74610508419%/day | ride now | near | youtube | 8 samples | https://youtube.com/watch?v=Ze1bVZSNY_c |
-| EARLY | IPOs | +5246%/day | ride now | core | news-name | 9 samples | https://news.google.com/search?q=IPOs |
-| SPIKE | JPMorgan | +181%/day | ride now | core | news-volume | 26 samples | https://news.google.com/search?q=JPMorgan |
-| SPIKE | Wall Street | +631%/day | ride now | core | news-name | 26 samples | https://news.google.com/search?q=Wall%20Street |
-| EARLY | Anthropic | +458%/day | ride now | core | news-name | 26 samples | https://news.google.com/search?q=Anthropic |
-| EARLY | Date | +262%/day | ride now | core | news-name | 26 samples | https://news.google.com/search?q=Date |
-| EARLY | OpenAI | +352%/day | ride now | core | news-name | 23 samples | https://news.google.com/search?q=OpenAI |
-| EARLY | $CRVS | +28266%/day | ride now | near | stocktwits | 8 samples | https://stocktwits.com/symbol/CRVS |
-| EARLY | $REGN | +22767%/day | ride now | near | stocktwits | 8 samples | https://stocktwits.com/symbol/REGN |
-| EARLY | $XLM.X | +15778%/day | ride now | near | stocktwits | 7 samples | https://stocktwits.com/symbol/XLM.X |
-| EARLY | $ZBCN.X | +13577%/day | ride now | near | stocktwits | 8 samples | https://stocktwits.com/symbol/ZBCN.X |
-| EARLY | $UNG | +2827%/day | ride now | near | stocktwits | 9 samples | https://stocktwits.com/symbol/UNG |
-| EARLY | $NOW | +6680%/day | ride now | near | ticker | 6 samples | https://finance.yahoo.com/quote/NOW |
-| RISING | Offline 2026 IRS Schedule C bank CSV categorizer | +224%/day | ride now | near | hackernews | 2 samples | https://news.ycombinator.com/item?id=51069516 |
+| EARLY | Friday Investment Satsang with Parimal & Gaurav | +313906177%/day | ride now | near | youtube | 9 samples | https://youtube.com/watch?v=LvV8eoHNuAI |
+| EARLY | A Quantitative Finance Story | +148867436%/day | ride now | near | youtube | 9 samples | https://youtube.com/watch?v=wiA5P2DDaYk |
+| EARLY | How to Get a Paid Internship in 2027 ( Zero Experience) | +16232945%/day | ride now | near | youtube | 9 samples | https://youtube.com/watch?v=Ze1bVZSNY_c |
+| RISING | WSJ’s Take On the Year: Top Stocks & What Could Break Markets in 2027 | +219080%/day | ride now | near | youtube | 2 samples | https://youtube.com/watch?v=bHzGjyWL9fo |
+| EARLY | IPOs | +5487%/day | ride now | core | news-name | 10 samples | https://news.google.com/search?q=IPOs |
+| EARLY | The Future of Economics - Day 25 | +23537%/day | ride now | near | youtube | 9 samples | https://youtube.com/watch?v=BWG3NpqoTp8 |
+| EARLY | $TOSHI.X | +189745%/day | ride now | near | stocktwits | 5 samples | https://stocktwits.com/symbol/TOSHI.X |
+| SPIKE | Wall Street | +506%/day | ride now | core | news-name | 26 samples | https://news.google.com/search?q=Wall%20Street |
+| EARLY | $HBAR.X | +147947%/day | ride now | near | stocktwits | 3 samples | https://stocktwits.com/symbol/HBAR.X |
+| EARLY | $SOL.X | +96639%/day | ride now | near | stocktwits | 5 samples | https://stocktwits.com/symbol/SOL.X |
+| EARLY | Anthropic | +249%/day | ride now | core | news-name | 26 samples | https://news.google.com/search?q=Anthropic |
+| EARLY | Support | +5395%/day | ride now | near | news-name | 9 samples | https://news.google.com/search?q=Support |
+| EARLY | News | +104%/day | ride now | core | news-name | 26 samples | https://news.google.com/search?q=News |
+| EARLY | $AC.TSX | +47587%/day | ride now | near | stocktwits | 3 samples | https://stocktwits.com/symbol/AC.TSX |
+| EARLY | $FECCF | +17342%/day | ride now | near | stocktwits | 7 samples | https://stocktwits.com/symbol/FECCF |
+| SPIKE | Wall Street layoffs | +68%/day | ride now | core | news-volume | 26 samples | https://news.google.com/search?q=Wall%20Street%20layoffs |
+| EARLY | $MGK | +7306%/day | ride now | near | ticker | 3 samples | https://finance.yahoo.com/quote/MGK |
+| SPIKE | #investing | +68%/day | ride now | near | mastodon | 26 samples | https://mastodon.social/tags/investing |
 
 ## Too late (peaked or fading: do not chase)
 - S&P JUST DOWNGRADED NVIDIA — And It Has Nothing To Do With Chips! (PEAK, youtube)
 - Nvidia Fell 50%. Is This the Time to Buy US Stocks? (PEAK, youtube)
 - How to Backtest Trading Strategies Using AI | Kite MCP (PEAK, youtube)
-- How to Break Into Finance in the Age of AI | King's College London (PEAK, youtube)
-- finance internships nyc (FADING, autocomplete)
-- private equity vs venture capital (FADING, autocomplete)
+- Best Mutual Funds to Invest in 2027 | Flexi, Mid, Small & Large Cap (Malayalam) (PEAK, youtube)
+- $ACHR (PEAK, ticker)
+- finance major fsu (PEAK, autocomplete)
 
-Sources that answered: autocomplete, bluesky, google-trends, stocktwits, yahoo-trending, youtube, wikipedia, hackernews, mastodon, google-news. Signals: autocomplete 73, bluesky 10, google-trends 10, stocktwits 20, ticker 14, youtube 49, news-volume 10, wikipedia 7, hackernews 1, mastodon 12, news-name 15.
+Sources that answered: autocomplete, yahoo-trending, bluesky, google-trends, stocktwits, hackernews, wikipedia, youtube, mastodon, google-news. Signals: autocomplete 73, ticker 15, bluesky 10, google-trends 10, youtube 50, stocktwits 20, news-volume 10, hackernews 1, wikipedia 7, mastodon 12, news-name 15.
 

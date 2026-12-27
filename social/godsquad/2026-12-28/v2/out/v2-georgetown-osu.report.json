@@ -1,0 +1,151 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-28/v2/out/v2-georgetown-osu.mp4",
+ "duration": 26.08,
+ "shots": 11,
+ "rendered": 11,
+ "cached": 0,
+ "segments_drawn": 11,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 39.0,
+  "composite": 41.6,
+  "audio+mux": 6.4,
+  "total": 96.9
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 26.07
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "26.07 vs 26.08"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.1
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.4
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "12.4 MB"
+  },
+  "_all_pass": false,
+  "every word is heard right": {
+   "pass": false,
+   "value": [
+    "fifteenth -> 15 @10.59s",
+    "fifteenth -> 15 @12.75s",
+    "fifteenth -> 15 @15.31s"
+   ]
+  },
+  "right text on screen": {
+   "pass": true,
+   "value": []
+  }
+ },
+ "hearing": {
+  "lufs": -14.1,
+  "checked": true,
+  "voice_misses": [
+   [
+    "fifteenth",
+    "15",
+    10.59,
+    11.19
+   ],
+   [
+    "fifteenth",
+    "15",
+    12.75,
+    13.41
+   ],
+   [
+    "fifteenth",
+    "15",
+    15.31,
+    15.96
+   ]
+  ],
+  "mix_misses_first": [
+   [
+    "rank",
+    "hack",
+    16.48,
+    16.89
+   ]
+  ],
+  "mix_misses_left": [],
+  "dips": [
+   [
+    16.13,
+    17.01,
+    0.1
+   ]
+  ]
+ },
+ "credits": {
+  "voice_est": 190,
+  "new_stills_est": 0
+ },
+ "captions": [
+  "Jake says Georgetown",
+  "beats Ohio State",
+  "in business.",
+  "Not even close.",
+  "He posted it",
+  "on his story.",
+  "U.S. News 2027,",
+  "undergrad business.",
+  "Georgetown:",
+  "tied for 15th.",
+  "Notre Dame:",
+  "tied for 15th.",
+  "Ohio State:",
+  "tied for 15th.",
+  "Same rank.",
+  "Jake deleted",
+  "the story.",
+  "The screenshots did",
+  "not.",
+  "Drop your school",
+  "below.",
+  "Is it in",
+  "the tie?",
+  "Practice the interview",
+  "at mnaprep.com/play"
+ ],
+ "sheet": "/home/user/MA/social/godsquad/2026-12-28/v2/out/v2-georgetown-osu.sheet.jpg",
+ "build": "c2094067"
+}

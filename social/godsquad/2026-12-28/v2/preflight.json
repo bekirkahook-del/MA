@@ -1,5 +1,5 @@
 {
- "draft": true,
+ "draft": false,
  "score_max": 100,
  "fails": [],
  "warns": [
@@ -10,10 +10,11 @@
   }
  ],
  "auto": [
+  "shot 0 (cheer-dorm-fistpump.jpg) face kept clear: frame [1.08, 0.002], open zoom [1.51, 1.0, 0.29, 1.3]",
   "shot 10 (send-proud-dorm.jpg) face kept clear: frame [1.18, 0.976]"
  ],
- "length": 27.1,
+ "length": 26.1,
  "words": 64,
- "voice_credits_est": 190,
- "secs": 0.1
+ "voice_credits_est": null,
+ "secs": 0.2
 }

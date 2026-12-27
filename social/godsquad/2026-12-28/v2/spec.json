@@ -33,7 +33,8 @@
     0.35,
     1.3
    ],
-   "act": "proud"
+   "act": "proud",
+   "punch": "w:Not"
   },
   {
    "type": "still",

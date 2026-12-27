@@ -12,6 +12,7 @@
   python3 social/studio/vstudio posted    <DATE/v1 folder> tiktok=<id> ...   mark it scheduled
   python3 social/studio/vstudio faces     <still.jpg> [out.jpg]              draw a still's face box to check it by eye
   python3 social/studio/vstudio check     <video.mp4>          QA only
+  python3 social/studio/vstudio ahead     <YYYY-MM-DD> [days]  which V1/V2 are already scheduled (done = skip the build)
 """
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -19,12 +20,19 @@ sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) 
 
 
 def main(argv):
-    cmds = ('next', 'pick', 'preflight', 'stills', 'build', 'plan', 'hear', 'brief', 'judge', 'posted', 'faces', 'check')
+    cmds = ('next', 'pick', 'preflight', 'stills', 'build', 'plan', 'hear', 'brief', 'judge', 'posted', 'faces', 'check', 'ahead')
     if not argv or argv[0] not in cmds or (len(argv) < 2 and argv[0] != 'stills'):
         print(__doc__); return 2
     cmd, args = argv[0], [a for a in argv[1:] if not a.startswith('--')]
     path = args[0] if args else None
     jobs = int(argv[argv.index('--jobs') + 1]) if '--jobs' in argv else 2
+    if cmd == 'ahead':
+        import pipeline
+        root = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'godsquad')
+        rows = pipeline.ahead(root, path, int(args[1]) if len(args) > 1 else 3)
+        for r in rows:
+            print(*r)
+        return 0
     if cmd == 'check':
         import vqa
         r = vqa.check(path)

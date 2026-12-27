@@ -20,20 +20,20 @@
   window.maSchoolFind=find;window.maSchoolNames=SCH.map(r=>r[0]);
   const myKey=()=>{try{return (typeof profKey==="function"?profKey():"all")+"|"+((S.profile&&S.profile.school)||"")}catch(e){return "all|"}};
   /* steps for a school (r) or a generic "your school"; each [year, group, text, go] */
-  function schoolSteps(r){const N=r?r[0]:"your school",c=r&&r[2]||[],c0=c[0],c1=c[1]||c[0],guide=r?`url|/guides/${r[1]}-investment-banking/`:null;
+  function schoolSteps(r){const N=r?r[0]:"your school",A=r?N+" ":"",/* "10 Emory alumni", but "10 alumni from your school" */al=n=>r?`${n}${N} alumni`:`${n}alumni from your school`,c=r&&r[2]||[],c0=c[0],c1=c[1]||c[0],guide=r?`url|/guides/${r[1]}-investment-banking/`:null;
     const s=[
       ["High school","Networking",r?`Look into ${N}'s finance clubs before you get there${c0?`: start with ${c0}`:""}`:"Check which finance clubs your future school has"],
       ["Freshman","Recruiting",r?`Read the ${N} investment banking guide`:"Read your school's guide on getting into banking",guide],
-      ["Freshman","Networking",c0?(c1!==c0?`Find out how to get into ${c0} and ${c1}, and when they take applications`:`Find out how to get into ${c0}, and when it takes applications`):`Join a finance club at ${N}`],
+      ["Freshman","Networking",c0?(c1!==c0?`Find out how to get into ${c0} and ${c1}, and when they take applications`:`Find out how to get into ${c0}, and when it takes applications`):`Apply to your school's student investment fund, if it has one`],
       ["Freshman","Networking",`Go to ${N}'s club fair and sign up for 2 finance groups`],
-      ["Freshman","Networking",`Find 10 ${N} alumni working in banking on LinkedIn`],
-      ["Sophomore","Recruiting",c0?`Apply to ${c0}${c1!==c0?` or ${c1}`:""}, or take a lead role if you are already in`:`Get a leadership role in a ${N} finance club`],
-      ["Sophomore","Networking",`Coffee chat with 3 ${N} alumni at banks you like`],
-      ["Sophomore","Recruiting",`Ask ${N} career services which banks recruit on campus`],
+      ["Freshman","Networking",`Find ${al("10 ")} working in banking on LinkedIn`],
+      ["Sophomore","Recruiting",c0?`Apply to ${c0}${c1!==c0?` or ${c1}`:""}, or take a lead role if you are already in`:`Get a leadership role in a ${A}finance club`],
+      ["Sophomore","Networking",`Coffee chat with ${al("3 ")} at banks you like`],
+      ["Sophomore","Recruiting",`Ask ${r?N:"your school's"} career services which banks recruit on campus`],
       ["Sophomore","Recruiting",`Go to every bank info session that comes to ${N}`],
-      ["Junior","Networking",`Ask ${N} alumni at your target banks to refer you`],
-      ["Junior","Skills",c0?`Do a mock interview with a senior from ${c0}`:`Do a mock interview with a ${N} senior who has an offer`],
-      ["Senior","Networking",c0?`Coach younger ${N} students in ${c0}`:`Coach younger ${N} students recruiting for banking`]];
+      ["Junior","Networking",`Ask ${al("")} at your target banks to refer you`],
+      ["Junior","Skills",c0?`Do a mock interview with a senior from ${c0}`:`Do a mock interview with a ${A}senior who has an offer`],
+      ["Senior","Networking",c0?`Coach younger ${N} students in ${c0}`:`Coach younger ${A}students recruiting for banking`]];
     return s.map((x,i)=>({id:"sc"+(i+1),y:x[0],g:x[1],t:x[2],go:x[3]||null,school:!!r}))}
   /* general steps used to fill the plan to exactly 100 */
   const FILL={"High school":[["Skills","Read one finance book, like The Intelligent Investor"],["Networking","Ask a parent or teacher for one person in finance you can talk to"],["Skills","Learn what a stock, bond and interest rate are"],["Academics","Take a personal finance or accounting class if your school has one"],["Skills","Learn Excel basics: SUM, AVERAGE, simple charts"],["Networking","Join or start an investing club at your high school"],["Skills","Watch one company's earnings call from start to finish"]],

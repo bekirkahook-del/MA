@@ -8,6 +8,18 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-26 (Sat, 1:20 AM ET) PROMETHEUS site run #18: HELIOS (guide plan bar names the school)
+**Scoreboard:** 42 accounts total, 0 today, 2 in the last 7 d (prev 7 d: 2). Visits Dec 23-25: 22 / 37 / 10 (17 / 22 / 9 cities). 0 JS-error visits Dec 25.
+**Deploys:** none since Dec 25 00:53 ET. Bekir's manual "deploy" on Dec 25 at 13:13 ET was refused by the 2/day cap. The invite nudge `dfe4b234` is still staged.
+**Funnel since Dec 21:** gate seen 16 / clicks 0 / keep 1. Bar shown 36, clicks 0. End CTA shown 19, clicks 0. sp_card_first 39, lesson_open 17, signup 1.
+**HELIOS leak: guide -> app hand-off is dead.** Since Nov 20, guide_bar_click has 0 events against 154 shown, and guide_cta_click has 1 against 146. Checked first whether tracking was broken: a real click with /hit intercepted (nothing written) sent `guide_bar_click:1`, so tracking works and the zero is real.
+- Where the bar lands: in a normal browser, the Home plan card with the school field empty. In an in-app browser, the Level 1 auto-lesson. 0 of the guide visits since Dec 12 were in-app, so that path doesn't matter here.
+- Fix (staging `9afaaa2e`): on school guides the bar reads "Your <School> plan: first steps in 30 seconds." with a "See my plan" button. It links to `/?plan=<School>`, which opens the plan with the school already filled in (tested: "Boston College" pre-filled). Non-school guides keep the old bar. Phone check: 366x54 px, no JS errors.
+- Re-check guide_bar_click 3-7 days after deploy (baseline 0/154).
+**Gate decision moves to Dec 30.** It is still 0 sign-up clicks, but the bar change ships first, so the two can be judged separately.
+**videom8:** drifted on staging again (only staging's stale social/ copy; main is green). Per the Dec 25 reevaluation, added `.github/workflows/videom8-pack.yml`, which repacks on any push to main under social/studio/. It writes only social/, and .github/ is skipped by Netlify, so it costs no credits.
+**Next:** DEMETER Harvard / Texas A&M. Re-checks: invite nudge and bar after the next deploy.
+
 ## 2026-12-25 (Fri, 1:20 AM ET) PROMETHEUS site run #17: NIKE (invite nudge) + main tests fixed
 **Scoreboard:** **42 accounts total** (+1, Dec 24), 0 today, 3 in the last 7 d (prev 7 d: 1). Visits Dec 22-24: 16 / 22 / 37 (11 / 17 / 22 cities). 1 JS-error visit Dec 24: Facebook's own Android in-app logger (`navigation_performance_logger_android`), not our code, ignored.
 **Sign-ups since Dec 18, by visit:** ig/Phone/in-app 1, direct/Computer 1, src=video cmp=play/Computer 1.

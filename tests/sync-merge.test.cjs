@@ -1,5 +1,5 @@
 /* Cross-device sync: runs the real merge code from js/app.js on two simulated devices.
-   Run: node tests/sync-merge.test.js */
+   Run: node tests/sync-merge.test.cjs */
 const fs=require("fs"),vm=require("vm"),path=require("path");
 const src=fs.readFileSync(path.join(__dirname,"../js/app.js"),"utf8");
 const grab=(a,b)=>{const i=src.indexOf(a),j=src.indexOf(b,i);if(i<0||j<0)throw new Error("can't find "+a);return src.slice(i,j)};
@@ -46,4 +46,15 @@ const base={profile:{name:"Bekir",follows:["y"],_t:1},settings:{dark:false},club
 { /* 10. old data (before this update) still merges */
  const old={profile:{follows:["a","b"]},_t:5},A=mkDevice(base);const m=A.mergeState(A.S,old,true);
  ok(["a","b","y"].every(i=>m.profile.follows.includes(i)),"connections from a device on the old version aren't lost");}
+{ /* 11. reset progress sticks, whichever device syncs next */
+ const lv={...base,best:{"f-0":3},rapid:42,contacts:[{id:"c1"}]},A=mkDevice(lv),B=mkDevice(lv);tick();
+ ["best","rapid"].forEach(k=>delete A.S[k]);A.S._rst=clock.t;A.save();tick();B.S.mock=3;B.save();sync(B,A);
+ ok(!(B.S.best||{})["f-0"]&&!B.S.rapid&&!B.S.mock&&!A.S.rapid,"a reset isn't undone by a second device that still has the old progress");
+ ok(B.S.contacts.length===1&&B.S.profile.name==="Bekir","a progress reset keeps contacts and profile");
+ tick();B.S.best={"f-0":2};B.save();sync(A,B);ok(A.S.best["f-0"]===2,"progress made after the reset is kept");}
+{ /* 12. clear everything */
+ const lv={...base,best:{"f-0":3},contacts:[{id:"c1"}],trialUsed:5},A=mkDevice(lv),B=mkDevice(lv);tick();
+ A.S={club:A.S.club,trialUsed:5,profile:{},contacts:[],settings:{},_fl:A.S._fl,_t:1,_rst:clock.t,_clr:clock.t};A.save();tick();B.S.rapid=2;B.save();sync(B,A);
+ ok(!B.S.contacts.length&&!B.S.profile.name&&!B.S.best,"clear everything clears the other device too");
+ ok(B.S.trialUsed===5&&B.S.club.code==="c1","clear everything keeps the trial record and club");}
 console.log(fails?`\n${fails} FAILED`:"\nall passed");process.exit(fails?1:0);

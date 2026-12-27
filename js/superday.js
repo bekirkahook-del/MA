@@ -212,9 +212,9 @@ Return JSON: {"reaction":"...","followup":"..."}`,"quick");L.re=String((r&&r.rea
       /* short AI summary on top of the code decision; skipped silently if AI is slow or unavailable */
       let sum=null;try{sum=await ai(`Hiring committee after a ${goal()} Superday at ${firm||"an investment bank"}. Decision already made: ${decision} (${avg.toFixed(1)}/10). Interview grades: ${R.map((ro,j)=>`${ro.r} ${scores[j]}/10 (${gs[j].note})`).join("; ")}.
 Weakest question: "${qs[worst].q}" (strong answers cover: ${(qs[worst].k||[]).join("; ")}). Candidate said: """${(log[worst].a+" "+log[worst].fa).slice(0,1200)}"""
-Return JSON: {"headline":"one sentence on why","strengths":["2 short bullets"],"fix":["2-3 short, specific fixes"],"best":"a strong 60-90 word model answer to the weakest question"}`,"quick")}catch(e){}
-      const strengths=(sum&&sum.strengths)||R.map((ro,j)=>scores[j]>=7?`${ro.r}: ${gs[j].note}`:null).filter(Boolean).slice(0,2);
-      const fix=(sum&&sum.fix)||gs.flatMap((g,j)=>(g.missed||[]).slice(0,1).map(m=>`${R[j].r} round: ${m}`)).slice(0,3);
+Return JSON: {"headline":"one sentence on why","strengths":["2 short bullets"],"fix":["2-3 short, specific fixes"],"best":"a strong 60-90 word model answer to the weakest question"}`,"quick");maAiShape(sum,[],["strengths","fix"])}catch(e){sum=null}
+      const strengths=(sum&&sum.strengths.length&&sum.strengths)||R.map((ro,j)=>scores[j]>=7?`${ro.r}: ${gs[j].note}`:null).filter(Boolean).slice(0,2);
+      const fix=(sum&&sum.fix.length&&sum.fix)||gs.flatMap((g,j)=>(g.missed||[]).slice(0,1).map(m=>`${R[j].r} round: ${m}`)).slice(0,3);
       S.superdays=S.superdays||[];S.superdays.push({date:new Date().toISOString().slice(0,10),overall:ov,decision,firm,sim:1,n:R.length,ask:cq?cq.s:null});S.sdDraft=null;save();
       const col=decision==="Offer"?"var(--good)":decision==="Callback"?"var(--brass)":"var(--bad)";
       const allTxt=log.map(L=>L.a+" "+L.fa),wc=allTxt.map(t=>words(t).length),fl=allTxt.reduce((a,t)=>a+fillers(t),0),longR=log.filter(L=>L.secs>300).length,shortR=wc.filter(n=>n<40).length;

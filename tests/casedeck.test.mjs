@@ -2,7 +2,7 @@
 import test, { beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { installBackend, user, post, setEnv, UID } from "./helpers.mjs";
-import handler, { parseInput, prompts, schemas, toModel, plain } from "../netlify/functions/casedeck.mjs";
+import handler, { parseInput, prompts, schemas, toModel, plain, textRefs, useFixes } from "../netlify/functions/casedeck.mjs";
 
 const CASE = "Luma Coffee case. Revenue was $96 million in 2024, $81 million in 2023 and $70 million in 2022. ".repeat(6);
 const DECK = { title: "Luma should franchise", answer: "Franchise new markets.", slides: [{ h: "t", type: "title" }, { h: "Franchising wins", type: "exec" }, { h: "Options compared", type: "options" }] };
@@ -33,6 +33,8 @@ const ai = (...replies) => { const inner = globalThis.fetch, sent = [];
     return typeof r === "number" ? new Response("{}", { status: r }) : new Response(JSON.stringify({ content: [{ type: "text", text: typeof r === "string" ? r : JSON.stringify(r) }], stop_reason: "end_turn" }), { status: 200 }); };
   return sent; };
 
+const NOFIX = { fixes: [] };
+
 test("a number the case gives is never lost, however the AI writes it", () => {
   for (const v of ["7", "7M", "$7M", "$7 million", "$7 million a year", "about $7 million", "0.007 billion", "", "null"]) assert.equal(toModel("pe", read({ capex: v }), PE).f.capex.v, 7, v);
   const right = irr(toModel("pe", read(), PE)); assert.equal(right[0], "16.5%");
@@ -43,20 +45,34 @@ test("a number the case gives is never lost, however the AI writes it", () => {
   for (const v of ["=12*8%*3", "500-120", "(10+12)/2", "Q3 2024 and 7", "n/a", ""]) assert.equal(plain(v, true), v, "left alone: " + v);
 });
 
+test("a company's own figures are never assumed, judgement calls may be", () => {
+  const T = "Harbor Lane (made up). EBITDA is $62 million and net debt is $40 million. Listed peers trade at 8.5x to 10.5x EBITDA. The DCF gives $590 million to $690 million. Bid 1 is $640 million, all cash. Bid 2 is $585 million in cash plus up to $80 million more.", v = (x, src = "") => ({ src, v: x });
+  // what the live AI sent on Dec 25: a buyer the case never describes
+  const m = toModel("ib", { cur: "$", f: { ebitda: v("62", "EBITDA is $62 million"), netDebt: v("40", "net debt is $40 million"), acqNI: v("300"), acqShares: v("100"), acqPrice: v("50"), tgtNI: v("37.2"), dealPrice: v("640", "$640 million"), debtRate: v("6"), tax: v("25"), synergies: v("10") },
+    methods: [{ src: "8.5x to 10.5x", name: "Peers", low: "8.5", high: "10.5", basis: "x EBITDA" }, { src: "", name: "DCF", low: "590", high: "690", basis: "$M" }], offers: [{ src: "", name: "Bid 1", value: "640", cash: "640" }, { src: "", name: "Bid 2", value: "=585+80", cash: "585" }, { src: "", name: "Invented bid", value: "777", cash: "700" }] }, T);
+  assert.deepEqual(globalThis.MA_DECKMATH.ready("ib", m), ["football", "bids"], "no accretion slide out of thin air");
+  for (const id of ["acqNI", "acqShares", "acqPrice", "tgtNI", "synergies"]) assert.equal(m.f[id].v, null, id); assert.equal(m.f.debtRate.v, 6); assert.equal(m.f.ebitda.v, 62);
+  assert.deepEqual(m.t.offers.map((o) => o.name), ["Bid 1", "Bid 2"]); assert.equal(m.t.offers[1].value, 665);
+  const pe = toModel("pe", read({ exit: "13", growth: "8" }), PE.replace("up 9% a year for the last three years", "and growing")); assert.equal(pe.f.exit.v, 13); assert.equal(pe.f.growth.v, 8); assert.equal(pe.f.growth.src, "");
+  const rx = toModel("rx", { cur: "$", f: { ebitda: v("95", "EBITDA is $95 million"), cash: v("45", "$45 million of cash"), burn: v("6", "burning $6 million a month"), spare: v("=45-6*3"), costs: v("20") }, debt: [] }, "EBITDA is $95 million. It has $45 million of cash and is burning $6 million a month. 3 plants lose money.");
+  assert.equal(rx.f.spare.v, 0); assert.equal(rx.f.costs.v, 0); assert.equal(rx.f.cash.v, 45);
+  assert.match(prompts.facts({ track: "ib", text: T, q: "", n: 10 }), /Never assume a company's own figures/);
+});
+
 test("a blank the code can't settle gets a second reading, still one AI use", async () => {
   const text = PE.replace("Capex is $7 million a year.", "Capex fell from $9 million to $7 million a year.");
-  let sent = ai(read({ capex: "" }), read(), STORY), r = await call({ action: "storyline", track: "pe", text }, "pro"), j = await r.json();
-  assert.equal(sent.length, 3); assert.match(sent[1].messages[0].content, /left these blank: Capex a year/); assert.equal(j.result.model.f.capex.v, 7); assert.equal(j.left, 99);
-  sent = ai(read({ capex: "" }), 529, STORY); r = await call({ action: "storyline", track: "pe", text }, "pro"); j = await r.json();
+  let sent = ai(read({ capex: "" }), read(), STORY, NOFIX), r = await call({ action: "storyline", track: "pe", text }, "pro"), j = await r.json();
+  assert.equal(sent.length, 4); assert.match(sent[1].messages[0].content, /left these blank: Capex a year/); assert.match(sent[3].messages[0].content, /last fact check/); assert.equal(j.result.model.f.capex.v, 7); assert.equal(j.left, 99);
+  sent = ai(read({ capex: "" }), 529, STORY, NOFIX); r = await call({ action: "storyline", track: "pe", text }, "pro"); j = await r.json();
   assert.equal(r.status, 200, "a failed second reading never loses the first"); assert.equal(j.result.model.f.ebitda.v, 48); assert.equal(j.result.model.f.capex.v, null); assert.equal(j.left, 98);
 });
 
 test("a blank slide is never passed off as written: only the missing ones are asked for again", async () => {
   const s = (n, o = {}) => ({ n, h: "T", b: [], kpis: [], table: { head: [], rows: [] }, phases: [], tree: [], notes: "", src: "", ...o }), T = { table: { head: ["A", "B"], rows: [["x", "y"]] } };
-  let sent = ai({ slides: [s(2, { b: ["Fine"] }), s(3)] }, { slides: [s(3, T)] }), r = await call({ action: "slides", text: CASE, deck: DECK, idx: [1, 2] }, "pro"), j = await r.json();
-  assert.equal(sent.length, 2); assert.match(sent[1].messages[0].content, /exactly 1 item, numbered 3,/); assert.deepEqual(j.result.slides.map((x) => x.n), [2, 3]); assert.equal(j.left, 99);
-  sent = ai({ slides: [s(2, { b: ["Fine"] })] }, { slides: [s(3)] }); r = await call({ action: "slides", text: CASE, deck: DECK, idx: [1, 2] }, "pro"); j = await r.json();
-  assert.equal(sent.length, 2, "one retry, not a loop"); assert.deepEqual(j.result.slides.map((x) => x.n), [2]);
+  let sent = ai({ slides: [s(2, { b: ["Fine"] }), s(3)] }, { slides: [s(3, T)] }, NOFIX), r = await call({ action: "slides", text: CASE, deck: DECK, idx: [1, 2] }, "pro"), j = await r.json();
+  assert.equal(sent.length, 3); assert.match(sent[1].messages[0].content, /exactly 1 item, numbered 3,/); assert.deepEqual(j.result.slides.map((x) => x.n), [2, 3]); assert.equal(j.left, 99);
+  sent = ai({ slides: [s(2, { b: ["Fine"] })] }, { slides: [s(3)] }, NOFIX); r = await call({ action: "slides", text: CASE, deck: DECK, idx: [1, 2] }, "pro"); j = await r.json();
+  assert.equal(sent.length, 3, "one retry and one fact check, not a loop"); assert.deepEqual(j.result.slides.map((x) => x.n), [2]);
 });
 
 test("storyline reads the numbers, calculates, then writes, and counts as one AI use", async () => {
@@ -64,12 +80,52 @@ test("storyline reads the numbers, calculates, then writes, and counts as one AI
   let n = 0; const inner = globalThis.fetch, sent = [];
   globalThis.fetch = async (u, o) => { if (!String(u).includes("api.anthropic.com")) return inner(u, o); sent.push(JSON.parse(o.body)); return new Response(JSON.stringify({ content: [{ type: "text", text: n++ > 1 ? STORY : facts }], stop_reason: "end_turn" }), { status: 200 }); };
   const r = await call({ action: "storyline", track: "pe", text: CASE, n: 10 }, "pro"), j = await r.json();
-  assert.equal(r.status, 200); assert.equal(sent.length, 3, "nothing could be calculated, so it reads twice"); assert.equal(n, 3);
+  assert.equal(r.status, 200); assert.equal(sent.length, 4, "nothing could be calculated, so it reads twice; then writes, then checks"); assert.equal(n, 4);
   assert.equal(j.result.title, "Luma should franchise"); assert.equal(j.result.track, "pe");
   assert.equal(j.result.model.f.ebitda.v, 96); assert.equal(j.result.model.f.ebitda.src, "EBITDA was $96 million");
   assert.equal(j.result.model.f.exit.src, "", "a number that isn't in the case is an assumption, whatever the AI claims");
   assert.equal(j.left, 99); // Pro gets 100 a day: one used, not two
   assert.ok(sent.every((b) => b.output_config.format.type === "json_schema"));
+});
+
+// real sentences from the Dec 25 run: every number was right, the words around them weren't
+const IB = "Harbor Lane Outfitters (made up) is a family-owned retailer with 74 stores. EBITDA is $62 million and net debt is $40 million. Listed peers trade at 8.5x to 10.5x EBITDA. Recent deals were done at 9.5x to 12.0x EBITDA. The DCF gives $590 million to $690 million. Bid 1 is from a larger retailer: $640 million, all cash at closing. Its stores overlap in 11 markets and counsel expects an antitrust review of about 8 months. Bid 2 is from a private equity fund: $585 million in cash at closing plus up to $80 million more if EBITDA reaches $75 million within two years.";
+const IBM = () => globalThis.MA_DECKMATH.tidy("ib", { cur: "$", f: { ebitda: { v: 62, src: "EBITDA is $62 million" } }, t: { methods: [{ name: "Peers", low: 8.5, high: 10.5, basis: "x EBITDA", src: "x" }, { name: "Deals", low: 9.5, high: 12, basis: "x EBITDA", src: "x" }, { name: "DCF", low: 590, high: 690, basis: "$M", src: "x" }], offers: [{ name: "Larger retailer", value: 640, cash: 640, src: "x" }, { name: "PE fund", value: 665, cash: 585, src: "x" }] } });
+
+test("the comparisons are worked out in code, not left to the AI", () => {
+  const L = globalThis.MA_DECKMATH.facts("ib", IBM()).join("\n");
+  assert.match(L, /Larger retailer at \$640M is INSIDE the overlap/); assert.match(L, /PE fund at \$665M is \$14M ABOVE the overlap/); assert.match(L, /highest total value: PE fund/); assert.match(L, /most money paid at closing: Larger retailer/);
+  assert.doesNotMatch(L, /[Cc]ertain/, "cash at closing is not the same as a certain deal");
+  const p = { ...parseInput({ action: "storyline", track: "rx", text: IB }), model: globalThis.MA_DECKMATH.tidy("rx", { f: { ebitda: { v: 95, src: "x" }, low: { v: 5, src: "x" }, base: { v: 5.75, src: "" }, high: { v: 6.5, src: "x" } }, t: { debt: [{ name: "A", amt: 80, rate: 8, rank: 1, src: "x" }, { name: "B", amt: 600, rate: 9, rank: 2, src: "x" }] } }) };
+  assert.doesNotMatch(prompts.storyline(p), /bankruptcy[^.;\n]* 0\$M/i, "a standard zero isn't an assumption to write about"); assert.match(prompts.storyline(p), /can't carry the vote alone/);
+});
+
+test("the fact check fixes false sentences, and nothing else gets through", async () => {
+  const s = (n, o = {}) => ({ n, h: "T", b: [], kpis: [], table: { head: [], rows: [] }, phases: [], tree: [], notes: "", src: "", ...o }), deck = { title: "D", answer: "Take the PE bid", slides: [{ h: "D", type: "title" }, { h: "Both bids compared", type: "analysis" }] };
+  const slide = s(2, { b: ["The overlap brackets both bids", "Larger retailer wins on antitrust", "Assumption: staff costs rise", "PE bid is the highest", "Ask for more cash"], kpis: [{ v: "$585M", l: "PE cash today" }, { v: "11", l: "markets" }], notes: "The bid is good." });
+  let uses = 0; // the check itself is never charged
+  const go = async (fix) => { uses++; const sent = ai({ slides: [JSON.parse(JSON.stringify(slide))] }, fix), r = await call({ action: "slides", track: "ib", text: IB, model: IBM(), deck, idx: [1] }, "pro"), j = await r.json(); return { sent, r, j, x: j.result.slides[0] }; };
+  let a = await go({ fixes: [{ line: 1, why: "", text: "The overlap brackets the $640M bid only." }, { line: 2, why: "", text: "Larger retailer carries the antitrust risk" }, { line: 3, why: "", text: "Staff costs fall" }, { line: 4, why: "", text: "PE bid is the highest by $999M" }, { line: 5, why: "", text: "Ask for more cash " + "and more ".repeat(20) }, { line: 6, why: "", text: "PE cash: $585M" }, { line: 99, why: "", text: "x" }, null, { line: 8, why: "", text: "" }] });
+  assert.deepEqual(a.x.b, ["The overlap brackets the $640M bid only", "Larger retailer carries the antitrust risk", "Assumption: staff costs rise", "PE bid is the highest", "Ask for more cash"], "false lines fixed; assumptions, new figures and rambling left out");
+  assert.equal(a.x.kpis[0].l, "PE cash today"); assert.equal(a.x.notes, "The bid is good."); assert.equal(a.j.left, 99, "still one AI use"); assert.equal(a.sent.length, 2); assert.match(a.sent[1].messages[0].content, /\[2\] Larger retailer wins on antitrust/);
+  for (const bad of [529, "not json", { fixes: "no" }, {}]) { a = await go(bad); assert.equal(a.r.status, 200); assert.deepEqual(a.x.b, slide.b, "a failed check never loses the slide"); assert.equal(a.j.left, 100 - uses); }
+  const sent = ai(read(), { title: "T", answer: "Pass", slides: [{ h: "T", type: "title" }, { h: "A higher price lifts returns", type: "exec" }] }, { fixes: [{ line: 4, why: "", text: "A lower price lifts returns" }] }), r = await call({ action: "storyline", track: "pe", text: PE + " ".repeat(5) }, "pro"), j = await r.json();
+  assert.equal(sent.length, 3); assert.equal(j.result.slides[1].h, "A lower price lifts returns"); assert.equal(j.left, 99 - uses);
+});
+
+test("what the market believes and what could go wrong are not 'corrected'", () => {
+  const T = { table: { head: ["The market thinks", "We think"], rows: [["The churn spike is permanent", "Churn is back to 3.2%"]] }, b: [], notes: "" };
+  for (const type of ["variant", "wrong", "risks", "diligence"]) assert.deepEqual(textRefs(T, type).map(([o, k]) => o[k]), ["Churn is back to 3.2%"], type);
+  assert.equal(textRefs(T, "options").length, 2); assert.equal(textRefs(T, "options")[1][3], "We think");
+  const p = { text: IB, q: "", track: "ib", model: null }, refs = textRefs(T, "options"); assert.equal(useFixes(p, refs, { fixes: [{ line: 2, why: "", text: "(We think) Churn has eased" }] }), 1); assert.equal(T.table.rows[0][1], "Churn has eased", "the column name isn't copied into the cell");
+});
+
+test("a desk refused by the AI service gets its answer from another copy of the function", async () => {
+  const inner = globalThis.fetch, seen = [];
+  globalThis.fetch = async (url, o = {}) => { const u = String(url); if (u.includes("api.anthropic.com")) return new Response("{}", { status: 403 });
+    if (u.startsWith("https://mnaprep.com/")) { seen.push([u, JSON.parse(o.body).action]); return new Response('{"result":{"slides":[{"n":2}]}}', { status: 200 }); } return inner(url, o); };
+  const r = await call({ action: "slides", text: CASE, deck: DECK, idx: [1] }, "pro"); assert.equal(r.status, 200); assert.equal((await r.json()).result.slides[0].n, 2);
+  assert.deepEqual(seen, [["https://mnaprep.com/.netlify/functions/casedeck", "slides"]]);
 });
 
 test("signed-out caller is refused", async () => {

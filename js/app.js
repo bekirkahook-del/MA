@@ -215,7 +215,7 @@ TRACKS.push(
        ["60% equity at 12%, 40% debt at 6% pre-tax, tax rate 25%. WACC:",["9.0%","9.6%","8.4%","10.0%"],0,"0.6 × 12% = 7.2%, plus 0.4 × 6% × 0.75 = 1.8%, total 9.0%."],
        ["A standard DCF uses unlevered free cash flow because:",["It's cash for all investors, so it matches WACC","It excludes taxes","It's always larger","It includes interest payments"],0,"Unlevered FCF belongs to lenders and shareholders, and WACC is their blended required return."],
        ["Which change raises a DCF value?",["A lower WACC","Higher capex","A higher tax rate","Slower growth"],0,"A lower discount rate makes future cash worth more today."]]},
-   {n:"LBO &amp; Merger Math",sub:"Fast returns and EPS math",
+   {n:"LBO & Merger Math",sub:"Fast returns and EPS math",
     brief:["<b>LBO:</b> entry equity → debt paydown → exit equity. Benchmarks: 2x in 5 years ≈ 15% IRR, 3x in 5 years ≈ 25%.","<b>Accretion/dilution:</b> compare the buyer's profit per share before and after the deal.","Synergies (cost savings from combining) can turn a dilutive deal accretive."],
     q:[["Entry: EBITDA $100 at 10x, 60% debt. Exit in year 5: EBITDA $150 at 10x, $300 of debt left. MOIC:",["3.0x","2.5x","1.5x","2.0x"],0,"Equity in = $400. Exit equity = 1,500 − 300 = $1,200. 1,200 ÷ 400 = 3.0x."],
        ["In that deal, you triple your money in 5 years. The IRR is roughly:",["25%","15%","60%","40%"],0,"Tripling in five years compounds to about 25% a year (not 60%: returns compound)."],
@@ -1018,7 +1018,14 @@ function mergeVal(a,b,aNew,k){if(a===undefined||a===null)return b===undefined?a:
 /* +time/-time logs: keep whichever decision is newest for each id */
 const mergeLog=(a,b)=>{const o=Object.assign({},a||{});for(const [id,v] of Object.entries(b||{}))if(!(id in o)||Math.abs(+v||0)>Math.abs(+o[id]||0))o[id]=v;return o};
 const applyLog=(lists,log)=>{const out=new Set();lists.forEach(l=>(Array.isArray(l)?l:[]).forEach(id=>{if(!(id in log)||log[id]>0)out.add(id)}));Object.entries(log).forEach(([id,v])=>{if(v>0)out.add(id)});return [...out]};
-function mergeState(L,R,lNew){const o={};const lk=L._kt||{},rk=R._kt||{};for(const k of new Set([...Object.keys(L),...Object.keys(R)])){
+/* Reset (Settings > Your data), Dec 25, 2026. Merging only moves progress up, so a reset used to come straight back from the cloud copy
+   or a second device. A reset now stamps _rst (progress) or _clr (everything): when two copies meet, the one that hasn't seen the
+   newest reset drops those fields first. Things that aren't practice progress (Pro, free-trial and free-try records, club, league) stay. */
+const RST_KEYS=["best","placed","rapid","daily","frozen","newsq","mock","mockXP","mockBest","superdays","sdDraft","xpLog","lvlLog","deals","models","certs","cases","casePractice","coffee","quests","questXP","finals","badges","ach","events","review","qstat","qDays","qLast","fcs","wk","rdHist","rankSeen","lastTrack"];
+const CLR_KEEP=["pro","proEver","trialUsed","sdFreeUsed","rw","league","gauntlet","lastSeason","lastSeasonRank","titles","club","clubNo","_fl","_ci","_cn","acq","seeded","onboardSkip","_t","_kt","_synced","_rst","_clr"];
+function dropReset(x,other){const r=(other._rst||0)>(x._rst||0),c=(other._clr||0)>(x._clr||0);if(!r&&!c)return x;const y={};
+  for(const k of Object.keys(x))if(!(c&&!CLR_KEEP.includes(k))&&!(r&&RST_KEYS.includes(k)))y[k]=x[k];return y}
+function mergeState(L,R,lNew){{const l=dropReset(L,R);R=dropReset(R,L);L=l}const o={};const lk=L._kt||{},rk=R._kt||{};for(const k of new Set([...Object.keys(L),...Object.keys(R)])){
     if(k==="_fl"||k==="_ci"||k==="_cn"){o[k]=mergeLog(L[k],R[k]);continue}
     if(k==="_kt"){o[k]=Object.assign({},lk);for(const [x,t] of Object.entries(rk))o[k][x]=Math.max(o[k][x]||0,t||0);continue}
     if(SYNC_WHOLE.includes(k)&&(lk[k]||rk[k])&&lk[k]!==rk[k]){o[k]=((lk[k]||0)>(rk[k]||0)?L[k]:R[k])??L[k]??R[k];continue}
@@ -1037,8 +1044,8 @@ async function cloudPull(){if(!DB||!myId){cloudState="off";renderSyncRow();retur
     let gotNew=false,needPush=!remote;
     if(remote){
       if(S._synced&&S._synced!==myId){S=Object.assign(JSON.parse(S_DEFAULT),remote);gotNew=true}
-      else{const before=stateSig(S),xb=totalXP();const m=mergeState(S,remote,(S._t||0)>=rt);
-        S=Object.assign(JSON.parse(S_DEFAULT),m);gotNew=stateSig(S)!==before&&totalXP()>=xb;needPush=stateSig(S)!==stateSig(Object.assign(JSON.parse(S_DEFAULT),remote))}}
+      else{const before=stateSig(S),xb=totalXP(),rb=S._rst||0;const m=mergeState(S,remote,(S._t||0)>=rt);
+        S=Object.assign(JSON.parse(S_DEFAULT),m);gotNew=stateSig(S)!==before&&(totalXP()>=xb||(S._rst||0)>rb);needPush=stateSig(S)!==stateSig(Object.assign(JSON.parse(S_DEFAULT),remote))}}
     S._synced=myId;
     /* where this account came from (owner's Accounts table): the browser's visitor id ties it to that visitor's first visit + source */
     if(!S.acq){try{const LSg=k=>localStorage.getItem(k)||"",q=new URLSearchParams(location.search);let ref="";try{const h=new URL(document.referrer).hostname.replace(/^www\./,"");if(h&&!/mnaprep\.com$/.test(h))ref=h}catch(e){}
@@ -1160,6 +1167,10 @@ function renderDaily(){const k=today(),done=k in S.daily,d=new Date(),el=$("#dai
 
 /* ---------- panel + generic quiz ---------- */
 const ov=$("#overlay"),panel=$("#panel");let lastFocus=null,timerH=null;
+/* One Enter press must do one thing. When a keydown handler opens a panel (search, a deal row), focus lands on its × button and the
+   browser would then "click" × with the same press, so the panel closed the moment it opened. If focus moved during the press, stop there. */
+{let at=null;window.addEventListener("keydown",e=>{at=e.key==="Enter"?document.activeElement:null},true);
+ window.addEventListener("keydown",e=>{const n=document.activeElement;if(e.key==="Enter"&&at&&n!==at&&n&&n!==document.body)e.preventDefault()})}
 function openPanel(html){lastFocus=document.activeElement;panel.classList.remove("wide","li-panel","vl-panel");delete panel.dataset.tk;panel.innerHTML=`<button class="close" aria-label="Close">×</button>`+html;ov.hidden=false;document.body.style.overflow="hidden";bindClose();const f=panel.querySelector(".btn,.opt");(f||panel.querySelector(".close")).focus()}
 function bindClose(){panel.querySelector(".close").onclick=closePanel}
 /* Every level and lesson screen calls lvChrome(track, back, label) right after it draws. It adds the bar with the back button
@@ -1228,7 +1239,7 @@ function renderTrackPage(){const el=$("#trackPage"),tr=curTrack&&T(curTrack);if(
   const rows=tr.levels.map((_,i)=>(i===Math.ceil(n/2)&&n>=6?`<div class="vmile ${cur>=i?"done":""}"><i></i>Halfway there</div>`:"")+step(i)).join("");
   el.style.setProperty("--tc",col);el.dataset.tk=tr.id;
   el.innerHTML=`<button class="tp-back" type="button"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3.5M7.5 3.5 3 8l4.5 4.5"/></svg>All tracks</button>
-  <section class="tp-hero"><div class="tp-hero-t"><small>${c===n?"Track complete":c?"In progress":"Ready to start"}</small><h2>${tr.name}</h2><p>${tr.tag}. ${tr.desc}</p>
+  <section class="tp-hero"><div class="tp-hero-t"><small>${c===n?"Track complete":c?"In progress":"Ready to start"}</small><h2 aria-level="1">${tr.name}</h2><p>${tr.tag}. ${tr.desc}</p>
     <div class="tp-hero-b">${cur<n?`<button class="tp-go tp-go-big" data-l="${cur}" type="button">${c?"Continue":"Start"}: ${tr.levels[cur].n}</button>`:""}<button class="tp-diff" type="button">${d} · change</button></div></div>
     <div class="tp-ring" style="--p:${pct}"><div><b>${pct}%</b><small>${c} of ${n} levels</small></div></div></section>
   <div class="tp-stats"><div><b>${c}/${n}</b><small>levels cleared</small></div><div><b>${stars}</b><small>stars earned</small></div><div><b>${DAILY_CAP}</b><small>new levels a day</small></div></div>
@@ -1388,10 +1399,15 @@ $("#rfBtn").onclick=()=>{const pool=rapidPool().sort(()=>Math.random()-.5);let t
 /* ---------- compete: profiles, gauntlet, leaderboards ---------- */
 /* Pro badges come from a server-written list (views/_pro), not from what each browser says about itself */
 let PRO_LIST=null,PRO_AT=0;
+/* Everyone's browser reads everyone's player record, so one malformed record must never break the page for the rest: fix the types on the way in. */
+const PL_NUM=["xp","rank","levels","stars","rapid","streak","mockAvg","mockN","gScore","gCorrect","wkXP","seasonPts","lScore","updated"],PL_STR=["gWeek","gPath","pk","school","grad","target","headline","major","location","about","linkedin","handshake","open","wk","season","rival","club","clubName","lMonth"],PL_ARR=["offers","exp","skills","follows","badges","titles","clubInv","clubs"],PL_OBJ=["tracks","endorse","certs"];
+function cleanPlayer(p){PL_NUM.forEach(k=>{if(k in p&&!(typeof p[k]==="number"&&isFinite(p[k])))p[k]=+p[k]||0});PL_STR.forEach(k=>{if(k in p&&typeof p[k]!=="string")p[k]=typeof p[k]==="number"?String(p[k]):""});
+  PL_ARR.forEach(k=>{if(k in p&&!Array.isArray(p[k]))p[k]=[]});PL_OBJ.forEach(k=>{if(k in p&&(!p[k]||typeof p[k]!=="object"||Array.isArray(p[k])))p[k]={}});
+  p.events=(Array.isArray(p.events)?p.events:[]).filter(e=>e&&typeof e.t==="string"&&e.t&&+e.at>0).slice(0,15);return p}
 function proFix(p){if(PRO_LIST&&p){const e=PRO_LIST[p.id],ok=!!e&&(e.until||0)>Date.now();p.pro=ok;p.founder=ok&&!!e.f}return p}
 async function loadProList(){if(Date.now()-PRO_AT<5*60e3)return;PRO_AT=Date.now();try{const A=window.MA_AUTH;if(!A||!A.sb)return;const {data}=await A.sb.from("docs").select("data").eq("col","views").eq("id","_pro").maybeSingle();
   if(!data||!data.data||!data.data.list)return;PRO_LIST=data.data.list;PLAYERS.forEach(proFix);try{renderCompete()}catch(e){}}catch(e){}}
-let boardPath="mine",DB=null,USER=null,myId=null,PLAYERS=[],NAMES={},lastSync="",syncT=null,boardMetric="xp",dbState="loading";
+let boardPath="mine",boardPicked=false,DB=null,USER=null,myId=null,PLAYERS=[],NAMES={},lastSync="",syncT=null,boardMetric="xp",dbState="loading";
 const capUse=n=>(window.claude&&typeof window.claude.use==="function")?window.claude.use(n).catch(()=>null):Promise.resolve(null);
 function isoWeek(d=new Date()){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear();const w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return y+"-W"+String(w).padStart(2,"0")}
 function seeded(seed){let h=0;for(const c of seed)h=(Math.imul(h,31)+c.charCodeAt(0))|0;return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296}}
@@ -1417,17 +1433,20 @@ async function initCompete(){
   renderHome();
   if(USER.can){try{const w=await USER.can("data.write");if(w===false)dbState="readonly"}catch(e){}}
   initReviews();initViews();initSubs();cloudPull();
-  DB.collection("players").limit(300).onSnapshot(async snap=>{PLAYERS=snap.docs.map(d=>proFix({id:d.id,...d.data()}));loadProList();if(dbState==="loading")dbState="on";
+  DB.collection("players").limit(300).onSnapshot(async snap=>{PLAYERS=snap.docs.map(d=>proFix(cleanPlayer({id:d.id,...d.data()})));loadProList();if(dbState==="loading")dbState="on";
     await loadNames(PLAYERS.map(p=>p.id));renderCompete()},()=>{dbState="error";renderCompete()});
   syncSoon()}
 function renderCompete(){
   const me=myStats(),r=me.rank,gDone=S.gauntlet[isoWeek()];
   const players=PLAYERS.slice();if(myId&&!players.find(p=>p.id===myId))players.push({id:myId,...me});
   const [mLabel,mVal,mFmt]=METRICS[boardMetric];
-  const pk=profKey();const onPath=x=>boardPath==="all"||pk==="all"||x.p.id===myId||(boardMetric==="gauntlet"?(x.p.gPath||"all")===pk:x.p.path===pk);
+  const pk=profKey();const pkOf=p=>p.pk||(typeof p.path==="string"?p.path:"");
+  /* start on "your path" only when there are people on it; until then show everyone */
+  if(!boardPicked)boardPath=players.filter(p=>p.id!==myId&&pkOf(p)===pk).length>=2?"mine":"all";
+  const onPath=x=>boardPath==="all"||pk==="all"||x.p.id===myId||(boardMetric==="gauntlet"?(x.p.gPath||"all")===pk:pkOf(x.p)===pk);
   const ranked=players.map(p=>({p,v:mVal(p)})).filter(x=>x.v>=0&&(boardMetric!=="xp"||x.v>0||x.p.id===myId)&&onPath(x)).sort((a,b)=>b.v-a.v);
   const myPos=ranked.findIndex(x=>x.p.id===myId);
-  const status=dbState==="off"?"Rankings are available when you sign in. Your progress saves on this device.":dbState==="error"?"Rankings couldn't load right now.":dbState==="readonly"?"You can view the rankings. Posting your stats needs contributor access to this page.":dbState==="loading"?"Loading rankings…":`${players.length} player${players.length===1?"":"s"} on this page.`;
+  const status=dbState==="off"?"Your progress saves on this device.":dbState==="error"?"Rankings couldn't load right now.":dbState==="readonly"?"You can view the rankings. Posting your stats needs contributor access to this page.":dbState==="loading"?"Loading rankings…":`${players.length} player${players.length===1?"":"s"} so far.`;
   $("#cmpMe").innerHTML=`<div class="me-row"><div class="me-id">${avatar(myId||"me",myName||"You",64)}<div><div class="label">Your profile · ${rankName(r)}</div><div class="me-name">${esc(myName||"You")}${S.profile.headline?`<small>${esc(S.profile.headline)}</small>`:""}</div>
      <div class="note">${[S.profile.school,S.profile.grad&&("Class of "+S.profile.grad),S.profile.target&&("Targeting "+S.profile.target)].filter(Boolean).map(esc).join(" · ")||"Add your school, experience and skills so others know who they're up against."}</div></div></div>
      <div class="actions" style="margin:0"><button class="ghost" id="viewsBtn">${viewersOf(myId).length} profile view${viewersOf(myId).length===1?"":"s"}</button><button class="ghost" id="shareBtn">Share card</button><button class="ghost" id="viewMe">View public profile</button><button class="btn sm" id="editMe">Edit profile</button></div></div>
@@ -1447,14 +1466,14 @@ function renderCompete(){
   renderLeague();if(typeof renderClub==="function")renderClub();if(!$("#caseBox").dataset.built)renderCase();else renderCaseBoards();
   if(boardMetric==="schools")setTimeout(()=>{$("#board").innerHTML=schoolsHTML()},0);
   $("#boardTabs").innerHTML=(profKey()==="all"?"":`<span class="seg bp-seg" role="group" aria-label="Who to show"><button data-bp="mine" aria-pressed="${boardPath==="mine"}">${prof().short} path</button><button data-bp="all" aria-pressed="${boardPath==="all"}">Everyone</button></span>`)+Object.entries(METRICS).map(([k,[l]])=>`<button class="chip" data-m="${k}" aria-pressed="${k===boardMetric}">${l}</button>`).join("");
-  $("#boardTabs").querySelectorAll("[data-bp]").forEach(b=>b.onclick=()=>{boardPath=b.dataset.bp;renderCompete()});
+  $("#boardTabs").querySelectorAll("[data-bp]").forEach(b=>b.onclick=()=>{boardPath=b.dataset.bp;boardPicked=true;renderCompete()});
   $("#boardTabs").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{boardMetric=b.dataset.m;renderCompete();$(`#boardTabs [data-m="${boardMetric}"]`).focus()});
   $("#boardStatus").textContent=status;
   /* podium + "you" card on top of the list (Nov 24, 2026) */
   const podium=ranked.length>=3&&boardMetric!=="schools"?`<div class="bd-pod">${[1,0,2].map(i=>{const x=ranked[i];return `<button class="bd-pp p${i+1}" data-pp="${esc(x.p.id)}">${avatar(x.p.id,displayName(x.p.id),i===0?64:50)}<b>${esc(displayName(x.p.id))}</b><span class="bd-v">${mFmt(x.v)}</span><span class="bd-step">${i+1}</span></button>`}).join("")}</div>`:"";
-  const youCard=myPos>=0&&ranked.length>1&&boardMetric!=="schools"?`<div class="bd-you">${myPos===0?`<b>You're #1</b><span>${ranked[1]?`${mFmt(ranked[0].v-ranked[1].v)} ahead of ${esc(displayName(ranked[1].p.id))}. Keep it.`:""}</span>`:`<b>You're #${myPos+1} of ${ranked.length}</b><span>${mFmt(ranked[myPos-1].v-ranked[myPos].v)} behind <b>${esc(displayName(ranked[myPos-1].p.id))}</b> (#${myPos})</span>`}</div>`:"";
+  const youCard=myPos>=0&&ranked.length>1&&boardMetric!=="schools"?`<div class="bd-you">${myPos===0?`<b>You're #1</b><span>${ranked[1]?`${mFmt(ranked[0].v-ranked[1].v)} ahead of ${esc(displayName(ranked[1].p.id))}. Keep it.`:""}</span>`:`<b>You're #${myPos+1} of ${boardMetric==="xp"&&(pk==="all"||boardPath==="all")?players.length:ranked.length}</b><span>${mFmt(ranked[myPos-1].v-ranked[myPos].v)} behind <b>${esc(displayName(ranked[myPos-1].p.id))}</b> (#${myPos})</span>`}</div>`:"";
   $("#board").innerHTML=ranked.length?`${youCard}${podium}<ol class="board">${ranked.slice(0,25).map((x,i)=>`<li><button class="brow ${x.p.id===myId?'me':''}" data-p="${esc(x.p.id)}"><span class="pos">${i<3?["1st","2nd","3rd"][i]:i+1}</span><span class="avslot"></span><span class="who"><span class="nm"></span><small>${esc([RANKS[x.p.rank||0][0],x.p.school].filter(Boolean).join(" · "))}</small></span><span class="val">${mFmt(x.v)}</span></button></li>`).join("")}</ol>
-     ${myPos>=25?`<p class="note">You're #${myPos+1} on ${mLabel.toLowerCase()}.</p>`:""}`:`<p class="note">${boardMetric==="gauntlet"?"No Gauntlet scores this week yet. Be first.":boardMetric==="mock"?"Players appear here after 3 graded interview answers.":"No one on the board yet."}</p>`;
+     ${myPos>=25?`<p class="note">You're #${myPos+1} on ${mLabel.toLowerCase()}.</p>`:""}`:`<p class="note">${boardMetric==="gauntlet"?"No Gauntlet scores this week yet. Be first.":boardMetric==="mock"?"Players appear here after 3 graded interview answers.":dbState==="off"&&!(window.MA_AUTH&&MA_AUTH.session)?`Make a free account to see the players and get your own spot on the board.</p><p class="actions"><button class="btn sm" type="button" onclick="maOpenAuth&&maOpenAuth('up')">Make a free account</button>`:"No one on the board yet."}</p>`;
   $("#board").querySelectorAll(".bd-pp").forEach(b=>b.onclick=()=>{const x=ranked.find(r=>r.p.id===b.dataset.pp);if(x)showPlayer(x.p)});
   $("#board").querySelectorAll(".brow").forEach((b,i)=>{b.querySelector(".nm").textContent=displayName(ranked[i].p.id);if(ranked[i].p.pro)b.querySelector(".nm").insertAdjacentHTML("afterend"," "+proBadge());b.querySelector(".avslot").outerHTML=avatar(ranked[i].p.id,realName(ranked[i].p.id),32);b.onclick=()=>showPlayer(ranked[i].p)});
   const top=players.map(p=>({p,v:p.xp||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,3);
@@ -1538,41 +1557,6 @@ function showPlayer(p){
     if(cur.size)S.profile.endorse[id]=[...cur];else delete S.profile.endorse[id];save();syncProfile();showPlayer(p)});
 }
 
-function editProfile(){const pr=S.profile;const exp=(pr.exp&&pr.exp.length?pr.exp:[{t:"",o:"",s:"",e:"",d:""}]).map(e=>({...e}));let skills=[...(pr.skills||[])];
-  const expRow=(e,i)=>`<div class="exp-row" data-i="${i}"><input data-f="t" maxlength="60" placeholder="Title (e.g. Analyst)" value="${esc(e.t)}" aria-label="Title"><input data-f="o" maxlength="60" placeholder="Organization" value="${esc(e.o)}" aria-label="Organization"><input data-f="s" maxlength="20" placeholder="Start (Sep 2025)" value="${esc(e.s)}" aria-label="Start"><input data-f="e" maxlength="20" placeholder="End (blank = Present)" value="${esc(e.e)}" aria-label="End"><textarea data-f="d" maxlength="300" placeholder="What you did, with a result" aria-label="Description">${esc(e.d)}</textarea><button type="button" class="ghost rm" data-rm="${i}">Remove</button></div>`;
-  openPanel(`<div class="label">Public profile</div><h2>Edit profile</h2><p class="sub">Everything here shows on your profile to everyone who can open this page.</p>
-   <form id="pf" class="pform">
-    <label class="full">Headline<input id="pHead" maxlength="100" value="${esc(pr.headline||"")}" placeholder="Finance student · Aspiring M&A analyst"></label>
-    <label>School<input id="pSchool" maxlength="60" value="${esc(pr.school||"")}"></label>
-    <label>Class year<input id="pGrad" maxlength="4" inputmode="numeric" value="${esc(pr.grad||"")}"></label>
-    <label>Major<input id="pMajor" maxlength="60" value="${esc(pr.major||"")}" placeholder="Finance"></label>
-    <label>Location<input id="pLoc" maxlength="40" value="${esc(pr.location||"")}" placeholder="City, State"></label>
-    <label>Target<select id="pTarget">${["","Investment banking","Private equity","Hedge funds","Equity research","Sales & trading","Restructuring","Not sure yet"].map(o=>`<option ${o===(pr.target||"")?"selected":""} value="${o}">${o||"Choose…"}</option>`).join("")}</select></label>
-    <label>Open to<select id="pOpen">${OPEN_TO.map(o=>`<option ${o===(pr.open||"")?"selected":""} value="${o}">${o||"Not now"}</option>`).join("")}</select></label>
-    <div class="full"><div class="label" style="margin-bottom:8px">Profile banner ${isPro()?"":"(Pro)"}</div><div class="bannerpick" id="bPick">${[[null,"Default"],[210,"Navy"],[150,"Forest"],[280,"Plum"],[350,"Crimson"],[30,"Copper"],["gold","Gold"]].map(([v,n])=>`<button type="button" class="bp ${v==="gold"?"gold":""}" data-b="${v}" aria-pressed="${(S.profile.banner??null)===v}" aria-label="${n}" title="${n}" style="--h:${typeof v==="number"?v:hueOf(myId||"me")}" ${isPro()?"":"disabled"}></button>`).join("")}</div>${isPro()?"":`<button type="button" class="ghost" id="bPro" style="padding-left:0">Unlock custom banners with Pro →</button>`}</div>
-    <label class="full">About<textarea id="pAbout" maxlength="600" placeholder="What draws you to finance, what you're working on, what you're looking for.">${esc(pr.about||"")}</textarea></label>
-    <div class="full"><div class="label" style="margin-bottom:8px">Experience</div><div id="expRows">${exp.map(expRow).join("")}</div><button type="button" class="ghost" id="addExp" style="padding-left:0">+ Add experience</button></div>
-    <div class="full"><div class="label" style="margin-bottom:8px">Skills (up to 10)</div><div class="skill-pick" id="skillPick"></div>
-      <div style="display:flex;gap:8px;margin-top:8px"><input id="skNew" maxlength="30" placeholder="Add a skill" aria-label="Add a skill"><button type="button" class="ghost" id="skAdd">Add</button></div></div>
-    <div class="actions full"><button class="btn" type="submit">Save profile</button><button class="ghost" type="button" id="pCancel">Cancel</button></div>
-   </form>`);
-  panel.classList.add("wide");
-  const readExp=()=>[...panel.querySelectorAll(".exp-row")].map(r=>{const o={};r.querySelectorAll("[data-f]").forEach(f=>o[f.dataset.f]=f.value.trim());return o});
-  const drawExp=list=>{$("#expRows").innerHTML=list.map(expRow).join("");panel.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const l=readExp();l.splice(+b.dataset.rm,1);drawExp(l.length?l:[{t:"",o:"",s:"",e:"",d:""}])})};
-  drawExp(exp);
-  $("#addExp").onclick=()=>{const l=readExp();if(l.length>=5){toast("Up to 5 experiences");return}l.push({t:"",o:"",s:"",e:"",d:""});drawExp(l);panel.querySelector(`.exp-row[data-i="${l.length-1}"] input`).focus()};
-  const drawSkills=()=>{const all=[...new Set([...skills,...SKILL_SUGGEST])];$("#skillPick").innerHTML=all.map(s=>`<button type="button" class="chip" data-sk="${esc(s)}" aria-pressed="${skills.includes(s)}">${esc(s)}</button>`).join("");
-    $("#skillPick").querySelectorAll("[data-sk]").forEach(b=>b.onclick=()=>{const s=b.dataset.sk;if(skills.includes(s))skills=skills.filter(x=>x!==s);else if(skills.length<10)skills.push(s);else toast("Up to 10 skills");drawSkills()})};
-  drawSkills();
-  $("#skAdd").onclick=()=>{const v=$("#skNew").value.trim();if(!v)return;if(skills.length>=10){toast("Up to 10 skills");return}if(!skills.includes(v))skills.push(v);$("#skNew").value="";drawSkills()};
-  $("#skNew").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#skAdd").click()}});
-  let bsel=S.profile.banner??null;panel.querySelectorAll(".bp").forEach(b=>b.onclick=()=>{const v=b.dataset.b;bsel=v==="null"?null:v==="gold"?"gold":+v;panel.querySelectorAll(".bp").forEach(x=>x.setAttribute("aria-pressed",x===b))});
-  if($("#bPro"))$("#bPro").onclick=()=>{closePanel();showTab("pro")};
-  $("#pCancel").onclick=closePanel;
-  $("#pf").onsubmit=e=>{e.preventDefault();
-    S.profile={...S.profile,banner:isPro()?bsel:(S.profile.banner??null),headline:$("#pHead").value.trim(),school:$("#pSchool").value.trim(),grad:$("#pGrad").value.replace(/\D/g,"").slice(0,4),major:$("#pMajor").value.trim(),location:$("#pLoc").value.trim(),target:$("#pTarget").value,open:$("#pOpen").value,about:$("#pAbout").value.trim(),exp:readExp().filter(x=>x.t||x.o).slice(0,5),skills:skills.slice(0,10)};
-    save();syncProfile();toast(dbState==="on"?"Profile saved and posted":"Profile saved on this device");showPlayer({id:myId||"me",...myStats()});renderCompete()}}
-
 /* ---------- motion & delight ---------- */
 const fxCalm=()=>!!(S.settings.calm||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches));
 const fxAccent=()=>getComputedStyle(document.documentElement).getPropertyValue("--cobalt").trim()||"#2546d8";
@@ -1614,7 +1598,7 @@ function fxFlame(){const el=$("#sFlame");if(!el)return;const s=streak();el.hidde
   S.ach=S.ach||{};for(const m of [7,30]){if(s>=m&&!S.ach["spark"+m]){S.ach["spark"+m]=1;save();setTimeout(()=>{if(el.offsetParent){el.classList.add("big");fxBurstFrom(el,{n:m===30?70:40,power:6,sparks:true,colors:["#ff8a00","#ffb000","#ff5a1f",fxAccent()],life:1100});setTimeout(()=>el.classList.remove("big"),900)}},600)}}}
 // tape price ticks
 function fxTapeTicks(){const tr=$("#tapeTrack");if(!tr)return;const seen=S.tapeSeen||{},now={};let any=false;
-  TICKER.forEach(([s,p,c])=>{now[s]=p+"|"+c;if(seen[s]!==undefined&&seen[s]!==now[s]){any=true;tr.querySelectorAll(`.tk[data-sym="${CSS.escape(s)}"]`).forEach(b=>{b.classList.remove("tick-up","tick-dn");void b.offsetWidth;b.classList.add((c??0)>=0?"tick-up":"tick-dn")})}});
+  TICKER.forEach(([s,p,c])=>{now[s]=p+"|"+c;if(seen[s]!==undefined&&seen[s]!==now[s]){any=true;tr.querySelectorAll(`.tk[data-sym="${CSS.escape(s)}"]`).forEach(b=>{b.classList.remove("tick-up","tick-dn");void b.offsetWidth;const dr=chgDir(c??0);if(dr!=="nochg")b.classList.add("tick-"+dr)})}});
   S.tapeSeen=now;save()}
 // FLIP for leaderboard rows
 function fxFlipWatch(box,sel,key){if(!box||!window.MutationObserver)return;let pos={};const snap=()=>{pos={};box.querySelectorAll(sel).forEach(r=>pos[r.dataset[key]]=r.getBoundingClientRect().top-box.getBoundingClientRect().top)};
@@ -1686,12 +1670,12 @@ function drawLBO(){
   const e0=val("le"),m=val("lm"),dp=val("ld")/100,g=val("lg")/100,xm=val("lx"),n=val("ln"),c=val("lc")/100;
   const ev0=e0*m,D0=ev0*dp,eq0=ev0-D0;let E=e0,D=D0,cash=0;const rows=[];
   for(let y=1;y<=n;y++){E*=1+g;const avail=Math.max(0,E*c),pay=Math.min(D,avail);D-=pay;cash+=avail-pay;rows.push([y,E,pay,D,cash])}
-  const ev1=E*xm,eq1=ev1-D+cash,moic=eq1/eq0,irr=moic>0?Math.pow(moic,1/n)-1:-1;
+  const ev1=E*xm,raw1=ev1-D+cash,eq1=Math.max(0,raw1)/* shareholders can lose everything, never more than that */,moic=eq1/eq0,irr=moic>0?Math.pow(moic,1/n)-1:-1;
   const vg=(E-e0)*m,vm=(xm-m)*E,vd=(D0-D)+cash;window._lboIrr=irr;
-  const tgt=irr>=.2?'<span class="pill ok">Beats a typical 20%+ PE target</span>':irr>=.15?'<span class="pill warn">Decent, below a typical 20% target</span>':'<span class="pill bad">Below target</span>';
-  $("#lboK").innerHTML=`<div class="kpi"><span>Entry equity</span><b>${money(eq0)}</b></div><div class="kpi"><span>Exit equity</span><b>${money(eq1)}</b></div><div class="kpi hi"><span>MOIC</span><b>${moic.toFixed(2)}x</b></div><div class="kpi hi"><span>IRR</span><b>${(irr*100).toFixed(1)}%</b></div><div style="grid-column:1/-1">${tgt}</div>`;
+  const tgt=raw1<=0?`<span class="pill bad">Equity wiped out: lenders are owed ${money(-raw1)}M more than the company is worth</span>`:irr>=.2?'<span class="pill ok">Beats a typical 20%+ PE target</span>':irr>=.15?'<span class="pill warn">Decent, below a typical 20% target</span>':'<span class="pill bad">Below target</span>';
+  $("#lboK").innerHTML=`<div class="kpi"><span>Entry equity</span><b>${money(eq0)}M</b></div><div class="kpi"><span>Exit equity</span><b>${money(eq1)}M</b></div><div class="kpi hi"><span>MOIC</span><b>${moic.toFixed(2)}x</b></div><div class="kpi hi"><span>IRR</span><b>${(irr*100).toFixed(1)}%</b></div><div style="grid-column:1/-1">${tgt}</div>`;
   fxChart($("#lboChart"),waterfall,[[["Entry equity",eq0,"t"],["EBITDA growth",vg],["Multiple change",vm],["Debt paydown + cash",vd],["Exit equity",eq1,"t"]]]);
-  $("#lboTbl").innerHTML=`<table><thead><tr><th>Year</th><th>EBITDA</th><th>Debt repaid</th><th>Debt left</th><th>Cash built</th></tr></thead><tbody><tr><td>Entry</td><td>${money(e0)}</td><td>–</td><td>${money(D0)}</td><td>–</td></tr>${rows.map(r=>`<tr><td>Year ${r[0]}</td><td>${money(r[1])}</td><td>${money(r[2])}</td><td>${money(r[3])}</td><td>${money(r[4])}</td></tr>`).join("")}</tbody></table>`}
+  $("#lboTbl").innerHTML=`<table><thead><tr><th>Year ($M)</th><th>EBITDA</th><th>Debt repaid</th><th>Debt left</th><th>Cash built</th></tr></thead><tbody><tr><td>Entry</td><td>${money(e0)}</td><td>–</td><td>${money(D0)}</td><td>–</td></tr>${rows.map(r=>`<tr><td>Year ${r[0]}</td><td>${money(r[1])}</td><td>${money(r[2])}</td><td>${money(r[3])}</td><td>${money(r[4])}</td></tr>`).join("")}</tbody></table>`}
 function waterfall(items){const W=560,H=240,L=10,R=10,top=24,bot=40;let run=0;const bars=items.map(([l,v,t])=>{let a,b;if(t){a=0;b=v;run=v}else{a=run;b=run+v;run=b}return{l,v,a,b,t}});
   const vals=bars.flatMap(b=>[b.a,b.b]).concat(0);const mn=Math.min(...vals),mx=Math.max(...vals),rng=(mx-mn)||1;
   const y=v=>top+(mx-v)/rng*(H-top-bot),bw=(W-L-R)/bars.length;
@@ -1703,9 +1687,9 @@ function dcfEV(R,g,fm,w,tg){let pv=0,f=0;for(let t=1;t<=5;t++){f=R*Math.pow(1+g,
 function drawDCF(){
   const R=val("dr"),g=val("dg")/100,mg=val("dm")/100,fm=val("df")/100,w=val("dw")/100,tg=val("dt")/100;
   const base=dcfEV(R,g,fm,w,tg),ebitda=R*mg;
-  $("#dcfK").innerHTML=`<div class="kpi hi"><span>Enterprise value</span><b>${money(base.ev)}</b></div><div class="kpi"><span>Implied EV/EBITDA</span><b>${(base.ev/ebitda).toFixed(1)}x</b></div><div class="kpi"><span>Terminal value share</span><b>${Math.round(base.ptv/base.ev*100)}%</b></div><div class="kpi"><span>Last-year EBITDA</span><b>${money(ebitda)}</b></div>`;
+  $("#dcfK").innerHTML=`<div class="kpi hi"><span>Enterprise value</span><b>${money(base.ev)}M</b></div><div class="kpi"><span>Implied EV/EBITDA</span><b>${(base.ev/ebitda).toFixed(1)}x</b></div><div class="kpi"><span>Terminal value share</span><b>${Math.round(base.ptv/base.ev*100)}%</b></div><div class="kpi"><span>Last-year EBITDA</span><b>${money(ebitda)}M</b></div>`;
   let rows="";for(let t=1;t<=5;t++){const rv=R*Math.pow(1+g,t),f=rv*fm;rows+=`<tr><td>Year ${t}</td><td>${money(rv)}</td><td>${money(rv*mg)}</td><td>${money(f)}</td><td>${(1/Math.pow(1+w,t)).toFixed(3)}</td><td>${money(f/Math.pow(1+w,t))}</td></tr>`}
-  $("#dcfTbl").innerHTML=`<table><thead><tr><th>Year</th><th>Revenue</th><th>EBITDA</th><th>Free cash flow</th><th>Discount factor</th><th>Present value</th></tr></thead><tbody>${rows}<tr><td>Terminal</td><td></td><td></td><td>${money(base.tv)}</td><td>${(1/Math.pow(1+w,5)).toFixed(3)}</td><td>${money(base.ptv)}</td></tr></tbody></table>`;
+  $("#dcfTbl").innerHTML=`<table><thead><tr><th>Year ($M)</th><th>Revenue</th><th>EBITDA</th><th>Free cash flow</th><th>Discount factor</th><th>Present value</th></tr></thead><tbody>${rows}<tr><td>Terminal</td><td></td><td></td><td>${money(base.tv)}</td><td>${(1/Math.pow(1+w,5)).toFixed(3)}</td><td>${money(base.ptv)}</td></tr></tbody></table>`;
   const ws=[-1,-.5,0,.5,1].map(d=>w+d/100),gs=[-1,-.5,0,.5,1].map(d=>Math.max(0,tg+d/100));const evs=[];
   $("#sensTbl").innerHTML=`<table class="sens"><thead><tr><th>WACC ↓ / g →</th>${gs.map(x=>`<th>${(x*100).toFixed(2)}%</th>`).join("")}</tr></thead><tbody>${ws.map((ww,i)=>`<tr><th>${(ww*100).toFixed(1)}%</th>${gs.map((gg,j)=>{const v=gg<ww-.005?dcfEV(R,g,fm,ww,gg).ev:NaN;if(isFinite(v))evs.push(v);return `<td class="${i===2&&j===2?'base':''}">${isFinite(v)?money(v):"n/a"}</td>`}).join("")}</tr>`).join("")}</tbody></table>`;
   const num=id=>{const v=parseFloat($("#"+id).value);return isFinite(v)?v:0};
@@ -1719,7 +1703,7 @@ function football(ranges,mark){const W=560,rowH=40,top=10,L=110,R=20,H=top+range
    ${ticks.map(v=>`<line x1="${x(v)}" x2="${x(v)}" y1="${top}" y2="${H-26}" stroke="var(--rule)"/><text x="${x(v)}" y="${H-10}" text-anchor="middle">${money(v)}</text>`).join("")}
    ${ranges.map((r,i)=>{const y=top+i*rowH+8;return `<text x="0" y="${y+15}" class="v">${r[0]}</text><rect x="${x(r[1])}" y="${y}" width="${Math.max(2,x(r[2])-x(r[1]))}" height="22" rx="3" fill="${i===2?'var(--brass)':'var(--cobalt)'}" opacity=".9"/><text x="${x(r[2])+4}" y="${y+15}" text-anchor="start" style="display:none">${r[3]}</text>`}).join("")}
    <line x1="${x(mark)}" x2="${x(mark)}" y1="${top}" y2="${H-26}" stroke="var(--ink)" stroke-dasharray="4 3"/>
-  </svg><p class="note">Bars show each method's EV range. The dashed line is your base-case DCF (${money(mark)}). Comps ${ranges[0][3]}, precedents ${ranges[1][3]}, DCF ${ranges[2][3]}.</p>`}
+  </svg><p class="note">Bars show each method's EV range. The dashed line is your base-case DCF (${money(mark)}M). Comps ${ranges[0][3]}, precedents ${ranges[1][3]}, DCF ${ranges[2][3]}.</p>`}
 function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r||1))),f=r/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p}
 buildSliders($("#lboIn"),LBO_IN);buildSliders($("#dcfIn"),DCF_IN);toolFeel();
 ["cLo","cHi","pLo","pHi"].forEach(id=>$("#"+id).addEventListener("input",drawDCF));
@@ -1787,14 +1771,14 @@ A strong answer covers: ${q.k.join("; ")}
 Candidate's answer: """${ans.slice(0,4000)}"""
 
 Return ONLY JSON: {"score": integer 1-10, "verdict": one short sentence, "strengths": [1-3 short strings], "improve": [1-3 short, specific fixes], "better_answer": a model answer of about 120 words in first person as the candidate would say it}`;
-  try{const r=await SAMPLE.json(prompt,{modelTier:"default"});
+  try{const r=maAiShape(await SAMPLE.json(prompt,{modelTier:"default"}),["score"],["strengths","improve"]);
     const sc=Math.max(1,Math.min(10,Math.round(+r.score||0)));S.mock++;if(sc>=7)S.mockXP++;S.mockBest[q.id]=Math.max(S.mockBest[q.id]||0,sc);questEvt("ivBest",sc);bumpGrades();save();render();renderProTools();
     const col=sc>=7?"var(--good)":sc>=5?"var(--warn)":"var(--bad)";
     out.innerHTML=`<div class="grade"><div class="score" style="border-color:${col};color:${col}"><div>${sc}<small>/10</small></div></div><div>
       <h4>${esc(r.verdict||"")}</h4>${sc>=7&&S.mockXP<=20?'<span class="pill win">+5 XP</span>':""}${deliv?deliveryHTML(deliv):""}
       <div class="label" style="margin-top:10px">What worked</div><ul>${(r.strengths||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
       <div class="label">Fix next time</div><ul>${(r.improve||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
-      <div class="label" style="margin-bottom:6px">A stronger answer</div><div class="model">${esc(r.better_answer||"")}</div>
+      ${r.better_answer?`<div class="label" style="margin-bottom:6px">A stronger answer</div><div class="model">${esc(r.better_answer)}</div>`:""}
       <div class="actions"><button class="btn sm" id="nextMock">Next question</button></div>${!isPro()&&gradesToday()>=FREE_GRADES?`<p class="note" style="margin-top:10px">That was your last free grade today. <button class="ghost gopro" onclick="showTab('pro')">Go Pro for more →</button></p>`:!isPro()?`<p class="note" style="margin-top:10px">${FREE_GRADES-gradesToday()} free grade${FREE_GRADES-gradesToday()===1?"":"s"} left today.</p>`:""}</div></div>`;
     $("#mock").querySelectorAll(`[data-q="${q.id}"]`).forEach(b=>{let e=b.querySelector(".qb");if(!e){e=document.createElement("span");b.appendChild(e)}e.className="qb"+(S.mockBest[q.id]>=7?" ok":"");e.textContent=S.mockBest[q.id]});
     $("#mockCount").textContent=`${Object.keys(S.mockBest).length}/${MOCK_QS.length} answered`;
@@ -1826,10 +1810,10 @@ function renderRoad(){let tot=0,dn=0;if(!YOPEN.size&&!renderRoad._o){renderRoad.
 let editId=null;
 function renderCRM(){const real=S.contacts,t=today();
   const due=real.filter(c=>c.next&&c.next<=t&&c.status!=="Referred").length,chats=real.filter(c=>["Chatted","Follow up","Referred"].includes(c.status)).length;
-  $("#crmStats").innerHTML=`<span class="pill go">${real.length} contacts</span><span class="pill ok">${chats} chats</span><span class="pill ${due?'warn':''}">${due} follow-up${due===1?"":"s"} due</span>`;
+  $("#crmStats").innerHTML=`<span class="pill go">${real.length} contact${real.length===1?"":"s"}</span><span class="pill ok">${chats} chat${chats===1?"":"s"}</span><span class="pill ${due?'warn':''}">${due} follow-up${due===1?"":"s"} due</span>`;
   const sorted=[...real].sort((a,b)=>(a.next||"9999").localeCompare(b.next||"9999"));
   const hasEx=real.some(c=>c.ex);
-  $("#crmTbl").innerHTML=real.length?`<table class="crm"><thead><tr><th>Name</th><th>Firm / role</th><th>Status</th><th>Last</th><th>Follow up</th><th>Notes</th><th></th></tr></thead><tbody>${sorted.map(c=>{const od=c.next&&c.next<=t&&c.status!=="Referred";
+  $("#crmTbl").innerHTML=real.length?`<table class="crm"><thead><tr><th>Name</th><th>Firm / role</th><th>Status</th><th>Last</th><th>Follow up</th><th>Notes</th><th aria-label="Actions"></th></tr></thead><tbody>${sorted.map(c=>{const od=c.next&&c.next<=t&&c.status!=="Referred";
     return `<tr class="${od?'overdue':''}"><td><b>${esc(c.name)}</b>${c.ex?'<span class="ex-tag">Example</span>':""}<br><span class="note">${esc(c.conn)}</span></td><td>${esc(c.firm)}<br><span class="note">${esc(c.role)}</span></td><td class="nw">${esc(c.status)}</td><td class="nw">${esc(c.last)}</td><td class="nw">${esc(c.next)}${od?' <span class="pill warn">due</span>':""}</td><td>${esc(c.notes)}</td><td class="nw" data-id="${esc(c.id)}"><button class="rowbtn" data-a="draft">Draft email</button><button class="rowbtn" data-a="edit">Edit</button><button class="rowbtn" data-a="del">Delete</button></td></tr>`}).join("")}</tbody></table>${hasEx?'<p class="note">Rows tagged Example are samples. <button class="rowbtn" id="clrEx">Remove examples</button></p>':""}`
     :`<p class="note">No contacts yet. Add the first alum you plan to email above.</p>`;
   if($("#clrEx"))$("#clrEx").onclick=()=>{S.contacts=S.contacts.filter(c=>!c.ex);save();renderCRM();render()};
@@ -1947,7 +1931,7 @@ const wireUnread=()=>{const s=wireSeen();return s?NEWS.filter(n=>!s.includes(n.h
 function wireDot(){const d=$("#newsDot");if(!d)return;const n=wireUnread();d.hidden=!n;const b=$("#newsBtn");if(b)b.setAttribute("aria-label",n?`News, ${n} new`:"News")}
 const WIRE_SNAP=[["S&P 500","S&P 500"],["NASDAQ","Nasdaq"],["DOW","Dow"],["10Y YIELD","10Y yield"],["WTI","Oil"],["BITCOIN","Bitcoin"]];
 function wireSnap(){const cells=WIRE_SNAP.map(([s,l])=>{const t=TICKER.find(x=>x[0]===s);if(!t)return"";const c=t[2];
-    return `<button class="ws-cell" data-sym="${esc(s)}"><span>${l}</span><b>${esc(t[1])}</b>${c==null?'<i>&nbsp;</i>':`<i class="${c>=0?"up":"dn"}">${c>=0?"▲":"▼"} ${Math.abs(c).toFixed(2)}%</i>`}</button>`}).join("");
+    return `<button class="ws-cell" data-sym="${esc(s)}"><span>${l}</span><b>${esc(t[1])}</b>${c==null?'<i>&nbsp;</i>':`<i class="${chgDir(c)}">${chgArr(c)}${Math.abs(c).toFixed(2)}%</i>`}</button>`}).join("");
   return `<section class="ws" aria-label="Market close"><div class="ws-top"><span class="label">${window.TAPE_LIVE?"Live":"Market close"} · ${esc(TICKER_DATE)}</span><button class="flink" id="wsAll">All markets →</button></div><div class="ws-grid">${cells}</div>${RECAP&&RECAP.t?`<p class="ws-recap">${esc(RECAP.t)}</p>`:""}</section>`}
 function wireCal(){if(!CAL||!CAL.length)return"";
   return `<details class="wcal"${innerWidth>620?" open":""}><summary><span class="label">On the calendar</span><span class="chev" aria-hidden="true"></span></summary><ul>${CAL.map(([d,t,n,src])=>`<li><span class="wcal-d">${esc(d)}</span><div><b>${esc(t)}</b><p>${esc(n)}${src?` <a href="${esc(src[1])}" target="_blank" rel="noopener">${esc(src[0])}</a>`:""}</p></div></li>`).join("")}</ul></details>`}
@@ -2115,7 +2099,7 @@ function runSuperday(){const r=seeded("sd"+Date.now());const pick=(f)=>{const p=
     const prompt=`You are the hiring committee at a top investment bank debriefing a college student's superday (4 interviews) for a junior-summer analyst role. Be honest, specific and direct. Calibrate: 5 = weak, 7 = solid, 9+ = exceptional.
 ${qs.map((q,i)=>`Interview ${i+1} (${q.c}, ${DIFF[q.d]}): ${q.q}\nStrong answers cover: ${q.k.join("; ")}\nCandidate: """${ans[i].slice(0,2500)}"""`).join("\n\n")}
 Return ONLY JSON: {"overall": integer 1-10, "decision": "Offer" | "Borderline" | "No offer", "verdict": one sentence, "interviews": [4 objects {"score": integer 1-10, "note": one specific sentence}], "next_steps": [2-3 specific things to practice]}`;
-    try{const d=await SAMPLE.json(prompt,{modelTier:"default"});const ov=Math.max(1,Math.min(10,Math.round(+d.overall||0)));
+    try{const d=maAiShape(await SAMPLE.json(prompt,{modelTier:"default"}),["overall","interviews[].score"],["next_steps"]);const ov=Math.max(1,Math.min(10,Math.round(+d.overall||0)));
       (d.interviews||[]).forEach((x,i)=>{const sc=Math.max(1,Math.min(10,Math.round(+x.score||0)));if(qs[i])S.mockBest[qs[i].id]=Math.max(S.mockBest[qs[i].id]||0,sc)});
       S.superdays=(S.superdays||[]).concat({date:today(),overall:ov});S.mock+=4;save();render();renderMock();
       const col=ov>=7?"var(--good)":ov>=5?"var(--warn)":"var(--bad)";
@@ -2159,7 +2143,7 @@ function renderReviews(){const el=$("#reviews");if(!el)return;const list=REVIEWS
   const dist=[5,4,3,2,1].map(k=>[k,list.filter(r=>r.rating===k).length]);
   el.innerHTML=`<div class="sec-head"><h2>What members say</h2>${n?`<div class="cats" role="group" aria-label="Sort reviews"><button class="chip" data-rs="new" aria-pressed="${revSort==="new"}">Newest</button><button class="chip" data-rs="top" aria-pressed="${revSort==="top"}">Highest rated</button></div>`:""}</div>
    <div class="rv-top">${n?`<div class="rv-sum"><b>${avg.toFixed(1)}</b>${starsOf(Math.round(avg))}<span>${n} review${n===1?"":"s"}</span></div><div class="rv-dist">${dist.map(([k,c])=>`<div><span>${k}★</span><span class="gbar"><i style="width:${n?c/n*100:0}%"></i></span><span>${c}</span></div>`).join("")}</div>`:`<p class="note" style="margin:0">No reviews yet. ${canReview()?"Be the first to review M&amp;A Prep.":"Clear 3 levels to review M&amp;A Prep."}</p>`}
-   <div class="rv-cta">${canReview()?(dbState==="on"?`<button class="${mine?'ghost outline':'btn'}" id="revWrite">${mine?"Edit your review":"Write a review"}</button>`:`<span class="note">Reviews are available when you sign in.</span>`):`<span class="note">Clear 3 levels to leave a review.</span>`}</div></div>
+   <div class="rv-cta">${canReview()?(dbState==="on"?`<button class="${mine?'ghost outline':'btn'}" id="revWrite">${mine?"Edit your review":"Write a review"}</button>`:`<span class="note">Reviews are available when you sign in.</span>`):(n?`<span class="note">Clear 3 levels to leave a review.</span>`:"")}</div></div>
    ${sorted.length?`<div class="rv-list">${sorted.map(r=>`<article class="rv-card"><div class="rv-h">${avatar(r.id,realName(r.id),36)}<div><b class="rv-name" data-id="${esc(r.id)}"></b><span>${r.about==="pro"?"Reviewing Pro · ":r.about==="site"?"Reviewing the site · ":""}${esc(r.plan||"Member")}${r.school?" · "+esc(r.school):""} · ${r.updated?new Date(r.updated).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):""}</span></div>${starsOf(r.rating)}</div>${r.title?`<h4>${esc(r.title)}</h4>`:""}<p>${esc(r.text)}</p><div class="rv-foot"><span></span>${ownerView&&r.id!==myId?`<button class="rowbtn" data-rdel="${esc(r.id)}">Remove</button>`:""}${r.id===myId?`<button class="rowbtn" id="revDelMine">Delete my review</button>`:""}</div></article>`).join("")}</div>`:""}`;
   el.querySelectorAll(".rv-name").forEach(x=>x.textContent=x.dataset.id===myId?(myName||"You"):realName(x.dataset.id));
   el.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{revSort=b.dataset.rs;renderReviews()});
@@ -2334,7 +2318,9 @@ function setSub(k,sub,v){S.settings[k]={...(S.settings[k]||{}),[sub]:v};save();a
 let setNav="appearance",setQuery="";
 function renderSettings(keep){const st=S.settings;const el=$("#settings");const scrollY=window.scrollY;
   const seg=(k,opts,cur)=>`<div class="seg">${opts.map(([v,l])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${(cur??opts[0][0])===v}">${l}</button>`).join("")}</div>`;
-  const row=(label,desc,ctrl,cls="")=>`<div class="srow ${cls}" data-search="${esc((label+" "+desc).toLowerCase())}"><span><b>${label}</b><span>${desc}</span></span>${ctrl}</div>`;
+  /* other words people type for a setting */
+  const ALSO={"Theme":"dark mode light night","Back up progress":"export download save data","Restore from backup":"import upload","Reset progress":"delete start over","Clear everything":"delete account erase","Text size":"font bigger smaller zoom","Typeface":"font"};
+  const row=(label,desc,ctrl,cls="")=>`<div class="srow ${cls}" data-search="${esc((label+" "+desc+" "+(ALSO[label]||"")).toLowerCase())}"><span><b>${label}</b><span>${desc}</span></span>${ctrl}</div>`;
   const tog=(k,label,desc,checked)=>`<label class="srow" data-search="${esc((label+" "+desc).toLowerCase())}"><span><b>${label}</b><span>${desc}</span></span><input type="checkbox" class="sw" data-t="${k}" ${(checked??st[k])?"checked":""}></label>`;
   const subtog=(k,sub,label,desc,invert)=>{const v=!!(st[k]||{})[sub];return `<label class="srow" data-search="${esc((label+" "+desc).toLowerCase())}"><span><b>${label}</b><span>${desc}</span></span><input type="checkbox" class="sw" data-st="${k}|${sub}|${invert?1:0}" ${(invert?!v:v)?"checked":""}></label>`};
   const sections=[
@@ -2440,8 +2426,10 @@ function renderSettings(keep){const st=S.settings;const el=$("#settings");const 
   $("#expBtn").onclick=async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(code);toast("Backup code copied")}catch(e){$("#impTxt").value=code;$("#impTxt").select();toast("Select and copy the code in the box")}};
   $("#impBtn").onclick=()=>{try{const o=safeJSON(decodeURIComponent(escape(atob($("#impTxt").value.trim()))));if(!o||typeof o!=="object"||!o.best)throw 0;S=Object.assign(S,o);save();applySettings();applyProUI();render();renderCRM();renderFirms();renderMock();renderSettings(true);toast("Progress restored")}catch(e){toast("That code didn't work. Copy it again and paste the whole thing.")}};
   const confirmIn=(box,label,fn)=>{const b=$(box);b.innerHTML=`<span class="confirm">Sure? <button class="ghost danger" data-y>${label}</button><button class="ghost" data-n>Cancel</button></span>`;b.querySelector("[data-y]").onclick=fn;b.querySelector("[data-n]").onclick=()=>renderSettings(true);b.querySelector("[data-n]").focus()};
-  $("#rstBtn").onclick=()=>confirmIn("#rstBox","Yes, reset",()=>{Object.assign(S,{best:{},rapid:0,daily:{},newsq:{},mock:0,mockXP:0,mockBest:{},xpLog:{}});save();render();renderMock();renderSettings(true);toast("Progress reset")});
-  $("#clrBtn").onclick=()=>confirmIn("#clrBox","Yes, clear all",()=>{const g=S.gauntlet,l=S.league;S={pro:{},grades:{},league:l||{},superdays:[],settings:{},best:{},rapid:0,daily:{},newsq:{},mock:0,mockXP:0,mockBest:{},gauntlet:g,profile:{},road:{},contacts:[],targets:{},seeded:true,xpLog:{}};save();applySettings();applyProUI();render();renderCRM();renderFirms();renderMock();renderSettings(true);toast("Everything cleared")});
+  const wipeState=keys=>{const d=JSON.parse(S_DEFAULT);keys.forEach(k=>{if(k in d)S[k]=d[k];else delete S[k]})};
+  const afterWipe=()=>{["render","renderMock","renderDeals","renderSubUI","renderRoad","renderCRM","renderFirms","renderApps","renderCal","renderPlan","renderCompete"].forEach(f=>{try{if(typeof window[f]==="function")window[f]()}catch(e){}});renderSettings(true);try{syncSoon()}catch(e){}};
+  $("#rstBtn").onclick=()=>confirmIn("#rstBox","Yes, reset",()=>{wipeState(RST_KEYS);S._rst=Date.now();save();afterWipe();toast("Progress reset")});
+  $("#clrBtn").onclick=()=>confirmIn("#clrBox","Yes, clear all",()=>{wipeState(Object.keys(S).filter(k=>!CLR_KEEP.includes(k)));S.seeded=true;S._rst=S._clr=Date.now();save();applySettings();applyProUI();afterWipe();toast("Everything cleared")});
 }
 
 /* FEATURES */
@@ -2605,19 +2593,24 @@ function renderDuel(){const el=$("#duelCard");if(!el)return;
     <div class="club-forms"><div><button class="btn sm" id="duelNew">Start a duel</button></div><div><input id="duelCode" maxlength="6" placeholder="Duel code" aria-label="Duel code"><button class="ghost outline" id="duelJoin">Join</button></div></div>`;
   $("#duelNew").onclick=()=>startDuel(randCode(5),true);$("#duelJoin").onclick=()=>{const c=$("#duelCode").value.trim().toLowerCase();if(!/^[a-z0-9]{5}$/.test(c)){toast("Enter the 5-character code");return}startDuel(c,false)}}
 async function startDuel(code,host){await roomPromise;if(!ROOM)ROOM=sbRoom();if(!ROOM){toast("Live duels need a connection. Refresh and try again.");return}
-  let r;try{r=await ROOM.join("duel-"+code)}catch(e){toast(e&&e.code==="not_permitted"?"Duels aren't available for your account here.":"Couldn't connect. Try again.");return}
+  /* connecting can take a few seconds (up to 10): show it, and don't let a second tap open a second room */
+  const bs=[...document.querySelectorAll("#duelNew,#duelJoin")],lb=bs.map(b=>b.textContent);if(bs.some(b=>b.disabled))return;bs.forEach(b=>{b.disabled=true;b.textContent="Connecting…"});
+  let r;try{r=await ROOM.join("duel-"+code)}catch(e){bs.forEach((b,i)=>{b.disabled=false;b.textContent=lb[i]});toast(e&&e.code==="not_permitted"?"Duels aren't available for your account here.":"Couldn't connect. Try again.");return}
   DUEL={code,host,room:r,seed:host?randCode(8):null,state:"lobby",n:0,correct:0,t0:0,opp:null};
   await r.presence({role:host?"host":"guest",seed:DUEL.seed,n:0,correct:0,done:false,ready:true});
   r.onPeers(ch=>{const others=ch.peers.filter(p=>!p.sameTab&&p.kind==="viewer"&&p.presence&&p.presence.role);DUEL&&(DUEL.opp=others[0]||null);
-    if(DUEL&&DUEL.opp&&DUEL.opp.by)loadNames([DUEL.opp.by]).then(()=>{if(DUEL&&!ov.hidden&&panel.querySelector(".duel"))drawDuel()});
+    if(DUEL&&DUEL.opp&&DUEL.opp.by)loadNames([DUEL.opp.by]).then(()=>{if(DUEL&&!ov.hidden&&panel.querySelector(".duel"))drawDuel(true)});
     if(DUEL&&!DUEL.host&&DUEL.state==="lobby"){const h=others.find(p=>p.presence.role==="host");if(h&&h.presence.seed)DUEL.seed=h.presence.seed;if(h&&h.presence.start)beginDuel()}
-    if(DUEL&&!ov.hidden&&panel.querySelector(".duel"))drawDuel()},()=>{toast("Duel connection lost");endDuelRoom()});
+    if(DUEL&&!ov.hidden&&panel.querySelector(".duel"))drawDuel(true)},()=>{toast("Duel connection lost");endDuelRoom()});
   drawDuel();renderDuel()}
 function duelQs(){const r=seeded("duel"+DUEL.seed);const p=allQs().slice();for(let i=p.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]]}return p.slice(0,10).map(q=>{const r2=seeded(q[0]+DUEL.seed);const idx=q[1].map((_,k)=>k).sort(()=>r2()-.5);return{raw:q,q:q[0],o:idx.map(k=>q[1][k]),a:idx.indexOf(q[2]),w:q[3]}})}
 function beginDuel(){if(!DUEL||DUEL.state!=="lobby")return;DUEL.state="countdown";DUEL.Q=duelQs();drawDuel();setTimeout(()=>{if(!DUEL)return;DUEL.state="play";DUEL.t0=Date.now();drawDuel()},3000)}
 function oppName(){const o=DUEL&&DUEL.opp;return o?(o.by&&NAMES[o.by])||"Opponent":"Opponent"}
-function drawDuel(){if(!DUEL)return;const o=DUEL.opp,op=o?o.presence:{};const isOpen=!ov.hidden&&panel.querySelector(".duel");
+function drawDuel(peer){if(!DUEL)return;const o=DUEL.opp,op=o?o.presence:{};const isOpen=!ov.hidden&&panel.querySelector(".duel");
   const bars=`<div class="duel-bars"><div><span>You</span><div class="db"><i style="width:${DUEL.n*10}%"></i></div><b>${DUEL.correct}</b></div><div><span class="on"></span><div class="db opp"><i style="width:${(op.n||0)*10}%"></i></div><b>${op.correct||0}</b></div></div>`;
+  /* the opponent moved while you're mid-question: update the score bars only, so your question and its right/wrong marks stay put */
+  if(peer===true&&DUEL.state==="play"&&isOpen){const b=panel.querySelector(".duel-bars");if(b){b.outerHTML=bars;const on=panel.querySelector(".duel-bars .on");if(on)on.textContent=oppName()}return}
+  if(DUEL.state==="play"&&DUEL.n>=10)return;
   let body="";
   if(DUEL.state==="lobby")body=`<h2>${o?"Opponent connected":"Waiting for an opponent"}</h2><p class="sub">Share this code: <b class="code big">${esc(DUEL.code)}</b></p>${o?(DUEL.host?`<div class="actions"><button class="btn" id="duStart">Start the duel</button></div>`:`<p class="note">Waiting for the host to start…</p>`):`<p class="note">They open Compete, tap Join and enter the code.</p>`}`;
   else if(DUEL.state==="countdown")body=`<h2 class="count">Get ready…</h2>`;
@@ -2665,8 +2658,8 @@ let dealTab=null,dealSort="new";
 function renderDeals(){const el=$("#deals");if(!el)return;const n=Object.keys(S.deals||{}).length;$("#dealCount").textContent=`${n}/${DEALS.length} done`;
   const dTime=d=>{const t=Date.parse(d.date);return isNaN(t)?0:t};const by=k=>DEALS.filter(d=>dealTier(d)===k).sort((a,b)=>dealSort==="size"?dealUSD(b)-dealUSD(a):dTime(b)-dTime(a)||dealUSD(b)-dealUSD(a));if(!dealTab||!by(dealTab).length)dealTab=(DEAL_TIERS.find(t=>by(t[0]).length)||DEAL_TIERS[0])[0];
   const list=by(dealTab);
-  el.innerHTML=`<div class="deal-tiers" role="tablist" aria-label="Deal size">${DEAL_TIERS.map(([k,l,r])=>`<button class="dt" role="tab" data-dt="${k}" aria-selected="${k===dealTab}"><b>${l}</b><span>${r}</span><em>${by(k).length}</em></button>`).join("")}</div>${DEAL_LENS[profKey()]?`<p class="deal-lens">${DEAL_LENS[profKey()]}</p>`:""}<div class="deal-bar"><p class="deal-upd">Updated ${DEALS_DATE} · new deals added as they're announced</p><div class="seg deal-sort" role="group" aria-label="Sort deals"><button data-ds="new" aria-pressed="${dealSort==="new"}">Newest</button><button data-ds="size" aria-pressed="${dealSort==="size"}">Largest</button></div></div>`+list.map(d=>{const b=(S.deals||{})[d.id];return `<details class="deal"><summary><div><b>${esc(d.buyer)} → ${esc(d.target)}</b><span>${esc(d.value)} · ${esc(d.date)}</span></div><span style="display:flex;gap:10px;align-items:center">${PE_NAMES.test(d.buyer+" "+(d.terms||[]).join(" ")+" "+d.what)?`<span class="deal-pe" title="Private equity buyer or seller">PE</span>`:""}${b!==undefined?`<span class="pill">${b}/2</span>`:""}<span class="chev"></span></span></summary>
-    <div class="deal-body"><div class="deal-terms">${d.terms.map(t=>`<span>${esc(t)}</span>`).join("")}</div><p><b>What happened.</b> ${linkFirms(esc(d.what))}</p><p><b>Why.</b> ${esc(d.why)}</p><div class="ang"><b>Say it in an interview</b>${esc(d.say)}</div>${d.src?`<p class="deal-src">Source: ${d.src.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join(" · ")}</p>`:""}
+  el.innerHTML=`<div class="deal-tiers" role="tablist" aria-label="Deal size">${DEAL_TIERS.map(([k,l,r])=>`<button class="dt" role="tab" data-dt="${k}" aria-selected="${k===dealTab}"><b>${l}</b><span>${r}</span><em>${by(k).length}</em></button>`).join("")}</div>${DEAL_LENS[profKey()]?`<p class="deal-lens">${DEAL_LENS[profKey()]}</p>`:""}<div class="deal-bar"><p class="deal-upd">Updated ${DEALS_DATE}</p><div class="seg deal-sort" role="group" aria-label="Sort deals"><button data-ds="new" aria-pressed="${dealSort==="new"}">Newest</button><button data-ds="size" aria-pressed="${dealSort==="size"}">Largest</button></div></div>`+list.map(d=>{const b=(S.deals||{})[d.id];return `<details class="deal"><summary><div><b>${esc(d.buyer)} → ${esc(d.target)}</b><span>${esc(d.value)} · ${esc(d.date)}</span></div><span style="display:flex;gap:10px;align-items:center">${PE_NAMES.test(d.buyer+" "+(d.terms||[]).join(" ")+" "+d.what)?`<span class="deal-pe" title="Private equity buyer or seller">PE</span>`:""}${b!==undefined?`<span class="pill">${b}/2</span>`:""}<span class="chev"></span></span></summary>
+    <div class="deal-body"><div class="deal-terms">${(d.terms||[]).map(t=>`<span>${esc(t)}</span>`).join("")}</div><p><b>What happened.</b> ${linkFirms(esc(d.what))}</p>${d.why?`<p><b>Why.</b> ${esc(d.why)}</p>`:""}<div class="ang"><b>Say it in an interview</b>${esc(d.say)}</div>${d.src?`<p class="deal-src">Source: ${d.src.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join(" · ")}</p>`:""}
     <div class="actions"><button class="btn sm" data-deal="${d.id}">Check yourself · 2 questions</button><button class="rel" data-act="int|M&A">Practice M&A questions →</button></div></div></details>`}).join("");
   el.querySelectorAll("[data-dt]").forEach(b=>b.onclick=()=>{dealTab=b.dataset.dt;renderDeals()});el.querySelectorAll("[data-ds]").forEach(b=>b.onclick=()=>{dealSort=b.dataset.ds;renderDeals()});
   bindRel(el);el.querySelectorAll("[data-deal]").forEach(b=>b.onclick=()=>{const d=DEALS.find(x=>x.id===b.dataset.deal);if(!d)return;
@@ -2718,7 +2711,7 @@ function cheatPop(a){const f=Object.values(CHEATS).flat().find(x=>x[0]===a);if(!
   $("#csPractice").onclick=()=>{closePanel();try{showTab("practice");openGroup("practice","drills")}catch(e){}};$("#csClose").onclick=closePanel}
 function renderCheats(){const el=$("#cheats");if(!el)return;if(window.cheatKey===undefined)window.cheatKey=typeof profKey==="function"?profKey():"all";const k=CHEATS[window.cheatKey]?window.cheatKey:"all";const list=CHEATS[k];if(!el._ck){el._ck=1;el.addEventListener("click",e=>{const b=e.target.closest("[data-ck]");if(b){window.cheatKey=b.dataset.ck;renderCheats();return}const c=e.target.closest("[data-cpop]");if(c)cheatPop(c.dataset.cpop)});el.addEventListener("keydown",e=>{const c=e.target.closest&&e.target.closest("[data-cpop]");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();cheatPop(c.dataset.cpop)}})}
   el.innerHTML=`<p class="hint">${k==="all"?"The formulas that come up most across every path.":`The formulas that come up most in ${PROFS.find(x=>x[0]===k)[1]} interviews.`} Know them cold, then practice them in Practice.</p><div class="cats" role="group" aria-label="Choose a path" style="margin:4px 0 14px">${[["all","All paths"],["ib","Investment Banking"],["pe","Private Equity"],["hf","Hedge Funds & Markets"],["rx","Restructuring"],["mc","Consulting"]].map(([v,l])=>`<button class="chip" type="button" data-ck="${v}" aria-pressed="${v===k}">${l}</button>`).join("")}</div>
-   <dl class="cheat">${list.map(([a,b])=>`<div class="cs-item" role="button" tabindex="0" data-cpop="${esc(a)}" aria-label="Explain ${esc(a)}"><dt>${esc(a)} <span class="cs-more">Explain →</span></dt><dd>${esc(b)}</dd>${CHEAT_SIMPLE[a]?`<dd class="cs-plain"><span>In plain words:</span> ${esc(CHEAT_SIMPLE[a])}</dd>`:""}</div>`).join("")}</dl>`}
+   <div class="cheat">${list.map(([a,b])=>`<div class="cs-item" role="button" tabindex="0" data-cpop="${esc(a)}" aria-label="Explain ${esc(a)}"><b class="ck-t">${esc(a)} <span class="cs-more">Explain →</span></b><span class="ck-d">${esc(b)}</span>${CHEAT_SIMPLE[a]?`<span class="ck-d cs-plain"><span>In plain words:</span> ${esc(CHEAT_SIMPLE[a])}</span>`:""}</div>`).join("")}</div>`}
 
 
 function renderChal(){const el=$("#chal");if(!el)return;const pc=(typeof prof==="function"&&prof().chal)||null;const LIST=pc?CHAL.filter(c=>pc.includes(c.id)):CHAL;const n=LIST.filter(c=>S.models&&S.models[c.id]).length,fr=LIST.filter(c=>!c.pro).length;
@@ -2935,11 +2928,13 @@ Resume:
 Grade it out of 100 against the standard Wall Street one-page resume template (Education first, then Experience, Leadership & Activities, Skills & Interests; one page; quantified bullets that start with action verbs). Use exactly these categories and maximums: Header & contact 5, Education 20, Experience & bullets 35, Leadership & activities 10, Skills & interests 10, Format & length 20. For every point you take off, give the reason.
 
 Return ONLY JSON: {"score100": integer 0-100 (the sum of the category scores), "categories": [{"name": category name, "max": its maximum, "got": points earned, "notes": [{"pts": negative number of points lost, "why": short specific reason}]}], "score": integer 1-10, "headline": one-sentence overall verdict, "strengths": [2-3 short strings], "top_fixes": [3 specific, prioritized fixes], "bullets": [up to 3 objects {"original": a weak bullet quoted from the resume, "issue": short reason, "rewrite": stronger version keeping only facts present in the original}], "formatting": [1-3 short formatting notes]}`;
-    try{const r=await SAMPLE.json(prompt,{modelTier:"quick"});S.resumeLog=S.resumeLog||{};S.resumeLog[today()]=usedToday+1;S.resumeLast={...r,date:today()};save();$("#resOut").innerHTML=`<div class="label">AI review</div>`+resumeHTML(r)}
+    try{const r=resumeShape(await SAMPLE.json(prompt,{modelTier:"quick"}));S.resumeLog=S.resumeLog||{};S.resumeLog[today()]=usedToday+1;S.resumeLast={...r,date:today()};save();$("#resOut").innerHTML=`<div class="label">AI review</div>`+resumeHTML(r)}
     catch(e){const why=e&&["limit","unconfirmed","not_granted","capacity"].includes(e.code)?e.message:e&&(e.code===429||e.code==="rate_limited")?"AI is busy right now. Try again in a minute.":"The AI review didn't go through"+(e&&e.message&&e.message!=="AI request failed"?` (${e.message})`:"")+". Try again in a minute.";
       if(inst){const n=$("#resAiNote");if(n)n.textContent=why+" Your instant check is above.";else showInst(why)}else $("#resOut").innerHTML=`<p class="note">${esc(why)}</p>`}
     finally{if(document.contains(b)){b.disabled=false;b.textContent="Review again"}}}}
-function resumeHTML(r,old){const has100=r.score100!=null&&isFinite(+r.score100);const s100=has100?Math.max(0,Math.min(100,Math.round(+r.score100))):null;
+const resumeShape=r=>{maAiShape(r,[r&&r.score100!=null?"score100":"score"],["categories","strengths","top_fixes","bullets","formatting"]);r.categories=r.categories.filter(c=>c&&typeof c==="object");maAiShape(r,[],["categories[].notes"]);r.bullets=r.bullets.filter(b=>b&&typeof b==="object");return r};
+function resumeHTML(r,old){try{r=resumeShape(r)}catch(e){return ""} /* a review saved in a bad shape must never stop the page from starting */
+  const has100=r.score100!=null&&isFinite(+r.score100);const s100=has100?Math.max(0,Math.min(100,Math.round(+r.score100))):null;
   const sc=has100?Math.round(s100/10):Math.max(1,Math.min(10,Math.round(+r.score||0))),col=sc>=8?"var(--good)":sc>=6?"var(--warn)":"var(--bad)";
   const cats=Array.isArray(r.categories)?r.categories.filter(c=>c&&c.name&&+c.max>0):[];
   return `<div class="res-out">${old?`<div class="label">Last review · ${esc(r.date||"")}</div>`:""}<div class="grade"><div class="score" style="border-color:${col};color:${col}"><div>${has100?s100:sc}<small>${has100?"/100":"/10"}</small></div></div><div><h4>${esc(r.headline||"")}</h4>
@@ -3110,7 +3105,7 @@ Memo: """${memo.slice(0,4000)}"""
 
 RUBRIC: thesis (recommendation clarity and conviction) 0-25; valuation (numbers, math, valuation logic) 0-25; analysis (key drivers, strategic logic, alternatives) 0-25; risks (real risks plus mitigants) 0-15; communication (concise, structured, professional) 0-10.
 Return ONLY JSON: {"parts":{"thesis":int,"valuation":int,"analysis":int,"risks":int,"communication":int},"verdict":"one short sentence","strengths":[1-3 short strings],"fixes":[1-3 short, specific strings],"judge_q":"one tough follow-up question a judge would ask this student"}`;
-  try{const r=await SAMPLE.json(prompt,{modelTier:"complex"});const parts={};let tot=0;CASE_PARTS.forEach(([k,,max])=>{const v=Math.max(0,Math.min(max,Math.round(+(r.parts||{})[k]||0)));parts[k]=v;tot+=v});
+  try{const r=maAiShape(await SAMPLE.json(prompt,{modelTier:"complex"}),CASE_PARTS.map(p=>"parts."+p[0]),["strengths","fixes"]);const parts={};let tot=0;CASE_PARTS.forEach(([k,,max])=>{const v=Math.max(0,Math.min(max,Math.round(+(r.parts||{})[k]||0)));parts[k]=v;tot+=v});
     const res={cid:c.id,score:tot,parts,verdict:r.verdict||"",strengths:(r.strengths||[]).slice(0,3),fixes:(r.fixes||[]).slice(0,3),judge_q:r.judge_q||"",rec,val,thesis,at:Date.now()};
     if(practice){S.casePractice=S.casePractice||{};const prev=S.casePractice[c.id];res.attempts=(prev?prev.attempts:0)+1;S.casePractice[c.id]=prev&&prev.score>tot?{...prev,attempts:res.attempts}:res;bumpGrades()}
     else{S.cases=S.cases||{};const prev=S.cases[monthKey()];res.attempts=(prev?prev.attempts:0)+1;
@@ -3153,7 +3148,7 @@ const PROF_BLURB={
  compete:{all:"Your rank, your school's team and this week's Gauntlet.",ib:"The IB Gauntlet, banking leaderboards and your school's team.",pe:"The PE Gauntlet, buy-side leaderboards and your school's team.",hf:"The Markets Gauntlet, leaderboards and your school's team.",rx:"The Restructuring Gauntlet, leaderboards and your school's team.",mc:"The Consulting Gauntlet, leaderboards and your school's team."},
  career:{all:"Everything between you and the offer.",ib:"Your path to a junior-summer banking offer.",pe:"Your path into private equity, usually through banking first.",hf:"Your path to a hedge fund or markets seat.",rx:"Your path into restructuring advisory.",mc:"Your path to a consulting offer."}};
 const DEAL_LENS={all:"",er:"Read it like an analyst: what does this deal do to the buyer's earnings and stock price, and would you change your rating?",ib:"Focus on the rationale, the premium and how it was paid. That's what M&A interviews ask about.",pe:"Deals with a private equity buyer or seller are marked. Look at who sold to whom and why the exit made sense.",hf:"Think like an investor: who wins, who loses, and how should each stock trade on the news?",rx:"Watch how deals are financed. Heavily debt-funded deals are where future restructurings come from.",mc:"Ask the strategy question: why does this deal make sense, and what would you need to believe for it to work?"};
-const PE_NAMES=/KKR|CD&R|Clayton, Dubilier|Sycamore|Warburg|Berkshire Partners|Hg\b|General Atlantic|EQT|Blackstone|Apollo|Carlyle|Bain Capital|Ares|TPG|Vista/;
+const PE_NAMES=/KKR|CD&R|Clayton, Dubilier|Sycamore|Warburg|Berkshire Partners|Hg\b|General Atlantic|EQT(?! (?:Corp|shares?\b))|Blackstone|Apollo|Carlyle|Bain Capital|Ares|TPG|Vista/;
 const PLAN_TO_PROF={"Investment banking":"ib","Private equity":"pe","Hedge funds & markets":"hf","Restructuring":"rx","Consulting":"mc","Equity research":"er"};
 const profKey=()=>{const k=S.settings.prof||(S.plan&&PLAN_TO_PROF[S.plan.target])||"all";return PROFS.some(p=>p[0]===k)?k:"all"};
 const prof=()=>PROFS.find(p=>p[0]===profKey())[2];
@@ -3330,7 +3325,7 @@ function draftEmail(c){const used=(S.drafts||{})[today()]||0;
   openPanel(`<div class="label">Email draft · ${esc(c.name)}${c.firm?" · "+esc(c.firm):""}</div><h2>Draft an email</h2>
    <div class="seg" role="group" aria-label="Email type" id="emType">${[["intro","Cold intro"],["follow","Follow-up"],["thanks","Thank-you"],["referral","Ask for referral"]].map(([k,l],i)=>`<button data-em="${k}" aria-pressed="${i===0}">${l}</button>`).join("")}</div>
    <label class="note" style="display:block;margin-top:12px">Anything to mention?<input id="emExtra" placeholder="e.g. we talked about their restructuring group"></label>
-   <div class="actions"><button class="btn" id="emGo">Write it</button><span class="note">${isPro()?"More with Pro.":used?"Free draft used today.":"1 free draft a day."}</span></div><div id="emOut"></div>`);
+   <div class="actions"><button class="btn" id="emGo">Write it</button><span class="note">${isPro()?"Unlimited with your Pro plan.":used?"Free draft used today.":"1 free draft a day."}</span></div><div id="emOut"></div>`);
   let type="intro";panel.querySelectorAll("[data-em]").forEach(b=>b.onclick=()=>{type=b.dataset.em;panel.querySelectorAll("[data-em]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
   $("#emGo").onclick=async()=>{if(!isPro()&&used>=1){upgrade("More email drafts are part of Pro");return}const b=$("#emGo");const pr=S.profile;
     try{const r=MA_SF.email(type,{...c,extra:$("#emExtra").value},{name:myName,school:pr.school,grad:pr.grad,major:pr.major,target:pr.target});S.drafts=S.drafts||{};S.drafts[today()]=used+1;save();
@@ -3367,7 +3362,7 @@ function runAct(a){const [k,...rest]=a.split("|");
   if(k==="int")goInterview(rest[0],+rest[1]||0);else if(k==="lvl")goLevel(rest[0],+rest[1]);else if(k==="tool")goTool(rest[0]);else if(k==="firm")goFirm(rest[0]);
   else if(k==="tab"){closeAll();showTab(rest[0])}else if(k==="news"){closeAll();toggleWire(true)}else if(k==="gauntlet"){closeAll();showTab("compete");showSub("compete","overview")}
   else if(k==="rapid"){closeAll();showTab("practice");showSub("practice","rapid");setTimeout(()=>$("#rfBtn").click(),50)}else if(k==="profile"){closeAll();showPlayer({id:myId||"me",...myStats()})}
-  else if(k==="edit"){closeAll();editProfile()}else if(k==="set"){closeAll();showTab("settings")}else if(k==="track"){closeAll();showTab("train");OPEN.add(rest[0]);render();const d=document.querySelector(`details.track[data-tr="${rest[0]}"]`);if(d)d.scrollIntoView({block:"center"})}
+  else if(k==="edit"){closeAll();editProfile()}else if(k==="set"){closeAll();showTab("settings");if(rest[0])setTimeout(()=>{const b=document.querySelector(`.set-nav [data-nav="${rest[0]}"]`);if(b)b.click()},60)}else if(k==="track"){closeAll();showTab("train");OPEN.add(rest[0]);render();const d=document.querySelector(`details.track[data-tr="${rest[0]}"]`);if(d)d.scrollIntoView({block:"center"})}
   else if(k==="badges"){closeAll();openBadges()}
   else if(k==="share"){closeAll();openShare()}else if(k==="views"){closeAll();openViewers()}
   else if(k==="ladder"){closeAll();openLadder(rest[0]&&rest[0]!=="x"?rest[0]:"you")}
@@ -3406,8 +3401,9 @@ function palIndex(){const it=[];
   DEALS.forEach(d=>it.push({g:"Deals",l:d.buyer+" → "+d.target,s:d.value,act:"deal|"+d.id}));
   CHAL.forEach(c=>it.push({g:"Challenges",l:c.t,s:"Modeling challenge",act:"chal|"+c.id}));
   it.push({g:"Do",l:"Share my profile card",act:"share"},{g:"Do",l:"Who viewed my profile",act:"views"},{g:"Do",l:"Application tracker",act:"sub|recruit|apps"},{g:"Do",l:"Today's briefing",act:"tab|home"});
+  it.push({g:"Do",l:"Dark mode, colors and text size",s:"Settings · theme light appearance font",act:"set|appearance"},{g:"Do",l:"Back up or reset my progress",s:"Settings · export download delete data",act:"set|data"},{g:"Do",l:"Billing and cancel Pro",s:"Settings · membership plan refund",act:"set|membership"},{g:"Do",l:"Email settings",s:"Settings · unsubscribe notifications",act:"set|email"});
   FIRM_PACKS.forEach(f=>it.push({g:"Firm packs",l:f,s:"Interview pack · Pro",act:"pack|"+f}));
-  it.push({g:"Do",l:"Start a live duel",act:"duel"},{g:"Do",l:"My club",act:"gauntlet"},{g:"Do",l:"AI resume review",act:"sub|recruit|res"},{g:"Do",l:"Recruiting calendar",act:"sub|recruit|cal"},{g:"Do",l:"Modeling challenges",act:"sub|tools|chal"},{g:"Do",l:"Rebuild my plan",act:"plan"});
+  it.push({g:"Do",l:"Start a live duel",act:"duel"},{g:"Do",l:"My club",act:"sub|compete|club"},{g:"Do",l:"AI resume review",act:"sub|recruit|res"},{g:"Do",l:"Recruiting calendar",act:"sub|recruit|cal"},{g:"Do",l:"Modeling challenges",act:"sub|tools|chal"},{g:"Do",l:"Rebuild my plan",act:"plan"});
   return it}
 function openPalette(){if(!A().search){A().search=1;save()}const p=$("#palette");p.hidden=false;$("#palBg").hidden=false;const inp=$("#palIn");inp.value="";palQuery("");inp.focus();document.body.style.overflow="hidden"}
 function closePalette(silent){const p=$("#palette");if(!p||p.hidden)return;p.hidden=true;$("#palBg").hidden=true;if(ov.hidden&&$("#wire").hidden)document.body.style.overflow="";if(!silent)$("#palBtn").focus()}
@@ -3436,7 +3432,7 @@ function coLoad(){if(window.CO_RAW)return Promise.resolve();if(coP)return coP;co
 {const go=()=>(window.requestIdleCallback||(f=>setTimeout(f,2000)))(()=>coLoad(),{timeout:5000});document.readyState==="complete"?go():window.addEventListener("load",go,{once:true})} /* after the load event, so it never delays it */
 function coList(){if(CO)return CO;if(!window.CO_RAW){coLoad();return []}CO=window.CO_RAW.split("\n").map(l=>{const [s,n,e,se,i,c]=l.split("|");return{s,n,e:CO_EX[+e],sec:CO_SEC[+se]||"",ind:CO_IND[+i]||"",ctry:CO_CTRY[+c]||"",sl:s.toLowerCase(),nl:n.toLowerCase()}});return CO}
 function coSearch(q,limit=40){q=q.trim().toLowerCase();if(!q)return[];const out=[];const wre=new RegExp("(^|[^a-z0-9])"+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
-  for(const c of coList()){let sc=0;if(c.sl===q)sc=1000;else if(c.sl.startsWith(q))sc=700-c.s.length;else if(c.nl.startsWith(q))sc=600-c.n.length/10;else if(wre.test(c.nl))sc=400-c.n.length/10;else if(q.length>=3&&c.nl.includes(q))sc=200;else if(q.length>=3&&(c.ind.toLowerCase().includes(q)||c.sec.toLowerCase().includes(q)))sc=100;if(sc)out.push([sc,c])}
+  for(const c of coList()){let sc=0;if(c.sl===q)sc=1000;else if(c.sl.startsWith(q))sc=700-c.s.length;else if(c.nl.startsWith(q))sc=600-c.n.length/10;else if(wre.test(c.nl))sc=400-c.n.length/10;else if(q.length>=3&&c.nl.includes(q))sc=200;else if(q.length>=5&&c.nl.replace(/[^a-z0-9]/g,"").startsWith(q.replace(/[^a-z0-9]/g,"")))sc=590-c.n.length/10;else if(q.length>=3&&(c.ind.toLowerCase().includes(q)||c.sec.toLowerCase().includes(q)))sc=100;if(sc)out.push([sc,c])}
   return out.sort((a,b)=>b[0]-a[0]).slice(0,limit).map(x=>x[1])}
 const coBy=s=>coList().find(c=>c.s===s);
 function showCompany(sym,fromList){if(TICKER.find(t=>t[0]===sym))return showQuote(sym,fromList);if(!window.CO_RAW){coLoad().then(()=>{if(window.CO_RAW)showCompany(sym,fromList)});return}const c=coBy(sym);if(!c)return;const w=(S.watch||[]).includes(sym);
@@ -3477,7 +3473,8 @@ const TINFO={"DOW":["Dow Jones Industrial Average","Index","30 large U.S. blue-c
  "FIX":["Comfort Systems USA","Stocks","Heating, cooling and building systems contractor.",["Comfort Systems"]]};
 const TANGLE={Index:"Know where the S&P 500, Nasdaq and 10-year yield sit before any interview. \"What's the market doing?\" comes up constantly.",Rates:"Higher yields raise the risk-free rate, which raises WACC and lowers DCF values. Expect a question on this.",Commodities:"Oil feeds straight into inflation and company costs. Know who wins (producers) and who loses (airlines, shippers).",Crypto:"Rarely a core IB topic, but hedge funds may ask your view. Have a short, reasoned take.",Stocks:"Could you pitch it? Know what the company does, why the stock moved, and whether you'd buy or short it."};
 const tInfo=s=>{if(TINFO[s])return TINFO[s];const c=typeof coBy==="function"?coBy(s):null;return c?[c.n,"Stocks",[c.sec,c.ind].filter(Boolean).join(" · "),[s,c.n.split(/[\s,.]+/)[0]]]:[s,"Stocks","",[s]]};
-const fmtChg=c=>c===null||c===undefined?"":`<span class="tc ${c>=0?'up':'dn'}">${c>=0?"▲":"▼"} ${Math.abs(c).toFixed(2)}%</span>`;
+const chgDir=c=>c>=.005?"up":c<=-.005?"dn":"nochg",chgArr=c=>({up:"▲ ",dn:"▼ ",nochg:""})[chgDir(c)]; /* a 0.00% move is flat, not green */
+const fmtChg=c=>c===null||c===undefined?"":`<span class="tc ${chgDir(c)}">${chgArr(c)}${Math.abs(c).toFixed(2)}%</span>`;
 function tapeList(){const w=S.watch||[];const only=S.settings.tapeWatch&&w.length;const list=TICKER.filter(t=>!only||w.includes(t[0]));return list.slice().sort((a,b)=>(w.includes(b[0])?1:0)-(w.includes(a[0])?1:0))}
 function renderTape(){const tr=$("#tapeTrack");if(!tr)return;$("#tapeTag").textContent="Prices: "+TICKER_DATE+(/\d:\d\d|ET/.test(TICKER_DATE)?"":" close");const w=S.watch||[];
   const list=tapeList();
@@ -3493,11 +3490,11 @@ const MK_HUE={Index:220,Rates:265,Commodities:38,Crypto:28,Stocks:200,Co:210};
 const mkAv=(s,ty)=>`<span class="mk-av" style="--h:${MK_HUE[ty]??210}" aria-hidden="true">${esc(s.replace(/[^A-Z0-9&]/gi,"").slice(0,ty==="Index"?1:2)||"·")}</span>`;
 const mkMax=()=>Math.max(1,...TICKER.map(t=>Math.abs(t[2]||0)));
 const mkBar=c=>c===null||c===undefined?`<span class="mk-bar"></span>`:`<span class="mk-bar" aria-hidden="true"><i class="${c>=0?"up":"dn"}" style="width:${Math.max(6,Math.min(50,Math.sqrt(Math.abs(c)/mkMax())*50))}%"></i></span>`;
-const mkChg=c=>c===null||c===undefined?`<span class="mk-c flat">–</span>`:`<span class="mk-c ${c>=0?"up":"dn"}">${c>=0?"+":"−"}${Math.abs(c).toFixed(2)}%</span>`;
+const mkChg=c=>c===null||c===undefined?`<span class="mk-c flat">–</span>`:`<span class="mk-c ${chgDir(c)==="nochg"?"flat":chgDir(c)}">${({up:"+",dn:"−",nochg:""})[chgDir(c)]}${Math.abs(c).toFixed(2)}%</span>`;
 function mkPulseHTML(){const pick=["S&P 500","NASDAQ","DOW","10Y YIELD"].map(s=>TICKER.find(t=>t[0]===s)).filter(Boolean);
-  const ch=TICKER.filter(t=>typeof t[2]==="number"),up=ch.filter(t=>t[2]>=0).length,dn=ch.length-up;
+  const ch=TICKER.filter(t=>typeof t[2]==="number"),up=ch.filter(t=>chgDir(t[2])==="up").length,dn=ch.filter(t=>chgDir(t[2])==="dn").length;
   const stocks=ch.filter(t=>tInfo(t[0])[1]==="Stocks").sort((a,b)=>b[2]-a[2]);const g=stocks[0],l=stocks[stocks.length-1];
-  return `<div class="mk-pulse">${pick.map(t=>`<button class="mk-tile ${t[2]==null?"":t[2]>=0?"up":"dn"}" data-mq="${esc(t[0])}"><span>${esc(t[0]==="DOW"?"Dow":t[0]==="NASDAQ"?"Nasdaq":t[0]==="10Y YIELD"?"10-yr yield":t[0])}</span><b>${esc(t[1])}</b>${t[2]==null?`<small>&nbsp;</small>`:`<small>${t[2]>=0?"▲":"▼"} ${Math.abs(t[2]).toFixed(2)}%</small>`}</button>`).join("")}</div>
+  return `<div class="mk-pulse">${pick.map(t=>`<button class="mk-tile ${t[2]==null?"":chgDir(t[2])}" data-mq="${esc(t[0])}"><span>${esc(t[0]==="DOW"?"Dow":t[0]==="NASDAQ"?"Nasdaq":t[0]==="10Y YIELD"?"10-yr yield":t[0])}</span><b>${esc(t[1])}</b>${t[2]==null?`<small>&nbsp;</small>`:`<small>${chgArr(t[2])}${Math.abs(t[2]).toFixed(2)}%</small>`}</button>`).join("")}</div>
    <div class="mk-breadth"><div class="mk-bb" role="img" aria-label="${up} up, ${dn} down"><i class="up" style="width:${ch.length?up/ch.length*100:50}%"></i><i class="dn" style="width:${ch.length?dn/ch.length*100:50}%"></i></div><span><b class="up">${up} up</b> · <b class="dn">${dn} down</b> on the tape</span>
    ${g&&g[2]>0?`<button class="mk-mover up" data-mq="${esc(g[0])}">Top gainer <b>${esc(g[0])}</b> +${g[2].toFixed(1)}%</button>`:""}${l&&l[2]<0?`<button class="mk-mover dn" data-mq="${esc(l[0])}">Top loser <b>${esc(l[0])}</b> −${Math.abs(l[2]).toFixed(1)}%</button>`:""}</div>`}
 function openMarkets(sym){if(sym)return showQuote(sym);
@@ -3525,7 +3522,9 @@ function openMarkets(sym){if(sym)return showQuote(sym);
     $("#mkList").querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>showQuote(b.dataset.q,true));
     $("#mkList").querySelectorAll("[data-star]").forEach(b=>b.onclick=()=>{toggleWatch(b.dataset.star);draw();const n=$(`#mkList [data-star="${CSS.escape(b.dataset.star)}"]`);if(n)n.focus()})};
   $("#mkQ").oninput=e=>{mktQ=e.target.value;draw()};
-  $("#mkQ").onkeydown=e=>{if(e.key==="Enter"){const f=$("#mkList [data-q]");if(f)f.click()}};
+  /* preventDefault matters: opening a row moves focus to the × button, and the same Enter press would then close it again */
+  $("#mkQ").onkeydown=e=>{if(e.key!=="Enter"||e.isComposing)return;e.preventDefault();const v=mktQ.trim().toUpperCase(),all=[...$("#mkList").querySelectorAll(".mk-main")];if(!v)return;
+    const f=all.find(b=>(b.dataset.q||b.dataset.co||"").toUpperCase()===v)||all[0]||$("#mkList .mk-look");if(f)f.click()};
   $("#mkSort").onclick=()=>{mktSort=mktSort==="default"?"up":mktSort==="up"?"down":"default";$("#mkSort").textContent=(mktSort==="up"?"Biggest gainers":mktSort==="down"?"Biggest losers":"Default order")+" ⇅";draw()};
   $("#mkOnly").onchange=e=>{S.settings.tapeWatch=e.target.checked;save();renderTape();if(e.target.checked&&!(S.watch||[]).length)toast("Star a few symbols first")};
   panel.querySelectorAll("[data-mq]").forEach(b=>b.onclick=()=>showQuote(b.dataset.mq,true));
@@ -3560,12 +3559,10 @@ function showQuote(sym,fromList){const t=TICKER.find(x=>x[0]===sym);if(!t)return
   $("#qStar").onclick=()=>{toggleWatch(sym);const on=(S.watch||[]).includes(sym);$("#qStar").setAttribute("aria-pressed",on);$("#qStar").textContent=on?"★ Watching":"☆ Watch"};
   if($("#qBack"))$("#qBack").onclick=()=>openMarkets()}
 
-function etNow(){const f=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour12:false,weekday:"short",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date());const g=t=>f.find(x=>x.type===t).value;return{wd:g("weekday"),h:+g("hour")%24,m:+g("minute"),s:+g("second")}}
-function tickMarket(){const el=$("#mktTxt");if(!el)return;const t=etNow(),days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],di=days.indexOf(t.wd),sec=t.h*3600+t.m*60+t.s,open=9.5*3600,close=16*3600;
-  const isOpen=di>=1&&di<=5&&sec>=open&&sec<close;let left;
-  if(isOpen)left=close-sec;else{let d=0,target;if(di>=1&&di<=5&&sec<open){target=open-sec}else{d=1;let nd=(di+1)%7;while(nd===0||nd===6){d++;nd=(nd+1)%7}target=d*86400-sec+open}left=target}
+function etNow(){const f=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour12:false,weekday:"short",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date());const g=t=>f.find(x=>x.type===t).value;return{wd:g("weekday"),y:+g("year"),mo:+g("month"),d:+g("day"),h:+g("hour")%24,m:+g("minute"),s:+g("second")}}
+function tickMarket(){const el=$("#mktTxt");if(!el)return;const t=etNow(),k=maNyseClock(t.y,t.mo,t.d,t.h*3600+t.m*60+t.s),isOpen=k.open,left=k.left; /* js/nyse.js knows the holidays and 1 PM closes */
   const D=Math.floor(left/86400),H=Math.floor(left%86400/3600),M=Math.floor(left%3600/60),Sx=left%60,p=n=>String(n).padStart(2,"0");
-  el.textContent=`NYSE ${isOpen?"open · closes in":"closed · opens in"} ${D?D+"d ":""}${p(H)}:${p(M)}:${p(Sx)}`;$("#mkt").classList.toggle("open",isOpen)}
+  el.textContent=`NYSE ${isOpen?"open · closes in":"closed · opens in"} ${D?D+"d ":""}${p(H)}:${p(M)}:${p(Sx)}`;const mk=$("#mkt");mk.classList.toggle("open",isOpen);if(mk.title!==k.why)mk.title=k.why}
 setInterval(tickMarket,1000);
 
 /* ---------- club email invites ---------- */
@@ -3930,7 +3927,7 @@ A strong answer covers: ${r.k.join("; ")}
 Candidate's answer: """${res[i].answer.slice(0,2500)}"""`).join("\n\n")}
 
 Return JSON: {"answers":[{"score":1-10,"verdict":"one short sentence","missed":["key point they missed", "..."],"tip":"one specific sentence on how to improve"}], "panel_note":"one or two sentences the panel would say about the candidate overall"}. The answers array must have ${opens.length} items in order.`;
-      try{const r=await SAMPLE.json(prompt,{modelTier:"default"});if(!isPro())bumpGrades();
+      try{const r=maAiShape(await SAMPLE.json(prompt,{modelTier:"default"}),["answers[].score"],["answers[].missed"]);if(r.answers.length<opens.length)throw new Error("incomplete");if(!isPro())bumpGrades();
         opens.forEach(([rd,i],n)=>{const a=(r.answers||[])[n]||{};const sc=Math.max(1,Math.min(10,Math.round(+a.score||0)));res[i]={score:sc*10,detail:a.verdict||"",missed:a.missed||[],tip:a.tip||"",answer:res[i].answer}});res.note=r.panel_note||""}
       catch(e){opens.forEach(([rd,i])=>{res[i]={score:60,detail:"Couldn't grade this one right now, so it's scored as a neutral 6.",answer:res[i].answer,missed:[]}})}}
     const scores=F.rounds.map((_,i)=>(res[i]||{}).score||0),overall=Math.round(scores.reduce((a,b)=>a+b,0)/scores.length),floor=Math.min(...scores),offer=overall>=FINAL_PASS&&floor>=40;
@@ -4493,7 +4490,7 @@ function renderPath(){
   const cols=`72px repeat(${tot},minmax(42px,1fr))`;
   const ageRow=Array.from({length:tot},(_,i)=>{const a=rows[0].age+i;return `<span class="pg-age">${tot>16&&i%2?"":a}</span>`}).join("");
   const stageRow=rows.map((r,i)=>`<button class="pg-stage${r.school?" sch":""}${i===pathSel?" on":""}" data-i="${i}" style="--i:${i};grid-column:span ${r.y};--c:${PATH_CAT[r.c][1]}" title="${esc(r.n)}, age ${r.age}–${r.age+r.y}"><b>${esc(r.school?({hs:"HS","Freshman year":"Fr","Sophomore year":"So","Junior year":"Jr","Senior year":"Sr"}[r.k==="hs"?"hs":r.n]||r.n):r.n)}</b><small>${r.y} yr${r.y===1?"":"s"}</small></button>`).join("");
-  const metRows=MET.map(([k,l,c])=>`<span class="pg-lab">${l}</span>`+rows.map((r,i)=>`<span class="pg-cell${i===pathSel?" on":""}" data-i="${i}" style="--i:${i+1};grid-column:span ${r.y};background:color-mix(in srgb, ${c} ${r[k]>0?r[k]*13:0}%, transparent)" title="${l}: ${lvl(r[k])}">${lvl(r[k])}</span>`).join("")).join("");
+  const metRows=MET.map(([k,l,c])=>`<span class="pg-lab">${l}</span>`+rows.map((r,i)=>`<span class="pg-cell${i===pathSel?" on":""}" data-i="${i}" style="--i:${i+1};grid-column:span ${r.y};background:color-mix(in srgb, ${c} ${r[k]>0?r[k]*11:0}%, transparent)" title="${l}: ${lvl(r[k])}">${lvl(r[k])}</span>`).join("")).join("");
   const plSig=JSON.stringify(rows.map(r=>[r.k,r.y,r.age])),plSigNew=plSig!==window._plSig;window._plSig=plSig;
   const detailHTML=sel=>`  <article class="card pl-det pl-swap" style="--c:${PATH_CAT[sel.c][1]}">
     <div class="pl-ch"><div><span class="label">Age ${sel.age}–${sel.age+sel.y} · ${sel.year}–${sel.year+sel.y}</span>${sel.school?`<h3>${esc(sel.n)}</h3>`:`<h3><button class="pl-tt" data-edit="${sel.idx}" title="Edit this step">${esc(sel.n)} <span aria-hidden="true">✎</span></button></h3>`}</div>
@@ -4625,8 +4622,8 @@ ${plan}
 ${warns.length?"Automatic checks flagged: "+warns.map(w=>w[1]).join(" "):""}
 Use exactly these categories and maximums: Recruiting timing 25, Path logic 25, Sustainability 15, Goal fit 20, Pay & options 15. For every point you take off, give the reason. Be specific about recruiting windows and trade-offs. Don't invent salary numbers. Plain English, short sentences.
 Return JSON: {"score100": integer 0-100 (sum of categories), "categories": [{"name": category, "max": its maximum, "got": points, "notes": [{"pts": negative points lost, "why": short reason}]}], "headline": one sentence on how realistic the plan is, "change": one concrete change that would most improve it, "this_year": [2-3 specific actions for the next 12 months]}`;
-  try{const r=await SAMPLE.json(prompt,{modelTier:"quick"});S.pathAi=S.pathAi||{};S.pathAi[today()]=(S.pathAi[today()]||0)+1;save();
-    if(!(+r.score100>=0))throw new Error("The AI answer was incomplete.");out.innerHTML=`<div class="label">AI review</div>`+pathGradeHTML(r)}
+  try{const r=maAiShape(await SAMPLE.json(prompt,{modelTier:"quick"}),["score100"],["categories","categories[].notes","top_fixes","this_year"]);S.pathAi=S.pathAi||{};S.pathAi[today()]=(S.pathAi[today()]||0)+1;save();
+    out.innerHTML=`<div class="label">AI review</div>`+pathGradeHTML(r)}
   catch(e){const n=$("#plAiNote");const why=e&&["limit","unconfirmed","not_granted","capacity"].includes(e.code)?e.message:"The AI review didn't go through"+(e&&e.message&&e.message!=="AI request failed"?` (${e.message})`:"")+". Your instant check is above.";if(n)n.textContent=why}
   finally{btn.disabled=false;btn.textContent="Review again"}}
 
@@ -4634,7 +4631,7 @@ Return JSON: {"score100": integer 0-100 (sum of categories), "categories": [{"na
 let pathCmp=null;
 const pathPublic=()=>{const P=S.path;if(!P||!P.share||!P.steps||!P.steps.length)return null;return {a:+P.age||18,st:P.status,g:P.goal,lv:P.leave||0,s:P.steps.slice(0,12).map(x=>({r:x.r,y:+x.y||1})),t:today()}};
 const pathFromPub=pp=>pp&&Array.isArray(pp.s)?{age:+pp.a||18,status:PATH_STAT[pp.st]?pp.st:"c1",goal:PATH_GOALS[pp.g]?pp.g:"pe",leave:pp.lv||"",steps:pp.s.filter(x=>PATH_ROLES[x.r]).map(x=>({r:x.r,y:Math.max(1,Math.min(12,+x.y||1))}))}:null;
-{const _ms=myStats;myStats=function(){const o=_ms.apply(this,arguments);o.path=pathPublic();return o}}
+{const _ms=myStats;myStats=function(){const o=_ms.apply(this,arguments);o.pk=typeof o.path==="string"?o.path:profKey();o.path=pathPublic();return o}} /* pk = career path picked at the top (leaderboard filter); path = the shared career plan */
 function pathStats(P){const T=pathTimeline(P),car=T.rows.filter(r=>!r.school);const lv=+P.leave;
   const end=lv&&lv<T.endAge?lv:T.endAge;const hard=car.reduce((a,r)=>a+(r.hrs>=4?Math.max(0,Math.min(r.y,end-r.age)):0),0);
   const buy=car.find(r=>r.c==="buy");const last=car.filter(r=>r.age<end).slice(-1)[0];
@@ -4657,7 +4654,7 @@ function renderPathShare(){const el=$("#plShare");if(!el)return;const P=pathStat
   let cmp="";if(sel){const a=pathStats(P),b=pathStats(sel.P);
     const row=(l,x,y)=>`<tr><th>${l}</th><td>${x}</td><td>${y}</td></tr>`;
     const ageAt=s=>s.buy?`age ${s.buy.age}`:"—";
-    cmp=`<div class="pl-cmp"><h4>You vs ${esc(sel.name)}</h4><div class="tbl-wrap"><table class="pl-ct"><thead><tr><th></th><th>You</th><th>${esc(sel.name)}</th></tr></thead><tbody>
+    cmp=`<div class="pl-cmp"><h4>You vs ${esc(sel.name)}</h4><div class="tbl-wrap"><table class="pl-ct"><thead><tr><th>Compare</th><th>You</th><th>${esc(sel.name)}</th></tr></thead><tbody>
       ${row("Goal",esc(a.goal),esc(b.goal))}
       ${row("First job",esc(a.first?a.first.n:"—"),esc(b.first?b.first.n:"—"))}
       ${row("Reach the buy side",ageAt(a),ageAt(b))}
@@ -4727,7 +4724,7 @@ function renderPathShare(){const el=$("#plShare");if(!el)return;const P=pathStat
 .pg-stage.sch{background:var(--paper)}
 .pg-stage.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
 .pg-cell{font-size:11px;text-align:center;padding:6px 2px;border-radius:5px;color:var(--ink);border:1px solid var(--rule);overflow:hidden;white-space:nowrap}
-.pg-cell.on{border-color:var(--ink-2)}
+.pg-cell.on{border-color:var(--ink-2)}:root[data-theme="dark"] .pg-cell{color:#fff}
 .pg-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 .pg-foot .note{margin:0}
 .pl-det{margin-top:14px;border-top:4px solid var(--c)}
@@ -5009,7 +5006,9 @@ function pplCard(p,why){const nm=realName(p.id),rel=pplRel(p),ex=(p.exp||[]).fin
     :`<button class="btn sm ppl-b" data-fo="${esc(p.id)}">+ Connect</button>`;
   return `<div class="ppl-c"><button class="ppl-who" data-open="${esc(p.id)}">${avatar(p.id,nm,44)}<span><b>${esc(nm)}</b><small>${esc(sub)}</small><em>${esc(why||(m?`${m} mutual connection${m===1?"":"s"}`:""))}</em></span></button>${btn}</div>`}
 function renderPeople(){const el=$("#people");if(!el)return;
-  if(dbState!=="on"||!myId){el.innerHTML=`<div class="ppl-head"><div><span class="label">Find people</span><h3>Grow your network</h3></div></div><p class="note">Searching and connecting with other students turns on when accounts are live.</p>`;return}
+  /* the page redraws itself every 30 s: keep the cursor in the search box if someone is typing */
+  const pf=document.activeElement&&document.activeElement.id==="pplQ"?document.activeElement.selectionStart:null;
+  if(dbState!=="on"||!myId){el.innerHTML=`<div class="ppl-head"><div><span class="label">Find people</span><h3>Grow your network</h3></div></div>${window.MA_AUTH&&MA_AUTH.session?`<p class="note">Loading students…</p>`:`<p class="note">Make a free account to search students by name, school or firm and connect with them.</p><div class="actions"><button class="btn sm" type="button" onclick="maOpenAuth('up')">Make a free account</button></div>`}`;return}
   const all=PLAYERS.filter(p=>p.id!==myId&&!p.hidden),inc=all.filter(p=>pplRel(p)==="incoming"),conn=all.filter(p=>pplRel(p)==="connected"),req=all.filter(p=>pplRel(p)==="requested");
   const tabs=[["suggest","People you may know"],["inv",`Invitations${inc.length?` (${inc.length})`:""}`],["conn",`Connections (${conn.length})`],["sent",`Sent (${req.length})`]];
   let list;if(pplQ.trim())list=all.filter(p=>pplMatch(p,pplQ.trim())).slice(0,30).map(p=>({p}));
@@ -5019,7 +5018,7 @@ function renderPeople(){const el=$("#people");if(!el)return;
    <div class="ppl-search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pplQ" type="search" placeholder="Search by name, school, firm or club" value="${esc(pplQ)}" aria-label="Search people"></div>
    ${pplQ.trim()?`<p class="note ppl-n">${list.length} result${list.length===1?"":"s"}</p>`:`<nav class="seg ppl-tabs">${tabs.map(([k,l])=>`<button data-pt="${k}" aria-pressed="${pplTab===k}">${l}</button>`).join("")}</nav>`}
    <div class="ppl-grid">${list.length?list.map(x=>pplCard(x.p,x.why)).join(""):`<p class="note">${empty}</p>`}</div>`;
-  const q=$("#pplQ");q.oninput=()=>{pplQ=q.value;const pos=q.selectionStart;renderPeople();const n=$("#pplQ");n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}};
+  const q=$("#pplQ");q.oninput=()=>{pplQ=q.value;renderPeople()};if(pf!==null){q.focus({preventScroll:true});try{q.setSelectionRange(pf,pf)}catch(e){}}
   el.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{pplTab=b.dataset.pt;renderPeople()});
   el.querySelectorAll("[data-fo]").forEach(b=>b.onclick=()=>{pplToggle(b.dataset.fo,true);const p=PLAYERS.find(x=>x.id===b.dataset.fo);toast(p&&pplRel(p)==="connected"?`You're now connected with ${realName(p.id).split(" ")[0]}`:"Request sent")});
   el.querySelectorAll("[data-un]").forEach(b=>b.onclick=()=>pplToggle(b.dataset.un,false));
@@ -5060,7 +5059,7 @@ function renderFriends(){const el=$("#friendsPage");if(!el)return;
   const on=dbState==="on"&&!!myId,fr=frList(),inc=on?PLAYERS.filter(p=>p.id!==myId&&pplRel(p)==="incoming"):[];
   const me={id:myId||"me",...myStats()};const nm=id=>id===myId||id==="me"?"You":realName(id);
   let body="";
-  if(!on){body=`<div class="fr-empty"><b>Friends turn on when accounts are live.</b><span>You'll see your friends' progress, a weekly friends leaderboard and what everyone's working on.</span></div>`}
+  if(!on){body=`<div class="fr-empty"><b>${window.MA_AUTH&&MA_AUTH.session?"Loading your friends…":"Sign in to train with friends."}</b><span>You'll see your friends' progress, a weekly friends leaderboard and what everyone's working on.</span></div>`}
   else if(!fr.length){body=`<div class="fr-empty"><b>No friends yet</b><span>Connect with classmates below. Once they connect back, you'll see their progress, a friends leaderboard and their activity here.</span></div>`}
   else{
     const board=[me,...fr].map(p=>({p,v:(p.wk===isoWeek()?(p.wkXP||0):0)||p.weekXP||0})).sort((a,b)=>b.v-a.v),mx=Math.max(1,...board.map(x=>x.v));
@@ -5130,7 +5129,7 @@ function renderFriends(){const el=$("#friendsPage");if(!el)return;
 try{if(S.profile&&S.profile.name&&!myName)myName=S.profile.name}catch(e){}
 /* ---------- boot ---------- */
 checkSeasonRollover();renderNews();renderTape();tickMarket();renderCRM();renderFirms();renderMock();renderFeatures();render();
-const h=(location.hash||"").slice(1);applySettings();applyProUI();setTimeout(()=>{renderProf();renderPracticeCases();renderCheats();fxIndicators();fxFlipWatch($("#board"),".brow","p");const lc=$("#ladCta");if(lc)lc.onclick=()=>openLadder((typeof prof==="function"&&prof().ladder)||"ib");const rn=$("#rankName");if(rn){rn.tabIndex=0;rn.setAttribute("role","button");rn.onclick=()=>openLadder("you");rn.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openLadder("you")}}}},0);showTab(TABS.includes(h)||TAB_ALIAS[h]?h:(S.settings.start||"home"));if(/^track-(ib|pe|pm|rx|mc)$/.test(h)){curTrack=h.slice(6);showTab("track");renderTrackPage()}const joining=/^join-/.test(h);if(joining)setTimeout(()=>handleJoinHash(h),900);if(h==="wire")toggleWire(true);
+const h=(location.hash||"").slice(1);applySettings();applyProUI();setTimeout(()=>{renderProf();renderPracticeCases();renderCheats();fxIndicators();fxFlipWatch($("#board"),".brow","p");const lc=$("#ladCta");if(lc)lc.onclick=()=>openLadder((typeof prof==="function"&&prof().ladder)||"ib");const rn=$("#rankName");if(rn){rn.tabIndex=0;rn.setAttribute("role","button");rn.onclick=()=>openLadder("you");rn.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openLadder("you")}}}},0);showTab(TABS.includes(h)||TAB_ALIAS[h]?h:(S.settings.start||"home"));if(/^track-[a-z]+$/.test(h)&&T(h.slice(6))){curTrack=h.slice(6);showTab("track");renderTrackPage()}const joining=/^join-/.test(h);if(joining)setTimeout(()=>handleJoinHash(h),900);if(h==="wire")toggleWire(true);
 initCompete();
 /* first visit: one thing at a time. Signed-out visitors get no welcome popup (the landing's school-plan card is the welcome);
    signed-in members without a plan still get the 6-question setup once the privacy notice is gone. */

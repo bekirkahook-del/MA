@@ -170,6 +170,11 @@ test("the judge sees the calculated tables and charts that are on the slide", ()
   assert.match(b.slides[1].body, /Table \(IRR by entry and exit multiple\)[\s\S]*12\.0x \| 13\.8% \| 16\.5% \| 18\.9%/); assert.match(b.slides[2].body, /Chart .*EBITDA growth \$310M/); assert.ok(b.slides[1].body.length <= 900);
 });
 
+test("a long timeline label is never cut mid-word", async () => {
+  const L = load([[200, { result: { slides: [{ n: 2, h: "", b: [], notes: "ok", phases: [{ t: "A", when: "Decision before the 9-month unsecured maturity", d: "x" }, { t: "B", when: "Now", d: "y" }] }] } }]]), d = every(L, "rx"); d.slides = [d.slides[0], { h: "T", type: "roadmap", b: [], notes: "" }];
+  await L.fillSlides(d, [1]); assert.deepEqual(J(d.slides[1].phases.map((p) => p.when)), ["Decision before the 9-month unsecured…", "Now"]);
+});
+
 test("a blank slide from the AI stays on the to-do list", async () => {
   const L = load([[200, { result: { slides: [{ n: 2, h: "", b: ["Fine"], notes: "ok" }, { n: 3, h: "", b: [], notes: "" }] } }]]), d = every(L, "mc"); d.full = true; d.slides = d.slides.slice(0, 3); d.slides.forEach((s) => { s.b = []; s.notes = ""; delete s.ok; ["table", "phases", "tree"].forEach((x) => delete s[x]); });
   await L.fillSlides(d, [1, 2]); assert.deepEqual(J(L.todo(d)), [2]);
@@ -184,4 +189,10 @@ test("Word and Excel files are well-formed for every track", async () => {
 test("a finished deck from the old builder is not reported as unfinished", () => {
   const L = load(), d = { full: true, slides: [{ type: "title" }, { type: "exec", b: ["a"] }, { type: "roadmap", b: [], phases: [{ t: "a" }] }, { type: "options", b: [], table: { head: [], rows: [] } }] };
   assert.deepEqual(J(L.todo(d)), []); d.full = false; assert.deepEqual(J(L.todo(d)), [1, 2, 3]);
+});
+
+test("a refused AI call is asked again once before anyone sees an error", async () => {
+  const no = [502, { error: "AI is having trouble right now. Try again in a minute.", code: "auth" }], ok = [200, { result: { slides: [{ n: 3, h: "", b: ["Fine"], notes: "ok" }] } }];
+  const a = load([no, ok]), d = deck(); await a.fillSlides(d, [2]); assert.deepEqual([...d.slides[2].b], ["Fine"]);
+  await assert.rejects(load([no, no, ok]).fillSlides(deck(), [2]), (e) => e.code === "auth");
 });

@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 import path from "node:path";
+import os from "node:os";
 import {fileURLToPath} from "node:url";
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),"..");
 const read=f=>fs.readFileSync(path.join(root,f),"utf8");
@@ -120,6 +121,6 @@ test("miss replay: coverage and precision on every level question",()=>{
   for(const tr of TRACKS)tr.levels.forEach((L,i)=>{const k=tr.id+":"+i;if(!LESSONS[k])return;
     for(const q of L.q){total++;const b=P.bestCard(k,q);if(b){hit++;rows.push([k,q[0].slice(0,70),b.card.h.slice(0,46),b.score.toFixed(1)])}}});
   console.log(`replay coverage: ${hit}/${total} (${Math.round(100*hit/total)}%)`);
-  fs.writeFileSync(process.env.REPLAY_DUMP||"/dev/null",rows.map(r=>r.join(" | ")).join("\n"));
+  fs.writeFileSync(process.env.REPLAY_DUMP||os.devNull,rows.map(r=>r.join(" | ")).join("\n"));
   assert.ok(hit/total>=0.7,"fewer than 70% of questions get a replay card");
 });

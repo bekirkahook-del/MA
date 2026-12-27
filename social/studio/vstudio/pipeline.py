@@ -214,3 +214,28 @@ def posted(d, pairs):
     p = os.path.join(d, 'posted.json')
     json.dump({**_load(p, {}), **ids}, open(p, 'w'), indent=1)
     return ids
+
+
+NETS = ('tiktok', 'instagram', 'facebook')
+
+
+def ahead(root, start, days=3):
+    """Which of the next `days` dates already have V1/V2 scheduled on all 3 networks (posted.json).
+    Returns [(date, kind, 'done'|'part'|'built'|'brief'|'none')]. APOLLO/ATHENA read it first:
+    'done' = skip; anything else = the next D-1 buffer to build (Dec 26: Dec 26+27 V1 were done, no build)."""
+    import datetime as _dt
+    d0 = _dt.date.fromisoformat(start)
+    out = []
+    for i in range(days):
+        day = (d0 + _dt.timedelta(days=i)).isoformat()
+        for kind in ('v1', 'v2'):
+            f = os.path.join(root, day, kind)
+            ids = _load(os.path.join(f, 'posted.json'), {})
+            n = sum(1 for k in NETS if ids.get(k))
+            if n == 3: st = 'done'
+            elif n: st = 'part'
+            elif os.path.exists(os.path.join(f, 'builds.json')): st = 'built'
+            elif os.path.exists(os.path.join(root, day, 'brief.md')): st = 'brief'
+            else: st = 'none'
+            out.append((day, kind, st))
+    return out

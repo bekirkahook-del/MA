@@ -67,9 +67,21 @@ window.MA_START_HASH=location.hash; /* before the app rewrites it */
     let owner=false,founder=false;try{const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode((u.email||"").toLowerCase()));const hx=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("");owner=OWNER_HASHES.includes(hx);founder=hx===OWNER_HASHES[0]}catch(e){}
     return{id:async()=>u.id,me:async()=>({name:nm(),email:u.email}),isOwner:()=>owner,isFounder:()=>founder,can:async()=>true,
       async profiles(ids){const out={};if(!ids.length)return out;const {data}=await sb.from("docs").select("id,data").eq("col","names").in("id",ids.slice(0,500));(data||[]).forEach(r=>out[r.id]={name:(r.data&&r.data.name)||""});return out}}}
+  /* AI answers sometimes come back as JSON with a field missing or in the wrong shape ("8/10", one string where a list belongs).
+     Every feature runs its answer through this first: nums must be real numbers (or it counts as a failed answer, so nobody is
+     shown a made-up 1/10), lists always end up as lists. Dotted names reach inside: "parts.thesis", "answers[].score". */
+  window.maAiShape=function(r,nums,lists){const bad=()=>{const e=new Error("The AI's answer came back incomplete. Try again.");e.code="incomplete";return e};
+    if(!r||typeof r!=="object"||Array.isArray(r))throw bad();
+    const each=(path,fn)=>{const p=path.split("."),k=p.pop();let at=[r];
+      p.forEach(s=>{const arr=/\[\]$/.test(s),n=s.replace("[]","");at=at.flatMap(o=>{const v=o&&o[n];if(arr)return Array.isArray(v)?v.filter(x=>x&&typeof x==="object"):[];return v&&typeof v==="object"?[v]:[]})});
+      return at.map(o=>fn(o,k)).length};
+    (nums||[]).forEach(p=>{if(!each(p,(o,k)=>{const v=parseFloat(o[k]);if(!isFinite(v))throw bad();o[k]=v}))throw bad()});
+    (lists||[]).forEach(p=>each(p,(o,k)=>{const v=o[k];o[k]=Array.isArray(v)?v.filter(x=>x!==null&&x!==undefined&&x!==""):typeof v==="string"&&v.trim()?[v]:[]}));
+    return r};
   async function makeSample(){const s=await ready;if(!s)return null;
-    return{async json(prompt,opts){const cur=(await sb.auth.getSession()).data.session;const r=await fetch("/.netlify/functions/ai",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+(cur?cur.access_token:"")},body:JSON.stringify({prompt,json:true,tier:(opts&&opts.modelTier)||"default"})});
-      const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||(r.status>=500?"AI took too long. Try again.":"AI request failed"));e.code=j.code||r.status;throw e}return j.result}}}
+    const once=async(prompt,opts)=>{const cur=(await sb.auth.getSession()).data.session;const r=await fetch("/.netlify/functions/ai",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+(cur?cur.access_token:"")},body:JSON.stringify({prompt,json:true,tier:(opts&&opts.modelTier)||"default"})});
+      const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||(r.status>=500?"AI took too long. Try again.":"AI request failed"));e.code=j.code||r.status;throw e}return j.result};
+    return{async json(prompt,opts){try{return await once(prompt,opts)}catch(e){if(e.code!=="auth")throw e;await new Promise(r=>setTimeout(r,2500));return once(prompt,opts)}}}}
   const downloads={async save({filename,data}){const url=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));const a=document.createElement("a");a.href=url;a.download=filename||"download";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},500)}};
   window.claude={use(name){
     if(name==="db")return makeDB();if(name==="user")return makeUser();if(name==="sample")return makeSample();

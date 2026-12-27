@@ -5,6 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { NODES, EDGES, byId, mermaid } from "../tools/bots/circle/graph.mjs";
 import * as L from "../tools/bots/circle/ledger.mjs";
 import * as S from "../tools/bots/circle/sensors.mjs";
@@ -16,7 +17,7 @@ import { runCircle } from "../tools/bots/circle/circle.mjs";
 import { scanFreshness } from "../tools/bots/freshness.mjs";
 import * as T from "../tools/feedbot/triage.mjs";
 
-const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const NOW = new Date("2026-11-25T12:00:00Z");
 const issue = (o = {}) => ({ key: "qa:x:1", bot: "qa", cls: "x", severity: "warn", detail: "d", where: "w", fix: null, status: "open", attempts: 0, reopened: 0, firstSeen: NOW.toISOString(), history: [], ...o });
 
@@ -139,7 +140,7 @@ test("circle plan: feeds QA defects to the feedbot, closes marketing when billin
 
 function gitRepo(branch) {
   const d = tmpRoot(), g = (...a) => execFileSync("git", a, { cwd: d, stdio: "pipe" });
-  g("init", "-q", "-b", branch); g("config", "user.email", "t@t"); g("config", "user.name", "t");
+  g("init", "-q", "-b", branch); g("config", "user.email", "t@t"); g("config", "user.name", "t"); g("config", "core.autocrlf", "false");
   fs.mkdirSync(path.join(d, "data"), { recursive: true });
   fs.writeFileSync(path.join(d, "data/wire.json"), JSON.stringify({ updated: "2026-11-25T08:00:00Z", TICKER_DATE: "Nov 25", NEWS_DATE: "Nov 25, 2026", DEALS_DATE: "Nov 25, 2026", APP_OPEN_DATE: "Nov 25, 2026", CAL: [["Mon Nov 16", "old", "x"], ["Fri Nov 27", "later", "y"]], EARN: [], NEWS: [] }, null, 2) + "\n");
   g("add", "-A"); g("commit", "-q", "-m", "init"); return { d, g };

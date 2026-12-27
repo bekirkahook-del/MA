@@ -87,9 +87,9 @@
   {
    "type": "still",
    "img": "boards/s1.jpg",
-   "at": "w:The-0.05",
+   "at": "w:screenshots-0.05",
    "move": "punch",
-   "punch": "w:not."
+   "punch": "w:not.#2"
   },
   {
    "type": "still",
@@ -156,7 +156,7 @@
   },
   {
    "file": "../../../vid/lib/sfx/ooh.mp3",
-   "at": "w:not..end+0.05",
+   "at": "w:not.#2.end+0.05",
    "gain": 0.6
   }
  ],

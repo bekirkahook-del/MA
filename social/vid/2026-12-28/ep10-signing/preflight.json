@@ -21,10 +21,11 @@
   }
  ],
  "auto": [
+  "text card at 17.00s moved to y=1193-1430 (ended at y=1432)",
   "shot 0 (conf-signing-pen-stare.jpg) face kept clear: frame [1.08, 0.919], open zoom [1.8, 1.0, 0.542, 1.3]"
  ],
- "length": 30.7,
+ "length": 30.8,
  "words": 54,
  "voice_credits_est": null,
- "secs": 22.3
+ "secs": 22.9
 }

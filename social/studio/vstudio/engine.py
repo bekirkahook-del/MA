@@ -73,7 +73,7 @@ def merge_phrases(words, phrases):
     return out
 
 
-def chunk_captions(words, cfg, total):
+def chunk_captions(words, cfg, total, cuts=()):
     rep = {_norm(k): v for k, v in cfg.get('replace', {}).items()}
     ws = merge_phrases(words, cfg.get('phrases', []))
     def _rep(w):
@@ -113,6 +113,9 @@ def chunk_captions(words, cfg, total):
         s = c[0][1]
         e = chunks[k + 1][0][1] if k + 1 < len(chunks) else total
         e = min(e, c[-1][2] + 0.9)
+        # words that are over before a cut leave with it: the tail used to flash for 3 frames on the next shot, or
+        # sit there on a face it was never placed for (Ep 10 judge, Dec 27)
+        e = next((t for t in cuts if s + 0.5 <= t < e and c[-1][2] <= t + 0.08), e)
         out.append((s, e, txt, hl))
     return out
 
@@ -203,11 +206,13 @@ def render_shot(job):
             # our word-accurate engine: visemes from the script timing, learned from the character's own footage
             ws = [[w, round(s_ - job['t0'], 3), round(e_ - job['t0'], 3)] for w, s_, e_ in job['words']
                   if e_ > job['t0'] and s_ < job['t0'] + dur]
+            ws = voice.real_ends(ws, sl)
             wj = os.path.join(wd, 'words.json'); json.dump(ws, open(wj, 'w'))
             lib = job.get('lib') or os.path.join(STUDIO, 'talk', 'train', 'jake-b1.visemes.npz')
             cmd = [py, os.path.join(STUDIO, 'talk', 'lips.py'), 'render', '--img', job['img'], '--audio', sl,
                    '--words', wj, '--lib', lib, '--out', os.path.join(wd, 'talk.mp4'),
-                   ] + sum(([f'--{k}', str(job[k])] for k in ('lip', 'pose', 'brow') if k in job), [])
+                   ] + sum(([f'--{k}', str(job[k])] for k in ('lip', 'pose', 'brow') if k in job), []) \
+                  + (['--face', ','.join(str(v) for v in job['speaker'])] if job.get('speaker') else [])
             # (no overrides by default: lips.py's own calm defaults apply; a spec may set lip/pose/brow per shot)
         else:   # plain JoyVASA
             cmd = [py, 'inference.py', '-r', job['img'], '-a', sl, '-o', wd, '--animation_mode', 'human',
@@ -415,7 +420,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
             raise ValueError(f"shot {k} ({s.get('type')} at {s.get('at')}) is only {n} frames: check anchors")
         if s.get('punch') is not None:
             s['punch_rel'] = clock(s['punch']) - sec[k]
-    caps = chunk_captions(words, spec.get('captions', {}), total)
+    caps = chunk_captions(words, spec.get('captions', {}), total, sec[1:-1])
     cap_pref = spec.get('captions', {}).get('zone', 'lower')
     lint(spec, words)
     cards = resolve_cards(spec, clock, words, shots, starts)
@@ -429,8 +434,11 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
         job.update(id=k, n=n, t0=sec[k], t1=sec[k + 1], vo=vo, fps=FPS, grade=spec.get('grade'))
         if s.get('type') == 'talk':
             job['words'] = words
+            rec = layout.info(s)           # whose mouth moves: the known Jake face of this still, never "the biggest face"
+            if rec:
+                job['speaker'] = list(rec['box'])
             job.setdefault('engine', 'lips')   # in the cache key, so switching engines re-renders
-            job['talk_cmd_rev'] = 2   # bump when the talk command line changes (v2: no forced lip/pose overrides)
+            job['talk_cmd_rev'] = 3   # bump when the talk command line changes (v2: no forced lip/pose overrides, v3: real word ends)
             job['engine_rev'] = hashlib.sha1(open(os.path.join(STUDIO, 'talk', 'lips.py'), 'rb').read() + open(os.path.join(HERE, 'body.py'), 'rb').read() + open(os.path.join(STUDIO, 'talk', 'latentsync_cpu.py'), 'rb').read()).hexdigest()[:8]
         if s.get('type') == 'clip':
             job['clip_rev'] = 3    # v2: a clip up to 35% short of its slot is slowed, not frozen on its last frame
@@ -448,7 +456,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
         files = [s.get('img'), s.get('src')] + (files_act if job.get('act') else []) + ([os.path.join(s['set'], f) for f in sorted(os.listdir(s['set']))]
                                                if s.get('type') == 'puppet' else [])
         # composite-only keys and the absolute start time stay out of the key: moving a shot must not re-render it
-        skip = {'id', 'vo', 'zoom', 'cam_push', 'enter', 'punch'} | (set() if s['type'] in ('puppet', 'talk') else {'t0', 't1'})
+        skip = {'id', 'vo', 'zoom', 'cam_push', 'enter', 'punch', 'cap_zone'} | (set() if s['type'] in ('puppet', 'talk') else {'t0', 't1'})
         key = _hash({k_: v for k_, v in job.items() if k_ not in skip},
                     files + ([vo] if s['type'] in ('puppet', 'talk') else []))
         job['out'] = os.path.join(cache, 'shots', f"{s['type']}-{key}.mp4")
@@ -526,7 +534,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
         lost = heard['voice_misses'] + heard['mix_misses_left']
         report['every word is heard right'] = {'pass': not lost, 'value': [f'{a} -> {b or "(nothing)"} @{t}s' for a, b, t, _ in lost][:4]}
         report['_all_pass'] = report['_all_pass'] and not lost
-    wrong = text_check(out, caps, cards, FPS, total, spec.get('captions', {}).get('zone', 'lower'))
+    wrong = text_check(out, caps, cards, FPS, total, [(j['t0'], j['t1'], cap_zone(j, spec)) for j in plan])
     report['right text on screen'] = {'pass': not wrong, 'value': [f'"{t}" @{at}s ({share:.0%} off)' for at, t, share in wrong][:6]}
     report['_all_pass'] = report['_all_pass'] and not wrong
     T['total'] = round(time.time() - t0, 1)
@@ -549,6 +557,11 @@ def workers(n, **kw):
     word check (Whisper) runs beside the render: a copy made at the wrong moment holds a lock nobody will ever open
     (Dec 27, Ep 10: 14 min at 0% CPU after the last shot)."""
     return ProcessPoolExecutor(max_workers=n, mp_context=multiprocessing.get_context('spawn'), **kw)
+
+
+def cap_zone(shot, spec):
+    """The caption height a shot wants: its own "cap_zone", else the spec's captions.zone."""
+    return shot.get('cap_zone') or spec.get('captions', {}).get('zone', 'lower')
 
 
 COMP_REV = 2     # bump when the compositor draws something differently
@@ -578,7 +591,7 @@ def composite(plan, caps, cards, spec, out, cache):
         cp = [(round(s - j['t0'], 3), round(e - j['t0'], 3), t, h) for s, e, t, h in caps if near(s, e)]
         g = {'src': os.path.basename(j['out']), 'n': j['n'], 'fps': FPS, 'cards': cs, 'caps': cp, 'type': j['type'],
              'zoom': j.get('zoom'), 'cam_push': j.get('cam_push', spec.get('clip_push') if j['type'] == 'clip' else None), 'enter': j.get('enter'), 'first': j['id'] == 0,
-             'cut_punch': spec.get('cut_punch', 0.06), 'pref': spec.get('captions', {}).get('zone', 'lower'), 'rev': rev}
+             'cut_punch': spec.get('cut_punch', 0.06), 'pref': cap_zone(j, spec), 'rev': rev}
         g['key'] = _hash(g)
         g['in'], g['out'] = j['out'], os.path.join(d, g['key'] + '.mp4')
         jobs.append(g)
@@ -734,7 +747,7 @@ def overlay_at(sec, caps, cards):
             hide |= bool(params.get('hide_captions', kind == 'hook')) or kind == 'cta'   # hook card = the spoken words, so captions under it doubled the text (critic C1 Dec 16 + Dec 21); default hidden
     zone = None
     if not hide:
-        order = ('top', 'lower') if CAP_PREF == 'top' else ('lower', 'top')
+        order = layout.cap_order(CAP_PREF)
         zone = next((z for z in order if z not in busy and not (z == 'top' and 'center' in busy)), None)
         if zone:
             for k, (s, e, txt, hl) in enumerate(caps):
@@ -783,8 +796,9 @@ def text_check(path, caps, cards, fps, total, pref='lower'):
     """Does the finished video show the right words? At the middle of every caption and card, compare the solid text
     pixels of the real frame with what belongs there. Returns [(second, text, share wrong in the worst strip)].
     Why: Dec 21, a build drew "North Carolina" over "Michigan" and all 12 other checks passed."""
-    global CAP_PREF
-    CAP_PREF = pref          # the renderers run in their own processes, so this one has to be told too
+    import cv2
+    global CAP_PREF          # the renderers run in their own processes, so this one has to be told too
+    pref_at = lambda t: pref if isinstance(pref, str) else next((z for a, b, z in pref if a <= t + 1e-6 < b), 'lower')
     want = {}
     for s, e, txt, *_ in caps:
         want.setdefault(settled_frame(s, e, caps, cards, fps), txt)
@@ -799,16 +813,21 @@ def text_check(path, caps, cards, fps, total, pref='lower'):
     bad = []
     for i, n in enumerate(sorted(want)):
         fr = np.frombuffer(raw[i * W * H * 3:(i + 1) * W * H * 3], np.uint8)
+        CAP_PREF = pref_at(n / fps)
         ov = overlay_at(n / fps, caps, cards)
         if ov is None or fr.size < W * H * 3:
             continue
         x0, y0, x1, y1, rgb, inv = ov
         solid = inv[..., 0] <= 2
+        # 1 px off every edge: video stores color at half size, so the rim of a yellow letter on navy is always a mix.
+        # A strip that caught only the top rims of "DEV, ROOMMATE" read 18% wrong on a perfect card (Ep 10, Dec 27)
+        pic, k3 = np.clip(rgb, 0, 255).astype(np.uint8), np.ones((3, 3), np.uint8)
+        solid &= cv2.subtract(cv2.dilate(pic, k3), cv2.erode(pic, k3)).max(axis=2) < 60
         off = (np.abs(fr.reshape(H, W, 3)[y0:y1, x0:x1].astype(np.int16) - rgb).max(axis=2) > 70) & solid
         # strip by strip: over the whole picture a big card hides a wrong caption (its panel is always right)
         worst = max((off[y:y + 50].sum() / solid[y:y + 50].sum() for y in range(0, y1 - y0, 50)
                      if solid[y:y + 50].sum() >= 400), default=0)
-        if worst > .15:
+        if worst > .04:      # was .15 with the rims in: a right card now reads 0.00, "BEN" for "DEV" 0.07
             bad.append((round(n / fps, 2), want[n], round(float(worst), 2)))
     return bad
 
@@ -918,7 +937,8 @@ def clear_mix(spec, vo, D, cut_times, clock, out, words, cache, log=print):
     Why: "elite" heard as "the lead" (Dec 21), "Biggest movers" as "David Hovers" (Dec 11) and a missing "One tab."
     (Dec 16) each cost 5 points (D1) and a held video or a new voice take. The voice files are clean: the same words
     transcribe right without the bed. The whoosh and music on top hid them, so the fix is free."""
-    dips, first = [], None
+    # spec "dips": [[start, end, gain]] = quiet spots you already know you need (a soft consonant under the beat)
+    dips, first = [tuple(d) for d in spec.get('dips', [])], None
     clean = voice.hear(vo, words, cache)
     for rnd in range(4):
         got = mix_audio(spec, vo, D, cut_times, clock, out, dips)
@@ -926,7 +946,11 @@ def clear_mix(spec, vo, D, cut_times, clock, out, words, cache, log=print):
             log('  hearing check skipped: pip install faster-whisper')
             return {'lufs': got, 'checked': False}
         key = lambda m: (m[0], m[2])
-        miss = [m for m in voice.hear(out, words, cache) if key(m) not in {key(c) for c in clean}]
+        # words "heard" after the voice has ended are made up from the music ("Thanks.", "Good work." over Ep 10's end
+        # card, Dec 27). Nobody speaks there: the voice file on its own is checked in full, right to its end.
+        done = max(w[2] for w in words) if words else 0
+        miss = [m for m in voice.hear(out, words, cache) if key(m) not in {key(c) for c in clean}
+                and not (not m[0] and m[2] >= done - .02)]
         first = miss if first is None else first
         if not miss or rnd == 3:
             break

@@ -131,7 +131,7 @@ def analyze(path, auto=True, words=None):
     for k, s in enumerate(shots):
         if s.get('punch') is not None:
             s['punch_rel'] = clock(s['punch']) - sec[k]
-    caps = engine.chunk_captions(words, spec.get('captions', {}), total)
+    caps = engine.chunk_captions(words, spec.get('captions', {}), total, sec[1:-1])
     pref = spec.get('captions', {}).get('zone', 'lower')
     if auto and spec.get('auto_layout', True):
         notes = layout.auto(shots, sec, cards, caps, pref)
@@ -197,7 +197,7 @@ def analyze(path, auto=True, words=None):
     # ================= C picture
     hair = {}
     for k, s in enumerate(shots):
-        obs = layout.obstacles(sec[k], sec[k + 1], cards, caps, pref)
+        obs = layout.obstacles(sec[k], sec[k + 1], cards, caps, shots[k].get('cap_zone') or pref)
         for what, (secs, worst) in layout.overlaps(s, sec[k], sec[k + 1], obs).items():
             if secs >= .35 and worst >= .08:
                 F('C1', f'{what} covers {worst:.0%} of his face for {secs:.1f}s in shot {k} ({os.path.basename(s.get("img") or s.get("src") or "")}, {sec[k]:.1f}s)',

@@ -193,6 +193,14 @@ class Engine:
         self.pipe = P.LivePortraitPipeline(inference_cfg=pick(InferenceConfig), crop_cfg=pick(CropConfig))
         self.W, self.crop = self.pipe.live_portrait_wrapper, self.pipe.cropper
 
+    def only(self, box):
+        """From now on every crop is the face in `box`, whatever else is in the picture."""
+        fa = self.crop.face_analysis_wrapper; get = fa.get
+        def one(img, **k):
+            k['max_face_num'] = 0
+            return [pick_face(get(img, **k), box, img.shape[1], img.shape[0])]
+        fa.get = one
+
     def frame_info(self, rgb):
         ci = self.crop.crop_source_image(rgb, self.crop.crop_cfg)
         if ci is None:
@@ -203,6 +211,20 @@ class Engine:
     def joyvasa_motion(self, audio):
         self.args.audio = audio
         return self.W.gen_motion_sequence(self.args)
+
+
+def pick_face(faces, box, w, h):
+    """The detected face that is really the speaker: the one overlapping `box` (fractions) most. The cropper takes the
+    BIGGEST face, and in Ep 10 that was the sleeping roommate: he said Jake's line in his sleep (judge, Dec 27)."""
+    X0, Y0, X1, Y1 = box[0] * w, box[1] * h, box[2] * w, box[3] * h
+    def share(f):
+        x0, y0, x1, y1 = (float(v) for v in f.bbox)
+        inter = max(0, min(x1, X1) - max(x0, X0)) * max(0, min(y1, Y1) - max(y0, Y0))
+        return inter / max(1e-6, (x1 - x0) * (y1 - y0) + (X1 - X0) * (Y1 - Y0) - inter)
+    best = max(faces, key=share, default=None)
+    if best is None or share(best) < .2:
+        raise SystemExit(f'the speaker has no detectable face in box {[round(v, 2) for v in box]} ({len(faces)} face(s) seen elsewhere)')
+    return best
 
 
 def read_frames(video):
@@ -294,6 +316,8 @@ def cmd_render(a):
     lib = dict(np.load(a.lib))
     rgb = P.load_image_rgb(a.img)
     rgb = P.resize_to_limit(rgb, 1920, 2)
+    if a.face:
+        eng.only([float(v) for v in a.face.split(',')])
     s_info, ci = eng.frame_info(rgb)
     x_c_s = s_info['kp']
     R_s = P.get_rotation_matrix(s_info['pitch'], s_info['yaw'], s_info['roll'])
@@ -453,6 +477,7 @@ def main():
     r.add_argument('--offset', type=float, default=0.0); r.add_argument('--pose', type=float, default=0.45)
     r.add_argument('--brow', type=float, default=1.0); r.add_argument('--lip', type=float, default=1.5)
     r.add_argument('--motion', default='bank'); r.add_argument('--lipmode', default='abs'); r.add_argument('--seed', type=int, default=3)
+    r.add_argument('--face', default='', help='x0,y0,x1,y1 fractions: the speaker (else the biggest face)')
     r.add_argument('--bf16', type=int, default=1); r.add_argument('--planner', default='dominance')
     e = sp.add_parser('eval'); e.add_argument('--video', required=True); e.add_argument('--words', required=True)
     e.add_argument('--audio'); e.add_argument('--offset', type=float, default=0.0)

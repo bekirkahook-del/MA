@@ -9,16 +9,17 @@
   "celebrate",
   "hug",
   "papers",
-  "closeup"
+  "closeup",
+  "jump"
  ],
  "jake": true,
- "note": "Punch-in on the party of priya-lectures-jake-tyler-party (crop of the raw take, then sharpened). Hug with fists up; cut before Tyler's eyes smear.",
- "frames": 21,
- "source": "../../../../../../tmp/claude-0/s/607946617865/scratchpad/ep10/shots_fix/party_close",
+ "note": "Jake and Tyler jump up and down hugging, fists up, papers in the air. New engine, seed 7, own take; a third hand on Tyler's shoulder was painted out.",
+ "frames": 45,
+ "source": "../../../../../../tmp/claude-0/s/607946617865/scratchpad/ep10/shots_fix/party2",
  "prompt": "",
  "motion": "",
  "kind": "ltx",
- "jake_id": null,
- "engine": "",
+ "jake_id": 0.914,
+ "engine": "wan",
  "added": "2026-12-27"
 }

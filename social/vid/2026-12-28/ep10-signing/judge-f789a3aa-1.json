@@ -1,0 +1,11 @@
+{
+ "fails": [
+  {
+   "item": "C3",
+   "t": 22.7,
+   "why": "Wrong character lip-syncs the line: while Jake's voice says 'She said good work. With her mouth.' his lips stay shut and the sleeping roommate's mouth forms the words. Smaller: see-through lump, white specks and a purple patch on the pen hand 4.8-6.1; the VP's hand doubles for one frame at 11.17; the note warps and Jake's hand smears at 27.0-27.3."
+  }
+ ],
+ "best": "15.3-19.6: 'Good work, Jake' lands on the push-in to his stunned face, then the WORD COUNT card and 'He is fine' cut straight to him sobbing with joy in the elevator",
+ "worst": "22.7-24.7: the punchline comes out of the sleeping roommate's mouth while Jake's stays closed"
+}

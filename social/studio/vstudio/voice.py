@@ -173,6 +173,24 @@ _ORD = {'first': 1, 'second': 2, 'third': 3, 'fourth': 4, 'fifth': 5, 'sixth': 6
 SYMBOL_WORDS = {'dollar', 'dollars', 'percent', 'slash', 'dot', 'point'}
 
 
+def real_ends(words, wav, floor=-40.0):
+    """Word ends pulled back to where the sound really stops. Whisper lets the last word of a phrase run on into the
+    silence ("mouth." 24.37-25.07, sound over at 24.7), and the lips, planned on those times, opened after the voice
+    (Ep 10 judge, Dec 27). wav: 16 kHz mono, same clock as words: [[word, start, end], ...]."""
+    import wave
+    import numpy as np
+    with wave.open(wav) as w:
+        sr = w.getframerate(); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+    h = sr // 100; n = len(a) // h
+    db = 20 * np.log10(np.sqrt((a[:n * h].reshape(n, h) ** 2).mean(1)) + 1e-6) if n else np.zeros(0)
+    out = []
+    for t, s, e in words:
+        i, j = max(0, int(s * 100)), min(n, int(e * 100 + .5))
+        loud = np.where(db[i:j] > floor)[0]
+        out.append([t, s, round(float(min(e, max(s + .08, (i + loud[-1] + 1) / 100 + .04))), 3) if len(loud) else e])
+    return out
+
+
 def misheard(words, heard):
     """What a listener gets wrong: [(said, heard, start, end)]. Both arguments are [[word, start, end], ...]."""
     import difflib
@@ -195,7 +213,7 @@ def misheard(words, heard):
         if i1 > i0:
             t0, t1 = a[i0][1], a[i1 - 1][2]
         else:
-            t0 = t1 = a[min(i0, len(a) - 1)][1]
+            t0 = t1 = a[i0][1] if i0 < len(a) else a[-1][2]      # after the last word: when the voice ends
         res.append((' '.join(ta[i0:i1]), ' '.join(tb[j0:j1]), round(t0, 2), round(t1, 2)))
     return res
 

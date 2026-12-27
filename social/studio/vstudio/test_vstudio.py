@@ -175,6 +175,124 @@ class Preflight(unittest.TestCase):
         self.assertLessEqual({'A5', 'C1', 'C3', 'E3', 'F2'}, {f['item'] for f in bad['fails']})
 
 
+class TextOnScreen(unittest.TestCase):
+    CARD = {'lines': [['DEV, ROOMMATE', 60, 'yel'], ['said "gym in 5" last night', 38, 'white']], 'zone': 'lower', 'hide_captions': False}
+
+    def film(self, caps, cards, path):
+        import numpy as np, subprocess
+        W, H = engine.W, engine.H
+        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '24', '-i', '-',
+                              '-vf', 'scale=out_color_matrix=bt709', '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '16', '-pix_fmt', 'yuv420p', path],
+                             stdin=subprocess.PIPE)
+        engine._OV.clear()
+        for k in range(36):
+            f = np.full((H, W, 3), 120, np.uint8); ov = engine.overlay_at(k / 24, caps, cards)
+            if ov is not None:
+                x0, y0, x1, y1, rgb, inv = ov
+                f[y0:y1, x0:x1] = np.clip(rgb + f[y0:y1, x0:x1].astype(int) * inv / 255, 0, 255)
+            p.stdin.write(f.tobytes())
+        p.stdin.close(); p.wait(); engine._OV.clear()
+
+    def test_a_right_card_passes_and_a_wrong_word_fails(self):
+        """Ep 10: the rims of yellow letters read as a wrong card. A really wrong name must still be caught."""
+        import tempfile, os
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, 'a.mp4'); card = [(0, 1.5, 'text', self.CARD)]
+            self.film([], card, p)
+            self.assertEqual(engine.text_check(p, [], card, 24, 1.5), [])
+            for name in ('TYLER, ROOMMATE', 'DEV, ROOMMATES', 'BEN, ROOMMATE', 'DEB, ROOMMATE'):
+                other = [(0, 1.5, 'text', {**self.CARD, 'lines': [[name, 60, 'yel'], self.CARD['lines'][1]]})]
+                self.assertTrue(engine.text_check(p, [], other, 24, 1.5), name)
+            caps = [(0, 1.5, 'Nobody cares.', 'Nobody')]
+            self.film(caps, [], p)
+            self.assertEqual(engine.text_check(p, caps, [], 24, 1.5), [])
+            self.assertTrue(engine.text_check(p, [(0, 1.5, 'Nobody knows.', 'Nobody')], [], 24, 1.5))
+
+
+class Speaker(unittest.TestCase):
+    def test_lips_stop_with_the_sound(self):
+        import numpy as np, wave
+        a = np.zeros(16000 * 2); a[4000:9600] = .2 * np.sin(np.arange(5600) * .1)      # sound from 0.25 to 0.60 s
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, 'v.wav')
+            with wave.open(p, 'wb') as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes((a * 32767).astype(np.int16).tobytes())
+            got = engine.voice.real_ends([['a', .25, .4], ['mouth.', .4, 1.1], ['x', 1.3, 1.5]], p)
+        self.assertEqual(got[0], ['a', .25, .4])                      # sound to its very end: untouched
+        self.assertTrue(.6 <= got[1][2] <= .66, got)                  # ran on into silence: pulled back
+        self.assertEqual(got[2], ['x', 1.3, 1.5])                     # no sound found: leave it alone
+
+    def test_the_named_face_talks_not_the_biggest(self):
+        """Ep 10: sleeping Dev's face was bigger, so he said Jake's line. Three of four judges missed it."""
+        import types
+        sys.path.insert(0, os.path.join(engine.STUDIO, 'talk'))
+        import lips
+        face = lambda *b: types.SimpleNamespace(bbox=b)
+        jake, dev = face(370, 285, 665, 440), face(150, 560, 640, 850)
+        self.assertIs(lips.pick_face([dev, jake], [.37, .285, .665, .44], 1000, 1000), jake)
+        with self.assertRaises(SystemExit):          # only the wrong face is seen: stop, never use it
+            lips.pick_face([dev], [.37, .285, .665, .44], 1000, 1000)
+
+
+class HearingTail(unittest.TestCase):
+    def test_the_spec_can_ask_for_a_quiet_spot(self):
+        """Ep 10: the h of "pen hovers" was lost under the beat in half of the builds."""
+        got = []
+        keep = engine.mix_audio, engine.voice.hear
+        engine.mix_audio = lambda *a: got.append(list(a[6])) or -14.0
+        engine.voice.hear = lambda path, words, cache: []
+        try:
+            r = engine.clear_mix({'dips': [[3.38, 4.6, .35]]}, 'v', 9, [], None, 'o', [['a', 0, 1]], '/tmp', log=lambda *_: None)
+        finally:
+            engine.mix_audio, engine.voice.hear = keep
+        self.assertEqual(got, [[(3.38, 4.6, .35)]])
+        self.assertEqual(r['dips'], [[3.38, 4.6, .35]])
+
+    def test_words_heard_after_the_voice_ended_do_not_count(self):
+        words, rounds = [['Four', 28.1, 28.4], ['words.', 28.5, 29.27]], []
+        keep = engine.mix_audio, engine.voice.hear
+        engine.mix_audio = lambda *a: rounds.append(1) or -14.0
+        engine.voice.hear = lambda path, w, cache: [] if path == 'v' else [('', 'good work', 29.27, 29.27)]
+        try:
+            r = engine.clear_mix({}, 'v', 31, [], None, 'o', words, '/tmp', log=lambda *_: None)
+            self.assertEqual((r['mix_misses_left'], len(rounds)), ([], 1))
+            engine.voice.hear = lambda path, w, cache: [('', 'extra', 29.27, 29.27)]      # in the voice file itself: a real fault
+            self.assertTrue(engine.clear_mix({}, 'v', 31, [], None, 'o', words, '/tmp', log=lambda *_: None)['voice_misses'])
+        finally:
+            engine.mix_audio, engine.voice.hear = keep
+
+    def test_an_extra_word_after_the_voice_is_timed_after_it(self):
+        words = [['Four', 28.1, 28.4], ['words.', 28.5, 29.27]]
+        got = engine.voice.misheard(words, words + [['Good', 29.3, 29.8], ['work.', 29.8, 29.8]])
+        self.assertEqual(got, [('', 'good work', 29.27, 29.27)])
+        got = engine.voice.misheard(words, [words[0], ['big', 28.41, 28.45], words[1]])
+        self.assertEqual(got[0][2], 28.5)       # an extra word in between still counts
+
+
+class CaptionHeight(unittest.TestCase):
+    def test_a_caption_does_not_leak_over_a_cut(self):
+        """Ep 10: "all night for 3 words?" flashed for 3 frames on the next shot after the hook card left."""
+        words = [['all', 1.0, 1.3], ['night?', 1.3, 2.0], ['Three', 2.7, 3.0], ['a.m.', 3.0, 3.6]]
+        self.assertAlmostEqual(engine.chunk_captions(words, {}, 5.0)[0][1], 2.7)
+        self.assertAlmostEqual(engine.chunk_captions(words, {}, 5.0, [2.5])[0][1], 2.5)
+        self.assertAlmostEqual(engine.chunk_captions(words, {}, 5.0, [1.6])[0][1], 2.7)   # still being said: stays
+
+    def test_a_shot_can_lift_its_captions_off_a_second_face(self):
+        """Ep 10: "He tells his roommate." ran across the sleeping roommate's eyes."""
+        self.assertEqual(engine.cap_zone({'cap_zone': 'mid'}, {}), 'mid')
+        self.assertEqual(engine.cap_zone({}, {'captions': {'zone': 'top'}}), 'top')
+        self.assertEqual(engine.cap_zone({}, {}), 'lower')
+        self.assertEqual(layout.cap_order('mid'), ('mid', 'lower', 'top'))
+        caps = [(0, 2, 'He tells his roommate.', [])]; box = {}
+        for z in ('lower', 'mid'):
+            engine.CAP_PREF = z; engine._OV.clear()
+            box[z] = engine.overlay_at(1.0, caps, [])[1:4:2]
+            y0, y1, *_ = layout.obstacles(0, 2, [], caps, z)[0]
+            self.assertTrue(y0 - 12 <= box[z][0] and box[z][1] <= y1 + 12, (z, box[z], (y0, y1)))
+        engine.CAP_PREF = 'lower'; engine._OV.clear()
+        self.assertGreater(box['lower'][0] - box['mid'][1], 150)
+
+
 class CardsFinish(unittest.TestCase):
     def test_every_card_is_cached_only_when_its_pop_in_is_over(self):
         """The title card used to freeze at 70% strength: cached at 0.25 s, animating until 0.5 s."""

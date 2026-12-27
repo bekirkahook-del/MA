@@ -1,16 +1,16 @@
 {
  "out": "/home/user/MA/social/vid/2026-12-28/ep10-signing/out/ep10-signing.mp4",
- "duration": 30.72,
+ "duration": 30.76,
  "shots": 15,
- "rendered": 2,
- "cached": 13,
- "segments_drawn": 2,
+ "rendered": 0,
+ "cached": 15,
+ "segments_drawn": 1,
  "timings_s": {
   "voice": 0.2,
-  "shots": 19.9,
-  "composite": 14.0,
+  "shots": 0.0,
+  "composite": 14.3,
   "audio+mux": 1.1,
-  "total": 43.6
+  "total": 23.8
  },
  "qa": {
   "resolution 1080x1920": {
@@ -31,15 +31,15 @@
   },
   "length 7-90 s": {
    "pass": true,
-   "value": 30.71
+   "value": 30.75
   },
   "length matches timeline": {
    "pass": true,
-   "value": "30.71 vs 30.72"
+   "value": "30.75 vs 30.76"
   },
   "loudness -14 LUFS (+/-1)": {
    "pass": true,
-   "value": -14.1
+   "value": -14.2
   },
   "true peak <= -1 dBTP": {
    "pass": true,
@@ -59,7 +59,7 @@
   },
   "file < 287 MB (TikTok)": {
    "pass": true,
-   "value": "29.2 MB"
+   "value": "29.8 MB"
   },
   "_all_pass": true,
   "every word is heard right": {
@@ -72,7 +72,7 @@
   }
  },
  "hearing": {
-  "lufs": -14.1,
+  "lufs": -14.2,
   "checked": true,
   "voice_misses": [],
   "mix_misses_first": [
@@ -88,7 +88,7 @@
    [
     3.38,
     4.86,
-    0.3
+    0.1
    ]
   ]
  },
@@ -126,5 +126,5 @@
   "Four words."
  ],
  "sheet": "/home/user/MA/social/vid/2026-12-28/ep10-signing/out/ep10-signing.sheet.jpg",
- "build": "a582ee22"
+ "build": "9d2d3269"
 }

@@ -21,7 +21,7 @@ NAVY_PANEL = (10, 20, 60)
 _fc = {}
 
 # caption y (top of text) per free zone. TikTok/Reels: top ~170 px and bottom ~380 px are covered by app UI.
-CAP_Y = {'lower': 1250, 'top': 215}
+CAP_Y = {'lower': 1250, 'top': 215, 'mid': 955}   # mid: a shot asks for it ("cap_zone": "mid") when a second face lies in the lower band
 CAP_MAXW = 820
 SHADOW = True     # layout.card_box() turns it off to measure the solid part of a card
 FIT_LOG = None    # preflight sets a list here to read the real rendered text sizes

@@ -1,0 +1,16 @@
+{
+ "fails": [
+  {
+   "item": "C3",
+   "t": 9.9,
+   "why": "Celebration shot, 9.1-10.4 s: the two sheets of paper at top right hang frozen in mid-air for the whole shot while the characters bounce. The third sheet melts into a translucent smear touching Jake's hair at about 9.9-10.05 s, then re-forms and floats back up."
+  },
+  {
+   "item": "E1",
+   "t": 28.9,
+   "why": "The end card pops up at 28.92 s and stays until the video ends at 30.75 s: about 1.8 s against the 1.5 s limit. The box is mostly empty until about 29.4 s, and there is no voice after 28.8 s."
+  }
+ ],
+ "best": "16.9-19.7 s: 'He is fine.' with the 'WORD COUNT: 3, her personal record' card, then the cut to Jake grinning while tears run down his face. The next Jake line, 'She said good work. With her mouth.', is well lip-synced.",
+ "worst": "13.5-16.9 s: 'Good work, Jake' is heard only off-screen over a nearly still shot of Jake with his mouth hanging open. The VP is never seen saying it."
+}

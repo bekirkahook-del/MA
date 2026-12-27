@@ -1,0 +1,19 @@
+{
+ "draft": true,
+ "score_max": 100,
+ "fails": [],
+ "warns": [
+  {
+   "item": "F1",
+   "msg": "hook card \"georgetown beats ohio state 15\" is not what the voice says",
+   "fix": "same words on screen and in the voice (Dec 14)"
+  }
+ ],
+ "auto": [
+  "shot 10 (send-proud-dorm.jpg) face kept clear: frame [1.18, 0.976]"
+ ],
+ "length": 27.1,
+ "words": 64,
+ "voice_credits_est": 190,
+ "secs": 0.1
+}

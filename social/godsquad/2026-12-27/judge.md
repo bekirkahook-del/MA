@@ -26,3 +26,12 @@
     - The second T-4 (Michigan) tile is never filled on screen; at ~19 s the cut jumps to the chat while the voice says "Ahead of Michigan". The board is incomplete, though no number is wrong.
     - The hook caption is static for 3 s.
     - 4-19 s is mostly navy cards.
+
+## ARGUS PM run, Dec 27, 3:41 PM ET
+
+- **No new video to judge.**
+- **Still queued, already judged this morning and passed:**
+  - Jake ep9 (6 PM): 86
+  - mit-wrong (8:30 / 8:40 PM): 82
+- **Already published:** timeline-2029 went out at 12 PM.
+- **Skipped:** the rest of the queue is photo carousels.

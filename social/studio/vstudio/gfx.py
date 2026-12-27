@@ -350,6 +350,8 @@ def card_doc(age, name, latin='', place='', zone='lower', **_):
     g = np.zeros((H, W), np.float32); y0, y1 = max(0, y - 120), min(H, y + 300)
     ramp = np.clip(np.minimum(np.arange(y0, y1) - y0, y1 - np.arange(y0, y1)) / 110.0, 0, 1)
     g[y0:y1, :] = (ramp * 0.55 * a)[:, None]
+    if zone in ('lower', 'low'):   # Ep 10: a full-width scrim reached the like/share rail (x > 960) in the lower zone
+        g[:, 900:] *= np.clip((950 - np.arange(900, W)) / 50.0, 0, 1)[None, :]
     img.putalpha(Image.fromarray(g.astype(np.uint8)))
     d = ImageDraw.Draw(img)
     sh = (0, 0, 0, int(a * 0.75))
@@ -370,18 +372,18 @@ def card_doc(age, name, latin='', place='', zone='lower', **_):
 CARDS = {'hook': card_hook, 'doc': card_doc, 'title': card_title, 'rank': card_rank, 'text': card_text,
          'suspense': card_suspense, 'cta': card_cta}
 
-def card_notif(age, app='Messages', who='Maya', msg='', zone='top', **_):
+def card_notif(age, app='Messages', who='Maya', msg='', zone='top', icon=(52, 199, 89), y=None, **_):
     """Phone lock-screen notification banner (Dec 12, Ep 4: a generated phone screen can't show who is texting;
     the banner makes the sender and the message read in 1 s). Slides down from the top, iOS-style frosted panel."""
     img = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(img)
     slide = min(1.0, max(0.0, age) / 0.28)
-    y0 = int({'top': 230, 'center': 760, 'lower': 1040}[zone] - (1 - slide) ** 2 * 260)
+    y0 = int((y if y is not None else {'top': 230, 'center': 760, 'lower': 1040}[zone]) - (1 - slide) ** 2 * 260)
     x0, x1, hgt = 60, W - 60, 230
     panel(img, (x0, y0, x1, y0 + hgt), 46, (245, 245, 250, int(240 * slide)))
     # app icon: green rounded square with a white speech bubble
     ix, iy = x0 + 36, y0 + 36
-    d.rounded_rectangle((ix, iy, ix + 64, iy + 64), 16, fill=(52, 199, 89, int(255 * slide)))
+    d.rounded_rectangle((ix, iy, ix + 64, iy + 64), 16, fill=rgb(icon) + (int(255 * slide),))   # Ep 10: BeReal = black
     d.ellipse((ix + 12, iy + 14, ix + 52, iy + 46), fill=(255, 255, 255, int(255 * slide)))
     d.polygon([(ix + 18, iy + 40), (ix + 14, iy + 54), (ix + 30, iy + 44)], fill=(255, 255, 255, int(255 * slide)))
     a = int(255 * slide)
@@ -397,6 +399,86 @@ def card_notif(age, app='Messages', who='Maya', msg='', zone='top', **_):
     d.text((x0 + 36, y0 + 190), msg, font=fit(d, msg, FONT_B, 44, x1 - x0 - 80), fill=(40, 40, 48, a), anchor='lm')
     return img
 
+HAND = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts', 'Caveat-Bold.ttf')   # OFL, handwriting
+
+
+def card_chat(age, title='group chat', msgs=(), zone='top', step=0.75, y=None, x0=70, x1=950, size=46, **_):
+    """Group chat overlay (KUBRICK Ep 10, Dec 27: VOICE.md "texts are punchlines"): a phone-style thread on top of a shot,
+    one bubble every `step` s with a typing dot first, so the roast lands as a read-along beat.
+    msgs = [[who, text], ...]; who 'Jake' (or 'me') = blue bubble on the right, anyone else = grey on the left with a name."""
+    img = Image.new('RGBA', (W, H))
+    d = ImageDraw.Draw(img)
+    y0 = int(y) if y is not None else {'top': 200, 'center': 600, 'lower': 900}[zone]
+    k_ = size / 46     # x0/x1/size: a narrow thread beside a face (Ep 10 car shot: face on the right half)
+    fb, fn, fh = font(FONT_B, size), font(FONT_B, int(28 * k_)), font(FONT_XB, int(34 * k_))
+    LH, PADV = int(62 * k_), int(46 * k_)
+    shown = [m for i, m in enumerate(msgs) if age >= i * step]
+    typing = len(shown) < len(msgs) and age - (len(shown) - 1) * step > step * .45
+    rows = []
+    for who, txt in shown:
+        me = who.lower() in ('jake', 'me')
+        lines = []
+        for w in str(txt).split():
+            t = (lines[-1] + ' ' + w) if lines else w
+            if lines and d.textlength(t, font=fb) <= x1 - x0 - 140:
+                lines[-1] = t
+            else:
+                lines.append(w)
+        rows.append((who, me, lines))
+    hgt = 96 + sum(LH * len(l) + PADV + (34 if not me else 0) + 16 for _, me, l in rows) + (80 if typing else 0) + 20
+    panel(img, (x0, y0, x1, y0 + hgt), 44, (18, 22, 34, 236))
+    d.text(((x0 + x1) / 2, y0 + 48), title, font=fh, fill=WHITE, anchor='mm')
+    d.line((x0 + 30, y0 + 92, x1 - 30, y0 + 92), fill=(70, 76, 96, 255), width=2)
+    yy = y0 + 112
+    for i, (who, me, lines) in enumerate(rows):
+        a = min(1.0, (age - i * step) / 0.15)
+        bw = max(d.textlength(l, font=fb) for l in lines) + 64
+        bh = LH * len(lines) + PADV
+        if not me:
+            d.text((x0 + 40, yy), who, font=fn, fill=(170, 180, 210, int(255 * a)))
+            yy += 34
+        bx0 = x1 - 30 - bw if me else x0 + 30
+        d.rounded_rectangle((bx0, yy, bx0 + bw, yy + bh), 34,
+                            fill=((52, 120, 246) if me else (58, 62, 80)) + (int(255 * a),))
+        for k, l in enumerate(lines):
+            d.text((bx0 + 32, yy + PADV // 2 + LH * k), l, font=fb, fill=(255, 255, 255, int(255 * a)))
+        yy += bh + 16
+    if typing:   # the next friend is typing...
+        d.rounded_rectangle((x0 + 30, yy, x0 + 170, yy + 64), 32, fill=(58, 62, 80, 255))
+        for k in range(3):
+            on = int(age * 6) % 3 == k
+            d.ellipse((x0 + 58 + 34 * k, yy + 22, x0 + 78 + 34 * k, yy + 42), fill=(230, 230, 240, 255 if on else 120))
+    return scale_about(img, pop(age, 0.2), ((x0 + x1) / 2, y0 + 60))
+
+
+def card_note(age, lines=(), sign='', zone='center', tilt=-3, y=None, size=104, x=None, **_):
+    """Handwritten note on paper (KUBRICK Ep 10: Maya's note on the counter). Typed, never AI-drawn, so it always reads."""
+    img = Image.new('RGBA', (W, H))
+    pw, ph = int(760 * size / 104), int((150 + 118 * len(lines) + (110 if sign else 0)) * size / 104)
+    note = Image.new('RGBA', (pw + 80, ph + 80))
+    nd = ImageDraw.Draw(note)
+    if SHADOW:
+        nd.rectangle((48, 56, pw + 48, ph + 56), fill=(0, 0, 0, 110))
+        note = note.filter(ImageFilter.GaussianBlur(14))
+        nd = ImageDraw.Draw(note)
+    nd.rectangle((40, 40, pw + 40, ph + 40), fill=(252, 249, 240, 255))
+    nd.line((40, 40 + ph // 2, pw + 40, 40 + ph // 2), fill=(232, 226, 210, 255), width=3)   # the fold
+    f = font(HAND if os.path.exists(HAND) else FONT_B, size)
+    yy = 40 + int(90 * size / 104)
+    for l in lines:
+        nd.text((40 + 70, yy), l, font=fit(nd, l, HAND if os.path.exists(HAND) else FONT_B, size, pw - 120), fill=(48, 44, 70, 255))
+        yy += int(118 * size / 104)
+    if sign:
+        nd.text((pw + 40 - 90, yy + 10), sign, font=f, fill=(48, 44, 70, 255), anchor='ra')
+    note = note.rotate(tilt, expand=True, resample=Image.BICUBIC)
+    cy = int(y) if y is not None else {'center': 760, 'top': 420, 'lower': 1000}[zone]
+    cx = W / 2 if x is None else x
+    img.alpha_composite(note, (int(cx - note.width / 2), int(cy - note.height / 2)))
+    return fade(scale_about(img, pop(age, 0.25), (cx, cy)), min(1.0, age / 0.2))
+
+
 ZONE_DEFAULT = {'hook': 'lower', 'doc': 'lower', 'title': 'center', 'rank': 'lower', 'text': 'lower', 'suspense': 'lower',
-                'cta': 'lower', 'notif': 'top'}
+                'cta': 'lower', 'notif': 'top', 'chat': 'top', 'note': 'center'}
 CARDS['notif'] = card_notif
+CARDS['chat'] = card_chat
+CARDS['note'] = card_note

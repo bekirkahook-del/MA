@@ -46,5 +46,7 @@
  "office-chloe-font-critique.jpg": {"l": {"off": true}, "mood": "shock"},
  "office-nye-fireworks-chloe.jpg": {"r": {"off": true}, "mood": "tired"},
  "cab-rearview-driver-judge.jpg": {"mood": "deadpan"},
- "office-nye-pencils-down.jpg": {"mood": "happy"}
+ "office-nye-pencils-down.jpg": {"mood": "happy"},
+ "conf-priya-explains.jpg": {"mood": "deadpan", "eyes": false},
+ "apt-dawn-dev-snore.jpg": {"mood": "sleep", "eyes": false}
 }

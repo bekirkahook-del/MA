@@ -1,0 +1,65 @@
+{
+ "draft": false,
+ "score_max": 97,
+ "fails": [
+  {
+   "item": "F2",
+   "msg": "the voice never says the site",
+   "fix": "last line: \"Try Level 1 free, five minutes: mnaprep dot com slash play.\" (docked in all 3 rounds Dec 21)"
+  }
+ ],
+ "warns": [
+  {
+   "item": "C1",
+   "msg": "notif card sits on Jake's hair in shot 0 for 0.9s (from 2.0s)",
+   "fix": "move the card up/down or start the shot tighter (Ep 9 doc card, Dec 25)"
+  },
+  {
+   "item": "C1",
+   "msg": "note card sits on Jake's hair in shot 7 for 3.9s (from 26.5s)",
+   "fix": "move the card up/down or start the shot tighter (Ep 9 doc card, Dec 25)"
+  },
+  {
+   "item": "C3",
+   "msg": "conf-priya-explains.jpg: the rigged face is Priya, not Jake",
+   "fix": ""
+  },
+  {
+   "item": "C3",
+   "msg": "apt-dawn-dev-snore.jpg: the rigged face is Dev (roommate), not Jake",
+   "fix": ""
+  },
+  {
+   "item": "C3",
+   "msg": "3 sets, 2 outfit notes: check by eye that Jake wears the same clothes",
+   "fix": ""
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 6.3s to 9.2s (2.9s, \"signing is not closing. Nobody listens.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 12.8s to 15.7s (2.9s, \"no one... Good work, Jake.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 17.5s to 20.3s (2.8s, \"home. He tells the group chat.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "F1",
+   "msg": "hook card \"pov your deal signs at 3 am guess who cares\" is not what the voice says",
+   "fix": "same words on screen and in the voice (Dec 14)"
+  }
+ ],
+ "auto": [
+  "shot 7 (apt-dawn-dev-snore.jpg) face kept clear: frame [1.08, 0.993]"
+ ],
+ "length": 30.4,
+ "words": 51,
+ "voice_credits_est": null,
+ "secs": 0.5
+}

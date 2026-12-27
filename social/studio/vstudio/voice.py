@@ -45,14 +45,23 @@ def whisper_words(path, model='small.en'):
     return [[w.word.strip(), round(w.start, 3), round(w.end, 3)] for s in segs for w in s.words]
 
 
-def tighten(x, words, max_gap=0.32, keep=0.2, lead_keep=0.05, sr=SR):
+def tighten(x, words, max_gap=0.32, keep=0.2, lead_keep=0.05, sr=SR, hold=None):
     """Shorten every pause longer than max_gap down to `keep` seconds (cut from the middle, 10 ms crossfade).
-    Also trims leading silence to lead_keep. Returns new audio + remapped words."""
+    Also trims leading silence to lead_keep. Returns new audio + remapped words.
+    hold = {"chat.": 1.2}: the pause after that word (first time it is said) keeps up to 1.2 s (KUBRICK Ep 10: a group
+    chat needs reading time and a "Good work, Jake." needs a beat; the global tighten cut both to 0.3 s)."""
+    hold = dict(hold or {})
     cuts = []  # (start, end) seconds removed
     if words and words[0][1] > lead_keep:
         cuts.append((0.0, words[0][1] - lead_keep))
     for a, b in zip(words, words[1:]):
         gap = b[1] - a[2]
+        h = hold.pop(a[0], None)
+        if h is not None:
+            if gap > h:
+                mid = (a[2] + b[1]) / 2
+                cuts.append((mid - (gap - h) / 2, mid + (gap - h) / 2))
+            continue
         if gap > max_gap:
             mid = (a[2] + b[1]) / 2
             cuts.append((mid - (gap - keep) / 2, mid + (gap - keep) / 2))
@@ -99,7 +108,7 @@ def prepare(spec_voice, cache_dir):
     x = decode(src)
     t = spec_voice.get('tighten', {'max_gap': 0.32, 'keep': 0.2})
     if t:
-        x, words = tighten(x, words, t.get('max_gap', 0.32), t.get('keep', 0.2))
+        x, words = tighten(x, words, t.get('max_gap', 0.32), t.get('keep', 0.2), hold=t.get('hold'))
     g = spec_voice.get('gain_db', 0)
     if g:
         x = x * 10 ** (g / 20)

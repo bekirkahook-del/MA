@@ -53,3 +53,4 @@ Balance check = 242,266 limit minus account_get_usage character_count.
 | 2026-12-25 | KUBRICK Jake Ep 9 Fire drill: Magellan narrator 138 + Liam (Jake line) 11, 1 take each; 6 new stills Nano Banana 2.1 (3 x 204 + 254 + 2 x 102 = 1,070, 50% MCP price; 1 discounted image slot left); rigs/talk local (0), 0 LTX | 1,219 | ~67,354 |
 | 2026-12-26 | APOLLO | 0 | no build, Dec 26/27 V1 already scheduled |
 | 2026-12-26 | ATHENA v2 (Dec 27 buffer) mit-wrong: Liam voice 188; 0 new stills (rank + chat boards) | 188 | ~64,500 |
+| 2026-12-26 | ATHENA v2 (Dec 28, Bekir ask) georgetown-osu: Liam voice 190; 0 new stills | 190 | ~64,310 |

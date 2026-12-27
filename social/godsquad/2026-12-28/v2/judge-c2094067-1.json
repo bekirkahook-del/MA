@@ -1,0 +1,11 @@
+{
+ "fails": [
+  {
+   "item": "C1",
+   "t": 11.0,
+   "why": "descender of g in Georgetown touches the McDonough sub-line on the rank card"
+  }
+ ],
+ "best": "11-16 s T-15 rows fill one by one, then Same rank",
+ "worst": "22.4-26 s CTA on near-static laptop shot drags"
+}

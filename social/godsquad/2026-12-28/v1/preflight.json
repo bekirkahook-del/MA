@@ -1,0 +1,17 @@
+{
+ "draft": false,
+ "score_max": 100,
+ "fails": [],
+ "warns": [
+  {
+   "item": "F1",
+   "msg": "hook card \"superday question borrow 100 keep it as cash\" is not what the voice says",
+   "fix": "same words on screen and in the voice (Dec 14)"
+  }
+ ],
+ "auto": [],
+ "length": 26.8,
+ "words": 66,
+ "voice_credits_est": null,
+ "secs": 0.2
+}

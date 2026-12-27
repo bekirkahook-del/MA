@@ -1,0 +1,123 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-28/v1/out/v1-ev-borrow.mp4",
+ "duration": 26.77,
+ "shots": 8,
+ "rendered": 8,
+ "cached": 0,
+ "segments_drawn": 8,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 42.6,
+  "composite": 34.2,
+  "audio+mux": 1.6,
+  "total": 84.7
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 26.77
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "26.77 vs 26.77"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.1
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.3
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "11.7 MB"
+  },
+  "_all_pass": false,
+  "every word is heard right": {
+   "pass": false,
+   "value": [
+    "said -> set @6.07s"
+   ]
+  },
+  "right text on screen": {
+   "pass": true,
+   "value": []
+  }
+ },
+ "hearing": {
+  "lufs": -14.1,
+  "checked": true,
+  "voice_misses": [
+   [
+    "said",
+    "set",
+    6.07,
+    6.24
+   ]
+  ],
+  "mix_misses_first": [],
+  "mix_misses_left": [],
+  "dips": []
+ },
+ "credits": {
+  "voice_est": 200,
+  "new_stills_est": 0
+ },
+ "captions": [
+  "Superday question.",
+  "Borrow $100,",
+  "keep it as cash.",
+  "Does enterprise value",
+  "go up?",
+  "I said up",
+  "a hundred.",
+  "Out loud.",
+  "To a managing director.",
+  "Answer:",
+  "no change.",
+  "Debt adds a hundred.",
+  "Cash takes a hundred",
+  "off.",
+  "They cancel.",
+  "I told the group",
+  "chat.",
+  "Seen by four.",
+  "Nobody replied.",
+  "Twelve Superday questions",
+  "like that,",
+  "answers included.",
+  "Free:",
+  "mnaprep.com/superday"
+ ],
+ "sheet": "/home/user/MA/social/godsquad/2026-12-28/v1/out/v1-ev-borrow.sheet.jpg",
+ "build": "1440fb50"
+}

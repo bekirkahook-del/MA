@@ -55,3 +55,4 @@ Balance check = 242,266 limit minus account_get_usage character_count.
 | 2026-12-26 | ATHENA v2 (Dec 27 buffer) mit-wrong: Liam voice 188; 0 new stills (rank + chat boards) | 188 | ~64,500 |
 | 2026-12-26 | ATHENA v2 (Dec 28, Bekir ask) georgetown-osu: Liam voice 190; 0 new stills | 190 | ~64,310 |
 | 2026-12-26 | Ep 10 Signing (Bekir: "make a full episode with the new engine"): 8 new stills Nano Banana 2.1, full price, no MCP discount left (2 x 611 + 4 x 305 + 458 + 204 = 3,104; the first two cost twice the estimate because the estimate had no reference images wired); Magellan 120 + Liam 17 + Elisabeth 8; snore + cheer sounds 7; all video on our own engine (0) | 3,256 | 59,503 (measured) |
+| 2026-12-28 V1 (superday EV borrow) | ElevenLabs Liam 1 take | 185 | stills reused, typed boards |

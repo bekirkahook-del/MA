@@ -32,3 +32,4 @@ Rotation log (never the same service 2 days running):
 - 2026-12-26: LBO calculator (shocking-number angle, debt 0x vs 7x)
 - 2026-12-27: Recruiting timeline calculator (mnaprep.com/timeline, class of 2029 'It's open now' vs 2030 '9 months', Jake-was-wrong angle)
 - 2026-12-28: Superday readiness test
+- 2026-12-29: IB pay by level (MD vs analyst 10x, money angle per HERMES Dec 26)

@@ -147,7 +147,26 @@ Never: daytime-for-night, Jake's face on other people, glasses on Jake, fake rea
 with `"engine": "wan" | "ltx"`. Setup: `bash social/studio/setup_film.sh` (add `ltx` or `stills` only when the episode needs them).
 - **Write motion as beats, in order, with who does what**: "Chloe taps the chart twice, then turns to him and raises one
   eyebrow. He leans back and gulps. The camera holds still." It did all of it. LTX-style "gentle, slow push in" wastes it.
-- **Say what the camera does.** Without it the camera wanders or walks into his face.
+- **Never ask the model for a camera move** (Ep 10, Dec 27: "the camera slowly pushes in" left a see-through copy of his
+  hair on the wall). `director.py` now takes camera sentences out, tells the model "The camera holds still" and does the
+  push itself on the finished frames (`hold_camera`). Want him bigger at the end? Let HIM move: "he leans in closer" gave
+  Ep 10 a clean dolly-in on the speakerphone shot.
+- **The first 7 frames are made and thrown away** (`--settle`): a still's soft background turns crisp there, which looked
+  like a light flicking on at every cut. Takes from before Dec 27 still have them: use `"start": 0.292` in the spec.
+- **Tones are matched for you** (`tone_match` in `director.py`): the model darkens shadows, so a cut from a still to its own
+  take looked like a lamp going out (0.38 against 0.44). One fixed curve per take brings the still's light back. So leave
+  `"grade": "film"` OUT of a spec made of engine takes: it was a second dose of the same contrast.
+- **Tears, water, slime: draw them.** Up close the model's tears were yellow slime. Cut before they start and paint them:
+  `vid/2026-12-28/ep10-signing/tears.py` (tracks the face, wells up, rolls, 5 s).
+- **Punch in on the best second.** Crop the RAW take (270x480 of 544x960), then sharpen that crop (`polish.py --pre 270`):
+  a free sharp close-up. Ep 10 got its two biggest laughs that way (the party hug, the elevator tears).
+- **Zoom on eyes, glasses and hands in the frames the cut keeps**, not only the strip: a blink can smear 6 frames (cut
+  there, the edit slows the rest), a glasses arm can come out pale (repaint it).
+- **It animates everybody.** Someone who must stay asleep or frozen will not (Dev flung an arm, then opened an eye). Put
+  them on their own side of a straight edge (couch top, desk, door frame) and hold that side from one frame with a slow
+  breath: `vid/2026-12-28/ep10-signing/hold-dev.py` (60 lines, 10 s).
+- **What it is best at** (9 shots in Ep 10, 7 first takes kept): one big burst after a hold (jump up, burst into tears),
+  one slow awkward gesture, sleeping and snuggling, three people at once. Give a gag 1 s of calm before the burst.
 - **Every person needs a look in `prompt`** (hair, skin, clothes). Jake's own look is added for you (`JAKE_LOOK`): without
   words he turned into a stranger by frame 4. Never write "big red nose": it gives a clown.
 - `"jake": false` when he is not in the shot, or his face lands on somebody else.

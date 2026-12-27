@@ -1,0 +1,25 @@
+{
+ "name": "pen-shakes-over-signature-line",
+ "tags": [
+  "pen",
+  "sign",
+  "signature",
+  "contract",
+  "deal",
+  "macro",
+  "hand",
+  "suspense",
+  "office",
+  "night"
+ ],
+ "jake": false,
+ "note": "Pen trembles above the signature line. New engine, seed 7.",
+ "frames": 34,
+ "source": "../../../../../../tmp/claude-0/s/607946617865/scratchpad/ep10/shots/i_pen",
+ "prompt": "Macro close-up of a hand in a white shirt sleeve holding a silver ballpoint pen just above a black signature line on a blank white page, wooden table, a paper coffee cup and night city lights behind",
+ "motion": "The hand trembles nervously, the pen tip shakes in the air above the line and slowly comes down closer and closer to the paper. The camera holds still",
+ "kind": "ltx",
+ "jake_id": 0.0,
+ "engine": "wan",
+ "added": "2026-12-27"
+}

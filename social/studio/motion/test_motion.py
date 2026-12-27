@@ -210,6 +210,15 @@ class Color(unittest.TestCase):
 
 
 class Command(unittest.TestCase):
+    def test_the_unsettled_opening_is_made_and_thrown_away(self):
+        from motion.__main__ import lengths
+        for want in (17, 37, 41, 77):
+            make, drop = lengths(want)
+            self.assertEqual((make - 1) % 4, 0); self.assertEqual(drop, 7); self.assertGreaterEqual(make - drop, want)
+        self.assertEqual(lengths(121), (121, 0))                 # already the longest take: nothing to spare
+        self.assertEqual(lengths(118), (121, 3))
+        self.assertEqual(lengths(41, 0), (41, 0))
+
     def test_bad_input_fails_before_any_weights_load(self):
         from motion.__main__ import main
         with self.assertRaises(ValueError):

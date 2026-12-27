@@ -1,5 +1,6 @@
 """The build engine: spec -> timeline -> shots (parallel, cached) -> composite -> mix -> QA -> report."""
 import hashlib, json, math, os, re, shutil, subprocess, sys, time
+import multiprocessing
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 import numpy as np
 from PIL import Image
@@ -500,7 +501,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
             if not grp:
                 continue
             grp.sort(key=lambda j: -j['n'])
-            with ProcessPoolExecutor(max_workers=min(nw, len(grp)), max_tasks_per_child=1) as ex:
+            with workers(min(nw, len(grp)), max_tasks_per_child=1) as ex:
                 for sid, secs in ex.map(render_shot, grp):
                     times[sid] = secs
                     log(f'  shot {sid} rendered in {secs}s')
@@ -543,7 +544,14 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
     return rep
 
 
-COMP_REV = 1     # bump when the compositor draws something differently
+def workers(n, **kw):
+    """Helper processes, always started fresh. The default on Linux copies this program as it is, threads and all, and the
+    word check (Whisper) runs beside the render: a copy made at the wrong moment holds a lock nobody will ever open
+    (Dec 27, Ep 10: 14 min at 0% CPU after the last shot)."""
+    return ProcessPoolExecutor(max_workers=n, mp_context=multiprocessing.get_context('spawn'), **kw)
+
+
+COMP_REV = 2     # bump when the compositor draws something differently
 
 
 def _act_rev():
@@ -576,7 +584,7 @@ def composite(plan, caps, cards, spec, out, cache):
         jobs.append(g)
     todo = sorted({g['out']: g for g in jobs if not os.path.exists(g['out'])}.values(), key=lambda g: -g['n'])
     if todo:
-        with ProcessPoolExecutor(max_workers=min(CPUS, len(todo))) as ex:
+        with workers(min(CPUS, len(todo))) as ex:
             list(ex.map(draw_segment, todo))
     lst = os.path.join(cache, 'segs.txt')
     with open(lst, 'w') as f:
@@ -703,6 +711,10 @@ def face_shift(shots, starts, t, card_top=1040, margin=140, cap=300):
 CAP_PREF = 'lower'   # spec captions.zone: 'top' keeps captions in one place when lower-third cards come and go
 
 
+POP = {'doc': 0.5}   # seconds a card animates in (0.25 for the rest). Dec 27: the title card was cached at 0.25 s of its 0.5 s,
+                     # so its text stayed at 70% strength and its yellow line at 70% length in every episode
+
+
 def overlay_at(sec, caps, cards):
     """Cards + captions for one frame: (x0, y0, x1, y1, premultiplied rgb, inverse alpha) or None when nothing is up.
     Layers are cached once their pop-in is over (most frames are static)."""
@@ -710,7 +722,7 @@ def overlay_at(sec, caps, cards):
     for k, (s, e, kind, params) in enumerate(cards):
         if s <= sec < e:
             age = sec - s
-            state = round(age * 30) if age < 0.25 else int(age / 0.4) % 3 if kind == 'suspense' else (
+            state = round(age * 30) if age < POP.get(kind, 0.25) else int(age / 0.4) % 3 if kind == 'suspense' else (
                 gfx.cta_state(age, params.get('line_at')) if kind == 'cta' else 'static')
             active.append(('card', k, state, age))
             if not params.get('caps_free'):   # APOLLO Dec 16: a chip that ends above the caption band (y 1250) leaves captions in place
@@ -758,7 +770,7 @@ def settled_frame(s, e, caps, cards, fps):
     """The frame to check an item at: its middle, moved later while a card is still popping in (first 0.25 s) or a
     caption still growing (first 0.1 s). Dec 25: the middle of a caption fell 0.16 s into a card's pop-in, where the
     built frame and the redrawn one differ by a frame of animation, and a right video failed as "33% off"."""
-    busy = [(c[0], c[0] + 0.25) for c in cards] + [(c[0], c[0] + 0.1) for c in caps]
+    busy = [(c[0], c[0] + POP.get(c[2], 0.25)) for c in cards] + [(c[0], c[0] + 0.1) for c in caps]
     n = int((s + e) / 2 * fps)
     while any(a <= n / fps < b for a, b in busy) and (n + 1) / fps < e - 0.05:
         n += 1

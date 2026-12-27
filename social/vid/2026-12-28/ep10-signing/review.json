@@ -1,0 +1,15 @@
+{
+ "one_jake": true,
+ "framing": true,
+ "time_of_day": true,
+ "no_morph": true,
+ "story_clear": true,
+ "jokes_land": true,
+ "hook_1_5s": true,
+ "end_card": true,
+ "grammar_pronunciation": true,
+ "captions_clean": true,
+ "banking_first": true,
+ "characters_talk": true,
+ "notes": "First full episode on the FastWan motion engine: 10 of 15 shots are its takes (0 paid video credits), 2 are crops of those takes. New Jake angles: head-on pen stare, wide table with push-in, low three-quarter with Priya's hand, elevator full body, elevator tear close-up, over-the-couch, kitchen three-quarter; none reused from Eps 7-9. Hand fixes, all logged: Dev held asleep below the couch line (hold-dev.py), cartoon tears drawn on the close-up because the model drew slime (tears.py), Dev's pale glasses arm painted black, party shot cut before Tyler's eyes smear. Weak spots, honest: Jake's trousers are navy in the leap shot (6.1-7.8 s) and khaki everywhere else; the push-in at 3.5-4.7 s puts the title card over his hair (face clear); Jake's raised hand blurs around 10 s; the elevator walls pick up an orange glow the still does not have; Jake opens his mouth in the couch wide shot without words; the hook card words are said in the voice but the preflight reads them as different ('3' vs 'three'); the voice never says the site."
+}

@@ -157,6 +157,30 @@ class Preflight(unittest.TestCase):
         self.assertLessEqual({'A5', 'C1', 'C3', 'E3', 'F2'}, {f['item'] for f in bad['fails']})
 
 
+class CardsFinish(unittest.TestCase):
+    def test_every_card_is_cached_only_when_its_pop_in_is_over(self):
+        """The title card used to freeze at 70% strength: cached at 0.25 s, animating until 0.5 s."""
+        import numpy as np
+        for kind, params in (('doc', dict(name='EP. 10', latin='Analysta', place='3 AM', zone='top')),
+                             ('text', dict(lines=[['SIGNED.', 60, '#ffd400']], zone='top'))):
+            engine._OV.clear()
+            engine.overlay_at(engine.POP.get(kind, .25) + .01, [], [(0, 4, kind, params)])
+            got = engine.overlay_at(2.0, [], [(0, 4, kind, params)])
+            a = np.asarray(engine.gfx.CARDS[kind](2.0, **params)).astype(int)
+            x0, y0, x1, y1, rgb, inv = got
+            self.assertEqual(int(np.abs((255 - inv[..., 0].astype(int)) - a[y0:y1, x0:x1, 3]).max()), 0, kind)
+
+
+class Workers(unittest.TestCase):
+    def test_helpers_start_fresh_never_as_a_copy(self):
+        """A forked helper next to the running word check froze the Ep 10 build for good."""
+        with engine.workers(1) as ex:
+            self.assertEqual(ex._mp_context.get_start_method(), 'spawn')
+            self.assertEqual(ex.submit(abs, -3).result(timeout=60), 3)
+        src = open(engine.__file__).read()
+        self.assertEqual(src.count('ProcessPoolExecutor('), 1, 'use workers(), not a bare pool')
+
+
 class WarpGate(unittest.TestCase):
     """Mess is judged next to movement: numbers are real clips measured on Dec 25, 2026."""
 

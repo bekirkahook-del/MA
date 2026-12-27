@@ -10,6 +10,15 @@ import sys
 
 from . import sampler
 
+SETTLE = 7      # the soft background of a still turns crisp in these first frames (Ep 10, Dec 27)
+
+
+def lengths(want, settle=None):
+    """(frames to make, opening frames to throw away) so that `want` good frames are left; the longest take is 121."""
+    settle = SETTLE if settle is None else settle
+    make = sampler.fit_frames(want + settle)
+    return make, max(0, min(settle, make - want))
+
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='motion', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -20,9 +29,10 @@ def main(argv=None):
     ap.add_argument('--size', default='544x960', help='544x960 is what polish.py takes in; sides divide by 32')
     ap.add_argument('--raw-color', action='store_true', help="keep the model's own colours")
     ap.add_argument('--echo', type=int, default=0, help='how many extra times every frame looks at the still (keeps faces)')
+    ap.add_argument('--settle', type=int, default=None, help='opening frames to make and throw away (default 7)')
     a = ap.parse_args(argv)
     width, height = map(int, a.size.lower().split('x'))
-    frames = sampler.fit_frames(a.frames)
+    frames, settle = lengths(a.frames, a.settle)
     sampler.grid(width, height, frames)                    # bad sizes fail here, not ten minutes in
     if not os.path.exists(a.still):
         sys.exit(f'motion: no such still: {a.still}')
@@ -30,7 +40,7 @@ def main(argv=None):
     if not wan.ready():
         sys.exit(f'motion: weights missing in {wan.HOME} (run social/studio/setup_film.sh)')
     wan.generate(a.still, a.prompt, a.out, width, height, frames, [int(s) for s in a.seeds.split(',')],
-                 hold_color=not a.raw_color, echo=a.echo)
+                 hold_color=not a.raw_color, echo=a.echo, settle=settle)
 
 
 if __name__ == '__main__':

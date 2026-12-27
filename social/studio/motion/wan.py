@@ -103,8 +103,9 @@ def load_motion():
 
 
 def generate(still, prompt, out, width=544, height=960, frames=73, seeds=(7,), keep_latents=False, hold_color=True,
-             echo=0):
-    """One still, one prompt, any number of seeds (the big nets load once). Returns the clips written."""
+             echo=0, settle=0):
+    """One still, one prompt, any number of seeds (the big nets load once). Returns the clips written.
+    `settle`: that many opening frames are left out of the clip (light and colour are still matched to the picture)."""
     shape = sampler.grid(width, height, frames)
     torch.set_num_threads(os.cpu_count() or 4)
     t0 = time.time()
@@ -137,7 +138,7 @@ def generate(still, prompt, out, width=544, height=960, frames=73, seeds=(7,), k
         t = time.time()
         path = out if len(seeds) == 1 else f'{os.path.splitext(out)[0]}-{seed}.mp4'
         shots = decode(vae, lat)
-        write(path, color.hold(shots) if hold_color else shots)
+        write(path, (color.hold(shots) if hold_color else shots)[settle:])
         made.append(path)
         log(f'pixels {time.time() - t:.0f}s -> {path}')
     log(f'total {time.time() - t0:.0f}s')

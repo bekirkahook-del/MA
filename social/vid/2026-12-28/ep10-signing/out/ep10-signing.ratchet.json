@@ -1,0 +1,45 @@
+{
+ "file": "vid/2026-12-28/ep10-signing/out/ep10-signing.mp4",
+ "measured": "2026-12-27 07:46",
+ "aes": 5.173,
+ "mess": 1.2,
+ "alive": 61.9,
+ "frozen": 1.0,
+ "warp": 2.09,
+ "first_move": 0.0,
+ "longest_still": 0.04,
+ "loud_err": 0.1,
+ "voice_match": 1.0,
+ "heard": "would you work all night for three words three am every pen hovers the deal signs closing is months away nobody cares then the vp makes a sound unknown to science good work jake he is fine dawn he tells his roommate she said good work with her mouth then a note four words",
+ "review": {
+  "one_jake": true,
+  "framing": true,
+  "time_of_day": true,
+  "no_morph": true,
+  "story_clear": true,
+  "jokes_land": true,
+  "hook_1_5s": true,
+  "end_card": true,
+  "grammar_pronunciation": true,
+  "captions_clean": true,
+  "banking_first": true,
+  "characters_talk": true
+ },
+ "review_notes": "First full episode on the FastWan motion engine: 10 of 15 shots are its takes (0 paid video credits), 2 are crops of those takes. New Jake angles: head-on pen stare, wide table with push-in, low three-quarter with Priya's hand, elevator full body, elevator tear close-up, over-the-couch, kitchen three-quarter; none reused from Eps 7-9. Hand fixes, all logged: Dev held asleep below the couch line (hold-dev.py), cartoon tears drawn on the close-up because the model drew slime (tears.py), Dev's pale glasses arm painted black, party shot cut before Tyler's eyes smear. Weak spots, honest: Jake's trousers are navy in the leap shot (6.1-7.8 s) and khaki everywhere else; the push-in at 3.5-4.7 s puts the title card over his hair (face clear); Jake's raised hand blurs around 10 s; the elevator walls pick up an orange glow the still does not have; Jake opens his mouth in the couch wide shot without words; the hook card words are said in the voice but the preflight reads them as different ('3' vs 'three'); the voice never says the site.",
+ "eye": 100.0,
+ "score": {
+  "total": 43.0,
+  "vs": "ep9-fire-drill",
+  "per_metric": {
+   "eye": 60.0,
+   "aes": 20.799999999999933,
+   "mess": 0.0,
+   "alive": 5.327754532775437,
+   "frozen": 46.0,
+   "first_move": 60.0,
+   "longest_still": 66.4,
+   "voice_match": 60.0,
+   "loud_err": 46.666666666666664
+  }
+ }
+}

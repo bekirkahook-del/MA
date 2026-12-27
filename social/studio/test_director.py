@@ -44,6 +44,35 @@ class Gates(unittest.TestCase):
         self.assertTrue(D.passes({**GOOD, 'same': 0.966, 'keeps': 0.91}, {}))    # turns to profile, still Jake (Dec 26)
         self.assertFalse(D.passes({**GOOD, 'same': 0.966, 'keeps': 0.70}, {}))   # someone else halfway through
 
+    def test_tone_match_gives_a_take_the_light_of_its_still(self):
+        """Dec 27: the motion model darkens shadows; a cut from the still to its take looked like a lamp going out."""
+        import cv2
+        import numpy as np
+        d = tempfile.mkdtemp()
+        try:
+            y, x = np.mgrid[0:480, 0:270]
+            still = np.dstack([(40 + x * .6), (60 + y * .35), (50 + (x + y) * .25)]).astype(np.uint8)
+            dark = np.clip((still.astype(float) - 128) * 1.25 + 100, 0, 255).astype(np.uint8)
+            cv2.imwrite(d + '/still.png', still)
+            v = cv2.VideoWriter(d + '/final.mp4', cv2.VideoWriter_fourcc(*'mp4v'), 24, (270, 480))
+            for _ in range(8):
+                v.write(dark)
+            v.release()
+            D.tone_match(d + '/still.png', d + '/final.mp4', d + '/log.txt')
+            cap = cv2.VideoCapture(d + '/final.mp4'); got = [f for ok, f in (cap.read() for _ in range(20)) if ok]
+            self.assertEqual(len(got), 8)
+            self.assertGreater(abs(float(dark.mean()) - float(still.mean())), 15)
+            self.assertLess(abs(float(got[5].mean()) - float(still.mean())), 5)
+        finally:
+            shutil.rmtree(d)
+
+    def test_tone_curve_never_bands_or_folds(self):
+        import numpy as np
+        r = np.random.RandomState(1)
+        lut = D.tone_curve(r.randint(0, 255, (50, 50, 3)), r.randint(90, 110, (50, 50, 3))).astype(int)[0]
+        self.assertTrue((np.diff(lut, axis=0) >= 0).all())
+        self.assertLessEqual(int(np.diff(lut, axis=0).max()), 2)
+
     def test_no_jake_no_face_gate(self):
         self.assertTrue(D.passes({**GOOD, 'jake': 0.0, 'eyes': 1.0}, {'jake': False}))
 
@@ -53,6 +82,13 @@ class Gates(unittest.TestCase):
 
 
 class Words(unittest.TestCase):
+    def test_camera_moves_go_to_the_finish_not_the_model(self):
+        """Ep 10: 'the camera slowly pushes in' + echo = ghost hair. The model never hears a camera move."""
+        self.assertEqual(D.hold_camera('He reads. The camera slowly pushes in to his face'), ('He reads. The camera holds still', True))
+        self.assertEqual(D.hold_camera('He runs. The camera holds still'), ('He runs. The camera holds still', False))
+        self.assertEqual(D.hold_camera('He runs fast'), ('He runs fast. The camera holds still', False))
+        self.assertEqual(D.hold_camera('The camera zooms in. He gasps.'), ('He gasps. The camera holds still', True))
+
     def test_jake_is_described_only_when_he_is_there(self):
         got = []; keep = D.sh; D.sh = lambda args, log, cwd=None: got.append(list(map(str, args)))
         try:

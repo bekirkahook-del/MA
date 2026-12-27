@@ -23,7 +23,7 @@ Writes <project>/shots/<id>/{still.png, take.mp4, final.mp4, report.json} and a 
 shots.json: {"shots": [{"id","kind":"ltx|rig","frames":N,"jake":true,"prompt","init","strengths":[..],
               "motion","cam":"push","fx":"","engine":""}...]}   (kind "ltx" = any generated take; old name kept)
 """
-import argparse, glob, json, math, os, shutil, subprocess, sys
+import argparse, re, glob, json, math, os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PY = os.path.expanduser('~/.venvs/jv/bin/python')
@@ -160,6 +160,18 @@ JAKE_LOOK = ('The young man has a long oval face, a very large bulbous rounded n
              'tousled dark-brown hair. ')
 
 
+CAMERA = re.compile(r'(?:^|(?<=[.!?])\s+)[^.!?]*\bcamera\b[^.!?]*[.!?]?', re.I)
+PUSH = re.compile(r'\b(push|dolly|dollies|zoom|move|moves|creep|creeps)\w*\b', re.I)
+
+
+def hold_camera(motion):
+    """(motion without its camera sentence, was a push-in asked for?). `echo` ties every frame to the still's layout, so
+    a moving camera leaves a see-through copy of the still behind (Ep 10 Dec 27: double hair on the note shot). The
+    model gets a locked camera; finish() does the push on the finished frames, where nothing can ghost."""
+    said = ' '.join(CAMERA.findall(motion))
+    return CAMERA.sub('', motion).strip().rstrip('.') + '. The camera holds still', bool(PUSH.search(said))
+
+
 def wan_take(sh_, still, raw, need, seed, log):
     """FastWan 2.2 5B (motion/): real body movement, 0 credits. No end pin, so nothing to cut off at the end.
     `echo` makes every frame listen to the still a bit more: better likeness, same movement (Dec 25). `"light": "live"`
@@ -167,7 +179,7 @@ def wan_take(sh_, still, raw, need, seed, log):
     sh([PY, '-m', 'motion', still, raw, '--frames', need + TAIL, '--seeds', seed, '--echo', sh_.get('echo', 2),
         *(['--raw-color'] if sh_.get('light') == 'live' else []), '--prompt',
         f"3D animated film, soft cinematic lighting. "
-        f"{JAKE_LOOK if sh_.get('jake', True) else ''}{sh_['prompt']}. {sh_['motion']}. Natural soft colors."], log, cwd=HERE)
+        f"{JAKE_LOOK if sh_.get('jake', True) else ''}{sh_['prompt']}. {hold_camera(sh_['motion'])[0]}. Natural soft colors."], log, cwd=HERE)
 
 
 def ltx_take(sh_, still, raw, need, seed, log):
@@ -324,14 +336,65 @@ def camera_push(take, log, amt=0.07):
     return out if os.path.exists(out) else take
 
 
+def tone_curve(ref, got, lo=0.6, hi=1.7):
+    """One 256-step curve per color channel that gives `got` (first frames of a take) the tones of `ref` (its still).
+    Slope is held between lo and hi, so no banding and no crushed blacks."""
+    import numpy as np
+    q = np.linspace(1, 99, 25)
+    lut = np.zeros((1, 256, 3), np.uint8)
+    for c in range(3):
+        x, y = np.percentile(got[..., c], q), np.percentile(ref[..., c], q)
+        x, keep = np.unique(x.round(2), return_index=True)
+        if len(x) < 3:
+            lut[0, :, c] = np.arange(256); continue
+        f = np.interp(np.arange(256), np.r_[0, x, 255], np.r_[0, y[keep], 255])
+        f = np.convolve(np.pad(f, 12, mode='reflect', reflect_type='odd'), np.ones(25) / 25, 'valid')
+        f = f[0] + np.r_[0, np.cumsum(np.clip(np.diff(f), lo, hi))]
+        lut[0, :, c] = np.clip(f + np.median(np.interp(x, np.arange(256), f) * -1 + y[keep]), 0, 255).round()
+    return lut
+
+
+def tone_match(still, clip, log, out=None, ref_clip=None):
+    """Give a finished take the light of its still. The motion model darkens shadows and pushes contrast (Dec 27, Ep 10:
+    brightness 0.38 against 0.44 in the still), so a cut from a still to its own take looked like a lamp going out.
+    One fixed curve for the whole take: it can never flicker. ref_clip: measure on that clip (for a crop of a take)."""
+    import cv2
+    import numpy as np
+    cap = cv2.VideoCapture(ref_clip or clip)
+    first = [f for ok, f in (cap.read() for _ in range(3)) if ok]; cap.release()
+    ref = cv2.imread(still)
+    if ref is None or not first:
+        return clip
+    small = lambda f: cv2.resize(f, (270, 480), interpolation=cv2.INTER_AREA)
+    lut = tone_curve(small(ref), np.concatenate([small(f) for f in first]))
+    cap = cv2.VideoCapture(clip); w, h, fps = int(cap.get(3)), int(cap.get(4)), cap.get(5) or 24
+    out = out or clip; tmp = out + '.tone.mp4'
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{w}x{h}', '-r', str(fps),
+                            '-i', '-', '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
+    while True:
+        ok, f = cap.read()
+        if not ok:
+            break
+        enc.stdin.write(cv2.LUT(f, lut).tobytes())
+    enc.stdin.close(); cap.release()
+    if enc.wait() == 0:
+        os.replace(tmp, out)
+        with open(log, 'a') as g:
+            g.write(f'\ntone match: {os.path.basename(out)} -> {os.path.basename(still)}\n')
+    return out
+
+
 def finish(sh_, d, take, log):
     out = os.path.join(d, 'final.mp4')
     if not os.path.exists(out):
         take = stretch(take, int(sh_['frames']) + 4, log)
-        if sh_.get('push', stillness(take) > 0.3):
+        if sh_.get('push', stillness(take) > 0.3 or hold_camera(sh_.get('motion', ''))[1]):
             take = camera_push(take, log, sh_.get('push_amt', 0.07))
         sh([PY, f'{HERE}/polish.py', take, out, '--sr', 'anime', '--grain', 0, '--fps', 24, '--max', int(sh_['frames']) + 4,
             '--pre', 540], log)
+        still = os.path.join(d, 'still.png')
+        if os.path.exists(out) and os.path.exists(still) and sh_.get('tone', True):
+            tone_match(still, out, log)
     return out if os.path.exists(out) else None
 
 

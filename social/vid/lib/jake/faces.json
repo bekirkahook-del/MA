@@ -807,6 +807,70 @@
      0.53
     ]
    ]
+  },
+  "conf-signing-pen-stare.jpg": {
+   "box": [
+    0.32,
+    0.33,
+    0.7,
+    0.555
+   ],
+   "set": "conference-bright-night",
+   "outfit": "white shirt, loose navy tie",
+   "look": "camera",
+   "mood": "nervous wide stare"
+  },
+  "conf-priya-good-work.jpg": {
+   "box": [
+    0.61,
+    0.31,
+    0.9,
+    0.485
+   ],
+   "set": "conference-bright-night",
+   "outfit": "white shirt, loose navy tie",
+   "look": "off-left",
+   "mood": "frozen surprise",
+   "others": [
+    [
+     0.14,
+     0.34,
+     0.41,
+     0.475
+    ]
+   ]
+  },
+  "couch-dev-gymbag-dawn.jpg": {
+   "box": [
+    0.37,
+    0.285,
+    0.665,
+    0.44
+   ],
+   "set": "apartment-dawn",
+   "outfit": "white shirt, loose navy tie",
+   "look": "camera",
+   "mood": "proud sleepless smile",
+   "others": [
+    [
+     0.22,
+     0.6,
+     0.56,
+     0.8
+    ]
+   ]
+  },
+  "conf-good-work-jake-closeup.jpg": {
+   "box": [
+    0.327,
+    0.272,
+    0.827,
+    0.573
+   ],
+   "set": "conference-bright-night",
+   "outfit": "white shirt, loose navy tie",
+   "look": "off-left",
+   "mood": "frozen surprise"
   }
  },
  "office-night-skyline-desk.png": 0.58,
@@ -821,5 +885,9 @@
  "office-nye-pencils-down.jpg": 0.43,
  "cab-nye-champagne-phone.jpg": 0.51,
  "cab-rearview-driver-judge.jpg": 0.51,
- "office-nye-fireworks-chloe.jpg": 0.5
+ "office-nye-fireworks-chloe.jpg": 0.5,
+ "conf-signing-pen-stare.jpg": 0.555,
+ "conf-priya-good-work.jpg": 0.485,
+ "couch-dev-gymbag-dawn.jpg": 0.44,
+ "conf-good-work-jake-closeup.jpg": 0.573
 }

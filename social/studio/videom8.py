@@ -496,6 +496,7 @@ if __name__ == '__main__':
 #@@ FILE vstudio/engine.py
 """The build engine: spec -> timeline -> shots (parallel, cached) -> composite -> mix -> QA -> report."""
 import hashlib, json, math, os, re, shutil, subprocess, sys, time
+import multiprocessing
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 import numpy as np
 from PIL import Image
@@ -996,7 +997,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
             if not grp:
                 continue
             grp.sort(key=lambda j: -j['n'])
-            with ProcessPoolExecutor(max_workers=min(nw, len(grp)), max_tasks_per_child=1) as ex:
+            with workers(min(nw, len(grp)), max_tasks_per_child=1) as ex:
                 for sid, secs in ex.map(render_shot, grp):
                     times[sid] = secs
                     log(f'  shot {sid} rendered in {secs}s')
@@ -1039,7 +1040,14 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
     return rep
 
 
-COMP_REV = 1     # bump when the compositor draws something differently
+def workers(n, **kw):
+    """Helper processes, always started fresh. The default on Linux copies this program as it is, threads and all, and the
+    word check (Whisper) runs beside the render: a copy made at the wrong moment holds a lock nobody will ever open
+    (Dec 27, Ep 10: 14 min at 0% CPU after the last shot)."""
+    return ProcessPoolExecutor(max_workers=n, mp_context=multiprocessing.get_context('spawn'), **kw)
+
+
+COMP_REV = 2     # bump when the compositor draws something differently
 
 
 def _act_rev():
@@ -1072,7 +1080,7 @@ def composite(plan, caps, cards, spec, out, cache):
         jobs.append(g)
     todo = sorted({g['out']: g for g in jobs if not os.path.exists(g['out'])}.values(), key=lambda g: -g['n'])
     if todo:
-        with ProcessPoolExecutor(max_workers=min(CPUS, len(todo))) as ex:
+        with workers(min(CPUS, len(todo))) as ex:
             list(ex.map(draw_segment, todo))
     lst = os.path.join(cache, 'segs.txt')
     with open(lst, 'w') as f:
@@ -1199,6 +1207,10 @@ def face_shift(shots, starts, t, card_top=1040, margin=140, cap=300):
 CAP_PREF = 'lower'   # spec captions.zone: 'top' keeps captions in one place when lower-third cards come and go
 
 
+POP = {'doc': 0.5}   # seconds a card animates in (0.25 for the rest). Dec 27: the title card was cached at 0.25 s of its 0.5 s,
+                     # so its text stayed at 70% strength and its yellow line at 70% length in every episode
+
+
 def overlay_at(sec, caps, cards):
     """Cards + captions for one frame: (x0, y0, x1, y1, premultiplied rgb, inverse alpha) or None when nothing is up.
     Layers are cached once their pop-in is over (most frames are static)."""
@@ -1206,7 +1218,7 @@ def overlay_at(sec, caps, cards):
     for k, (s, e, kind, params) in enumerate(cards):
         if s <= sec < e:
             age = sec - s
-            state = round(age * 30) if age < 0.25 else int(age / 0.4) % 3 if kind == 'suspense' else (
+            state = round(age * 30) if age < POP.get(kind, 0.25) else int(age / 0.4) % 3 if kind == 'suspense' else (
                 gfx.cta_state(age, params.get('line_at')) if kind == 'cta' else 'static')
             active.append(('card', k, state, age))
             if not params.get('caps_free'):   # APOLLO Dec 16: a chip that ends above the caption band (y 1250) leaves captions in place
@@ -1254,7 +1266,7 @@ def settled_frame(s, e, caps, cards, fps):
     """The frame to check an item at: its middle, moved later while a card is still popping in (first 0.25 s) or a
     caption still growing (first 0.1 s). Dec 25: the middle of a caption fell 0.16 s into a card's pop-in, where the
     built frame and the redrawn one differ by a frame of animation, and a right video failed as "33% off"."""
-    busy = [(c[0], c[0] + 0.25) for c in cards] + [(c[0], c[0] + 0.1) for c in caps]
+    busy = [(c[0], c[0] + POP.get(c[2], 0.25)) for c in cards] + [(c[0], c[0] + 0.1) for c in caps]
     n = int((s + e) / 2 * fps)
     while any(a <= n / fps < b for a, b in busy) and (n + 1) / fps < e - 0.05:
         n += 1
@@ -3376,6 +3388,30 @@ class Preflight(unittest.TestCase):
         self.assertGreaterEqual(good['score_max'], preflight.GATE)              # critic: 92
         self.assertLessEqual(bad['score_max'], 80)                              # critic: 72
         self.assertLessEqual({'A5', 'C1', 'C3', 'E3', 'F2'}, {f['item'] for f in bad['fails']})
+
+
+class CardsFinish(unittest.TestCase):
+    def test_every_card_is_cached_only_when_its_pop_in_is_over(self):
+        """The title card used to freeze at 70% strength: cached at 0.25 s, animating until 0.5 s."""
+        import numpy as np
+        for kind, params in (('doc', dict(name='EP. 10', latin='Analysta', place='3 AM', zone='top')),
+                             ('text', dict(lines=[['SIGNED.', 60, '#ffd400']], zone='top'))):
+            engine._OV.clear()
+            engine.overlay_at(engine.POP.get(kind, .25) + .01, [], [(0, 4, kind, params)])
+            got = engine.overlay_at(2.0, [], [(0, 4, kind, params)])
+            a = np.asarray(engine.gfx.CARDS[kind](2.0, **params)).astype(int)
+            x0, y0, x1, y1, rgb, inv = got
+            self.assertEqual(int(np.abs((255 - inv[..., 0].astype(int)) - a[y0:y1, x0:x1, 3]).max()), 0, kind)
+
+
+class Workers(unittest.TestCase):
+    def test_helpers_start_fresh_never_as_a_copy(self):
+        """A forked helper next to the running word check froze the Ep 10 build for good."""
+        with engine.workers(1) as ex:
+            self.assertEqual(ex._mp_context.get_start_method(), 'spawn')
+            self.assertEqual(ex.submit(abs, -3).result(timeout=60), 3)
+        src = open(engine.__file__).read()
+        self.assertEqual(src.count('ProcessPoolExecutor('), 1, 'use workers(), not a bare pool')
 
 
 class WarpGate(unittest.TestCase):
@@ -6139,6 +6175,15 @@ import sys
 
 from . import sampler
 
+SETTLE = 7      # the soft background of a still turns crisp in these first frames (Ep 10, Dec 27)
+
+
+def lengths(want, settle=None):
+    """(frames to make, opening frames to throw away) so that `want` good frames are left; the longest take is 121."""
+    settle = SETTLE if settle is None else settle
+    make = sampler.fit_frames(want + settle)
+    return make, max(0, min(settle, make - want))
+
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='motion', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -6149,9 +6194,10 @@ def main(argv=None):
     ap.add_argument('--size', default='544x960', help='544x960 is what polish.py takes in; sides divide by 32')
     ap.add_argument('--raw-color', action='store_true', help="keep the model's own colours")
     ap.add_argument('--echo', type=int, default=0, help='how many extra times every frame looks at the still (keeps faces)')
+    ap.add_argument('--settle', type=int, default=None, help='opening frames to make and throw away (default 7)')
     a = ap.parse_args(argv)
     width, height = map(int, a.size.lower().split('x'))
-    frames = sampler.fit_frames(a.frames)
+    frames, settle = lengths(a.frames, a.settle)
     sampler.grid(width, height, frames)                    # bad sizes fail here, not ten minutes in
     if not os.path.exists(a.still):
         sys.exit(f'motion: no such still: {a.still}')
@@ -6159,7 +6205,7 @@ def main(argv=None):
     if not wan.ready():
         sys.exit(f'motion: weights missing in {wan.HOME} (run social/studio/setup_film.sh)')
     wan.generate(a.still, a.prompt, a.out, width, height, frames, [int(s) for s in a.seeds.split(',')],
-                 hold_color=not a.raw_color, echo=a.echo)
+                 hold_color=not a.raw_color, echo=a.echo, settle=settle)
 
 
 if __name__ == '__main__':
@@ -6848,6 +6894,15 @@ class Color(unittest.TestCase):
 
 
 class Command(unittest.TestCase):
+    def test_the_unsettled_opening_is_made_and_thrown_away(self):
+        from motion.__main__ import lengths
+        for want in (17, 37, 41, 77):
+            make, drop = lengths(want)
+            self.assertEqual((make - 1) % 4, 0); self.assertEqual(drop, 7); self.assertGreaterEqual(make - drop, want)
+        self.assertEqual(lengths(121), (121, 0))                 # already the longest take: nothing to spare
+        self.assertEqual(lengths(118), (121, 3))
+        self.assertEqual(lengths(41, 0), (41, 0))
+
     def test_bad_input_fails_before_any_weights_load(self):
         from motion.__main__ import main
         with self.assertRaises(ValueError):
@@ -6965,8 +7020,9 @@ def load_motion():
 
 
 def generate(still, prompt, out, width=544, height=960, frames=73, seeds=(7,), keep_latents=False, hold_color=True,
-             echo=0):
-    """One still, one prompt, any number of seeds (the big nets load once). Returns the clips written."""
+             echo=0, settle=0):
+    """One still, one prompt, any number of seeds (the big nets load once). Returns the clips written.
+    `settle`: that many opening frames are left out of the clip (light and colour are still matched to the picture)."""
     shape = sampler.grid(width, height, frames)
     torch.set_num_threads(os.cpu_count() or 4)
     t0 = time.time()
@@ -6999,7 +7055,7 @@ def generate(still, prompt, out, width=544, height=960, frames=73, seeds=(7,), k
         t = time.time()
         path = out if len(seeds) == 1 else f'{os.path.splitext(out)[0]}-{seed}.mp4'
         shots = decode(vae, lat)
-        write(path, color.hold(shots) if hold_color else shots)
+        write(path, (color.hold(shots) if hold_color else shots)[settle:])
         made.append(path)
         log(f'pixels {time.time() - t:.0f}s -> {path}')
     log(f'total {time.time() - t0:.0f}s')
@@ -7538,7 +7594,7 @@ Writes <project>/shots/<id>/{still.png, take.mp4, final.mp4, report.json} and a 
 shots.json: {"shots": [{"id","kind":"ltx|rig","frames":N,"jake":true,"prompt","init","strengths":[..],
               "motion","cam":"push","fx":"","engine":""}...]}   (kind "ltx" = any generated take; old name kept)
 """
-import argparse, glob, json, math, os, shutil, subprocess, sys
+import argparse, re, glob, json, math, os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PY = os.path.expanduser('~/.venvs/jv/bin/python')
@@ -7675,6 +7731,18 @@ JAKE_LOOK = ('The young man has a long oval face, a very large bulbous rounded n
              'tousled dark-brown hair. ')
 
 
+CAMERA = re.compile(r'(?:^|(?<=[.!?])\s+)[^.!?]*\bcamera\b[^.!?]*[.!?]?', re.I)
+PUSH = re.compile(r'\b(push|dolly|dollies|zoom|move|moves|creep|creeps)\w*\b', re.I)
+
+
+def hold_camera(motion):
+    """(motion without its camera sentence, was a push-in asked for?). `echo` ties every frame to the still's layout, so
+    a moving camera leaves a see-through copy of the still behind (Ep 10 Dec 27: double hair on the note shot). The
+    model gets a locked camera; finish() does the push on the finished frames, where nothing can ghost."""
+    said = ' '.join(CAMERA.findall(motion))
+    return CAMERA.sub('', motion).strip().rstrip('.') + '. The camera holds still', bool(PUSH.search(said))
+
+
 def wan_take(sh_, still, raw, need, seed, log):
     """FastWan 2.2 5B (motion/): real body movement, 0 credits. No end pin, so nothing to cut off at the end.
     `echo` makes every frame listen to the still a bit more: better likeness, same movement (Dec 25). `"light": "live"`
@@ -7682,7 +7750,7 @@ def wan_take(sh_, still, raw, need, seed, log):
     sh([PY, '-m', 'motion', still, raw, '--frames', need + TAIL, '--seeds', seed, '--echo', sh_.get('echo', 2),
         *(['--raw-color'] if sh_.get('light') == 'live' else []), '--prompt',
         f"3D animated film, soft cinematic lighting. "
-        f"{JAKE_LOOK if sh_.get('jake', True) else ''}{sh_['prompt']}. {sh_['motion']}. Natural soft colors."], log, cwd=HERE)
+        f"{JAKE_LOOK if sh_.get('jake', True) else ''}{sh_['prompt']}. {hold_camera(sh_['motion'])[0]}. Natural soft colors."], log, cwd=HERE)
 
 
 def ltx_take(sh_, still, raw, need, seed, log):
@@ -7839,14 +7907,65 @@ def camera_push(take, log, amt=0.07):
     return out if os.path.exists(out) else take
 
 
+def tone_curve(ref, got, lo=0.6, hi=1.7):
+    """One 256-step curve per color channel that gives `got` (first frames of a take) the tones of `ref` (its still).
+    Slope is held between lo and hi, so no banding and no crushed blacks."""
+    import numpy as np
+    q = np.linspace(1, 99, 25)
+    lut = np.zeros((1, 256, 3), np.uint8)
+    for c in range(3):
+        x, y = np.percentile(got[..., c], q), np.percentile(ref[..., c], q)
+        x, keep = np.unique(x.round(2), return_index=True)
+        if len(x) < 3:
+            lut[0, :, c] = np.arange(256); continue
+        f = np.interp(np.arange(256), np.r_[0, x, 255], np.r_[0, y[keep], 255])
+        f = np.convolve(np.pad(f, 12, mode='reflect', reflect_type='odd'), np.ones(25) / 25, 'valid')
+        f = f[0] + np.r_[0, np.cumsum(np.clip(np.diff(f), lo, hi))]
+        lut[0, :, c] = np.clip(f + np.median(np.interp(x, np.arange(256), f) * -1 + y[keep]), 0, 255).round()
+    return lut
+
+
+def tone_match(still, clip, log, out=None, ref_clip=None):
+    """Give a finished take the light of its still. The motion model darkens shadows and pushes contrast (Dec 27, Ep 10:
+    brightness 0.38 against 0.44 in the still), so a cut from a still to its own take looked like a lamp going out.
+    One fixed curve for the whole take: it can never flicker. ref_clip: measure on that clip (for a crop of a take)."""
+    import cv2
+    import numpy as np
+    cap = cv2.VideoCapture(ref_clip or clip)
+    first = [f for ok, f in (cap.read() for _ in range(3)) if ok]; cap.release()
+    ref = cv2.imread(still)
+    if ref is None or not first:
+        return clip
+    small = lambda f: cv2.resize(f, (270, 480), interpolation=cv2.INTER_AREA)
+    lut = tone_curve(small(ref), np.concatenate([small(f) for f in first]))
+    cap = cv2.VideoCapture(clip); w, h, fps = int(cap.get(3)), int(cap.get(4)), cap.get(5) or 24
+    out = out or clip; tmp = out + '.tone.mp4'
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{w}x{h}', '-r', str(fps),
+                            '-i', '-', '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
+    while True:
+        ok, f = cap.read()
+        if not ok:
+            break
+        enc.stdin.write(cv2.LUT(f, lut).tobytes())
+    enc.stdin.close(); cap.release()
+    if enc.wait() == 0:
+        os.replace(tmp, out)
+        with open(log, 'a') as g:
+            g.write(f'\ntone match: {os.path.basename(out)} -> {os.path.basename(still)}\n')
+    return out
+
+
 def finish(sh_, d, take, log):
     out = os.path.join(d, 'final.mp4')
     if not os.path.exists(out):
         take = stretch(take, int(sh_['frames']) + 4, log)
-        if sh_.get('push', stillness(take) > 0.3):
+        if sh_.get('push', stillness(take) > 0.3 or hold_camera(sh_.get('motion', ''))[1]):
             take = camera_push(take, log, sh_.get('push_amt', 0.07))
         sh([PY, f'{HERE}/polish.py', take, out, '--sr', 'anime', '--grain', 0, '--fps', 24, '--max', int(sh_['frames']) + 4,
             '--pre', 540], log)
+        still = os.path.join(d, 'still.png')
+        if os.path.exists(out) and os.path.exists(still) and sh_.get('tone', True):
+            tone_match(still, out, log)
     return out if os.path.exists(out) else None
 
 
@@ -11611,6 +11730,35 @@ class Gates(unittest.TestCase):
         self.assertTrue(D.passes({**GOOD, 'same': 0.966, 'keeps': 0.91}, {}))    # turns to profile, still Jake (Dec 26)
         self.assertFalse(D.passes({**GOOD, 'same': 0.966, 'keeps': 0.70}, {}))   # someone else halfway through
 
+    def test_tone_match_gives_a_take_the_light_of_its_still(self):
+        """Dec 27: the motion model darkens shadows; a cut from the still to its take looked like a lamp going out."""
+        import cv2
+        import numpy as np
+        d = tempfile.mkdtemp()
+        try:
+            y, x = np.mgrid[0:480, 0:270]
+            still = np.dstack([(40 + x * .6), (60 + y * .35), (50 + (x + y) * .25)]).astype(np.uint8)
+            dark = np.clip((still.astype(float) - 128) * 1.25 + 100, 0, 255).astype(np.uint8)
+            cv2.imwrite(d + '/still.png', still)
+            v = cv2.VideoWriter(d + '/final.mp4', cv2.VideoWriter_fourcc(*'mp4v'), 24, (270, 480))
+            for _ in range(8):
+                v.write(dark)
+            v.release()
+            D.tone_match(d + '/still.png', d + '/final.mp4', d + '/log.txt')
+            cap = cv2.VideoCapture(d + '/final.mp4'); got = [f for ok, f in (cap.read() for _ in range(20)) if ok]
+            self.assertEqual(len(got), 8)
+            self.assertGreater(abs(float(dark.mean()) - float(still.mean())), 15)
+            self.assertLess(abs(float(got[5].mean()) - float(still.mean())), 5)
+        finally:
+            shutil.rmtree(d)
+
+    def test_tone_curve_never_bands_or_folds(self):
+        import numpy as np
+        r = np.random.RandomState(1)
+        lut = D.tone_curve(r.randint(0, 255, (50, 50, 3)), r.randint(90, 110, (50, 50, 3))).astype(int)[0]
+        self.assertTrue((np.diff(lut, axis=0) >= 0).all())
+        self.assertLessEqual(int(np.diff(lut, axis=0).max()), 2)
+
     def test_no_jake_no_face_gate(self):
         self.assertTrue(D.passes({**GOOD, 'jake': 0.0, 'eyes': 1.0}, {'jake': False}))
 
@@ -11620,6 +11768,13 @@ class Gates(unittest.TestCase):
 
 
 class Words(unittest.TestCase):
+    def test_camera_moves_go_to_the_finish_not_the_model(self):
+        """Ep 10: 'the camera slowly pushes in' + echo = ghost hair. The model never hears a camera move."""
+        self.assertEqual(D.hold_camera('He reads. The camera slowly pushes in to his face'), ('He reads. The camera holds still', True))
+        self.assertEqual(D.hold_camera('He runs. The camera holds still'), ('He runs. The camera holds still', False))
+        self.assertEqual(D.hold_camera('He runs fast'), ('He runs fast. The camera holds still', False))
+        self.assertEqual(D.hold_camera('The camera zooms in. He gasps.'), ('He gasps. The camera holds still', True))
+
     def test_jake_is_described_only_when_he_is_there(self):
         got = []; keep = D.sh; D.sh = lambda args, log, cwd=None: got.append(list(map(str, args)))
         try:

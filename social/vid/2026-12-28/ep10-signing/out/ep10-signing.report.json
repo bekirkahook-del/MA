@@ -1,0 +1,130 @@
+{
+ "out": "/home/user/MA/social/vid/2026-12-28/ep10-signing/out/ep10-signing.mp4",
+ "duration": 30.72,
+ "shots": 15,
+ "rendered": 2,
+ "cached": 13,
+ "segments_drawn": 2,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 19.9,
+  "composite": 14.0,
+  "audio+mux": 1.1,
+  "total": 43.6
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 24.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 30.71
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "30.71 vs 30.72"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.1
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.4
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "29.2 MB"
+  },
+  "_all_pass": true,
+  "every word is heard right": {
+   "pass": true,
+   "value": []
+  },
+  "right text on screen": {
+   "pass": true,
+   "value": []
+  }
+ },
+ "hearing": {
+  "lufs": -14.1,
+  "checked": true,
+  "voice_misses": [],
+  "mix_misses_first": [
+   [
+    "pen hovers",
+    "penovers",
+    3.73,
+    4.74
+   ]
+  ],
+  "mix_misses_left": [],
+  "dips": [
+   [
+    3.38,
+    4.86,
+    0.3
+   ]
+  ]
+ },
+ "credits": {
+  "voice": 173,
+  "sfx": 7,
+  "stills_new": 9,
+  "stills_credits": 3308,
+  "talk_shots": 1,
+  "motion_engine_shots": 10
+ },
+ "captions": [
+  "Would you work",
+  "all night for 3 words?",
+  "3 AM.",
+  "Every pen hovers.",
+  "The deal...",
+  "signs.",
+  "Closing is months",
+  "away.",
+  "Nobody cares.",
+  "Then,",
+  "the VP makes",
+  "a sound unknown",
+  "to science.",
+  "Good work,",
+  "Jake.",
+  "He is fine.",
+  "Dawn.",
+  "He tells his roommate.",
+  "She said good work.",
+  "With her mouth.",
+  "Then,",
+  "a note.",
+  "Four words."
+ ],
+ "sheet": "/home/user/MA/social/vid/2026-12-28/ep10-signing/out/ep10-signing.sheet.jpg",
+ "build": "a582ee22"
+}

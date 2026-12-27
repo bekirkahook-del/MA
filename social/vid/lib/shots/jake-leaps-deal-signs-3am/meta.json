@@ -1,0 +1,25 @@
+{
+ "name": "jake-leaps-deal-signs-3am",
+ "tags": [
+  "office",
+  "night",
+  "conference",
+  "cheer",
+  "deal",
+  "signed",
+  "tyler",
+  "priya",
+  "leap",
+  "win"
+ ],
+ "jake": true,
+ "note": "Jake leaps up with both fists, Tyler wakes, Priya keeps signing. New engine, seed 21.",
+ "frames": 43,
+ "source": "../../../../../../tmp/claude-0/s/607946617865/scratchpad/ep10/shots/b_signs",
+ "prompt": "He sits in the middle of a long table in a bright glass-walled bank conference room at night, bright ceiling lights, paper coffee cups on the table, in a white shirt and navy tie. On the right sits Priya, a woman in her late thirties with sleek black hair in a low bun, brown skin, gold stud earrings and a charcoal blazer over a cream blouse. On the left a tired man with messy sandy blond hair, stubble, a light blue shirt and a burgundy tie rests his cheek on his hand",
+ "motion": "He suddenly jumps up from his chair, throws both arms high in the air and shouts with joy with a huge open smile. The blond man wakes up, blinks and lazily lifts one thumb. Priya calmly signs her page. The camera holds still",
+ "kind": "ltx",
+ "jake_id": 0.892,
+ "engine": "wan",
+ "added": "2026-12-27"
+}

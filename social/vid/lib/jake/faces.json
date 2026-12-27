@@ -808,6 +808,124 @@
     ]
    ]
   },
+  "conf-3am-signing-breath.jpg": {
+   "box": [
+    0.36,
+    0.3,
+    0.66,
+    0.48
+   ],
+   "set": "conference-3am",
+   "outfit": "white shirt, loose navy tie",
+   "look": "camera",
+   "mood": "holding breath, nervous"
+  },
+  "conf-priya-good-work.jpg": {
+   "box": [
+    0.66,
+    0.34,
+    0.96,
+    0.53
+   ],
+   "set": "conference-3am",
+   "outfit": "white shirt, loose navy tie",
+   "look": "off-left",
+   "mood": "teary proud",
+   "others": [
+    [
+     0.18,
+     0.28,
+     0.45,
+     0.44
+    ]
+   ]
+  },
+  "conf-priya-explains.jpg": {
+   "box": [
+    0.19,
+    0.28,
+    0.45,
+    0.44
+   ],
+   "set": "conference-3am",
+   "outfit": "white shirt, loose navy tie",
+   "look": "off-right",
+   "mood": "Priya (VP) rare half-smile",
+   "others": [
+    [
+     0.66,
+     0.34,
+     0.96,
+     0.53
+    ]
+   ],
+   "warn": "the rigged face is Priya, not Jake"
+  },
+  "conf-good-work-tearup.jpg": {
+   "box": [
+    0.36,
+    0.4,
+    0.86,
+    0.62
+   ],
+   "set": "conference-3am",
+   "outfit": "white shirt, loose navy tie",
+   "look": "off-left",
+   "mood": "tear, proud smile"
+  },
+  "car-dawn-group-chat.jpg": {
+   "box": [
+    0.47,
+    0.29,
+    0.86,
+    0.48
+   ],
+   "set": "town-car-dawn",
+   "outfit": "white shirt, loose navy tie",
+   "look": "off-left",
+   "mood": "huge proud grin, typing"
+  },
+  "apt-dawn-dev-asleep.jpg": {
+   "box": [
+    0.3,
+    0.32,
+    0.56,
+    0.48
+   ],
+   "set": "apartment-dawn",
+   "outfit": "white shirt, loose navy tie, jacket on shoulder",
+   "look": "camera",
+   "mood": "excited whisper",
+   "others": [
+    [
+     0.62,
+     0.43,
+     0.92,
+     0.57
+    ]
+   ]
+  },
+  "apt-dawn-dev-snore.jpg": {
+   "box": [
+    0.62,
+    0.43,
+    0.92,
+    0.57
+   ],
+   "set": "apartment-dawn",
+   "outfit": "white shirt, loose navy tie, jacket on shoulder",
+   "look": "up",
+   "mood": "Dev asleep, mouth open",
+   "others": [
+    [
+     0.3,
+     0.32,
+     0.56,
+     0.48
+    ]
+   ],
+   "warn": "the rigged face is Dev (roommate), not Jake"
+  },
   "conf-signing-pen-stare.jpg": {
    "box": [
     0.32,
@@ -820,7 +938,7 @@
    "look": "camera",
    "mood": "nervous wide stare"
   },
-  "conf-priya-good-work.jpg": {
+  "conf-priya-stiff-pat.jpg": {
    "box": [
     0.61,
     0.31,
@@ -887,7 +1005,7 @@
  "cab-rearview-driver-judge.jpg": 0.51,
  "office-nye-fireworks-chloe.jpg": 0.5,
  "conf-signing-pen-stare.jpg": 0.555,
- "conf-priya-good-work.jpg": 0.485,
+ "conf-priya-stiff-pat.jpg": 0.485,
  "couch-dev-gymbag-dawn.jpg": 0.44,
  "conf-good-work-jake-closeup.jpg": 0.573
 }

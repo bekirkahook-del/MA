@@ -51,7 +51,7 @@ def main():
     words = voice.load_words(v['words'])
     x = voice.decode(v['file'])
     t = v.get('tighten', {'max_gap': 0.32, 'keep': 0.2})
-    x, words = voice.tighten(x, words, t.get('max_gap', 0.32), t.get('keep', 0.2))
+    x, words = voice.tighten(x, words, t.get('max_gap', 0.32), t.get('keep', 0.2), hold=t.get('hold'))
     total = len(x) / voice.SR + P.get('tail', 0.6)
     clock = Clock(words, total)
 

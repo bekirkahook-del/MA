@@ -723,7 +723,9 @@ def overlay_at(sec, caps, cards):
         if s <= sec < e:
             age = sec - s
             state = round(age * 30) if age < POP.get(kind, 0.25) else int(age / 0.4) % 3 if kind == 'suspense' else (
-                gfx.cta_state(age, params.get('line_at')) if kind == 'cta' else 'static')
+                gfx.cta_state(age, params.get('line_at')) if kind == 'cta' else
+                # Ep 10: a group chat types its bubbles in one by one; caching it as 'static' froze the first bubble
+                round(age * 12) if kind == 'chat' and age < len(params.get('msgs') or ()) * params.get('step', .75) + .3 else 'static')
             active.append(('card', k, state, age))
             if not params.get('caps_free'):   # APOLLO Dec 16: a chip that ends above the caption band (y 1250) leaves captions in place
                 busy.add(params['zone'])

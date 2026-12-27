@@ -48,7 +48,9 @@
  "cab-rearview-driver-judge.jpg": {"mood": "deadpan"},
  "office-nye-pencils-down.jpg": {"mood": "happy"},
  "conf-signing-pen-stare.jpg": {"mood": "panic", "hands": [{"at": [0.355, 0.605], "r": 0.13, "dy": -0.05, "dx": 0.01, "rot": -4, "piv": [0.27, 0.7]}, {"at": [0.7, 0.8], "r": 0.14, "dy": -0.02, "dx": 0.0, "rot": 2, "piv": [0.8, 0.74]}]},
- "conf-priya-good-work.jpg": {"mood": "shock"},
+ "conf-priya-stiff-pat.jpg": {"mood": "shock"},
  "couch-dev-gymbag-dawn.jpg": {"mood": "happy", "hands": [{"at": [0.17, 0.42], "r": 0.13, "dx": -0.02, "dy": -0.08, "rot": 4, "piv": [0.26, 0.54]}, {"at": [0.87, 0.42], "r": 0.13, "dx": 0.02, "dy": -0.08, "rot": -4, "piv": [0.77, 0.54]}]},
- "conf-good-work-jake-closeup.jpg": {"mood": "shock"}
+ "conf-good-work-jake-closeup.jpg": {"mood": "shock"},
+ "conf-priya-explains.jpg": {"mood": "deadpan", "eyes": false},
+ "apt-dawn-dev-snore.jpg": {"mood": "sleep", "eyes": false}
 }

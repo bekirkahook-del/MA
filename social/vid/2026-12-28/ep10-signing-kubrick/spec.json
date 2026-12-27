@@ -1,0 +1,325 @@
+{
+ "series": true,
+ "title": "Ep 10: Signing (nature doc)",
+ "out": "out/ep10-signing.mp4",
+ "fps": 24,
+ "grade": "film",
+ "voice": {
+  "file": "vo/vo.mp3",
+  "words": "vo/words.json",
+  "tighten": {
+   "max_gap": 0.45,
+   "keep": 0.3,
+   "hold": {
+    "Jake.": 0.9,
+    "chat.": 1.2
+   }
+  }
+ },
+ "tail": 1.9,
+ "music": {
+  "file": "../../2026-12-08/nyc/music.mp3",
+  "gain": 0.2
+ },
+ "whoosh": "../../lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.12,
+ "cut_punch": 0,
+ "clip_push": 0.025,
+ "credits": {
+  "voice": 150,
+  "stills_new": 4,
+  "talk_shots": 1
+ },
+ "captions": {
+  "replace": {},
+  "highlight": [
+   "breathes.",
+   "closing.",
+   "listens.",
+   "Jake.",
+   "chat.",
+   "partner",
+   "not.",
+   "note."
+  ],
+  "phrases": [
+   [
+    "Three a.m.",
+    "3 AM."
+   ],
+   [
+    "Six a.m.",
+    "6 AM."
+   ]
+  ]
+ },
+ "sfx": [
+  {
+   "file": "../../lib/sfx/buzz.mp3",
+   "at": "w:call.+0.05",
+   "gain": 0.4
+  },
+  {
+   "file": "../../lib/sfx/scratch.mp3",
+   "at": "w:listens.+0.05",
+   "gain": 0.16
+  },
+  {
+   "file": "../../lib/sfx/slide.mp3",
+   "at": "w:tells-0.1",
+   "gain": 0.25
+  },
+  {
+   "file": "../../lib/sfx/rimshot.mp3",
+   "at": "w:not.#2+0.05",
+   "gain": 0.12
+  }
+ ],
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../lib/jake/conf-3am-signing-breath.jpg",
+   "at": 0,
+   "zoom": [
+    1.5,
+    1.0,
+    0.39,
+    1.3
+   ],
+   "act": {
+    "mood": "focus"
+   },
+   "move": "punch"
+  },
+  {
+   "type": "still",
+   "img": "../../lib/jake/conf-3am-signing-breath.jpg",
+   "at": "w:Nobody-0.1",
+   "zoom": [
+    1.0,
+    1.12,
+    0.05,
+    1.6
+   ],
+   "act": {
+    "mood": "panic",
+    "size": 0.6
+   },
+   "move": "punch"
+  },
+  {
+   "type": "still",
+   "img": "../../lib/jake/conf-priya-explains.jpg",
+   "at": "w:The#2-0.1",
+   "zoom": [
+    1.0,
+    1.08,
+    0.42,
+    5.6
+   ],
+   "act": {
+    "mood": "deadpan",
+    "size": 1.2
+   },
+   "punch": "w:listens."
+  },
+  {
+   "type": "still",
+   "img": "../../lib/jake/conf-priya-good-work.jpg",
+   "at": "w:Then,-0.1",
+   "zoom": [
+    1.06,
+    1.0,
+    0.45,
+    2.4
+   ],
+   "act": {
+    "mood": "happy",
+    "size": 0.8
+   }
+  },
+  {
+   "type": "still",
+   "img": "../../lib/jake/conf-good-work-tearup.jpg",
+   "at": "w:no-0.1",
+   "zoom": [
+    1.0,
+    1.12,
+    0.48,
+    3.3
+   ],
+   "act": {
+    "mood": "sad",
+    "size": 0.8
+   }
+  },
+  {
+   "type": "still",
+   "img": "../../lib/jake/car-dawn-group-chat.jpg",
+   "at": "w:Six-0.1",
+   "zoom": [
+    1.0,
+    1.1,
+    0.4,
+    4.6
+   ],
+   "act": {
+    "mood": "happy"
+   }
+  },
+  {
+   "type": "talk",
+   "img": "../../lib/jake/apt-dawn-dev-asleep.jpg",
+   "at": "w:Dev.-0.15",
+   "zoom": [
+    1.15,
+    1.18,
+    0.42,
+    1.0
+   ],
+   "latentsync": 0,
+   "body": 0
+  },
+  {
+   "type": "still",
+   "img": "../../lib/jake/apt-dawn-dev-snore.jpg",
+   "at": "w:He#2-0.1",
+   "zoom": [
+    1.0,
+    1.12,
+    1.0,
+    7.2
+   ],
+   "act": {
+    "mood": "sleep",
+    "size": 1.3
+   },
+   "punch": "w:counter..."
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:Nobody-0.1",
+   "lines": [
+    "POV: your deal signs at 3 AM.",
+    "Guess who cares?"
+   ],
+   "zone": "lower",
+   "note": "Jake is fictional \u00b7 AI-generated",
+   "lint_ok": true
+  },
+  {
+   "kind": "notif",
+   "from": "w:call.",
+   "to": "w:The#2-0.1",
+   "app": "BeReal.",
+   "who": "Time to BeReal.",
+   "msg": "2 min left to capture a BeReal.",
+   "icon": [
+    12,
+    12,
+    12
+   ],
+   "zone": "top",
+   "y": 185
+  },
+  {
+   "kind": "doc",
+   "from": "w:The#2-0.1",
+   "to": "w:signing#2-0.1",
+   "name": "EP. 10: SIGNING",
+   "latin": "Analysta signatus",
+   "place": "Native habitat: the conference room, 3 AM",
+   "zone": "lower"
+  },
+  {
+   "kind": "text",
+   "from": "w:signing#2-0.1",
+   "to": "w:Then,-0.1",
+   "lines": [
+    [
+     "SIGNED.",
+     96,
+     "yel"
+    ],
+    [
+     "closing: months away",
+     44,
+     "white"
+    ]
+   ],
+   "zone": "lower"
+  },
+  {
+   "kind": "text",
+   "from": "w:Six-0.1",
+   "to": "w:home.-0.15",
+   "lines": [
+    [
+     "THE CAR HOME",
+     76,
+     "yel"
+    ],
+    [
+     "the one perk he actually uses",
+     40,
+     "white"
+    ]
+   ],
+   "zone": "lower"
+  },
+  {
+   "kind": "chat",
+   "from": "w:home.-0.1",
+   "to": "w:Dev.-0.15",
+   "title": "the boys",
+   "msgs": [
+    [
+     "Jake",
+     "WE SIGNED THE DEAL"
+    ],
+    [
+     "Ryan",
+     "signed what. a lease??"
+    ],
+    [
+     "Marcus",
+     "bro is SO cooked"
+    ]
+   ],
+   "step": 0.7,
+   "x0": 30,
+   "x1": 490,
+   "size": 40,
+   "zone": "top"
+  },
+  {
+   "kind": "note",
+   "from": "w:counter...-0.05",
+   "to": "end",
+   "lines": [
+    "Let's talk",
+    "this weekend."
+   ],
+   "sign": "- M",
+   "size": 50,
+   "y": 450,
+   "zone": "top",
+   "x": 820,
+   "tilt": -4
+  },
+  {
+   "kind": "cta",
+   "from": "w:note.-0.3",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com",
+    "Next episode: Saturday noon \u00b7 AI-animated"
+   ]
+  }
+ ],
+ "max_tail": 2.0
+}

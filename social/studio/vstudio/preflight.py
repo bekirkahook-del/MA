@@ -94,7 +94,7 @@ def analyze(path, auto=True, words=None):
         t = v.get('tighten', {'max_gap': .32, 'keep': .2})
         words = voice.load_words(v['words'])
         if t:
-            x, words = voice.tighten(x, words, t.get('max_gap', .32), t.get('keep', .2), sr=8000)
+            x, words = voice.tighten(x, words, t.get('max_gap', .32), t.get('keep', .2), sr=8000, hold=t.get('hold'))
         vo_dur = len(x) / 8000
     total = vo_dur + spec.get('tail', .5)
     said = ' '.join(w[0] for w in words)
@@ -195,12 +195,36 @@ def analyze(path, auto=True, words=None):
         Wn('B1', 'first frame is not a known Jake face', 'open on a library still or add its face box to faces.json')
 
     # ================= C picture
+    hair = {}
     for k, s in enumerate(shots):
         obs = layout.obstacles(sec[k], sec[k + 1], cards, caps, pref)
         for what, (secs, worst) in layout.overlaps(s, sec[k], sec[k + 1], obs).items():
             if secs >= .35 and worst >= .08:
                 F('C1', f'{what} covers {worst:.0%} of his face for {secs:.1f}s in shot {k} ({os.path.basename(s.get("img") or s.get("src") or "")}, {sec[k]:.1f}s)',
                   'use a still with the face higher or smaller (vstudio stills), or shorten the card')
+        # KUBRICK Ep 10 (Dec 27): Ep 9's doc card brushed the top of Jake's hair at 3 s and passed, because the face box starts
+        # at the brow. HAIR = the band above the brow (45% of the face height); a card sitting in it for 0.3 s+ is flagged,
+        # and so is a card over a second face in the still (faces.json "others": Priya, Dev, Chloe).
+        rec = layout.info(s)
+        if rec and s.get('type', 'still') in ('still', 'talk'):
+            n = max(1, int((sec[k + 1] - sec[k]) / .1))
+            for i in range(n):
+                t = (i + .5) * (sec[k + 1] - sec[k]) / n
+                f = layout.face_px(s, t, sec[k + 1] - sec[k])
+                fh = f[3] - f[1]
+                for y0, y1, what, x0, x1, a, b in obs:
+                    if what == 'caption' or not (a <= sec[k] + t < b):
+                        continue
+                    if min(f[2], x1) - max(f[0], x0) > .2 * (f[2] - f[0]) and y1 > f[1] - .45 * fh and y0 < f[1]:
+                        hair.setdefault((k, what), [0, sec[k] + t])[0] += (sec[k + 1] - sec[k]) / n
+            for ob in rec.get('others') or []:
+                sh = dict(s, face=ob)
+                for what, (secs, worst) in layout.overlaps(sh, sec[k], sec[k + 1], obs).items():
+                    if secs >= .35 and worst >= .15 and what != 'caption':
+                        Wn('C1', f'{what} covers {worst:.0%} of the second face in shot {k} for {secs:.1f}s', 'move the card off Priya/Dev/Chloe too')
+    for (k, what), (secs, at) in hair.items():
+        if secs >= .3:
+            Wn('C1', f'{what} sits on Jake\'s hair in shot {k} for {secs:.1f}s (from {at:.1f}s)', 'move the card up/down or start the shot tighter (Ep 9 doc card, Dec 25)')
     for i, a in enumerate(meas):
         for b in meas[i + 1:]:
             lap = min(a[1], b[1]) - max(a[0], b[0])
@@ -212,6 +236,22 @@ def analyze(path, auto=True, words=None):
                   'different zones, or end one before the other starts')
         if a[2] == 'hook' and a[3].get('hide_captions') is False:
             F('C1', 'captions repeat the hook card under it', 'drop "hide_captions": false (Dec 16, 21)')
+        # KUBRICK Ep 10: Ep 9 hid "Pencils down. He is free." under the associate's email (hide_captions on a notif)
+        if a[2] not in ('hook', 'cta') and a[3].get('hide_captions'):
+            lost = [c for c in caps if c[0] < a[1] - .1 and c[1] > a[0] + .1]
+            if lost:
+                Wn('C5', f'{a[2]} card at {a[0]:.1f}s hides {len(lost)} caption(s) of spoken words', 'drop "hide_captions" (captions move to the free band)')
+    # KUBRICK Ep 10: "The car home." vanished: a text card held the lower band and the chat card the top band, so the
+    # caption had nowhere to go (no card asked to hide it)
+    for c in caps:
+        mid = (c[0] + c[1]) / 2
+        on = [(k_, p_) for s_, e_, k_, p_ in cards if s_ <= mid < e_]
+        if any(p_.get('hide_captions', k_ == 'hook') or k_ == 'cta' for k_, p_ in on):
+            continue
+        busy = {p_.get('zone') for k_, p_ in on if not p_.get('caps_free')}
+        busy |= {'lower'} if busy & {'low', 'under'} else set()
+        if 'lower' in busy and ('top' in busy or 'center' in busy):
+            Wn('C5', f'caption "{c[2]}" at {c[0]:.1f}s has no free band (cards fill top and lower)', 'end one card earlier')
     for s, e, kind, p, bb, sizes in meas:
         k = max(i for i, x in enumerate(sec[:-1]) if x <= s + .05)
         if _cap(shots[k]) and bb and kind in ('text', 'title', 'rank') and bb[1] < 1100 and bb[3] > 420 and not p.get('caps_free'):
@@ -475,7 +515,7 @@ def fix(path):
             t = v.get('tighten', {'max_gap': .32, 'keep': .2})
             words = voice.load_words(v['words'])
             if t:
-                x, words = voice.tighten(x, words, t.get('max_gap', .32), t.get('keep', .2), sr=8000)
+                x, words = voice.tighten(x, words, t.get('max_gap', .32), t.get('keep', .2), sr=8000, hold=t.get('hold'))
             clock = engine.Clock(words, len(x) / 8000 + raw.get('tail', .5))
             mid = [(len(engine._norm(w[0])), i) for i, w in enumerate(words) if a + .8 <= w[1] <= b - .6]
             sh = [s for s in raw['shots'] if clock(s.get('at', 0)) <= a + .02]

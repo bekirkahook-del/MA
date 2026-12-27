@@ -1219,7 +1219,9 @@ def overlay_at(sec, caps, cards):
         if s <= sec < e:
             age = sec - s
             state = round(age * 30) if age < POP.get(kind, 0.25) else int(age / 0.4) % 3 if kind == 'suspense' else (
-                gfx.cta_state(age, params.get('line_at')) if kind == 'cta' else 'static')
+                gfx.cta_state(age, params.get('line_at')) if kind == 'cta' else
+                # Ep 10: a group chat types its bubbles in one by one; caching it as 'static' froze the first bubble
+                round(age * 12) if kind == 'chat' and age < len(params.get('msgs') or ()) * params.get('step', .75) + .3 else 'static')
             active.append(('card', k, state, age))
             if not params.get('caps_free'):   # APOLLO Dec 16: a chip that ends above the caption band (y 1250) leaves captions in place
                 busy.add(params['zone'])
@@ -1783,6 +1785,8 @@ def card_doc(age, name, latin='', place='', zone='lower', **_):
     g = np.zeros((H, W), np.float32); y0, y1 = max(0, y - 120), min(H, y + 300)
     ramp = np.clip(np.minimum(np.arange(y0, y1) - y0, y1 - np.arange(y0, y1)) / 110.0, 0, 1)
     g[y0:y1, :] = (ramp * 0.55 * a)[:, None]
+    if zone in ('lower', 'low'):   # Ep 10: a full-width scrim reached the like/share rail (x > 960) in the lower zone
+        g[:, 900:] *= np.clip((950 - np.arange(900, W)) / 50.0, 0, 1)[None, :]
     img.putalpha(Image.fromarray(g.astype(np.uint8)))
     d = ImageDraw.Draw(img)
     sh = (0, 0, 0, int(a * 0.75))
@@ -1803,18 +1807,18 @@ def card_doc(age, name, latin='', place='', zone='lower', **_):
 CARDS = {'hook': card_hook, 'doc': card_doc, 'title': card_title, 'rank': card_rank, 'text': card_text,
          'suspense': card_suspense, 'cta': card_cta}
 
-def card_notif(age, app='Messages', who='Maya', msg='', zone='top', **_):
+def card_notif(age, app='Messages', who='Maya', msg='', zone='top', icon=(52, 199, 89), y=None, **_):
     """Phone lock-screen notification banner (Dec 12, Ep 4: a generated phone screen can't show who is texting;
     the banner makes the sender and the message read in 1 s). Slides down from the top, iOS-style frosted panel."""
     img = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(img)
     slide = min(1.0, max(0.0, age) / 0.28)
-    y0 = int({'top': 230, 'center': 760, 'lower': 1040}[zone] - (1 - slide) ** 2 * 260)
+    y0 = int((y if y is not None else {'top': 230, 'center': 760, 'lower': 1040}[zone]) - (1 - slide) ** 2 * 260)
     x0, x1, hgt = 60, W - 60, 230
     panel(img, (x0, y0, x1, y0 + hgt), 46, (245, 245, 250, int(240 * slide)))
     # app icon: green rounded square with a white speech bubble
     ix, iy = x0 + 36, y0 + 36
-    d.rounded_rectangle((ix, iy, ix + 64, iy + 64), 16, fill=(52, 199, 89, int(255 * slide)))
+    d.rounded_rectangle((ix, iy, ix + 64, iy + 64), 16, fill=rgb(icon) + (int(255 * slide),))   # Ep 10: BeReal = black
     d.ellipse((ix + 12, iy + 14, ix + 52, iy + 46), fill=(255, 255, 255, int(255 * slide)))
     d.polygon([(ix + 18, iy + 40), (ix + 14, iy + 54), (ix + 30, iy + 44)], fill=(255, 255, 255, int(255 * slide)))
     a = int(255 * slide)
@@ -1830,9 +1834,89 @@ def card_notif(age, app='Messages', who='Maya', msg='', zone='top', **_):
     d.text((x0 + 36, y0 + 190), msg, font=fit(d, msg, FONT_B, 44, x1 - x0 - 80), fill=(40, 40, 48, a), anchor='lm')
     return img
 
+HAND = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts', 'Caveat-Bold.ttf')   # OFL, handwriting
+
+
+def card_chat(age, title='group chat', msgs=(), zone='top', step=0.75, y=None, x0=70, x1=950, size=46, **_):
+    """Group chat overlay (KUBRICK Ep 10, Dec 27: VOICE.md "texts are punchlines"): a phone-style thread on top of a shot,
+    one bubble every `step` s with a typing dot first, so the roast lands as a read-along beat.
+    msgs = [[who, text], ...]; who 'Jake' (or 'me') = blue bubble on the right, anyone else = grey on the left with a name."""
+    img = Image.new('RGBA', (W, H))
+    d = ImageDraw.Draw(img)
+    y0 = int(y) if y is not None else {'top': 200, 'center': 600, 'lower': 900}[zone]
+    k_ = size / 46     # x0/x1/size: a narrow thread beside a face (Ep 10 car shot: face on the right half)
+    fb, fn, fh = font(FONT_B, size), font(FONT_B, int(28 * k_)), font(FONT_XB, int(34 * k_))
+    LH, PADV = int(62 * k_), int(46 * k_)
+    shown = [m for i, m in enumerate(msgs) if age >= i * step]
+    typing = len(shown) < len(msgs) and age - (len(shown) - 1) * step > step * .45
+    rows = []
+    for who, txt in shown:
+        me = who.lower() in ('jake', 'me')
+        lines = []
+        for w in str(txt).split():
+            t = (lines[-1] + ' ' + w) if lines else w
+            if lines and d.textlength(t, font=fb) <= x1 - x0 - 140:
+                lines[-1] = t
+            else:
+                lines.append(w)
+        rows.append((who, me, lines))
+    hgt = 96 + sum(LH * len(l) + PADV + (34 if not me else 0) + 16 for _, me, l in rows) + (80 if typing else 0) + 20
+    panel(img, (x0, y0, x1, y0 + hgt), 44, (18, 22, 34, 236))
+    d.text(((x0 + x1) / 2, y0 + 48), title, font=fh, fill=WHITE, anchor='mm')
+    d.line((x0 + 30, y0 + 92, x1 - 30, y0 + 92), fill=(70, 76, 96, 255), width=2)
+    yy = y0 + 112
+    for i, (who, me, lines) in enumerate(rows):
+        a = min(1.0, (age - i * step) / 0.15)
+        bw = max(d.textlength(l, font=fb) for l in lines) + 64
+        bh = LH * len(lines) + PADV
+        if not me:
+            d.text((x0 + 40, yy), who, font=fn, fill=(170, 180, 210, int(255 * a)))
+            yy += 34
+        bx0 = x1 - 30 - bw if me else x0 + 30
+        d.rounded_rectangle((bx0, yy, bx0 + bw, yy + bh), 34,
+                            fill=((52, 120, 246) if me else (58, 62, 80)) + (int(255 * a),))
+        for k, l in enumerate(lines):
+            d.text((bx0 + 32, yy + PADV // 2 + LH * k), l, font=fb, fill=(255, 255, 255, int(255 * a)))
+        yy += bh + 16
+    if typing:   # the next friend is typing...
+        d.rounded_rectangle((x0 + 30, yy, x0 + 170, yy + 64), 32, fill=(58, 62, 80, 255))
+        for k in range(3):
+            on = int(age * 6) % 3 == k
+            d.ellipse((x0 + 58 + 34 * k, yy + 22, x0 + 78 + 34 * k, yy + 42), fill=(230, 230, 240, 255 if on else 120))
+    return scale_about(img, pop(age, 0.2), ((x0 + x1) / 2, y0 + 60))
+
+
+def card_note(age, lines=(), sign='', zone='center', tilt=-3, y=None, size=104, x=None, **_):
+    """Handwritten note on paper (KUBRICK Ep 10: Maya's note on the counter). Typed, never AI-drawn, so it always reads."""
+    img = Image.new('RGBA', (W, H))
+    pw, ph = int(760 * size / 104), int((150 + 118 * len(lines) + (110 if sign else 0)) * size / 104)
+    note = Image.new('RGBA', (pw + 80, ph + 80))
+    nd = ImageDraw.Draw(note)
+    if SHADOW:
+        nd.rectangle((48, 56, pw + 48, ph + 56), fill=(0, 0, 0, 110))
+        note = note.filter(ImageFilter.GaussianBlur(14))
+        nd = ImageDraw.Draw(note)
+    nd.rectangle((40, 40, pw + 40, ph + 40), fill=(252, 249, 240, 255))
+    nd.line((40, 40 + ph // 2, pw + 40, 40 + ph // 2), fill=(232, 226, 210, 255), width=3)   # the fold
+    f = font(HAND if os.path.exists(HAND) else FONT_B, size)
+    yy = 40 + int(90 * size / 104)
+    for l in lines:
+        nd.text((40 + 70, yy), l, font=fit(nd, l, HAND if os.path.exists(HAND) else FONT_B, size, pw - 120), fill=(48, 44, 70, 255))
+        yy += int(118 * size / 104)
+    if sign:
+        nd.text((pw + 40 - 90, yy + 10), sign, font=f, fill=(48, 44, 70, 255), anchor='ra')
+    note = note.rotate(tilt, expand=True, resample=Image.BICUBIC)
+    cy = int(y) if y is not None else {'center': 760, 'top': 420, 'lower': 1000}[zone]
+    cx = W / 2 if x is None else x
+    img.alpha_composite(note, (int(cx - note.width / 2), int(cy - note.height / 2)))
+    return fade(scale_about(img, pop(age, 0.25), (cx, cy)), min(1.0, age / 0.2))
+
+
 ZONE_DEFAULT = {'hook': 'lower', 'doc': 'lower', 'title': 'center', 'rank': 'lower', 'text': 'lower', 'suspense': 'lower',
-                'cta': 'lower', 'notif': 'top'}
+                'cta': 'lower', 'notif': 'top', 'chat': 'top', 'note': 'center'}
 CARDS['notif'] = card_notif
+CARDS['chat'] = card_chat
+CARDS['note'] = card_note
 
 #@@ FILE vstudio/layout.py
 """Auto-layout: cards never cover Jake's face, never leave the safe zone, never get refused for a few pixels.
@@ -2684,7 +2768,7 @@ def analyze(path, auto=True, words=None):
         t = v.get('tighten', {'max_gap': .32, 'keep': .2})
         words = voice.load_words(v['words'])
         if t:
-            x, words = voice.tighten(x, words, t.get('max_gap', .32), t.get('keep', .2), sr=8000)
+            x, words = voice.tighten(x, words, t.get('max_gap', .32), t.get('keep', .2), sr=8000, hold=t.get('hold'))
         vo_dur = len(x) / 8000
     total = vo_dur + spec.get('tail', .5)
     said = ' '.join(w[0] for w in words)
@@ -2785,12 +2869,36 @@ def analyze(path, auto=True, words=None):
         Wn('B1', 'first frame is not a known Jake face', 'open on a library still or add its face box to faces.json')
 
     # ================= C picture
+    hair = {}
     for k, s in enumerate(shots):
         obs = layout.obstacles(sec[k], sec[k + 1], cards, caps, pref)
         for what, (secs, worst) in layout.overlaps(s, sec[k], sec[k + 1], obs).items():
             if secs >= .35 and worst >= .08:
                 F('C1', f'{what} covers {worst:.0%} of his face for {secs:.1f}s in shot {k} ({os.path.basename(s.get("img") or s.get("src") or "")}, {sec[k]:.1f}s)',
                   'use a still with the face higher or smaller (vstudio stills), or shorten the card')
+        # KUBRICK Ep 10 (Dec 27): Ep 9's doc card brushed the top of Jake's hair at 3 s and passed, because the face box starts
+        # at the brow. HAIR = the band above the brow (45% of the face height); a card sitting in it for 0.3 s+ is flagged,
+        # and so is a card over a second face in the still (faces.json "others": Priya, Dev, Chloe).
+        rec = layout.info(s)
+        if rec and s.get('type', 'still') in ('still', 'talk'):
+            n = max(1, int((sec[k + 1] - sec[k]) / .1))
+            for i in range(n):
+                t = (i + .5) * (sec[k + 1] - sec[k]) / n
+                f = layout.face_px(s, t, sec[k + 1] - sec[k])
+                fh = f[3] - f[1]
+                for y0, y1, what, x0, x1, a, b in obs:
+                    if what == 'caption' or not (a <= sec[k] + t < b):
+                        continue
+                    if min(f[2], x1) - max(f[0], x0) > .2 * (f[2] - f[0]) and y1 > f[1] - .45 * fh and y0 < f[1]:
+                        hair.setdefault((k, what), [0, sec[k] + t])[0] += (sec[k + 1] - sec[k]) / n
+            for ob in rec.get('others') or []:
+                sh = dict(s, face=ob)
+                for what, (secs, worst) in layout.overlaps(sh, sec[k], sec[k + 1], obs).items():
+                    if secs >= .35 and worst >= .15 and what != 'caption':
+                        Wn('C1', f'{what} covers {worst:.0%} of the second face in shot {k} for {secs:.1f}s', 'move the card off Priya/Dev/Chloe too')
+    for (k, what), (secs, at) in hair.items():
+        if secs >= .3:
+            Wn('C1', f'{what} sits on Jake\'s hair in shot {k} for {secs:.1f}s (from {at:.1f}s)', 'move the card up/down or start the shot tighter (Ep 9 doc card, Dec 25)')
     for i, a in enumerate(meas):
         for b in meas[i + 1:]:
             lap = min(a[1], b[1]) - max(a[0], b[0])
@@ -2802,6 +2910,22 @@ def analyze(path, auto=True, words=None):
                   'different zones, or end one before the other starts')
         if a[2] == 'hook' and a[3].get('hide_captions') is False:
             F('C1', 'captions repeat the hook card under it', 'drop "hide_captions": false (Dec 16, 21)')
+        # KUBRICK Ep 10: Ep 9 hid "Pencils down. He is free." under the associate's email (hide_captions on a notif)
+        if a[2] not in ('hook', 'cta') and a[3].get('hide_captions'):
+            lost = [c for c in caps if c[0] < a[1] - .1 and c[1] > a[0] + .1]
+            if lost:
+                Wn('C5', f'{a[2]} card at {a[0]:.1f}s hides {len(lost)} caption(s) of spoken words', 'drop "hide_captions" (captions move to the free band)')
+    # KUBRICK Ep 10: "The car home." vanished: a text card held the lower band and the chat card the top band, so the
+    # caption had nowhere to go (no card asked to hide it)
+    for c in caps:
+        mid = (c[0] + c[1]) / 2
+        on = [(k_, p_) for s_, e_, k_, p_ in cards if s_ <= mid < e_]
+        if any(p_.get('hide_captions', k_ == 'hook') or k_ == 'cta' for k_, p_ in on):
+            continue
+        busy = {p_.get('zone') for k_, p_ in on if not p_.get('caps_free')}
+        busy |= {'lower'} if busy & {'low', 'under'} else set()
+        if 'lower' in busy and ('top' in busy or 'center' in busy):
+            Wn('C5', f'caption "{c[2]}" at {c[0]:.1f}s has no free band (cards fill top and lower)', 'end one card earlier')
     for s, e, kind, p, bb, sizes in meas:
         k = max(i for i, x in enumerate(sec[:-1]) if x <= s + .05)
         if _cap(shots[k]) and bb and kind in ('text', 'title', 'rank') and bb[1] < 1100 and bb[3] > 420 and not p.get('caps_free'):
@@ -3065,7 +3189,7 @@ def fix(path):
             t = v.get('tighten', {'max_gap': .32, 'keep': .2})
             words = voice.load_words(v['words'])
             if t:
-                x, words = voice.tighten(x, words, t.get('max_gap', .32), t.get('keep', .2), sr=8000)
+                x, words = voice.tighten(x, words, t.get('max_gap', .32), t.get('keep', .2), sr=8000, hold=t.get('hold'))
             clock = engine.Clock(words, len(x) / 8000 + raw.get('tail', .5))
             mid = [(len(engine._norm(w[0])), i) for i, w in enumerate(words) if a + .8 <= w[1] <= b - .6]
             sh = [s for s in raw['shots'] if clock(s.get('at', 0)) <= a + .02]
@@ -3355,7 +3479,25 @@ class Overlay(unittest.TestCase):
 class Cards(unittest.TestCase):
     KINDS = [('cta', {'lines': ['Comment "PREP" for the course', 'mnaprep.com']}), ('cta', {'lines': ['a', 'mnaprep.com/play', 'c'], 'line_at': [0, .3]}),
              ('cta', {}), ('text', {'lines': [['42', 140, 'grey']], 'zone': 'lower'}), ('hook', {'lines': ['one', 'two']}),
-             ('rank', {'rank': 'T-6', 'name': 'Cornell (Dyson)', 'zone': 'lower'})]
+             ('rank', {'rank': 'T-6', 'name': 'Cornell (Dyson)', 'zone': 'lower'}),
+             ('chat', {'title': 'the boys', 'msgs': [['Jake', 'WE SIGNED'], ['Ryan', 'a lease??'], ['Marcus', 'bro is SO cooked']], 'step': .6}),
+             ('note', {'lines': ["Let's talk", 'this weekend.'], 'sign': '- M', 'size': 50})]
+
+    def test_chat_types_in_one_bubble_at_a_time(self):
+        """Ep 10: the chat card was cached as 'static' after 0.25 s, so later bubbles never showed."""
+        import numpy as np
+        p = {'title': 't', 'msgs': [['Jake', 'a'], ['Ryan', 'b'], ['M', 'c']], 'step': .6, 'zone': 'top'}
+        engine._OV.clear()
+        f = [engine.overlay_at(t, [], [(0, 3, 'chat', p)]) for t in (0.4, 1.5)]
+        self.assertGreater(f[1][3] - f[1][1], f[0][3] - f[0][1], 'the thread grows as bubbles arrive')
+
+    def test_tighten_holds_a_pause_after_a_named_word(self):
+        import numpy as np
+        x = np.zeros(int(5 * voice.SR), np.float32)
+        w = [['Good', 0, .3], ['Jake.', .4, .8], ['Six', 2.4, 2.8], ['a.m.', 4.0, 4.4]]
+        _, out = voice.tighten(x, w, .45, .3, hold={'Jake.': 1.0})
+        self.assertAlmostEqual(out[2][1] - out[1][2], 1.0, 2)      # held
+        self.assertAlmostEqual(out[3][1] - out[2][2], 0.3, 2)      # the rest still tightened
 
     def test_a_cached_card_always_equals_a_fresh_one(self):
         """The 2-line end card froze its picture before the last line landed (found by text_check, Dec 21)."""
@@ -3653,14 +3795,23 @@ def whisper_words(path, model='small.en'):
     return [[w.word.strip(), round(w.start, 3), round(w.end, 3)] for s in segs for w in s.words]
 
 
-def tighten(x, words, max_gap=0.32, keep=0.2, lead_keep=0.05, sr=SR):
+def tighten(x, words, max_gap=0.32, keep=0.2, lead_keep=0.05, sr=SR, hold=None):
     """Shorten every pause longer than max_gap down to `keep` seconds (cut from the middle, 10 ms crossfade).
-    Also trims leading silence to lead_keep. Returns new audio + remapped words."""
+    Also trims leading silence to lead_keep. Returns new audio + remapped words.
+    hold = {"chat.": 1.2}: the pause after that word (first time it is said) keeps up to 1.2 s (KUBRICK Ep 10: a group
+    chat needs reading time and a "Good work, Jake." needs a beat; the global tighten cut both to 0.3 s)."""
+    hold = dict(hold or {})
     cuts = []  # (start, end) seconds removed
     if words and words[0][1] > lead_keep:
         cuts.append((0.0, words[0][1] - lead_keep))
     for a, b in zip(words, words[1:]):
         gap = b[1] - a[2]
+        h = hold.pop(a[0], None)
+        if h is not None:
+            if gap > h:
+                mid = (a[2] + b[1]) / 2
+                cuts.append((mid - (gap - h) / 2, mid + (gap - h) / 2))
+            continue
         if gap > max_gap:
             mid = (a[2] + b[1]) / 2
             cuts.append((mid - (gap - keep) / 2, mid + (gap - keep) / 2))
@@ -3707,7 +3858,7 @@ def prepare(spec_voice, cache_dir):
     x = decode(src)
     t = spec_voice.get('tighten', {'max_gap': 0.32, 'keep': 0.2})
     if t:
-        x, words = tighten(x, words, t.get('max_gap', 0.32), t.get('keep', 0.2))
+        x, words = tighten(x, words, t.get('max_gap', 0.32), t.get('keep', 0.2), hold=t.get('hold'))
     g = spec_voice.get('gain_db', 0)
     if g:
         x = x * 10 ** (g / 20)
@@ -8108,7 +8259,7 @@ def main():
     words = voice.load_words(v['words'])
     x = voice.decode(v['file'])
     t = v.get('tighten', {'max_gap': 0.32, 'keep': 0.2})
-    x, words = voice.tighten(x, words, t.get('max_gap', 0.32), t.get('keep', 0.2))
+    x, words = voice.tighten(x, words, t.get('max_gap', 0.32), t.get('keep', 0.2), hold=t.get('hold'))
     total = len(x) / voice.SR + P.get('tail', 0.6)
     clock = Clock(words, total)
 

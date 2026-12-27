@@ -31,3 +31,4 @@ Rotation log (never the same service 2 days running):
 - 2026-12-25: App Level 1 (mnaprep.com/play), real screen captures of the lesson + question 1
 - 2026-12-26: LBO calculator (shocking-number angle, debt 0x vs 7x)
 - 2026-12-27: Recruiting timeline calculator (mnaprep.com/timeline, class of 2029 'It's open now' vs 2030 '9 months', Jake-was-wrong angle)
+- 2026-12-28: Superday readiness test

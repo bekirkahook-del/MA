@@ -122,7 +122,25 @@ class Overlay(unittest.TestCase):
 class Cards(unittest.TestCase):
     KINDS = [('cta', {'lines': ['Comment "PREP" for the course', 'mnaprep.com']}), ('cta', {'lines': ['a', 'mnaprep.com/play', 'c'], 'line_at': [0, .3]}),
              ('cta', {}), ('text', {'lines': [['42', 140, 'grey']], 'zone': 'lower'}), ('hook', {'lines': ['one', 'two']}),
-             ('rank', {'rank': 'T-6', 'name': 'Cornell (Dyson)', 'zone': 'lower'})]
+             ('rank', {'rank': 'T-6', 'name': 'Cornell (Dyson)', 'zone': 'lower'}),
+             ('chat', {'title': 'the boys', 'msgs': [['Jake', 'WE SIGNED'], ['Ryan', 'a lease??'], ['Marcus', 'bro is SO cooked']], 'step': .6}),
+             ('note', {'lines': ["Let's talk", 'this weekend.'], 'sign': '- M', 'size': 50})]
+
+    def test_chat_types_in_one_bubble_at_a_time(self):
+        """Ep 10: the chat card was cached as 'static' after 0.25 s, so later bubbles never showed."""
+        import numpy as np
+        p = {'title': 't', 'msgs': [['Jake', 'a'], ['Ryan', 'b'], ['M', 'c']], 'step': .6, 'zone': 'top'}
+        engine._OV.clear()
+        f = [engine.overlay_at(t, [], [(0, 3, 'chat', p)]) for t in (0.4, 1.5)]
+        self.assertGreater(f[1][3] - f[1][1], f[0][3] - f[0][1], 'the thread grows as bubbles arrive')
+
+    def test_tighten_holds_a_pause_after_a_named_word(self):
+        import numpy as np
+        x = np.zeros(int(5 * voice.SR), np.float32)
+        w = [['Good', 0, .3], ['Jake.', .4, .8], ['Six', 2.4, 2.8], ['a.m.', 4.0, 4.4]]
+        _, out = voice.tighten(x, w, .45, .3, hold={'Jake.': 1.0})
+        self.assertAlmostEqual(out[2][1] - out[1][2], 1.0, 2)      # held
+        self.assertAlmostEqual(out[3][1] - out[2][2], 0.3, 2)      # the rest still tightened
 
     def test_a_cached_card_always_equals_a_fresh_one(self):
         """The 2-line end card froze its picture before the last line landed (found by text_check, Dec 21)."""

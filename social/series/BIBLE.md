@@ -1,3 +1,9 @@
+> # SCRAPPED (Bekir, Dec 27, 2026)
+> "It doesn't seem that these videos that we're making are interesting at all to anybody. Specifically the videos that are just random, talking about Jake being an analyst ... I want to completely scrap that whole series."
+> **Never write, voice, build, schedule, un-draft or repost an episode.** Ep 10 + Ep 11 were pulled to drafts; Ep 12-20 scripts and voices are archive only. KUBRICK's daily task is off: do not turn it back on. This beats every older line anywhere that says the series is daily or promised.
+> Why: TikTok 72-91 views an episode; Instagram fell from 1,940 (Ep 1) to 55-306 (Eps 6-8).
+> What replaced it: `social/godsquad/VIRAL.md`.
+
 # Jake series bible: "The First-Year Analyst" (nature documentary)
 
 Bekir, Dec 11, 2026: "1 of these vids a day keep the series going and make a storyline out of it".

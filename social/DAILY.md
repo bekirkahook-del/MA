@@ -1,5 +1,9 @@
 # Daily TikTok run (@bluechipfinancial, via Metricool brand 7259200)
 
+## JAKE ANALYST SERIES SCRAPPED (Bekir, Dec 27, 2026; BEATS EVERYTHING BELOW)
+- "Completely scrap that whole series." No Jake-the-analyst episodes, skits or stories, on any network. Never un-draft Ep 10 or Ep 11, never build Ep 12+.
+- What we make instead, and how we pick it from our own numbers: `social/godsquad/VIRAL.md`.
+
 ## VOICE (Bekir, Dec 25, 2026: "appeal to people my age and take our humor and relatability up a notch"; BEATS older tone lines)
 - Every post follows `social/godsquad/VOICE.md`: written like a funny 20-year-old in a finance club, hook = the viewer's pain as a question/POV, first laugh by 3 s, real college-life details, comment bait people answer, zero cringe slang. Run its checklist.
 
@@ -21,7 +25,7 @@ Every bar below that says 100/100 (RUBRIC, 5x bar, blind critic, ARGUS judge) is
 Library assets first, max 1 new AI still per video, no HeyGen/money shots, one voice take, fix rounds with free edits only. Details: social/godsquad/README.md "CREDIT SAVER".
 
 
-## JAKE SERIES = 1 EPISODE A DAY (Bekir, 2026-12-11: "1 of these vids a day keep the series going and make a storyline out of it"; BEATS THE VIDEO MIX BELOW)
+## (SCRAPPED Dec 27, 2026, history only) JAKE SERIES = 1 EPISODE A DAY (Bekir, 2026-12-11: "1 of these vids a day keep the series going and make a storyline out of it"; BEATS THE VIDEO MIX BELOW)
 - **OPEN ON JAKE + COMMENT "PREP" (Bekir, Dec 14, 2026).** "people like to see the video start with a view of jake": frame 1 of every video is Jake's face, big and clear (vstudio shot `zoom: [1.8, 1.0, <face_y>, 1.3]` on the first talk/still shot, or a Jake close-up first shot); never open on scenery. "prompt people to interact, like comment prep for the course details": the end card says `Comment "PREP" for the course` + mnaprep.com, the caption has "Comment PREP for the IB interview course details (free to start).", and IG/FB firstCommentText answers it ("Commented PREP? Here are the course details: mnaprep.com/?utm_... (free to start)"). TikTok has no first comment via Metricool, so its caption carries the link. No emoji on video cards (the font draws them as boxes).
 - One nature-doc Jake episode every day, 6:00 PM ET, TikTok + IG Reel + FB Reel. It is one of the 2 daily videos; the other slot stays as the mix below says.
 - Episodes follow ONE storyline: `social/series/BIBLE.md` (season arc, running gags, status). Read it before writing an episode; update its status column after posting.

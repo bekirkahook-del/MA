@@ -998,6 +998,115 @@
    "outfit": "white shirt, loose navy tie",
    "look": "off-left",
    "mood": "frozen surprise"
+  },
+  "park-bench-coffee-front.jpg": {
+   "box": [
+    0.33,
+    0.35,
+    0.7,
+    0.49
+   ],
+   "set": "park-bench-noon",
+   "outfit": "navy hoodie, olive parka",
+   "look": "camera",
+   "mood": "tender nervous smile, coffee in both hands"
+  },
+  "park-bench-ots-listen.jpg": {
+   "box": [
+    0.49,
+    0.37,
+    0.79,
+    0.46
+   ],
+   "set": "park-bench-noon",
+   "outfit": "navy hoodie, olive parka",
+   "look": "off-left",
+   "mood": "listening, soft earnest eyes (over Maya's shoulder)"
+  },
+  "park-bench-two-shot-pigeon.jpg": {
+   "box": [
+    0.16,
+    0.3,
+    0.44,
+    0.43
+   ],
+   "set": "park-bench-noon",
+   "outfit": "navy hoodie, olive parka",
+   "look": "off-right",
+   "mood": "promising, hand on heart",
+   "others": [
+    [
+     0.6,
+     0.36,
+     0.86,
+     0.47
+    ]
+   ]
+  },
+  "park-bench-two-shot-maya.jpg": {
+   "box": [
+    0.6,
+    0.36,
+    0.86,
+    0.47
+   ],
+   "set": "park-bench-noon",
+   "outfit": "Maya: camel coat, cream scarf",
+   "look": "off-left",
+   "mood": "Maya hopeful, vulnerable",
+   "others": [
+    [
+     0.16,
+     0.3,
+     0.44,
+     0.43
+    ]
+   ],
+   "warn": "the rigged face is Maya, not Jake"
+  },
+  "park-bench-side-close.jpg": {
+   "box": [
+    0.31,
+    0.2,
+    0.79,
+    0.39
+   ],
+   "set": "park-bench-noon",
+   "outfit": "navy hoodie, olive parka",
+   "look": "off-right",
+   "mood": "promising, hand on heart (derived crop of park-bench-two-shot-pigeon)"
+  },
+  "park-bench-front-ecu.jpg": {
+   "box": [
+    0.2,
+    0.27,
+    0.81,
+    0.56
+   ],
+   "set": "park-bench-noon",
+   "outfit": "navy hoodie, olive parka",
+   "look": "camera",
+   "mood": "tender nervous smile, close (derived crop of park-bench-coffee-front)"
+  },
+  "park-bench-two-shot-crumbs.jpg": {
+   "box": [
+    0.16,
+    0.3,
+    0.44,
+    0.43
+   ],
+   "set": "park-bench-noon",
+   "outfit": "navy hoodie, olive parka",
+   "look": "off-right",
+   "mood": "mid-promise, hand on heart; pigeon and muffin gone (edit of park-bench-two-shot-pigeon)",
+   "others": [
+    [
+     0.6,
+     0.36,
+     0.86,
+     0.47
+    ]
+   ]
   }
  },
  "office-night-skyline-desk.png": 0.58,

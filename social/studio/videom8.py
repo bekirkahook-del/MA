@@ -1080,7 +1080,8 @@ def _act_rev():
 
 
 def _gfx_rev():
-    return hashlib.sha1(b''.join(open(os.path.join(HERE, f), 'rb').read() for f in ('gfx.py',))).hexdigest()[:10] + f'-{COMP_REV}'
+    return hashlib.sha1(b''.join(open(os.path.join(HERE, f), 'rb').read() for f in ('gfx.py',))).hexdigest()[:10] + f'-{COMP_REV}-' + \
+        hashlib.sha1(json.dumps(POP, sort_keys=True).encode()).hexdigest()[:6]   # a POP change redraws cached segments (Ep 11)
 
 
 def composite(plan, caps, cards, spec, out, cache):
@@ -1230,8 +1231,10 @@ def face_shift(shots, starts, t, card_top=1040, margin=140, cap=300):
 CAP_PREF = 'lower'   # spec captions.zone: 'top' keeps captions in one place when lower-third cards come and go
 
 
-POP = {'doc': 0.5}   # seconds a card animates in (0.25 for the rest). Dec 27: the title card was cached at 0.25 s of its 0.5 s,
-                     # so its text stayed at 70% strength and its yellow line at 70% length in every episode
+POP = {'doc': 0.5, 'notif': 0.3}   # seconds a card animates in (0.25 for the rest). Dec 27: the title card was cached at 0.25 s of its 0.5 s,
+                     # so its text stayed at 70% strength and its yellow line at 70% length in every episode.
+                     # Dec 28 (Ep 11): a notif slides for 0.28 s; cached at 0.25 it sat 3 px low at 89% opacity for its whole
+                     # life, and whichever worker drew it first decided the frame (QA "24% off" on a right card)
 
 
 def overlay_at(sec, caps, cards):
@@ -2800,6 +2803,28 @@ def _events(shots, sec, cards, total):
     return sorted({round(min(max(x, 0), total), 2) for x in ev})
 
 
+def quiet_lines(x, words, sr, gap=0.6, db=10.0):
+    """Lines (words split at pauses or sentence ends) whose RMS sits `db` or more under the median line.
+    A multi-voice track is stitched by hand (narrator + Jake + Maya); one take can arrive 25 dB quieter (Ep 11)."""
+    import numpy as np
+    lines, cur = [], []
+    for w in words:
+        if cur and (w[1] - cur[-1][2] > gap or cur[-1][0].endswith(('.', '?', '!'))) and len(cur) >= 3:
+            lines.append(cur); cur = []
+        cur.append(w)
+    if cur:
+        lines.append(cur)
+    lev = []
+    for ln in lines:
+        seg = np.asarray(x[int(ln[0][1] * sr):int(ln[-1][2] * sr)], dtype=np.float64)
+        if len(seg) > sr // 10:
+            lev.append((' '.join(w[0] for w in ln), 20 * np.log10(np.sqrt((seg ** 2).mean()) + 1e-9)))
+    if len(lev) < 3:
+        return []
+    med = float(np.median([l for _, l in lev]))
+    return sorted([(t, med - l) for t, l in lev if med - l >= db], key=lambda r: -r[1])
+
+
 def analyze(path, auto=True, words=None):
     spec = engine.load_spec(path)
     fails, warns, notes = [], [], []
@@ -2821,6 +2846,10 @@ def analyze(path, auto=True, words=None):
         if t:
             x, words = voice.tighten(x, words, t.get('max_gap', .32), t.get('keep', .2), sr=8000, hold=t.get('hold'))
         vo_dur = len(x) / 8000
+        quiet = quiet_lines(x, words, 8000)
+        if quiet:
+            F('V1', f'"{quiet[0][0][:40]}" is {quiet[0][1]:.0f} dB under the rest of the voice (Whisper and viewers lose it)',
+              'raise that take before mixing (KUBRICK Ep 11: Maya\'s line came back at -52 dB RMS, QA heard nothing)')
     total = vo_dur + spec.get('tail', .5)
     said = ' '.join(w[0] for w in words)
     clock = engine.Clock(words, total)
@@ -3996,9 +4025,6 @@ class AheadSibling(unittest.TestCase):
             self.assertEqual(st[('2026-01-01', 'v1')], 'done')
 
 
-if __name__ == '__main__':
-    unittest.main(verbosity=1, warnings='ignore')
-
 
 class RankboardFit(unittest.TestCase):
     """Dec 24 judge C1: a 6-row board slid under the fictional chip. Every board fits the safe band."""
@@ -4021,6 +4047,42 @@ class TextCheckFrame(unittest.TestCase):
     def test_middle_when_nothing_moves(self):
         import engine as E
         self.assertEqual(E.settled_frame(0, 2, [(0, 2, 'y', [])], [], 30), 30)
+
+
+class QuietLine(unittest.TestCase):
+    """KUBRICK Ep 11: Maya's take came back 25 dB under the narrator; QA only noticed after a full build."""
+    def test_flags_the_quiet_speaker_only(self):
+        import numpy as np
+        import preflight
+        sr = 8000
+        rng = np.random.default_rng(0)
+        x = np.concatenate([rng.normal(0, .1, sr * 2), np.zeros(sr), rng.normal(0, .005, sr * 2),
+                            np.zeros(sr), rng.normal(0, .1, sr * 2), np.zeros(sr), rng.normal(0, .1, sr * 2)])
+        w = lambda t, s: [[t + '.', s, s + 2]]
+        words = [['Pencils', 0, .6], ['down,', .7, 1.3], ['noon.', 1.4, 2],
+                 ['My', 3, 3.6], ['mom', 3.7, 4.3], ['her.', 4.4, 5],
+                 ['He', 6, 6.6], ['promises', 6.7, 7.3], ['Sundays.', 7.4, 8],
+                 ['It', 9, 9.6], ['is', 9.7, 10.3], ['not.', 10.4, 11]]
+        q = preflight.quiet_lines(x, words, sr)
+        self.assertEqual(len(q), 1)
+        self.assertTrue(q[0][0].startswith('My mom'))
+        self.assertGreater(q[0][1], 20)
+        x[3 * sr:5 * sr] *= 20      # the fix: raise the take
+        self.assertEqual(preflight.quiet_lines(x, words, sr), [])
+
+class CardPop(unittest.TestCase):
+    """Ep 11: a card is cached as 'static' once POP is over; it must be done animating by then."""
+    def test_notif_is_still_when_cached(self):
+        import numpy as np
+        import engine as E, gfx
+        t = E.POP.get('notif', 0.25)
+        a = np.asarray(gfx.card_notif(t, who='x', msg='y'))
+        b = np.asarray(gfx.card_notif(t + 1.0, who='x', msg='y'))
+        self.assertTrue((a == b).all())
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=1, warnings='ignore')
 
 #@@ FILE vstudio/tilemap.py
 """US tile map graphic for vstudio (ATHENA, Dec 21, 2026).

@@ -574,7 +574,8 @@ def _act_rev():
 
 
 def _gfx_rev():
-    return hashlib.sha1(b''.join(open(os.path.join(HERE, f), 'rb').read() for f in ('gfx.py',))).hexdigest()[:10] + f'-{COMP_REV}'
+    return hashlib.sha1(b''.join(open(os.path.join(HERE, f), 'rb').read() for f in ('gfx.py',))).hexdigest()[:10] + f'-{COMP_REV}-' + \
+        hashlib.sha1(json.dumps(POP, sort_keys=True).encode()).hexdigest()[:6]   # a POP change redraws cached segments (Ep 11)
 
 
 def composite(plan, caps, cards, spec, out, cache):
@@ -724,8 +725,10 @@ def face_shift(shots, starts, t, card_top=1040, margin=140, cap=300):
 CAP_PREF = 'lower'   # spec captions.zone: 'top' keeps captions in one place when lower-third cards come and go
 
 
-POP = {'doc': 0.5}   # seconds a card animates in (0.25 for the rest). Dec 27: the title card was cached at 0.25 s of its 0.5 s,
-                     # so its text stayed at 70% strength and its yellow line at 70% length in every episode
+POP = {'doc': 0.5, 'notif': 0.3}   # seconds a card animates in (0.25 for the rest). Dec 27: the title card was cached at 0.25 s of its 0.5 s,
+                     # so its text stayed at 70% strength and its yellow line at 70% length in every episode.
+                     # Dec 28 (Ep 11): a notif slides for 0.28 s; cached at 0.25 it sat 3 px low at 89% opacity for its whole
+                     # life, and whichever worker drew it first decided the frame (QA "24% off" on a right card)
 
 
 def overlay_at(sec, caps, cards):

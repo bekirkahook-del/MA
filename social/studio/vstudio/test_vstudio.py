@@ -466,9 +466,6 @@ class AheadSibling(unittest.TestCase):
             self.assertEqual(st[('2026-01-01', 'v1')], 'done')
 
 
-if __name__ == '__main__':
-    unittest.main(verbosity=1, warnings='ignore')
-
 
 class RankboardFit(unittest.TestCase):
     """Dec 24 judge C1: a 6-row board slid under the fictional chip. Every board fits the safe band."""
@@ -491,3 +488,39 @@ class TextCheckFrame(unittest.TestCase):
     def test_middle_when_nothing_moves(self):
         import engine as E
         self.assertEqual(E.settled_frame(0, 2, [(0, 2, 'y', [])], [], 30), 30)
+
+
+class QuietLine(unittest.TestCase):
+    """KUBRICK Ep 11: Maya's take came back 25 dB under the narrator; QA only noticed after a full build."""
+    def test_flags_the_quiet_speaker_only(self):
+        import numpy as np
+        import preflight
+        sr = 8000
+        rng = np.random.default_rng(0)
+        x = np.concatenate([rng.normal(0, .1, sr * 2), np.zeros(sr), rng.normal(0, .005, sr * 2),
+                            np.zeros(sr), rng.normal(0, .1, sr * 2), np.zeros(sr), rng.normal(0, .1, sr * 2)])
+        w = lambda t, s: [[t + '.', s, s + 2]]
+        words = [['Pencils', 0, .6], ['down,', .7, 1.3], ['noon.', 1.4, 2],
+                 ['My', 3, 3.6], ['mom', 3.7, 4.3], ['her.', 4.4, 5],
+                 ['He', 6, 6.6], ['promises', 6.7, 7.3], ['Sundays.', 7.4, 8],
+                 ['It', 9, 9.6], ['is', 9.7, 10.3], ['not.', 10.4, 11]]
+        q = preflight.quiet_lines(x, words, sr)
+        self.assertEqual(len(q), 1)
+        self.assertTrue(q[0][0].startswith('My mom'))
+        self.assertGreater(q[0][1], 20)
+        x[3 * sr:5 * sr] *= 20      # the fix: raise the take
+        self.assertEqual(preflight.quiet_lines(x, words, sr), [])
+
+class CardPop(unittest.TestCase):
+    """Ep 11: a card is cached as 'static' once POP is over; it must be done animating by then."""
+    def test_notif_is_still_when_cached(self):
+        import numpy as np
+        import engine as E, gfx
+        t = E.POP.get('notif', 0.25)
+        a = np.asarray(gfx.card_notif(t, who='x', msg='y'))
+        b = np.asarray(gfx.card_notif(t + 1.0, who='x', msg='y'))
+        self.assertTrue((a == b).all())
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=1, warnings='ignore')

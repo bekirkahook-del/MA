@@ -75,6 +75,28 @@ def _events(shots, sec, cards, total):
     return sorted({round(min(max(x, 0), total), 2) for x in ev})
 
 
+def quiet_lines(x, words, sr, gap=0.6, db=10.0):
+    """Lines (words split at pauses or sentence ends) whose RMS sits `db` or more under the median line.
+    A multi-voice track is stitched by hand (narrator + Jake + Maya); one take can arrive 25 dB quieter (Ep 11)."""
+    import numpy as np
+    lines, cur = [], []
+    for w in words:
+        if cur and (w[1] - cur[-1][2] > gap or cur[-1][0].endswith(('.', '?', '!'))) and len(cur) >= 3:
+            lines.append(cur); cur = []
+        cur.append(w)
+    if cur:
+        lines.append(cur)
+    lev = []
+    for ln in lines:
+        seg = np.asarray(x[int(ln[0][1] * sr):int(ln[-1][2] * sr)], dtype=np.float64)
+        if len(seg) > sr // 10:
+            lev.append((' '.join(w[0] for w in ln), 20 * np.log10(np.sqrt((seg ** 2).mean()) + 1e-9)))
+    if len(lev) < 3:
+        return []
+    med = float(np.median([l for _, l in lev]))
+    return sorted([(t, med - l) for t, l in lev if med - l >= db], key=lambda r: -r[1])
+
+
 def analyze(path, auto=True, words=None):
     spec = engine.load_spec(path)
     fails, warns, notes = [], [], []
@@ -96,6 +118,10 @@ def analyze(path, auto=True, words=None):
         if t:
             x, words = voice.tighten(x, words, t.get('max_gap', .32), t.get('keep', .2), sr=8000, hold=t.get('hold'))
         vo_dur = len(x) / 8000
+        quiet = quiet_lines(x, words, 8000)
+        if quiet:
+            F('V1', f'"{quiet[0][0][:40]}" is {quiet[0][1]:.0f} dB under the rest of the voice (Whisper and viewers lose it)',
+              'raise that take before mixing (KUBRICK Ep 11: Maya\'s line came back at -52 dB RMS, QA heard nothing)')
     total = vo_dur + spec.get('tail', .5)
     said = ' '.join(w[0] for w in words)
     clock = engine.Clock(words, total)

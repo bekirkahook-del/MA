@@ -1,5 +1,5 @@
 {
- "status": "script draft, voice NOT recorded (record on build day, 1 take, Liam TX3LPaxmHKxFdv7VOQHJ, eleven_multilingual_v2)",
+ "status": "voice RECORDED Dec 27 (vo.mp3 + words.json in this folder, Liam TX3LPaxmHKxFdv7VOQHJ, eleven_multilingual_v2, 1 take, 162 cr, ends on the README site hook). Reuse it: do not re-record unless the script changes.",
  "pulled": "2026-12-19 by KUBRICK (SEC skipped as duplicate; see SERIES.md)",
  "source": "https://poetsandquants.com/2026/09/23/u-s-news-2027-best-undergrad-business-schools-ranking-wharton-reclaims-the-solo-crown/3/",
  "hook": "The Patriot League's best business school isn't Lehigh. Guess which? (copygate: conflict + guess)",

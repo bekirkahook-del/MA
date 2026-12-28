@@ -1,5 +1,6 @@
 # God Squad lessons (newest first; HERMES writes, ZEUS reads)
 
+- 2026-12-27 (Bekir ask): ElevenLabs ~41,000 credits expire Dec 30 2:27 PM ET. Until then: up to 3 voice takes per video (keep the best by `vstudio hear`), character voices OK, pre-voice finished scripts. Patriot + A-10 RANKED voice tracks are already recorded in their social/vid folders.
 - 2026-12-27 HERMES: ElevenLabs left 57,086 (7,438 spent), reset Dec 30 (2.7 days) -> allowance (57,086 - 15,000)/2.7 = ~15,600/day; ~42,000 above the reserve will expire unused unless spent by Dec 30.
   - Make more of X: RANKED V2 "Jake was wrong" by region: midwest-top10 1,660 at 25 h; 11 of 11 RANKED over 1,300.
   - Stop Y: calculator/quiz V1s with IG avg watch under 4.5 s: lbo-debt 298 (4.1 s), question-1 280 (4.0 s); both lose the viewer before the payoff.

@@ -17,7 +17,7 @@ The sorting was wrong, not the volume: a lead scored high for having an email an
 1. **No visible reason to care now = no email.** Every lead carries `signal` + `signal_url` + `signal_date`: open slots, a broken page, a new location, hiring, a post from the last 60 days.
 2. **Their tool already does it = no email.** `tool_covers_it: yes` blocks (DueBack leads on apps that send win-back messages).
 3. **Never guess an address.** `email_url` is the page that shows it. Checked in the last 7 days or it goes back to Orion.
-4. **70 or more out of 100 to be written to.** Signal 35, fit 20, reachable 20, named person 15, size 10.
+4. **70 or more out of 100 to be written to.** Signal 35 (25 when it is only a live page with no date, 35 again for something broken on their site today), fit 20, reachable 20, named person 15, size 10.
 5. **A lane needs 1 win per 40 people after its first 40, or it closes.** "No thanks" is not a win. A closed lane gets no first emails and no bumps. It reopens only with a new offer or a new kind of lead, written in REEVALUATIONS.md.
 6. **No email but a form, Instagram or phone = OTHER CHANNEL.** It stays in the book for that channel; never build an address.
 7. The send gates of all three businesses refuse a first email to anyone not in the book.

@@ -48,7 +48,8 @@ export function scoreLead(l, { today, lanes = {} } = {}) {
   const blocks = [], parts = { signal: 0, fit: 0, reach: 0, person: 0, size: 0 };
   const live = /^live/i.test(l.signal_date || ''), a = age(l.signal_date, today), seen = age(l.seen_on, today);
   if (!has(l.signal) || !url(l.signal_url)) blocks.push('no reason to care now (signal + page it was seen on)');
-  else parts.signal = a >= -1 && a <= (live ? FRESH_DAYS : SIGNAL_DAYS) ? 35 : 15;
+  // A dated event beats a page that may have said the same thing for years. Exception: something broken on their site right now.
+  else parts.signal = !(a >= -1 && a <= (live ? FRESH_DAYS : SIGNAL_DAYS)) ? 15 : live && l.lane !== 'fix-now' ? 25 : 35;
   // For a partner, yes = they already push a rival tool that does this.
   if (l.tool_covers_it === 'yes') blocks.push('their current tool already does this');
   else parts.fit = PEOPLE_LANES.includes(l.lane) ? (has(l.size) ? 20 : 8) : l.tool_covers_it === 'no' ? 20 : 8;

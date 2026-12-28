@@ -22,7 +22,9 @@ test('their tool already does it = blocked', () => assert.match(S({ tool_covers_
 test('a partner who pushes a rival tool is blocked; a late-evening UTC date is fine', () => {
   assert.equal(S({ lane: 'partner', tool_covers_it: 'yes' }).verdict, 'DROP');
   assert.equal(S({ lane: 'partner', tool_covers_it: 'unknown' }).score, 100);
-  assert.equal(S({ seen_on: '2026-12-29', signal_date: 'live 2026-12-29' }).score, 100);
+  assert.equal(S({ seen_on: '2026-12-29', signal_date: '2026-12-29' }).score, 100);
+  assert.equal(S({ lane: 'partner', seen_on: '2026-12-29', signal_date: 'live 2026-12-29' }).score, 90); // undated page: weaker reason
+  assert.equal(S({ lane: 'fix-now', signal_date: 'live 2026-12-28' }).score, 100);        // broken today: full reason
 });
 test('an email with no page showing it is a guess = blocked', () => assert.match(S({ email_url: '' }).blocks[0], /never guess/));
 test('not checked this week = blocked', () => assert.equal(S({ seen_on: '2026-12-20' }).verdict, 'DROP'));

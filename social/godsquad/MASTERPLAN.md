@@ -27,7 +27,7 @@ Store: DORMANT since Dec 22 (storefront offline, HTTP 402 since Dec 15; store sc
 | Dec 28-Jan 31 | Sophomores, Class of 2029 | First rounds in weeks. Goldman opens select businesses Jan 1, Citi closes Feb 1 | Season Pass ($29, never renews) as the lead offer; every page, video and email says "practice for the interview you have in two weeks" |
 | Feb | Same | Superdays | Superday readiness test, AI-graded final rounds |
 | Late Mar on | Freshmen, Class of 2030 | Insight programs, first technicals | Learn-the-basics path, freshman pages |
-- People we write to: creators, resource pages that already list outside prep, program leads. Clubs and career offices stay closed.
+- People we write to: creators first, then resource pages that already list outside prep. Program leads are a test, not a proven lane (4 tried, 1 reply, 0 wins): 6 emails Jan 11-22 with the resource ask, no Zoom ask; decide Feb 5. Clubs and career offices stay closed.
 - Price is not the problem: $9.99 is the lowest monthly price among the paid rivals checked. Reach and proof are.
 - Checkpoint Jan 11: 25 scored emails out, 2+ creators live with a code, 10+ sign-ups a week. Miss = stop creator email and put the hours into search pages and videos.
 

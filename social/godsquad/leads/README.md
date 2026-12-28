@@ -6,8 +6,8 @@ Bekir, Dec 27, 2026: the emailing and the market research were bad, so build a l
 | Who we wrote to | People reached | Human replies | Wins (yes, call, sale) |
 |---|---|---|---|
 | DueBack: shops picked because an email existed | 195 | 0 | 0 |
-| M&A Prep: clubs, career centers, funds, schools | 79 logged (Gmail shows more) | 4 | 0 |
-| M&A Prep: people who run a finance program | 5 | 2 | 1 (Rutgers: a Zoom, and a yes to sharing the site) |
+| M&A Prep: clubs, career centers, funds, schools | 80 logged (Gmail shows more) | 5 | 1 (Rutgers) |
+| M&A Prep: people who run a finance program | 4 | 1 | 0 (corrected Dec 28: Rutgers wrote to us first, after an email to its career office, so it counts there) |
 | M&A Prep: creators | 17 | 4 | 2 |
 | Web Associates: "store idea" to shops | 26 | 0 | 0 |
 
@@ -18,7 +18,7 @@ The sorting was wrong, not the volume: a lead scored high for having an email an
 2. **Their tool already does it = no email.** `tool_covers_it: yes` blocks (DueBack leads on apps that send win-back messages).
 3. **Never guess an address.** `email_url` is the page that shows it. Checked in the last 7 days or it goes back to Orion.
 4. **70 or more out of 100 to be written to.** Signal 35 (25 when it is only a live page with no date, 35 again for something broken on their site today), fit 20, reachable 20, named person 15, size 10.
-5. **A lane needs 1 win per 40 people after its first 40, or it closes.** "No thanks" is not a win. A closed lane gets no first emails and no bumps. It reopens only with a new offer or a new kind of lead, written in REEVALUATIONS.md.
+5. **A lane needs 1 win per 40 people after its first 40, or it closes.** "No thanks" is not a win. A win belongs to the lane of the email that caused it; someone who wrote to us first is not a win for a cold lane. A closed lane gets no first emails and no bumps. It reopens only with a new offer or a new kind of lead, written in REEVALUATIONS.md.
 6. **No email but a form, Instagram or phone = OTHER CHANNEL.** It stays in the book for that channel; never build an address.
 7. The send gates of all three businesses refuse a first email to anyone not in the book.
 

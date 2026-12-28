@@ -37,3 +37,13 @@
 - **12 PM:** RANKED video (gs-bigten-vs-sec) is not queued. The EV quiz there was pulled to draft.
 - **6 PM:** money video (gs-ib-pay-ladder, v2b/) is not queued. Jake ep10 there was pulled to draft.
 - ZEUS planned both today. The PM run judges them if they are queued.
+
+## ARGUS PM run, Dec 28, 3:41 PM ET
+
+- **No new item.** Everything left today was judged at the AM run:
+  - georgetown-osu, 8:30 PM: scored 81, passed.
+  - top-50 list, 4:55 PM: passed.
+  - Big Ten list, 7:05 PM: passed.
+- **Jake ep10 is still draft:true** (scrapped series). Left untouched.
+- **6 PM slot is still empty:** gs-ib-pay-ladder (v2b/) is not in Metricool for today.
+- **12 PM slot was never filled:** gs-bigten-vs-sec did not go up.

@@ -13,6 +13,7 @@ Input: JSON file, one post or a list:
    "firstComment":"...","link":"...","ai":true,"aiLabel":true,"source":"P&Q Sept 2026"}
 Usage: python3 social/studio/copygate.py posts.json   (exit 1 if any post fails)
        python3 social/studio/copygate.py --carousel spec.json   (render.js / tabledeck spec: slide 1 + caption of every deck)
+       python3 social/studio/copygate.py --list spec.json       (listpost.js spec: ranked list photo post, the only carousel without an H1 hook)
        python3 social/studio/copygate.py --hook "Is your resume too long?"   (one line)"""
 import sys, re, json
 
@@ -79,6 +80,30 @@ def gate_spec(spec):
             ok, why = carousel_hook(d['caption']); out.append((f'{key} caption line 1', d['caption'].split('\n')[0], ok, why))
     return out
 
+# ---- LIST gate (Dec 27, 2026, social/godsquad/VIRAL.md) ---------------------------------------------------
+# Our biggest TikToks (112K, 92K, 48K, 42K, 32K views) opened on a plain ALL-CAPS list title, not a question. Only real ranked
+# lists get this lane: 8+ rows, a source link, no pitch in the caption. Every other carousel still needs an H1 hook.
+LISTY = re.compile(r"\b(best|top|hardest|harder|easiest|biggest|highest|lowest|cheapest|richest|most|least|ranked|path|paid)\b", re.I)
+
+def list_gate(d):
+    why = []; h = strip_html(d.get('hook') or ''); cap = (d.get('caption') or '').strip()
+    if d.get('format') != 'list': why.append('spec needs "format":"list"')
+    if not h or h != h.upper(): why.append('cover title must be ALL CAPS')
+    if len(h.split()) > 8: why.append(f'cover title is {len(h.split())} words (max 8)')
+    if not LISTY.search(h): why.append('cover title must say what is ranked (BEST, TOP 50, HARDEST, HIGHEST PAID, PATH...)')
+    if len(d.get('rows') or []) < 8: why.append('a list needs 8+ rows: people look for their own school or firm')
+    if not re.search(r'https?://', d.get('source') or ''): why.append('source needs a link')
+    if not d.get('sourceLine'): why.append('sourceLine (printed on the list) is missing')
+    if not cap: why.append('caption missing')
+    if re.search(r'mnaprep|link in bio|https?://|free to start|comment prep', cap, re.I): why.append('caption has a link or a pitch: the winners had none')
+    tags = len(re.findall(r'#\w+', cap))
+    if cap and not 3 <= tags <= 5: why.append(f'{tags} hashtags (use 3-5)')
+    if len(re.sub(r'#\w+', '', cap)) > 220: why.append('caption over 220 characters before hashtags')
+    for r in d.get('rows') or []:
+        if re.search(r'\best\.|\b(elite|very strong|strong placement|solid placement|estimated?)\b', ' '.join(map(str, r.get('cells') or [])), re.I):
+            why.append(f'"{r.get("name")}" has filler or an estimate in a cell: only real sourced numbers'); break
+    return not why, why
+
 def check(p):
     plat = p.get('platform', '').lower(); text = p.get('text', '') or ''; fails, warns = [], []
     if plat == 'pinterest':
@@ -106,6 +131,8 @@ def main(a):
     if not a: print(__doc__); return 2
     if a[0] == '--hook':
         ok, why = carousel_hook(' '.join(a[1:])); print(('PASS' if ok else 'FAIL') + '  ' + '; '.join(why)); return 0 if ok else 1
+    if a[0] == '--list':
+        ok, why = list_gate(json.load(open(a[1], encoding='utf-8'))); print('LIST GATE: ' + ('PASS' if ok else 'FAIL -> ' + '; '.join(why))); return 0 if ok else 1
     if a[0] == '--carousel':
         rows = gate_spec(json.load(open(a[1]))); bad = 0
         for where, t, ok, why in rows:

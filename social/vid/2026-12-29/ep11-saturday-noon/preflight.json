@@ -1,0 +1,60 @@
+{
+ "draft": false,
+ "score_max": 92,
+ "fails": [
+  {
+   "item": "C3",
+   "msg": "3 repeated shots (park-bench-coffee-front.jpg, park-bench-ots-listen.jpg, park-bench-two-shot-crumbs.jpg)",
+   "fix": "one reaction per beat: vstudio stills lists unused ones in the same set (Dec 12-15)"
+  },
+  {
+   "item": "F2",
+   "msg": "the voice never says the site",
+   "fix": "last line: \"Try Level 1 free, five minutes: mnaprep dot com slash play.\" (docked in all 3 rounds Dec 21)"
+  }
+ ],
+ "warns": [
+  {
+   "item": "A1",
+   "msg": "2 number card(s) and no source on screen",
+   "fix": "add \"source\": \"...\" to the first number card (Dec 21)"
+  },
+  {
+   "item": "C5",
+   "msg": "text card at 18.0s hides 1 caption(s) of spoken words",
+   "fix": "drop \"hide_captions\" (captions move to the free band)"
+  },
+  {
+   "item": "C5",
+   "msg": "text card at 20.0s hides 1 caption(s) of spoken words",
+   "fix": "drop \"hide_captions\" (captions move to the free band)"
+  },
+  {
+   "item": "C3",
+   "msg": "park-bench-two-shot-maya.jpg: the rigged face is Maya, not Jake",
+   "fix": ""
+  },
+  {
+   "item": "C3",
+   "msg": "1 sets, 2 outfit notes: check by eye that Jake wears the same clothes",
+   "fix": ""
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 3.3s to 6.8s (3.4s, \"Phone face down. In his species, this means\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "F1",
+   "msg": "hook card \"pov your bank says 18 hours off guess the catch\" is not what the voice says",
+   "fix": "same words on screen and in the voice (Dec 14)"
+  }
+ ],
+ "auto": [
+  "shot 0 (park-bench-coffee-front.jpg) face kept clear: frame [1.0, 0.0], open zoom [1.35, 1.0, 0.63, 1.3]"
+ ],
+ "length": 28.2,
+ "words": 50,
+ "voice_credits_est": null,
+ "secs": 0.5
+}

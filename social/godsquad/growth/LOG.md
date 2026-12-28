@@ -8,6 +8,17 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-28 (Mon) PROMETHEUS outreach run #13: 9/9 sent (4 new leads + 5 bumps)
+**Scoreboard** (Supabase): 42 accounts total, 0 today, 1 in the last 7 d. Email/gso/join visits: 13 all-time (was 12).
+**Replies:** none new since Dec 23. No opt-outs, no bounces.
+**First emails (4, lead book 92 + proof dated today, hook-first, Class of 2029 / Summer 2028 framing, gate PASS, 4+ min apart):** The Internship Guy (Don Long, tig50: TIG Spotlight ask), Hannah @wallstwardrobe / Wall Street Women (hannah50), Reagan @reagandary (reagan50, led with Excel templates), Aashka @aashkasanghs (aashka50, led with networking email generator).
+**Bumps (5, Dec 18 creator batch, tracked gso link, same thread):** quantbryan, maddox, nocap, steph, ffi.
+**Bumps still due (6):** angie, becca, oba, thomas, avery, jack. Send on the next run (max 5/day while 4 are kept for new leads).
+**Institution lane:** closed per the Dec 27 override. No club bumps.
+**Blockers:** none.
+
+---
+
 ## 2026-12-28 (Mon, 1:20 AM ET) PROMETHEUS site run #20: HELIOS (Level 1 video card on phones)
 **Scoreboard:** 42 accounts total, 0 today, 1 in the last 7 d (prev 7 d: 2). Visits Dec 25-27: 10 / 13 / 35 (9 / 13 / 27 cities). 1 error Dec 27: Bing-bot "Object Not Found Matching Id" noise, ignored.
 **Deploys:** none since Dec 26 04:01. Texas A&M `3f594dca` is still staged.

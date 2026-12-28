@@ -26,6 +26,11 @@ test('a partner who pushes a rival tool is blocked; a late-evening UTC date is f
   assert.equal(S({ lane: 'partner', seen_on: '2026-12-29', signal_date: 'live 2026-12-29' }).score, 90); // undated page: weaker reason
   assert.equal(S({ lane: 'fix-now', signal_date: 'live 2026-12-28' }).score, 100);        // broken today: full reason
 });
+test('an unknown size earns nothing; a lead can wait for a better day', () => {
+  assert.equal(S({ lane: 'listing', size: 'Not published' }).score, 78);
+  assert.equal(S({ not_before: '2027-01-04' }).verdict, 'WAIT');
+  assert.equal(S({ not_before: '2026-12-01' }).verdict, 'SEND');
+});
 test('an email with no page showing it is a guess = blocked', () => assert.match(S({ email_url: '' }).blocks[0], /never guess/));
 test('not checked this week = blocked', () => assert.equal(S({ seen_on: '2026-12-20' }).verdict, 'DROP'));
 test('no email but a form or phone = other channel, not email', () => assert.equal(S({ email: '', email_url: '' }).verdict, 'OTHER CHANNEL'));

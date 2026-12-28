@@ -102,7 +102,7 @@ export function gate(d, state = { sent: [], suppressed: [], oldSent: {} }, now =
       const lead = state.targets.find(t => String(t.email || '').toLowerCase() === to)?.lead;
       const s = lead && scoreLead(lead, { today, lanes: laneStats(mnaContacts(state.sent)) });
       if (!s) fails.push('not in the lead book: score.mjs add mnaprep <file> first');
-      else if (s.verdict !== 'SEND') fails.push('weak lead: ' + (s.blocks.join('; ') || 'score ' + s.score));
+      else if (s.verdict !== 'SEND') fails.push(s.verdict === 'WAIT' ? 'wait until ' + lead.not_before : 'weak lead: ' + (s.blocks.join('; ') || 'score ' + s.score));
     }
   }
   else {

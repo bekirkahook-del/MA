@@ -19,7 +19,7 @@ const DAY = 864e5;
 const ts = s => { const m = /(\d{4}-\d{2}-\d{2})/.exec(String(s || '')); return m ? Date.parse(m[1] + 'T12:00:00Z') : NaN; };
 const age = (s, today) => Math.round((ts(today) - ts(s)) / DAY);
 const url = s => /^https?:\/\//.test(String(s || ''));
-const has = s => String(s || '').trim() !== '';
+const has = s => String(s || '').trim() !== '' && !/^(audience )?(size )?(not (published|found|shown|known)|unknown|n\/a)\b/i.test(String(s).trim()); // "Not published" is not a size
 
 /** Per lane: people tried, human replies, wins (a yes, a call or a sale). "No thanks" is a reply, not a win.
  *  A closed lane needs a new offer or a new kind of lead, not more volume. */
@@ -64,7 +64,7 @@ export function scoreLead(l, { today, lanes = {} } = {}) {
   if (has(l.size)) parts.size = 10;
   if (lanes[l.lane] && !lanes[l.lane].open) blocks.push(`lane "${l.lane}" is closed: ${lanes[l.lane].tried} tried, ${lanes[l.lane].wins} wins`);
   const score = Object.values(parts).reduce((x, y) => x + y, 0);
-  const verdict = blocks.length || score < MIN_SCORE ? 'DROP' : has(l.email) ? 'SEND' : 'OTHER CHANNEL';
+  const verdict = blocks.length || score < MIN_SCORE ? 'DROP' : l.not_before > today ? 'WAIT' : has(l.email) ? 'SEND' : 'OTHER CHANNEL';
   return { score, parts, blocks, verdict };
 }
 
@@ -77,8 +77,8 @@ const BOOKS = {
     file: here + '../growth/state/targets.json',
     firsts: () => mnaContacts(json(here + '../growth/state/sent.json', [])),
     never: () => json(here + '../growth/state/suppressed.json', []),
-    // growth.mjs reads org/school/kind/source/reach/note; the lead fields ride along.
-    toRow: l => ({ org: l.business, school: `${l.lane}:${key(l.business)}`, kind: l.lane, name: l.person, role: l.role, email: l.email, source: l.email_url, reach: 50, note: l.opener, schoolPage: '', added: l.seen_on, done: false, lead: l }),
+    // growth.mjs reads org/school/kind/source/reach/note; the lead fields ride along, minus phone and notes (public repo).
+    toRow: ({ phone, notes, ...l }) => ({ org: l.business, school: `${l.lane}:${key(l.business)}`, kind: l.lane, name: l.person, role: l.role, email: l.email, source: l.email_url, reach: 50, note: l.opener, schoolPage: '', added: l.seen_on, done: false, lead: l }),
     toLead: r => r.lead,
     done: r => r.done,
   },
@@ -115,7 +115,7 @@ export function checkBook(name, today = etToday()) {
     const row = book.find(r => String(r.email || '').toLowerCase() === String(email).toLowerCase()), lead = row && k.toLead(row);
     if (!lead) return `not in the lead book: score.mjs add ${name} <file> first`;
     const s = scoreLead(lead, { today, lanes });
-    return s.verdict === 'SEND' ? '' : 'weak lead: ' + (s.blocks.join('; ') || `score ${s.score} < ${MIN_SCORE}`);
+    return s.verdict === 'SEND' ? '' : s.verdict === 'WAIT' ? `wait until ${lead.not_before}` : 'weak lead: ' + (s.blocks.join('; ') || `score ${s.score} < ${MIN_SCORE}`);
   };
 }
 

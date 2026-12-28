@@ -40,7 +40,7 @@ DueBack: `npm run squad -- leads check|add|next|lanes` in dueback-app.
 After a win, set `"won": true` on that row in `growth/state/sent.json` (or `won` in the status column of `webassociates/sent.csv`). In DueBack, `log ... reply` or `won` counts by itself.
 
 ## Lead record
-`{project, lane, business, type, city, website, person, role, email, email_url, contact_form, instagram, phone, current_tool, tool_covers_it: yes|no|unknown, signal, signal_type, signal_url, signal_date: "YYYY-MM-DD" or "live YYYY-MM-DD", size, offer, opener, seen_on, notes}`
+`{project, lane, business, type, city, website, person, role, email, email_url, contact_form, instagram, phone, current_tool, tool_covers_it: yes|no|unknown, signal, signal_type, signal_url, signal_date: "YYYY-MM-DD" or "live YYYY-MM-DD", size, offer, opener, seen_on, not_before: "YYYY-MM-DD" (optional: right lead, wrong week, e.g. a school on break), notes}`
 
 ## Where things live
 This repo is **public**. Market briefs, the Web Associates book and the DueBack book are in the private `dueback-app` repo (`tools/godsquad/data/`). The M&A Prep book stays in `growth/state/targets.json` because the noon run only has this repo: business contacts people publish themselves, nothing else (no phone numbers, no private notes).

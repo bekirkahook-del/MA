@@ -1,16 +1,12 @@
 {
  "title": "Your MD makes 10x your pay? Guess the number.",
  "out": "out/v1-md-10x.mp4",
- "title": "Guess 17 x 24 in your head. You sure?",
- "out": "out/v1-math-17x24.mp4",
  "voice": {
   "file": "vo.mp3",
   "words": "words.json",
   "tighten": {
    "max_gap": 0.3,
    "keep": 0.18
-   "max_gap": 0.4,
-   "keep": 0.25
   }
  },
  "tail": 0.6,
@@ -35,21 +31,6 @@
    "move": "push",
    "zoom": [
     1.8,
- "whoosh_gain": 0.3,
- "credits": {
-  "voice_est": 190,
-  "new_stills_est": 0
- },
- "script": "Seventeen times twenty-four. No calculator. Go. I said four hundred... something. Then my brain buffered. The trick: round and fix. Seventeen times twenty-five is four twenty-five. Minus seventeen. Four oh eight. My roommate got it in two seconds. He's a music major. Sixty-second mental math drill. Twelve right is Superday ready. Free: M N A prep dot com slash math.",
- "shots": [
-  {
-   "type": "still",
-   "img": "../../../vid/lib/jake/dorm-panic-facecam.jpg",
-   "at": 0,
-   "move": "push",
-   "punch": "w:Go.",
-   "zoom": [
-    1.6,
     1.0,
     0.35,
     1.3
@@ -67,32 +48,6 @@
   {
    "type": "color",
    "at": "w:one#2-0.05"
-   "type": "still",
-   "img": "boards/b0.jpg",
-   "at": "w:I#1-0.05",
-   "move": "push"
-  },
-  {
-   "type": "still",
-   "img": "../../../vid/lib/jake/lbo-vibes-shrug.jpg",
-   "at": "w:Then-0.05",
-   "move": "punch",
-   "punch": "w:buffered",
-   "act": "sad"
-  },
-  {
-   "type": "still",
-   "img": "boards/b1a.jpg",
-   "at": "w:The-0.05",
-   "move": "punch",
-   "punch": "w:Seventeen#2"
-  },
-  {
-   "type": "still",
-   "img": "boards/b1.jpg",
-   "at": "w:Minus-0.05",
-   "move": "punch",
-   "punch": "w:eight."
   },
   {
    "type": "still",
@@ -136,24 +91,6 @@
    "at": "w:free-0.05",
    "move": "punch",
    "punch": "w:start:"
-   "at": "w:My#2-0.05",
-   "move": "punch",
-   "punch": "w:seconds.",
-   "act": "happy"
-  },
-  {
-   "type": "still",
-   "img": "boards/b2.jpg",
-   "at": "w:Sixty-second-0.05",
-   "move": "punch",
-   "punch": "w:Twelve"
-  },
-  {
-   "type": "still",
-   "img": "../../../vid/lib/jake/hopeful-phone-sunrise.jpg",
-   "at": "w:Free:-0.05",
-   "move": "push",
-   "act": "happy"
   }
  ],
  "cards": [
@@ -364,43 +301,12 @@
    ],
    "zone": "center",
    "opaque": true
-   "to": "w:I#1-0.05",
-   "lines": [
-    "17 \u00d7 24.",
-    "No calculator. Go."
-   ],
-   "lint_ok": true,
-   "hide_captions": true,
-   "note": "Jake is fictional \u00b7 AI-generated",
-   "y": 0.72
-  },
-  {
-   "kind": "cta",
-   "from": "w:Free:-0.05",
-   "to": "end",
-   "lines": [
-    "Comment \"PREP\" for the course",
-    "mnaprep.com/math",
-    "60-second drill \u00b7 free"
-   ],
-   "line_at": [
-    0,
-    0,
-    0
-   ]
   }
  ],
  "sfx": [
   {
    "file": "../../../vid/lib/sfx/ooh.mp3",
    "at": "w:million..end+0.05",
-   "file": "../../../vid/lib/sfx/scratch.mp3",
-   "at": "w:buffered.end+0.05",
-   "gain": 0.7
-  },
-  {
-   "file": "../../../vid/lib/sfx/ooh.mp3",
-   "at": "w:eight.end+0.05",
    "gain": 0.7
   },
   {
@@ -411,7 +317,6 @@
   {
    "file": "../../../vid/lib/sfx/scratch.mp3",
    "at": "w:grind..end+0.05",
-   "at": "w:major.end+0.05",
    "gain": 0.8
   }
  ],
@@ -443,48 +348,6 @@
    "$1.6M.",
    "bonus.",
    "grind."
-    "Seventeen times twenty-four",
-    "17 \u00d7 24"
-   ],
-   [
-    "Seventeen times twenty-five",
-    "17 \u00d7 25"
-   ],
-   [
-    "four twenty-five",
-    "425"
-   ],
-   [
-    "Four oh eight",
-    "408"
-   ],
-   [
-    "Sixty-second",
-    "60-second"
-   ],
-   [
-    "Twelve right",
-    "12 right"
-   ],
-   [
-    "super day",
-    "Superday"
-   ],
-   [
-    "M N A prep dot com slash math",
-    "mnaprep.com/math"
-   ],
-   [
-    "Minus seventeen",
-    "Minus 17"
-   ]
-  ],
-  "highlight": [
-   "Go.",
-   "buffered.",
-   "eight.",
-   "major.",
-   "ready."
   ]
  }
 }

@@ -2711,7 +2711,9 @@ def ahead(root, start, days=3):
             f = os.path.join(root, day, kind)
             ids = _load(os.path.join(f, 'posted.json'), {})
             n = sum(1 for k in NETS if ids.get(k))
-            if ids.get('moved_to'): st = 'moved->' + ids['moved_to']   # Dec 27: md-10x built for Dec 29, slot taken, posted Dec 30
+            sib = [_load(os.path.join(g, 'posted.json'), {}) for g in sorted(glob.glob(f + '-*'))]   # Dec 27: two bots, one slot
+            if any(all(x.get(k) for k in NETS) and not x.get('moved_to') for x in sib): st = 'done'
+            elif ids.get('moved_to'): st = 'moved->' + ids['moved_to']   # Dec 27: md-10x built for Dec 29, slot taken, posted Dec 30
             elif n == 3: st = 'done'
             elif n: st = 'part'
             elif os.path.exists(os.path.join(f, 'builds.json')): st = 'built'
@@ -3971,6 +3973,17 @@ class Schedule(unittest.TestCase):
             d = os.path.join(r, '2026-12-29', 'v2'); os.makedirs(d)
             p = schedule.build_plan(d, 'u', caption='a\nmnaprep.com/play')
             self.assertEqual(json.loads(p['calls']['facebook']['info'])['publicationDate']['dateTime'], '2026-12-29T18:10:00')
+
+
+class AheadSibling(unittest.TestCase):
+    def test_extra_folder_counts(self):
+        with tempfile.TemporaryDirectory() as r:
+            a = os.path.join(r, '2026-01-01', 'v1'); b = a + '-math'
+            os.makedirs(a); os.makedirs(b)
+            json.dump({'tiktok': '1', 'instagram': '2', 'facebook': '3', 'moved_to': '2026-01-02'}, open(os.path.join(a, 'posted.json'), 'w'))
+            json.dump({'tiktok': '4', 'instagram': '5', 'facebook': '6'}, open(os.path.join(b, 'posted.json'), 'w'))
+            st = {(d, k): s for d, k, s in pipeline.ahead(r, '2026-01-01', 1)}
+            self.assertEqual(st[('2026-01-01', 'v1')], 'done')
 
 
 if __name__ == '__main__':

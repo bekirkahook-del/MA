@@ -445,6 +445,17 @@ class Schedule(unittest.TestCase):
             self.assertEqual(json.loads(p['calls']['facebook']['info'])['publicationDate']['dateTime'], '2026-12-29T18:10:00')
 
 
+class AheadSibling(unittest.TestCase):
+    def test_extra_folder_counts(self):
+        with tempfile.TemporaryDirectory() as r:
+            a = os.path.join(r, '2026-01-01', 'v1'); b = a + '-math'
+            os.makedirs(a); os.makedirs(b)
+            json.dump({'tiktok': '1', 'instagram': '2', 'facebook': '3', 'moved_to': '2026-01-02'}, open(os.path.join(a, 'posted.json'), 'w'))
+            json.dump({'tiktok': '4', 'instagram': '5', 'facebook': '6'}, open(os.path.join(b, 'posted.json'), 'w'))
+            st = {(d, k): s for d, k, s in pipeline.ahead(r, '2026-01-01', 1)}
+            self.assertEqual(st[('2026-01-01', 'v1')], 'done')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1, warnings='ignore')
 

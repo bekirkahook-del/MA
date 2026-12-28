@@ -1,6 +1,13 @@
 # Reevaluations (Bekir, Dec 14, 2026: "every time u fail u reevaluate")
 Newest on top. Every failure gets an entry the same run, before any other work continues.
 
+## 2026-12-28 Google: "mnaprep high finance prep" is auto-corrected to MiaPrep, and Google visits are down about 90%
+- **Facts:** Bekir's incognito screenshot: Google swaps the search to "miaprep high finance prep" and its AI Overview talks about MiaPrep. Visits with a google.com referrer (Supabase `visits`, minus the two crawler days Nov 17 and Nov 21): 71 over the other 10 days of Nov 14-25 (about 7 a day), then 20 in Dec 1-28 (about 0.7 a day). Bing/DuckDuckGo/Yahoo held at 14-18 a week. The index request queue was last touched Nov 17, 41 pages still unchecked.
+- **Root cause:** (1) [Certain] the word "mnaprep" was readable on 1 page (About); 0 of 1,153 guides and not Home. Schema had it, page text did not. (2) [Likely] Google cut the whole site after 940 near-template school pages went up Nov 13-16; 840 are noindex since Nov 29, but the 222 IB school pages left still share a median 51% of their text (about 226 repeated words of 585). (3) [Certain] nobody noticed for a month: no bot tracks Google visits by week. Search Console was not opened in this run, so a manual action is not ruled out.
+- **Change:** "mnaprep" in the footer of every page but Home (1,170 pages, 6 generators), `alternateName` on 313 article schemas, About is now "What is mnaprep?" with a MiaPrep answer. `tests/brandname.test.mjs` keeps it there. BACKLOG P1: cut the repeated text on IB school pages.
+- **7-day test (from the deploy):** by Jan 5, "mnaprep" alone shows mnaprep.com first, and Google visits reach 10 a week. Fail -> open Search Console (manual actions, page indexing) before writing any new page.
+- Plan updated: BACKLOG.
+
 ## 2026-12-25 PROMETHEUS: main tests red twice in 4 days (videom8 drift + feedbot time-bomb)
 - **Facts:** main failed 2 tests on Dec 22 (vstudio cv2 import, videom8 out of date) and again on Dec 25 (videom8 out of date again, plus feedbot test 141).
 - **Root cause:** (1) The video bots edit `social/studio/vstudio/*` without running `videom8.py pack`. No playbook line told them to. (2) feedbot test 141 used a fixed row date (Nov 24) that fell outside the bot's 30-day window on Dec 25.

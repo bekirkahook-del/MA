@@ -268,7 +268,7 @@ def build():
         opn = " open" if sfx == "-investment-banking" else ""
         out.append(f'<details class="trk" data-g{opn}><summary>{label}<span>{len(items)} schools</span></summary><ul class="cols">{az(items)}</ul></details>')
     out.append("</section></main>")
-    out.append('<footer><div class="wrap">M&amp;A Prep is a free, game-style way to train for investment banking, private equity, hedge fund, '
+    out.append('<footer><div class="wrap"><a href="/">mnaprep</a> (M&amp;A Prep) is a free, game-style way to train for investment banking, private equity, hedge fund, '
                'restructuring and consulting interviews. <a href="/">Start training</a>.</div></footer>')
     out.append(SEARCH_JS)
     out.append('<script src="/js/hit.js" defer></script><script src="/js/grow.js" defer></script>\n<script src="/js/email.js" defer></script>\n</body></html>\n')

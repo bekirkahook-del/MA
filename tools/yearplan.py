@@ -37,6 +37,11 @@ for i in range(365):
     rows.append({"date": d.isoformat(), "weekday": d.strftime("%a"), "week": i // 7 + 1, "phase": p[1],
       "mnaprep": f"{p[2]} | {c[0]}", "dueback": f"{p[3]} | {c[1]}", "videos": f"{p[4]} | {c[2]}",
       "store": f"{p[5]} | {c[3]}", "phase_targets": p[6], "review": review})
+# Days already lived keep the plan they had: a replan never rewrites history.
+today = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date().isoformat()
+try: old = {r["date"]: r for r in csv.DictReader(open("social/godsquad/YEARPLAN.csv", newline=""))}
+except FileNotFoundError: old = {}
+rows = [old.get(r["date"], r) if r["date"] < today else r for r in rows]
 with open("social/godsquad/YEARPLAN.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 print(len(rows), "days written")

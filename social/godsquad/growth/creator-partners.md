@@ -124,8 +124,8 @@ Left out this batch: Matt Huang (214K YouTube subs, runs a LinkedIn ghostwriting
 emily50 (Emily Krupicka), wac50 (workafterclass). Held: Taylor Falls (not finance), Kelechi (tech/consulting).
 
 ## Batch 6 candidates (ORION Dec 28, not emailed)
-In the book, proven: Gary Guo @thegaryguo (US-side fit is weaker: his show is about interns in China).
+In the book, proven: Gary Guo @thegaryguo (US-side fit is weaker: the show is about interns in China), Annette @annettewrk, Cole Jones @realcolejones (agency email, may ask for a fixed fee), Debby @debbydarez.
 Held: realpvo @realpvo (2K) pushed AskStanley, a rival AI interview prep, on Sep 22; look again after Jan 20, 2027 (120 days). Vinny Hale stays out: Wall Street Prep discount on his link page.
 DM only (no email seen): @centsbyanand, Mason Goodwyn @MasonGoodwyn (10.3K YouTube, Wake Forest grad), @aary480 (Summer 2028 timeline clips), @ab_finance_, @chief.analyst.
-Left out: @joannaleachen (now law school content), @alexisliketexas (no finance posts lately), @therealcalebkawano (sells his own quant prep app), @financefriendhq ($149 course), @juniormarkets, @chase_enloe, @elitecareersstrategy (coaching), @your_finance_brother (531K, talent agency).
+Left out: @groundfloorrealestate (sells a $10/month student prep tool), @ib.mason (coaching), @thepulseprep (paid prep), @deaz_nunoo (own major-picking site), @jack_boudreau_ and @chrxjohns (no finance interview content), @joannaleachen (now law school content), @alexisliketexas (no finance posts lately), @therealcalebkawano (sells his own quant prep app), @financefriendhq ($149 course), @juniormarkets, @chase_enloe, @elitecareersstrategy (coaching), @your_finance_brother (531K, talent agency).
 Podcast feeds and YouTube About pages gave 1 fit from hundreds of shows and channels: skip them, use `find-creators.mjs`.

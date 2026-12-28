@@ -6,7 +6,7 @@
 - [ ] P1 mnaprep: DEMETER, sophomore guide: Goldman's own page now says applications for select businesses open Jan 1, 2027 (page still says its last openings were mid-August); add Citi NY Summer 2028 role, posted Dec 1, closes Feb 1, graduating Dec 2028-Jun 2029. Sources in dueback-app research/2026-12-28-mnaprep.md (done when staged with both links)
 - [ ] P1 mnaprep: HELIOS, lead with the $29 Season Pass on Pro prompts through Mar 31 (done when staged)
 - [ ] P1 mnaprep: ORION, reopen the 6 program lead pages and refresh `seen_on` on Jan 8 (UT Austin, Wake Forest) and Jan 15 (Kelley, Iowa, George Mason, Kentucky); they go stale after 7 days (done when `score.mjs next mnaprep 20` shows them as SEND on Jan 11 and Jan 19)
-- [x] P1 mnaprep: ORION, 4+ new creators with a public email (done when the book has 10 SEND) - done Dec 28, book has 10 SEND
+- [x] P1 mnaprep: ORION, 4+ new creators with a public email (done when the book has 10 SEND) - done Dec 28, book has 14 proven SEND
 - [ ] P1 mnaprep: write back to the Rutgers yes (thread 1a1e4a4f7b6e01c3) when students return in January; 0 other people have agreed to share the site with a whole program
 - [ ] P2 dueback: a true partner page (what a teacher or podcast gets) so the partner lane has something to point at; no commission until Bekir sets one
 - [ ] P2 all: outreach beyond email, 2+ channels per endeavor (creator partners, communities, directories) with a weekly results row

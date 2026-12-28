@@ -48,4 +48,5 @@ Built by Bekir Kahook, finance student at Ohio State.
 
 - God Squad agent pattern: here `social/godsquad/`, there `GODSQUAD.md` + `.claude/agents/`.
 - Outreach rules: Mon-Fri 9am-4pm ET, gate before send. Here `tools/bots/ops.mjs` + `social/godsquad/growth/growth.mjs`; there `tools/godsquad/gate.ts`.
+- Lead rules (who may be emailed at all): `social/godsquad/leads/score.mjs` (`scoreLead`, `laneStats`, `checkBook`; tests `tests/leads.test.mjs`), used by the gates in `growth/growth.mjs` and `webassociates/gate.mjs`. dueback-app carries the same rules in `tools/godsquad/leads.ts`: change both or neither. Agents: `gs-orion` (leads), `gs-clio` (market research).
 - Never-email list: here `tools/bots/state/outreach-suppressed.json` + the `mailoff` list; there `tools/godsquad/data/suppressed.txt`.

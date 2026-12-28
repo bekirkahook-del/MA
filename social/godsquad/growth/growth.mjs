@@ -7,6 +7,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { outreachWindow, etDay } from '../../../tools/bots/ops.mjs';
+import { laneStats, mnaContacts, mnaLane, scoreLead } from '../leads/score.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const root = here + '../../../';
@@ -18,6 +19,7 @@ export const RULES = {
   perSchool: 2,         // two organizations per school, ever
   bumpAfterDays: 6,     // one bump, only if no reply, at least this many days after the first
   maxBumps: 1,
+  minFirsts: 4,         // of the 9, always kept for new leads (Dec 27: 49 bumps due = 0 new emails could go)
   maxWords: 110,
   minGapMin: 4,         // minutes between any two sends (anti-burst)
   address: '80 W 11th Ave, Columbus, OH 43210',
@@ -65,9 +67,10 @@ export function blockReason(t, { sent = [], suppressed = [], oldSent = {} } = {}
 
 // Targets that may get a first email today, best multiplier first, max 2 per school in the batch too.
 export function nextTargets(state, today, n = RULES.perDay) {
-  const room = Math.min(n, capLeft(state.sent, today).left - bumpsDue(state.sent, today).length);
-  const out = [], batchSchool = {}, batchOrg = new Set();
-  const order = [...state.targets].filter(t => !t.done).sort((a, b) => (b.reach || 0) - (a.reach || 0));
+  const room = Math.min(n, capLeft(state.sent, today).left - Math.min(bumpsDue(state.sent, today).length, RULES.perDay - RULES.minFirsts));
+  const out = [], batchSchool = {}, batchOrg = new Set(), lanes = laneStats(mnaContacts(state.sent));
+  const order = [...state.targets].filter(t => !t.done && lanes[mnaLane(t.kind)]?.open !== false && (!t.lead || scoreLead(t.lead, { today, lanes }).verdict === 'SEND'))
+    .sort((a, b) => (b.lead?.score || 0) - (a.lead?.score || 0) || (b.reach || 0) - (a.reach || 0));
   for (const t of order) {
     if (out.length >= room) break;
     if (blockReason(t, state)) continue;
@@ -79,9 +82,10 @@ export function nextTargets(state, today, n = RULES.perDay) {
   return out;
 }
 
-// First emails with no reply that are due one bump.
+// First emails with no reply that are due one bump. A closed lane gets no bumps either: they only eat the daily cap.
 export function bumpsDue(sent, today) {
-  const firsts = sent.filter(s => s.type === 'first' && !s.replied && !s.bounced);
+  const lanes = laneStats(mnaContacts(sent));
+  const firsts = sent.filter(s => s.type === 'first' && !s.replied && !s.bounced && lanes[mnaLane(s.kind)]?.open !== false);
   return firsts.filter(f => days(f.date, today) >= RULES.bumpAfterDays && sent.filter(s => s.type === 'bump' && s.to === f.to).length < RULES.maxBumps);
 }
 
@@ -91,7 +95,16 @@ export function gate(d, state = { sent: [], suppressed: [], oldSent: {} }, now =
   const w = outreachWindow(now);
   if (!w.open) fails.push('outside Mon-Fri 9am-4pm ET (next ' + w.next + ')');
   if (capLeft(state.sent, today).left <= 0) fails.push('daily cap of ' + RULES.perDay + ' reached');
-  if (d.type !== 'bump') { const r = blockReason({ ...d, email: to }, state); if (r) fails.push(r); }
+  if (d.type !== 'bump') {
+    const r = blockReason({ ...d, email: to }, state); if (r) fails.push(r);
+    // No lead, no email: the address must be in Orion's book with 70+ (state.targets is always there outside tests).
+    if (state.targets) {
+      const lead = state.targets.find(t => String(t.email || '').toLowerCase() === to)?.lead;
+      const s = lead && scoreLead(lead, { today, lanes: laneStats(mnaContacts(state.sent)) });
+      if (!s) fails.push('not in the lead book: score.mjs add mnaprep <file> first');
+      else if (s.verdict !== 'SEND') fails.push('weak lead: ' + (s.blocks.join('; ') || 'score ' + s.score));
+    }
+  }
   else {
     if (!state.sent.some(s => s.to === to && s.type === 'first')) fails.push('bump without a first email');
     if (state.sent.some(s => s.to === to && (s.replied || s.bounced))) fails.push('they replied or bounced: no bump');

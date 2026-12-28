@@ -797,7 +797,8 @@
   "utm": "jamari50",
   "threadId": "1a28799daadfadf7",
   "from": "bekirkahook@gmail.com",
-  "template": "partner-code-live"
+  "template": "partner-code-live",
+  "won": true
  },
  {
   "date": "2026-12-18",
@@ -1053,7 +1054,8 @@
   "template": "creator-nolink-v1",
   "source": "https://overshot.io/creators/realtalkwithanna",
   "replied": true,
-  "replyNote": "Dec 23: yes; Bekir handling in thread; anna50 staged ccd6dc03"
+  "replyNote": "Dec 23: yes; Bekir handling in thread; anna50 staged ccd6dc03",
+  "won": true
  },
  {
   "date": "2026-12-22",
@@ -1098,5 +1100,102 @@
   "from": "bekirkahook@gmail.com",
   "template": "creator-nolink-v1",
   "source": "https://www.optell.com/en/tiktok-kol/workafterclass%20%7C%20early%20career-v2_e25b1238d639c888ecc62048/"
+ },
+ {
+  "date": "2026-11-16",
+  "to": "jrenaldo@business.rutgers.edu",
+  "org": "Rutgers Road to Wall Street",
+  "school": "Rutgers",
+  "kind": "program",
+  "type": "legacy",
+  "threadId": "1a1e4a4f7b6e01c3",
+  "note": "logged Dec 27 from Gmail",
+  "replied": true,
+  "won": true
+ },
+ {
+  "date": "2026-11-21",
+  "to": "jwelter@arizona.edu",
+  "org": "Arizona Wall Street Scholars",
+  "school": "Arizona",
+  "kind": "program",
+  "type": "legacy",
+  "threadId": "1a201549312a45a2",
+  "note": "logged Dec 27 from Gmail"
+ },
+ {
+  "date": "2026-11-21",
+  "to": "aboquist@purdue.edu",
+  "org": "Purdue IB Academy",
+  "school": "Purdue",
+  "kind": "program",
+  "type": "legacy",
+  "threadId": "1a20154b7b961419",
+  "note": "logged Dec 27 from Gmail"
+ },
+ {
+  "date": "2026-11-21",
+  "to": "nicholascenter@wsb.wisc.edu",
+  "org": "Nicholas Center",
+  "school": "Wisconsin",
+  "kind": "program",
+  "type": "legacy",
+  "threadId": "1a20154a8ff9433d",
+  "note": "logged Dec 27 from Gmail"
+ },
+ {
+  "date": "2026-11-21",
+  "to": "msbfinancecareerhub@marshall.usc.edu",
+  "org": "Marshall Financial Services Career Hub",
+  "school": "USC",
+  "kind": "program",
+  "type": "legacy",
+  "threadId": "1a20154a1eee857a",
+  "note": "logged Dec 27 from Gmail",
+  "replied": true
+ },
+ {
+  "date": "2026-11-16",
+  "to": "businesscareers@purdue.edu",
+  "org": "Purdue Business Career Services",
+  "school": "Purdue",
+  "kind": "career",
+  "type": "legacy",
+  "threadId": "1a1e7873da8e4369",
+  "note": "logged Dec 27 from Gmail",
+  "replied": true
+ },
+ {
+  "date": "2026-11-14",
+  "to": "poole_careers@ncsu.edu",
+  "org": "Poole Career Center",
+  "school": "NC State",
+  "kind": "career",
+  "type": "legacy",
+  "threadId": "1a1d87485bf8a098",
+  "note": "logged Dec 27 from Gmail",
+  "replied": true
+ },
+ {
+  "date": "2026-11-14",
+  "to": "careers@vcu.edu",
+  "org": "VCU Career Services",
+  "school": "VCU",
+  "kind": "career",
+  "type": "legacy",
+  "threadId": "1a1d87784554dbb8",
+  "note": "logged Dec 27 from Gmail",
+  "replied": true
+ },
+ {
+  "date": "2026-11-23",
+  "to": "fcob-honors@osu.edu",
+  "org": "Fisher Finance Honors",
+  "school": "Ohio State",
+  "kind": "career",
+  "type": "legacy",
+  "threadId": "1a20ada9767df7c9",
+  "note": "logged Dec 27 from Gmail",
+  "replied": true
  }
 ]

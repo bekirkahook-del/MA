@@ -45,6 +45,7 @@
  "office-chloe-loud-typing.jpg": {"l": {"off": true}, "mood": "awkward"},
  "office-chloe-font-critique.jpg": {"l": {"off": true}, "mood": "shock"},
  "office-nye-fireworks-chloe.jpg": {"r": {"off": true}, "mood": "tired"},
+ "office-nye-fireworks-chloe-c.jpg": {"mood": "deadpan", "l": {"open": [[68, 82], [80, 77], [100, 80], [130, 88], [160, 100], [190, 118], [205, 138], [195, 146], [170, 160], [140, 172], [110, 178], [85, 176], [70, 168], [66, 120]], "iris": [90, 133, 19, 40, 0]}, "r": {"off": true}},
  "cab-rearview-driver-judge.jpg": {"mood": "deadpan"},
  "office-nye-pencils-down.jpg": {"mood": "happy"},
  "conf-signing-pen-stare.jpg": {"mood": "panic", "hands": [{"at": [0.355, 0.605], "r": 0.13, "dy": -0.05, "dx": 0.01, "rot": -4, "piv": [0.27, 0.7]}, {"at": [0.7, 0.8], "r": 0.14, "dy": -0.02, "dx": 0.0, "rot": 2, "piv": [0.8, 0.74]}]},

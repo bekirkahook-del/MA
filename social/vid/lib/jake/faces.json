@@ -788,6 +788,15 @@
    "look": "camera",
    "mood": "deadpan judging"
   },
+  "office-nye-fireworks-chloe-c.jpg": {
+   "box": [0.55, 0.38, 0.81, 0.53],
+   "set": "office-bright-night",
+   "outfit": "Chloe (analyst): navy blazer, black bob",
+   "look": "off-left",
+   "mood": "Chloe deadpan, small smile",
+   "others": [[0.35, 0.37, 0.57, 0.5]],
+   "warn": "the rigged face is Chloe, not Jake (copy of office-nye-fireworks-chloe.jpg, 1 px differs)"
+  },
   "office-nye-fireworks-chloe.jpg": {
    "box": [
     0.35,
@@ -1004,6 +1013,7 @@
  "cab-nye-champagne-phone.jpg": 0.51,
  "cab-rearview-driver-judge.jpg": 0.51,
  "office-nye-fireworks-chloe.jpg": 0.5,
+ "office-nye-fireworks-chloe-c.jpg": 0.53,
  "conf-signing-pen-stare.jpg": 0.555,
  "conf-priya-stiff-pat.jpg": 0.485,
  "couch-dev-gymbag-dawn.jpg": 0.44,

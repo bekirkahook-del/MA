@@ -81,6 +81,16 @@ class Hearing(unittest.TestCase):
                      ('Twelve oh one. A photo', '12:01. A photo'), ('Twelve oh one.', '1201.'), ('Eleven forty p.m.', '11:40 p.m.')]:
             self.assertEqual(voice.misheard(self.W(a), self.W(b)), [], (a, b))
 
+    def test_ratchet_hears_acronyms_and_bereal(self):
+        """Ep 9 v2, Dec 28: a perfect read scored voice_match 0.953 because the script's "M D" and "Be Real" came back
+        as Whisper's "MD" and "B Real"."""
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        import ratchet
+        for a, b in [('the M D. Sir', 'the MD, sir'), ('His Be Real: the printer.', 'His B Real, the printer.'),
+                     ('His Be Real:', 'his BeReal')]:
+            self.assertEqual(ratchet._norm_words(a), ratchet._norm_words(b), (a, b))
+        self.assertEqual(ratchet._norm_words('I am M and A'), ['i', 'am', 'm', 'and', 'a'])
+
 
 class Layout(unittest.TestCase):
     def test_card_over_a_chin_is_solved_by_the_crop(self):

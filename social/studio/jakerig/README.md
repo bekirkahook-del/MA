@@ -30,7 +30,7 @@ Nothing to add: a `still` shot acts by itself. To steer it, on a shot (or `"act"
 bash social/studio/jakerig/add.sh new-still.jpg      # measure, bake, sheet, check (1-2 min each)
 ```
 First: a row in `faces.json` `_faces` and a cut-out (`still2motion.py --mattes`). Then look at the sheet (12 poses + eyes). Wrong eye?
-Give `iris`, `open` or `"eyes": false` in `vid/lib/jake/rigs.json` and bake again. Commit `rigs/` and `rigs.json`.
+Give `iris`, `open` or `"eyes": false` in `vid/lib/jake/rigs.json` and bake again. Eye not found (`seen` ~0, e.g. a profile or a secondary character)? `python3 social/studio/jakerig/eyepatch.py <still> l|r out.jpg` draws the eye patch on a grid: read `open` (lid outline) and `iris` [cx, cy, rx, ry, tilt] off it in patch px (Chloe, Ep 9 v2). Commit `rigs/` and `rigs.json`.
 
 `rigs.json` per still: `mood` (default mood), `hands` (see below), `anchor`, `iris` / `open` / `off` (eyes by hand), `eyes: false`, `rig: false`, `edge: false`.
 `hands`, `mood` and `anchor` are read at build time, no bake needed.

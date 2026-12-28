@@ -258,3 +258,9 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Root cause: status() treated any id in posted.json as DONE; the create arguments lived only in the conversation.
 - Change: `vstudio schedule` writes schedule.json (hosted file + exact args per network), prints one call at a time with a duplicate check; DONE needs all 3 ids. Tests: Next, Schedule.
 - 7-day test: no V1/V2 with fewer than 3 networks scheduled at its slot (check `vstudio ahead` daily).
+
+## 2026-12-27: auto-resolved rebase merged two bots' Dec 29 V1 folders (ATHENA)
+- Facts: APOLLO and ATHENA both built a Dec 29 V1 in social/godsquad/2026-12-29/v1. My push loop stripped conflict markers on every conflicted file (meant for append-only logs) and mashed JSON/mp3 files together. Caught on the next read; fixed in 38bc44ce (APOLLO's files restored byte-for-byte, mine moved to v1-math). Metricool was never wrong: Dec 29 = mental math, Dec 30 = md-10x.
+- Root cause: marker-stripping is only safe for append-only text logs; I ran it on every conflicted path. And two bots can claim the same slot folder.
+- Change: resolve markers only in runs.log / credits-ledger.md / EVOLUTION.md / REEVALUATIONS.md / SERVICES.md; anything else stops the push for a by-hand fix. A second video for a taken slot goes in a sibling folder (<kind>-<slug>); `vstudio ahead` counts siblings.
+- 7-day test: zero commits with conflict debris in JSON/binary files (`git log -p` grep for <<<<<<< in social/godsquad/*/v*/).

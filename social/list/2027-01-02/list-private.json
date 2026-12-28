@@ -1,0 +1,159 @@
+{
+ "key": "list-private",
+ "format": "list",
+ "layout": "table",
+ "hook": "BEST PRIVATE BUSINESS SCHOOLS",
+ "title": "Best <em>Private</em> Business Schools",
+ "titleSize": 66,
+ "subtitle": "Ranked by U.S. News 2027, with SAT and yearly tuition",
+ "cols": [
+  "School",
+  "SAT range",
+  "Tuition"
+ ],
+ "rows": [
+  {
+   "rank": "1",
+   "logo": "upenn.edu",
+   "name": "Penn",
+   "sub": "Wharton",
+   "cells": [
+    "1510–1570",
+    "$73,978"
+   ]
+  },
+  {
+   "rank": "2",
+   "logo": "mit.edu",
+   "name": "MIT",
+   "sub": "Sloan",
+   "cells": [
+    "1520–1580",
+    "$67,140"
+   ]
+  },
+  {
+   "rank": "T4",
+   "logo": "stern.nyu.edu",
+   "name": "NYU",
+   "sub": "Stern",
+   "cells": [
+    "1480–1560",
+    "$68,576"
+   ]
+  },
+  {
+   "rank": "T6",
+   "logo": "cmu.edu",
+   "name": "Carnegie Mellon",
+   "sub": "Tepper",
+   "cells": [
+    "1500–1570",
+    "$70,816"
+   ]
+  },
+  {
+   "rank": "T6",
+   "logo": "cornell.edu",
+   "name": "Cornell",
+   "sub": "Dyson",
+   "cells": [
+    "1480–1560",
+    "$74,970"
+   ]
+  },
+  {
+   "rank": "11",
+   "logo": "usc.edu",
+   "name": "USC",
+   "sub": "Marshall",
+   "cells": [
+    "1460–1550",
+    "$77,336"
+   ]
+  },
+  {
+   "rank": "T12",
+   "logo": "wustl.edu",
+   "name": "WashU",
+   "sub": "Olin",
+   "cells": [
+    "1490–1550",
+    "$72,722"
+   ]
+  },
+  {
+   "rank": "T15",
+   "logo": "emory.edu",
+   "name": "Emory",
+   "sub": "Goizueta",
+   "cells": [
+    "1460–1550",
+    "$71,448"
+   ]
+  },
+  {
+   "rank": "T15",
+   "logo": "georgetown.edu",
+   "name": "Georgetown",
+   "sub": "McDonough",
+   "cells": [
+    "1410–1540",
+    "$74,732"
+   ]
+  },
+  {
+   "rank": "T15",
+   "logo": "nd.edu",
+   "name": "Notre Dame",
+   "sub": "Mendoza",
+   "cells": [
+    "1450–1540",
+    "$69,794"
+   ]
+  },
+  {
+   "rank": "T20",
+   "logo": "rice.edu",
+   "name": "Rice",
+   "sub": "Jones",
+   "cells": [
+    "1500–1570",
+    "$70,720"
+   ]
+  },
+  {
+   "rank": "T24",
+   "logo": "bc.edu",
+   "name": "Boston College",
+   "sub": "Carroll",
+   "cells": [
+    "1430–1540",
+    "$76,424"
+   ]
+  },
+  {
+   "rank": "T33",
+   "logo": "bu.edu",
+   "name": "Boston University",
+   "sub": "Questrom",
+   "cells": [
+    "1420–1530",
+    "$74,594"
+   ]
+  },
+  {
+   "rank": "T33",
+   "logo": "wfu.edu",
+   "name": "Wake Forest",
+   "sub": "",
+   "cells": [
+    "1400–1510",
+    "$73,170"
+   ]
+  }
+ ],
+ "source": "U.S. News 2027 Best Undergraduate Business Programs, table via Poets&Quants, Sept 23, 2026: https://poetsandquants.com/2026/09/23/u-s-news-2027-best-undergrad-business-schools-ranking-wharton-reclaims-the-solo-crown/3/",
+ "sourceLine": "U.S. News 2027 via Poets&Quants. T = tied. SAT = middle 50%. – = not reported.",
+ "caption": "The best private business schools in the country. Worth the price over your state school?\n\n#privateschool #businessschool #college #finance"
+}

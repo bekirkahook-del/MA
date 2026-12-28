@@ -1,3 +1,5 @@
+> **Dec 27 night (VIRAL.md): the quiz video for V1 was pulled (Metricool drafts, files in `dropped-quiz/`, never re-schedule). V1 = `social/rankings/jan/gs-best-value/`, built in `2026-12-29/v1-ranked/`, noon (`v1/` is gs-md-10x, already scheduled for Dec 30 noon: leave it). V2 = gs-usc-11 as written below. Any V1 quiz text below is history.**
+
 # ZEUS brief 2026-12-29 (Tue), written Dec 27 03:5x ET as a D-2 buffer (Dec 27 + Dec 28 are already built and scheduled)
 
 Directors: build these on **Dec 28** (or Dec 27 if idle) and schedule at the Dec 29 slot times the moment they pass (README Dec 22).

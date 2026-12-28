@@ -2,12 +2,13 @@
 
 ## JAKE ANALYST SERIES SCRAPPED (Bekir, Dec 27, 2026; BEATS EVERYTHING BELOW)
 - "Completely scrap that whole series." No Jake-the-analyst episodes, skits or stories, on any network. Never un-draft Ep 10 or Ep 11, never build Ep 12+.
-- What we make instead, and how we pick it from our own numbers: `social/godsquad/VIRAL.md`.
+- What we make instead, and how we pick it from our own numbers: `social/godsquad/VIRAL.md`. **It beats every count, mix, slot and format line in this file:** 2 LIST photo posts + 2 ranking videos a day (4-5 posts per network with the queued skyline ads), not 6, and no study-tip carousels or quizzes.
+- LIST photo posts are the one exception to "always link the website": no link or pitch in the caption, link in the IG/FB first comment.
 
 ## VOICE (Bekir, Dec 25, 2026: "appeal to people my age and take our humor and relatability up a notch"; BEATS older tone lines)
 - Every post follows `social/godsquad/VOICE.md`: written like a funny 20-year-old in a finance club, hook = the viewer's pain as a question/POV, first laugh by 3 s, real college-life details, comment bait people answer, zero cringe slang. Run its checklist.
 
-## CAROUSEL HOOK GATE (Bekir, Dec 22, 2026: "they don't have any hooks. They just say your resume is 2 pages long"; BEATS older slide-1 lines)
+## CAROUSEL HOOK GATE (Bekir, Dec 22, 2026: "they don't have any hooks. They just say your resume is 2 pages long"; BEATS older slide-1 lines; LIST photo posts are exempt, their gate is `copygate.py --list`)
 - Slide 1 AND caption line 1 of every carousel/slide post = a question, conflict or curiosity aimed at the viewer, <= 10 words, never a flat statement ("Is your resume too long?", not "Your resume is 2 pages long"). Code: `python3 social/studio/copygate.py --carousel <spec>` (render.js and tabledeck.js run it first and refuse to render on a fail, exit 3); posts JSON with `"format":"carousel","slide1":...` fail copygate too. Show, don't tell: `python3 social/gen/resumedeck.py mock|flags <date>` (fictional mock resume / red vs green flag lines). Already-rendered white slides: `python3 social/studio/hookfix.py IN OUT "Hook *blue*"` repaints slide 1. Tests: `tests/carouselhook.test.mjs`.
 
 ## EVERY VIDEO SENDS PEOPLE TO mnaprep.com/play (Bekir, Dec 17, 2026: "do both"; BEATS older CTA lines, keeps Comment PREP)

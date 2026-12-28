@@ -1,3 +1,5 @@
+> **Dec 27 night (VIRAL.md): the quiz video for V1 was pulled (Metricool drafts, files in `dropped-quiz/`, never re-schedule). V1 = `social/rankings/jan/gs-bigten-vs-sec/` in `2026-12-28/v1/`, noon. Any V1 quiz text below is history.**
+
 # Brief 2026-12-28 (Mon), V2 written by ATHENA Dec 26 22:4x ET (Bekir asked: "build the Dec 28 video 2 too"; no ZEUS brief yet)
 
 ZEUS: V1 for Dec 28 is still yours to write. V2 is built and scheduled below.

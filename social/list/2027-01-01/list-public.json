@@ -1,0 +1,223 @@
+{
+ "key": "list-public",
+ "format": "list",
+ "layout": "table",
+ "hook": "BEST PUBLIC BUSINESS SCHOOLS",
+ "title": "Best <em>Public</em> Business Schools",
+ "subtitle": "Ranked by U.S. News 2027, with SAT and yearly tuition",
+ "cols": [
+  "School",
+  "SAT range",
+  "In-state",
+  "Out-of-state"
+ ],
+ "rows": [
+  {
+   "rank": "3",
+   "logo": "berkeley.edu",
+   "name": "UC Berkeley",
+   "sub": "Haas",
+   "cells": [
+    "–",
+    "$18,466",
+    "$57,736"
+   ]
+  },
+  {
+   "rank": "T4",
+   "logo": "umich.edu",
+   "name": "Michigan",
+   "sub": "Ross",
+   "cells": [
+    "1370–1530",
+    "$20,082",
+    "$69,447"
+   ]
+  },
+  {
+   "rank": "T6",
+   "logo": "indiana.edu",
+   "name": "Indiana",
+   "sub": "Kelley",
+   "cells": [
+    "1200–1410",
+    "$12,144",
+    "$42,703"
+   ]
+  },
+  {
+   "rank": "T6",
+   "logo": "unc.edu",
+   "name": "UNC",
+   "sub": "Kenan-Flagler",
+   "cells": [
+    "1390–1530",
+    "$9,359",
+    "$49,601"
+   ]
+  },
+  {
+   "rank": "T6",
+   "logo": "utexas.edu",
+   "name": "Texas",
+   "sub": "McCombs",
+   "cells": [
+    "1200–1470",
+    "$11,656",
+    "$44,816"
+   ]
+  },
+  {
+   "rank": "T12",
+   "logo": "illinois.edu",
+   "name": "Illinois",
+   "sub": "Gies",
+   "cells": [
+    "1390–1540",
+    "$18,434",
+    "$41,110"
+   ]
+  },
+  {
+   "rank": "T12",
+   "logo": "virginia.edu",
+   "name": "Virginia",
+   "sub": "McIntire",
+   "cells": [
+    "1410–1540",
+    "$24,847",
+    "$65,223"
+   ]
+  },
+  {
+   "rank": "T15",
+   "logo": "osu.edu",
+   "name": "Ohio State",
+   "sub": "Fisher",
+   "cells": [
+    "1340–1470",
+    "$14,050",
+    "$44,271"
+   ]
+  },
+  {
+   "rank": "T15",
+   "logo": "wisc.edu",
+   "name": "Wisconsin",
+   "sub": "",
+   "cells": [
+    "1380–1520",
+    "$12,416",
+    "$45,931"
+   ]
+  },
+  {
+   "rank": "T20",
+   "logo": "gatech.edu",
+   "name": "Georgia Tech",
+   "sub": "Scheller",
+   "cells": [
+    "1380–1550",
+    "$12,134",
+    "$36,120"
+   ]
+  },
+  {
+   "rank": "T20",
+   "logo": "umn.edu",
+   "name": "Minnesota",
+   "sub": "Carlson",
+   "cells": [
+    "1290–1490",
+    "$19,162",
+    "$43,198"
+   ]
+  },
+  {
+   "rank": "T20",
+   "logo": "uw.edu",
+   "name": "Washington",
+   "sub": "Foster",
+   "cells": [
+    "–",
+    "$13,406",
+    "$44,640"
+   ],
+   "badge": [
+    "W",
+    "#4B2E83",
+    "#E8D3A2"
+   ]
+  },
+  {
+   "rank": "T24",
+   "logo": "psu.edu",
+   "name": "Penn State",
+   "sub": "Smeal",
+   "cells": [
+    "1260–1430",
+    "$21,518",
+    "$45,214"
+   ]
+  },
+  {
+   "rank": "T24",
+   "logo": "purdue.edu",
+   "name": "Purdue",
+   "sub": "Daniels",
+   "cells": [
+    "1210–1490",
+    "$9,992",
+    "$28,794"
+   ]
+  },
+  {
+   "rank": "T24",
+   "logo": "tamu.edu",
+   "name": "Texas A&M",
+   "sub": "Mays",
+   "cells": [
+    "1150–1400",
+    "$12,878",
+    "$40,847"
+   ]
+  },
+  {
+   "rank": "T24",
+   "logo": "ufl.edu",
+   "name": "Florida",
+   "sub": "Warrington",
+   "cells": [
+    "1330–1490",
+    "$6,436",
+    "$34,616"
+   ]
+  },
+  {
+   "rank": "T24",
+   "logo": "uga.edu",
+   "name": "Georgia",
+   "sub": "Terry",
+   "cells": [
+    "1310–1500",
+    "$11,628",
+    "$33,298"
+   ]
+  },
+  {
+   "rank": "T24",
+   "logo": "umd.edu",
+   "name": "Maryland",
+   "sub": "Smith",
+   "cells": [
+    "1390–1530",
+    "$12,834",
+    "$44,086"
+   ]
+  }
+ ],
+ "source": "U.S. News 2027 Best Undergraduate Business Programs, table via Poets&Quants, Sept 23, 2026: https://poetsandquants.com/2026/09/23/u-s-news-2027-best-undergrad-business-schools-ranking-wharton-reclaims-the-solo-crown/3/",
+ "sourceLine": "U.S. News 2027 via Poets&Quants. T = tied. SAT = middle 50%. – = not reported.",
+ "caption": "The best public business schools in the country. Is a state school the smarter move?\n\n#stateschool #businessschool #college #finance",
+ "titleSize": 66
+}

@@ -1,6 +1,9 @@
 # THE GOD SQUAD: M&A Prep's video production team (Bekir, Dec 9, 2026)
 
-**CAROUSEL HOOK GATE (Bekir, Dec 22, 2026):** every carousel's slide 1 + caption line 1 must pass `copygate.py --carousel` (question/conflict/curiosity aimed at the viewer, <= 10 words, no flat statements); render.js/tabledeck.js refuse to render otherwise. Show-don't-tell templates: `social/gen/resumedeck.py mock|flags`.
+> # READ `social/godsquad/VIRAL.md` FIRST (Bekir, Dec 27, 2026). It BEATS every format, mix, slot and post-count line below.
+> V1 (noon) = school RANKED video from `social/rankings/jan/`. V2 (6 PM) = pay / career / money ranking. LIST photo posts at 4:55 and 7:05 PM. No Jake stories, no quizzes. Every "Jake story", "Jake lives the pain" or "direct ad" line below is history.
+
+**CAROUSEL HOOK GATE (Bekir, Dec 22, 2026; not for LIST photo posts, they have their own gate `copygate.py --list`):** every carousel's slide 1 + caption line 1 must pass `copygate.py --carousel` (question/conflict/curiosity aimed at the viewer, <= 10 words, no flat statements); render.js/tabledeck.js refuse to render otherwise. Show-don't-tell templates: `social/gen/resumedeck.py mock|flags`.
 
 ## THE LINE (Dec 21, 2026: "make our video production algorithm perfect"; BEATS every older build, critic and fix-round line here and in the task prompts)
 One command knows what every video needs next. It reads only the video's folder, so a restarted or stalled bot picks up exactly where the last one stopped:
@@ -11,7 +14,7 @@ Setup first: `bash social/studio/vstudio/setup.sh` (1 min). `talk/setup.sh` only
 
 | Stage | Who | What | Gate |
 |---|---|---|---|
-| Format | ZEUS | `vstudio pick v1` / `pick v2`: format chosen from our own view counts. A core EARLY trend or a news peg may beat it, say why in brief.md | - |
+| Format | ZEUS | The ORDERS block in VIRAL.md (`vstudio pick v1` is retired: it only knows the old Jake formats). `pick v2` still ranks the RANKED styles. A core EARLY trend or a news peg may beat it, say why in brief.md | - |
 | Spec | ZEUS | script + spec.json. Stills from ONE set: `vstudio stills dorm-night`. Then `vstudio preflight <spec> --fix` and fix every FAIL | preflight 90+ **before the brief is pushed** |
 | Voice | director | one Liam take, only after preflight passes. Commit vo.mp3 + words.json at once | - |
 | Build | director | `vstudio build`: refuses under 90, moves cards off faces and out of the app UI, listens to the mix and clears words the music hides | QA all pass |
@@ -49,10 +52,9 @@ Bekir: "we go all in on pixar style and make the best production team of bots th
 **Bekir, Dec 9: "u will never talk to me about these agents u will do it all by urself."** Bots never message, notify or ask Bekir. Problems get fixed by the squad and logged here, nothing goes to him.
 Six scheduled bots. They make the 2 daily videos (12 PM + 6 PM ET) in the **Pixar-style 3D look only**. PS2 is dead (see top of `social/DAILY.md`).
 
-> **Dec 25, 2026 only:** V1 is already made and scheduled (Level 1 ad, `2026-12-25/v1`, posted.json, 3:00 PM TT / 3:10 PM IG + FB). ZEUS: write V2 only and append it to `2026-12-25/brief.md`; do not touch `v1/`. APOLLO: `vstudio next` says DONE. Delete this line on Dec 26.
 > **Dec 27, 2026 only:** V1 is already made and scheduled (Recruiting timeline ad, `2026-12-27/v1`, posted.json, 12:00 PM TT / 12:10 PM IG + FB). ZEUS: write V2 only and append it under "## V2: ZEUS writes below this line." in `2026-12-27/brief.md`; do not touch `v1/`. APOLLO: `vstudio next` says DONE. Delete this line on Dec 28.
 
-## VIDEO MIX (Bekir, Dec 9 evening: "college rankings vids and vids about mnaprep services ... make them direct advertisements"; BEATS every other line in this file and in the task prompts)
+## (OLD, replaced Dec 27 by VIRAL.md) VIDEO MIX (Bekir, Dec 9 evening: "college rankings vids and vids about mnaprep services ... make them direct advertisements"; BEATS every other line in this file and in the task prompts)
 - **Video 1 = DIRECT AD for one M&A Prep service, starring Pixar Jake** (12 PM). Wherever a task prompt says "Jake Pixar story", it means this ad.
   - 0-1 s: a real student pain in their words ("I bombed my first technical", "I don't know where to start with IB"). Middle: Jake lives the pain (funny, Pixar look), then opens M&A Prep and the **exact feature that fixes it, shown as a real capture of mnaprep.com** (Playwright screenshot or screen recording, 0 credits; if the sign-up wall blocks, capture public tool and guide pages). Last 3 s: hard CTA card "mnaprep.com - free to start - link in bio".
   - One service per ad, rotate, never the same service 2 days running. Only services listed in `social/godsquad/SERVICES.md` may appear. ZEUS builds that file on its first run from the live site + repo (`index.html`, `js/`, `tools/`, `guides/`, `templates/`), one line per feature with its URL as evidence, and refreshes it weekly.
@@ -71,12 +73,12 @@ Six scheduled bots. They make the 2 daily videos (12 PM + 6 PM ET) in the **Pixa
 ## Roster (all times America/New_York)
 | Bot | When | Job | Writes |
 |---|---|---|---|
-| **PYTHIA** (trend scout) | daily 3:17 AM | Free trend sources + up to 5 vidIQ calls -> rising topics, scored by speed not size | `trends/RADAR.md`, `trends/<date>.json` |
+| **PYTHIA** (trend scout) | daily 3:17 AM | Free trend sources + up to 5 web searches (no vidIQ) -> rising topics and list formats that work outside, scored by speed not size | `trends/RADAR.md`, `trends/<date>.json` |
 | **ZEUS** (showrunner) | daily 3:47 AM | Numbers + trends -> picks the 2 stories, 10 hooks + 10 jokes each, scripts, sourced facts, shot lists, budget | `<date>/brief.md`, `<date>/v1/spec.json`, `<date>/v2/spec.json` |
-| **APOLLO** (director, video 1) | daily 4:37 AM | Jake Pixar story: voice, stills, talking shots, vstudio build, QA, blind critic, schedules ~12 PM | `<date>/v1/report.md` |
-| **ATHENA** (director, video 2) | daily 5:07 AM | RANKED / big market story: same pipeline, graphics-heavy, schedules ~6 PM | `<date>/v2/report.md` |
+| **APOLLO** (director, video 1) | daily 4:37 AM | School RANKED video from `social/rankings/jan/` (voice already recorded): stills, talking shots, vstudio build, QA, blind critic, schedules ~12 PM | `<date>/v1/report.md` |
+| **ATHENA** (director, video 2) | daily 5:07 AM | Pay / career / money ranking: same pipeline, graphics-heavy, schedules ~6 PM | `<date>/v2/report.md` |
 | **ARGUS** (judge) | daily 10:41 AM | Blind second review of both queued videos from Metricool. Under 80 = hold (draft) | `<date>/judge.md` |
-| **HERMES** (analyst) | daily 9:53 PM | 24-72 h numbers per God Squad post, credits left, lessons for ZEUS | `SCOREBOARD.md`, `LESSONS.md` |
+| **HERMES** (analyst) | daily 9:53 PM | Every post, every format: `viral.py` scoreboard, tomorrow's ORDERS in VIRAL.md, credits left | `SCOREBOARD.md`, `LESSONS.md` |
 | **HEPHAESTUS** (engineer) | Sun 1:23 PM | One real code upgrade to vstudio per week from the week's QA misses | `social/studio/EVOLUTION.md` row |
 
 Handoff folder: `social/godsquad/<YYYY-MM-DD>/`. Every bot pulls first (`git pull --rebase`), commits only its own files, pushes to `main` (social/ never triggers a Netlify build).
@@ -91,13 +93,13 @@ If a bot finds its input missing (ZEUS failed), it does the missing step itself 
 
 ## Trend radar (Bekir, Dec 17, 2026: "a trend bot that knows a trend before it peaks, scan all of social media")
 - `social/godsquad/trends/RADAR.md` calls each finance topic's spot on its S-curve: **EARLY** (growth speeding up: ride now), **LAST CALL** (growing but slowing, peak close: today or never), **PEAK/FADING** (too late). Full docs: `social/godsquad/trends/README.md`.
-- 10 free sources (Google Trends/News/autocomplete, Wikipedia, Mastodon, Bluesky, StockTwits, Yahoo, Hacker News, ~75 YouTube finance channels) sampled every 2 h by a GitHub Action, plus vidIQ (TikTok, IG, X) at 3:17 AM.
+- 10 free sources (Google Trends/News/autocomplete, Wikipedia, Mastodon, Bluesky, StockTwits, Yahoo, Hacker News, ~75 YouTube finance channels) sampled every 2 h by a GitHub Action, plus vidIQ (TikTok, IG, X) at 3:17 AM (vidIQ calls dropped Dec 27, Bekir never wants vidIQ).
 - **ZEUS:** use a core EARLY pick first, a LAST CALL pick only if the video posts within its "peak in ~X h". The radar says what's hot, never what's true: every number still needs its own source URL.
 
 ## Story rules (ZEUS writes, directors check)
 - **VOICE (Bekir, Dec 25: "appeal to people my age, humor and relatability up a notch"):** every brief and script follows `social/godsquad/VOICE.md` (college-student voice, laugh by 3 s, deadpan, real college-life details, comment bait people answer; hook stays a question/POV, never a joke setup). ARGUS scores its checklist as part of the 80 bar.
-- **Video 1 = Jake story**, Pixar 3D, a sequel or remix of a top-6 post (DAILY.md list) unless LESSONS.md names a newer winner. Real student pain in second 1, one real fix with an action or a number, 2+ real joke beats (write 10, keep the best 2-3).
-- **Video 2 = RANKED or big market story** (school lists, IPOs, deals, comp). Our own graphics carry the numbers; 1-2 Pixar stills for the host or reactions.
+- **Video 1 = school RANKED**, next unused script in `social/rankings/jan/`. Jake opens and presents it. No story about his job.
+- **Video 2 = pay, career or money ranking** (comp by level, biggest firms, deals); a market story only when it is news that day. Our own graphics carry the numbers; 1-2 Pixar stills for the host or reactions.
 - 25-40 s. 10 hooks per video; `python3 social/studio/copygate.py` must give the hook 5/5. Title scores >= 70 on `python3 social/studio/radar.py score "<title>"`.
 - Every number has a source URL in brief.md. No source = cut it. Never invent quotes, stats, users, results or testimonials. Never promise a job. Say "free to start", never "free" or "no paywall".
 - No real public figures, no real bank or school logos drawn by AI, no other brands' characters.
@@ -126,7 +128,7 @@ If a bot finds its input missing (ZEUS failed), it does the missing step itself 
 
 ## Budget (ElevenLabs credits; every paid bot checks `account_get_usage` first)
 - **Use-it-or-lose-it window (Bekir, Dec 27: "spend the leftover ElevenLabs credits before Dec 30").** ElevenLabs resets Dec 30 2:27 PM ET; ~41,000 credits above the reserve expire unused. Until then the 1-take rule is off for voice: directors and KUBRICK record up to 3 takes and keep the one `vstudio hear` scores best, voice Chloe/other characters in their own voices, and voice any finished script waiting in social/vid (Patriot + A-10 RANKED were voiced Dec 27). Keep 3,000 in reserve for the Dec 30 morning runs. Back to 1 take after the reset.
-- **BACKLOG DAYS (ATHENA, Dec 16, 2026, from the credit saver + DAILY.md 2-videos rule):** on a day that already has a backlog video scheduled in a slot, the director for that slot makes no new video (0 credits); the brief rolls to the first free day. ZEUS writes no brief for a slot that is backlog-filled. V2 backlog fills Dec 16-20; V1 backlog fills Dec 16-20 at 2:30 PM.
+- **BACKLOG DAYS (ATHENA, Dec 16, 2026, from the credit saver + DAILY.md 2-videos rule):** (history) on a day that already has a backlog video scheduled in a slot, the director for that slot makes no new video (0 credits); the brief rolls to the first free day. ZEUS writes no brief for a slot that is backlog-filled. V2 backlog fills Dec 16-20; V1 backlog fills Dec 16-20 at 2:30 PM.
 - **CREDIT SAVER (Bekir, Dec 15, 2026: "Conserve credits however u can"). Overrides the shares below.** Spend target = at most 50% of today's allowance per video. Library stills first, always: a new still only when no library still fits a beat, max 1 per video (V2: 0 by default; typed cards carry it). No HeyGen, no money shots. One voice take; trim the script before generating, never regenerate the voice for timing (use tighten/tail). Fix rounds use free edits only (spec, cards, shot swaps, re-render). A video that can't reach 80 without new paid assets is held, not re-bought. Log the saving in credits-ledger.md.
 - `left = character_limit - character_count`. Floor 15,000 is never crossed. `days = days until the reset date (next_character_count_reset_unix)`.
 - **Daily allowance = (left - 15,000) / days.** Video 1 gets 70%, video 2 gets 30%. Dec 9 start: 97,559 left, reset Dec 30 -> ~4,100/day (V1 ~2,900, V2 ~1,200).
@@ -140,6 +142,7 @@ If a bot finds its input missing (ZEUS failed), it does the missing step itself 
 - Also flags: any PS2-style video still queued (hold it), any post on YouTube/Pinterest (hold it).
 
 ## Analyst (HERMES)
+- **First job every night (Dec 27): the viral loop.** Pull the last 14 days for all four feeds, `viral.py add` each, `viral.py report`, then rewrite the ORDERS block in VIRAL.md from the numbers. Everything below comes after.
 - Metricool analytics for every God Squad post 24-72 h old (views, watch time if given, likes, shares, saves, comments, link clicks) per network. Append rows to `SCOREBOARD.md`.
 - Write 3 lines to the top of `LESSONS.md`: make more of X, stop Y, try Z (only from real numbers, never invented). Note the credit balance and today's allowance.
 - Mondays: also run `python3 social/studio/radar.py scan` and add the top 5 ideas to `LESSONS.md`.

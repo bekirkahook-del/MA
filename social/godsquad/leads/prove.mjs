@@ -107,7 +107,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const book = readBook(name), gone = new Set([...k.firsts().map(f => f.email), ...k.never()].map(e => String(e).toLowerCase()));
   const rows = book.filter(r => k.toLead(r) && !k.done(r) && !gone.has(String(r.email || '').toLowerCase()) && (!only || String(r.email).toLowerCase() === only.toLowerCase()));
   const res = await proveAll(rows.map(k.toLead), etToday());
-  for (const r of res) { r.lead.proof = keep(r.lead.proof, r, etToday()); console.log(`${r.ok ? 'PROVEN ' : 'FAILED '} ${r.lead.business}: ${r.proof}`); }
+  for (const r of res) { r.lead.proof = keep(r.lead.proof, r, etToday()); console.log(`${r.ok ? 'PROVEN ' : r.lead.proof !== r.proof ? 'KEPT   ' : 'FAILED '} ${r.lead.business}: ${r.proof}`); }
   writeFileSync(k.file, JSON.stringify(book, null, 1) + '\n');
   const bad = res.filter(r => !r.ok).length; console.log(`\n${res.length - bad}/${res.length} proven`); process.exit(bad ? 1 : 0);
 }

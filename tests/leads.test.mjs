@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { scoreLead, laneStats, mergeLeads, mnaContacts, MIN_SCORE } from '../social/godsquad/leads/score.mjs';
+import { scoreLead, laneStats, mergeLeads, mnaContacts, proofBlock, MIN_SCORE } from '../social/godsquad/leads/score.mjs';
+import { judge, keep, readable, whatToCheck } from '../social/godsquad/leads/prove.mjs';
+import { whyNot } from '../social/godsquad/leads/find-creators.mjs';
 import { nextTargets, bumpsDue, gate, RULES } from '../social/godsquad/growth/growth.mjs';
 import { gate as waGate } from '../social/godsquad/webassociates/gate.mjs';
 
@@ -54,7 +56,7 @@ test('merge drops people already contacted, doubles and weak leads', () => {
 // Dec 27: 49 bumps due (34 of them to clubs and schools that never said yes) left 0 room for new emails.
 const clubs = Array.from({ length: 45 }, (_, i) => ({ to: `c${i}@x.edu`, org: 'C' + i, school: 'S' + i, kind: 'club', type: 'first', date: '2026-12-01' }));
 const creators = Array.from({ length: 12 }, (_, i) => ({ to: `k${i}@g.co`, org: 'K' + i, school: 'creator:k' + i, kind: 'creator', type: 'first', date: '2026-12-01', won: i === 0, replied: i === 0 }));
-const lead = L({ lane: 'creator', business: 'New Creator', email: 'new@creator.com' });
+const lead = L({ lane: 'creator', business: 'New Creator', email: 'new@creator.com', proof: '2026-12-27 mail+email+reason' });
 const target = { org: 'New Creator', school: 'creator:new', kind: 'creator', email: 'new@creator.com', source: 'https://fade.com/contact', lead };
 test('a closed lane gets no bumps and no new emails; new leads keep their slots', () => {
   assert.ok(bumpsDue([...clubs, ...creators], today).every(b => b.kind === 'creator'));
@@ -67,6 +69,51 @@ test('send gates refuse anyone not in the lead book', () => {
   assert.equal(gate(d, { sent: [], suppressed: [], oldSent: {}, targets: [target] }, now).pass, true);
   assert.match(gate(d, { sent: [], suppressed: [], oldSent: {}, targets: [] }, now).fails.join(), /not in the lead book/);
   assert.match(gate(d, { sent: [], suppressed: [], oldSent: {}, targets: [{ ...target, lead: { ...lead, signal: '' } }] }, now).fails.join(), /weak lead/);
+  for (const proof of ['', '2026-12-24 mail+email+reason', '2026-12-28 mail+reason NO email is not on email_url']) {
+    const st = { sent: [], suppressed: [], oldSent: {}, targets: [{ ...target, lead: { ...lead, proof } }] };
+    assert.match(gate(d, st, now).fails.join(), /prove/);
+    assert.deepEqual(nextTargets(st, today), []);
+  }
   assert.match(waGate({ to: 'a@b.co' }, { now, sent: [], book: () => 'not in the lead book' }).fails.join(), /lead book/);
+});
+// DueBack's tests/godsquad.test.ts runs these same cases for tools/godsquad/prove.ts.
+const P = { email: 'sam@fade.com', email_url: 'https://fade.com/contact', signal: 'Post says "we have 3 open spots this week" on the news page', signal_url: 'https://fade.com/news' };
+const pages = { 'https://fade.com/contact': { status: 200, html: '<a href="mailto:Sam%40fade.com">mail</a>' }, 'https://fade.com/news': { status: 200, html: '<p>We have <b>3 open</b>&nbsp;spots this week</p>' } };
+const J = (l = {}, pg = {}, mx = 'ok') => judge({ ...P, ...l }, { pages: { ...pages, ...pg }, mx, today });
+test('a proof needs all three: mail server, address on the page, reason on the page', () => {
+  assert.deepEqual(J(), { ok: true, proof: '2026-12-28 mail+email+reason' });
+  assert.match(J({}, {}, 'domain fade.com does not exist').proof, /NO domain fade.com does not exist/);
+  assert.match(J({ email: 'other@fade.com' }).proof, /email is not on email_url/);
+  assert.match(J({}, { 'https://fade.com/news': { status: 200, html: 'fully booked' } }).proof, /is not on signal_url/);
+  assert.match(J({ signal: 'they look busy' }).proof, /quotes nothing/);
+  assert.match(J({}, { 'https://fade.com/news': { status: 0, html: '' } }).proof, /did not open/);
+});
+test('a broken page is proven by its status, a bad call button by its link', () => {
+  assert.equal(J({ signal: 'Home answers HTTP 503' }, { 'https://fade.com/news': { status: 503, html: '' } }).ok, true);
+  assert.match(J({ signal: 'Home answers HTTP 503' }).proof, /now answers 200, not 503/);   // fixed since: no email
+  assert.equal(whatToCheck({ signal: 'The call button is tel:123, says "tap to call us now".' }), 'tel:123');
+  assert.equal(whatToCheck({ signal: 'x "long quoted words"', signal_check: 'open chairs 5' }), 'open chairs 5');
+});
+test('addresses hidden by Cloudflare or written as entities still count', () => {
+  assert.match(readable('<a data-cfemail="' + [0x42, ...Buffer.from('a@b.co').map(c => c ^ 0x42)].map(x => x.toString(16).padStart(2, '0')).join('') + '">'), /a@b\.co/);
+  assert.match(readable('sam&#64;fade.com'), /sam@fade\.com/);
+});
+test('a proof is good for 3 days; a site that will not open today does not undo it, a changed page does', () => {
+  assert.equal(proofBlock({ proof: '2026-12-25 mail+email+reason' }, today), '');
+  assert.match(proofBlock({ proof: '2026-12-24 mail+email+reason' }, today), /4 days old/);
+  assert.match(proofBlock({}, today), /not proven/);
+  const old = '2026-12-26 mail+email+reason', down = '2026-12-28 mail NO email_url did not open (502); signal_url did not open (0)', gone = '2026-12-28 mail+email NO signal_url did not open (404)';
+  assert.equal(keep(old, { ok: false, proof: down }, today), old);
+  assert.equal(keep('2026-12-20 mail+email+reason', { ok: false, proof: down }, today), down);
+  assert.equal(keep(old, { ok: false, proof: gone }, today), gone);
+});
+test('creator finder drops rival partners, quiet pages, strangers to finance and people we already wrote to', () => {
+  const c = { handle: 'x', bio: 'finance girl in NYC', email: 'x@x.com', followers: 5000, last_post: '2026-12-26', top_saved: [], rivals: [] }, o = { today, contacted: () => false };
+  assert.equal(whyNot(c, o), '');
+  assert.match(whyNot({ ...c, rivals: [{ date: 'link page', text: '15% off Wall Street Prep' }] }, o), /rival/);
+  assert.match(whyNot({ ...c, last_post: '2026-12-01' }, o), /last post/);
+  assert.match(whyNot({ ...c, bio: 'baking' }, o), /not a finance/);
+  assert.match(whyNot({ ...c, email: '' }, o), /no email/);
+  assert.match(whyNot(c, { today, contacted: () => true }), /already/);
 });
 test('the pass mark is 70', () => assert.equal(MIN_SCORE, 70));

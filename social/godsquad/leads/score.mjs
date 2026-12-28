@@ -2,6 +2,7 @@
 //   node social/godsquad/leads/score.mjs check <leads.json>            -> score, reasons and SEND / OTHER CHANNEL / DROP per lead
 //   node social/godsquad/leads/score.mjs add <mnaprep|webassociates> <leads.json>   -> merge the good ones into that business's book
 //   node social/godsquad/leads/score.mjs next <mnaprep|webassociates> [n]           -> best leads not yet contacted
+//   node social/godsquad/leads/prove.mjs <mnaprep|webassociates> [email]         -> open every page again and write `proof`; no fresh full proof = no email
 //   node social/godsquad/leads/score.mjs lanes                         -> tries, replies and open/closed per lane
 // DueBack keeps its book in its own repo; tools/godsquad/leads.ts there carries the same rules (same numbers, same test cases).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -72,7 +73,7 @@ const json = (p, d) => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : d)
 const csv = p => { const [h, ...r] = readFileSync(p, 'utf8').trim().split('\n'); const k = h.split(','); return r.map(l => { const c = l.split(','); return Object.fromEntries(k.map((x, i) => [x, c[i] || ''])); }); };
 const key = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 
-const BOOKS = {
+export const BOOKS = {
   mnaprep: {
     file: here + '../growth/state/targets.json',
     firsts: () => mnaContacts(json(here + '../growth/state/sent.json', [])),
@@ -88,7 +89,7 @@ const BOOKS = {
     firsts: () => csv(here + '../webassociates/sent.csv').filter(r => !/blocked|bounced|resend/i.test(r.status))
       .map(r => ({ email: r.email, lane: r.lane || 'store-pitch', replied: /replied|won/i.test(r.status), won: /won/i.test(r.status) })),
     never: () => csv(here + '../webassociates/sent.csv').map(r => r.email),
-    toRow: l => l, toLead: r => r, done: () => false,
+    toRow: l => l, toLead: r => r, done: r => !!r.lost,
   },
 };
 
@@ -107,7 +108,15 @@ export function mergeLeads(book, leads, { today, lanes, contacted = [], toRow = 
   return { book: out, added, dropped };
 }
 
-const etToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+export const readBook = name => json(BOOKS[name].file, []);
+export const etToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+export const PROOF_DAYS = 3;
+/** Why this lead may not be emailed yet: '' only when prove.mjs saw the mail server, the address and the reason in the last 3 days. */
+export function proofBlock(l, today) {
+  const m = /^(\d{4}-\d{2}-\d{2}) mail\+email\+reason$/.exec(l?.proof || ''), a = m ? Math.round((Date.parse(today) - Date.parse(m[1])) / 864e5) : NaN;
+  if (!m) return l?.proof ? `not proven: ${l.proof}` : 'not proven: run prove.mjs';
+  return a >= -1 && a <= PROOF_DAYS ? '' : `proof is ${a} days old: run prove.mjs again`;
+}
 /** For the send gates: (email) -> '' when it is a sendable lead in that book, else the reason it is not. */
 export function checkBook(name, today = etToday()) {
   const k = BOOKS[name], book = json(k.file, []), lanes = laneStats(k.firsts());
@@ -115,7 +124,7 @@ export function checkBook(name, today = etToday()) {
     const row = book.find(r => String(r.email || '').toLowerCase() === String(email).toLowerCase()), lead = row && k.toLead(row);
     if (!lead) return `not in the lead book: score.mjs add ${name} <file> first`;
     const s = scoreLead(lead, { today, lanes });
-    return s.verdict === 'SEND' ? '' : s.verdict === 'WAIT' ? `wait until ${lead.not_before}` : 'weak lead: ' + (s.blocks.join('; ') || `score ${s.score} < ${MIN_SCORE}`);
+    return s.verdict === 'SEND' ? proofBlock(lead, today) : s.verdict === 'WAIT' ? `wait until ${lead.not_before}` : 'weak lead: ' + (s.blocks.join('; ') || `score ${s.score} < ${MIN_SCORE}`);
   };
 }
 
@@ -136,7 +145,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const seen = new Set(contacted.map(e => String(e).toLowerCase()));
       book.filter(r => k.toLead(r) && !k.done(r) && !seen.has(String(r.email || '').toLowerCase())).map(r => ({ l: k.toLead(r), s: scoreLead(k.toLead(r), { today, lanes }) }))
         .filter(x => x.s.verdict !== 'DROP').sort((x, y) => y.s.score - x.s.score).slice(0, +b || 10)
-        .forEach(({ l, s }) => console.log(`${s.score}  ${s.verdict}  ${l.business} | ${l.person || '-'} | ${l.email || l.contact_form || l.instagram || l.phone} | ${l.signal} | ${l.offer}`));
+        .forEach(({ l, s }) => console.log(`${s.score}  ${s.verdict === 'SEND' && proofBlock(l, today) ? 'UNPROVEN' : s.verdict}  ${l.business} | ${l.person || '-'} | ${l.email || l.contact_form || l.instagram || l.phone} | ${l.signal} | ${l.offer}`));
     }
   } else { console.error('usage: score.mjs check <file> | add <mnaprep|webassociates> <file> | next <mnaprep|webassociates> [n] | lanes'); process.exit(2); }
 }

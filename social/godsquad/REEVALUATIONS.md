@@ -1,6 +1,14 @@
 # Reevaluations (Bekir, Dec 14, 2026: "every time u fail u reevaluate")
 Newest on top. Every failure gets an entry the same run, before any other work continues.
 
+## 2026-12-27 (night) LEADS: the new lead books had bad rows on day one (Bekir: "perform better than a lead service company would")
+- **Facts:** 51 leads checked again at the source. 1 on a domain that does not exist, 1 shop listed as closed with its site down, 1 creator whose newest post is a paid deal with Wall Street Oasis, 1 creator email seen only on a stats site, 2 sites that would not open. Every one had scored 70+; the creator with the unproven email scored 90. One waiting email had a line its source page did not fully support (fixed before it went out).
+- **Root cause:** [Certain] the score rewarded filled fields. Nothing went back to look. Two rows came from cached copies and stats sites.
+- **Change (in code):** `leads/prove.mjs` (and dueback-app `prove.ts`) opens each page again: mail server, address on the page, reason on the page. All three send gates refuse a first email without that proof from the last 3 days. `leads/find-creators.mjs` + `radar.py creator` = our own free creator search; it reads bio, saves, paid deals and the link page, and drops rival partners.
+- **First use:** 281 creators read for $0, 6 new proven M&A Prep leads kept.
+- **Test:** by Jan 5, 0 hard bounces from proven leads. One bounce = find which check missed it and add that check the same day.
+- **Plan updated:** yes (leads/README.md, gs-orion, gs-peitho, gs-artemis, webassociates/README.md; dueback-app orion, hermes).
+
 ## 2026-12-27 ALL: cold outreach reached 322 people for 3 wins (Bekir: emailing and market research were bad)
 - **Facts (Gmail + logs, bounces left out):** DueBack 195 shops, 0 replies. M&A Prep clubs / schools / funds 79 logged, 4 replies, 0 wins. M&A Prep creators 17, 4 replies, 2 yes. M&A Prep named program leads 5, 2 replies, 1 yes (Rutgers, a Zoom on Nov 19). Web Associates 26, 0 replies. `growth.mjs status` said 0 replies from schools; Gmail had 6, never logged.
 - **Also found:** 49 M&A Prep bumps were due, 34 of them to dead club lanes, so `growth.mjs next` offered 0 new people. Purdue's career office answered kindly on Nov 24 and got the same cold pitch again on Nov 29. The Rutgers yes was never followed up. 5 Web Associates sends were missing from the log.

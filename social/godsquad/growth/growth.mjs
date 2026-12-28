@@ -7,7 +7,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { outreachWindow, etDay } from '../../../tools/bots/ops.mjs';
-import { laneStats, mnaContacts, mnaLane, scoreLead } from '../leads/score.mjs';
+import { laneStats, mnaContacts, mnaLane, proofBlock, scoreLead } from '../leads/score.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const root = here + '../../../';
@@ -69,7 +69,7 @@ export function blockReason(t, { sent = [], suppressed = [], oldSent = {} } = {}
 export function nextTargets(state, today, n = RULES.perDay) {
   const room = Math.min(n, capLeft(state.sent, today).left - Math.min(bumpsDue(state.sent, today).length, RULES.perDay - RULES.minFirsts));
   const out = [], batchSchool = {}, batchOrg = new Set(), lanes = laneStats(mnaContacts(state.sent));
-  const order = [...state.targets].filter(t => !t.done && lanes[mnaLane(t.kind)]?.open !== false && (!t.lead || scoreLead(t.lead, { today, lanes }).verdict === 'SEND'))
+  const order = [...state.targets].filter(t => !t.done && lanes[mnaLane(t.kind)]?.open !== false && (!t.lead || (scoreLead(t.lead, { today, lanes }).verdict === 'SEND' && !proofBlock(t.lead, today))))
     .sort((a, b) => (b.lead?.score || 0) - (a.lead?.score || 0) || (b.reach || 0) - (a.reach || 0));
   for (const t of order) {
     if (out.length >= room) break;
@@ -103,6 +103,7 @@ export function gate(d, state = { sent: [], suppressed: [], oldSent: {} }, now =
       const s = lead && scoreLead(lead, { today, lanes: laneStats(mnaContacts(state.sent)) });
       if (!s) fails.push('not in the lead book: score.mjs add mnaprep <file> first');
       else if (s.verdict !== 'SEND') fails.push(s.verdict === 'WAIT' ? 'wait until ' + lead.not_before : 'weak lead: ' + (s.blocks.join('; ') || 'score ' + s.score));
+      else if (proofBlock(lead, today)) fails.push(proofBlock(lead, today));
     }
   }
   else {

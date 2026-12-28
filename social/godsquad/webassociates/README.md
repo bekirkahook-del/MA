@@ -19,6 +19,7 @@ Log every send in `sent.csv`. Run the gate before every send: `node social/godsq
 - 5 more on Dec 15 (7:26 PM ET, "review replies" to restaurants) hit Gmail's sending limit and never arrived. They are not in `sent.csv`, so those 5 may still be written to if they score.
 - The pitch was "here is a store idea" to shops that had not asked. New lanes: `fix-now` (something on their site is broken today and we can show it) and `partner`. No more `store-pitch`.
 - The gate now refuses anyone not in the lead book: `node social/godsquad/leads/score.mjs add webassociates <file>` first. The book is in the private dueback-app repo (this repo is public). Rules: `social/godsquad/leads/README.md`.
+- Dec 27: it also refuses a lead with no fresh proof. The morning of a send: `git pull` in both repos, then `node social/godsquad/leads/prove.mjs webassociates <email>` for each address, then the gate.
 
 ## Dec 28, 2026: who, what and how now
 - Who: trades and remodelers with a fault on their own site, plus partners. Not home bakers, vintage or gift shops (too small to pay). Brief: private repo `dueback-app/tools/godsquad/data/research/2026-12-28-webassociates.md`.

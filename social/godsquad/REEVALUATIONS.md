@@ -1,6 +1,13 @@
 # Reevaluations (Bekir, Dec 14, 2026: "every time u fail u reevaluate")
 Newest on top. Every failure gets an entry the same run, before any other work continues.
 
+## 2026-12-28 Google: "mnaprep high finance prep" is auto-corrected to MiaPrep, and Google visits are down about 90%
+- **Facts:** Bekir's incognito screenshot: Google swaps the search to "miaprep high finance prep" and its AI Overview talks about MiaPrep. Visits with a google.com referrer (Supabase `visits`, minus the two crawler days Nov 17 and Nov 21): 71 over the other 10 days of Nov 14-25 (about 7 a day), then 20 in Dec 1-28 (about 0.7 a day). Bing/DuckDuckGo/Yahoo held at 14-18 a week. The index request queue was last touched Nov 17, 41 pages still unchecked.
+- **Root cause:** (1) [Certain] the word "mnaprep" was readable on 1 page (About); 0 of 1,153 guides and not Home. Schema had it, page text did not. (2) [Likely] Google cut the whole site after 940 near-template school pages went up Nov 13-16; 840 are noindex since Nov 29, but the 222 IB school pages left still share a median 51% of their text (about 226 repeated words of 585). (3) [Likely] it went a month unflagged because no bot found in the repo tracks Google visits by week. Search Console was not opened in this run, so a manual action is not ruled out.
+- **Change:** "mnaprep" in the footer of every page but Home (1,170 pages, 6 generators), `alternateName` on 313 article schemas, About is now "What is mnaprep?" with a MiaPrep answer. `tests/brandname.test.mjs` keeps it there. BACKLOG P1: cut the repeated text on IB school pages.
+- **7-day test (from the deploy):** by Jan 5, "mnaprep" alone shows mnaprep.com first, and Google visits reach 10 a week. Fail -> open Search Console (manual actions, page indexing) before writing any new page.
+- Plan updated: BACKLOG.
+
 ## 2026-12-27 (night) LEADS: the new lead books had bad rows on day one (Bekir: "perform better than a lead service company would")
 - **Facts:** 51 leads checked again at the source. 1 on a domain that does not exist, 1 shop listed as closed with its site down, 1 creator whose newest post is a paid deal with Wall Street Oasis, 1 creator email seen only on a stats site, 2 sites that would not open. Every one had scored 70+; the creator with the unproven email scored 90. One waiting email had a line its source page did not fully support (fixed before it went out).
 - **Root cause:** [Certain] the score rewarded filled fields. Nothing went back to look. Two rows came from cached copies and stats sites.

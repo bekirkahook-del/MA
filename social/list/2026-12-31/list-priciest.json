@@ -1,0 +1,186 @@
+{
+ "key": "list-priciest",
+ "format": "list",
+ "layout": "table",
+ "hook": "MOST EXPENSIVE BUSINESS SCHOOLS",
+ "title": "<em>Most Expensive</em> Business Schools",
+ "titleSize": 66,
+ "subtitle": "Top 50 only. Yearly out-of-state tuition, highest first",
+ "cols": [
+  "School",
+  "Tuition",
+  "SAT range",
+  "U.S. News rank"
+ ],
+ "bigCol": 0,
+ "rows": [
+  {
+   "rank": 1,
+   "logo": "usc.edu",
+   "name": "USC",
+   "sub": "Marshall",
+   "cells": [
+    "$77,336",
+    "1460–1550",
+    "#11"
+   ]
+  },
+  {
+   "rank": 2,
+   "logo": "bc.edu",
+   "name": "Boston College",
+   "sub": "Carroll",
+   "cells": [
+    "$76,424",
+    "1430–1540",
+    "#24 (tied)"
+   ]
+  },
+  {
+   "rank": 3,
+   "logo": "tulane.edu",
+   "name": "Tulane",
+   "sub": "Freeman",
+   "cells": [
+    "$75,134",
+    "1420–1510",
+    "#39 (tied)"
+   ]
+  },
+  {
+   "rank": 4,
+   "logo": "cornell.edu",
+   "name": "Cornell",
+   "sub": "Dyson",
+   "cells": [
+    "$74,970",
+    "1480–1560",
+    "#6 (tied)"
+   ]
+  },
+  {
+   "rank": 5,
+   "logo": "georgetown.edu",
+   "name": "Georgetown",
+   "sub": "McDonough",
+   "cells": [
+    "$74,732",
+    "1410–1540",
+    "#15 (tied)"
+   ]
+  },
+  {
+   "rank": 6,
+   "logo": "bu.edu",
+   "name": "Boston University",
+   "sub": "Questrom",
+   "cells": [
+    "$74,594",
+    "1420–1530",
+    "#33 (tied)"
+   ]
+  },
+  {
+   "rank": 7,
+   "logo": "upenn.edu",
+   "name": "Penn",
+   "sub": "Wharton",
+   "cells": [
+    "$73,978",
+    "1510–1570",
+    "#1"
+   ]
+  },
+  {
+   "rank": 8,
+   "logo": "wfu.edu",
+   "name": "Wake Forest",
+   "sub": "",
+   "cells": [
+    "$73,170",
+    "1400–1510",
+    "#33 (tied)"
+   ]
+  },
+  {
+   "rank": 9,
+   "logo": "wustl.edu",
+   "name": "WashU",
+   "sub": "Olin",
+   "cells": [
+    "$72,722",
+    "1490–1550",
+    "#12 (tied)"
+   ]
+  },
+  {
+   "rank": 10,
+   "logo": "northeastern.edu",
+   "name": "Northeastern",
+   "sub": "D'Amore-McKim",
+   "cells": [
+    "$72,700",
+    "1430–1530",
+    "#50 (tied)"
+   ]
+  },
+  {
+   "rank": 11,
+   "logo": "gwu.edu",
+   "name": "GW",
+   "sub": "",
+   "cells": [
+    "$72,420",
+    "1360–1490",
+    "#50 (tied)"
+   ]
+  },
+  {
+   "rank": 12,
+   "logo": "case.edu",
+   "name": "Case Western",
+   "sub": "Weatherhead",
+   "cells": [
+    "$72,106",
+    "1420–1530",
+    "#39 (tied)"
+   ]
+  },
+  {
+   "rank": 13,
+   "logo": "smu.edu",
+   "name": "SMU",
+   "sub": "Cox",
+   "cells": [
+    "$71,816",
+    "1340–1480",
+    "#39 (tied)"
+   ]
+  },
+  {
+   "rank": 14,
+   "logo": "emory.edu",
+   "name": "Emory",
+   "sub": "Goizueta",
+   "cells": [
+    "$71,448",
+    "1460–1550",
+    "#15 (tied)"
+   ]
+  },
+  {
+   "rank": 15,
+   "logo": "cmu.edu",
+   "name": "Carnegie Mellon",
+   "sub": "Tepper",
+   "cells": [
+    "$70,816",
+    "1500–1570",
+    "#6 (tied)"
+   ]
+  }
+ ],
+ "source": "U.S. News 2027 Best Undergraduate Business Programs, table via Poets&Quants, Sept 23, 2026: https://poetsandquants.com/2026/09/23/u-s-news-2027-best-undergrad-business-schools-ranking-wharton-reclaims-the-solo-crown/3/",
+ "sourceLine": "U.S. News 2027 undergrad business rank and tuition (via Poets&Quants, Sept 2026). Tuition only, no housing. SAT = middle 50%.",
+ "caption": "The most expensive top 50 business schools, tuition only. Worth it?\n\n#tuition #businessschool #college #finance"
+}

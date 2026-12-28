@@ -1,0 +1,186 @@
+{
+ "key": "list-cheapest",
+ "format": "list",
+ "layout": "table",
+ "hook": "CHEAPEST TOP 50 BUSINESS SCHOOLS",
+ "title": "<em>Cheapest</em> Top 50 Business Schools",
+ "titleSize": 62,
+ "subtitle": "Yearly in-state tuition, lowest first",
+ "cols": [
+  "School",
+  "In-state",
+  "Out-of-state",
+  "U.S. News rank"
+ ],
+ "bigCol": 0,
+ "rows": [
+  {
+   "rank": 1,
+   "logo": "ufl.edu",
+   "name": "Florida",
+   "sub": "Warrington",
+   "cells": [
+    "$6,436",
+    "$34,616",
+    "#24 (tied)"
+   ]
+  },
+  {
+   "rank": 2,
+   "logo": "byu.edu",
+   "name": "BYU",
+   "sub": "Marriott",
+   "cells": [
+    "$7,096",
+    "$7,096",
+    "#39 (tied)"
+   ]
+  },
+  {
+   "rank": 3,
+   "logo": "unc.edu",
+   "name": "UNC",
+   "sub": "Kenan-Flagler",
+   "cells": [
+    "$9,359",
+    "$49,601",
+    "#6 (tied)"
+   ]
+  },
+  {
+   "rank": 4,
+   "logo": "purdue.edu",
+   "name": "Purdue",
+   "sub": "Daniels",
+   "cells": [
+    "$9,992",
+    "$28,794",
+    "#24 (tied)"
+   ]
+  },
+  {
+   "rank": 5,
+   "logo": "utah.edu",
+   "name": "Utah",
+   "sub": "Eccles",
+   "cells": [
+    "$11,166",
+    "$36,368",
+    "#50 (tied)"
+   ]
+  },
+  {
+   "rank": 6,
+   "logo": "uga.edu",
+   "name": "Georgia",
+   "sub": "Terry",
+   "cells": [
+    "$11,628",
+    "$33,298",
+    "#24 (tied)"
+   ]
+  },
+  {
+   "rank": 7,
+   "logo": "utexas.edu",
+   "name": "Texas",
+   "sub": "McCombs",
+   "cells": [
+    "$11,656",
+    "$44,816",
+    "#6 (tied)"
+   ]
+  },
+  {
+   "rank": 8,
+   "logo": "uiowa.edu",
+   "name": "Iowa",
+   "sub": "Tippie",
+   "cells": [
+    "$11,971",
+    "$34,247",
+    "#33 (tied)"
+   ]
+  },
+  {
+   "rank": 9,
+   "logo": "gatech.edu",
+   "name": "Georgia Tech",
+   "sub": "Scheller",
+   "cells": [
+    "$12,134",
+    "$36,120",
+    "#20 (tied)"
+   ]
+  },
+  {
+   "rank": 10,
+   "logo": "indiana.edu",
+   "name": "Indiana",
+   "sub": "Kelley",
+   "cells": [
+    "$12,144",
+    "$42,703",
+    "#6 (tied)"
+   ]
+  },
+  {
+   "rank": 11,
+   "logo": "wisc.edu",
+   "name": "Wisconsin",
+   "sub": "",
+   "cells": [
+    "$12,416",
+    "$45,931",
+    "#15 (tied)"
+   ]
+  },
+  {
+   "rank": 12,
+   "logo": "sc.edu",
+   "name": "South Carolina",
+   "sub": "Darla Moore",
+   "cells": [
+    "$12,688",
+    "$38,498",
+    "#50 (tied)"
+   ]
+  },
+  {
+   "rank": 13,
+   "logo": "umd.edu",
+   "name": "Maryland",
+   "sub": "Smith",
+   "cells": [
+    "$12,834",
+    "$44,086",
+    "#24 (tied)"
+   ]
+  },
+  {
+   "rank": 14,
+   "logo": "tamu.edu",
+   "name": "Texas A&M",
+   "sub": "Mays",
+   "cells": [
+    "$12,878",
+    "$40,847",
+    "#24 (tied)"
+   ]
+  },
+  {
+   "rank": 15,
+   "logo": "ua.edu",
+   "name": "Alabama",
+   "sub": "Culverhouse",
+   "cells": [
+    "$13,094",
+    "$37,100",
+    "#50 (tied)"
+   ]
+  }
+ ],
+ "source": "U.S. News 2027 Best Undergraduate Business Programs, table via Poets&Quants, Sept 23, 2026: https://poetsandquants.com/2026/09/23/u-s-news-2027-best-undergrad-business-schools-ranking-wharton-reclaims-the-solo-crown/3/",
+ "sourceLine": "U.S. News 2027 undergrad business rank and tuition (via Poets&Quants, Sept 2026). BYU is private: same price for every state.",
+ "caption": "The cheapest top 50 business schools if you live in the state.\n\n#tuition #businessschool #college #finance"
+}

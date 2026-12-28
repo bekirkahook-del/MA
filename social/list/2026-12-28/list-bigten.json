@@ -1,0 +1,200 @@
+{
+ "key": "list-bigten",
+ "format": "list",
+ "layout": "table",
+ "hook": "BEST BIG TEN BUSINESS SCHOOLS",
+ "title": "Big Ten <em>Business Schools</em>",
+ "subtitle": "Ranked by U.S. News 2027, with SAT and yearly tuition",
+ "cols": [
+  "School",
+  "SAT range",
+  "In-state",
+  "Out-of-state"
+ ],
+ "rows": [
+  {
+   "rank": "T4",
+   "logo": "umich.edu",
+   "name": "Michigan",
+   "sub": "Ross",
+   "cells": [
+    "1370–1530",
+    "$20,082",
+    "$69,447"
+   ]
+  },
+  {
+   "rank": "T6",
+   "logo": "indiana.edu",
+   "name": "Indiana",
+   "sub": "Kelley",
+   "cells": [
+    "1200–1410",
+    "$12,144",
+    "$42,703"
+   ]
+  },
+  {
+   "rank": "11",
+   "logo": "usc.edu",
+   "name": "USC",
+   "sub": "Marshall",
+   "cells": [
+    "1460–1550",
+    "$77,336",
+    "$77,336"
+   ]
+  },
+  {
+   "rank": "T12",
+   "logo": "illinois.edu",
+   "name": "Illinois",
+   "sub": "Gies",
+   "cells": [
+    "1390–1540",
+    "$18,434",
+    "$41,110"
+   ]
+  },
+  {
+   "rank": "T15",
+   "logo": "osu.edu",
+   "name": "Ohio State",
+   "sub": "Fisher",
+   "cells": [
+    "1340–1470",
+    "$14,050",
+    "$44,271"
+   ]
+  },
+  {
+   "rank": "T15",
+   "logo": "wisc.edu",
+   "name": "Wisconsin",
+   "sub": "",
+   "cells": [
+    "1380–1520",
+    "$12,416",
+    "$45,931"
+   ]
+  },
+  {
+   "rank": "T20",
+   "logo": "umn.edu",
+   "name": "Minnesota",
+   "sub": "Carlson",
+   "cells": [
+    "1290–1490",
+    "$19,162",
+    "$43,198"
+   ]
+  },
+  {
+   "rank": "T20",
+   "logo": "uw.edu",
+   "name": "Washington",
+   "sub": "Foster",
+   "cells": [
+    "–",
+    "$13,406",
+    "$44,640"
+   ],
+   "badge": [
+    "W",
+    "#4B2E83",
+    "#E8D3A2"
+   ]
+  },
+  {
+   "rank": "T24",
+   "logo": "psu.edu",
+   "name": "Penn State",
+   "sub": "Smeal",
+   "cells": [
+    "1260–1430",
+    "$21,518",
+    "$45,214"
+   ]
+  },
+  {
+   "rank": "T24",
+   "logo": "purdue.edu",
+   "name": "Purdue",
+   "sub": "Daniels",
+   "cells": [
+    "1210–1490",
+    "$9,992",
+    "$28,794"
+   ]
+  },
+  {
+   "rank": "T24",
+   "logo": "umd.edu",
+   "name": "Maryland",
+   "sub": "Smith",
+   "cells": [
+    "1390–1530",
+    "$12,834",
+    "$44,086"
+   ]
+  },
+  {
+   "rank": "T33",
+   "logo": "msu.edu",
+   "name": "Michigan State",
+   "sub": "Broad",
+   "cells": [
+    "1160–1360",
+    "$19,742",
+    "$46,094"
+   ]
+  },
+  {
+   "rank": "T33",
+   "logo": "uiowa.edu",
+   "name": "Iowa",
+   "sub": "Tippie",
+   "cells": [
+    "1110–1330",
+    "$11,971",
+    "$34,247"
+   ]
+  },
+  {
+   "rank": "T39",
+   "logo": "rutgers.edu",
+   "name": "Rutgers",
+   "sub": "",
+   "cells": [
+    "1320–1490",
+    "$19,389",
+    "$40,839"
+   ]
+  },
+  {
+   "rank": "T50",
+   "logo": "uoregon.edu",
+   "name": "Oregon",
+   "sub": "Lundquist",
+   "cells": [
+    "1040–1330",
+    "$16,509",
+    "$45,361"
+   ]
+  },
+  {
+   "rank": "T58",
+   "logo": "unl.edu",
+   "name": "Nebraska",
+   "sub": "",
+   "cells": [
+    "1060–1320",
+    "–",
+    "–"
+   ]
+  }
+ ],
+ "source": "U.S. News 2027 Best Undergraduate Business Programs, table via Poets&Quants, Sept 23, 2026: https://poetsandquants.com/2026/09/23/u-s-news-2027-best-undergrad-business-schools-ranking-wharton-reclaims-the-solo-crown/3/",
+ "sourceLine": "U.S. News 2027 via Poets&Quants. T = tied. SAT = middle 50%. – = not reported.",
+ "caption": "Every Big Ten business school, ranked. Northwestern and UCLA aren't on U.S. News' undergrad business list.\n\n#bigten #businessschool #college #finance"
+}

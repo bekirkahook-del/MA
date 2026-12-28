@@ -1,6 +1,14 @@
 # Reevaluations (Bekir, Dec 14, 2026: "every time u fail u reevaluate")
 Newest on top. Every failure gets an entry the same run, before any other work continues.
 
+## 2026-12-27 ALL: cold outreach reached 322 people for 3 wins (Bekir: emailing and market research were bad)
+- **Facts (Gmail + logs, bounces left out):** DueBack 195 shops, 0 replies. M&A Prep clubs / schools / funds 79 logged, 4 replies, 0 wins. M&A Prep creators 17, 4 replies, 2 yes. M&A Prep named program leads 5, 2 replies, 1 yes (Rutgers, a Zoom on Nov 19). Web Associates 26, 0 replies. `growth.mjs status` said 0 replies from schools; Gmail had 6, never logged.
+- **Also found:** 49 M&A Prep bumps were due, 34 of them to dead club lanes, so `growth.mjs next` offered 0 new people. Purdue's career office answered kindly on Nov 24 and got the same cold pitch again on Nov 29. The Rutgers yes was never followed up. 5 Web Associates sends were missing from the log.
+- **Root cause:** [Certain] the lead score paid for having an email and an easy booking app; nothing asked for a reason to care now. [Certain] replies were read but not written back to the lists, so dead lanes kept going and warm people were lost. [Likely] a Gmail sender pitching strangers with no reason lands as spam.
+- **Change (in code):** `social/godsquad/leads/score.mjs` and dueback-app `leads.ts`: no email without a dated or live reason and its page, 70+ out of 100, a lane closes at 40 people under 1 win per 40, closed lanes get no bumps, 4 of 9 daily sends kept for new people, all three send gates refuse anyone not in the lead book. New agents ORION (leads) and CLIO (market research), scheduled Mon/Wed/Fri 6:38 AM ET.
+- **7-day test:** by Jan 5, from the first 30 emails to new-rule leads: 3+ human replies and 1+ win. Under 3 replies: stop email for that business and use its other channel (phone, form, Instagram, in person).
+- **Plan updated:** yes (LAW.md, MASTERPLAN, GODSQUAD.md).
+
 ## 2026-12-25 PROMETHEUS: main tests red twice in 4 days (videom8 drift + feedbot time-bomb)
 - **Facts:** main failed 2 tests on Dec 22 (vstudio cv2 import, videom8 out of date) and again on Dec 25 (videom8 out of date again, plus feedbot test 141).
 - **Root cause:** (1) The video bots edit `social/studio/vstudio/*` without running `videom8.py pack`. No playbook line told them to. (2) feedbot test 141 used a fixed row date (Nov 24) that fell outside the bot's 30-day window on Dec 25.

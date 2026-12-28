@@ -3,6 +3,8 @@ Bekir called the outreach and the leads bad, and the numbers agree. From now on 
 - First emails go only to people in the lead book with 70+ (`node social/godsquad/leads/score.mjs add mnaprep <file>`). `growth.mjs gate` refuses anyone else.
 - Lanes: `creator`, `listing`, `program` are open. `institution` (clubs, career centers, funds, high schools) is CLOSED: 79 people, 4 replies, 0 wins. No first emails, no bumps. The 34 bumps still due there were taking every send of the day.
 - Of the 9 sends a day, 4 are kept for new leads.
+- Who the buyer is right now (CLIO, Dec 28, bank pages opened): college sophomores, Class of 2029, applying for Summer 2028. Citi's New York role closes Feb 1; Goldman opens select businesses Jan 1. Say "Class of 2029" and "Summer 2028", push interview practice, not "applications open soon". From late March the buyer is freshmen (Class of 2030).
+- Real prices, never "$9": $9.99 a month, $69.99 a year, $29 Season Pass (4 months, never renews). Lead with the Season Pass through March. Partner codes only work on Pro Monthly today, so never offer a creator money on a Season Pass.
 - Warm and forgotten: the Rutgers Road to Wall Street officer wrote to us, took a Zoom on Nov 19 and agreed to share the site with students. Nobody wrote back after Nov 20. A person who said yes comes before any cold lead: one short, true follow-up in that thread (1a1e4a4f7b6e01c3) when students are back in January.
 
 # DEC 20 OVERRIDE (beats everything below): creator-first, clubs paused

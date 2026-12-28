@@ -3,6 +3,10 @@
 - [ ] P1 mnaprep: carousel hooks rewrite: every queued carousel gets a question/curiosity hook + a concrete example slide (mock resume etc.); generator enforces copygate 5/5 on slide 1
 - [ ] P1 dueback: appointment setter over Twilio SMS (lead texts in -> qualify -> book a slot -> confirm/remind), with a shop dashboard showing every text, booking and who set it
 - [ ] P1 mnaprep: creator/partner dashboard (sign-ups attributed to their code, money earned, payout status, who to target next) - live data, staging first
+- [ ] P1 mnaprep: DEMETER, sophomore guide: Goldman's own page now says applications for select businesses open Jan 1, 2027 (page still says its last openings were mid-August); add Citi NY Summer 2028 role, posted Dec 1, closes Feb 1, graduating Dec 2028-Jun 2029. Sources in dueback-app research/2026-12-28-mnaprep.md (done when staged with both links)
+- [ ] P1 mnaprep: HELIOS, lead with the $29 Season Pass on Pro prompts through Mar 31 (done when staged)
+- [ ] P1 mnaprep: write back to the Rutgers yes (thread 1a1e4a4f7b6e01c3) when students return in January; 0 other people have agreed to share the site with a whole program
+- [ ] P2 dueback: a true partner page (what a teacher or podcast gets) so the partner lane has something to point at; no commission until Bekir sets one
 - [ ] P2 all: outreach beyond email, 2+ channels per endeavor (creator partners, communities, directories) with a weekly results row
 - [ ] P2 webassociates: reevaluate offer + outreach (see social/godsquad/webassociates/README.md)
 - [ ] P3 bluechip: store back online needs Bekir's physical card (blocked on him); prep everything else so it relaunches in 1 day

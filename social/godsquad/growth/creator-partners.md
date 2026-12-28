@@ -27,12 +27,12 @@ Ellie Glantz @young_invested (5.5K), Bryanna Samuels @bryannasamuels (6.5K), Mik
 - @financeguide111: may no longer be active.
 - @fitfinancebro: couldn't confirm the contact email.
 
-## Email template
+## Email template (Dec 28: open with the lead's own reason, `lead.opener` in state/targets.json; the first line below is only the shape)
 Subject: Partner code for your followers (M&A Prep)
 
 Hi {first name},
 
-I run M&A Prep (mnaprep.com), a free, game-style way to prep for investment banking interviews: 5-minute levels, technicals, mental math and Superday practice. Your {one specific video/series} is exactly what our users watch while they're recruiting.
+I run M&A Prep (mnaprep.com), a game-style way to prep (free to start) for investment banking interviews: 5-minute levels, technicals, mental math and Superday practice. Your {one specific video/series} is exactly what our users watch while they're recruiting.
 
 Would you like your own code? Your followers would get 50% off their first month of Pro, and you'd earn $2.50 for every new paying member who uses it, tracked on your own partner dashboard. The free version stays free, so it's an easy thing to recommend.
 

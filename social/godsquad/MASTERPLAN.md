@@ -18,6 +18,28 @@ Every bot reads TODAY's row (America/New_York date) right after this page: its e
 | P8 Scale | Oct 1-Dec 13 2027 | 100 Pro | 80 paid shops |
 Store: DORMANT since Dec 22 (storefront offline, HTTP 402 since Dec 15; store scheduled tasks off). Videos: 2 a day, every one ends on a mnaprep CTA.
 
+## DEC 28 REPLAN (from CLIO's market research; beats the week tables below where they differ)
+**What the numbers say.** M&A Prep sign-ups per week since mid-November: 12, 15, 7, 4, 2, 1. Visits since Dec 14: about 150 a week. DueBack: 195 shops reached, 0 replies, $0. Email volume was never the lever; who we write to, and why, is.
+
+**M&A Prep: win this recruiting season (now to Mar 31).**
+| When | Buyer | What they need that week | Our move |
+|---|---|---|---|
+| Dec 28-Jan 31 | Sophomores, Class of 2029 | First rounds in weeks. Goldman opens select businesses Jan 1, Citi closes Feb 1 | Season Pass ($29, never renews) as the lead offer; every page, video and email says "practice for the interview you have in two weeks" |
+| Feb | Same | Superdays | Superday readiness test, AI-graded final rounds |
+| Late Mar on | Freshmen, Class of 2030 | Insight programs, first technicals | Learn-the-basics path, freshman pages |
+- People we write to: creators, resource pages that already list outside prep, program leads. Clubs and career offices stay closed.
+- Price is not the problem: $9.99 is the lowest monthly price among the paid rivals checked. Reach and proof are.
+- Checkpoint Jan 11: 25 scored emails out, 2+ creators live with a code, 10+ sign-ups a week. Miss = stop creator email and put the hours into search pages and videos.
+
+**DueBack: stop selling to shops whose app already does it.**
+- Booksy, Vagaro, Fresha, Schedulicity, StyleSeat, MoeGo, Mangomint and Squire already send win-back messages. We used to score most of those shops higher.
+- Hunt dog groomers who book by phone or text (60% of 610 US groomer sites had no online booking), then barbers on theCut or Setmore, in lane `shop-signal`.
+- Second lane, `partner`: teachers and podcasts that already talk about empty chairs and overdue clients. One yes reaches many shops.
+- What we may claim: we start with the people already lost, on each client's own rhythm. Never "the only one".
+- Checkpoint Jan 18: 40 scored emails out, 3+ replies, 1 trial. Miss = cold email is over for DueBack; partners, search pages and in-person near campus only.
+
+**Briefs with every source:** private repo `dueback-app/tools/godsquad/data/research/`. Leads: ORION, Mon/Wed/Fri. Research: CLIO, Fri.
+
 ## Starting line (Dec 14)
 | Venture | Paying | Revenue | Cold emails -> real replies |
 |---|---|---|---|

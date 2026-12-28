@@ -26,4 +26,6 @@ Log every send in `sent.csv`. Run the gate before every send: `node social/godsq
 - Re-open the page on a phone the morning of the send. Fixed already = mark the lead lost, no email.
 - Max 3 a day: this inbox also sends DueBack's 10.
 - Log each send in `sent.csv` with the new last column `lane` (`fix-now` or `partner`), subject "site fix": this file is public, so it never says what was wrong with whose site.
-- Drafts wait in the private repo, `tools/godsquad/data/webassociates-drafts.json`. No bot sends them; they go out only after Bekir says send.
+- Drafts wait in the private repo, `tools/godsquad/data/webassociates-drafts.json`. They go out only after Bekir says send.
+- **Dec 27, Bekir said send** for the first 6: two one-time tasks, Mon Jan 4 and Tue Jan 5 at 11:07 AM ET, 3 each (after DueBack's 9:13 run in the same inbox). Page, Gmail and gate are checked again right before each send.
+- **Second sender on the same inbox:** a task on Bekir's laptop ("Web Associates: new service every day") writes about 4 homepage-rewrite style drafts a day in Gmail and sent 10 follow-ups on Dec 25. It does not use this gate or `sent.csv`. On Dec 27 it had 22 unsent drafts to outside addresses. So before every send also run `list_drafts` for that address, and never delete its drafts without Bekir's OK.

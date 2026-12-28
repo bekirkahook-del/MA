@@ -26,6 +26,13 @@
   {
    "item": "F1",
    "msg": "hook card \"your md makes 10x your pay guess the number\" is not what the voice says",
+   "item": "E1",
+   "msg": "nothing new on screen from 9.7s to 12.3s (2.6s, \"Seventeen times twenty-five is four twenty-f\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "F1",
+   "msg": "hook card \"17 24 no calculator go\" is not what the voice says",
    "fix": "same words on screen and in the voice (Dec 14)"
   }
  ],
@@ -40,4 +47,11 @@
  "words": 70,
  "voice_credits_est": null,
  "secs": 0.3
+  "shot 5 (eye-twitch-fake-smile.jpg) face kept clear: frame [1.16, 0.985]",
+  "shot 7 (hopeful-phone-sunrise.jpg) face kept clear: frame [1.3, 0.994]"
+ ],
+ "length": 26.4,
+ "words": 60,
+ "voice_credits_est": null,
+ "secs": 0.2
 }

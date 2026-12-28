@@ -252,3 +252,9 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Root cause: nobody is sent to it. Only entry points are the in-app Toolkit card and /tools/case-competition-deck-builder/ (new, not indexed yet). Holiday week.
 - Change: growth/LAW.md now tells the OUTREACH run to pitch the deck builder to consulting/case-comp creators and business-school case clubs; it is the lead hook there.
 - 7-day test (Dec 31): >=3 signed-in storyline builds, timing logged. If still 0, put it in one Jake video and the sign-up wall's tool list.
+
+## 2026-12-27: Dec 29 V1 half-scheduled for 12 h (ATHENA)
+- Facts: worker restart after the TikTok create; IG/FB were created 3 and 3.5 h later. `vstudio next` showed DONE after the first id, so nothing pointed at the missing two.
+- Root cause: status() treated any id in posted.json as DONE; the create arguments lived only in the conversation.
+- Change: `vstudio schedule` writes schedule.json (hosted file + exact args per network), prints one call at a time with a duplicate check; DONE needs all 3 ids. Tests: Next, Schedule.
+- 7-day test: no V1/V2 with fewer than 3 networks scheduled at its slot (check `vstudio ahead` daily).

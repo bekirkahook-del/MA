@@ -101,6 +101,7 @@ sys.exit(main(sys.argv[1:]))
   python3 social/studio/vstudio hear      <spec.json> [--save] transcribe the voice; --save writes words.json
   python3 social/studio/vstudio brief     <DATE/v1 folder>     the blind judge's prompt
   python3 social/studio/vstudio judge     <DATE/v1 folder> '<json>'          save a judge's answer, show the verdict
+  python3 social/studio/vstudio schedule  <DATE/v1 folder> [--media <url>] [--at HH:MM] [--date D]  restart-proof posting: the next call to make
   python3 social/studio/vstudio posted    <DATE/v1 folder> tiktok=<id> ...   mark it scheduled
   python3 social/studio/vstudio faces     <still.jpg> [out.jpg]              draw a still's face box to check it by eye
   python3 social/studio/vstudio check     <video.mp4>          QA only
@@ -112,7 +113,7 @@ sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) 
 
 
 def main(argv):
-    cmds = ('next', 'pick', 'preflight', 'stills', 'build', 'plan', 'hear', 'brief', 'judge', 'posted', 'faces', 'check', 'ahead')
+    cmds = ('next', 'pick', 'preflight', 'stills', 'build', 'plan', 'hear', 'brief', 'judge', 'posted', 'faces', 'check', 'ahead', 'schedule')
     if not argv or argv[0] not in cmds or (len(argv) < 2 and argv[0] != 'stills'):
         print(__doc__); return 2
     cmd, args = argv[0], [a for a in argv[1:] if not a.startswith('--')]
@@ -124,6 +125,15 @@ def main(argv):
         rows = pipeline.ahead(root, path, int(args[1]) if len(args) > 1 else 3)
         for r in rows:
             print(*r)
+        return 0
+    if cmd == 'schedule':
+        import schedule
+        opt = lambda k: argv[argv.index(k) + 1] if k in argv else None
+        folder = os.path.normpath(path)
+        if opt('--media'):
+            schedule.write_plan(folder, opt('--media'), day=opt('--date'), at=opt('--at'))
+        net, text = schedule.next_step(folder)
+        print(text)
         return 0
     if cmd == 'check':
         import vqa
@@ -2484,6 +2494,7 @@ BAR = 80
 GRAY = (68, 90)          # one judge in here is not enough evidence either way
 MAX_BUILDS = 2           # first build + one fix round
 SLOTS = {'v1': '12:00', 'v2': '18:00'}
+NETS = ('tiktok', 'instagram', 'facebook')
 ITEMS = '|'.join(POINTS)
 
 
@@ -2625,8 +2636,13 @@ def status(d, analyze=None):
     d, spec_p, spec, out = paths(d)
     me = 'python3 social/studio/vstudio'
     rel = os.path.relpath(d, os.path.normpath(os.path.join(HERE, '..', '..', '..')))
-    if _load(os.path.join(d, 'posted.json')):
-        return 'DONE', 'scheduled: ' + ', '.join(f'{k} {v}' for k, v in _load(os.path.join(d, 'posted.json')).items()), ''
+    ids = _load(os.path.join(d, 'posted.json'), {}) or {}
+    if ids and all(ids.get(n) for n in NETS):
+        return 'DONE', 'scheduled: ' + ', '.join(f'{k} {v}' for k, v in ids.items()), ''
+    if ids:   # Dec 27: one id used to read as DONE, so a restart between creates left IG/FB unscheduled
+        import schedule
+        net, what = schedule.next_step(d)
+        return 'POST', 'PART-SCHEDULED, finish it now: ' + what, f'{me} schedule {rel}'
     rep = os.path.join(d, 'report.md')
     if os.path.exists(rep) and re.search(r'\b(HELD|POSTED|SCHEDULED|DEFERRED)\b', open(rep).read()[:900]):
         return 'DONE', 'report.md closes this video', ''
@@ -2654,8 +2670,11 @@ def status(d, analyze=None):
     if act == 'fix':
         fl = [f'{f["item"]} {f.get("t", "")}s {f.get("why", "")}' for j in judges_of(d, bid) for f in j.get('fails', [])]
         return 'FIX', why + '. Fix only these, touch nothing that passed: ' + '; '.join(fl)[:900], f'{me} build {rel}/spec.json'
+    if act == 'post' and _load(os.path.join(d, 'schedule.json')):
+        import schedule
+        return 'POST', f'{why}. ' + schedule.next_step(d)[1], f'{me} schedule {rel}'
     if act == 'post':
-        return 'POST', f'{why}. SCHEDULE NOW (Bekir, Dec 22: as soon as the judges pass, for the slot time; do not wait). File: {os.path.relpath(os.path.join(os.path.dirname(out), "builds", bid + ".mp4"), os.path.dirname(os.path.dirname(os.path.dirname(HERE))))}. AI labels on, cover at 1000 ms, first comment mnaprep.com/play', f'{me} posted {rel} tiktok=<id> instagram=<id> facebook=<id>'
+        return 'POST', f'{why}. SCHEDULE NOW (Bekir, Dec 22: as soon as the judges pass, for the slot time; do not wait). File: {os.path.relpath(os.path.join(os.path.dirname(out), "builds", bid + ".mp4"), os.path.dirname(os.path.dirname(os.path.dirname(HERE))))}. AI labels on, cover at 1000 ms, first comment = the caption link. Host it, then {me} schedule {rel} --media <url> prints each call', f'{me} schedule {rel} --media <hosted url>'
     return 'HOLD', why + ': do not post. Write report.md with the word HELD and a REEVALUATIONS.md entry', ''
 
 
@@ -2677,7 +2696,6 @@ def posted(d, pairs):
     return ids
 
 
-NETS = ('tiktok', 'instagram', 'facebook')
 
 
 def ahead(root, start, days=3):
@@ -3385,6 +3403,128 @@ def main():
 if __name__ == '__main__':
     main()
 
+#@@ FILE vstudio/schedule.py
+"""Restart-proof scheduling for vstudio (ATHENA, Dec 27, 2026).
+
+Why: worker restarts land between the three createScheduledPost calls. Dec 23 the IG/FB posts slipped a day;
+Dec 27 the Dec 29 V1 sat half-scheduled for 12 h. And `next` used to call a video DONE once posted.json held ANY id.
+
+How: `vstudio schedule <folder> --media <hosted url>` writes schedule.json once: the hosted file and the exact
+createScheduledPost arguments for every network (one per call, never in parallel). Every later call (or `next`)
+prints only the first network with no id yet, plus the duplicate check, so a fresh session after a restart just
+does the next printed step. `vstudio posted` fills the ids; the video is DONE only when all three have one.
+
+    python3 social/studio/vstudio schedule social/godsquad/2026-12-29/v1 --media https://... [--date 2026-12-29] [--at 12:00]
+    python3 social/studio/vstudio schedule social/godsquad/2026-12-29/v1          # what is still pending
+"""
+import datetime, json, os, re
+
+NETS = ('tiktok', 'instagram', 'facebook')
+SLOTS = {'v1': '12:00', 'v2': '18:00'}
+BRAND, TZ = '7259200', 'America/New_York'
+GAP_MIN = 10                     # IG + FB go 10 minutes after TikTok (README "Posting")
+
+
+def _load(p, default=None):
+    try:
+        return json.load(open(p))
+    except (OSError, ValueError):
+        return default
+
+
+def _plus(hhmm, minutes):
+    t = datetime.datetime.strptime(hhmm, '%H:%M') + datetime.timedelta(minutes=minutes)
+    return t.strftime('%H:%M')
+
+
+def _offset(day, hhmm):
+    """-05:00 or -04:00 for that New York date and time."""
+    try:
+        from zoneinfo import ZoneInfo
+        dt = datetime.datetime.strptime(f'{day} {hhmm}', '%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo(TZ))
+        o = dt.utcoffset().total_seconds() / 3600
+        return f'{"-" if o < 0 else "+"}{abs(int(o)):02d}:00'
+    except Exception:
+        return '-05:00'
+
+
+def first_link(text):
+    """The mnaprep.com link from the caption's last lines, without '(link in bio)'."""
+    for line in reversed(text.strip().split('\n')):
+        m = re.search(r'mnaprep\.com[^\s)]*', line)
+        if m:
+            return m.group(0).rstrip('.,')
+    return 'mnaprep.com/play'
+
+
+def build_plan(folder, media, day=None, at=None, title=None, caption=None):
+    """Every network's createScheduledPost arguments, from caption.txt + spec title."""
+    kind = os.path.basename(os.path.normpath(folder))
+    day = day or re.search(r'(\d{4}-\d\d-\d\d)', os.path.abspath(folder)).group(1)
+    at = at or SLOTS.get(kind, '12:00')
+    caption = caption if caption is not None else open(os.path.join(folder, 'caption.txt')).read().strip()
+    spec = _load(os.path.join(folder, 'spec.json'), {}) or {}
+    title = (title or spec.get('title') or caption.split('\n')[0])[:90]
+    link = first_link(caption)
+    plan = {'media': media, 'day': day, 'brand': BRAND, 'calls': {}}
+    for net in NETS:
+        hhmm = at if net == 'tiktok' else _plus(at, GAP_MIN)
+        info = {'autoPublish': True, 'draft': False, 'descendants': [], 'hasNotReadNotes': False,
+                'media': [media], 'mediaAltText': [], 'videoCoverMilliseconds': 1000, 'shortener': False,
+                'providers': [{'network': net}], 'text': caption,
+                'publicationDate': {'dateTime': f'{day}T{hhmm}:00', 'timezone': TZ},
+                'firstCommentText': '' if net == 'tiktok' else link}
+        if net == 'tiktok':
+            info['tiktokData'] = {'privacyOption': 'PUBLIC_TO_EVERYONE', 'commercialContentOwnBrand': True,
+                                  'title': title, 'isAigc': True}
+        elif net == 'instagram':
+            info['instagramData'] = {'type': 'REEL', 'showReelOnFeed': True, 'isAiGenerated': True}
+        else:
+            info['facebookData'] = {'type': 'REEL', 'title': title}
+        plan['calls'][net] = {'blogId': BRAND, 'date': f'{day}T{hhmm}:00{_offset(day, hhmm)}',
+                              'info': json.dumps(info, ensure_ascii=False)}
+    return plan
+
+
+def plan_path(folder):
+    return os.path.join(folder, 'schedule.json')
+
+
+def write_plan(folder, media, **kw):
+    """Write schedule.json once. A second call with another media URL is refused: the first upload is the one
+    already in use (re-hosting after a restart is how a day ends up with two different files)."""
+    p = plan_path(folder)
+    old = _load(p)
+    if old and old.get('media') != media:
+        raise SystemExit(f'schedule.json already uses {old["media"]}; delete it only if no network has an id yet')
+    if not old:
+        json.dump(build_plan(folder, media, **kw), open(p, 'w'), indent=1, ensure_ascii=False)
+    return _load(p)
+
+
+def pending(folder):
+    ids = _load(os.path.join(folder, 'posted.json'), {}) or {}
+    return [n for n in NETS if not ids.get(n)]
+
+
+def next_step(folder):
+    """(net or None, text): the one call to make now, with the duplicate check first."""
+    plan = _load(plan_path(folder))
+    left = pending(folder)
+    if not left:
+        return None, 'all 3 networks have an id: DONE'
+    if not plan:
+        return 'host', (f'missing on {", ".join(left)}. Host the judged build (Higgsfield media_upload -> curl PUT with '
+                        f'If-None-Match: * -> media_confirm), then run: vstudio schedule {folder} --media <url>')
+    net = left[0]
+    c = plan['calls'][net]
+    when = json.loads(c['info'])['publicationDate']['dateTime']
+    check = (f'FIRST getScheduledPosts brandId {plan["brand"]} for {plan["day"]} (tz {TZ}): if a {net} post at {when} '
+             f'with this media/caption already exists, a restart hit after the create: record its id, do not create again.')
+    return net, (f'{len(left)} left ({", ".join(left)}). {check}\nTHEN createScheduledPost (only {net}, alone):\n'
+                 + json.dumps(c, ensure_ascii=False, indent=1)
+                 + f'\nTHEN at once: vstudio posted {folder} {net}=<id>')
+
 #@@ FILE vstudio/test_vstudio.py
 """python3 social/studio/vstudio/test_vstudio.py     (about 15 s, no render, no network, no credits)"""
 import json, os, sys, tempfile, unittest
@@ -3452,7 +3592,8 @@ class Next(unittest.TestCase):
             pipeline.save_judge(d, json.dumps(F('C1'))); self.assertEqual(self.run_to(d), 'POST')
             spec['tail'] = 1; put('spec.json', json.dumps(spec))
             self.assertEqual(self.run_to(d), 'BUILD')            # an edited spec is a new build
-            pipeline.posted(d, ['tiktok=1']); self.assertEqual(self.run_to(d), 'DONE')
+            pipeline.posted(d, ['tiktok=1']); self.assertEqual(self.run_to(d), 'POST')   # Dec 27: half-scheduled is not done
+            pipeline.posted(d, ['instagram=2', 'facebook=3']); self.assertEqual(self.run_to(d), 'DONE')
 
 
 class Hearing(unittest.TestCase):
@@ -3792,6 +3933,45 @@ class Ahead(unittest.TestCase):
         self.assertEqual(st[('2026-01-03', 'v2')], 'none')
         json.dump({'moved_to': '2026-01-03'}, open(os.path.join(r, '2026-01-01', 'v2', 'posted.json'), 'w'))
         self.assertEqual(dict(((d, k), s) for d, k, s in pipeline.ahead(r, '2026-01-01', 1))[('2026-01-01', 'v2')], 'moved->2026-01-03')
+
+class Schedule(unittest.TestCase):
+    """A restart between creates must leave the exact next call, never a silent half-post (Dec 23, Dec 27)."""
+    def folder(self, root):
+        d = os.path.join(root, '2026-12-29', 'v1'); os.makedirs(d)
+        open(os.path.join(d, 'caption.txt'), 'w').write('Guess 17 x 24? \nline\nTry it free: mnaprep.com/math (link in bio)\n#a')
+        json.dump({'title': 'T'}, open(os.path.join(d, 'spec.json'), 'w'))
+        return d
+
+    def test_resume_after_restart(self):
+        import schedule
+        with tempfile.TemporaryDirectory() as r:
+            d = self.folder(r)
+            self.assertEqual(schedule.next_step(d)[0], 'host')
+            plan = schedule.write_plan(d, 'https://x/v.mp4')
+            tt, ig = (json.loads(plan['calls'][n]['info']) for n in ('tiktok', 'instagram'))
+            self.assertEqual(tt['publicationDate']['dateTime'], '2026-12-29T12:00:00')
+            self.assertEqual(ig['publicationDate']['dateTime'], '2026-12-29T12:10:00')
+            self.assertEqual(plan['calls']['tiktok']['date'], '2026-12-29T12:00:00-05:00')
+            self.assertTrue(tt['tiktokData']['isAigc'] and ig['instagramData']['isAiGenerated'])
+            self.assertEqual(ig['firstCommentText'], 'mnaprep.com/math')
+            self.assertEqual(tt['firstCommentText'], '')
+            self.assertEqual(schedule.next_step(d)[0], 'tiktok')
+            pipeline.posted(d, ['tiktok=1'])                    # ...worker restarts here...
+            net, text = schedule.next_step(d)                   # a fresh session reads the folder alone
+            self.assertEqual(net, 'instagram')
+            self.assertIn('getScheduledPosts', text)            # duplicate check comes first
+            with self.assertRaises(SystemExit):                 # no second upload of a different file
+                schedule.write_plan(d, 'https://y/other.mp4')
+            pipeline.posted(d, ['instagram=2', 'facebook=3'])
+            self.assertIsNone(schedule.next_step(d)[0])
+
+    def test_v2_slot(self):
+        import schedule
+        with tempfile.TemporaryDirectory() as r:
+            d = os.path.join(r, '2026-12-29', 'v2'); os.makedirs(d)
+            p = schedule.build_plan(d, 'u', caption='a\nmnaprep.com/play')
+            self.assertEqual(json.loads(p['calls']['facebook']['info'])['publicationDate']['dateTime'], '2026-12-29T18:10:00')
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=1, warnings='ignore')

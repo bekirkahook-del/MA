@@ -23,6 +23,7 @@ BAR = 80
 GRAY = (68, 90)          # one judge in here is not enough evidence either way
 MAX_BUILDS = 2           # first build + one fix round
 SLOTS = {'v1': '12:00', 'v2': '18:00'}
+NETS = ('tiktok', 'instagram', 'facebook')
 ITEMS = '|'.join(POINTS)
 
 
@@ -164,8 +165,13 @@ def status(d, analyze=None):
     d, spec_p, spec, out = paths(d)
     me = 'python3 social/studio/vstudio'
     rel = os.path.relpath(d, os.path.normpath(os.path.join(HERE, '..', '..', '..')))
-    if _load(os.path.join(d, 'posted.json')):
-        return 'DONE', 'scheduled: ' + ', '.join(f'{k} {v}' for k, v in _load(os.path.join(d, 'posted.json')).items()), ''
+    ids = _load(os.path.join(d, 'posted.json'), {}) or {}
+    if ids and all(ids.get(n) for n in NETS):
+        return 'DONE', 'scheduled: ' + ', '.join(f'{k} {v}' for k, v in ids.items()), ''
+    if ids:   # Dec 27: one id used to read as DONE, so a restart between creates left IG/FB unscheduled
+        import schedule
+        net, what = schedule.next_step(d)
+        return 'POST', 'PART-SCHEDULED, finish it now: ' + what, f'{me} schedule {rel}'
     rep = os.path.join(d, 'report.md')
     if os.path.exists(rep) and re.search(r'\b(HELD|POSTED|SCHEDULED|DEFERRED)\b', open(rep).read()[:900]):
         return 'DONE', 'report.md closes this video', ''
@@ -193,8 +199,11 @@ def status(d, analyze=None):
     if act == 'fix':
         fl = [f'{f["item"]} {f.get("t", "")}s {f.get("why", "")}' for j in judges_of(d, bid) for f in j.get('fails', [])]
         return 'FIX', why + '. Fix only these, touch nothing that passed: ' + '; '.join(fl)[:900], f'{me} build {rel}/spec.json'
+    if act == 'post' and _load(os.path.join(d, 'schedule.json')):
+        import schedule
+        return 'POST', f'{why}. ' + schedule.next_step(d)[1], f'{me} schedule {rel}'
     if act == 'post':
-        return 'POST', f'{why}. SCHEDULE NOW (Bekir, Dec 22: as soon as the judges pass, for the slot time; do not wait). File: {os.path.relpath(os.path.join(os.path.dirname(out), "builds", bid + ".mp4"), os.path.dirname(os.path.dirname(os.path.dirname(HERE))))}. AI labels on, cover at 1000 ms, first comment mnaprep.com/play', f'{me} posted {rel} tiktok=<id> instagram=<id> facebook=<id>'
+        return 'POST', f'{why}. SCHEDULE NOW (Bekir, Dec 22: as soon as the judges pass, for the slot time; do not wait). File: {os.path.relpath(os.path.join(os.path.dirname(out), "builds", bid + ".mp4"), os.path.dirname(os.path.dirname(os.path.dirname(HERE))))}. AI labels on, cover at 1000 ms, first comment = the caption link. Host it, then {me} schedule {rel} --media <url> prints each call', f'{me} schedule {rel} --media <hosted url>'
     return 'HOLD', why + ': do not post. Write report.md with the word HELD and a REEVALUATIONS.md entry', ''
 
 
@@ -216,7 +225,6 @@ def posted(d, pairs):
     return ids
 
 
-NETS = ('tiktok', 'instagram', 'facebook')
 
 
 def ahead(root, start, days=3):

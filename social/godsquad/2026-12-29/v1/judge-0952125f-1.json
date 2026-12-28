@@ -1,0 +1,16 @@
+{
+ "fails": [
+  {
+   "item": "E1",
+   "t": 22.3,
+   "why": "blurred end card static ~4 s"
+  },
+  {
+   "item": "A1",
+   "t": 19.5,
+   "why": "score tiers read as benchmark without visible source"
+  }
+ ],
+ "best": "9.8-15 s round and fix card fills in step by step; math correct",
+ "worst": "end: 4 s on blurred still with static card"
+}

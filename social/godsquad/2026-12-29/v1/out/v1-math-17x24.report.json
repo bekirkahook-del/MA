@@ -1,0 +1,127 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-29/v1/out/v1-math-17x24.mp4",
+ "duration": 26.39,
+ "shots": 8,
+ "rendered": 1,
+ "cached": 7,
+ "segments_drawn": 1,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 29.7,
+  "composite": 20.1,
+  "audio+mux": 1.3,
+  "total": 57.9
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 26.39
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "26.39 vs 26.39"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.2
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.2
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "11.8 MB"
+  },
+  "_all_pass": false,
+  "every word is heard right": {
+   "pass": true,
+   "value": []
+  },
+  "right text on screen": {
+   "pass": false,
+   "value": [
+    "\"Free:\" @22.5s (20% off)",
+    "\"cta card\" @24.23s (21% off)",
+    "\"mnaprep.com/math\" @24.6s (21% off)"
+   ]
+  }
+ },
+ "hearing": {
+  "lufs": -14.1,
+  "checked": true,
+  "voice_misses": [],
+  "mix_misses_first": [
+   [
+    "the trick",
+    "",
+    7.52,
+    8.21
+   ]
+  ],
+  "mix_misses_left": [],
+  "dips": [
+   [
+    7.17,
+    8.33,
+    0.3
+   ]
+  ]
+ },
+ "credits": {
+  "voice_est": 190,
+  "new_stills_est": 0
+ },
+ "captions": [
+  "17 \u00d7 24.",
+  "No calculator.",
+  "Go.",
+  "I said four hundred...",
+  "something.",
+  "Then my brain buffered.",
+  "The trick:",
+  "round and fix.",
+  "17 \u00d7 25 is 425.",
+  "Minus 17.",
+  "408.",
+  "My roommate got",
+  "it in two seconds.",
+  "He's a music major.",
+  "60-second mental math",
+  "drill.",
+  "12 right is Superday",
+  "ready.",
+  "Free:",
+  "mnaprep.com/math"
+ ],
+ "sheet": "/home/user/MA/social/godsquad/2026-12-29/v1/out/v1-math-17x24.sheet.jpg",
+ "build": "58bf7922"
+}

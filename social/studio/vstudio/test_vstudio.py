@@ -64,7 +64,8 @@ class Next(unittest.TestCase):
             pipeline.save_judge(d, json.dumps(F('C1'))); self.assertEqual(self.run_to(d), 'POST')
             spec['tail'] = 1; put('spec.json', json.dumps(spec))
             self.assertEqual(self.run_to(d), 'BUILD')            # an edited spec is a new build
-            pipeline.posted(d, ['tiktok=1']); self.assertEqual(self.run_to(d), 'DONE')
+            pipeline.posted(d, ['tiktok=1']); self.assertEqual(self.run_to(d), 'POST')   # Dec 27: half-scheduled is not done
+            pipeline.posted(d, ['instagram=2', 'facebook=3']); self.assertEqual(self.run_to(d), 'DONE')
 
 
 class Hearing(unittest.TestCase):
@@ -404,6 +405,45 @@ class Ahead(unittest.TestCase):
         self.assertEqual(st[('2026-01-03', 'v2')], 'none')
         json.dump({'moved_to': '2026-01-03'}, open(os.path.join(r, '2026-01-01', 'v2', 'posted.json'), 'w'))
         self.assertEqual(dict(((d, k), s) for d, k, s in pipeline.ahead(r, '2026-01-01', 1))[('2026-01-01', 'v2')], 'moved->2026-01-03')
+
+class Schedule(unittest.TestCase):
+    """A restart between creates must leave the exact next call, never a silent half-post (Dec 23, Dec 27)."""
+    def folder(self, root):
+        d = os.path.join(root, '2026-12-29', 'v1'); os.makedirs(d)
+        open(os.path.join(d, 'caption.txt'), 'w').write('Guess 17 x 24? \nline\nTry it free: mnaprep.com/math (link in bio)\n#a')
+        json.dump({'title': 'T'}, open(os.path.join(d, 'spec.json'), 'w'))
+        return d
+
+    def test_resume_after_restart(self):
+        import schedule
+        with tempfile.TemporaryDirectory() as r:
+            d = self.folder(r)
+            self.assertEqual(schedule.next_step(d)[0], 'host')
+            plan = schedule.write_plan(d, 'https://x/v.mp4')
+            tt, ig = (json.loads(plan['calls'][n]['info']) for n in ('tiktok', 'instagram'))
+            self.assertEqual(tt['publicationDate']['dateTime'], '2026-12-29T12:00:00')
+            self.assertEqual(ig['publicationDate']['dateTime'], '2026-12-29T12:10:00')
+            self.assertEqual(plan['calls']['tiktok']['date'], '2026-12-29T12:00:00-05:00')
+            self.assertTrue(tt['tiktokData']['isAigc'] and ig['instagramData']['isAiGenerated'])
+            self.assertEqual(ig['firstCommentText'], 'mnaprep.com/math')
+            self.assertEqual(tt['firstCommentText'], '')
+            self.assertEqual(schedule.next_step(d)[0], 'tiktok')
+            pipeline.posted(d, ['tiktok=1'])                    # ...worker restarts here...
+            net, text = schedule.next_step(d)                   # a fresh session reads the folder alone
+            self.assertEqual(net, 'instagram')
+            self.assertIn('getScheduledPosts', text)            # duplicate check comes first
+            with self.assertRaises(SystemExit):                 # no second upload of a different file
+                schedule.write_plan(d, 'https://y/other.mp4')
+            pipeline.posted(d, ['instagram=2', 'facebook=3'])
+            self.assertIsNone(schedule.next_step(d)[0])
+
+    def test_v2_slot(self):
+        import schedule
+        with tempfile.TemporaryDirectory() as r:
+            d = os.path.join(r, '2026-12-29', 'v2'); os.makedirs(d)
+            p = schedule.build_plan(d, 'u', caption='a\nmnaprep.com/play')
+            self.assertEqual(json.loads(p['calls']['facebook']['info'])['publicationDate']['dateTime'], '2026-12-29T18:10:00')
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=1, warnings='ignore')

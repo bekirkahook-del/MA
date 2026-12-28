@@ -18,9 +18,9 @@ _Set Dec 27 by hand from the first scoreboard. Next: HERMES, Dec 28._
 |---|---|---|
 | 12:00 PM (IG + FB 12:10) | School RANKED video. Next unused script in `social/rankings/jan/` (voice already paid) | ZEUS writes the spec, APOLLO builds |
 | 2:10 PM | Skyline image ad, only the ones already queued (through Dec 31, Bekir approved them) | done |
-| 4:55 PM (IG + FB 5:05) | **LIST photo post** | daily content bot |
+| 4:55 PM (IG + FB 5:05) | **LIST photo post** | APOLLO (keeps 3 days queued; ATHENA is the backup) |
 | 6:00 PM (IG + FB 6:10) | Money video: pay, career or company ranking. A real market story only when it is news today | ZEUS writes, ATHENA builds |
-| 7:05 PM (IG + FB 7:15) | **LIST photo post** | daily content bot |
+| 7:05 PM (IG + FB 7:15) | **LIST photo post** | APOLLO (keeps 3 days queued; ATHENA is the backup) |
 That is 4-5 posts a day per network, not 6. A slot stays empty rather than being filled with something the scoreboard says nobody watches.
 
 ## THE LIST RECIPE (what the 112K, 92K, 48K and 42K posts share)

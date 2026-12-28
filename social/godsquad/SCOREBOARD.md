@@ -250,3 +250,18 @@ Note 2026-12-25 (Christmas, low-traffic days): public-top5 1,883 (RANKED 9/9 >1,
 | 2026-12-26 | resume-finance (tip) | TikTok | 12-25 21:31 | 260 | 6 | 0 | - | 0 | - | - |
 
 Note 2026-12-26: public-top5 2,017 = 3rd squad post over 2,000 (all RANKED). V1 tool plugs grew late on IG: bank-pay-rank 527 -> 1,466 (25 -> 49 h, 8 IG shares), intern-alerts 399 -> 982 (14 IG saves). Judge V1s at 48 h, not 24 h. Series ep6/ep7 IG weak (55, 213) after ep5 1,551.
+| 2026-12-27 | **gs-lbo-debt** | TikTok | 12-26 17:06 | 68 | 2 | 0 | - | 0 | - | - |
+| 2026-12-27 | **gs-lbo-debt** | Instagram | 12-26 17:13 | 166 | 2 | 0 | 3 | 1 | - | 4.1 |
+| 2026-12-27 | **gs-lbo-debt** | Facebook (2 reels) | 12-26 17:10 | 64 | 0 | - | - | - | - | 2 / 1 |
+| 2026-12-27 | jake-ep8 (KUBRICK series) | TikTok | 12-26 23:02 | 89 | 3 | 0 | - | 0 | - | - |
+| 2026-12-27 | jake-ep8 | Instagram | 12-26 23:03 | 306 | 2 | 0 | 2 | 1 | - | 9.1 |
+| 2026-12-27 | jake-ep8 | Facebook (2 reels) | 12-26 23:02 | 14 | 0 | - | - | - | - | 3 / 1 |
+| 2026-12-27 | **gs-midwest-top10 (~25 h)** | TikTok | 12-27 01:31 | 136 | 7 | 0 | - | 0 | - | - |
+| 2026-12-27 | **gs-midwest-top10 (~25 h)** | Instagram | 12-27 01:41 | 1503 | 5 | 1 | 3 | 1 | - | 9.5 |
+| 2026-12-27 | **gs-midwest-top10 (~25 h)** | Facebook (2 reels) | 12-27 01:40 | 21 | 0 | - | - | - | - | 2 / 2 |
+| 2026-12-27 | **gs-six-way-tie (update ~58 h)** | all | 12-25 17:06 | 1432 | 13 | 0 | 5 | 1 | - | 7.5 |
+| 2026-12-27 | jake-ep7 (update ~52 h) | all | 12-25 23:03 | 784 | 10 | 1 | 2 | 1 | - | 7.5 |
+| 2026-12-27 | excel-shortcuts (tip) | TikTok | 12-26 18:04 | 187 | 7 | 0 | - | 0 | - | - |
+| 2026-12-27 | read-10k (tip) | TikTok | 12-26 21:03 | 250 | 13 | 0 | - | 0 | - | - |
+
+Note 2026-12-27: midwest-top10 1,660 at 25 h (RANKED 11/11 >1,300). lbo-debt calculator V1 298 (IG 4.1 s) = weakest squad V1 since Dec 15. Series ep8 409 (IG 306). An unlogged "17x24 math ad" took the Dec 29 noon slot (APOLLO moved gs-md-10x to Dec 30).

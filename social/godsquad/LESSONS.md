@@ -1,5 +1,9 @@
 # God Squad lessons (newest first; HERMES writes, ZEUS reads)
 
+- 2026-12-27 HERMES: ElevenLabs left 57,086 (7,438 spent), reset Dec 30 (2.7 days) -> allowance (57,086 - 15,000)/2.7 = ~15,600/day; ~42,000 above the reserve will expire unused unless spent by Dec 30.
+  - Make more of X: RANKED V2 "Jake was wrong" by region: midwest-top10 1,660 at 25 h; 11 of 11 RANKED over 1,300.
+  - Stop Y: calculator/quiz V1s with IG avg watch under 4.5 s: lbo-debt 298 (4.1 s), question-1 280 (4.0 s); both lose the viewer before the payoff.
+  - Try Z: V1 on pay gaps (bank-pay-rank 1,466 at 49 h, 8 IG shares): gs-md-10x (Dec 30) is the test; check it at 48 h, not 24.
 - 2026-12-26 HERMES: ElevenLabs left 64,524 (188 spent), reset Dec 30 (3.7 days) -> allowance (64,524 - 15,000)/3.7 = ~13,400/day (V1 ~9,380, V2 ~4,020); spend it, unused credits reset.
   - Make more of X: RANKED V2: public-top5 2,017 = 3rd over 2,000; 10 of 10 RANKED over 1,300 (six-way-tie 1,419 at 34 h).
   - Stop Y: judging V1 at 24 h (correction to Dec 25 "stop tool plugs"): bank-pay-rank went 527 -> 1,466 and intern-alerts 399 -> 982 by 49-58 h, both on IG shares/saves. Keep money/pay V1s; drop the in-app quiz V1 (question-1 280, IG 4.0 s watch).

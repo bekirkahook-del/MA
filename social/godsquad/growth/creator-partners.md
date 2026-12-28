@@ -122,3 +122,11 @@ Left out this batch: Matt Huang (214K YouTube subs, runs a LinkedIn ghostwriting
 
 ## Batch 5 sent Dec 23 (hook-first per GROUNDRULES #3, gate PASS)
 emily50 (Emily Krupicka), wac50 (workafterclass). Held: Taylor Falls (not finance), Kelechi (tech/consulting).
+
+## Batch 6 candidates (ORION Dec 28, in targets.json, not emailed)
+Gary Guo @thegaryguo, realpvo, Aashka Sanghs @aashkasanghs, Vinny Hale @vinnyhale. Each email was read in the creator's own TikTok bio on Dec 28.
+Flags: realpvo told followers to check out AskStanley (AI interview prep, a rival) on Sep 22. Vinny sells 1 on 1 calls and resume reviews and links a Wall Street Prep discount, so a code deal is normal for him, but he also runs paid ads and may ask for a fixed fee. Gary's audience is career stories, partly about China.
+DM only (no email seen): @centsbyanand (1.2K, "Follow if you want to land IB", Dec 15), Mason Goodwyn @MasonGoodwyn (10.3K YouTube, Wake Forest grad), @aary480 (2.5K, Summer 2028 timeline clips), @ab_finance_ (10.4K), @chief.analyst (76.1K).
+Left out: @joannaleachen (now law school content), @alexisliketexas (no finance posts lately), @therealcalebkawano (sells his own quant prep app), @_rowhh (no finance post in 60 days), @financefriendhq ($149 course), @juniormarkets, @chase_enloe, @elitecareersstrategy (coaching), @yaboysmeezy (mostly not finance), @nathandoeslyfe (342 followers), @your_finance_brother (531K, talent agency).
+
+How they were found (use this first next time): search with "TikTok creators @ handles <topic> usernames", limited to tiktok.com. It returns handles; plain topic searches do not. Then read each public bio with `python3 -I social/godsquad/leads/tiktok_bio.py <handle> ...` (name, followers, bio, link). Post dates come from tiktok.com/embed/@handle; go slowly, it blocks fast reads. Podcast feeds and YouTube About pages gave 1 fit from about 900 shows and channels.

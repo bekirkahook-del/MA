@@ -1,0 +1,52 @@
+{
+ "draft": false,
+ "score_max": 92,
+ "fails": [
+  {
+   "item": "E1",
+   "msg": "1.7s of silence after the last word",
+   "fix": "\"tail\": 0.8"
+  },
+  {
+   "item": "F2",
+   "msg": "the voice never says the site",
+   "fix": "last line: \"Try Level 1 free, five minutes: mnaprep dot com slash play.\" (docked in all 3 rounds Dec 21)"
+  }
+ ],
+ "warns": [
+  {
+   "item": "C1",
+   "msg": "text card sits on Jake's hair in shot 6 for 0.5s (from 11.6s)",
+   "fix": "move the card up/down or start the shot tighter (Ep 9 doc card, Dec 25)"
+  },
+  {
+   "item": "C1",
+   "msg": "text card sits on Jake's hair in shot 13 for 1.3s (from 20.9s)",
+   "fix": "move the card up/down or start the shot tighter (Ep 9 doc card, Dec 25)"
+  },
+  {
+   "item": "C1",
+   "msg": "text card sits on Jake's hair in shot 14 for 5.1s (from 22.2s)",
+   "fix": "move the card up/down or start the shot tighter (Ep 9 doc card, Dec 25)"
+  },
+  {
+   "item": "E3",
+   "msg": "1 joke beat(s)",
+   "fix": "two real jokes with a sound on each punchline (Dec 11: \"one joke only\")"
+  },
+  {
+   "item": "F1",
+   "msg": "hook card \"big ten or sec who has more top 24 schools\" is not what the voice says",
+   "fix": "same words on screen and in the voice (Dec 14)"
+  }
+ ],
+ "auto": [
+  "hook card at 0.00s moved to y=1030-1311 (ended at y=1581)",
+  "shot 0 (professor-bold-dorm.jpg) face kept clear: frame [1.06, 0.943], open zoom [1.53, 1.0, 0.521, 1.3]",
+  "shot 14 (send-proud-dorm.jpg) face kept clear: frame [1.18, 0.976]"
+ ],
+ "length": 27.2,
+ "words": 67,
+ "voice_credits_est": null,
+ "secs": 0.3
+}

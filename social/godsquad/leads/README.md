@@ -51,7 +51,7 @@ After a win, set `"won": true` on that row in `growth/state/sent.json` (or `won`
 `{project, lane, business, type, city, website, person, role, email, email_url, contact_form, instagram, phone, current_tool, tool_covers_it: yes|no|unknown, signal, signal_type, signal_url, signal_check, signal_date: "YYYY-MM-DD" or "live YYYY-MM-DD", size, offer, opener, seen_on, not_before: "YYYY-MM-DD" (optional: right lead, wrong week, e.g. a school on break), notes}`
 
 ## Tools: ours first
-`radar.py` and `find-creators.mjs` are our own vidIQ (Bekir: "we made our own vidiq remember"). They read TikTok topic pages, bios, views and saves for free. Use them before vidIQ, Exa or any paid search. Never use tokgauge, ergauge or other stats sites as `email_url` or `signal_url`: open the creator's own page.
+`radar.py` and `find-creators.mjs` are our own vidIQ (Bekir: "we made our own vidiq remember"). They read TikTok topic pages, bios, views and saves for free. Never use vidIQ (Bekir's standing rule). Use ours before Exa or any paid search. Never use tokgauge, ergauge or other stats sites as `email_url` or `signal_url`: open the creator's own page.
 
 ## Where things live
 This repo is **public**. Market briefs, the Web Associates book and the DueBack book are in the private `dueback-app` repo (`tools/godsquad/data/`). The M&A Prep book stays in `growth/state/targets.json` because the noon run only has this repo: business contacts people publish themselves, nothing else (no phone numbers, no private notes).

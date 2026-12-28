@@ -1,0 +1,25 @@
+{
+ "slug": "gs-georgia",
+ "status": "script written Dec 27 by HERMES (Bekir ask: January scripts); voice recorded below if vo*.mp3 exists",
+ "source": "https://poetsandquants.com/2026/09/23/u-s-news-2027-best-undergrad-business-schools-ranking-wharton-reclaims-the-solo-crown/3/",
+ "data": "social/rankings/data/usnews2027.csv",
+ "claims_checked": [
+  [
+   "Georgia State",
+   58
+  ],
+  [
+   "University of Georgia",
+   24
+  ],
+  [
+   "Georgia Institute",
+   20
+  ],
+  [
+   "Emory",
+   15
+  ]
+ ],
+ "chars": 307
+}

@@ -1,0 +1,33 @@
+{
+ "slug": "gs-best-value",
+ "status": "script written Dec 27 by HERMES (Bekir ask: January scripts); voice recorded below if vo*.mp3 exists",
+ "source": "https://poetsandquants.com/2026/09/23/u-s-news-2027-best-undergrad-business-schools-ranking-wharton-reclaims-the-solo-crown/3/",
+ "data": "social/rankings/data/usnews2027.csv",
+ "claims_checked": [
+  [
+   "Purdue",
+   24,
+   "in",
+   9992
+  ],
+  [
+   "North Carolina at Chapel Hill",
+   6,
+   "in",
+   9359
+  ],
+  [
+   "Brigham Young",
+   39,
+   "out",
+   7096
+  ],
+  [
+   "University of Florida",
+   24,
+   "in",
+   6436
+  ]
+ ],
+ "chars": 485
+}

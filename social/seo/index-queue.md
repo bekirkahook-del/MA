@@ -1,9 +1,6 @@
 # Google indexing request queue
 One line per URL. The daily task requests the first 10 unchecked ones in Search Console and checks them off.
-**Stalled Nov 17 to Dec 28, 2026 (nobody ran it). Any session with Bekir's signed-in browser: do 10 from the top, About first (it answers "mnaprep vs MiaPrep"), only after the Dec 28 brand change is live.**
 
-- [ ] https://mnaprep.com/about/
-- [ ] https://mnaprep.com/
 - [x] https://mnaprep.com/guides/wharton-investment-banking/
 - [x] https://mnaprep.com/guides/nyu-stern-investment-banking/
 - [x] https://mnaprep.com/guides/georgetown-investment-banking/

@@ -3,6 +3,10 @@
 **Bekir, Dec 27, 2026:** "You need to be always looking at what's viral, what makes us viral, what we can do to be more viral, and do that based off of the performance of other videos that you've made. And you make all the decisions."
 **This file BEATS every older format, mix, slot, hook and post-count line** in README.md, DAILY.md, LESSONS.md, CLAUDE.md and the task prompts. Truth rules, the AI label, the 15,000 credit floor and the 80-point judge bar still stand.
 
+## STANDING ORDER (Bekir, Dec 28, 2026: "Do one of these a day from now on" + "Similar ideas")
+- **Never a day without a LIST photo post.** At least 1 a day, every day, on TikTok + IG + FB, in the same look as the 57-school top-50 list: dark skyscraper cover with the green ALL CAPS label, then one dense ranked table with logos, 8+ rows. Same kind of idea: school or career rankings people search their own name in (conferences, states, tuition, SAT, pay ladders, firm rankings). Sound on (`autoAddMusic: true`).
+- The ORDERS block below can raise this (it is 2 a day now) but never drop it under 1. If APOLLO misses, ATHENA posts one; if both miss, any bot that sees an empty day posts the next ready list from `social/list/`.
+
 ## ORDERS (HERMES rewrites this block every night from the scoreboard; every other bot obeys it)
 <!-- ORDERS:START -->
 _Set Dec 27 by hand from the first scoreboard. Next: HERMES, Dec 28._

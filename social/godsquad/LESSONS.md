@@ -1,5 +1,6 @@
 # God Squad lessons (newest first; HERMES writes, ZEUS reads)
 
+- 2026-12-27 (Bekir ask): SERIES Ep 12-20 pre-voiced in social/series/eps/ (narrator + every character line, 2 takes each, cast voice ids in its README). KUBRICK builds from these; 0 voice credits per episode.
 - 2026-12-27 (Bekir ask): JANUARY RANKED BANK ready: 16 sourced scripts with 2 voice takes each in social/rankings/jan/ (order in its README). ZEUS/ATHENA: when V2 is RANKED, use the next bank slug first (0 voice credits); check the angle has not posted in 14 days.
 - 2026-12-27 (Bekir ask): ElevenLabs ~41,000 credits expire Dec 30 2:27 PM ET. Until then: up to 3 voice takes per video (keep the best by `vstudio hear`), character voices OK, pre-voice finished scripts. Patriot + A-10 RANKED voice tracks are already recorded in their social/vid folders.
 - 2026-12-27 HERMES: ElevenLabs left 57,086 (7,438 spent), reset Dec 30 (2.7 days) -> allowance (57,086 - 15,000)/2.7 = ~15,600/day; ~42,000 above the reserve will expire unused unless spent by Dec 30.

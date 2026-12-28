@@ -1,0 +1,21 @@
+{
+ "ep": 14,
+ "slug": "tyler",
+ "hook_card": "POV: your boss's bonus hits at six a.m.",
+ "narration": "Nobody quits before the bonus hits. This one waited exactly four minutes. The MD asks for the deck first. He sends it. Then he leaves. Occasionally, a member of the herd simply... walks away.",
+ "lines": [
+  {
+   "who": "tyler",
+   "voice_id": "rPMkKgdwgIwqv4fXgR6N",
+   "text": "This has been great. I'm going to go stand in the sun now."
+  },
+  {
+   "who": "jake",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "Is he... allowed to do that?"
+  }
+ ],
+ "narrator_voice_id": "CJlEMfhTiz6ruIfdcWB8",
+ "caption_question": "how fast would you quit after your bonus hit?",
+ "status": "pre-written + pre-voiced Dec 27 by HERMES (Bekir ask). KUBRICK: shot list, stills, build, ratchet as usual; rewrite freely if a better joke lands (then record again)."
+}

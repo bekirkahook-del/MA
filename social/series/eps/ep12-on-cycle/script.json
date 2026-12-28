@@ -1,0 +1,21 @@
+{
+ "ep": 12,
+ "slug": "on-cycle",
+ "hook_card": "POV: your whole analyst class has a dentist appointment.",
+ "narration": "Monday, eight a.m. Every phone in the bullpen lights up. Private equity season. The memo: take a job before eighteen months, you're fired. So nobody is looking. Barely settled in its habitat, the herd is already scouting the next one.",
+ "lines": [
+  {
+   "who": "jake",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "Chloe. That's your third dentist appointment this week."
+  },
+  {
+   "who": "chloe",
+   "voice_id": "3T3dPoABJjGZZAI1eif7",
+   "text": "I have a lot of teeth."
+  }
+ ],
+ "narrator_voice_id": "CJlEMfhTiz6ruIfdcWB8",
+ "caption_question": "what's the most obvious excuse you've used to skip class?",
+ "status": "pre-written + pre-voiced Dec 27 by HERMES (Bekir ask). KUBRICK: shot list, stills, build, ratchet as usual; rewrite freely if a better joke lands (then record again)."
+}

@@ -27,19 +27,22 @@ Ellie Glantz @young_invested (5.5K), Bryanna Samuels @bryannasamuels (6.5K), Mik
 - @financeguide111: may no longer be active.
 - @fitfinancebro: couldn't confirm the contact email.
 
-## Email template (Dec 28: open with the lead's own reason, `lead.opener` in state/targets.json; the first line below is only the shape)
-Subject: Partner code for your followers (M&A Prep)
+## Email template (Dec 28: their reason first, no link, one yes/no question)
+Open with the lead's own `opener` from state/targets.json. If the first line would fit any other creator, it is not ready. Example of the shape:
 
-Hi {first name},
+Subject: your followers' IB questions
 
-I run M&A Prep (mnaprep.com), a game-style way to prep (free to start) for investment banking interviews: 5-minute levels, technicals, mental math and Superday practice. Your {one specific video/series} is exactly what our users watch while they're recruiting.
+Hi Emily,
 
-Would you like your own code? Your followers would get 50% off their first month of Pro, and you'd earn $2.50 for every new paying member who uses it, tracked on your own partner dashboard. The free version stays free, so it's an easy thing to recommend.
+On November 4 you told people to send you their investment banking questions. I built something that lets them practice the answers.
 
-No posting schedule or contract. If you're in, reply and I'll set up {code}.
+I'm Bekir, a finance student at Ohio State. M&A Prep is a game-style way to practice technicals, mental math and Superdays, free to start. Sophomores start interviewing for Summer 2028 in January.
+
+Want your own code? Your followers get 50% off their first month of Pro, and you earn $2.50 for each new paying member. No contract, no posting schedule.
 
 Bekir
 M&A Prep
+(+ the opt-out line and mailing address the gate asks for)
 
 ## Sent Dec 18 (batch 1, from bekirkahook@gmail.com)
 jamari50, quantbryan50, maddox50, nocap50, steph50. Replies: none yet.

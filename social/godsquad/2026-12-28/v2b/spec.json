@@ -24,7 +24,7 @@
  "shots": [
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/professor-bold-dorm.jpg",
+   "img": "../../../vid/lib/jake/frozen-finger-raised.jpg",
    "at": 0,
    "move": "push",
    "zoom": [
@@ -33,76 +33,70 @@
     0.35,
     1.3
    ],
-   "act": "proud"
+   "act": "thinking"
   },
   {
-   "type": "color",
-   "at": "w:Ranked.-0.05",
-   "todo": "pay ladder board: 6 empty rungs, bottom to top"
+   "type": "still",
+   "img": "boards/p0.jpg",
+   "at": "w:ranked.-0.05",
+   "move": "punch",
+   "punch": "w:analyst:"
   },
   {
-   "type": "color",
-   "at": "w:First-year-0.05",
-   "todo": "rung 1: Analyst 1 \u00b7 ~$160K"
+   "type": "still",
+   "img": "boards/p1.jpg",
+   "at": "w:about-0.05",
+   "move": "punch",
+   "punch": "w:K."
   },
   {
-   "type": "color",
-   "at": "w:associate-0.05",
-   "todo": "rung 2: Associate 1 (bulge) \u00b7 $280K"
+   "type": "still",
+   "img": "boards/p2.jpg",
+   "at": "w:two-0.05",
+   "move": "punch",
+   "punch": "w:eighty."
   },
   {
-   "type": "color",
-   "at": "w:bulge-0.05",
-   "todo": "bulge bracket tag pops"
+   "type": "still",
+   "img": "boards/p3.jpg",
+   "at": "w:four#1-0.05",
+   "move": "punch",
+   "punch": "w:hundred."
   },
   {
-   "type": "color",
-   "at": "w:At#2-0.05",
-   "todo": "rung 2b: Associate 1 (elite boutique) \u00b7 $400K"
+   "type": "still",
+   "img": "boards/p4.jpg",
+   "at": "w:five-0.05",
+   "move": "punch",
+   "punch": "w:twenty-five."
   },
   {
-   "type": "color",
-   "at": "w:Vice-0.05",
-   "todo": "rung 3: VP 1 (NY median) \u00b7 $525K"
+   "type": "still",
+   "img": "boards/p5.jpg",
+   "at": "w:eight-0.05",
+   "move": "punch",
+   "punch": "w:seventy-eight."
   },
   {
-   "type": "color",
-   "at": "w:Executive-0.05",
-   "todo": "rung 4: Exec. Director (bulge) \u00b7 $878K"
-  },
-  {
-   "type": "color",
-   "at": "w:Managing-0.05",
-   "todo": "rung 5: MD 4+ yrs \u00b7 $1.6M at bulge AND boutique (tie), gold, ladder runs off the top"
-  },
-  {
-   "type": "color",
+   "type": "still",
+   "img": "boards/p6.jpg",
    "at": "w:one#3-0.05",
-   "todo": "counter lands on $1.6M"
+   "move": "punch",
+   "punch": "w:million,"
   },
   {
    "type": "still",
    "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
    "at": "w:Same-0.05",
    "move": "punch",
-   "punch": "w:Excel.",
-   "zoom": [
-    1.2,
-    1.2,
-    1.0,
-    0.1
-   ]
-  },
-  {
-   "type": "color",
-   "at": "w:From-0.05",
-   "todo": "source card: Prospect Rock Partners 2025 IB Compensation Report, 866 responses"
+   "punch": "w:Excel."
   },
   {
    "type": "still",
-   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
-   "at": "w:Real-0.05",
-   "move": "push"
+   "img": "boards/p6.jpg",
+   "at": "w:From-0.05",
+   "move": "punch",
+   "punch": "w:866"
   },
   {
    "type": "still",
@@ -116,63 +110,14 @@
   {
    "kind": "hook",
    "from": 0,
-   "to": "w:Ranked.-0.05",
+   "to": "w:ranked.-0.05",
    "lines": [
     "Banker pay, every level.",
     "Guess the top?"
    ],
-   "y": 1300,
    "lint_ok": true,
-   "hide_captions": true
-  },
-  {
-   "kind": "text",
-   "from": "w:First-year-0.05",
-   "to": "w:Same-0.05",
-   "lines": [
-    [
-     "$160K \u2192 $1.6M",
-     110,
-     "yel"
-    ],
-    [
-     "ANALYST \u2192 MD \u00b7 TOTAL PAY",
-     48,
-     "white"
-    ]
-   ],
-   "zone": "lower",
-   "opaque": true,
-   "source": "Prospect Rock 2025 IB pay survey"
-  },
-  {
-   "kind": "text",
-   "from": "w:From-0.05",
-   "to": "w:Real-0.05",
-   "lines": [
-    [
-     "Survey medians \u00b7 real offers vary",
-     44,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "Prospect Rock 2025 IB pay survey"
-  },
-  {
-   "kind": "text",
-   "from": "w:Ranked.-0.05",
-   "to": "end",
-   "lines": [
-    [
-     "Jake is fictional \u00b7 AI-generated",
-     40,
-     "grey"
-    ]
-   ],
-   "zone": "top",
-   "opaque": true
+   "hide_captions": true,
+   "note": "Jake is fictional \u00b7 AI-generated"
   },
   {
    "kind": "cta",
@@ -188,7 +133,7 @@
  "sfx": [
   {
    "file": "../../../vid/lib/sfx/ooh.mp3",
-   "at": "w:million..end+0.05",
+   "at": "w:both..end+0.05",
    "gain": 0.7
   },
   {

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T16:54:50Z",
+  "updated": "2026-12-28T16:53:59Z",
   "TICKER_DATE": "Nov 20",
   "TICKER": [
     [
@@ -186,7 +186,7 @@
       "https://www.atlas-stocks.com/calendar/earnings/next-week"
     ]
   ],
-  "NEWS_DATE": "Dec 26, 2026",
+  "NEWS_DATE": "Dec 28, 2026",
   "NEWS": [
     {
       "k": "Markets",
@@ -239,6 +239,20 @@
         [
           "Stock Market Today, Dec 23, 2026 (Eurasia Business News)",
           "https://eurasiabusinessnews.com/2026/12/24/stock-market-today-december-23-2026-wall-street-edges-higher-as-trump-casts-doubt-on-chip-bill/"
+        ]
+      ]
+    },
+    {
+      "k": "Banks",
+      "d": "Dec 23",
+      "h": "All six big US bank stocks trail the S&P 500 in 2026: Wells Fargo down 14.1%, Bank of America down 13.5%, JPMorgan down 2.7% vs S&P up 6.9% (as of Dec 22)",
+      "w": "As of Dec 22, Goldman Sachs is down 5.78%, Morgan Stanley 3.64% and Citigroup 3.42%, while the S&P 500 is up 6.86% (24/7 Wall St). The article says the 10-year minus 2-year yield spread narrowed from 0.74% on Feb 9 to 0.17% on Dec 22, which squeezes banks that borrow short and lend long, and notes the Fed raised rates to 4.00%-4.25% in December. Profits still grew at all six banks.",
+      "m": "A flatter yield curve cuts the spread banks earn, so higher rates do not automatically help bank earnings; investors also weigh funding costs and credit risk.",
+      "a": "Interview point: why can a rate hike hurt a bank when it flattens the yield curve?",
+      "s": [
+        [
+          "All 6 Big Bank Stocks Are Losing in a Winning Year for the S&P 500 (24/7 Wall St)",
+          "https://247wallst.com/investing/2026/12/23/all-6-big-bank-stocks-are-losing-in-a-winning-year-for-the-sp-500/"
         ]
       ]
     },
@@ -439,24 +453,6 @@
           "https://eurasiabusinessnews.com/2026/12/17/stock-market-at-close-december-16-2026-nasdaq-jumps-1-5-as-micron-apple-deal-sparks-tech-rebound/"
         ]
       ]
-    },
-    {
-      "k": "Markets",
-      "d": "Dec 15",
-      "h": "Dow drops 786 points for a fifth straight loss as hot wholesale inflation raises January hike odds",
-      "w": "The Dow fell 786.04 points (1.62%) to 47,713.51, the S&P 500 lost 1.30% to 6,893.46 and the Nasdaq slid 0.87% to 23,106.43; all 11 S&P sectors closed lower. Energy fell 2.4% as oil dropped to a four-month low. November producer prices dipped, but core prices rose more than expected. CME FedWatch put the odds of a January Fed hike at 82.7%. Oracle rose 9.9% on a stronger revenue forecast but could not lift other tech names, and the Dow turned negative for 2026.",
-      "m": "Core PPI hotter than forecast kept the hiking narrative alive even as headline prices fell.",
-      "a": "Interview point: distinguish headline from core inflation and say which one the Fed reacts to.",
-      "s": [
-        [
-          "Dow drops 786 points as energy shares weigh despite Oracle rally (Honolulu Star-Advertiser)",
-          "https://www.staradvertiser.com/2026/12/15/breaking-news/dow-drops-786-points-as-energy-shares-weigh-despite-oracle-rally/"
-        ],
-        [
-          "Stocks stumble again as Dow, Nasdaq turn red for 2026 (Finviz)",
-          "https://finviz.com/news/433929/stocks-stumble-again-as-dow-nasdaq-turn-red-for-2026"
-        ]
-      ]
     }
   ],
   "NEWS_QUIZ": [
@@ -483,15 +479,15 @@
       "More interest cost means less cash flow to repay debt, so returns fall."
     ],
     [
-      "The US and China extended their trade truce to July 10, 2027. In a DCF, a lower chance of new tariffs mainly changes which input?",
+      "The 10-year minus 2-year yield spread narrowed from 0.74% to 0.17% in 2026. What does a flatter curve do to banks that borrow short and lend long?",
       [
-        "Projected revenue and margins",
-        "The share count",
-        "The tax code",
-        "The terminal year's calendar"
+        "Squeezes their lending spread",
+        "Widens their spread",
+        "Removes credit risk",
+        "Raises the share count"
       ],
       0,
-      "Fewer tariff shocks make sales and margin forecasts less risky."
+      "Short-term funding costs rise toward long-term lending yields, so the spread banks earn shrinks."
     ]
   ],
   "DEALS_DATE": "Dec 22, 2026",

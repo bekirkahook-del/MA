@@ -1,0 +1,5 @@
+{
+ "fails": [],
+ "best": "9-15s round-and-fix card builds in sync; math checks out",
+ "worst": "0-3.8s hook is a near-static close-up behind the card"
+}

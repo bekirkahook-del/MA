@@ -9,6 +9,7 @@
   python3 social/studio/vstudio hear      <spec.json> [--save] transcribe the voice; --save writes words.json
   python3 social/studio/vstudio brief     <DATE/v1 folder>     the blind judge's prompt
   python3 social/studio/vstudio judge     <DATE/v1 folder> '<json>'          save a judge's answer, show the verdict
+  python3 social/studio/vstudio schedule  <DATE/v1 folder> [--media <url>] [--at HH:MM] [--date D]  restart-proof posting: the next call to make
   python3 social/studio/vstudio posted    <DATE/v1 folder> tiktok=<id> ...   mark it scheduled
   python3 social/studio/vstudio faces     <still.jpg> [out.jpg]              draw a still's face box to check it by eye
   python3 social/studio/vstudio check     <video.mp4>          QA only
@@ -20,7 +21,7 @@ sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) 
 
 
 def main(argv):
-    cmds = ('next', 'pick', 'preflight', 'stills', 'build', 'plan', 'hear', 'brief', 'judge', 'posted', 'faces', 'check', 'ahead')
+    cmds = ('next', 'pick', 'preflight', 'stills', 'build', 'plan', 'hear', 'brief', 'judge', 'posted', 'faces', 'check', 'ahead', 'schedule')
     if not argv or argv[0] not in cmds or (len(argv) < 2 and argv[0] != 'stills'):
         print(__doc__); return 2
     cmd, args = argv[0], [a for a in argv[1:] if not a.startswith('--')]
@@ -32,6 +33,15 @@ def main(argv):
         rows = pipeline.ahead(root, path, int(args[1]) if len(args) > 1 else 3)
         for r in rows:
             print(*r)
+        return 0
+    if cmd == 'schedule':
+        import schedule
+        opt = lambda k: argv[argv.index(k) + 1] if k in argv else None
+        folder = os.path.normpath(path)
+        if opt('--media'):
+            schedule.write_plan(folder, opt('--media'), day=opt('--date'), at=opt('--at'))
+        net, text = schedule.next_step(folder)
+        print(text)
         return 0
     if cmd == 'check':
         import vqa

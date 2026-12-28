@@ -1,0 +1,1 @@
+Dec 30 V1 = gs-md-10x (built in 2026-12-29/v1 by APOLLO Dec 27). Moved here because another run scheduled a 17x24 mental-math ad on the Dec 29 noon slot (TT 488889896 12:00, IG 489109659 12:10). TT 489109865 11:50 AM, IG 489127484 + FB 489127652 12:00 PM ET Dec 30.

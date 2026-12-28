@@ -1,0 +1,11 @@
+{
+ "fails": [
+  {
+   "item": "D1",
+   "t": 12.8,
+   "why": "minus one seventeen heard as minus 117; screen Minus one 17 same ambiguity"
+  }
+ ],
+ "best": "0-3 s cold open 17 x 24 over panicked close-up",
+ "worst": "12-15 s round-and-fix step easy to mishear as subtracting 117"
+}

@@ -75,7 +75,7 @@ Six scheduled bots. They make the 2 daily videos (12 PM + 6 PM ET) in the **Pixa
 |---|---|---|---|
 | **PYTHIA** (trend scout) | daily 3:17 AM | Free trend sources + up to 5 web searches (no vidIQ) -> rising topics and list formats that work outside, scored by speed not size | `trends/RADAR.md`, `trends/<date>.json` |
 | **ZEUS** (showrunner) | daily 3:47 AM | Numbers + trends -> picks the 2 stories, 10 hooks + 10 jokes each, scripts, sourced facts, shot lists, budget | `<date>/brief.md`, `<date>/v1/spec.json`, `<date>/v2/spec.json` |
-| **APOLLO** (director, video 1) | daily 4:37 AM | School RANKED video from `social/rankings/jan/` (voice already recorded): stills, talking shots, vstudio build, QA, blind critic, schedules ~12 PM | `<date>/v1/report.md` |
+| **APOLLO** (director, video 1) | daily 4:37 AM | First the 2 LIST photo posts a day (keeps 3 days queued, see VIRAL.md), then the school RANKED video from `social/rankings/jan/` (voice already recorded): stills, talking shots, vstudio build, QA, blind critic, schedules ~12 PM | `<date>/v1/report.md` |
 | **ATHENA** (director, video 2) | daily 5:07 AM | Pay / career / money ranking: same pipeline, graphics-heavy, schedules ~6 PM | `<date>/v2/report.md` |
 | **ARGUS** (judge) | daily 10:41 AM | Blind second review of both queued videos from Metricool. Under 80 = hold (draft) | `<date>/judge.md` |
 | **HERMES** (analyst) | daily 9:53 PM | Every post, every format: `viral.py` scoreboard, tomorrow's ORDERS in VIRAL.md, credits left | `SCOREBOARD.md`, `LESSONS.md` |

@@ -89,6 +89,7612 @@ if __name__ != '__main__':
     raise ImportError('videom8 is a program: run it, or import from vstudio/ and jakerig/')
 sys.exit(main(sys.argv[1:]))
 
+#@@ FILE vstudio/__main__.py
+"""vstudio: M&A Prep's own video production service.
+
+  python3 social/studio/vstudio next      <DATE/v1 folder>     the one next step for this video (start here, repeat until DONE)
+  python3 social/studio/vstudio preflight <spec.json> [--fix]  score the spec against the rubric before paying for anything
+  python3 social/studio/vstudio pick      v1|v2                which format to make next, from our own view counts
+  python3 social/studio/vstudio stills    [set or mood]        Jake stills that belong together, least used first
+  python3 social/studio/vstudio build     <spec.json> [--jobs 2] [--force]   -> mp4 + contact sheet + report
+  python3 social/studio/vstudio plan      <spec.json>          timeline, shot list, layout changes, captions (no render)
+  python3 social/studio/vstudio hear      <spec.json> [--save] transcribe the voice; --save writes words.json
+  python3 social/studio/vstudio brief     <DATE/v1 folder>     the blind judge's prompt
+  python3 social/studio/vstudio judge     <DATE/v1 folder> '<json>'          save a judge's answer, show the verdict
+  python3 social/studio/vstudio schedule  <DATE/v1 folder> [--media <url>] [--at HH:MM] [--date D]  restart-proof posting: the next call to make
+  python3 social/studio/vstudio posted    <DATE/v1 folder> tiktok=<id> ...   mark it scheduled
+  python3 social/studio/vstudio faces     <still.jpg> [out.jpg]              draw a still's face box to check it by eye
+  python3 social/studio/vstudio check     <video.mp4>          QA only
+  python3 social/studio/vstudio ahead     <YYYY-MM-DD> [days]  which V1/V2 are already scheduled (done = skip the build)
+"""
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # studio/ (still2motion, jakerig): `vstudio faces` crashed without it (Dec 22)
+
+
+def main(argv):
+    cmds = ('next', 'pick', 'preflight', 'stills', 'build', 'plan', 'hear', 'brief', 'judge', 'posted', 'faces', 'check', 'ahead', 'schedule')
+    if not argv or argv[0] not in cmds or (len(argv) < 2 and argv[0] != 'stills'):
+        print(__doc__); return 2
+    cmd, args = argv[0], [a for a in argv[1:] if not a.startswith('--')]
+    path = args[0] if args else None
+    jobs = int(argv[argv.index('--jobs') + 1]) if '--jobs' in argv else 2
+    if cmd == 'ahead':
+        import pipeline
+        root = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'godsquad')
+        rows = pipeline.ahead(root, path, int(args[1]) if len(args) > 1 else 3)
+        for r in rows:
+            print(*r)
+        return 0
+    if cmd == 'schedule':
+        import schedule
+        opt = lambda k: argv[argv.index(k) + 1] if k in argv else None
+        folder = os.path.normpath(path)
+        if opt('--media'):
+            schedule.write_plan(folder, opt('--media'), day=opt('--date'), at=opt('--at'))
+        net, text = schedule.next_step(folder)
+        print(text)
+        return 0
+    if cmd == 'check':
+        import vqa
+        r = vqa.check(path)
+        for k, v in r.items():
+            print(f'{k:28} {v}')
+        return 0 if r['_all_pass'] else 1
+    if cmd == 'pick':
+        import picker
+        return 0 if picker.show(path, args[1] if len(args) > 1 else None) else 1
+    if cmd in ('next', 'brief', 'judge', 'posted'):
+        import pipeline
+        if cmd == 'next':
+            return 0 if pipeline.show(path) else 1
+        if cmd == 'brief':
+            print(pipeline.brief(path)); return 0
+        if cmd == 'posted':
+            print('scheduled:', pipeline.posted(path, args[1:])); return 0
+        text = args[1] if len(args) > 1 else sys.stdin.read()
+        b, n, pts = pipeline.save_judge(path, open(text).read() if os.path.exists(text) else text)
+        print(f'judge {n} on build {b}: {pts}/100')
+        pipeline.show(path)
+        return 0
+    if cmd == 'faces':
+        import layout
+        from PIL import Image, ImageDraw
+        import still2motion
+        rec = layout.info({'img': path})
+        im = still2motion.cover(Image.open(path).convert('RGB'), 540, 960)
+        d = ImageDraw.Draw(im)
+        for i in range(1, 10):
+            d.line((0, 96 * i, 540, 96 * i), fill=(255, 255, 0)); d.text((4, 96 * i + 2), f'.{i}', fill=(255, 255, 0))
+            d.line((54 * i, 0, 54 * i, 960), fill=(0, 200, 255))
+        if rec:
+            x0, y0, x1, y1 = rec['box']
+            d.rectangle((x0 * 540, y0 * 960, x1 * 540, y1 * 960), outline=(0, 255, 0), width=4)
+        out = args[1] if len(args) > 1 else os.path.splitext(os.path.basename(path))[0] + '.face.jpg'
+        im.save(out)
+        print(f'{out}: ' + (f'box {rec["box"]} (green = brow to chin, must hug the face)' if rec else
+                            'no box yet. Read left, top (brow), right, bottom (chin) off the grid and add the row to faces.json "_faces"'))
+        return 0
+    import preflight
+    if cmd == 'stills':
+        preflight.stills(path); return 0
+    if cmd == 'preflight':
+        r = preflight.run(path, do_fix='--fix' in argv)
+        return 0 if r['score_max'] >= preflight.GATE else 3
+    import engine
+    if cmd == 'plan':
+        engine.build(path, plan_only=True)
+        return 0
+    if cmd == 'hear':
+        import voice
+        s = engine.load_spec(path)
+        f = s['voice']['file']
+        cache = os.path.join(s['_base'], '.vstudio')
+        os.makedirs(cache, exist_ok=True)
+        if '--save' in argv:
+            w = voice.whisper_words(f)
+            json.dump(w, open(s['voice'].get('words') or os.path.join(s['_base'], 'words.json'), 'w'))
+            print(f'{len(w)} words timed')
+        ref = preflight.est_words(s.get('script', ''))
+        miss = voice.hear(f, ref, cache)
+        print('faster-whisper is not installed' if miss is None else 'every word is heard right' if not miss else
+              '\n'.join(f'  "{a}" is heard as "{b or "(nothing)"}"' for a, b, *_ in miss))
+        return 0
+    if '--force' not in argv:
+        r = preflight.run(path)
+        if r['score_max'] < preflight.GATE:
+            print(f'not built: the best this spec can score is {r["score_max"]}. Fix it (try preflight --fix), or build --force')
+            return 3
+    rep = engine.build(path, jobs=jobs)
+    print(json.dumps({k: rep.get(k) for k in ('out', 'sheet', 'build', 'duration', 'shots', 'rendered', 'cached', 'segments_drawn', 'timings_s')}, indent=1))
+    bad = [k for k, v in rep['qa'].items() if not k.startswith('_') and not v['pass']]
+    print('QA:', 'ALL PASS' if not bad else 'FAIL ' + ', '.join(f"{k}={rep['qa'][k]['value']}" for k in bad))
+    return 0 if not bad else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
+
+#@@ FILE vstudio/acting.py
+"""acting: the director. Decides, for every still of Jake that has a rig, what he does during the shot and when.
+
+He reacts to what the viewer hears and sees at that moment, never to a random clock:
+  mood      from the spec ("act": "smug" | {"mood": ...}), else the mood written down for that still in faces.json
+  the hit   his reaction lands on the shot's first stressed word (or on the spec's "punch")
+  accents   later stressed words get a brow flash and a tiny nod
+  looks     when a card pops up he looks at it, then back: his eyes go first, ~4 frames after the card appears
+"act": false on a shot (or on the whole spec) = the old still2motion move.
+"""
+import json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+STUDIO = os.path.dirname(HERE)
+sys.path[:0] = [HERE, STUDIO, os.path.join(STUDIO, 'jakerig')]
+import layout
+
+SEE = .13                 # s between a card appearing and his eyes leaving for it
+W, H = 1080, 1920
+
+
+def rigged(img):
+    try:
+        from rig import has_rig
+    except ImportError:          # no OpenCV here (CI or a fresh container): treat as not rigged
+        return False
+    return bool(img) and os.path.exists(img) and has_rig(img)
+
+
+def rig_file(img):
+    from rig import rig_path
+    return rig_path(img)
+
+
+def rig_row(img):
+    try:
+        from rig import row
+    except ImportError:          # same: without OpenCV there is no rig record to read
+        return {}
+    return row(img)
+
+
+def _norm(w):
+    return re.sub(r'[^a-z0-9$%]', '', w.lower())
+
+
+SMALL = set('a an the and or but so to of in on at for is it its i im he she they we you your my me his her with that this then than as if '
+            'be been was were are am do does did have has had just not no yes up out from by about into one'.split())
+
+
+def stress(words, caps, t0, t1):
+    """[(s after the cut, strength)]: words the voice leans on. Caption highlights first, else long content words."""
+    out = []
+    for w, s, e in [(w[0], float(w[1]), float(w[2])) for w in words]:
+        if not t0 - .05 <= s < t1 - .10:
+            continue
+        n = _norm(w)
+        if not n or n in SMALL:
+            continue
+        hl = any(cs - .05 <= s < ce and n and n in _norm(str(h)) for cs, ce, _, h in caps if h)
+        a = 1.0 if hl or re.search(r'\d', w) else .55 if e - s > .30 else 0
+        if a:
+            out.append((round(max(0., s - t0) + .04, 2), a))       # the vowel sits a hair after the word starts
+    return out
+
+
+def direct(k, shot, t0, t1, cards, caps, words, before=None):
+    """The act for one still shot, or None (no rig / switched off). before = the shot just before it."""
+    a = shot.get('act', True)
+    if a is False or not rigged(shot.get('img')):
+        return None
+    a = dict(mood=a) if isinstance(a, str) else dict(a) if isinstance(a, dict) else {}
+    from act import MOODS, mood_of
+    face = layout.info(shot) or {}
+    dur = t1 - t0
+    act = dict(mood=mood_of(a.get('mood') or rig_row(shot['img']).get('mood') or face.get('mood', '')), size=float(a.get('size', 1.0)), seed=str(a.get('seed', shot.get('at', k))))
+    if before and before.get('img') and os.path.abspath(before['img']) == os.path.abspath(shot['img']):
+        act['cont'] = True
+    st = stress(words, caps, t0, t1)
+    if 'hit' in a:
+        act['hit'] = float(a['hit'])
+    elif shot.get('punch_rel') is not None and shot['punch_rel'] > 0:
+        act['hit'] = round(float(shot['punch_rel']), 2)
+    else:
+        lead = [t for t, w in st if .12 <= t <= min(.85, .5 * dur) and w == 1.0] or [t for t, w in st if .12 <= t <= min(.6, .45 * dur)]
+        act['hit'] = lead[0] if lead else .16
+    beats = []
+    # cards: he looks where the viewer is looking
+    box = layout.face_px(shot, 0, dur)
+    if box and a.get('look_at_cards', True) and act['mood'] != 'sleep':
+        fx, fy = (box[0] + box[2]) / 2, box[1] + .30 * (box[3] - box[1])
+        last = -9.
+        for s, e, kind, p in sorted(cards, key=lambda c: c[0]):
+            r = s - t0 + SEE
+            if not .20 <= r < dur - .30 or r - last < 1.0:
+                continue
+            b = layout.card_box(kind, p)
+            if not b:
+                continue
+            dx, dy = ((b[0] + b[2]) / 2 - fx) / W, ((b[1] + b[3]) / 2 - fy) / H
+            if abs(dy) > abs(dx) * .4:                 # cards sit centred above or below him: aim a little to the side he faces anyway
+                dx *= .6
+            gx, gy = max(-.34, min(.34, dx * 1.1)), max(-.26, min(.26, dy * .75))
+            if abs(gx) + abs(gy) > .06:
+                beats.append(dict(t=round(r, 2), kind='look', gaze=[round(gx, 3), round(gy, 3)], hold=round(min(.95, max(.45, .45 * (dur - r))), 2)))
+                last = r
+    n = 0
+    for t, w in st:
+        if t > act['hit'] + .45 and t < dur - .12 and w == 1.0 and all(abs(t - b['t']) > .5 for b in beats) and n < 1 + dur / 1.6:
+            beats.append(dict(t=t, kind='accent', amp=round(.7 + .3 * w, 2))); n += 1
+    beats += a.get('beats', [])
+    act['beats'] = sorted(beats, key=lambda b: b['t'])
+    return act
+
+#@@ FILE vstudio/body.py
+"""body: give a talking-head clip a living body (free, CPU).
+
+Face engines (ours, JoyVASA) animate the face; the torso stays a still photo, which reads as fake next to HeyGen.
+This adds body language driven by the same voice:
+  - lean + sway of the whole character about the desk line (spring physics, kicked by stressed words)
+  - breathing (slow scale), small shoulder rise on loud phrases
+  - background filled in behind him once (inpaint), so nothing tears when he moves
+Usage (system python):  body.apply(in_mp4, out_mp4, audio_wav, strength=1.0)
+"""
+import math, os, subprocess, sys
+import numpy as np
+import cv2
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+
+
+def _frames(p):
+    cap = cv2.VideoCapture(p)
+    fps = cap.get(cv2.CAP_PROP_FPS) or 25
+    out = []
+    while True:
+        ok, f = cap.read()
+        if not ok:
+            break
+        out.append(f)
+    return out, fps
+
+
+def apply(src, out, audio, strength=1.0):
+    import puppet
+    from rembg import remove
+    from PIL import Image
+    frames, fps = _frames(src)
+    n = len(frames)
+    H, W = frames[0].shape[:2]
+    # matte + clean plate from the first frame
+    a0 = np.asarray(remove(Image.fromarray(cv2.cvtColor(frames[0], cv2.COLOR_BGR2RGB))))[..., 3].astype(np.float32) / 255
+    # desk line: first row below the head where the cut-out gets much wider than a torso. The desk must not move,
+    # so the body matte fades out just above it and the body pivots there (he leans from the hips)
+    rowsw = (a0 > 0.5).sum(1)
+    ys, xs = np.where(a0 > 0.5)
+    top = int(ys.min()) if len(ys) else 0
+    wide = np.where((np.arange(H) > top + H * 0.12) & (rowsw > 0.62 * W))[0]
+    desk = int(wide[0]) if len(wide) else int(ys.max() if len(ys) else H - 1)
+    ramp = np.clip((desk - np.arange(H)) / 60.0, 0, 1)[:, None]
+    pivot = (float(xs[ys < desk].mean()) if (ys < desk).any() else W / 2, float(desk))
+    hard = cv2.dilate((a0 > 0.1).astype(np.uint8), np.ones((31, 31), np.uint8)) * 255
+    hard[desk + 10:] = 0                       # never repaint the desk: below the line we keep the real frame
+    sm = (W // 3, H // 3)
+    bg = cv2.inpaint(cv2.resize(frames[0], sm), cv2.resize(hard, sm, interpolation=cv2.INTER_NEAREST), 9,
+                     cv2.INPAINT_TELEA)
+    bg = cv2.GaussianBlur(cv2.resize(bg, (W, H), interpolation=cv2.INTER_CUBIC), (0, 0), 3).astype(np.float32)
+    hm = cv2.GaussianBlur(hard.astype(np.float32) / 255, (0, 0), 6)[..., None]
+    plate = bg * hm + frames[0].astype(np.float32) * (1 - hm)
+    # slightly dilated matte: the face engine moves the head a few px, the matte must still cover it
+    alpha = cv2.GaussianBlur(cv2.dilate(a0, np.ones((9, 9), np.uint8)), (0, 0), 3)
+    alpha = alpha * ramp
+    below = (1 - np.clip((desk + 10 - np.arange(H)) / 12.0, 0, 1))[:, None, None]   # 1 on/under the desk
+    # voice -> accents -> springs (same physics as the head rig)
+    puppet.FPS = int(round(fps))
+    feats = puppet.voice_features(audio, 0.0)
+    opn, wid, acc = puppet.rig_tracks(feats, n)
+    lean = puppet.spring(acc, k=0.07, c=0.30)
+    lean = lean / max(1.0, np.abs(lean).max())
+    side = np.zeros(n); s = 1
+    for i in np.where(acc > 0)[0]:
+        side[i:] = s * (0.6 + 0.6 * acc[i]); s = -s
+    sway = puppet.spring_follow(side, k=0.04, c=0.35)
+    energy = np.convolve(opn, np.ones(15) / 15, 'same')
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}',
+                          '-r', str(fps), '-i', '-', '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264',
+                          '-crf', '15', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', out], stdin=subprocess.PIPE)
+    for i, f in enumerate(frames):
+        t = i / fps
+        ang = strength * (0.9 * sway[i] + 0.35 * math.sin(2 * math.pi * t / 4.7))          # degrees, side lean
+        sc = 1 + strength * (0.006 * math.sin(2 * math.pi * t / 3.0) + 0.012 * lean[i])      # breathe + lean in
+        dy = -strength * (4 * energy[i] + 6 * lean[i])                                       # shoulders rise
+        M = cv2.getRotationMatrix2D(pivot, ang, sc)
+        M[1, 2] += dy
+        fg = cv2.warpAffine(f.astype(np.float32), M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        # matte follows the face engine's frame (head moved), refreshed from this frame's own alpha estimate
+        al = cv2.warpAffine(alpha, M, (W, H), flags=cv2.INTER_LINEAR)[..., None]
+        comp = plate * (1 - al) + fg * al
+        comp = comp * (1 - below) + f.astype(np.float32) * below
+        p.stdin.write(np.clip(comp, 0, 255).astype(np.uint8).tobytes())
+    p.stdin.close()
+    if p.wait():
+        raise RuntimeError('body encode failed')
+
+#@@ FILE vstudio/chatboard.py
+"""Group-chat graphic for vstudio (ATHENA, Dec 26, 2026).
+
+Typed, never AI-drawn: a phone-style group chat with Jake's message bubble and a heart count,
+rendered as a full 1080x1920 frame for a `still` shot. Inside the safe band (y 470-1190) like
+rankboard boards, so it clears the fictional chip and the caption line.
+
+    python3 social/studio/vstudio/chatboard.py out.jpg --title "the boys" --msg "MIT is only for engineers" \
+        --msg "business? never" --hearts 4 [--left]
+"""
+import argparse
+from PIL import Image, ImageDraw
+
+from tilemap import W, H, font
+from rankboard import _bg, SAFE_TOP, SAFE_BOT
+
+BLUE, GREY_BUB, WHITE, MUTED, RED = (52, 120, 246), (60, 66, 92), (255, 255, 255), (170, 180, 210), (232, 72, 72)
+
+
+def _wrap(d, text, f, maxw):
+    words, lines, cur = text.split(), [], ''
+    for w in words:
+        t = (cur + ' ' + w).strip()
+        if d.textlength(t, font=f) <= maxw or not cur:
+            cur = t
+        else:
+            lines.append(cur); cur = w
+    return lines + ([cur] if cur else [])
+
+
+def render(title, msgs, hearts=0, left=False, note=None, out=None):
+    img = Image.new('RGB', (W, H))
+    d = ImageDraw.Draw(img)
+    _bg(d)
+    x0, x1, y = 110, W - 110, SAFE_TOP
+    # chat header
+    d.rounded_rectangle((x0, y, x1, y + 96), 28, fill=(28, 36, 72))
+    d.text((W / 2, y + 48), title, font=font(46), fill=WHITE, anchor='mm')
+    y += 140
+    f = font(48, 'Inter-Bold.otf')
+    d.text((x1 - 10, y), 'Jake', font=font(32, 'Inter-Bold.otf'), fill=MUTED, anchor='rt')
+    y += 48
+    for m in msgs:   # Jake's own bubbles, right aligned, blue
+        lines = _wrap(d, m, f, 640)
+        bw = max(d.textlength(l, font=f) for l in lines) + 70
+        bh = 62 * len(lines) + 46
+        bx = x1 - bw
+        d.rounded_rectangle((bx, y, x1, y + bh), 40, fill=BLUE)
+        for i, l in enumerate(lines):
+            d.text((bx + 35, y + 23 + 62 * i), l, font=f, fill=WHITE)
+        y += bh + 18
+    if hearts:   # heart reactions under the last bubble
+        hf = font(44)
+        txt = '\u2665 ' * hearts
+        d.rounded_rectangle((x1 - 70 - 58 * hearts, y - 6, x1, y + 66), 34, fill=(40, 46, 80))
+        d.text((x1 - 35, y + 30), txt.strip() + f'  {hearts}', font=hf, fill=RED, anchor='rm')
+        y += 90
+    if left:
+        y += 30
+        d.text((W / 2, y), 'Jake left the chat', font=font(40, 'Inter-Bold.otf'), fill=MUTED, anchor='mt')
+        y += 60
+    if note:
+        d.text((W / 2, min(y + 30, SAFE_BOT - 40)), note, font=font(34, 'Inter-Bold.otf'), fill=MUTED, anchor='mt')
+    if out:
+        img.convert('RGB').save(out, quality=92)
+    return img
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('out')
+    ap.add_argument('--title', default='group chat')
+    ap.add_argument('--msg', action='append', default=[])
+    ap.add_argument('--hearts', type=int, default=0)
+    ap.add_argument('--left', action='store_true')
+    ap.add_argument('--note')
+    a = ap.parse_args()
+    render(a.title, a.msg, a.hearts, a.left, a.note, a.out)
+
+
+if __name__ == '__main__':
+    main()
+
+#@@ FILE vstudio/engine.py
+"""The build engine: spec -> timeline -> shots (parallel, cached) -> composite -> mix -> QA -> report."""
+import hashlib, json, math, os, re, shutil, subprocess, sys, time
+import multiprocessing
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+STUDIO = os.path.dirname(HERE)
+sys.path.insert(0, HERE); sys.path.insert(0, STUDIO)
+import acting, gfx, layout, voice, vqa as qa  # noqa: E402
+
+W, H, FPS = 1080, 1920, 30
+CPUS = max(1, os.cpu_count() or 2)
+
+
+# ---------------------------------------------------------------- time anchors
+def _norm(w):
+    return re.sub(r"[^a-z0-9]", '', w.lower().replace('’', "'"))
+
+
+class Clock:
+    """Resolves 'w:Georgetown', 'w:Georgetown#2.end+0.1', 'w:129', 'w:@12' (index), 'end-1.5', 3.2 to seconds."""
+
+    def __init__(self, words, total):
+        self.words, self.total = words, total
+
+    def __call__(self, v):
+        if v is None:
+            return None
+        if isinstance(v, (int, float)):
+            return float(v)
+        s = str(v).strip()
+        m = re.fullmatch(r"(.+?)([+-]\d*\.?\d+)?", s)
+        base, off = m.group(1), float(m.group(2) or 0)
+        if base == 'end':
+            return self.total + off
+        if base.startswith('w:'):
+            ref = base[2:]
+            edge = 1
+            if ref.endswith('.end'):
+                ref, edge = ref[:-4], 2
+            elif ref.endswith('.start'):
+                ref = ref[:-6]
+            occ = 1
+            if '#' in ref:
+                ref, occ = ref.split('#'); occ = int(occ)
+            if ref.startswith('@'):      # w:@12 = the 13th word, by index
+                return self.words[int(ref[1:])][edge] + off
+            hits = [w for w in self.words if _norm(w[0]) == _norm(ref)]
+            if len(hits) < occ:
+                raise ValueError(f'anchor {v!r}: word "{ref}" found {len(hits)}x in the voice track')
+            return hits[occ - 1][edge] + off
+        return float(base) + off
+
+
+# ---------------------------------------------------------------- captions
+STOP = {'the', 'a', 'an', 'in', 'on', 'at', 'to', 'of', 'and', 'or', 'for', 'is', 'are', 'its', 'it', 'your', 'my',
+        'but', 'how', 'heres', 'this', 'that', 'with', 'by', 'be', 'was', 'were', 'as', 'so', 'if', 'we', 'you'}
+def merge_phrases(words, phrases):
+    out, i = [], 0
+    pl = [([_norm(t) for t in p.split()], rep) for p, rep in phrases]
+    while i < len(words):
+        for toks, rep in pl:
+            seg = words[i:i + len(toks)]
+            if len(seg) == len(toks) and [_norm(w[0]) for w in seg] == toks:
+                tail = seg[-1][0][-1] if seg[-1][0][-1] in '.,!?' and not rep[-1] in '.,!?' else ''
+                if tail == '.' and '.' in rep:   # "mnaprep.com." reads like a typo: drop the period after a URL
+                    tail = ''
+                out.append([rep + tail, seg[0][1], seg[-1][2]]); i += len(toks); break
+        else:
+            out.append(list(words[i])); i += 1
+    return out
+
+
+def chunk_captions(words, cfg, total, cuts=()):
+    rep = {_norm(k): v for k, v in cfg.get('replace', {}).items()}
+    ws = merge_phrases(words, cfg.get('phrases', []))
+    def _rep(w):
+        core = w.rstrip('.,!?:')
+        r = rep.get(_norm(core))
+        suf = w[len(core):]
+        if len(suf) > 1 and suf[0] == '.' and '.' in core:   # "S.M.U.?" -> "SMU?" (abbreviation dot + real punctuation)
+            suf = suf[1:]
+        return r + suf if r and not r[-1:] in '.,!?' else (r or w)
+    ws = [[_rep(w), s, e] for w, s, e in ws]
+    maxc = cfg.get('max_chars', 20)
+    prefer = {_norm(x) for x in cfg.get('highlight', [])}
+    abbrev = {'st', 'mr', 'mrs', 'dr', 'vs', 'us', 'jr', 'sr', 'inc', 'co'}
+    chunks, cur = [], []
+    for k, w in enumerate(ws):
+        cur.append(w)
+        text = ' '.join(x[0] for x in cur)
+        is_abbr = w[0].endswith('.') and (_norm(w[0]) in abbrev or w[0].count('.') > 1)
+        bare = w[0].rstrip('"\'”’)]')   # 'Madam."' ends a sentence too (Dec 13 critic C4: orphan "To")
+        end_punct = (bool(bare) and bare[-1] in '.?!,:' and not is_abbr) or bare.endswith('...')
+        nxt = ws[k + 1] if k + 1 < len(ws) else None
+        gap = (nxt[1] - w[2]) if nxt else 9
+        full = len(cur) >= 4 or len(text) > maxc or (len(cur) >= 3 and len(text) >= 14)
+        if end_punct or full or gap > 0.35 or nxt is None:
+            # never end a chunk on a small word ("the", "a", "in") unless the sentence ends there
+            if len(cur) > 1 and not end_punct and nxt is not None and (_norm(cur[-1][0]) in STOP or _norm(cur[-1][0]).isdigit()):
+                chunks.append(cur[:-1]); cur = [cur[-1]]; continue
+            chunks.append(cur); cur = []
+    out = []
+    for k, c in enumerate(chunks):
+        txt = ' '.join(x[0] for x in c)
+        toks = txt.split(' ')
+        pref = [t for t in toks if _norm(t) in prefer]
+        digit = [t for t in toks if any(ch.isdigit() for ch in t)]
+        cand = [t for t in toks if _norm(t) not in STOP] or toks
+        hl = pref[0] if pref else digit[0] if digit else max(cand, key=lambda t: len(_norm(t)))
+        s = c[0][1]
+        e = chunks[k + 1][0][1] if k + 1 < len(chunks) else total
+        e = min(e, c[-1][2] + 0.9)
+        # words that are over before a cut leave with it: the tail used to flash for 3 frames on the next shot, or
+        # sit there on a face it was never placed for (Ep 10 judge, Dec 27)
+        e = next((t for t in cuts if s + 0.5 <= t < e and c[-1][2] <= t + 0.08), e)
+        out.append((s, e, txt, hl))
+    return out
+
+
+# ---------------------------------------------------------------- shots
+def _hash(obj, files=()):
+    h = hashlib.sha1(json.dumps(obj, sort_keys=True, default=str).encode())
+    for f in files:
+        if f and os.path.exists(f):
+            if f.endswith('.wav'):          # regenerated every build: hash the content, not the timestamp
+                h.update(hashlib.sha1(open(f, 'rb').read()).digest())
+            else:
+                h.update(f'{f}|{os.path.getmtime(f)}|{os.path.getsize(f)}'.encode())
+    return h.hexdigest()[:14]
+
+
+def clip_len(p):
+    """Seconds of video in p (0 if unknown)."""
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p],
+                       capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
+def nframes(p):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries',
+                        'stream=nb_read_frames', '-of', 'csv=p=0', p], capture_output=True, text=True)
+    return int(r.stdout.strip().split(',')[0])
+
+
+def src_fps(p):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=r_frame_rate',
+                        '-of', 'csv=p=0', p], capture_output=True, text=True).stdout.strip().split(',')[0]
+    try:
+        a, b = (r.split('/') + ['1'])[:2]
+        return float(a) / float(b)
+    except (ValueError, ZeroDivisionError):
+        return FPS
+
+
+def _fix_frames(src, out, n, interp=False):
+    """Force exactly n frames at 30 fps, 1080x1920 (pad by cloning the last frame, or cut).
+    interp: build real in-between frames (motion-compensated) instead of repeating frames: 25 fps talking-head
+    renders otherwise stutter (every 5th frame shown twice)."""
+    rate = (f'minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1' if interp else f'fps={FPS}')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-an', '-vf',
+                    f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{rate},'
+                    f'tpad=stop_mode=clone:stop_duration=2', '-frames:v', str(n), '-c:v', 'libx264',
+                    '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', out], check=True)
+
+
+def render_shot(job):
+    """Runs in a worker process. job: dict with type, n, out, vo, t0, t1, + type params."""
+    global FPS
+    FPS = job.get('fps', FPS)       # spec "fps": 24 for animated-clip films (no 24->30 frame repeats = no judder)
+    t = time.time()
+    n, out = job['n'], job['out']
+    dur = n / FPS
+    tmp = out + '.tmp.mp4'
+    typ = job['type']
+    if typ == 'puppet':
+        import puppet
+        d = job['set']
+        pick = lambda *names: next((os.path.join(d, x) for x in names if os.path.exists(os.path.join(d, x))), None)
+        rig = puppet.prep_rig(pick('open.png', 'open.jpg'), pick('closed.png', 'closed.jpg'),
+                              pick('blink.png', 'blink.jpg'), job.get('face'),
+                              cache=os.path.expanduser('~/.cache/puppet'))
+        sl = out + '.vo.wav'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f"{job['t0']:.3f}", '-t', f'{dur:.3f}', '-i', job['vo'],
+                        '-ac', '1', sl], check=True)
+        puppet.render(rig, tmp, audio=sl, dur=dur, lead=0.0, push=job.get('push', 0.05),
+                      punch_at=job.get('punch_rel'), seed=job.get('seed', 3), lipsync=job.get('lipsync', True))
+        os.remove(sl)
+    elif typ == 'talk':
+        # free local talking face: JoyVASA (audio -> face motion) + LivePortrait (renders it on the still), CPU
+        home = os.environ.get('TALK_HOME', os.path.expanduser('~/.cache/talk'))
+        repo, py = os.path.join(home, 'JoyVASA'), os.path.expanduser('~/.venvs/jv/bin/python')
+        if not (os.path.isdir(repo) and os.path.exists(py)):
+            raise RuntimeError('talk engine missing: run  bash social/studio/talk/setup.sh')
+        wd = out + '.talk'
+        os.makedirs(wd, exist_ok=True)
+        sl = os.path.join(wd, 'vo.wav')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f"{job['t0']:.3f}", '-t', f'{dur:.3f}', '-i', job['vo'],
+                        '-ar', '16000', '-ac', '1', sl], check=True)
+        if job.get('engine', 'lips') == 'lips':
+            # our word-accurate engine: visemes from the script timing, learned from the character's own footage
+            ws = [[w, round(s_ - job['t0'], 3), round(e_ - job['t0'], 3)] for w, s_, e_ in job['words']
+                  if e_ > job['t0'] and s_ < job['t0'] + dur]
+            ws = voice.real_ends(ws, sl)
+            wj = os.path.join(wd, 'words.json'); json.dump(ws, open(wj, 'w'))
+            lib = job.get('lib') or os.path.join(STUDIO, 'talk', 'train', 'jake-b1.visemes.npz')
+            cmd = [py, os.path.join(STUDIO, 'talk', 'lips.py'), 'render', '--img', job['img'], '--audio', sl,
+                   '--words', wj, '--lib', lib, '--out', os.path.join(wd, 'talk.mp4'),
+                   ] + sum(([f'--{k}', str(job[k])] for k in ('lip', 'pose', 'brow') if k in job), []) \
+                  + (['--face', ','.join(str(v) for v in job['speaker'])] if job.get('speaker') else [])
+            # (no overrides by default: lips.py's own calm defaults apply; a spec may set lip/pose/brow per shot)
+        else:   # plain JoyVASA
+            cmd = [py, 'inference.py', '-r', job['img'], '-a', sl, '-o', wd, '--animation_mode', 'human',
+                   '--flag_force_cpu', '--flag_do_crop', '--flag_pasteback', '--flag_stitching', '--source_max_dim',
+                   '1920', '--cfg_scale', str(job.get('cfg', 2.0)), '--flag_relative_motion', '--driving_multiplier',
+                   str(job.get('amp', 1.75))]
+        r = subprocess.run(cmd, cwd=repo, capture_output=True, text=True)
+        vids = [f for f in os.listdir(wd) if f.endswith('.mp4')]
+        if r.returncode or not vids:
+            raise RuntimeError('talk engine failed: ' + (r.stderr or r.stdout)[-800:])
+        os.replace(os.path.join(wd, vids[0]), tmp)
+        if job.get('body', 0.4):   # body language layer (lean/sway/breath from the same voice), free
+            import body
+            body.apply(tmp, tmp + '.body.mp4', sl, strength=float(job.get('body', 0.4)))
+            os.replace(tmp + '.body.mp4', tmp)
+        if job.get('latentsync', 1):   # redraw the mouth with LatentSync (diffusion, CPU): SyncNet 2.2 -> ~6.0
+            vin = os.path.join(wd, 'ls_in.mp4')
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-an', '-c:v', 'libx264', '-crf', '12', vin], check=True)
+            r2 = subprocess.run([py, os.path.join(STUDIO, 'talk', 'latentsync_cpu.py'), '--video', vin, '--audio', sl,
+                                 '--out', tmp + '.ls.mp4', '--steps', str(job.get('ls_steps', 20))],
+                                capture_output=True, text=True)
+            if r2.returncode or not os.path.exists(tmp + '.ls.mp4'):
+                raise RuntimeError('latentsync failed: ' + (r2.stderr or r2.stdout)[-800:])
+            os.replace(tmp + '.ls.mp4', tmp)
+        shutil.rmtree(wd, ignore_errors=True)
+    elif typ == 'still':
+        alive = isinstance(job.get('act'), dict)      # Jake with a rig acts (jakerig/live.py); anything else gets camera moves only
+        cmd = [sys.executable, os.path.join(STUDIO, *(('jakerig', 'live.py') if alive else ('still2motion.py',))), job['img'], tmp,
+               '--dur', f'{dur:.4f}', '--move', job.get('move', 'push'), '--fps', str(FPS)]
+        if alive:
+            cmd += ['--act', json.dumps(job['act'])]
+        if job.get('frame'):
+            cmd += ['--frame', ','.join(str(x) for x in job['frame'])]
+        if job.get('open'):
+            cmd += ['--open', ','.join(str(x) for x in job['open'])]
+        if job.get('shake'):
+            cmd += ['--shake', str(job['shake'])]
+        if job.get('punch_rel') is not None:
+            cmd += ['--punch-at', f"{job['punch_rel']:.3f}"]
+        if job.get('cutout') is not None and not alive:     # unset = still2motion decides (flat graphics are never cut out)
+            cmd += ['--cutout' if job['cutout'] else '--no-cutout']
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode and alive:            # never lose a video to the acting: fall back to the camera move and say so
+            print(f"  acting failed on {os.path.basename(job['img'])}, camera move used instead: {(r.stderr or r.stdout)[-300:]}", flush=True)
+            i = cmd.index('--act')
+            alive, cmd = False, [cmd[0], os.path.join(STUDIO, 'still2motion.py')] + cmd[2:i] + cmd[i + 2:]
+            r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode:                      # the old version threw the reason away
+            raise RuntimeError(('live' if alive else 'still2motion') + ' failed on ' + job['img'] + ': ' + (r.stderr or r.stdout)[-800:])
+    elif typ == 'clip':
+        ss = job.get('start', 0)
+        loop = ['-stream_loop', '-1'] if job.get('loop') else []   # default: hold the last frame, never restart
+        # film grade (montage.py, LAION aesthetic 5.72 -> 5.82): contrast curve, +8% saturation, soft vignette
+        vf = {'film': 'curves=preset=medium_contrast,eq=saturation=1.08,vignette=PI/6'}.get(job.get('grade'), '')
+        # KUBRICK Dec 23 (Ep 6, ratchet frozen 7.3%): a clip shorter than its slot used to hold its last frame
+        # (a 3.6 s library take in a 4.3 s slot froze 1 s). Up to 35% short, play it slower instead, with real
+        # in-between frames (minterpolate in _fix_frames). `"fit": false` keeps the old hold.
+        if not loop and job.get('fit', True):
+            avail = clip_len(job['src']) - float(ss)
+            if 0 < avail < dur + 0.04 and avail >= dur * 0.65:
+                f = (dur + 0.1) / avail
+                vf = ','.join(x for x in (f'setpts={f:.4f}*PTS', vf) if x)
+                job['interp'] = True
+        g = ['-vf', vf] if vf else []
+        if job.get('interp') and 'setpts' in vf:
+            g += ['-fps_mode', 'passthrough']   # keep the stretched timestamps; no duplicated frames before minterpolate
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', *loop, '-ss', str(ss), '-i', job['src'],
+                        '-an', '-t', f'{dur + 0.2:.3f}', *g, '-c:v', 'libx264', '-crf', '14', tmp], check=True)
+    elif typ == 'color':
+        c = job.get('color', '#0a143c')
+        if job.get('static'):
+            src = f'color=c={c}:s={W}x{H}:r={FPS}'
+        else:
+            # living background (ATHENA, Dec 10): a flat fill under long card runs froze > 1.6 s and failed QA.
+            # Slow drifting 2-tone gradient (base -> 35% lighter) keeps every frame moving at 0 credits.
+            r, g, b = (int(c.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4))
+            c2 = '0x%02x%02x%02x' % tuple(min(255, int(v + (255 - v) * 0.12 + v * 0.35)) for v in (r, g, b))
+            src = (f"gradients=s={W}x{H}:c0=0x{c.lstrip('#')}:c1={c2}:x0=0:y0=0:x1={W}:y1={H}"
+                   f":speed={job.get('drift', 0.02)}:r={FPS}")
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', src,
+                        '-t', f'{dur:.3f}', '-c:v', 'libx264', '-crf', '14', tmp], check=True)
+    else:
+        raise ValueError(f'unknown shot type {typ}')
+    got = nframes(tmp)
+    if got != n or typ in ('clip', 'talk'):
+        # clips not shot at 30 fps (HeyGen renders 25) get real in-between frames too (APOLLO, Dec 10: the Superday
+        # hook clip showed every 5th frame twice, frozen 15% vs the 6% limit).
+        interp = typ == 'talk' or (typ == 'clip' and job.get('interp', abs(src_fps(job['src']) - FPS) > 0.5))
+        _fix_frames(tmp, out, n, interp=interp)
+        os.remove(tmp)
+    else:
+        os.replace(tmp, out)
+    return job['id'], round(time.time() - t, 1)
+
+
+# ---------------------------------------------------------------- build
+def load_spec(path):
+    spec = json.load(open(path))
+    base = os.path.dirname(os.path.abspath(path))
+    R = lambda p: p if (p is None or os.path.isabs(p)) else os.path.normpath(os.path.join(base, p))
+    spec['_base'] = base
+    v = spec['voice']; v['file'] = R(v['file']); v['words'] = R(v.get('words'))
+    for s in spec['shots']:
+        for k in ('set', 'img', 'src'):
+            if k in s:
+                s[k] = R(s[k])
+    for s in spec.get('sfx', []):
+        s['file'] = R(s['file'])
+    if spec.get('music'):
+        spec['music']['file'] = R(spec['music']['file'])
+    if spec.get('whoosh'):
+        spec['whoosh'] = R(spec['whoosh'])
+    spec['out'] = R(spec.get('out', 'out/video.mp4'))
+    return spec
+
+
+def cta_line_at(lines, words, s_, e_):
+    """When each end-card line should land: the moment the voice says it, else CTA_STEP after the line before it."""
+    said = [(_norm(w[0]), w[1] - s_) for w in words if s_ - .1 <= w[1] < e_]
+    at = []
+    for k, ln in enumerate((lines or ['', '', ''])[:3]):
+        t = ln[0] if isinstance(ln, (list, tuple)) else ln
+        toks = [x for x in (_norm(y) for y in re.split(r'[\s/·]+', t)) if x and x not in STOP]
+        keys = {'mnaprepcom', 'mnaprep', 'mna'} if 'mnaprep' in _norm(t) else set(toks[:2])
+        lo = at[-1] + .2 if at else 0.0
+        hit = next((max(0.0, a) for w, a in said if w in keys and a >= lo - .05), None)
+        t_ = 0.0 if k == 0 else hit if hit is not None else at[-1] + gfx.CTA_STEP
+        if k:   # APOLLO Dec 23: "mnaprep" is spoken last, so its line waited ~3 s and the box sat half-empty (critic C4
+            t_ = min(t_, at[-1] + gfx.CTA_STEP)   # Dec 22 + 23). A line lands at most one step after the line before it.
+        at.append(round(min(t_, max(0.0, e_ - s_ - .4)), 3))
+    return at
+
+
+def resolve_cards(spec, clock, words, shots=None, starts=None):
+    """Spec cards -> [(start, end, kind, params)] in seconds."""
+    cards = []
+    for c in spec.get('cards', []):
+        c = dict(c)
+        f_, t_ = c.pop('from'), c.pop('to')
+        s_, e_ = clock(f_), clock(t_)
+        if e_ <= s_:   # Dec 14: 'w:The' hit the first "the" (0.4 s); a card ending before it starts is always a wrong anchor
+            raise ValueError(f'card {c.get("lines")!r}: to {t_!r}={e_:.2f}s is not after from {f_!r}={s_:.2f}s '
+                             f'(an anchor word occurs earlier too: add #n)')
+        kind = c.pop('kind')
+        c.setdefault('zone', gfx.ZONE_DEFAULT[kind])
+        if c.pop('face_aware', False) and kind == 'rank' and c['zone'] == 'lower' and not spec.get('auto_layout', True):
+            c['y_shift'] = face_shift(shots, starts, s_)     # old way: push the card down. Auto-layout moves the picture up instead
+        if kind == 'cta' and 'line_at' not in c:
+            c['line_at'] = cta_line_at(c.get('lines'), words, s_, e_)
+        cards.append((s_, e_, kind, c))
+    # stacked rows that end together are one stack: give every row the same (largest) face shift, or they overlap
+    groups = {}
+    for s_, e_, kind, c in cards:
+        if kind == 'rank' and c.get('stack') is not None and 'y_shift' in c:
+            groups.setdefault(round(e_, 3), []).append(c)
+    for g in groups.values():
+        m = max(c['y_shift'] for c in g)
+        for c in g:
+            c['y_shift'] = m
+    return cards
+
+
+def build(spec_path, jobs=2, plan_only=False, log=print):
+    T = {}
+    t0 = time.time()
+    spec = load_spec(spec_path)
+    out = spec['out']
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    cache = os.path.join(spec['_base'], '.vstudio')
+    os.makedirs(os.path.join(cache, 'shots'), exist_ok=True)
+
+    global FPS
+    FPS = spec.get('fps', 30)
+    vo, words, vo_dur = voice.prepare(spec['voice'], cache)
+    total = vo_dur + spec.get('tail', 0.5)
+    # length gate before any render (ATHENA, Dec 15): pause tightening took a 27 s voice to 22.5 s and qa.py E2
+    # (25-60 s) failed only after a 10-min build. Fail here in seconds instead; loosen voice.tighten or add tail.
+    lo, hi = spec.get('length', [25, 60])
+    if not (lo <= total <= hi):
+        raise ValueError(f'length gate: timeline is {total:.1f}s, outside {lo}-{hi}s (qa.py E2). '
+                         f'Loosen voice.tighten (max_gap/keep), add tail, or set "length" for a deliberate format.')
+    # end-card gate (APOLLO, Dec 18): critics docked E1 (end card / silent tail > 1.5 s after the last word) on
+    # Dec 13, 16 r1 and 16 r2. Refuse a timeline whose silent tail after the last spoken word passes 1.5 s.
+    try:
+        last_end = float(words[-1][2]) if isinstance(words[-1], (list, tuple)) else float(words[-1]['end'])
+    except Exception:
+        last_end = None
+    if last_end is not None and total - last_end > spec.get('max_tail', 1.5) + 1e-6:
+        raise ValueError(f'end-card gate: {total - last_end:.2f}s of silence after the last word (> {spec.get("max_tail", 1.5)}s, '
+                         f'critic E1). Lower "tail", or set "max_tail" for a deliberate hold.')
+    clock = Clock(words, total)
+    T['voice'] = round(time.time() - t0, 1)
+
+    # timeline: frame-exact shot boundaries
+    # shots may be listed in any order (e.g. extra cut-ins appended to split long framings): sort by resolved time
+    order = sorted(range(len(spec['shots'])), key=lambda i: clock(spec['shots'][i].get('at', 0)))
+    shots = [spec['shots'][i] for i in order]
+    starts = [clock(s.get('at', 0)) for s in shots]
+    starts[0] = 0.0
+    bounds = [round(x * FPS) for x in starts] + [round(total * FPS)]
+    sec = [b_ / FPS for b_ in bounds]
+    for k, s in enumerate(shots):
+        n = bounds[k + 1] - bounds[k]
+        if n < 6:
+            raise ValueError(f"shot {k} ({s.get('type')} at {s.get('at')}) is only {n} frames: check anchors")
+        if s.get('punch') is not None:
+            s['punch_rel'] = clock(s['punch']) - sec[k]
+    caps = chunk_captions(words, spec.get('captions', {}), total, sec[1:-1])
+    cap_pref = spec.get('captions', {}).get('zone', 'lower')
+    lint(spec, words)
+    cards = resolve_cards(spec, clock, words, shots, starts)
+    if spec.get('auto_layout', True):
+        for note in layout.auto(shots, sec, cards, caps, cap_pref):
+            log('  layout: ' + note)
+    plan = []
+    for k, s in enumerate(shots):
+        n = bounds[k + 1] - bounds[k]
+        job = {k_: v for k_, v in s.items() if k_ not in ('at', 'todo', 'still', 'face', 'layout')}
+        job.update(id=k, n=n, t0=sec[k], t1=sec[k + 1], vo=vo, fps=FPS, grade=spec.get('grade'))
+        if s.get('type') == 'talk':
+            job['words'] = words
+            rec = layout.info(s)           # whose mouth moves: the known Jake face of this still, never "the biggest face"
+            if rec:
+                job['speaker'] = list(rec['box'])
+            job.setdefault('engine', 'lips')   # in the cache key, so switching engines re-renders
+            job['talk_cmd_rev'] = 3   # bump when the talk command line changes (v2: no forced lip/pose overrides, v3: real word ends)
+            job['engine_rev'] = hashlib.sha1(open(os.path.join(STUDIO, 'talk', 'lips.py'), 'rb').read() + open(os.path.join(HERE, 'body.py'), 'rb').read() + open(os.path.join(STUDIO, 'talk', 'latentsync_cpu.py'), 'rb').read()).hexdigest()[:8]
+        if s.get('type') == 'clip':
+            job['clip_rev'] = 3    # v2: a clip up to 35% short of its slot is slowed, not frozen on its last frame
+        if s.get('type') == 'color':
+            job['color_rev'] = 2   # v2: drifting gradient (cache key, so old flat fills re-render)
+        if s.get('type') == 'still':
+            job['still_rev'] = 3   # v3: cached mattes, sub-pixel moves, --frame
+            job.pop('act', None)
+            act = acting.direct(k, s, sec[k], sec[k + 1], cards, caps, words, shots[k - 1] if k else None) if spec.get('act', True) is not False else None
+            if act:
+                job['act'], job['act_rev'], job['rig_row'] = act, _act_rev(), acting.rig_row(s['img'])
+                files_act = [acting.rig_file(s['img'])]
+            if job.get('zoom'):    # drawn from the full-resolution still, not blown up from the finished 1080 px shot
+                job['open'] = job.pop('zoom')
+        files = [s.get('img'), s.get('src')] + (files_act if job.get('act') else []) + ([os.path.join(s['set'], f) for f in sorted(os.listdir(s['set']))]
+                                               if s.get('type') == 'puppet' else [])
+        # composite-only keys and the absolute start time stay out of the key: moving a shot must not re-render it
+        skip = {'id', 'vo', 'zoom', 'cam_push', 'enter', 'punch', 'cap_zone'} | (set() if s['type'] in ('puppet', 'talk') else {'t0', 't1'})
+        key = _hash({k_: v for k_, v in job.items() if k_ not in skip},
+                    files + ([vo] if s['type'] in ('puppet', 'talk') else []))
+        job['out'] = os.path.join(cache, 'shots', f"{s['type']}-{key}.mp4")
+        plan.append(job)
+    log(f"timeline: {total:.2f}s, {len(plan)} shots, {len(words)} words")
+    for j in plan:
+        log(f"  {j['id']:>2} {j['type']:<7} {j['t0']:6.2f}-{j['t1']:6.2f}  {j['n']:>3}f  "
+            f"{os.path.basename(j.get('set') or j.get('img') or j.get('src') or '')}"
+            f"{'  (cached)' if os.path.exists(j['out']) else ''}")
+    if plan_only:
+        for s, e, txt, hl in caps:
+            log(f'  cap {s:6.2f}-{e:6.2f}  {txt}  [{hl}]')
+        return {'plan': plan, 'captions': caps, 'cards': cards, 'words': words, 'total': total}
+
+    # the mix (and the check that every word survives it) needs no pictures: run it beside the render
+    mix = os.path.join(cache, 'mix.wav')
+    side = ThreadPoolExecutor(1)
+    heard = side.submit(clear_mix, spec, vo, total, [j['t0'] for j in plan[1:]], clock, mix, words, cache, log)
+
+    # shots, in parallel, skipping cached ones
+    t1 = time.time()
+    todo = list({j['out']: j for j in plan if not os.path.exists(j['out'])}.values())
+    times = {}
+    if todo:
+        # puppet shots first (slowest); puppet rig prep is cached on disk, so prep it once before fanning out
+        pup = next((j for j in todo if j['type'] == 'puppet'), None)
+        if pup:
+            import puppet
+            d = pup['set']
+            pick = lambda *names: next((os.path.join(d, x) for x in names if os.path.exists(os.path.join(d, x))), None)
+            puppet.prep_rig(pick('open.png', 'open.jpg'), pick('closed.png', 'closed.jpg'),
+                            pick('blink.png', 'blink.jpg'), pup.get('face'), cache=os.path.expanduser('~/.cache/puppet'))
+        # a new still needs its cut-out made first (one model load for all of them, ~4 GB); after that stills are
+        # light and render one per core. Library stills ship with their mattes, so usually nothing runs here.
+        import still2motion as s2m
+        fresh = sorted({j['img'] for j in todo if j['type'] == 'still' and j.get('cutout') is not False
+                        and not any(os.path.exists(os.path.join(d_, s2m.matte_key(j['img']) + '.png'))
+                                    for d_ in (s2m.LIB_MATTES, s2m.USER_MATTES))
+                        and (j.get('cutout') or not s2m.is_graphic(Image.open(j['img'])))})
+        if fresh:
+            log(f'  cutting out {len(fresh)} new still(s)')
+            r = subprocess.run([sys.executable, os.path.join(STUDIO, 'still2motion.py'), '--mattes', *fresh],
+                               capture_output=True, text=True)
+            if r.returncode:
+                raise RuntimeError('matte failed: ' + (r.stderr or r.stdout)[-800:])
+        # memory: a puppet worker peaks ~3 GB and talk more, so those stay limited; everything else is one per core
+        groups = [([j for j in todo if j['type'] == 'puppet'], jobs), ([j for j in todo if j['type'] == 'talk'], 1),
+                  ([j for j in todo if j['type'] not in ('puppet', 'talk')], max(jobs, CPUS))]
+        for grp, nw in groups:
+            if not grp:
+                continue
+            grp.sort(key=lambda j: -j['n'])
+            with workers(min(nw, len(grp)), max_tasks_per_child=1) as ex:
+                for sid, secs in ex.map(render_shot, grp):
+                    times[sid] = secs
+                    log(f'  shot {sid} rendered in {secs}s')
+    T['shots'] = round(time.time() - t1, 1)
+
+    # composite
+    t2 = time.time()
+    silent = os.path.join(cache, 'video_noaudio.mp4')
+    fresh_segs = composite(plan, caps, cards, spec, silent, cache)
+    T['composite'] = round(time.time() - t2, 1)
+
+    # audio
+    t3 = time.time()
+    heard = heard.result(); side.shutdown()
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', silent, '-i', mix, '-c:v', 'copy', '-c:a', 'aac',
+                    '-b:a', '256k', '-shortest', '-movflags', '+faststart', out], check=True)
+    T['audio+mux'] = round(time.time() - t3, 1)
+
+    # QA
+    report = qa.check(out, expect_dur=total)
+    if heard.get('checked'):
+        lost = heard['voice_misses'] + heard['mix_misses_left']
+        report['every word is heard right'] = {'pass': not lost, 'value': [f'{a} -> {b or "(nothing)"} @{t}s' for a, b, t, _ in lost][:4]}
+        report['_all_pass'] = report['_all_pass'] and not lost
+    wrong = text_check(out, caps, cards, FPS, total, [(j['t0'], j['t1'], cap_zone(j, spec)) for j in plan])
+    report['right text on screen'] = {'pass': not wrong, 'value': [f'"{t}" @{at}s ({share:.0%} off)' for at, t, share in wrong][:6]}
+    report['_all_pass'] = report['_all_pass'] and not wrong
+    T['total'] = round(time.time() - t0, 1)
+    rep = {'out': out, 'duration': round(total, 2), 'shots': len(plan), 'rendered': len(todo),
+           'cached': len(plan) - len(todo), 'segments_drawn': fresh_segs, 'timings_s': T, 'qa': report,
+           'hearing': heard,
+           'credits': spec.get('credits', {}), 'captions': [c[2] for c in caps]}
+    rep['sheet'] = sheet(out, total, words)
+    import pipeline
+    raw = json.load(open(spec_path))
+    if os.path.basename(spec_path) == 'spec.json':
+        rep['build'] = pipeline.keep_build(spec['_base'], raw, out)
+    json.dump(rep, open(os.path.splitext(out)[0] + '.report.json', 'w'), indent=1)
+    shutil.copy(os.path.join(cache, 'words_final.json'), os.path.splitext(out)[0] + '.words.json')
+    return rep
+
+
+def workers(n, **kw):
+    """Helper processes, always started fresh. The default on Linux copies this program as it is, threads and all, and the
+    word check (Whisper) runs beside the render: a copy made at the wrong moment holds a lock nobody will ever open
+    (Dec 27, Ep 10: 14 min at 0% CPU after the last shot)."""
+    return ProcessPoolExecutor(max_workers=n, mp_context=multiprocessing.get_context('spawn'), **kw)
+
+
+def cap_zone(shot, spec):
+    """The caption height a shot wants: its own "cap_zone", else the spec's captions.zone."""
+    return shot.get('cap_zone') or spec.get('captions', {}).get('zone', 'lower')
+
+
+COMP_REV = 2     # bump when the compositor draws something differently
+
+
+def _act_rev():
+    """Changes when the acting or drawing code changes, so shots of Jake re-render and nothing else does."""
+    d = os.path.join(STUDIO, 'jakerig')
+    return hashlib.sha1(b''.join(open(os.path.join(d, f), 'rb').read() for f in ('act.py', 'rig.py', 'live.py'))).hexdigest()[:8]
+
+
+def _gfx_rev():
+    return hashlib.sha1(b''.join(open(os.path.join(HERE, f), 'rb').read() for f in ('gfx.py',))).hexdigest()[:10] + f'-{COMP_REV}-' + \
+        hashlib.sha1(json.dumps(POP, sort_keys=True).encode()).hexdigest()[:6]   # a POP change redraws cached segments (Ep 11)
+
+
+def composite(plan, caps, cards, spec, out, cache):
+    """Draw captions + cards on every shot, one process per core, one file per shot, then join them without
+    re-encoding. Each finished segment is cached by what is on it, so changing one card redraws one shot (seconds),
+    not the whole video. Returns how many segments had to be drawn."""
+    d = os.path.join(cache, 'segs')
+    os.makedirs(d, exist_ok=True)
+    rev = _gfx_rev()
+    jobs = []
+    for j in plan:
+        near = lambda s, e: s < j['t1'] and e > j['t0']
+        cs = [(round(s - j['t0'], 3), round(e - j['t0'], 3), k, p) for s, e, k, p in cards if near(s, e)]
+        cp = [(round(s - j['t0'], 3), round(e - j['t0'], 3), t, h) for s, e, t, h in caps if near(s, e)]
+        g = {'src': os.path.basename(j['out']), 'n': j['n'], 'fps': FPS, 'cards': cs, 'caps': cp, 'type': j['type'],
+             'zoom': j.get('zoom'), 'cam_push': j.get('cam_push', spec.get('clip_push') if j['type'] == 'clip' else None), 'enter': j.get('enter'), 'first': j['id'] == 0,
+             'cut_punch': spec.get('cut_punch', 0.06), 'pref': cap_zone(j, spec), 'rev': rev}
+        g['key'] = _hash(g)
+        g['in'], g['out'] = j['out'], os.path.join(d, g['key'] + '.mp4')
+        jobs.append(g)
+    todo = sorted({g['out']: g for g in jobs if not os.path.exists(g['out'])}.values(), key=lambda g: -g['n'])
+    if todo:
+        with workers(min(CPUS, len(todo))) as ex:
+            list(ex.map(draw_segment, todo))
+    lst = os.path.join(cache, 'segs.txt')
+    with open(lst, 'w') as f:
+        for g in jobs:
+            f.write(f"file '{g['out']}'\nduration {g['n'] / FPS:.6f}\n")
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy',
+                    '-video_track_timescale', str(FPS * 512), out], check=True)
+    want, got = sum(g['n'] for g in jobs), nframes(out)
+    if got != want:
+        raise RuntimeError(f'join lost frames: {got} of {want}')
+    return len(todo)
+
+
+def draw_segment(g):
+    """One shot with everything on top of it -> one mp4 (worker process)."""
+    import cv2
+    cv2.setNumThreads(1)
+    global CAP_PREF
+    CAP_PREF = g['pref']
+    fps, n = g['fps'], g['n']
+    tmp = g['out'] + f'.{os.getpid()}.tmp.mp4'
+    # colors: raw RGB -> BT.709 and tagged so. Untagged BT.601 (the old default) shows shifted skin and greens in every app.
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
+                            '-r', str(fps), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv',
+                            '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-threads', '1', '-bf', '2',
+                            '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc',
+                            'bt709', '-video_track_timescale', str(fps * 512), tmp], stdin=subprocess.PIPE)
+    dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-threads', '1', '-i', g['in'], '-an', '-f', 'rawvideo',
+                            '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    size = W * H * 3
+    for k in range(n):
+        buf = dec.stdout.read(size)
+        if len(buf) < size:
+            raise RuntimeError(f"{g['src']} ended early at frame {k}/{n}")
+        fr = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
+        sc, ty = camera(g, k)
+        if sc > 1.0005:
+            A = np.float32([[sc, 0, W / 2 * (1 - sc)], [0, sc, ty]])
+            fr = cv2.warpAffine(fr, A, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        ov = overlay_at(k / fps, g['caps'], g['cards'])
+        if ov is not None:
+            x0, y0, x1, y1, rgb, inv = ov
+            if not fr.flags.writeable:
+                fr = fr.copy()
+            fr[y0:y1, x0:x1] = cv2.add(rgb, cv2.multiply(fr[y0:y1, x0:x1], inv, scale=1 / 255))
+        enc.stdin.write(fr.tobytes())
+    dec.stdout.close(); dec.wait()
+    enc.stdin.close()
+    if enc.wait():
+        raise RuntimeError('encode failed')
+    os.replace(tmp, g['out'])
+
+
+def camera(g, k):
+    """Compositor camera at frame k: (scale, y offset px), always centred in x. Sub-pixel, so slow moves do not jitter."""
+    fps, sc, ty = g['fps'], 1.0, 0.0
+
+    def add(s, anchor, dy=0.0):      # zoom by s about a horizontal line `anchor` (0 top .. 1 bottom)
+        nonlocal sc, ty
+        off = min(0.0, max(H - H * s, -(anchor * (H * s - H) + dy)))
+        sc, ty = sc * s, ty * s + off
+    # cut punch: each new shot lands 6% zoomed and settles in 4 frames (energy on every cut)
+    if g['cut_punch'] and not g['first'] and k < 4 and (g.get('enter') or 'punch') == 'punch':
+        add(1 + g['cut_punch'] * (1 - k / 4) ** 2, .5)
+    # face open (Dec 14, Bekir: "people like to see the video start with a view of jake"): shot starts
+    # punched in on the face and eases out. zoom = [start_scale, end_scale, face_y_frac, seconds]
+    if g.get('zoom'):
+        add(*layout.zoom_state(g['zoom'], k / fps))
+    # living camera on talking shots: slow push + tiny breathing drift (a locked-off frame reads as fake)
+    # spec "clip_push" (KUBRICK, Dec 22): living camera on every clip shot too; LTX/library takes hold still for
+    # 0.2-0.3 s at their ends, which ratchet counted as frozen (Ep 5 first cut 2.9% vs Ep 4's 0.7%)
+    push = g['cam_push'] if g.get('cam_push') is not None else (0.03 if g['type'] == 'talk' else 0)
+    if push:
+        e = k / max(1, g['n'] - 1); e = e * e * (3 - 2 * e)
+        add(1 + push * e + 0.0015 * math.sin(2 * math.pi * k / (fps * 3.1)), .42, 2 * math.sin(2 * math.pi * k / (fps * 4.3)))
+    return sc, ty
+
+
+def sheet(video, total, words):
+    """Contact sheet for the judge: every 0.5 s for 3 s, then every 2 s, with the time and the words being said."""
+    ts = [round(x * .5, 2) for x in range(6)] + [round(3 + 2 * x, 2) for x in range(int(max(0, total - 3) // 2) + 1)]
+    ts = [t for t in ts if t < total - .05] + [round(total - .1, 2)]
+
+    def grab(t):
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t:.2f}', '-i', video, '-frames:v', '1', '-vf',
+                            'scale=360:640', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True)
+        return Image.frombytes('RGB', (360, 640), r.stdout) if len(r.stdout) == 360 * 640 * 3 else None
+    with ThreadPoolExecutor(CPUS) as ex:
+        ims = list(ex.map(grab, ts))
+    from PIL import ImageDraw
+    cols = 6
+    rows = -(-len(ts) // cols)
+    out = Image.new('RGB', (cols * 370, rows * 690), 'white')
+    d = ImageDraw.Draw(out)
+    for i, (t, im) in enumerate(zip(ts, ims)):
+        x, y = (i % cols) * 370, (i // cols) * 690
+        if im:
+            out.paste(im, (x, y + 44))
+        said = ' '.join(w[0] for w in words if t - .6 <= w[1] <= t + .6)
+        d.text((x + 4, y + 2), f'{t:.1f}s', fill='black', font=gfx.font(gfx.FONT_B, 20))
+        d.text((x + 4, y + 24), said[:40], fill=(90, 90, 90), font=gfx.font(gfx.FONT_B, 15))
+    p = os.path.splitext(video)[0] + '.sheet.jpg'
+    out.save(p, quality=85)
+    return p
+
+
+_OV = {}
+FACES = {}
+
+
+def face_shift(shots, starts, t, card_top=1040, margin=140, cap=300):
+    """face_aware cards (ATHENA, Dec 14): push a lower-third rank card below the chin of the still on screen when the
+    card lands. Chin lines live in lib/jake/faces.json ({file: chin_y_fraction}); unknown stills -> no shift.
+    The most common critic miss across 9 held videos was 'card covers Jake's chin/mouth' (C1)."""
+    if not FACES:
+        fp = os.path.join(STUDIO, '..', 'vid', 'lib', 'jake', 'faces.json')
+        FACES.update(json.load(open(fp)) if os.path.exists(fp) else {'_': 0})
+    k = max(i for i, s0 in enumerate(starts) if s0 <= t + 1e-6)
+    img = os.path.basename(shots[k].get('img') or '')
+    chin = FACES.get(img)
+    if not chin:
+        return 0
+    return int(max(0, min(cap, chin * H + margin - card_top)))
+CAP_PREF = 'lower'   # spec captions.zone: 'top' keeps captions in one place when lower-third cards come and go
+
+
+POP = {'doc': 0.5, 'notif': 0.3}   # seconds a card animates in (0.25 for the rest). Dec 27: the title card was cached at 0.25 s of its 0.5 s,
+                     # so its text stayed at 70% strength and its yellow line at 70% length in every episode.
+                     # Dec 28 (Ep 11): a notif slides for 0.28 s; cached at 0.25 it sat 3 px low at 89% opacity for its whole
+                     # life, and whichever worker drew it first decided the frame (QA "24% off" on a right card)
+
+
+def overlay_at(sec, caps, cards):
+    """Cards + captions for one frame: (x0, y0, x1, y1, premultiplied rgb, inverse alpha) or None when nothing is up.
+    Layers are cached once their pop-in is over (most frames are static)."""
+    active, busy, hide = [], set(), False
+    for k, (s, e, kind, params) in enumerate(cards):
+        if s <= sec < e:
+            age = sec - s
+            state = round(age * 30) if age < POP.get(kind, 0.25) else int(age / 0.4) % 3 if kind == 'suspense' else (
+                gfx.cta_state(age, params.get('line_at')) if kind == 'cta' else
+                # Ep 10: a group chat types its bubbles in one by one; caching it as 'static' froze the first bubble
+                round(age * 12) if kind == 'chat' and age < len(params.get('msgs') or ()) * params.get('step', .75) + .3 else 'static')
+            active.append(('card', k, state, age))
+            if not params.get('caps_free'):   # APOLLO Dec 16: a chip that ends above the caption band (y 1250) leaves captions in place
+                busy.add(params['zone'])
+            if params['zone'] in ('low', 'under') and not params.get('caps_free'):   # a 'low' card fills the lower caption band too
+                busy.add('lower')
+            hide |= bool(params.get('hide_captions', kind == 'hook')) or kind == 'cta'   # hook card = the spoken words, so captions under it doubled the text (critic C1 Dec 16 + Dec 21); default hidden
+    zone = None
+    if not hide:
+        order = layout.cap_order(CAP_PREF)
+        zone = next((z for z in order if z not in busy and not (z == 'top' and 'center' in busy)), None)
+        if zone:
+            for k, (s, e, txt, hl) in enumerate(caps):
+                if s <= sec < e:
+                    age = sec - s
+                    active.append(('cap', k, round(age * 30) if age < 0.1 else 'static', age))
+    # keyed by what is drawn, never by list position: every segment brings its own list and one worker draws many
+    key = (zone,) + tuple((typ, json.dumps(cards[k][2:] if typ == 'card' else caps[k][2:], sort_keys=True, default=str), state)
+                          for typ, k, state, _ in active)
+    if key in _OV:
+        return _OV[key]
+    if not active:
+        return None
+    layer = Image.new('RGBA', (W, H))
+    for typ, k, state, age in active:
+        if typ == 'card':
+            s, e, kind, params = cards[k]
+            layer.alpha_composite(gfx.CARDS[kind](age, **params))
+        else:
+            s, e, txt, hl = caps[k]
+            layer.alpha_composite(gfx.caption(txt, hl, age, y=gfx.CAP_Y[zone]))
+    bb = layer.getchannel('A').getbbox()
+    res = None
+    if bb:
+        a = np.asarray(layer.crop(bb), np.uint16)
+        al = a[..., 3:]
+        res = (*bb, ((a[..., :3] * al + 127) // 255).astype(np.uint8), np.repeat(255 - al, 3, 2).astype(np.uint8))
+    if len(_OV) > 40:       # ~6 MB each, and one cache per worker process
+        _OV.clear()
+    _OV[key] = res
+    return res
+
+
+def settled_frame(s, e, caps, cards, fps):
+    """The frame to check an item at: its middle, moved later while a card is still popping in (first 0.25 s) or a
+    caption still growing (first 0.1 s). Dec 25: the middle of a caption fell 0.16 s into a card's pop-in, where the
+    built frame and the redrawn one differ by a frame of animation, and a right video failed as "33% off"."""
+    busy = [(c[0], c[0] + POP.get(c[2], 0.25)) for c in cards] + [(c[0], c[0] + 0.1) for c in caps]
+    n = int((s + e) / 2 * fps)
+    while any(a <= n / fps < b for a, b in busy) and (n + 1) / fps < e - 0.05:
+        n += 1
+    return n
+
+
+def text_check(path, caps, cards, fps, total, pref='lower'):
+    """Does the finished video show the right words? At the middle of every caption and card, compare the solid text
+    pixels of the real frame with what belongs there. Returns [(second, text, share wrong in the worst strip)].
+    Why: Dec 21, a build drew "North Carolina" over "Michigan" and all 12 other checks passed."""
+    import cv2
+    global CAP_PREF          # the renderers run in their own processes, so this one has to be told too
+    pref_at = lambda t: pref if isinstance(pref, str) else next((z for a, b, z in pref if a <= t + 1e-6 < b), 'lower')
+    want = {}
+    for s, e, txt, *_ in caps:
+        want.setdefault(settled_frame(s, e, caps, cards, fps), txt)
+    for s, e, kind, p in cards:
+        want.setdefault(settled_frame(s, min(e, total), caps, cards, fps), f'{kind} card')
+    last = int(total * fps) - 1
+    want = {n: t for n, t in want.items() if 0 <= n <= last}
+    _OV.clear()
+    pick = '+'.join(f'eq(n\\,{n})' for n in sorted(want))
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-an', '-vf', f"select='{pick}',scale=in_color_matrix=bt709",
+                          '-fps_mode', 'passthrough', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE, check=True).stdout
+    bad = []
+    for i, n in enumerate(sorted(want)):
+        fr = np.frombuffer(raw[i * W * H * 3:(i + 1) * W * H * 3], np.uint8)
+        CAP_PREF = pref_at(n / fps)
+        ov = overlay_at(n / fps, caps, cards)
+        if ov is None or fr.size < W * H * 3:
+            continue
+        x0, y0, x1, y1, rgb, inv = ov
+        solid = inv[..., 0] <= 2
+        # 1 px off every edge: video stores color at half size, so the rim of a yellow letter on navy is always a mix.
+        # A strip that caught only the top rims of "DEV, ROOMMATE" read 18% wrong on a perfect card (Ep 10, Dec 27)
+        pic, k3 = np.clip(rgb, 0, 255).astype(np.uint8), np.ones((3, 3), np.uint8)
+        solid &= cv2.subtract(cv2.dilate(pic, k3), cv2.erode(pic, k3)).max(axis=2) < 60
+        off = (np.abs(fr.reshape(H, W, 3)[y0:y1, x0:x1].astype(np.int16) - rgb).max(axis=2) > 70) & solid
+        # strip by strip: over the whole picture a big card hides a wrong caption (its panel is always right)
+        worst = max((off[y:y + 50].sum() / solid[y:y + 50].sum() for y in range(0, y1 - y0, 50)
+                     if solid[y:y + 50].sum() >= 400), default=0)
+        if worst > .04:      # was .15 with the rims in: a right card now reads 0.00, "BEN" for "DEV" 0.07
+            bad.append((round(n / fps, 2), want[n], round(float(worst), 2)))
+    return bad
+
+
+def lint(spec, words):
+    """Pre-render checks for misses the blind critic kept finding (APOLLO reevaluation, Dec 15).
+    1. A hook card must say what the voice says (Dec 14 D1/F1: card "Where do" vs voice "Where did the").
+    2. No still from the _banned list in lib/jake/faces.json (stills with known artifacts)."""
+    nrm = lambda t: re.sub(r"[^a-z0-9 ]", "", t.lower().replace("-", " ")).split()
+    said = nrm(' '.join(w[0] for w in words))
+    for c in spec.get('cards', []):
+        if c.get('kind') == 'hook' and not c.get('lint_ok'):
+            txt = nrm(' '.join(x if isinstance(x, str) else x[0] for x in c.get('lines', [])))
+            if txt and ' '.join(txt) not in ' '.join(said):
+                raise ValueError(f'lint: hook card {c.get("lines")!r} is not said in the voice; match the words '
+                                 f'or set "lint_ok": true for a deliberate paraphrase')
+    # 3. Safe zone (Dec 15 critic C2): layout.fit_card moves and shrinks cards out of the app UI band. Only a spec that
+    #    turns auto_layout off is checked (and refused) here. Shadows no longer count.
+    if not spec.get('auto_layout', True):
+        for c in spec.get('cards', []):
+            kind = c.get('kind')
+            if kind not in ('hook', 'text') or c.get('lint_ok'):
+                continue
+            params = {k: v for k, v in c.items() if k not in ('kind', 'from', 'to')}
+            params.setdefault('zone', gfx.ZONE_DEFAULT[kind])
+            bb = layout.card_box(kind, params)
+            top = layout.CAPS_FREE_MAX if params.get('caps_free') else layout.UI_BOTTOM
+            if bb and bb[3] > top:
+                raise ValueError(f'lint: {kind} card {c.get("lines")!r} reaches y={bb[3]} (> {top})')
+    try:
+        banned = json.load(open(os.path.join(STUDIO, '..', 'vid', 'lib', 'jake', 'faces.json'))).get('_banned', {})
+    except (OSError, ValueError):
+        banned = {}
+    for sh in spec.get('shots', []):
+        b = os.path.basename(sh.get('img', '') or '')
+        if b in banned:
+            raise ValueError(f'lint: still {b} is banned: {banned[b]}')
+
+
+def mix_audio(spec, vo, D, cut_times, clock, out, dips=()):
+    """voice + ducked music + whooshes + sound effects -> -14 LUFS. dips = [(start, end, gain)]: moments where
+    everything under the voice steps back so a word stays clear (found by clear_mix)."""
+    sfx = []
+    if spec.get('whoosh'):
+        sfx += [(spec['whoosh'], c - 0.12, spec.get('whoosh_gain', 0.45)) for c in cut_times]
+    sfx += [(s['file'], clock(s['at']), s.get('gain', 0.8)) for s in spec.get('sfx', [])]
+    inputs = ['-i', vo]
+    filt = [f'[0:a]apad,atrim=0:{D:.3f},asplit=2[vo][sc]']
+    labels = []
+    n = 1
+    if spec.get('music'):
+        m = spec['music']
+        # skip: seconds into the track, past a quiet intro (Dec 13 critic: no bed under the 0-4 s hook)
+        inputs += ['-stream_loop', '-1'] + (['-ss', str(m['skip'])] if m.get('skip') else []) + ['-i', m['file']]
+        filt += [f"[1:a]atrim=0:{D:.3f},volume={m.get('gain', 0.3)},afade=t=in:d=0.3,"
+                 f"afade=t=out:st={max(0, D - 0.6):.3f}:d=0.6[mus]",
+                 # duck ratio per spec (APOLLO, Dec 11 critic: ratio 6 left the gaps at about -49 dB, no audible bed)
+                 "[mus]asplit=2[mus1][mus2]",
+                 f"[mus1][sc]sidechaincompress=threshold=0.03:ratio={m.get('duck_ratio', 6)}:attack=15:release=350[duck0]",
+                 # floor: an unducked copy ~14 dB under the bed, so gaps between lines never fall silent
+                 # (Dec 13 critic: -41 to -51 dB holes; the duck never released in sub-second gaps)
+                 f"[mus2]volume={m.get('floor', 0.2)}[flo]",
+                 "[duck0][flo]amix=inputs=2:normalize=0[duck]"]
+        labels.append('[duck]')
+        n = 2
+    else:
+        filt[0] = f'[0:a]apad,atrim=0:{D:.3f}[vo]'
+    for k, (f, at, g) in enumerate(sfx):
+        inputs += ['-i', f]
+        ms = int(max(0, at) * 1000)
+        filt.append(f'[{n + k}:a]volume={g},adelay={ms}|{ms},apad,atrim=0:{D:.3f}[s{k}]')
+        labels.append(f'[s{k}]')
+    if labels:
+        dip = ''.join(f",volume='if(between(t,{a:.3f},{b:.3f}),{g},1)':eval=frame" for a, b, g in dips)
+        filt.append(''.join(labels) + f'amix=inputs={len(labels)}:normalize=0:dropout_transition=0{dip}[bed]')
+        filt.append('[vo][bed]amix=inputs=2:normalize=0:dropout_transition=0[pre]')
+    else:
+        filt.append('[vo]anull[pre]')
+    # Loudness: measure, then ONE fixed gain and a limiter. The old one-pass loudnorm rode the level up and down through
+    # the voice, landed ~1 LU low and lifted the bed between words.
+    raw = out + '.raw.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', ';'.join(filt), '-map', '[pre]',
+                    '-ar', '48000', '-ac', '2', '-c:a', 'pcm_f32le', raw], check=True)
+    gain = -14.0 - (lufs(raw) or -14.0)
+    for _ in range(3):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af',
+                        f'volume={gain:.2f}dB,alimiter=limit=0.75:attack=4:release=60:level=0,atrim=0:{D:.3f}',
+                        '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s16le', out], check=True)
+        got = lufs(out)
+        if got is None or abs(got + 14) <= 0.3:
+            break
+        gain += -14 - got           # the limiter ate some of it: push once more
+    os.remove(raw)
+    return got
+
+
+def lufs(path):
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'ebur128', '-f', 'null', '-'],
+                       stderr=subprocess.PIPE, text=True)
+    m = re.findall(r'I:\s+(-?\d+\.\d) LUFS', r.stderr)
+    return float(m[-1]) if m else None
+
+
+def clear_mix(spec, vo, D, cut_times, clock, out, words, cache, log=print):
+    """Mix, listen to it, and step the music/effects back wherever a word gets lost; listen again (3 rounds at most).
+
+    Why: "elite" heard as "the lead" (Dec 21), "Biggest movers" as "David Hovers" (Dec 11) and a missing "One tab."
+    (Dec 16) each cost 5 points (D1) and a held video or a new voice take. The voice files are clean: the same words
+    transcribe right without the bed. The whoosh and music on top hid them, so the fix is free."""
+    # spec "dips": [[start, end, gain]] = quiet spots you already know you need (a soft consonant under the beat)
+    dips, first = [tuple(d) for d in spec.get('dips', [])], None
+    clean = voice.hear(vo, words, cache)
+    for rnd in range(4):
+        got = mix_audio(spec, vo, D, cut_times, clock, out, dips)
+        if clean is None:
+            log('  hearing check skipped: pip install faster-whisper')
+            return {'lufs': got, 'checked': False}
+        key = lambda m: (m[0], m[2])
+        # words "heard" after the voice has ended are made up from the music ("Thanks.", "Good work." over Ep 10's end
+        # card, Dec 27). Nobody speaks there: the voice file on its own is checked in full, right to its end.
+        done = max(w[2] for w in words) if words else 0
+        miss = [m for m in voice.hear(out, words, cache) if key(m) not in {key(c) for c in clean}
+                and not (not m[0] and m[2] >= done - .02)]
+        first = miss if first is None else first
+        if not miss or rnd == 3:
+            break
+        for said, heard, a, b in miss:
+            log(f'  "{said}" is heard as "{heard}" at {a:.1f}s under the music: clearing it')
+            dips = [d for d in dips if not (d[0] < b and d[1] > a)] + [(max(0, a - .35), b + .12, (.3, .1, 0)[rnd])]
+    return {'lufs': got, 'checked': True, 'voice_misses': clean, 'mix_misses_first': first, 'mix_misses_left': miss,
+            'dips': [[round(x, 2) for x in d] for d in dips]}
+
+#@@ FILE vstudio/gfx.py
+"""Graphics: captions and broadcast cards, drawn with PIL as RGBA 1080x1920 layers.
+
+Every card has a zone: 'top' | 'center' | 'lower'. The compositor moves captions out of the way of
+whatever zone is busy, so text never sits on text.
+"""
+import math, os
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import numpy as np
+
+W, H = 1080, 1920
+_D = '/usr/share/fonts/opentype/inter/'
+FONT = _D + 'Inter-Black.otf'
+FONT_XB = _D + 'Inter-ExtraBold.otf'
+FONT_B = _D + 'Inter-Bold.otf'
+if not os.path.exists(FONT):  # fallback so the service still runs on a box without Inter
+    FONT = FONT_XB = FONT_B = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+YEL = (255, 212, 0, 255)
+WHITE = (255, 255, 255, 255)
+UP, DOWN = (40, 200, 90, 255), (235, 50, 60, 255)
+NAVY_PANEL = (10, 20, 60)
+_fc = {}
+
+# caption y (top of text) per free zone. TikTok/Reels: top ~170 px and bottom ~380 px are covered by app UI.
+CAP_Y = {'lower': 1250, 'top': 215, 'mid': 955}   # mid: a shot asks for it ("cap_zone": "mid") when a second face lies in the lower band
+CAP_MAXW = 820
+SHADOW = True     # layout.card_box() turns it off to measure the solid part of a card
+FIT_LOG = None    # preflight sets a list here to read the real rendered text sizes
+
+
+def font(path, size):
+    k = (path, int(size))
+    if k not in _fc:
+        _fc[k] = ImageFont.truetype(path, int(size))
+    return _fc[k]
+
+
+def rgb(c):
+    if isinstance(c, str):
+        c = c.lstrip('#')
+        return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
+    return tuple(c[:3])
+
+
+def pop(age, dur=0.18):
+    """overshoot scale-in 0 -> 1.08 -> 1"""
+    if age >= dur:
+        return 1.0
+    x = max(0.0, age) / dur
+    return max(0.01, 1 - (1 - x) ** 3 + 0.12 * math.sin(math.pi * x))
+
+
+def scale_about(img, sc, c):
+    if abs(sc - 1) < 1e-3:
+        return img
+    w2, h2 = max(1, int(W * sc)), max(1, int(H * sc))
+    im = img.resize((w2, h2), Image.BICUBIC)
+    out = Image.new('RGBA', (W, H))
+    out.alpha_composite(im, (int(c[0] - c[0] * sc), int(c[1] - c[1] * sc)))
+    return out
+
+
+def fade(img, a):
+    if a >= 1:
+        return img
+    r, g, b, al = img.split()
+    al = al.point(lambda v: int(v * max(0, a)))
+    return Image.merge('RGBA', (r, g, b, al))
+
+
+def panel(img, box, r, fill, outline=None, width=0, shadow=True):
+    if shadow and SHADOW:
+        sh = Image.new('RGBA', (W, H))
+        ImageDraw.Draw(sh).rounded_rectangle((box[0], box[1] + 14, box[2], box[3] + 14), r, fill=(0, 0, 0, 140))
+        img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(22)))
+    ImageDraw.Draw(img).rounded_rectangle(box, r, fill=fill, outline=outline, width=width)
+
+
+def fit(d, text, path, size, maxw):
+    f = font(path, size)
+    while d.textlength(text, font=f) > maxw and f.size > 20:
+        f = font(path, f.size - 3)
+    if FIT_LOG is not None:
+        FIT_LOG.append((text, f.size))
+    return f
+
+
+# ---------------------------------------------------------------- captions
+def caption(txt, hl, age, y=1250, size=92):
+    """Bold white captions, highlight word(s) yellow, quick pop-in."""
+    img = Image.new('RGBA', (W, H))
+    d = ImageDraw.Draw(img)
+    f = font(FONT, size)
+    words = txt.split(' ')
+    # APOLLO Dec 25: the 7 px stroke on both sides ate the space when a long caption shrank its font
+    # ("smallercheck", critic C4): every gap is a space + the stroke width.
+    gap = lambda f_: d.textlength(' ', font=f_) + 8
+    tw = lambda f_: sum(d.textlength(w, font=f_) for w in words) + gap(f_) * (len(words) - 1)
+    # safe zone (APOLLO, Dec 10 critic): captions max 820 px wide and nudged 20 px left so they clear the
+    # TikTok/Reels right-rail buttons (was 940 px centered = 93% of the width).
+    if tw(f) > CAP_MAXW:
+        f = font(FONT, int(size * CAP_MAXW / tw(f)))
+    x = (W - tw(f)) / 2 - 20
+    hls = set(hl if isinstance(hl, (list, tuple, set)) else [hl])
+    for w in words:
+        d.text((x, y), w, font=f, fill=YEL if w in hls else WHITE, stroke_width=7, stroke_fill=(0, 0, 0, 255))
+        x += d.textlength(w, font=f) + gap(f)
+    sc = 0.82 + 0.18 * min(1, age / 0.09) if age < 0.09 else 1.0
+    return scale_about(img, sc, (W / 2, y + 50))
+
+
+# ---------------------------------------------------------------- cards
+def card_hook(age, lines, zone='lower', note=None, y=None, sizes=None, scale=1.0, **_):
+    """Frame-1 hook (also the thumbnail): 1-2 big lines, second one yellow."""
+    img = Image.new('RGBA', (W, H))
+    d = ImageDraw.Draw(img)
+    # 'low' (APOLLO, Dec 11): a 1-line hook sits on the table/desk line instead of over the hands (critic C1, Dec 10)
+    hgt = 150 + 130 * (len(lines) - 1)
+    y0 = {'lower': 1030, 'top': 230, 'low': 1330 - 130 * (len(lines) - 1)}.get(zone, 1030)
+    if y is not None:   # explicit top of the box, placed under the chin from a face check (Dec 12 critic C1)
+        y0 = int(y)
+    if not sizes:
+        panel(img, (40, y0, 950, y0 + hgt), 40, (0, 0, 0, 170), shadow=False)
+    if sizes:
+        sizes = [int(z * scale) for z in sizes]
+    if sizes:   # hero-size hook (Dec 13 critic: the number in the hook must be >= 140 px tall)
+        hgt = sum(int(z * 1.2) for z in sizes) + 50
+        panel(img, (40, y0, 950, y0 + hgt), 40, (0, 0, 0, 170), shadow=False)
+        yy = y0 + 25
+        for k, (ln, z) in enumerate(zip(lines, sizes)):
+            yy += int(z * 0.6)
+            d.text((495, yy), ln, font=fit(d, ln, FONT, z, 840), fill=YEL if k else WHITE, anchor='mm',
+                   stroke_width=7, stroke_fill=(0, 0, 0, 255))
+            yy += int(z * 0.6)
+        lines = []
+    for k, ln in enumerate(lines):
+        f = fit(d, ln, FONT, int((90 if k else 82) * scale), 840)   # 840 + 20 px left: clear of the TikTok right rail (Dec 11)
+        d.text((495, y0 + 80 + 130 * k), ln, font=f, fill=YEL if k else WHITE, anchor='mm',
+               stroke_width=6, stroke_fill=(0, 0, 0, 255))
+    if note:   # small disclosure under the hook, e.g. 'Jake is fictional · AI-generated'
+        d.text((495, y0 + hgt + 30), note, font=fit(d, note, FONT_B, 40, 880), fill=(255, 255, 255, 215),
+               anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0, 255))
+    return img
+
+
+def card_title(age, lines, source=None, color=NAVY_PANEL, zone='center', y=None, scale=1.0, **_):
+    """Big centered title stack: lines = [[text, size, 'yel'|'white'], ...]"""
+    img = Image.new('RGBA', (W, H))
+    d = ImageDraw.Draw(img)
+    lines = [[t, int(sz * scale), c] for t, sz, c in lines]
+    hgt = sum(int(sz * 1.25) for _, sz, _ in lines) + (90 if source else 40) + 60
+    y0 = int(y) if y is not None else 300 if zone == 'center' else 1000
+    panel(img, (80, y0, 1000, y0 + hgt), 50, rgb(color) + (238,), outline=WHITE, width=8)
+    y = y0 + 50
+    for t, sz, col in lines:
+        f = fit(d, t, FONT, sz, 840)
+        y += int(sz * 0.62)
+        d.text((W / 2, y), t, font=f, fill=YEL if col == 'yel' else WHITE, anchor='mm')
+        y += int(sz * 0.63)
+    if source:
+        d.text((W / 2, y0 + hgt - 50), source, font=fit(d, source, FONT_B, 32, 820), fill=(255, 255, 255, 190), anchor='mm')
+    return scale_about(img, pop(age, 0.2), (W / 2, y0 + hgt / 2))
+
+
+def _change_chip(d, img, cx, cy, change, size=54):
+    up = change.startswith('+')
+    n = change.lstrip('+-')
+    txt = ('▲ ' if up else '▼ ') + n + (' spot' if n == '1' else ' spots')
+    f = font(FONT, size)
+    fw = d.textlength(txt, font=f)
+    d.rounded_rectangle((cx - fw / 2 - 30, cy - size * 0.85, cx + fw / 2 + 30, cy + size * 0.85), int(size * 0.85),
+                        fill=UP if up else DOWN)
+    d.text((cx, cy), txt, font=f, fill=WHITE, anchor='mm')
+
+
+def card_rank(age, rank, name, color=NAVY_PANEL, change=None, sub=None, source=None, header=None, zone='lower',
+              opaque=False, stack=None, stack_n=None, y_shift=0, **_):
+    """Rank card. zone='center': full broadcast card. zone='lower': compact lower third (keeps the face clear)."""
+    img = Image.new('RGBA', (W, H))
+    d = ImageDraw.Draw(img)
+    col = rgb(color)
+    if zone == 'center':
+        x0, y0, x1, y1 = 80, 230, 1000, 1010
+        panel(img, (x0, y0, x1, y1), 50, col + (245,), outline=WHITE, width=8)
+        if header:
+            d.text((W / 2, y0 + 70), header, font=font(FONT_XB, 36), fill=(255, 255, 255, 220), anchor='mm')
+        d.text((W / 2, y0 + 290), rank, font=font(FONT, 300 if len(rank) <= 4 else 240), fill=YEL, anchor='mm',
+               stroke_width=6, stroke_fill=(0, 0, 0, 120))
+        d.text((W / 2, y0 + 520), name, font=fit(d, name, FONT, 84, 820), fill=WHITE, anchor='mm')
+        if change:
+            _change_chip(d, img, W / 2, y0 + 645, change)
+        elif sub:
+            d.text((W / 2, y0 + 645), sub, font=fit(d, sub, FONT_XB, 46, 820), fill=(255, 255, 255, 235), anchor='mm')
+        if source:
+            d.text((W / 2, y1 - 40), source, font=font(FONT_B, 30), fill=(255, 255, 255, 190), anchor='mm')
+        return scale_about(img, pop(age, 0.2), (W / 2, (y0 + y1) / 2))
+    if stack is not None:
+        k = int(stack)
+        if stack_n:   # top-down in spoken order: row 0 on top, the last row sits on the bottom band
+            k = int(stack_n) - 1 - k
+        return _rank_row(age, rank, name, rgb(color), k, sub=sub, source=source, opaque=opaque, y_shift=y_shift)
+    # lower third: [ RANK | name / change ]  slides up from below
+    # x1 940 (was 1020): keeps the card out of TikTok/Reels' right-side button column (critic, Dec 11)
+    x0, y0, x1, y1 = 60, 1040 + int(y_shift), 940, 1430 + int(y_shift)   # y_shift: engine face_aware (below the chin)
+    slide = (1 - min(1, age / 0.16)) ** 3 * 260
+    lay = Image.new('RGBA', (W, H))
+    panel(lay, (x0, y0, x1, y1), 44, col + (255 if opaque else 245,), outline=WHITE, width=7)
+    dl = ImageDraw.Draw(lay)
+    # rank box: a solid darker shade of the card color. (ImageDraw writes alpha, it does not blend, so the old
+    # fill=(0,0,0,90) punched a 35%-opaque hole and the scene showed through: critic Dec 10, ATHENA fix Dec 11.)
+    dl.rounded_rectangle((x0 + 22, y0 + 22, x0 + 372, y1 - 22), 32,
+                         fill=tuple(int(v * 0.62) for v in col) + (255,))
+    fr = fit(dl, rank, FONT, 190, 300)
+    dl.text((x0 + 197, (y0 + y1) / 2 - 8), rank, font=fr, fill=YEL, anchor='mm', stroke_width=5,
+            stroke_fill=(0, 0, 0, 120))
+    nx = (x0 + 372 + x1) / 2
+    if header:
+        dl.text((nx, y0 + 62), header, font=fit(dl, header, FONT_XB, 30, 446), fill=(255, 255, 255, 210), anchor='mm')
+    dl.text((nx, y0 + 165), name, font=fit(dl, name, FONT, 76, 436), fill=WHITE, anchor='mm')
+    if change:
+        _change_chip(dl, lay, nx, y0 + 275, change, 50)
+    elif sub:
+        dl.text((nx, y0 + 275), sub, font=fit(dl, sub, FONT_XB, 46, 436), fill=(255, 255, 255, 235), anchor='mm')
+    if source:
+        dl.text((nx, y1 - 42), source, font=fit(dl, source, FONT_B, 32, 450), fill=(255, 255, 255, 205), anchor='mm')
+    img.alpha_composite(lay, (0, int(slide)))
+    return fade(img, min(1, age / 0.08))
+
+
+def _rank_row(age, rank, name, col, k, sub=None, source=None, opaque=True, y_shift=0):
+    """Stacked compact rank row (ATHENA, Dec 12): `stack: 0, 1, 2` on lower rank cards piles rows upward from the
+    bottom band so tied schools end on screen together (row 0 lowest). 200 px tall, clear of the right button column."""
+    img = Image.new('RGBA', (W, H))
+    x0, x1 = 60, 940
+    y1 = 1430 + int(y_shift) - 254 * k
+    y0 = y1 - 240   # 240 px rows, rank >= 140 px tall (critic Dec 12: 120 px read small)
+    slide = (1 - min(1, age / 0.16)) ** 3 * 200
+    lay = Image.new('RGBA', (W, H))
+    panel(lay, (x0, y0, x1, y1), 36, col + (255 if opaque else 245,), outline=WHITE, width=6)
+    dl = ImageDraw.Draw(lay)
+    dl.rounded_rectangle((x0 + 16, y0 + 16, x0 + 300, y1 - 16), 26, fill=tuple(int(v * 0.62) for v in col) + (255,))
+    dl.text((x0 + 158, (y0 + y1) / 2 - 4), rank, font=fit(dl, rank, FONT, 160, 260), fill=YEL, anchor='mm',
+            stroke_width=4, stroke_fill=(0, 0, 0, 120))
+    nx = (x0 + 300 + x1) / 2
+    dl.text((nx, y0 + (95 if (sub or source) else 120)), name, font=fit(dl, name, FONT, 80, 510), fill=WHITE, anchor='mm')
+    tail = sub or source
+    if tail:
+        dl.text((nx, y1 - 52), tail, font=fit(dl, tail, FONT_B, 34, 520), fill=(255, 255, 255, 215), anchor='mm')
+    img.alpha_composite(lay, (int(slide), 0))
+    return fade(img, min(1, age / 0.08))
+
+
+def card_text(age, lines, color=NAVY_PANEL, outline=WHITE, zone='lower', opaque=False, source=None, y=None, scale=1.0, **_):
+    """Generic panel: lines = [[text, size, 'yel'|'white'|'grey'], ...]"""
+    if source:   # APOLLO Dec 21: the spec's `source` was swallowed by **_ and never shown (critic A1 "source on screen")
+        lines = list(lines) + [[source if source.lower().startswith('source') else 'Source: ' + source, 34, 'grey']]
+    lines = [[t, max(34, int(sz * scale)), c] for t, sz, c in lines]
+    img = Image.new('RGBA', (W, H))
+    d = ImageDraw.Draw(img)
+    hgt = sum(int(sz * 1.3) for _, sz, _ in lines) + 80
+    # 'low' (APOLLO, Dec 11): under a framed site capture (window ends ~1175), captions move to the top zone
+    y0 = int(y) if y is not None else {'lower': 1040, 'center': 560, 'top': 240, 'low': 1195, 'under': 1385}[zone]
+    # every card in the lower half ends at x 950: the like/comment/share buttons start at about x 960 (Dec 11-12 critics)
+    x0, x1 = (110, 950) if zone in ('low', 'under') else (60, 950) if zone == 'lower' else (80, 1000)
+    panel(img, (x0, y0, x1, y0 + hgt), 40, rgb(color) + (255 if opaque else 232,), outline=rgb(outline) + (255,),
+          width=6)
+    y = y0 + 40
+    cols = {'yel': YEL, 'white': WHITE, 'grey': (210, 216, 232, 255)}
+    for t, sz, c in lines:
+        y += int(sz * 0.65)
+        d.text(((x0 + x1) / 2, y), t, font=fit(d, t, FONT if sz >= 60 else FONT_XB, sz, x1 - x0 - 80),
+               fill=cols.get(c, WHITE), anchor='mm')
+        y += int(sz * 0.65)
+    return scale_about(img, pop(age, 0.2), ((x0 + x1) / 2, y0 + hgt / 2))
+
+
+def card_suspense(age, l1, l2, zone='lower', y=None, scale=1.0, **_):
+    q = '?' * (1 + int(age / 0.4) % 3)
+    return card_text(age, [[l1, 70, 'white'], [l2 + ' ' + q, 110, 'yel']], outline=YEL, zone=zone, y=y, scale=scale)
+
+
+CTA_STEP = 0.45     # a line with no spoken anchor lands this long after the one before it
+CTA_PULSE = 1.1     # once every line is in, the site line beats every 1.1 s so the end card is never a still frame
+
+
+def cta_times(line_at=None):
+    """When each of the 3 end-card lines lands. A spec with 1-2 lines still gets the default last line."""
+    at = list(line_at or [0.0])[:3]
+    while len(at) < 3:
+        at.append(at[-1] + CTA_STEP)
+    return at
+
+
+def cta_state(age, line_at=None):
+    """Which drawing of the end card to use at this age: a hashable key, equal while nothing on it moves."""
+    at = cta_times(line_at)
+    for t in at:
+        if 0 <= age - t < 0.2:
+            return ('in', round(age * 30))
+    shown = sum(age >= t for t in at)
+    if shown == len(at):
+        ph = (age - max(at)) % CTA_PULSE
+        if ph < 0.3:
+            return ('beat', round(ph * 30))
+    return ('hold', shown)
+
+
+def card_cta(age, url='mnaprep.com/play', l1='Prep before it counts.', l3='Level 1 · 5 min · free to start', lines=None,
+             line_at=None, **_):
+    """End card. Each line pops in when the voice says it (`line_at`, seconds after the card starts, set by the
+    engine), then the site line beats. The old card showed all three lines at once and sat still for 2-3 s, which
+    critics docked as a frozen end card (E1) on Dec 11, 13, 15 and 16."""
+    # spec 'lines' wins: [l1], [l1, url] or [l1, url, l3]. (ATHENA, Dec 10: lines were ignored and the old default
+    # 'Get the job first.' printed a job promise, which the truth rules ban.)
+    if lines:
+        lines = [x[0] if isinstance(x, (list, tuple)) else x for x in lines]
+        l1 = lines[0]
+        url = lines[1] if len(lines) > 1 else url
+        l3 = lines[2] if len(lines) > 2 else l3
+    at = cta_times(line_at)
+    img = Image.new('RGBA', (W, H))
+    d = ImageDraw.Draw(img)
+    x0, x1 = 70, 950
+    cx = (x0 + x1) / 2
+    panel(img, (x0, 1055, x1, 1420), 50, (12, 16, 32, 240))    # 365 px tall (was 440): Jake's face stays clear
+    settled = age - max(at)
+    beat = 0.0
+    if settled >= 0.2:
+        ph = settled % CTA_PULSE
+        beat = 0.06 * math.sin(math.pi * ph / 0.3) if ph < 0.3 else 0.0
+    rows = [(l1, FONT, 66, 1125, WHITE), (url, FONT, 104, 1238, YEL), (l3, FONT_B, 44, 1348, (200, 205, 220, 255))]
+    for k, (t, path, size, y, col) in enumerate(rows):
+        a = age - at[k]
+        if a < 0 or not t:
+            continue
+        f = fit(d, t, path, size, x1 - x0 - 60)
+        sc = pop(a, 0.2) * (1 + (beat if k == 1 else 0))
+        if abs(sc - 1) > 1e-3:
+            f = font(path, max(8, int(f.size * sc)))
+        d.text((cx, y), t, font=f, fill=col, anchor='mm')
+    return scale_about(img, pop(age, 0.2), (cx, 1238))
+
+
+def card_doc(age, name, latin='', place='', zone='lower', **_):
+    """Nature-documentary species caption (lower left): bold name, italic-style latin line, thin rule; fades in."""
+    img = Image.new('RGBA', (W, H))
+    d = ImageDraw.Draw(img)
+    a = int(255 * min(1.0, age / 0.35))
+    x, y = 70, {'lower': 1180, 'low': 1390}.get(zone, 300)
+    # soft dark scrim under the text (Dec 10: on a busy subway close-up the bare text sat on Jake's mouth/suit)
+    g = np.zeros((H, W), np.float32); y0, y1 = max(0, y - 120), min(H, y + 300)
+    ramp = np.clip(np.minimum(np.arange(y0, y1) - y0, y1 - np.arange(y0, y1)) / 110.0, 0, 1)
+    g[y0:y1, :] = (ramp * 0.55 * a)[:, None]
+    if zone in ('lower', 'low'):   # Ep 10: a full-width scrim reached the like/share rail (x > 960) in the lower zone
+        g[:, 900:] *= np.clip((950 - np.arange(900, W)) / 50.0, 0, 1)[None, :]
+    img.putalpha(Image.fromarray(g.astype(np.uint8)))
+    d = ImageDraw.Draw(img)
+    sh = (0, 0, 0, int(a * 0.75))
+    fn = fit(d, name, FONT, 64, W - 2 * x)          # Dec 10: "EP. 2: THE WEEKEND MIGRATION" ran off the right edge
+    for dx, dy in ((3, 3), (2, 2)):
+        d.text((x + dx, y + dy), name, font=fn, fill=sh)
+    d.text((x, y), name, font=fn, fill=(255, 255, 255, a))
+    w = d.textlength(name, font=fn)
+    d.rectangle((x, y + 86, x + min(w, 760) * min(1.0, age / 0.5), y + 90), fill=(255, 212, 0, a))
+    if latin:
+        d.text((x + 2, y + 104), latin, font=font(FONT_B, 42), fill=(0, 0, 0, int(a * 0.7)))
+        d.text((x, y + 102), latin, font=font(FONT_B, 42), fill=(235, 235, 235, a))
+    if place:
+        d.text((x, y + 160), place, font=font(FONT_B, 32), fill=(200, 205, 220, a))
+    return img
+
+
+CARDS = {'hook': card_hook, 'doc': card_doc, 'title': card_title, 'rank': card_rank, 'text': card_text,
+         'suspense': card_suspense, 'cta': card_cta}
+
+def card_notif(age, app='Messages', who='Maya', msg='', zone='top', icon=(52, 199, 89), y=None, **_):
+    """Phone lock-screen notification banner (Dec 12, Ep 4: a generated phone screen can't show who is texting;
+    the banner makes the sender and the message read in 1 s). Slides down from the top, iOS-style frosted panel."""
+    img = Image.new('RGBA', (W, H))
+    d = ImageDraw.Draw(img)
+    slide = min(1.0, max(0.0, age) / 0.28)
+    y0 = int((y if y is not None else {'top': 230, 'center': 760, 'lower': 1040}[zone]) - (1 - slide) ** 2 * 260)
+    x0, x1, hgt = 60, W - 60, 230
+    panel(img, (x0, y0, x1, y0 + hgt), 46, (245, 245, 250, int(240 * slide)))
+    # app icon: green rounded square with a white speech bubble
+    ix, iy = x0 + 36, y0 + 36
+    d.rounded_rectangle((ix, iy, ix + 64, iy + 64), 16, fill=rgb(icon) + (int(255 * slide),))   # Ep 10: BeReal = black
+    d.ellipse((ix + 12, iy + 14, ix + 52, iy + 46), fill=(255, 255, 255, int(255 * slide)))
+    d.polygon([(ix + 18, iy + 40), (ix + 14, iy + 54), (ix + 30, iy + 44)], fill=(255, 255, 255, int(255 * slide)))
+    a = int(255 * slide)
+    d.text((ix + 84, iy + 32), app.upper(), font=font(FONT_B, 30), fill=(110, 110, 118, a), anchor='lm')
+    d.text((x1 - 40, iy + 32), 'now', font=font(FONT_B, 30), fill=(110, 110, 118, a), anchor='rm')
+    name, heart = (who.replace('♥', '').strip(), '♥' in who)
+    fn = fit(d, name, FONT, 50, x1 - x0 - 140)
+    d.text((x0 + 36, y0 + 132), name, font=fn, fill=(15, 15, 20, a), anchor='lm')
+    if heart:  # Inter has no heart glyph: DejaVu's, in red
+        hx = x0 + 36 + d.textlength(name, font=fn) + 16
+        d.text((hx, y0 + 134), '♥', font=font('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 46),
+               fill=(255, 45, 85, a), anchor='lm')
+    d.text((x0 + 36, y0 + 190), msg, font=fit(d, msg, FONT_B, 44, x1 - x0 - 80), fill=(40, 40, 48, a), anchor='lm')
+    return img
+
+HAND = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts', 'Caveat-Bold.ttf')   # OFL, handwriting
+
+
+def card_chat(age, title='group chat', msgs=(), zone='top', step=0.75, y=None, x0=70, x1=950, size=46, **_):
+    """Group chat overlay (KUBRICK Ep 10, Dec 27: VOICE.md "texts are punchlines"): a phone-style thread on top of a shot,
+    one bubble every `step` s with a typing dot first, so the roast lands as a read-along beat.
+    msgs = [[who, text], ...]; who 'Jake' (or 'me') = blue bubble on the right, anyone else = grey on the left with a name."""
+    img = Image.new('RGBA', (W, H))
+    d = ImageDraw.Draw(img)
+    y0 = int(y) if y is not None else {'top': 200, 'center': 600, 'lower': 900}[zone]
+    k_ = size / 46     # x0/x1/size: a narrow thread beside a face (Ep 10 car shot: face on the right half)
+    fb, fn, fh = font(FONT_B, size), font(FONT_B, int(28 * k_)), font(FONT_XB, int(34 * k_))
+    LH, PADV = int(62 * k_), int(46 * k_)
+    shown = [m for i, m in enumerate(msgs) if age >= i * step]
+    typing = len(shown) < len(msgs) and age - (len(shown) - 1) * step > step * .45
+    rows = []
+    for who, txt in shown:
+        me = who.lower() in ('jake', 'me')
+        lines = []
+        for w in str(txt).split():
+            t = (lines[-1] + ' ' + w) if lines else w
+            if lines and d.textlength(t, font=fb) <= x1 - x0 - 140:
+                lines[-1] = t
+            else:
+                lines.append(w)
+        rows.append((who, me, lines))
+    hgt = 96 + sum(LH * len(l) + PADV + (34 if not me else 0) + 16 for _, me, l in rows) + (80 if typing else 0) + 20
+    panel(img, (x0, y0, x1, y0 + hgt), 44, (18, 22, 34, 236))
+    d.text(((x0 + x1) / 2, y0 + 48), title, font=fh, fill=WHITE, anchor='mm')
+    d.line((x0 + 30, y0 + 92, x1 - 30, y0 + 92), fill=(70, 76, 96, 255), width=2)
+    yy = y0 + 112
+    for i, (who, me, lines) in enumerate(rows):
+        a = min(1.0, (age - i * step) / 0.15)
+        bw = max(d.textlength(l, font=fb) for l in lines) + 64
+        bh = LH * len(lines) + PADV
+        if not me:
+            d.text((x0 + 40, yy), who, font=fn, fill=(170, 180, 210, int(255 * a)))
+            yy += 34
+        bx0 = x1 - 30 - bw if me else x0 + 30
+        d.rounded_rectangle((bx0, yy, bx0 + bw, yy + bh), 34,
+                            fill=((52, 120, 246) if me else (58, 62, 80)) + (int(255 * a),))
+        for k, l in enumerate(lines):
+            d.text((bx0 + 32, yy + PADV // 2 + LH * k), l, font=fb, fill=(255, 255, 255, int(255 * a)))
+        yy += bh + 16
+    if typing:   # the next friend is typing...
+        d.rounded_rectangle((x0 + 30, yy, x0 + 170, yy + 64), 32, fill=(58, 62, 80, 255))
+        for k in range(3):
+            on = int(age * 6) % 3 == k
+            d.ellipse((x0 + 58 + 34 * k, yy + 22, x0 + 78 + 34 * k, yy + 42), fill=(230, 230, 240, 255 if on else 120))
+    return scale_about(img, pop(age, 0.2), ((x0 + x1) / 2, y0 + 60))
+
+
+def card_note(age, lines=(), sign='', zone='center', tilt=-3, y=None, size=104, x=None, **_):
+    """Handwritten note on paper (KUBRICK Ep 10: Maya's note on the counter). Typed, never AI-drawn, so it always reads."""
+    img = Image.new('RGBA', (W, H))
+    pw, ph = int(760 * size / 104), int((150 + 118 * len(lines) + (110 if sign else 0)) * size / 104)
+    note = Image.new('RGBA', (pw + 80, ph + 80))
+    nd = ImageDraw.Draw(note)
+    if SHADOW:
+        nd.rectangle((48, 56, pw + 48, ph + 56), fill=(0, 0, 0, 110))
+        note = note.filter(ImageFilter.GaussianBlur(14))
+        nd = ImageDraw.Draw(note)
+    nd.rectangle((40, 40, pw + 40, ph + 40), fill=(252, 249, 240, 255))
+    nd.line((40, 40 + ph // 2, pw + 40, 40 + ph // 2), fill=(232, 226, 210, 255), width=3)   # the fold
+    f = font(HAND if os.path.exists(HAND) else FONT_B, size)
+    yy = 40 + int(90 * size / 104)
+    for l in lines:
+        nd.text((40 + 70, yy), l, font=fit(nd, l, HAND if os.path.exists(HAND) else FONT_B, size, pw - 120), fill=(48, 44, 70, 255))
+        yy += int(118 * size / 104)
+    if sign:
+        nd.text((pw + 40 - 90, yy + 10), sign, font=f, fill=(48, 44, 70, 255), anchor='ra')
+    note = note.rotate(tilt, expand=True, resample=Image.BICUBIC)
+    cy = int(y) if y is not None else {'center': 760, 'top': 420, 'lower': 1000}[zone]
+    cx = W / 2 if x is None else x
+    img.alpha_composite(note, (int(cx - note.width / 2), int(cy - note.height / 2)))
+    return fade(scale_about(img, pop(age, 0.25), (cx, cy)), min(1.0, age / 0.2))
+
+
+ZONE_DEFAULT = {'hook': 'lower', 'doc': 'lower', 'title': 'center', 'rank': 'lower', 'text': 'lower', 'suspense': 'lower',
+                'cta': 'lower', 'notif': 'top', 'chat': 'top', 'note': 'center'}
+CARDS['notif'] = card_notif
+CARDS['chat'] = card_chat
+CARDS['note'] = card_note
+
+#@@ FILE vstudio/layout.py
+"""Auto-layout: cards never cover Jake's face, never leave the safe zone, never get refused for a few pixels.
+
+Why: "card over chin/mouth" (C1) and "text in the app UI band" (C2) cost points in 11 of 15 critic rounds up to
+Dec 21. Both are geometry, so the engine solves them before the render instead of a critic finding them after it.
+
+  fit_card()   moves a card up, then shrinks it, until it clears the app UI
+  solve()      picks a tighter crop of the still (frame = [zoom, anchor]) so the face sits in the free band
+  overlaps()   what is still covering a face, sampled over time (used by preflight C1)
+
+Face boxes (brow to chin, ears out) live in vid/lib/jake/faces.json under "_faces". Add one for every new still:
+  python3 social/studio/vstudio faces <still.jpg>     draws the box so you can check it by eye
+"""
+import json, os
+
+import gfx
+
+W, H = gfx.W, gfx.H
+HERE = os.path.dirname(os.path.abspath(__file__))
+FACES_JSON = os.path.normpath(os.path.join(HERE, '..', '..', 'vid', 'lib', 'jake', 'faces.json'))
+UI_BOTTOM = 1430      # TikTok/Reels draw the username, caption and nav below this
+CAP_BAND = {'lower': (1240, 1352), 'top': (205, 317), 'mid': (945, 1057)}
+
+
+def cap_order(pref):
+    """Where captions go, best place first. A shot can ask for its own ("cap_zone"): Ep 10, Dec 27, two faces in one
+    frame, and the lower band ran across the sleeping one (judge C1)."""
+    return (pref,) + tuple(z for z in ('lower', 'top') if z != pref)
+CAPS_FREE_MAX = 1240  # a caps_free chip ends above the caption line
+FACE_TOP = 100        # brow line never higher than this (eyes then sit well under the app's top bar)
+MAX_FRAME = 1.4       # tightest re-crop of a still: 1536x2752 source stays sharp to about 1.42x
+PAD = 14              # px of air between a face and a card
+BROW = .16            # a caption up top may touch the forehead: only the face below this share of the box counts there
+_db = None
+
+
+def db(path=None):
+    global _db
+    if _db is None or path:
+        try:
+            _db = json.load(open(path or FACES_JSON))
+        except (OSError, ValueError):
+            _db = {}
+    return _db
+
+
+def info(shot):
+    """Face record of the still on screen: {'box': [x0,y0,x1,y1], 'set', 'look', 'fit'} or None."""
+    if shot.get('face') and len(shot['face']) == 4:
+        return {'box': shot['face']}
+    name = os.path.basename(shot.get('img') or shot.get('still') or '')
+    rec = db().get('_faces', {}).get(name)
+    return rec if rec and rec.get('box') else None
+
+
+# ---------------------------------------------------------------- geometry
+def apply_frame(box, frame):
+    """Box (fractions) after the still is re-cropped: frame = [zoom, anchor_y] (0 = keep the top, 1 = keep the bottom)."""
+    if not frame:
+        return tuple(box)
+    z, fy = frame
+    x0, y0, x1, y1 = box
+    return ((x0 - .5) * z + .5, y0 * z - fy * (z - 1), (x1 - .5) * z + .5, y1 * z - fy * (z - 1))
+
+
+def move_scale(shot, t, dur):
+    """Zoom about the centre that still2motion adds at time t (must mirror still2motion.py)."""
+    if shot.get('type', 'still') != 'still':
+        return 1.0
+    e = min(1.0, max(0.0, t / max(dur, 1e-6)))
+    e = e * e * (3 - 2 * e)
+    mv = shot.get('move', 'push')
+    z = {'push': 1 + .08 * e, 'pull': 1.08 - .08 * e, 'punch': 1 + .03 * e, 'pan-left': 1.04, 'pan-right': 1.04}.get(mv, 1.0)
+    pr = shot.get('punch_rel')
+    if pr is not None and t > pr:
+        z *= 1.12
+    return z
+
+
+def zoom_state(zm, t):
+    """(scale, anchor) of the composite zoom at t. zoom = [z0, z1, anchor, seconds]."""
+    z0, z1, fy, secs = zm[:4]
+    e = min(1.0, t / max(secs, 1e-6))
+    e = e * e * (3 - 2 * e)
+    return z0 + (z1 - z0) * e, fy
+
+
+def face_px(shot, t, dur):
+    """Face box on screen in px, t seconds into the shot."""
+    rec = info(shot)
+    if not rec:
+        return None
+    x0, y0, x1, y1 = apply_frame(rec['box'], shot.get('frame') if shot.get('type', 'still') == 'still' else None)
+    m = move_scale(shot, t, dur)
+    x0, y0, x1, y1 = [(v - .5) * m + .5 for v in (x0, y0, x1, y1)]
+    if shot.get('zoom'):
+        z, fy = zoom_state(shot['zoom'], t)
+        x0, x1 = (x0 - .5) * z + .5, (x1 - .5) * z + .5
+        y0, y1 = y0 * z - fy * (z - 1), y1 * z - fy * (z - 1)
+    return (x0 * W, y0 * H, x1 * W, y1 * H)
+
+
+# ---------------------------------------------------------------- cards
+_bb = {}
+
+
+def card_box(kind, params, age=1.0):
+    """Solid box of a card in px, without its drop shadow. (The old lint measured the shadow: a panel ending at
+    y 1419 was refused as 1446, and the Dec 21 video that had scored 92 stopped building.)"""
+    p = {k: v for k, v in params.items() if k not in ('hide_captions', 'face_aware', 'lint_ok', 'caps_free', 'line_at')}
+    key = json.dumps([kind, p, age], sort_keys=True, default=str)
+    if key not in _bb:
+        gfx.SHADOW = False
+        try:
+            a = gfx.CARDS[kind](age, **p).getchannel('A')
+        finally:
+            gfx.SHADOW = True
+        _bb[key] = a.point(lambda v: 255 if v > 60 else 0).getbbox()
+    return _bb[key]
+
+
+def fit_card(kind, params):
+    """Return (params, note). Moves the card up, then shrinks it, until it ends above the app UI."""
+    if kind not in ('hook', 'text', 'title', 'suspense', 'rank') or params.get('zone') == 'under':
+        return params, None
+    limit = CAPS_FREE_MAX if params.get('caps_free') else UI_BOTTOM
+    bb = card_box(kind, params)
+    if not bb or bb[3] <= limit:
+        return params, None
+    p = dict(params)
+    was = bb[3]
+    if kind == 'rank':
+        p['y_shift'] = int(p.get('y_shift', 0)) - (bb[3] - limit)
+        return p, f'moved up {bb[3] - limit}px (ended at y={was})'
+    for sc in (1.0, .94, .88, .82, .76, .7):
+        q = dict(p, scale=sc) if sc < 1 else dict(p)
+        q.pop('y', None)
+        b = card_box(kind, q)
+        q['y'] = b[1] - max(0, b[3] - limit)
+        b = card_box(kind, q)
+        if b[3] <= limit and (q['y'] >= 960 or b[1] >= bb[1] - 90):
+            return q, f'moved to y={b[1]}-{b[3]}' + (f', scaled {sc:.2f}' if sc < 1 else '') + f' (ended at y={was})'
+    return q, f'moved to y={b[1]}-{b[3]}, scaled {sc:.2f} (ended at y={was})'
+
+
+def obstacles(t0, t1, cards, caps, cap_pref='lower'):
+    """[(y0, y1, what, x0, x1, start, end)] for every card/caption visible for 0.25 s+ inside [t0, t1]."""
+    out = []
+    low_busy = []
+    for s, e, kind, p in cards:
+        a, b = max(s, t0), min(e, t1)
+        if b - a < .25:
+            continue
+        bb = card_box(kind, p)
+        if bb:
+            out.append((bb[1], bb[3], f'{kind} card', bb[0], bb[2], a, b))
+        if not p.get('caps_free') or kind == 'cta':
+            low_busy.append((a, b, p.get('zone'), p.get('hide_captions', kind == 'hook') or kind == 'cta'))
+    for s, e, *_ in caps:
+        a, b = max(s, t0), min(e, t1)
+        if b - a < .1:
+            continue
+        hid = any(x < b and y > a and h for x, y, z, h in low_busy)
+        if hid:
+            continue
+        busy = {z for x, y, z, h in low_busy if x < b and y > a}
+        busy |= {'lower'} if busy & {'low', 'under'} else set()
+        order = cap_order(cap_pref)
+        z = next((z for z in order if z not in busy and not (z == 'top' and 'center' in busy)), None)
+        if z:
+            y0, y1 = CAP_BAND[z]
+            out.append((y0, y1, 'caption', 110, 930, a, b))
+    return out
+
+
+def overlaps(shot, t0, t1, obs, step=.1, frac=.05):
+    """Seconds each obstacle covers more than `frac` of the face: {what: (seconds, worst fraction)}."""
+    res = {}
+    if not info(shot):
+        return res
+    n = max(1, int((t1 - t0) / step))
+    for i in range(n):
+        t = (i + .5) * (t1 - t0) / n
+        f = face_px(shot, t, t1 - t0)
+        area = max(1, (f[2] - f[0]) * (f[3] - f[1]))
+        for y0, y1, what, x0, x1, a, b in obs:
+            if not (a <= t0 + t < b):
+                continue
+            top = f[1] + BROW * (f[3] - f[1]) if y0 < H * .25 else f[1]
+            ix = max(0, min(f[2], x1) - max(f[0], x0)); iy = max(0, min(f[3], y1) - max(top, y0))
+            fr = ix * iy / area
+            if fr > frac:
+                s, w = res.get(what, (0, 0))
+                res[what] = (round(s + (t1 - t0) / n, 2), round(max(w, fr), 2))
+    return res
+
+
+def _bands(obs, lo=FACE_TOP, hi=1500):
+    """Free vertical bands between the obstacles, tallest first."""
+    ys = sorted((y0, y1) for y0, y1, *_ in obs)
+    out, y = [], lo
+    for y0, y1 in ys:
+        if y0 - y > 200:
+            out.append((y, y0))
+        y = max(y, y1)
+    if hi - y > 200:
+        out.append((y, hi))
+    return sorted(out, key=lambda b: b[0] - b[1]) or [(lo, hi)]
+
+
+def _frame_for(box, lo, hi, shot, dur):
+    """Smallest [zoom, anchor] that puts the face between lo and hi for the whole move, or None."""
+    m = max(move_scale(shot, t, dur) for t in (0, dur * .5, dur))
+    inv = lambda y: (y - .5) / m + .5       # where a line must start so the camera move (about the centre) ends on y
+    lo, hi = (lo + (PAD if lo > FACE_TOP else 0)) / H, (hi - PAD) / H
+    lo, hi = (inv(lo) if lo < .5 else lo), (inv(hi) if hi > .5 else hi)
+    x0, y0, x1, y1 = box
+    y0 += BROW * (y1 - y0) if lo > .12 else 0
+    if lo <= y0 and y1 <= hi:
+        return [1.0, 0.0]
+    z = 1.04
+    while z <= MAX_FRAME + 1e-6:
+        a = (y1 * z - hi) / (z - 1)          # anchor at least this (chin above the card)
+        b = (y0 * z - lo) / (z - 1)          # anchor at most this (brow below the top band)
+        a, b = max(0.0, a), min(1.0, b)
+        if a <= b and (x1 - .5) * z * m + .5 <= 1.04 and (x0 - .5) * z * m + .5 >= -.04:
+            return [round(z, 2), round(min(b, a + .15 * (b - a)), 3)]
+        z += .02
+    return None
+
+
+def lower_cards(cards, t0, t1):
+    """Slide the text cards seen in [t0, t1] down to the bottom of the safe zone: more room for the face."""
+    moved = []
+    for i, (s, e, kind, p) in enumerate(cards):
+        if kind not in ('text', 'suspense') or p.get('zone') != 'lower' or p.get('caps_free') or min(e, t1) - max(s, t0) < .25:
+            continue
+        bb = card_box(kind, p)
+        if bb and bb[3] < UI_BOTTOM - 24:
+            cards[i] = (s, e, kind, dict(p, y=bb[1] + UI_BOTTOM - 10 - bb[3]))
+            moved.append(i)
+    return moved
+
+
+def solve(shot, t0, t1, obs, first=False):
+    """Fix one still shot in place. Returns a note for the log, or None when nothing had to change."""
+    rec = info(shot)
+    if not rec or shot.get('layout') == 'off':
+        return None
+    still = shot.get('type') == 'still'        # a clip or a talking shot is re-cropped by the compositor instead
+    dur = t1 - t0
+    if not overlaps(shot, t0, t1, obs) and not first:
+        return None
+    keep = {k: shot.get(k) for k in ('frame', 'zoom', 'move')}
+    zoom = shot.get('zoom')
+    hero = bool(zoom and zoom[0] > zoom[1] + .05)
+    if zoom and (not hero or not still):       # a hand-set constant zoom was a manual version of this solver
+        shot.pop('zoom')
+        hero = hero and still
+    if first and hero and not overlaps(shot, t0, t1, obs):
+        return None
+    # the spec's camera move first; if its 8% push eats the room, the gentler slide
+    moves = [shot.get('move')] + (['pan-left'] if still and shot.get('move', 'push') in ('push', 'pull') else [])
+    for mv, (lo, hi) in [(m, b) for m in moves for b in _bands(obs)]:
+        if mv:
+            shot['move'] = mv
+        shot.pop('frame', None)
+        fr = _frame_for(rec['box'], lo, hi, shot, dur)
+        if not fr:
+            continue
+        if fr[0] > 1 and still:
+            shot['frame'] = fr
+        elif fr[0] > 1:
+            shot['zoom'] = [fr[0], fr[0], fr[1], .1]
+        if hero:                    # open on the face as big as the free band allows, then ease out
+            x0, y0, x1, y1 = apply_frame(rec['box'], fr if fr[0] > 1 else None)
+            z0 = min(zoom[0], (hi - lo - 2 * PAD) / H / (y1 - y0), 1.0 / (x1 - x0))
+            if z0 < 1.06:
+                shot.pop('zoom', None)
+            else:
+                cy = min((hi - PAD) / H - (y1 - y0) * z0 / 2, max((lo + PAD) / H + (y1 - y0) * z0 / 2, (lo + hi) / 2 / H))
+                a = ((y0 + y1) / 2 * z0 - cy) / (z0 - 1)
+                shot['zoom'] = [round(z0, 2), 1.0, round(min(1.0, max(0.0, a)), 3), zoom[3]]
+        left = overlaps(shot, t0, t1, obs)
+        if not left:
+            return f'face kept clear: frame {fr}' + (f', open zoom {shot["zoom"]}' if hero and shot.get('zoom') else '')
+    for k, v in keep.items():       # no crop clears it: put the spec's own framing back and let preflight report it
+        if v is None:
+            shot.pop(k, None)
+        else:
+            shot[k] = v
+    return None
+
+
+def auto(shots, bounds, cards, caps, cap_pref='lower'):
+    """shots: spec shots in time order; bounds: [t0, t1, ...] seconds. cards: [(s, e, kind, params)] edited in place.
+    Returns the list of notes (what was changed)."""
+    notes = []
+    for i, (s, e, kind, p) in enumerate(cards):
+        q, n = fit_card(kind, p)
+        if n:
+            cards[i] = (s, e, kind, q)
+            notes.append(f'{kind} card at {s:.2f}s {n}')
+    for k, sh in enumerate(shots):
+        obs = obstacles(bounds[k], bounds[k + 1], cards, caps, shots[k].get('cap_zone') or cap_pref)
+        if info(sh) and overlaps(sh, bounds[k], bounds[k + 1], obs) and \
+                lower_cards(cards, bounds[k], bounds[k + 1]):
+            obs = obstacles(bounds[k], bounds[k + 1], cards, caps, shots[k].get('cap_zone') or cap_pref)
+        n = solve(sh, bounds[k], bounds[k + 1], obs, first=k == 0)
+        if n:
+            notes.append(f'shot {k} ({os.path.basename(sh.get("img") or sh.get("src") or "")}) {n}')
+    return notes
+
+#@@ FILE vstudio/montage.py
+#!/usr/bin/env python3
+"""montage: voice-less "what it must feel like..." reels. Clips cut to the beat, one typed caption on top, music,
+seamless loop back to the first shot. The talking-video engine (engine.py) is built around a voice clock; this is
+the no-voice mode.
+
+  python3 social/studio/vstudio/montage.py spec.json
+
+spec.json:
+{
+  "out": "out/nyc.mp4", "fps": 24,
+  "caption": "what it must feel like being a first-year IB analyst in NYC",
+  "music": "music.mp3", "music_start": 0.0, "bpm": 92,
+  "clips": [ {"src": "a.mp4", "beats": 3, "in": 0.2}, ... ],     # length in beats (or "dur" in seconds)
+  "loop": true                                                    # end on shot 1's opening frames
+}
+Rules baked in (from Bekir + the reference reel): hard cuts on the beat, 1.2-2 s per shot, caption types on in the
+first 1 s and stays in the top safe zone, no voice, loudness -14 LUFS.
+"""
+import json, math, os, subprocess, sys
+import numpy as np
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gfx
+
+W, H = 1080, 1920
+
+
+def caption_layer(text, n_chars):
+    """TikTok-style caption: white rounded box, black bold text, centred in the top safe zone"""
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    f = gfx.font(gfx.FONT_XB, 58)
+    lines = []
+    for para in text.split('\n'):          # a '\n' in the caption forces a line break
+        cur = ''
+        for w_ in para.split():
+            t = (cur + ' ' + w_).strip()
+            if d.textlength(t, font=f) > W - 200:
+                lines.append(cur); cur = w_
+            else:
+                cur = t
+        lines.append(cur)
+    # type-on: show n_chars of the full text, but lay out with the final line breaks (no reflow jitter)
+    shown, left = [], n_chars
+    for ln in lines:
+        shown.append(ln[:max(0, left)]); left -= len(ln) + 1
+    lh = 74
+    boxw = max(d.textlength(ln, font=f) for ln in lines) + 70
+    y0 = 250
+    x0 = (W - boxw) / 2
+    d.rounded_rectangle((x0, y0, x0 + boxw, y0 + lh * len(lines) + 34), 22, fill=(255, 255, 255, 240))
+    for i, ln in enumerate(shown):
+        tw = d.textlength(lines[i], font=f)
+        d.text(((W - tw) / 2, y0 + 16 + i * lh), ln, font=f, fill=(0, 0, 0, 255))
+    return im
+
+
+def main(spec_path):
+    sp = json.load(open(spec_path))
+    base = os.path.dirname(os.path.abspath(spec_path))
+    P = lambda p: p if os.path.isabs(p) else os.path.join(base, p)
+    fps = sp.get('fps', 24)
+    beat = 60.0 / sp['bpm'] if sp.get('bpm') else None
+    out = P(sp['out']); os.makedirs(os.path.dirname(out), exist_ok=True)
+    tmpd = out + '.parts'; os.makedirs(tmpd, exist_ok=True)
+    clips = list(sp['clips'])
+    if sp.get('loop'):
+        clips.append(dict(clips[0], beats=None, dur=sp.get('loop_tail', 0.5), loop=True))
+    parts, t = [], 0.0
+    bounds = []
+    for k, c in enumerate(clips):
+        dur = c['dur'] if c.get('dur') else c['beats'] * beat
+        n = int(round((t + dur) * fps)) - int(round(t * fps))       # frame-exact on the global clock
+        o = os.path.join(tmpd, f'{k:02d}.mp4')
+        # cover-fit, exact n frames from c['in']; no frame rate tricks (sources are already 24 fps)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(c.get('in', 0)), '-i', P(c['src']), '-an',
+                        '-vf', f'scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={fps},'
+                               f'tpad=stop_mode=clone:stop_duration=5', '-frames:v', str(n),
+                        '-c:v', 'libx264', '-crf', '12', '-pix_fmt', 'yuv420p', o], check=True)
+        parts.append(o); bounds.append((t, t + dur)); t += dur
+    total = t
+    lst = os.path.join(tmpd, 'list.txt')
+    open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
+    joined = os.path.join(tmpd, 'joined.mp4')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', joined], check=True)
+    # caption frames: type-on over the first ~1 s, then a static layer (written as a PNG sequence of changes only)
+    text = sp['caption']
+    type_s = sp.get('type_s', 1.0)
+    capd = os.path.join(tmpd, 'cap'); os.makedirs(capd, exist_ok=True)
+    nf = int(round(total * fps))
+    for i in range(nf):
+        tt = i / fps
+        # the loop tail repeats shot 1, where the caption is still typing: keep it full there (no flash)
+        nch = len(text) if (type_s <= 0 or tt > type_s) else int(len(text) * tt / type_s)
+        caption_layer(text, nch).save(os.path.join(capd, f'{i:05d}.png'))
+    music = P(sp['music'])
+    # film grade (Dec 9): medium-contrast curve + slight saturation + soft vignette. LAION aesthetic on NYC v3:
+    # 5.72 -> 5.82 (a teal/orange split-tone measured 5.73, not worth it). Captions stay ungraded (overlay after).
+    grade = {'film': 'curves=preset=medium_contrast,eq=saturation=1.08,vignette=PI/6,'}.get(sp.get('grade', 'film'), '')
+    vf = f'[0:v]{grade}null[g];[g][1:v]overlay=0:0:format=auto,format=yuv420p[v]'
+    fade = sp.get('music_fade', 0.4)
+    af = (f'[2:a]atrim=start={sp.get("music_start", 0)},asetpts=PTS-STARTPTS,atrim=0:{total},'
+          f'afade=t=in:d=0.05,afade=t=out:st={total - fade}:d={fade},loudnorm=I=-14:TP=-1.5:LRA=11,'
+          f'aresample=48000[a]')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', joined, '-framerate', str(fps), '-i', os.path.join(capd, '%05d.png'),
+                    '-i', music, '-filter_complex', vf + ';' + af, '-map', '[v]', '-map', '[a]',
+                    '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-r', str(fps), '-c:a', 'aac', '-b:a', '192k',
+                    '-movflags', '+faststart', '-t', f'{total:.3f}', out], check=True)
+    rep = dict(out=out, total=round(total, 3), fps=fps, shots=[dict(src=c['src'], t0=round(a, 3), t1=round(b, 3))
+                                                                  for c, (a, b) in zip(clips, bounds)])
+    json.dump(rep, open(out.replace('.mp4', '.report.json'), 'w'), indent=1)
+    print(json.dumps(rep, indent=1))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])
+
+#@@ FILE vstudio/picker.py
+"""Which format to make next, from our own view counts.
+
+  python3 social/studio/vstudio pick v1          ranking for the 12 PM ad
+  python3 social/studio/vstudio pick v2          ranking for the 6 PM rankings video
+
+Views come from godsquad/SCOREBOARD.md, the format of each post from godsquad/formats.json. With 1-4 posts a format,
+the plain average lies, so each one is pulled toward the slot's average until it has earned its own number (2 posts
+worth of pull), on a log scale (one lucky post counts less). The pick is a weighted draw: the best format wins most days
+and thin ones still get tried. Same date = same pick, so every bot that asks gets the same answer.
+"""
+import datetime, json, math, os, random, re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SQUAD = os.path.normpath(os.path.join(HERE, '..', '..', 'godsquad'))
+PULL = 2          # posts' worth of pull toward the slot average
+MIN_SD = .18      # log10: about 1.5x either way, the spread between posts of one format
+
+
+def views(board):
+    """{slug: total views, newest reading}. Rows of one video on one day are added up; an 'all' row replaces them."""
+    tot = {}
+    for ln in board.splitlines():
+        c = [x.strip().strip('*') for x in ln.strip().strip('|').split('|')]
+        if len(c) < 5 or not re.match(r'\d{4}-\d\d-\d\d$', c[0]) or not c[4].replace(',', '').isdigit():
+            continue
+        slug = re.split(r'[ *(]', c[1])[0]
+        n = int(c[4].replace(',', ''))
+        day, val = tot.get(slug, ('', 0))
+        if c[2] == 'all':
+            tot[slug] = (c[0], n)
+        elif day == c[0]:
+            tot[slug] = (day, val + n)
+        elif not day or c[0] > day:
+            tot[slug] = (c[0], n)
+    return {k: v for k, (_, v) in tot.items()}
+
+
+def rank(slot, tags, seen, date=None):
+    """[{format, n, avg, est, low, high, share}], best estimate first; share = how often the draw picks it."""
+    fm = {f: [] for f in tags['formats'][slot]}
+    for p in tags['posts']:
+        if p['slot'] == slot and p['slug'] in seen and p['format'] in fm:
+            fm[p['format']].append(math.log10(max(1, seen[p['slug']])))
+    every = [x for v in fm.values() for x in v]
+    if not every:
+        return [], None
+    # each format counts once, so four posts of a weak format don't drag down one never tried
+    means = [sum(v) / len(v) for v in fm.values() if v]
+    mu = sum(means) / len(means)
+    dev = [(x - sum(v) / len(v)) ** 2 for v in fm.values() for x in v if len(v) > 1]
+    free = sum(len(v) - 1 for v in fm.values() if len(v) > 1)
+    sd = max(MIN_SD, math.sqrt(sum(dev) / free) if free else MIN_SD)
+    between = max(sd, math.sqrt(sum((m - mu) ** 2 for m in means) / max(1, len(means) - 1)) if len(means) > 1 else sd)
+    post = {f: ((mu * PULL + sum(v)) / (PULL + len(v)), between / math.sqrt(1 + len(v) * PULL / 2)) for f, v in fm.items()}
+    rnd = random.Random(f'{slot}{date or datetime.date.today().isoformat()}')
+    draw = lambda r: max(post, key=lambda f: r.gauss(*post[f]))
+    pick = draw(rnd)
+    r2 = random.Random(1)
+    wins = [draw(r2) for _ in range(4000)]
+    rows = [{'format': f, 'n': len(fm[f]), 'avg': round(10 ** (sum(fm[f]) / len(fm[f]))) if fm[f] else None,
+             'est': round(10 ** m), 'low': round(10 ** (m - 1.28 * s)), 'high': round(10 ** (m + 1.28 * s)),
+             'share': round(100 * wins.count(f) / len(wins))} for f, (m, s) in post.items()]
+    return sorted(rows, key=lambda r: -r['est']), pick
+
+
+def show(slot, date=None, log=print):
+    tags = json.load(open(os.path.join(SQUAD, 'formats.json')))
+    seen = views(open(os.path.join(SQUAD, 'SCOREBOARD.md')).read())
+    rows, pick = rank(slot, tags, seen, date)
+    if not rows:
+        log(f'no numbers yet for {slot}'); return None
+    log(f'{"format":<22}{"posts":>6}{"typical":>9}{"expect":>8}{"80% range":>14}{"picked":>8}')
+    for r in rows:
+        log(f'{r["format"]:<22}{r["n"]:>6}{r["avg"] or "-":>9}{r["est"]:>8}{str(r["low"]) + "-" + str(r["high"]):>14}{r["share"]:>7}%')
+    log(f'\nmake today: {pick}  ({tags["formats"][slot][pick]})')
+    n = sum(r['n'] for r in rows)
+    if n < 20:
+        log(f'only {n} posts behind this: a lean, not a law. A core EARLY trend or a real news peg can beat it')
+    left = [k for k in seen if k.startswith('gs-') and k not in {p['slug'] for p in tags['posts']} | set(tags.get('not_ours', []))]
+    if left:
+        log('no format tag yet (add to formats.json): ' + ', '.join(left))
+    return pick
+
+#@@ FILE vstudio/pipeline.py
+"""The production line for one video: what is done, what is next, and the post / fix / hold decision.
+
+  python3 social/studio/vstudio next  <social/godsquad/DATE/v1>          the one next step, with its command
+  python3 social/studio/vstudio brief <.../v1>                           the blind judge's prompt (paste it into a subagent)
+  python3 social/studio/vstudio judge <.../v1> '{"fails":[{"item":"C1","why":"...","t":4.2}]}'     save a judge's answer
+  python3 social/studio/vstudio posted <.../v1> tiktok=123 instagram=456 facebook=789              mark it scheduled
+
+Why: a worker that restarts mid-run lost the thread for 11-14 hours on Dec 10, 13, 14 and 21 and missed the slot. The
+whole state is in the video's folder, so whoever picks it up runs `next`, does that one step, and repeats
+until it says DONE. Nothing depends on what a session remembers.
+
+The verdict is math, not mood. One blind judge swings by about 10 points on the same video (Dec 10-21: 63/81, 90/83,
+95/92, 85/75), so a score near the bar gets a second blind judge and the two are averaged. Truth items (A1-A5) are
+never averaged away: one judge flagging one costs its full points. The best build is the one that posts, not the last.
+"""
+import datetime, glob, hashlib, json, os, re, shutil, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [p for p in (HERE, os.path.dirname(HERE)) if p not in sys.path]
+from preflight import GATE, POINTS  # noqa: E402
+
+BAR = 80
+GRAY = (68, 90)          # one judge in here is not enough evidence either way
+MAX_BUILDS = 2           # first build + one fix round
+SLOTS = {'v1': '12:00', 'v2': '18:00'}
+NETS = ('tiktok', 'instagram', 'facebook')
+ITEMS = '|'.join(POINTS)
+
+
+def _load(p, default=None):
+    try:
+        with open(p) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def paths(d):
+    d = os.path.abspath(d if os.path.isdir(d) else os.path.dirname(d))
+    spec = os.path.join(d, 'spec.json')
+    s = _load(spec, {})
+    out = os.path.normpath(os.path.join(d, s.get('out', 'out/video.mp4')))
+    return d, spec, s, out
+
+
+def build_id(d, spec):
+    """Same spec + same voice = same build."""
+    h = hashlib.sha1(json.dumps({k: v for k, v in spec.items() if k not in ('credits', 'title')}, sort_keys=True).encode())
+    vo = os.path.normpath(os.path.join(d, (spec.get('voice') or {}).get('file') or 'vo.mp3'))
+    if os.path.exists(vo):
+        h.update(open(vo, 'rb').read())
+    return h.hexdigest()[:8]
+
+
+def keep_build(d, spec, out):
+    """Called after each build: keep every version, so the best one can post even if the fix round made it worse."""
+    b = build_id(d, spec)
+    k = os.path.join(os.path.dirname(out), 'builds')
+    os.makedirs(k, exist_ok=True)
+    shutil.copy(out, os.path.join(k, b + '.mp4'))
+    log = os.path.join(d, 'builds.json')
+    bs = [x for x in _load(log, []) if x['id'] != b] + [{'id': b, 'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')}]
+    json.dump(bs, open(log, 'w'), indent=1)
+    shutil.copy(os.path.join(d, 'spec.json'), os.path.join(d, f'spec-{b}.json'))
+    return b
+
+
+# ---------------------------------------------------------------- verdict
+def points(fails):
+    return 100 - sum(POINTS.get(i, 0) for i in {f['item'] for f in fails})
+
+
+def combine(judges):
+    """[{'fails': [...]}, ...] -> average score, with any flagged truth item (A*) counted against every judge."""
+    if not judges:
+        return None
+    truth = [f for j in judges for f in j.get('fails', []) if f['item'].startswith('A')]
+    return round(sum(points(j.get('fails', []) + truth) for j in judges) / len(judges), 1)
+
+
+def verdict(builds):
+    """builds: [(id, [judge, ...]), ...] oldest first -> (action, build id, score, why)
+    action: judge | judge again | fix | post | hold"""
+    if not builds:
+        return 'build', None, None, 'nothing built yet'
+    b, js = builds[-1]
+    if not js:
+        return 'judge', b, None, 'no blind score yet'
+    s = combine(js)
+    if len(js) == 1 and GRAY[0] <= s < GRAY[1]:
+        return 'judge again', b, s, f'{s} is inside the noise band {GRAY[0]}-{GRAY[1]}: get a second blind judge'
+    scored = [(combine(j), k, i) for k, (i, j) in enumerate(builds) if j]
+    best = max(scored)
+    if best[0] >= BAR:
+        return 'post', best[2], best[0], f'best build {best[2]} averages {best[0]} (bar {BAR})'
+    if len(scored) < MAX_BUILDS:
+        return 'fix', b, s, f'{s} is under {BAR}: one fix round'
+    return 'hold', best[2], best[0], f'best of {len(scored)} judged builds is {best[0]}, under {BAR}'
+
+
+def judges_of(d, b):
+    return [_load(p, {}) for p in sorted(glob.glob(os.path.join(d, f'judge-{b}-*.json')))]
+
+
+def save_judge(d, text):
+    d, spec_p, spec, out = paths(d)
+    j = json.loads(re.search(r'\{.*\}', text, re.S).group(0))
+    fails = j.get('fails')
+    if not isinstance(fails, list):
+        raise SystemExit('judge answer needs a "fails" list (empty = a clean 100)')
+    bad = [f.get('item') for f in fails if f.get('item') not in POINTS]
+    if bad:
+        raise SystemExit(f'unknown rubric item(s) {bad}: use {ITEMS}')
+    b = build_id(d, spec)
+    n = len(judges_of(d, b)) + 1
+    json.dump(j, open(os.path.join(d, f'judge-{b}-{n}.json'), 'w'), indent=1, ensure_ascii=False)
+    return b, n, points(fails)
+
+
+BRIEF = '''You are a blind judge of one short vertical video. You did not make it. Do not read any other file in its folder
+(no spec, no report, no other judge) and do not ask the maker anything.
+
+Watch:  {mp4}
+Sheet:  {sheet}   (frames every 0.5 s for 3 s, then every 2 s, with the words being said)
+Post text: {caps}
+Rubric: {rubric}
+
+How: read the rubric, look at the sheet, pull extra full-size frames with ffmpeg wherever something looks off, and
+transcribe the audio (faster-whisper small.en) to check every word. Score only what a viewer sees or hears. An item
+fails only when you can point at the second and say what is wrong; taste is not a fail. Items about posting settings
+(A4, B3, F3) are not visible here: leave them out.
+
+Answer with JSON only:
+{{"fails": [{{"item": "C1", "t": 4.2, "why": "rank card covers his mouth"}}], "best": "strongest moment", "worst": "weakest moment"}}
+Allowed items: {items}. No fails = {{"fails": []}}.'''
+
+
+def brief(d):
+    d, _, _, out = paths(d)
+    caps = ', '.join(sorted(glob.glob(os.path.join(d, 'caption-*.txt')))) or '(not written yet: skip F1/F2 post-text checks)'
+    return BRIEF.format(mp4=out, sheet=os.path.splitext(out)[0] + '.sheet.jpg', caps=caps, items=ITEMS,
+                        rubric=os.path.normpath(os.path.join(HERE, '..', '..', 'RUBRIC.md')))
+
+
+# ---------------------------------------------------------------- state machine
+def _clock_left(d, now=None):
+    v = os.path.basename(d)
+    m = re.search(r'(\d{4}-\d\d-\d\d)', d)
+    if v not in SLOTS or not m:
+        return ''
+    try:
+        from zoneinfo import ZoneInfo
+        tz = ZoneInfo('America/New_York')
+    except Exception:
+        return ''
+    slot = datetime.datetime.strptime(f'{m.group(1)} {SLOTS[v]}', '%Y-%m-%d %H:%M').replace(tzinfo=tz)
+    left = (slot - (now or datetime.datetime.now(tz))).total_seconds() / 3600
+    if left < 0:
+        return f'{SLOTS[v]} ET slot passed {-left:.1f} h ago: use the next free window tonight or tomorrow (slots.py)'
+    return f'{left:.1f} h to the {SLOTS[v]} ET slot'
+
+
+def status(d, analyze=None):
+    """(stage, what to do, command)"""
+    d, spec_p, spec, out = paths(d)
+    me = 'python3 social/studio/vstudio'
+    rel = os.path.relpath(d, os.path.normpath(os.path.join(HERE, '..', '..', '..')))
+    ids = _load(os.path.join(d, 'posted.json'), {}) or {}
+    if ids and all(ids.get(n) for n in NETS):
+        return 'DONE', 'scheduled: ' + ', '.join(f'{k} {v}' for k, v in ids.items()), ''
+    if ids:   # Dec 27: one id used to read as DONE, so a restart between creates left IG/FB unscheduled
+        import schedule
+        net, what = schedule.next_step(d)
+        return 'POST', 'PART-SCHEDULED, finish it now: ' + what, f'{me} schedule {rel}'
+    rep = os.path.join(d, 'report.md')
+    if os.path.exists(rep) and re.search(r'\b(HELD|POSTED|SCHEDULED|DEFERRED)\b', open(rep).read()[:900]):
+        return 'DONE', 'report.md closes this video', ''
+    if not spec:
+        return 'SPEC', 'no spec.json: write the script + spec (README "Story rules"; stills from one set)', f'{me} stills'
+    vo = os.path.normpath(os.path.join(d, spec['voice']['file']))
+    words = os.path.normpath(os.path.join(d, spec['voice'].get('words') or 'words.json'))
+    b = build_id(d, spec)
+    built = os.path.exists(out) and _load(os.path.splitext(out)[0] + '.report.json', {}).get('build') == b
+    if not built:
+        if analyze is None:
+            from preflight import analyze
+        r = analyze(spec_p)
+        if r['score_max'] < GATE:
+            return 'FIX SPEC', f'best possible score is {r["score_max"]} (need {GATE}+): ' + '; '.join(f'{f["item"]} {f["msg"]}' for f in r['fails'])[:900], f'{me} preflight {rel}/spec.json --fix'
+        if not os.path.exists(vo):
+            return 'VOICE', f'script passes preflight at {r["score_max"]}: buy ONE Liam take (about {r["voice_credits_est"]} credits), save {rel}/vo.mp3 + words.json (word timings), commit both right away', f'{me} hear {rel}/spec.json'
+        if not os.path.exists(words):
+            return 'WORDS', 'vo.mp3 has no word timings', f'{me} hear {rel}/spec.json --save'
+        return 'BUILD', f'preflight {r["score_max"]}', f'{me} build {rel}/spec.json'
+    bs = [x['id'] for x in _load(os.path.join(d, 'builds.json'), [])]
+    act, bid, s, why = verdict([(i, judges_of(d, i)) for i in bs])
+    if act in ('judge', 'judge again'):
+        return 'JUDGE', why + ': start a fresh blind subagent with the brief, save its JSON', f"{me} brief {rel}   then   {me} judge {rel} '<json>'"
+    if act == 'fix':
+        fl = [f'{f["item"]} {f.get("t", "")}s {f.get("why", "")}' for j in judges_of(d, bid) for f in j.get('fails', [])]
+        return 'FIX', why + '. Fix only these, touch nothing that passed: ' + '; '.join(fl)[:900], f'{me} build {rel}/spec.json'
+    if act == 'post' and _load(os.path.join(d, 'schedule.json')):
+        import schedule
+        return 'POST', f'{why}. ' + schedule.next_step(d)[1], f'{me} schedule {rel}'
+    if act == 'post':
+        return 'POST', f'{why}. SCHEDULE NOW (Bekir, Dec 22: as soon as the judges pass, for the slot time; do not wait). File: {os.path.relpath(os.path.join(os.path.dirname(out), "builds", bid + ".mp4"), os.path.dirname(os.path.dirname(os.path.dirname(HERE))))}. AI labels on, cover at 1000 ms, first comment = the caption link. Host it, then {me} schedule {rel} --media <url> prints each call', f'{me} schedule {rel} --media <hosted url>'
+    return 'HOLD', why + ': do not post. Write report.md with the word HELD and a REEVALUATIONS.md entry', ''
+
+
+def show(d, log=print):
+    st, what, cmd = status(d)
+    left = '' if st == 'DONE' else _clock_left(os.path.abspath(d))
+    log(f'{os.path.relpath(os.path.abspath(d))}: {st}' + (f'   ({left})' if left else ''))
+    log('  ' + what)
+    if cmd:
+        log('  run: ' + cmd)
+    return st
+
+
+def posted(d, pairs):
+    d = paths(d)[0]
+    ids = dict(p.split('=', 1) for p in pairs)
+    p = os.path.join(d, 'posted.json')
+    json.dump({**_load(p, {}), **ids}, open(p, 'w'), indent=1)
+    return ids
+
+
+
+
+def ahead(root, start, days=3):
+    """Which of the next `days` dates already have V1/V2 scheduled on all 3 networks (posted.json).
+    Returns [(date, kind, 'done'|'part'|'built'|'brief'|'none')]. APOLLO/ATHENA read it first:
+    'done' = skip; anything else = the next D-1 buffer to build (Dec 26: Dec 26+27 V1 were done, no build)."""
+    import datetime as _dt
+    d0 = _dt.date.fromisoformat(start)
+    out = []
+    for i in range(days):
+        day = (d0 + _dt.timedelta(days=i)).isoformat()
+        for kind in ('v1', 'v2'):
+            f = os.path.join(root, day, kind)
+            ids = _load(os.path.join(f, 'posted.json'), {})
+            n = sum(1 for k in NETS if ids.get(k))
+            sib = [_load(os.path.join(g, 'posted.json'), {}) for g in sorted(glob.glob(f + '-*'))]   # Dec 27: two bots, one slot
+            if any(all(x.get(k) for k in NETS) and not x.get('moved_to') for x in sib): st = 'done'
+            elif ids.get('moved_to'): st = 'moved->' + ids['moved_to']   # Dec 27: md-10x built for Dec 29, slot taken, posted Dec 30
+            elif n == 3: st = 'done'
+            elif n: st = 'part'
+            elif os.path.exists(os.path.join(f, 'builds.json')): st = 'built'
+            elif os.path.exists(os.path.join(root, day, 'brief.md')): st = 'brief'
+            else: st = 'none'
+            out.append((day, kind, st))
+    return out
+
+#@@ FILE vstudio/preflight.py
+"""Preflight: score a video against RUBRIC.md from its spec, before any credits or render time are spent.
+
+Every check here is a miss a blind critic really docked on a past video (Dec 10-21, 2026); the note next to each says
+which. It reports ALL problems at once with the points they cost, instead of stopping at the first one, and gives the
+best score the video can still get. A script with no voice yet is checked with estimated word timings, so the
+expensive step (the ElevenLabs take) happens after the script is right, not before.
+
+  python3 social/studio/vstudio preflight <spec.json> [--fix]     draft or voiced spec -> score, problems, fixes
+  python3 social/studio/vstudio stills [set or mood word]         which Jake stills fit together
+
+--fix writes the safe repairs into the spec (fictional label, CTA wording, punch beats on long holds).
+"""
+import glob, json, os, re, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+STUDIO = os.path.dirname(HERE)
+sys.path[:0] = [p for p in (HERE, STUDIO) if p not in sys.path]
+import engine, gfx, layout, voice  # noqa: E402
+
+POINTS = {**{k: 5 for k in 'A1 A2 A3 A4 A5 B1 B2 B3 C1 C2 C3 C4 C5 D1 D2 E1 E2 E3'.split()}, 'F1': 3, 'F2': 3, 'F3': 4}
+GATE = 90        # build refuses under this: critics find ~10 more points on top of what a spec shows, and the bar is 80
+JOKE_SFX = re.compile(r'rimshot|ooh|scratch|womp|boing|fail|buzzer|laugh|gasp|crickets|ding|pop|aww|bonk|sad', re.I)
+CONFLICT = re.compile(r"\b(wrong|trap|mistake|never|stop|lie|myth|vs\.?|beats?|lost|crash|why|secret|guess|roast(ed)?|froze|quit|"
+                      r"blank|ghosted|panic(ked)?|worst|best|top|only|zero|no|nobody|dropped|tied|fail(ed)?|broke|paid|vibes|"
+                      r"negative|half|twice|hundred|thousand|million|billion|trillion)\b", re.I)
+PROMISE = re.compile(r"\b(get the job|land (the|an|your) (job|offer|internship)|guarantee|you will get|real interview question|100% free|"
+                     r"completely free|no paywall)\b", re.I)
+# words that got lost under the bed before (engine.clear_mix now catches and fixes this after the mix)
+MISHEARD = {'elite': '"the lead" (Dec 21)', 'movers': '"David Hovers" (Dec 11)'}
+
+
+def est_words(script):
+    """Word timings for a script nobody has voiced yet. Fitted on 637 Liam words after pause tightening (Dec 10-21)."""
+    out, t = [], 0.05
+    for w in script.split():
+        core = re.sub(r'\W', '', w)
+        d = .059 + .058 * max(1, len(core))
+        out.append([w, round(t, 3), round(t + d, 3)])
+        t += d + (.163 if w[-1] in '.!?' else .129 if w[-1] in ',:;' else .059)
+    return out
+
+
+def _prev_specs(path, days=4):
+    me = os.path.abspath(path)
+    root = os.path.dirname(os.path.dirname(os.path.dirname(me)))
+    out = []
+    for p in sorted(glob.glob(os.path.join(root, '20??-??-??', 'v?', 'spec.json')), reverse=True):
+        if p != me and p < me:
+            out.append(p)
+    return out[:days * 2]
+
+
+def _cap(s):
+    return s.get('type') == 'clip' and bool(re.search(r'(^|/)cap/|capture|sitecap', str(s.get('src'))))
+
+
+def _events(shots, sec, cards, total):
+    """Times when something new hits the eye: cuts, punch-ins, cards landing, end-card lines and beats."""
+    ev = [0.0, total]
+    for k, s in enumerate(shots):
+        ev.append(sec[k])
+        if s.get('punch_rel') is not None:
+            ev.append(sec[k] + s['punch_rel'])
+        z = s.get('zoom')
+        if z and abs(z[0] - z[1]) > .05:
+            ev.append(sec[k] + z[3])
+    for s, e, kind, p in cards:
+        ev.append(s)
+        if kind == 'cta':
+            at = p.get('line_at') or [0]
+            ev += [s + a for a in at]
+            t = s + max(at) + gfx.CTA_PULSE
+            while t < e:
+                ev.append(t); t += gfx.CTA_PULSE
+    return sorted({round(min(max(x, 0), total), 2) for x in ev})
+
+
+def quiet_lines(x, words, sr, gap=0.6, db=10.0):
+    """Lines (words split at pauses or sentence ends) whose RMS sits `db` or more under the median line.
+    A multi-voice track is stitched by hand (narrator + Jake + Maya); one take can arrive 25 dB quieter (Ep 11)."""
+    import numpy as np
+    lines, cur = [], []
+    for w in words:
+        if cur and (w[1] - cur[-1][2] > gap or cur[-1][0].endswith(('.', '?', '!'))) and len(cur) >= 3:
+            lines.append(cur); cur = []
+        cur.append(w)
+    if cur:
+        lines.append(cur)
+    lev = []
+    for ln in lines:
+        seg = np.asarray(x[int(ln[0][1] * sr):int(ln[-1][2] * sr)], dtype=np.float64)
+        if len(seg) > sr // 10:
+            lev.append((' '.join(w[0] for w in ln), 20 * np.log10(np.sqrt((seg ** 2).mean()) + 1e-9)))
+    if len(lev) < 3:
+        return []
+    med = float(np.median([l for _, l in lev]))
+    return sorted([(t, med - l) for t, l in lev if med - l >= db], key=lambda r: -r[1])
+
+
+def analyze(path, auto=True, words=None):
+    spec = engine.load_spec(path)
+    fails, warns, notes = [], [], []
+    F = lambda item, msg, fix='': fails.append({'item': item, 'msg': msg, 'fix': fix})
+    Wn = lambda item, msg, fix='': warns.append({'item': item, 'msg': msg, 'fix': fix})
+    # ---- voice or estimate
+    v = spec['voice']
+    draft = words is None and not (os.path.exists(v['file'] or '') and v.get('words') and os.path.exists(v['words']))
+    script = spec.get('script', '')
+    if words is not None:
+        vo_dur = words[-1][2]
+    elif draft:
+        words = est_words(script)
+        vo_dur = words[-1][2] if words else 0
+    else:
+        x = voice.decode(v['file'], 8000)
+        t = v.get('tighten', {'max_gap': .32, 'keep': .2})
+        words = voice.load_words(v['words'])
+        if t:
+            x, words = voice.tighten(x, words, t.get('max_gap', .32), t.get('keep', .2), sr=8000, hold=t.get('hold'))
+        vo_dur = len(x) / 8000
+        quiet = quiet_lines(x, words, 8000)
+        if quiet:
+            F('V1', f'"{quiet[0][0][:40]}" is {quiet[0][1]:.0f} dB under the rest of the voice (Whisper and viewers lose it)',
+              'raise that take before mixing (KUBRICK Ep 11: Maya\'s line came back at -52 dB RMS, QA heard nothing)')
+    total = vo_dur + spec.get('tail', .5)
+    said = ' '.join(w[0] for w in words)
+    clock = engine.Clock(words, total)
+    # ---- timeline
+    try:
+        order = sorted(spec['shots'], key=lambda s: clock(s.get('at', 0)))
+        starts = [clock(s.get('at', 0)) for s in order]
+        cards = engine.resolve_cards(spec, clock, words, order, starts)
+        for s in order:
+            if s.get('punch') is not None:
+                clock(s['punch'])
+        for s in spec.get('sfx', []):
+            clock(s['at'])
+    except (ValueError, IndexError) as e:
+        return {'spec': path, 'draft': draft, 'score_max': 0, 'fails': [{'item': 'BUILD', 'msg': str(e), 'fix': 'fix the anchor word'}],
+                'warns': [], 'auto': [], 'length': round(total, 1), 'words': len(words)}
+    # ---- anchors (ATHENA, Dec 23): "w:Public." also matched the "public" in the hook line and flashed the
+    # answer board in second 1. A shot that resolves earlier than the shot listed before it is almost always
+    # an unnumbered anchor hitting an earlier copy of its word.
+    listed = spec['shots']
+    for k in range(1, len(listed)):
+        a, b = listed[k - 1].get('at', 0), listed[k].get('at', 0)
+        ta, tb = clock(a), clock(b)
+        if tb < ta:
+            ref = str(b)
+            word = ref[2:].split('#')[0].rstrip('+-0123456789.') if ref.startswith('w:') else ref
+            n = sum(1 for w in words if engine._norm(w[0]) == engine._norm(word.split('-')[0])) if ref.startswith('w:') else 0
+            Wn('ANCH', f'shot {k} ({ref}) lands at {tb:.1f}s, before shot {k - 1} ({a}) at {ta:.1f}s'
+               + (f': "{word}" is said {n}x' if n > 1 else ''), 'number the anchor, e.g. w:Word#2, or reorder the shots')
+    starts[0] = 0.0
+    sec = [round(x * 30) / 30 for x in starts] + [round(total * 30) / 30]
+    shots = order
+    for k, s in enumerate(shots):
+        if s.get('punch') is not None:
+            s['punch_rel'] = clock(s['punch']) - sec[k]
+    caps = engine.chunk_captions(words, spec.get('captions', {}), total, sec[1:-1])
+    pref = spec.get('captions', {}).get('zone', 'lower')
+    if auto and spec.get('auto_layout', True):
+        notes = layout.auto(shots, sec, cards, caps, pref)
+    missing = sorted({s.get('img') or s.get('src') for s in shots if (s.get('img') or s.get('src')) and
+                      not os.path.exists(s.get('img') or s.get('src'))})
+
+    # ---- acting: a typo in a mood would quietly play him deadpan; a new still without a rig only gets a camera move
+    import acting
+    from act import KEYS, MOODS
+    for k, s in enumerate(shots):
+        if s.get('type') != 'still' or s.get('act') is False or spec.get('act') is False or not layout.info(s):
+            continue
+        a = s.get('act'); m = a if isinstance(a, str) else a.get('mood') if isinstance(a, dict) else None
+        if m and m not in MOODS and not any(re.search(q, m.lower()) for _, q in KEYS):
+            Wn('ACT', f'shot {k}: mood "{m}" is not one he can play', 'use one of: ' + ', '.join(MOODS))
+        if os.path.exists(s.get('img') or '') and not acting.rigged(s['img']) and acting.rig_row(s['img']).get('rig') is not False:
+            Wn('ACT', f'shot {k}: {os.path.basename(s["img"])} has no rig, so he only gets a camera move', 'bash social/studio/jakerig/add.sh ' + os.path.basename(s['img']))
+
+    # ---- measure every card once
+    meas = []
+    for s, e, kind, p in cards:
+        gfx.FIT_LOG = []
+        bb = layout.card_box(kind, dict(p, _m=len(meas)), 3.0)
+        sizes, gfx.FIT_LOG = gfx.FIT_LOG, None
+        meas.append((s, e, kind, p, bb, sizes))
+    text_of = lambda p, kind: ' '.join(str(t[0] if isinstance(t, (list, tuple)) else t) for t in p.get('lines') or []) + ' ' + \
+        ' '.join(str(p.get(k) or '') for k in ('rank', 'name', 'sub', 'change', 'header', 'note', 'l1', 'l2'))
+    all_text = ' '.join(text_of(p, k) for _, _, k, p in cards)
+
+    # ================= A truth
+    stats = [(s, k, p) for s, e, k, p in cards if k in ('text', 'rank', 'title') and re.search(r'\d', text_of(p, k))
+             and not re.search(r'fictional|level 1|min\b', text_of(p, k), re.I)]
+    if stats and not any(p.get('source') for _, _, p in stats):
+        # a calculator result shown over the calculator is its own source; a survey, a rank or a pay figure is not
+        hard = any(k != 'text' or re.search(r'median|average|survey|salary|pay\b|rank|#\d|T-\d|\bof \d+', text_of(p, k), re.I) for _, k, p in stats)
+        (F if hard else Wn)('A1', f'{len(stats)} number card(s) and no source on screen', 'add "source": "..." to the first number card (Dec 21)')
+    m = PROMISE.search(said + ' ' + script + ' ' + all_text)
+    if m:
+        F('A2', f'banned promise or claim: "{m.group(0)}"', 'say what the tool does, never the result')
+    jake = [s for s in shots if s.get('type') in ('still', 'clip', 'talk', 'puppet') and (layout.info(s) or 'jake' in str(s).lower())]
+    if (jake or 'jake' in said.lower()) and not re.search(r'fictional', all_text, re.I):
+        F('A5', 'no "Jake is fictional" line on screen', 'hook card: "note": "Jake is fictional · AI-generated" (Dec 10, 16, 21)')
+
+    # ================= B hook
+    early = [x for x in meas if x[0] <= 1.0]
+    ht = ' '.join(re.sub(r'\b(jake is fictional|ai-generated)\b', '', text_of(p, k), flags=re.I) for _, _, k, p, _, _ in early)
+    big = max((sz for x in early for t, sz in x[5]), default=0)
+    if not early:
+        F('B2', 'no text on screen in the first second', 'hook card from 0 with the number or the conflict in it')
+    else:
+        if not re.search(r'[\d$%]', ht) and not CONFLICT.search(ht) and '?' not in ht:
+            F('B2', f'hook text has no number, conflict or question: "{ht.strip()}"', 'put the number or the twist in the hook line (Dec 21: held at 72)')
+        elif big < 56:
+            F('B2', f'hook text renders at {big}px', 'max 16 characters a line, 2-3 lines, or "sizes": [110, 150] (Dec 15: ~50px was docked)')
+        elif big < 80:
+            Wn('B2', f'hook text renders at {big}px (aim for 80+)', 'shorter lines, or "sizes"')
+        if early[0][0] > .1:
+            Wn('B1', f'hook card lands at {early[0][0]:.1f}s, not on frame 1', '"from": 0')
+    first = shots[0]
+    if first['type'] in ('still', 'clip', 'talk') and first['type'] == 'still' and not layout.info(first):
+        Wn('B1', 'first frame is not a known Jake face', 'open on a library still or add its face box to faces.json')
+
+    # ================= C picture
+    hair = {}
+    for k, s in enumerate(shots):
+        obs = layout.obstacles(sec[k], sec[k + 1], cards, caps, shots[k].get('cap_zone') or pref)
+        for what, (secs, worst) in layout.overlaps(s, sec[k], sec[k + 1], obs).items():
+            if secs >= .35 and worst >= .08:
+                F('C1', f'{what} covers {worst:.0%} of his face for {secs:.1f}s in shot {k} ({os.path.basename(s.get("img") or s.get("src") or "")}, {sec[k]:.1f}s)',
+                  'use a still with the face higher or smaller (vstudio stills), or shorten the card')
+        # KUBRICK Ep 10 (Dec 27): Ep 9's doc card brushed the top of Jake's hair at 3 s and passed, because the face box starts
+        # at the brow. HAIR = the band above the brow (45% of the face height); a card sitting in it for 0.3 s+ is flagged,
+        # and so is a card over a second face in the still (faces.json "others": Priya, Dev, Chloe).
+        rec = layout.info(s)
+        if rec and s.get('type', 'still') in ('still', 'talk'):
+            n = max(1, int((sec[k + 1] - sec[k]) / .1))
+            for i in range(n):
+                t = (i + .5) * (sec[k + 1] - sec[k]) / n
+                f = layout.face_px(s, t, sec[k + 1] - sec[k])
+                fh = f[3] - f[1]
+                for y0, y1, what, x0, x1, a, b in obs:
+                    if what == 'caption' or not (a <= sec[k] + t < b):
+                        continue
+                    if min(f[2], x1) - max(f[0], x0) > .2 * (f[2] - f[0]) and y1 > f[1] - .45 * fh and y0 < f[1]:
+                        hair.setdefault((k, what), [0, sec[k] + t])[0] += (sec[k + 1] - sec[k]) / n
+            for ob in rec.get('others') or []:
+                sh = dict(s, face=ob)
+                for what, (secs, worst) in layout.overlaps(sh, sec[k], sec[k + 1], obs).items():
+                    if secs >= .35 and worst >= .15 and what != 'caption':
+                        Wn('C1', f'{what} covers {worst:.0%} of the second face in shot {k} for {secs:.1f}s', 'move the card off Priya/Dev/Chloe too')
+    for (k, what), (secs, at) in hair.items():
+        if secs >= .3:
+            Wn('C1', f'{what} sits on Jake\'s hair in shot {k} for {secs:.1f}s (from {at:.1f}s)', 'move the card up/down or start the shot tighter (Ep 9 doc card, Dec 25)')
+    for i, a in enumerate(meas):
+        for b in meas[i + 1:]:
+            lap = min(a[1], b[1]) - max(a[0], b[0])
+            if lap < .2 or not a[4] or not b[4]:
+                continue
+            ix = min(a[4][2], b[4][2]) - max(a[4][0], b[4][0]); iy = min(a[4][3], b[4][3]) - max(a[4][1], b[4][1])
+            if ix > 0 and iy > 12:
+                F('C1', f'{a[2]} card "{text_of(a[3], a[2]).strip()[:28]}" and {b[2]} card "{text_of(b[3], b[2]).strip()[:28]}" overlap {iy}px for {lap:.1f}s',
+                  'different zones, or end one before the other starts')
+        if a[2] == 'hook' and a[3].get('hide_captions') is False:
+            F('C1', 'captions repeat the hook card under it', 'drop "hide_captions": false (Dec 16, 21)')
+        # KUBRICK Ep 10: Ep 9 hid "Pencils down. He is free." under the associate's email (hide_captions on a notif)
+        if a[2] not in ('hook', 'cta') and a[3].get('hide_captions'):
+            lost = [c for c in caps if c[0] < a[1] - .1 and c[1] > a[0] + .1]
+            if lost:
+                Wn('C5', f'{a[2]} card at {a[0]:.1f}s hides {len(lost)} caption(s) of spoken words', 'drop "hide_captions" (captions move to the free band)')
+    # KUBRICK Ep 10: "The car home." vanished: a text card held the lower band and the chat card the top band, so the
+    # caption had nowhere to go (no card asked to hide it)
+    for c in caps:
+        mid = (c[0] + c[1]) / 2
+        on = [(k_, p_) for s_, e_, k_, p_ in cards if s_ <= mid < e_]
+        if any(p_.get('hide_captions', k_ == 'hook') or k_ == 'cta' for k_, p_ in on):
+            continue
+        busy = {p_.get('zone') for k_, p_ in on if not p_.get('caps_free')}
+        busy |= {'lower'} if busy & {'low', 'under'} else set()
+        if 'lower' in busy and ('top' in busy or 'center' in busy):
+            Wn('C5', f'caption "{c[2]}" at {c[0]:.1f}s has no free band (cards fill top and lower)', 'end one card earlier')
+    for s, e, kind, p, bb, sizes in meas:
+        k = max(i for i, x in enumerate(sec[:-1]) if x <= s + .05)
+        if _cap(shots[k]) and bb and kind in ('text', 'title', 'rank') and bb[1] < 1100 and bb[3] > 420 and not p.get('caps_free'):
+            Wn('C1', f'{kind} card "{text_of(p, kind).strip()[:30]}" sits on the site capture and cuts its text', 'zone "low" (under the window) or a color shot behind it (Dec 10, 13)')
+        if bb and bb[3] > layout.UI_BOTTOM + 4:
+            F('C2', f'{kind} card "{text_of(p, kind).strip()[:30]}" ends at y={bb[3]}, under the app caption', 'shorter lines or fewer of them')
+        if bb and bb[2] > 960 and bb[3] > 1100:
+            F('C2', f'{kind} card reaches x={bb[2]}, under the like/share buttons', 'zone "lower"')
+        small = [(t, z) for t, z in sizes if z < 34 and not str(t).lower().startswith('source') and t not in (p.get('source'), p.get('header'))]
+        if small:
+            F('C4', f'{kind} card text at {small[0][1]}px: "{small[0][0][:40]}"', 'shorter text or a bigger size (34px minimum)')
+    _stills(shots, sec, words, said, path, F, Wn, series=bool(spec.get('series')))
+    if spec.get('series'):
+        _fresh(shots, path, F, Wn)
+    for s, e, txt, hl in caps:
+        bare = txt.strip()
+        if engine._norm(bare) in engine.STOP and len(bare.split()) == 1:
+            hidden = any(a <= s < b and (k in ('cta', 'hook')) for a, b, k, p in cards)
+            if not hidden:
+                F('C4', f'orphan caption "{bare}" at {s:.1f}s', 'add a "phrases" pair that keeps it with the next word (Dec 13)')
+
+    # ================= D audio
+    for w in words:
+        if engine._norm(w[0]) in MISHEARD:
+            Wn('D1', f'"{w[0]}" has been heard as {MISHEARD[engine._norm(w[0])]}', 'the build listens to the mix and clears it; an easier word is safer')
+            break
+    for q in spec.get('sfx', []):
+        t = clock(q['at'])
+        hit = next((w for w in words if w[1] - .06 <= t <= w[1] + .1), None)
+        prev_end = max((w[2] for w in words if w[2] <= t + .02), default=0)
+        if hit and q.get('gain', 1) >= .7 and t - prev_end < .25 and t > .3:
+            Wn('D1', f'{os.path.basename(q["file"])} lands on the word "{hit[0]}" at {t:.1f}s and can mask it', 'anchor it to the end of the punchline word (Dec 11)')
+
+    # ================= E pacing
+    lo, hi = spec.get('length', [25, 60])
+    if not lo <= total <= hi:
+        (Wn if draft and lo - 1.5 <= total <= hi + 2 else F)('E2', f'{"about " if draft else ""}{total:.1f}s long, outside {lo}-{hi}s',
+                                                            f'{"add" if total < lo else "cut"} about {abs((lo + 2 if total < lo else hi - 2) - total) * 2.3:.0f} words')
+    silent = total - words[-1][2]
+    if silent > spec.get('max_tail', 1.5) + 1e-6:
+        F('E1', f'{silent:.1f}s of silence after the last word', '"tail": 0.8')
+    ev = _events(shots, sec, cards, total)
+    for a, b in zip(ev, ev[1:]):
+        k = max(i for i, x in enumerate(sec[:-1]) if x <= a + 1e-6)
+        moving = shots[k]['type'] in ('clip', 'talk')      # a recording or a talking shot moves by itself
+        if b - a > (3.4 if moving else 2.6):
+            (F if b - a > (4.8 if moving else 3.8) else Wn)('E1', f'nothing new on screen from {a:.1f}s to {b:.1f}s ({b - a:.1f}s, "{" ".join(w[0] for w in words if a <= w[1] < b)[:44]}")',
+                                                         'add a cut or a "punch" on the key word in there')
+    run, worst_run = 0.0, 0.0
+    for k, s in enumerate(shots):
+        run = run + sec[k + 1] - sec[k] if _cap(s) else 0.0
+        worst_run = max(worst_run, round(run, 1))
+    jokes = [q for q in spec.get('sfx', []) if JOKE_SFX.search(os.path.basename(q['file']))]
+    if worst_run > 6.0:       # docked in 4 of the 10 ads that did it; the two with real jokes on both sides got away with it
+        (F if len(jokes) < 2 else Wn)('E3', f'{worst_run}s of site screens in a row', 'cut to a Jake reaction inside it, 6 s at most (Dec 11, 16, 21)')
+    if len(jokes) < 2:
+        Wn('E3', f'{len(jokes)} joke beat(s)', 'two real jokes with a sound on each punchline (Dec 11: "one joke only")')
+
+    # ================= F packaging
+    nrm = lambda t: re.sub(r"[^a-z0-9 ]", '', t.lower().replace('-', ' ')).split()
+    for s, e, kind, p in cards:
+        if kind == 'hook':
+            t = nrm(' '.join(x if isinstance(x, str) else x[0] for x in p.get('lines', [])))
+            if t and ' '.join(t) not in ' '.join(nrm(said)):
+                (Wn if p.get('lint_ok') else F)('F1', f'hook card "{" ".join(t)}" is not what the voice says', 'same words on screen and in the voice (Dec 14)')
+    txt_all = said + ' ' + script
+    if not re.search(r'm\s*-?\s*n\s*-?\s*a\s*-?\s*prep\s*(dot|\.)\s*com|mnaprep', txt_all, re.I):
+        F('F2', 'the voice never says the site', 'last line: "Try Level 1 free, five minutes: mnaprep dot com slash play." (docked in all 3 rounds Dec 21)')
+    ctas = [p for _, _, k, p in cards if k == 'cta']
+    ct = ' '.join(text_of(p, 'cta') for p in ctas)
+    if not ctas or 'mnaprep.com' not in ct or 'PREP' not in ct:
+        F('F2', 'end card needs Comment "PREP" and mnaprep.com/play', '--fix writes it')
+    for f in glob.glob(os.path.join(spec['_base'], 'caption-*.txt')):
+        t = open(f).read()
+        if 'mnaprep.com' not in t:
+            F('F2', f'{os.path.basename(f)} has no mnaprep.com line', 'Play Level 1 free: mnaprep.com/play (link in bio)')
+        elif 'PREP' not in t:
+            Wn('F2', f'{os.path.basename(f)} does not ask for Comment PREP')
+
+    items = {f['item'] for f in fails}
+    score = 100 - sum(POINTS.get(i, 0) for i in items)
+    if missing:
+        warns.append({'item': 'FILES', 'msg': f'{len(missing)} file(s) not there yet: ' + ', '.join(os.path.basename(x) for x in missing[:6]), 'fix': ''})
+    return {'spec': path, 'draft': draft, 'score_max': score, 'fails': fails, 'warns': warns, 'auto': notes,
+            'length': round(total, 1), 'words': len(words), 'voice_credits_est': len(script) // 2 if draft else None}
+
+
+def _stills(shots, sec, words, said, path, F, Wn, series=False):
+    """C3: banned, repeated, mixed rooms/clothes, and Jake staring at us silently while "he" talks."""
+    d = layout.db()
+    banned, faces = d.get('_banned', {}), d.get('_faces', {})
+    use = {}
+    first_person = len(re.findall(r"\b(I|I'm|I've|my|me)\b", said)) >= 3
+    for k, s in enumerate(shots):
+        b = os.path.basename(s.get('img') or '')
+        if b in banned:
+            F('C3', f'{b} is banned: {banned[b]}', 'pick another (vstudio stills)')
+        if b in faces:
+            if not (use.get(b) and use[b][-1] == k - 1):      # two shots in a row on one still = one longer shot
+                use.setdefault(b, []).append(k)
+            else:
+                use[b][-1] = k
+            if faces[b].get('warn'):
+                Wn('C3', f'{b}: {faces[b]["warn"]}')
+            talk = sum(max(0, min(w[2], sec[k + 1]) - max(w[1], sec[k])) for w in words)
+            if first_person and s['type'] == 'still' and faces[b]['look'] == 'camera' and talk > 1.6 and b not in banned:
+                F('C3', f'Jake looks at us with a still mouth for {talk:.1f}s of his own line (shot {k}, {b})', 'a still where he looks at the phone/laptop, or a talking shot (Dec 10, 11, 21)')
+        elif s['type'] == 'still' and s.get('img') and 'jake' in s['img'].lower():
+            Wn('C3', f'{b} has no face box, so cards cannot avoid his face', 'vstudio faces <still>, then add it to faces.json')
+    rep = sum(len(v) - 1 for v in use.values())
+    if rep >= 2:
+        F('C3', f'{rep} repeated shots ({", ".join(k for k, v in use.items() if len(v) > 1)})', 'one reaction per beat: vstudio stills lists unused ones in the same set (Dec 12-15)')
+    elif rep:
+        Wn('C3', f'{", ".join(k for k, v in use.items() if len(v) > 1)} is used twice')
+    outfits = {faces[b]['outfit'] for b in use}
+    sets = {}
+    for b in use:
+        sets.setdefault(faces[b]['set'], []).append(b)
+    if series and (len(outfits) > 1 or len(sets) > 2):   # story episodes move through rooms on purpose (Bekir, Dec 23: "switch up the shots of jake")
+        Wn('C3', f'{len(sets)} sets, {len(outfits)} outfit notes: check by eye that Jake wears the same clothes')
+    elif len(outfits) > 1:
+        F('C3', f'Jake changes clothes: {", ".join(sorted(outfits))}', 'one outfit per video (Dec 10, 11)')
+    elif len(sets) > 2:
+        F('C3', f'{len(sets)} different rooms/lights: ' + '; '.join(f'{k} ({", ".join(v)})' for k, v in sets.items()), 'stay in two sets at most (docked Dec 11, 14, 15, 21)')
+    if use:
+        hook = next(iter(use))
+        for p in _prev_specs(path, 2)[:3]:
+            try:
+                s0 = json.load(open(p))['shots'][0]
+            except (OSError, ValueError, KeyError, IndexError):
+                continue
+            if os.path.basename(s0.get('img') or '') == hook:
+                Wn('B3', f'same opening still as {"/".join(p.split(os.sep)[-3:-1])} ({hook}): the covers look identical in the feed', 'open on another face')
+                break
+
+
+BRIGHT_MIN = 0.30   # mean luma of a series shot's still (0-1)
+
+
+def _jake_media(spec_path):
+    """every Jake still/clip an episode spec (and its shots.json) uses, by file name"""
+    out, base = set(), os.path.dirname(spec_path)
+    try:
+        sp = json.load(open(spec_path))
+    except (OSError, ValueError):
+        return out
+    for s in sp.get('shots', []):
+        for k in ('img', 'src'):
+            v = str(s.get(k) or '')
+            if '/lib/jake' in v or ('/lib/shots/' in v and 'jake' in v):
+                out.add(os.path.basename(v) if k == 'img' else v.split('/lib/shots/')[-1].split('/')[0])
+    try:
+        for s in json.load(open(os.path.join(base, 'shots.json'))).get('shots', []):
+            v = str(s.get('direct') or s.get('init') or '')
+            if s.get('jake', True) and '/lib/jake' in v:
+                out.add(os.path.basename(v))
+    except (OSError, ValueError):
+        pass
+    return out
+
+
+def _fresh(shots, path, F, Wn):
+    """FRESH (Bekir, Dec 23, on Ep 6: "u are using alot of the same shots ... switch up the shots of jake"):
+    a series episode (spec "series": true) reuses no Jake still/clip of the last 3 episodes and shows >= 4 distinct Jake angles."""
+    me = os.path.abspath(path)
+    root = os.path.dirname(os.path.dirname(os.path.dirname(me)))
+    prev = [p for p in sorted(glob.glob(os.path.join(root, '20??-??-??', 'ep*', 'spec.json'))) if p < me and p != me][-3:]
+    mine = _jake_media(me)
+    old = set().union(*[_jake_media(p) for p in prev]) if prev else set()
+    again = sorted(mine & old)
+    if again:
+        F('C3', f'Jake shots reused from the last 3 episodes: {", ".join(again)}', 'new stills/angles (FRESH rule, kubrick.md)')
+    jake = {os.path.basename(str(s.get('img'))) for s in shots if '/lib/jake' in str(s.get('img') or '')}
+    jake |= {m for m in mine if not m.endswith(('.jpg', '.png'))}
+    if len(jake | mine) < 4:
+        F('C3', f'only {len(jake | mine)} distinct Jake angles (min 4)', 'add a low angle / over-the-shoulder / profile / wide (FRESH rule)')
+    # BRIGHT: Ep 6's night stills sat at 0.20-0.32 mean luma (aes 4.87); Ep 7's lit sets 0.36-0.56
+    from PIL import Image, ImageStat
+    base = os.path.dirname(me)
+    for k, s in enumerate(shots):
+        f = s.get('img') or (os.path.join(os.path.dirname(str(s.get('src'))), 'still.png') if s.get('src') else '')
+        f = f if os.path.isabs(f) else os.path.join(base, f)
+        if not f or not os.path.exists(f):
+            continue
+        lum = ImageStat.Stat(Image.open(f).convert('L').resize((270, 480))).mean[0] / 255
+        if lum < BRIGHT_MIN:
+            F('C3', f'shot {k} is underexposed (mean luma {lum:.2f} < {BRIGHT_MIN})', 'lift the exposure or pick a lit set (BRIGHT rule, kubrick.md)')
+    _warp_gate(shots, base, F, Wn)
+
+
+def _clip_motion(path, n=72):
+    """(warp, own) of one clip's first n frames: what flicker/morph is left after following the motion, and how much
+    things really move (vjudge)."""
+    import cv2
+    import vjudge
+    cap, fr = cv2.VideoCapture(path), []
+    fps = cap.get(cv2.CAP_PROP_FPS) or 24
+    while len(fr) < n:
+        ok, f = cap.read()
+        if not ok:
+            break
+        fr.append(f)
+    cap.release()
+    if len(fr) < 3:
+        return 0.0, 0.0
+    m = vjudge.motion(fr, fps)
+    return m['warp_err'], m['own']
+
+
+RIG_WARP = 2.0   # worst per-shot warp of a rigged Living Jake still (Ep 7 + Ep 8 measured 1.1-2.4, median ~1.7)
+
+
+def _warp_gate(shots, base, F, Wn):
+    """WARP (KUBRICK Dec 24; made fair Dec 25). A series clip that is messier than a rigged still FAILS before the build,
+    but only when the mess is more than its own movement explains. The first version failed every clip over RIG_WARP, so
+    it threw out real running and walking (MiniMax H3's clean run: warp 5.8, motion 6.1) and taught the bots to ship
+    near-still shots."""
+    from director import warp_limit
+    for k, s in enumerate(shots):
+        if s.get('type') != 'clip' or not s.get('src'):
+            continue
+        f = s['src'] if os.path.isabs(s['src']) else os.path.join(base, s['src'])
+        if not os.path.exists(f):
+            continue
+        w, own = _clip_motion(f)
+        most = warp_limit(own, RIG_WARP)
+        if w > most:
+            F('C3', f'shot {k} clip warps {w:.2f} (> {most:.2f} for how much it moves, {own:.2f}): {"/".join(f.split(os.sep)[-3:-1])}',
+              'another take (next seed), or a rigged still + camera move')
+
+
+# ---------------------------------------------------------------- repairs
+def fix(path):
+    """Write the repairs that need no judgement into the spec. Returns what changed."""
+    raw = json.load(open(path))
+    r = analyze(path)
+    done = []
+    items = {f['item'] for f in r['fails']}
+    cards = raw.setdefault('cards', [])
+    if 'A5' in items:
+        h = next((c for c in cards if c['kind'] == 'hook'), None)
+        if h:
+            h['note'] = 'Jake is fictional · AI-generated'
+            done.append('fictional label under the hook')
+    if 'F2' in items:
+        cta = next((c for c in cards if c['kind'] == 'cta'), None)
+        want = ['Comment "PREP" for the course', 'mnaprep.com/play', 'Level 1 · 5 min · free to start']
+        if cta is not None and cta.get('lines') != want:
+            cta['lines'] = want
+            done.append('end card wording')
+    for c in cards:
+        if c['kind'] == 'hook' and c.get('hide_captions') is False:
+            c.pop('hide_captions'); done.append('captions hidden under the hook')
+    # a hold with nothing happening: punch in on the longest word in the middle of it
+    spec = engine.load_spec(path)
+    v = spec['voice']
+    if v.get('words') and os.path.exists(v['words']) and os.path.exists(v['file']):
+        for f in [x for x in r['fails'] + r['warns'] if x['item'] == 'E1' and 'nothing new' in x['msg']]:
+            a, b = map(float, re.search(r'from ([\d.]+)s to ([\d.]+)s', f['msg']).groups())
+            x = voice.decode(v['file'], 8000)
+            t = v.get('tighten', {'max_gap': .32, 'keep': .2})
+            words = voice.load_words(v['words'])
+            if t:
+                x, words = voice.tighten(x, words, t.get('max_gap', .32), t.get('keep', .2), sr=8000, hold=t.get('hold'))
+            clock = engine.Clock(words, len(x) / 8000 + raw.get('tail', .5))
+            mid = [(len(engine._norm(w[0])), i) for i, w in enumerate(words) if a + .8 <= w[1] <= b - .6]
+            sh = [s for s in raw['shots'] if clock(s.get('at', 0)) <= a + .02]
+            if mid and sh:
+                s = max(sh, key=lambda q: clock(q.get('at', 0)))
+                if s.get('type') == 'still' and s.get('punch') is None:
+                    i = max(mid)[1]
+                    s['punch'] = f'w:@{i}'
+                    done.append(f'punch-in on "{words[i][0]}" at {words[i][1]:.1f}s')
+    if done:
+        json.dump(raw, open(path, 'w'), indent=1, ensure_ascii=False)
+    return done
+
+
+def show(r, log=print):
+    log(f"preflight {'(draft, estimated timing) ' if r['draft'] else ''}{r['length']}s, {r['words']} words: "
+        f"best possible score {r['score_max']}/100" + ('' if r['score_max'] >= GATE else f'  << under {GATE}: fix before building'))
+    for f in sorted(r['fails'], key=lambda f: f['item']):
+        log(f"  FAIL {f['item']:<3} -{POINTS.get(f['item'], 0)}  {f['msg']}\n            fix: {f['fix']}")
+    for f in sorted(r['warns'], key=lambda f: f['item']):
+        log(f"  warn {f['item']:<3}     {f['msg']}" + (f"  ({f['fix']})" if f['fix'] else ''))
+    for n in r['auto']:
+        log(f'  auto      {n}')
+
+
+def stills(q=None, log=print, root=None):
+    """Library stills by set, freshest (least recently used) first."""
+    d = layout.db()
+    root = root or os.path.join(STUDIO, '..', 'godsquad')
+    last = {}
+    for p in sorted(glob.glob(os.path.join(root, '20??-??-??', 'v?', 'spec.json'))):
+        day = p.split(os.sep)[-3]
+        for s in json.load(open(p)).get('shots', []):
+            if s.get('img'):
+                last[os.path.basename(s['img'])] = day
+    by = {}
+    for n, r in d.get('_faces', {}).items():
+        if n in d.get('_banned', {}) or (q and q.lower() not in json.dumps(r).lower() + n.lower()):
+            continue
+        by.setdefault((r['set'], r['outfit']), []).append((last.get(n, ''), n, r))
+    for (st, of), v in sorted(by.items(), key=lambda kv: -len(kv[1])):
+        log(f'{st} / {of}')
+        for day, n, r in sorted(v, key=lambda x: (x[0], x[1])):
+            log(f"  {n:<34} looks {r['look']:<7} {r['mood']:<44} last used {day or 'never'}")
+    return by
+
+
+def run(path, do_fix=False, log=print, auto=True):
+    t = time.time()
+    if do_fix:
+        for _ in range(3):
+            ch = fix(path)
+            for c in ch:
+                log('  fixed: ' + c)
+            if not ch:
+                break
+    r = analyze(path, auto=auto)
+    r['secs'] = round(time.time() - t, 1)
+    show(r, log)
+    json.dump({k: v for k, v in r.items() if k != 'spec'}, open(os.path.join(os.path.dirname(os.path.abspath(path)), 'preflight.json'), 'w'),
+              indent=1, ensure_ascii=False)
+    return r
+
+#@@ FILE vstudio/rankboard.py
+"""Ranked list board for vstudio (ATHENA, Dec 22, 2026).
+
+Typed, never AI-drawn. A full 1080x1920 frame with a title and ranked rows; rows can be
+hidden ("?"), shown, gold (the #1) or hot (the row the joke is about). Render one board per
+reveal step and use each as a `still` shot (push/punch moves keep the picture band moving,
+which the vstudio "picture band moves" QA gate needs; a flat color shot fails it).
+
+    python3 social/studio/vstudio/rankboard.py out.jpg --title "U.S. NEWS 2027" --sub "UNDERGRAD BUSINESS" \
+        --row "#1|Wharton|Penn|gold" --row "#2|MIT Sloan|MIT" --row "#3|?" --source "U.S. News 2027 · ties share a rank"
+
+Row = "rank|name|detail|style", style in show (default), gold, hot, dim; name "?" = hidden.
+"""
+import argparse
+from PIL import Image, ImageDraw
+
+from tilemap import W, H, BG_TOP, BG_BOT, GREY, GREY_TXT, YEL, DARK, HOT, font
+
+
+def _bg(d):
+    for y in range(H):
+        t = y / H
+        d.line([(0, y), (W, y)], fill=tuple(int(a + (b - a) * t) for a, b in zip(BG_TOP, BG_BOT)))
+
+
+def _fit(d, text, size, maxw, path='Inter-Black.otf'):
+    while size > 24 and d.textlength(text, font=font(size, path)) > maxw:
+        size -= 2
+    return font(size, path)
+
+
+SAFE_TOP, SAFE_BOT = 470, 1190   # under the "Jake is fictional" chip and above the 1250 caption line, with room for a punch-in
+
+
+def fit(n_rows, sub=True, source=False, top=SAFE_TOP, rh=150):
+    """Largest row height (and the top) that keeps the whole board inside the safe band.
+    Dec 24 judge C1: a 6-row board at top 450 slid under the chip on every punch-in."""
+    top = max(top, SAFE_TOP)
+    head = 92 + (66 if sub else 0) + (60 if source else 0)
+    while rh > 60 and top + head + n_rows * (rh + max(12, rh // 7)) > SAFE_BOT:
+        rh -= 2
+    return top, rh
+
+
+def render(title, sub=None, rows=(), source=None, top=430, out=None, rh=150, safe=True):
+    if safe:
+        top, rh = fit(len(rows), bool(sub), bool(source), top, rh)
+    img = Image.new('RGB', (W, H))
+    d = ImageDraw.Draw(img)
+    _bg(d)
+    y = top
+    d.text((W / 2, y), title, font=_fit(d, title, 76, 840), fill=(255, 255, 255), anchor='mt')
+    y += 92
+    if sub:
+        d.text((W / 2, y), sub, font=_fit(d, sub, 44, 840, 'Inter-Bold.otf'), fill=GREY_TXT, anchor='mt')
+        y += 66
+    gap, x0, x1 = max(12, rh // 7), 120, W - 120  # 120 px margin: survives a punch-in zoom without cropping
+    big = rh >= 140
+    for r in rows:
+        rank, name, detail, style = (list(r) + [None, None, None])[:4]
+        style = style or 'show'
+        hidden = name in (None, '', '?')
+        fill = {'gold': YEL, 'hot': HOT, 'dim': (40, 50, 86)}.get(style, GREY) if not hidden else (30, 40, 78)
+        ink = DARK if style == 'gold' and not hidden else (255, 255, 255)
+        d.rounded_rectangle((x0, y, x1, y + rh), 26, fill=fill)
+        d.text((x0 + 40, y + rh / 2), rank, font=font(64 if big else 54), fill=ink, anchor='lm')
+        nx = x0 + (230 if big else 190)
+        if hidden:
+            d.text((nx, y + rh / 2), '?', font=font(72), fill=GREY_TXT, anchor='lm')
+        else:
+            f = _fit(d, name, 66 if big else 46, x1 - nx - 30)
+            if detail:
+                d.text((nx, y + (30 if big else 10)), name, font=f, fill=ink, anchor='lt')
+                d.text((nx, y + rh - (28 if big else 8)), detail, font=font(34 if big else 26, 'Inter-Bold.otf'),
+                       fill=ink if style == 'gold' else (255, 222, 222) if style == 'hot' else GREY_TXT, anchor='lb')
+            else:
+                d.text((nx, y + rh / 2), name, font=f, fill=ink, anchor='lm')
+        y += rh + gap
+    if source:
+        d.text((W / 2, y + 20), source, font=font(32, 'Inter-Bold.otf'), fill=GREY_TXT, anchor='mt')
+    if out:
+        img.convert('RGB').save(out, quality=92)
+    return img
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('out')
+    ap.add_argument('--title', required=True)
+    ap.add_argument('--sub')
+    ap.add_argument('--row', action='append', default=[])
+    ap.add_argument('--source')
+    ap.add_argument('--top', type=int, default=430)
+    ap.add_argument('--rh', type=int, default=150, help='row height; 112 fits 5 rows above the 1250 caption line')
+    a = ap.parse_args()
+    render(a.title, a.sub, [r.split('|') for r in a.row], a.source, a.top, a.out, a.rh)
+
+
+if __name__ == '__main__':
+    main()
+
+#@@ FILE vstudio/schedule.py
+"""Restart-proof scheduling for vstudio (ATHENA, Dec 27, 2026).
+
+Why: worker restarts land between the three createScheduledPost calls. Dec 23 the IG/FB posts slipped a day;
+Dec 27 the Dec 29 V1 sat half-scheduled for 12 h. And `next` used to call a video DONE once posted.json held ANY id.
+
+How: `vstudio schedule <folder> --media <hosted url>` writes schedule.json once: the hosted file and the exact
+createScheduledPost arguments for every network (one per call, never in parallel). Every later call (or `next`)
+prints only the first network with no id yet, plus the duplicate check, so a fresh session after a restart just
+does the next printed step. `vstudio posted` fills the ids; the video is DONE only when all three have one.
+
+    python3 social/studio/vstudio schedule social/godsquad/2026-12-29/v1 --media https://... [--date 2026-12-29] [--at 12:00]
+    python3 social/studio/vstudio schedule social/godsquad/2026-12-29/v1          # what is still pending
+"""
+import datetime, json, os, re
+
+NETS = ('tiktok', 'instagram', 'facebook')
+SLOTS = {'v1': '12:00', 'v2': '18:00'}
+BRAND, TZ = '7259200', 'America/New_York'
+GAP_MIN = 10                     # IG + FB go 10 minutes after TikTok (README "Posting")
+
+
+def _load(p, default=None):
+    try:
+        return json.load(open(p))
+    except (OSError, ValueError):
+        return default
+
+
+def _plus(hhmm, minutes):
+    t = datetime.datetime.strptime(hhmm, '%H:%M') + datetime.timedelta(minutes=minutes)
+    return t.strftime('%H:%M')
+
+
+def _offset(day, hhmm):
+    """-05:00 or -04:00 for that New York date and time."""
+    try:
+        from zoneinfo import ZoneInfo
+        dt = datetime.datetime.strptime(f'{day} {hhmm}', '%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo(TZ))
+        o = dt.utcoffset().total_seconds() / 3600
+        return f'{"-" if o < 0 else "+"}{abs(int(o)):02d}:00'
+    except Exception:
+        return '-05:00'
+
+
+def first_link(text):
+    """The mnaprep.com link from the caption's last lines, without '(link in bio)'."""
+    for line in reversed(text.strip().split('\n')):
+        m = re.search(r'mnaprep\.com[^\s)]*', line)
+        if m:
+            return m.group(0).rstrip('.,')
+    return 'mnaprep.com/play'
+
+
+def build_plan(folder, media, day=None, at=None, title=None, caption=None):
+    """Every network's createScheduledPost arguments, from caption.txt + spec title."""
+    kind = os.path.basename(os.path.normpath(folder))
+    day = day or re.search(r'(\d{4}-\d\d-\d\d)', os.path.abspath(folder)).group(1)
+    at = at or SLOTS.get(kind, '12:00')
+    caption = caption if caption is not None else open(os.path.join(folder, 'caption.txt')).read().strip()
+    spec = _load(os.path.join(folder, 'spec.json'), {}) or {}
+    title = (title or spec.get('title') or caption.split('\n')[0])[:90]
+    link = first_link(caption)
+    plan = {'media': media, 'day': day, 'brand': BRAND, 'calls': {}}
+    for net in NETS:
+        hhmm = at if net == 'tiktok' else _plus(at, GAP_MIN)
+        info = {'autoPublish': True, 'draft': False, 'descendants': [], 'hasNotReadNotes': False,
+                'media': [media], 'mediaAltText': [], 'videoCoverMilliseconds': 1000, 'shortener': False,
+                'providers': [{'network': net}], 'text': caption,
+                'publicationDate': {'dateTime': f'{day}T{hhmm}:00', 'timezone': TZ},
+                'firstCommentText': '' if net == 'tiktok' else link}
+        if net == 'tiktok':
+            info['tiktokData'] = {'privacyOption': 'PUBLIC_TO_EVERYONE', 'commercialContentOwnBrand': True,
+                                  'title': title, 'isAigc': True}
+        elif net == 'instagram':
+            info['instagramData'] = {'type': 'REEL', 'showReelOnFeed': True, 'isAiGenerated': True}
+        else:
+            info['facebookData'] = {'type': 'REEL', 'title': title}
+        plan['calls'][net] = {'blogId': BRAND, 'date': f'{day}T{hhmm}:00{_offset(day, hhmm)}',
+                              'info': json.dumps(info, ensure_ascii=False)}
+    return plan
+
+
+def plan_path(folder):
+    return os.path.join(folder, 'schedule.json')
+
+
+def write_plan(folder, media, **kw):
+    """Write schedule.json once. A second call with another media URL is refused: the first upload is the one
+    already in use (re-hosting after a restart is how a day ends up with two different files)."""
+    p = plan_path(folder)
+    old = _load(p)
+    if old and old.get('media') != media:
+        raise SystemExit(f'schedule.json already uses {old["media"]}; delete it only if no network has an id yet')
+    if not old:
+        json.dump(build_plan(folder, media, **kw), open(p, 'w'), indent=1, ensure_ascii=False)
+    return _load(p)
+
+
+def pending(folder):
+    ids = _load(os.path.join(folder, 'posted.json'), {}) or {}
+    return [n for n in NETS if not ids.get(n)]
+
+
+def next_step(folder):
+    """(net or None, text): the one call to make now, with the duplicate check first."""
+    plan = _load(plan_path(folder))
+    left = pending(folder)
+    if not left:
+        return None, 'all 3 networks have an id: DONE'
+    if not plan:
+        return 'host', (f'missing on {", ".join(left)}. Host the judged build (Higgsfield media_upload -> curl PUT with '
+                        f'If-None-Match: * -> media_confirm), then run: vstudio schedule {folder} --media <url>')
+    net = left[0]
+    c = plan['calls'][net]
+    when = json.loads(c['info'])['publicationDate']['dateTime']
+    check = (f'FIRST getScheduledPosts brandId {plan["brand"]} for {plan["day"]} (tz {TZ}): if a {net} post at {when} '
+             f'with this media/caption already exists, a restart hit after the create: record its id, do not create again.')
+    return net, (f'{len(left)} left ({", ".join(left)}). {check}\nTHEN createScheduledPost (only {net}, alone):\n'
+                 + json.dumps(c, ensure_ascii=False, indent=1)
+                 + f'\nTHEN at once: vstudio posted {folder} {net}=<id>')
+
+#@@ FILE vstudio/test_vstudio.py
+"""python3 social/studio/vstudio/test_vstudio.py     (about 15 s, no render, no network, no credits)"""
+import json, os, sys, tempfile, unittest
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.dirname(HERE)]
+import engine, layout, picker, pipeline, preflight, voice  # noqa: E402
+
+SQUAD = os.path.normpath(os.path.join(HERE, '..', '..', 'godsquad'))
+F = lambda *items: {'fails': [{'item': i} for i in items]}
+
+
+class Verdict(unittest.TestCase):
+    def test_noise_band_asks_for_a_second_judge(self):
+        self.assertEqual(pipeline.verdict([('a', [F('C1', 'C2', 'E1')])])[0], 'judge again')      # 85
+        self.assertEqual(pipeline.verdict([('a', [F('C1')])])[0], 'post')                         # 95
+        self.assertEqual(pipeline.verdict([('a', [F('A1', 'B2', 'C1', 'C2', 'C3', 'D1', 'E3')])])[0], 'fix')
+
+    def test_truth_items_are_never_averaged_away(self):
+        self.assertEqual(pipeline.combine([F('A1', 'C1'), F()]), 92.5)      # A1 counts for both, C1 for one
+        self.assertEqual(pipeline.combine([F('C1'), F('C1')]), 95)
+
+    def test_best_build_posts_even_if_the_fix_made_it_worse(self):
+        a, b = [F('C1', 'C2', 'E1'), F('C1', 'C2', 'E1', 'E3')], [F('A1', 'B2', 'C2', 'D1', 'E3', 'C1', 'C3')]
+        act, build, score, _ = pipeline.verdict([('first', a), ('second', b)])
+        self.assertEqual((act, build, score), ('post', 'first', 82.5))
+
+    def test_two_judged_builds_under_the_bar_hold(self):
+        bad = [F('A1', 'B2', 'C2', 'D1', 'E3', 'C1', 'C3')]
+        self.assertEqual(pipeline.verdict([('a', bad), ('b', bad)])[0], 'hold')
+        self.assertEqual(pipeline.verdict([('a', bad), ('b', [])])[0], 'judge')
+
+    def test_points_match_the_rubric(self):
+        self.assertEqual(sum(preflight.POINTS.values()), 100)
+
+    def test_judge_answers_are_checked(self):
+        with tempfile.TemporaryDirectory() as d:
+            json.dump({'voice': {'file': 'vo.mp3'}}, open(os.path.join(d, 'spec.json'), 'w'))
+            with self.assertRaises(SystemExit):
+                pipeline.save_judge(d, '{"fails": [{"item": "Z9"}]}')
+            b, n, pts = pipeline.save_judge(d, 'Here you go: {"fails": [{"item": "C1", "why": "x"}]}')
+            self.assertEqual((n, pts), (1, 95))
+            self.assertEqual(len(pipeline.judges_of(d, b)), 1)
+
+
+class Next(unittest.TestCase):
+    """The line must be resumable from the folder alone."""
+    def run_to(self, d, **k):
+        return pipeline.status(d, analyze=lambda p: {'score_max': k.get('score', 97), 'fails': [], 'voice_credits_est': 300})[0]
+
+    def test_every_stage_in_order(self):
+        with tempfile.TemporaryDirectory() as d:
+            put = lambda n, v='x': open(os.path.join(d, n), 'w').write(v)
+            self.assertEqual(self.run_to(d), 'SPEC')
+            put('spec.json', json.dumps({'voice': {'file': 'vo.mp3', 'words': 'words.json'}, 'out': 'out/v.mp4'}))
+            self.assertEqual(self.run_to(d, score=80), 'FIX SPEC')
+            self.assertEqual(self.run_to(d), 'VOICE')
+            put('vo.mp3'); self.assertEqual(self.run_to(d), 'WORDS')
+            put('words.json', '[]'); self.assertEqual(self.run_to(d), 'BUILD')
+            os.makedirs(os.path.join(d, 'out')); put('out/v.mp4')
+            spec = json.load(open(os.path.join(d, 'spec.json')))
+            b = pipeline.keep_build(d, spec, os.path.join(d, 'out/v.mp4'))
+            put('out/v.report.json', json.dumps({'build': b}))
+            self.assertEqual(self.run_to(d), 'JUDGE')
+            pipeline.save_judge(d, json.dumps(F('C1', 'C2', 'E1'))); self.assertEqual(self.run_to(d), 'JUDGE')
+            pipeline.save_judge(d, json.dumps(F('C1'))); self.assertEqual(self.run_to(d), 'POST')
+            spec['tail'] = 1; put('spec.json', json.dumps(spec))
+            self.assertEqual(self.run_to(d), 'BUILD')            # an edited spec is a new build
+            pipeline.posted(d, ['tiktok=1']); self.assertEqual(self.run_to(d), 'POST')   # Dec 27: half-scheduled is not done
+            pipeline.posted(d, ['instagram=2', 'facebook=3']); self.assertEqual(self.run_to(d), 'DONE')
+
+
+class Hearing(unittest.TestCase):
+    W = staticmethod(lambda s: [[w, i, i + .5] for i, w in enumerate(s.split())])
+
+    def test_real_misses_are_caught(self):
+        self.assertEqual(voice.misheard(self.W('an elite boutique pays'), self.W('an the lead boutique pays'))[0][:2], ('elite', 'the lead'))
+        self.assertTrue(voice.misheard(self.W('my DCF. One tab. Named final'), self.W('my DCF. Named final')))
+
+    def test_same_sound_is_not_a_miss(self):
+        for a, b in [('about a hundred sixty K', 'about $160K'), ('forty-two states', '42 states'), ('try M and A Prep dot com', 'try MNA prep.com'),
+                     ('ten percent', '10%'), ('he checked it', 'he check it'), ('a dead pan face', 'a deadpan face'),
+                     ('Twelve oh one. A photo', '12:01. A photo'), ('Twelve oh one.', '1201.'), ('Eleven forty p.m.', '11:40 p.m.')]:
+            self.assertEqual(voice.misheard(self.W(a), self.W(b)), [], (a, b))
+
+    def test_ratchet_hears_acronyms_and_bereal(self):
+        """Ep 9 v2, Dec 28: a perfect read scored voice_match 0.953 because the script's "M D" and "Be Real" came back
+        as Whisper's "MD" and "B Real"."""
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        import ratchet
+        for a, b in [('the M D. Sir', 'the MD, sir'), ('His Be Real: the printer.', 'His B Real, the printer.'),
+                     ('His Be Real:', 'his BeReal')]:
+            self.assertEqual(ratchet._norm_words(a), ratchet._norm_words(b), (a, b))
+        self.assertEqual(ratchet._norm_words('I am M and A'), ['i', 'am', 'm', 'and', 'a'])
+
+
+class Layout(unittest.TestCase):
+    def test_card_over_a_chin_is_solved_by_the_crop(self):
+        shot = {'type': 'still', 'img': 'hopeful-phone-sunrise.jpg', 'move': 'push', 'face': [.18, .29, .87, .645]}
+        obs = [(1055, 1421, 'cta card', 70, 951, 0, 3)]
+        self.assertTrue(layout.overlaps(shot, 0, 3, obs))
+        self.assertIn('kept clear', layout.solve(shot, 0, 3, obs))
+        self.assertFalse(layout.overlaps(shot, 0, 3, obs))
+        self.assertLessEqual(shot['frame'][0], layout.MAX_FRAME)
+
+    def test_cards_end_above_the_app_ui(self):
+        p, note = layout.fit_card('text', {'lines': [[w, 74, '#ffffff'] for w in ('one', 'two', 'three', 'four', 'five', 'six')], 'zone': 'lower'})
+        self.assertLessEqual(layout.card_box('text', p)[3], layout.UI_BOTTOM)
+
+    def test_every_library_still_has_a_sane_face(self):
+        d = layout.db(); lib = os.path.dirname(layout.FACES_JSON)
+        for f, r in d['_faces'].items():
+            self.assertTrue(os.path.exists(os.path.join(lib, f)), f)
+            if r.get('box'):
+                x0, y0, x1, y1 = r['box']
+                self.assertTrue(0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1, f)
+        pics = {f for f in os.listdir(lib) if f.endswith(('.jpg', '.png'))}
+        self.assertEqual(pics - set(d['_faces']), set(), 'new still without a face row: vstudio faces <still>')
+
+
+class Overlay(unittest.TestCase):
+    """Each segment passes its own short list of captions and cards, and one worker draws many segments. Dec 21: layers
+    were cached by list position, so "Michigan" was drawn as "North Carolina" and every QA check still passed."""
+    def test_one_worker_never_reuses_another_segments_text(self):
+        import numpy as np
+        cap = lambda t: [(0, 2, t, set())]
+        card = lambda t: [(0, 2, 'text', {'lines': [[t, 96, 'yel']], 'zone': 'lower'})]
+        a, b = engine.overlay_at(1, cap('Michigan'), []), engine.overlay_at(1, cap('Texas'), [])
+        self.assertFalse(a[:4] == b[:4] and np.array_equal(a[4], b[4]), 'caption reused')
+        a, b = engine.overlay_at(1, [], card('MI 5 of 8')), engine.overlay_at(1, [], card('NC 7 of 8'))
+        self.assertFalse(a[:4] == b[:4] and np.array_equal(a[4], b[4]), 'card reused')
+        self.assertIs(engine.overlay_at(1.1, [], card('NC 7 of 8')), b)         # same text is still cached
+
+
+class Cards(unittest.TestCase):
+    KINDS = [('cta', {'lines': ['Comment "PREP" for the course', 'mnaprep.com']}), ('cta', {'lines': ['a', 'mnaprep.com/play', 'c'], 'line_at': [0, .3]}),
+             ('cta', {}), ('text', {'lines': [['42', 140, 'grey']], 'zone': 'lower'}), ('hook', {'lines': ['one', 'two']}),
+             ('rank', {'rank': 'T-6', 'name': 'Cornell (Dyson)', 'zone': 'lower'}),
+             ('chat', {'title': 'the boys', 'msgs': [['Jake', 'WE SIGNED'], ['Ryan', 'a lease??'], ['Marcus', 'bro is SO cooked']], 'step': .6}),
+             ('note', {'lines': ["Let's talk", 'this weekend.'], 'sign': '- M', 'size': 50})]
+
+    def test_chat_types_in_one_bubble_at_a_time(self):
+        """Ep 10: the chat card was cached as 'static' after 0.25 s, so later bubbles never showed."""
+        import numpy as np
+        p = {'title': 't', 'msgs': [['Jake', 'a'], ['Ryan', 'b'], ['M', 'c']], 'step': .6, 'zone': 'top'}
+        engine._OV.clear()
+        f = [engine.overlay_at(t, [], [(0, 3, 'chat', p)]) for t in (0.4, 1.5)]
+        self.assertGreater(f[1][3] - f[1][1], f[0][3] - f[0][1], 'the thread grows as bubbles arrive')
+
+    def test_tighten_holds_a_pause_after_a_named_word(self):
+        import numpy as np
+        x = np.zeros(int(5 * voice.SR), np.float32)
+        w = [['Good', 0, .3], ['Jake.', .4, .8], ['Six', 2.4, 2.8], ['a.m.', 4.0, 4.4]]
+        _, out = voice.tighten(x, w, .45, .3, hold={'Jake.': 1.0})
+        self.assertAlmostEqual(out[2][1] - out[1][2], 1.0, 2)      # held
+        self.assertAlmostEqual(out[3][1] - out[2][2], 0.3, 2)      # the rest still tightened
+
+    def test_a_cached_card_always_equals_a_fresh_one(self):
+        """The 2-line end card froze its picture before the last line landed (found by text_check, Dec 21)."""
+        import numpy as np
+        for kind, p in self.KINDS:
+            p = {**p, 'zone': p.get('zone') or engine.gfx.ZONE_DEFAULT[kind]}
+            cards = [(0, 3, kind, p)]
+            engine._OV.clear()
+            for k in range(0, 75, 6):
+                got = engine.overlay_at(k / 30, [], cards)
+                keep = dict(engine._OV); engine._OV.clear()
+                want = engine.overlay_at(k / 30, [], cards)
+                engine._OV.clear(); engine._OV.update(keep)
+                same = (got is None) == (want is None) and (got is None or (got[:4] == want[:4] and np.abs(got[4].astype(int) - want[4]).max() < 12))
+                self.assertTrue(same, f'{kind} at {k / 30:.2f}s')
+
+    def test_rank_names_keep_air_inside_the_card(self):
+        import numpy as np
+        for extra, top in (({}, 1090), ({'stack': 0}, 1236)):
+            im = engine.gfx.card_rank(1, '#1', 'Penn (Wharton) School of Business', zone='lower', opaque=True, header='U.S. NEWS 2027 · UNDERGRAD BUSINESS LIST', source='via Poets&Quants, Sept 2026 · ties share a rank now', **extra)
+            a = np.asarray(im.convert('RGB')).astype(int)
+            self.assertFalse((a[top:1384, 912:930].min(axis=2) > 170).any(), f'text touches the border {extra}')
+
+
+class Preflight(unittest.TestCase):
+    """The specs the critics really scored: the checker must agree on the good one and the bad one."""
+    def test_known_good_and_bad(self):
+        good = preflight.analyze(os.path.join(SQUAD, '2026-12-21/v2/spec.json'))
+        bad = preflight.analyze(os.path.join(SQUAD, '2026-12-21/v1/spec-r0.json'), auto=False)
+        self.assertGreaterEqual(good['score_max'], preflight.GATE)              # critic: 92
+        self.assertLessEqual(bad['score_max'], 80)                              # critic: 72
+        self.assertLessEqual({'A5', 'C1', 'C3', 'E3', 'F2'}, {f['item'] for f in bad['fails']})
+
+
+class TextOnScreen(unittest.TestCase):
+    CARD = {'lines': [['DEV, ROOMMATE', 60, 'yel'], ['said "gym in 5" last night', 38, 'white']], 'zone': 'lower', 'hide_captions': False}
+
+    def film(self, caps, cards, path):
+        import numpy as np, subprocess
+        W, H = engine.W, engine.H
+        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '24', '-i', '-',
+                              '-vf', 'scale=out_color_matrix=bt709', '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '16', '-pix_fmt', 'yuv420p', path],
+                             stdin=subprocess.PIPE)
+        engine._OV.clear()
+        for k in range(36):
+            f = np.full((H, W, 3), 120, np.uint8); ov = engine.overlay_at(k / 24, caps, cards)
+            if ov is not None:
+                x0, y0, x1, y1, rgb, inv = ov
+                f[y0:y1, x0:x1] = np.clip(rgb + f[y0:y1, x0:x1].astype(int) * inv / 255, 0, 255)
+            p.stdin.write(f.tobytes())
+        p.stdin.close(); p.wait(); engine._OV.clear()
+
+    def test_a_right_card_passes_and_a_wrong_word_fails(self):
+        """Ep 10: the rims of yellow letters read as a wrong card. A really wrong name must still be caught."""
+        import tempfile, os
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, 'a.mp4'); card = [(0, 1.5, 'text', self.CARD)]
+            self.film([], card, p)
+            self.assertEqual(engine.text_check(p, [], card, 24, 1.5), [])
+            for name in ('TYLER, ROOMMATE', 'DEV, ROOMMATES', 'BEN, ROOMMATE', 'DEB, ROOMMATE'):
+                other = [(0, 1.5, 'text', {**self.CARD, 'lines': [[name, 60, 'yel'], self.CARD['lines'][1]]})]
+                self.assertTrue(engine.text_check(p, [], other, 24, 1.5), name)
+            caps = [(0, 1.5, 'Nobody cares.', 'Nobody')]
+            self.film(caps, [], p)
+            self.assertEqual(engine.text_check(p, caps, [], 24, 1.5), [])
+            self.assertTrue(engine.text_check(p, [(0, 1.5, 'Nobody knows.', 'Nobody')], [], 24, 1.5))
+
+
+class Speaker(unittest.TestCase):
+    def test_lips_stop_with_the_sound(self):
+        import numpy as np, wave
+        a = np.zeros(16000 * 2); a[4000:9600] = .2 * np.sin(np.arange(5600) * .1)      # sound from 0.25 to 0.60 s
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, 'v.wav')
+            with wave.open(p, 'wb') as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes((a * 32767).astype(np.int16).tobytes())
+            got = engine.voice.real_ends([['a', .25, .4], ['mouth.', .4, 1.1], ['x', 1.3, 1.5]], p)
+        self.assertEqual(got[0], ['a', .25, .4])                      # sound to its very end: untouched
+        self.assertTrue(.6 <= got[1][2] <= .66, got)                  # ran on into silence: pulled back
+        self.assertEqual(got[2], ['x', 1.3, 1.5])                     # no sound found: leave it alone
+
+    def test_the_named_face_talks_not_the_biggest(self):
+        """Ep 10: sleeping Dev's face was bigger, so he said Jake's line. Three of four judges missed it."""
+        import types
+        sys.path.insert(0, os.path.join(engine.STUDIO, 'talk'))
+        import lips
+        face = lambda *b: types.SimpleNamespace(bbox=b)
+        jake, dev = face(370, 285, 665, 440), face(150, 560, 640, 850)
+        self.assertIs(lips.pick_face([dev, jake], [.37, .285, .665, .44], 1000, 1000), jake)
+        with self.assertRaises(SystemExit):          # only the wrong face is seen: stop, never use it
+            lips.pick_face([dev], [.37, .285, .665, .44], 1000, 1000)
+
+
+class HearingTail(unittest.TestCase):
+    def test_the_spec_can_ask_for_a_quiet_spot(self):
+        """Ep 10: the h of "pen hovers" was lost under the beat in half of the builds."""
+        got = []
+        keep = engine.mix_audio, engine.voice.hear
+        engine.mix_audio = lambda *a: got.append(list(a[6])) or -14.0
+        engine.voice.hear = lambda path, words, cache: []
+        try:
+            r = engine.clear_mix({'dips': [[3.38, 4.6, .35]]}, 'v', 9, [], None, 'o', [['a', 0, 1]], '/tmp', log=lambda *_: None)
+        finally:
+            engine.mix_audio, engine.voice.hear = keep
+        self.assertEqual(got, [[(3.38, 4.6, .35)]])
+        self.assertEqual(r['dips'], [[3.38, 4.6, .35]])
+
+    def test_words_heard_after_the_voice_ended_do_not_count(self):
+        words, rounds = [['Four', 28.1, 28.4], ['words.', 28.5, 29.27]], []
+        keep = engine.mix_audio, engine.voice.hear
+        engine.mix_audio = lambda *a: rounds.append(1) or -14.0
+        engine.voice.hear = lambda path, w, cache: [] if path == 'v' else [('', 'good work', 29.27, 29.27)]
+        try:
+            r = engine.clear_mix({}, 'v', 31, [], None, 'o', words, '/tmp', log=lambda *_: None)
+            self.assertEqual((r['mix_misses_left'], len(rounds)), ([], 1))
+            engine.voice.hear = lambda path, w, cache: [('', 'extra', 29.27, 29.27)]      # in the voice file itself: a real fault
+            self.assertTrue(engine.clear_mix({}, 'v', 31, [], None, 'o', words, '/tmp', log=lambda *_: None)['voice_misses'])
+        finally:
+            engine.mix_audio, engine.voice.hear = keep
+
+    def test_an_extra_word_after_the_voice_is_timed_after_it(self):
+        words = [['Four', 28.1, 28.4], ['words.', 28.5, 29.27]]
+        got = engine.voice.misheard(words, words + [['Good', 29.3, 29.8], ['work.', 29.8, 29.8]])
+        self.assertEqual(got, [('', 'good work', 29.27, 29.27)])
+        got = engine.voice.misheard(words, [words[0], ['big', 28.41, 28.45], words[1]])
+        self.assertEqual(got[0][2], 28.5)       # an extra word in between still counts
+
+
+class CaptionHeight(unittest.TestCase):
+    def test_a_caption_does_not_leak_over_a_cut(self):
+        """Ep 10: "all night for 3 words?" flashed for 3 frames on the next shot after the hook card left."""
+        words = [['all', 1.0, 1.3], ['night?', 1.3, 2.0], ['Three', 2.7, 3.0], ['a.m.', 3.0, 3.6]]
+        self.assertAlmostEqual(engine.chunk_captions(words, {}, 5.0)[0][1], 2.7)
+        self.assertAlmostEqual(engine.chunk_captions(words, {}, 5.0, [2.5])[0][1], 2.5)
+        self.assertAlmostEqual(engine.chunk_captions(words, {}, 5.0, [1.6])[0][1], 2.7)   # still being said: stays
+
+    def test_a_shot_can_lift_its_captions_off_a_second_face(self):
+        """Ep 10: "He tells his roommate." ran across the sleeping roommate's eyes."""
+        self.assertEqual(engine.cap_zone({'cap_zone': 'mid'}, {}), 'mid')
+        self.assertEqual(engine.cap_zone({}, {'captions': {'zone': 'top'}}), 'top')
+        self.assertEqual(engine.cap_zone({}, {}), 'lower')
+        self.assertEqual(layout.cap_order('mid'), ('mid', 'lower', 'top'))
+        caps = [(0, 2, 'He tells his roommate.', [])]; box = {}
+        for z in ('lower', 'mid'):
+            engine.CAP_PREF = z; engine._OV.clear()
+            box[z] = engine.overlay_at(1.0, caps, [])[1:4:2]
+            y0, y1, *_ = layout.obstacles(0, 2, [], caps, z)[0]
+            self.assertTrue(y0 - 12 <= box[z][0] and box[z][1] <= y1 + 12, (z, box[z], (y0, y1)))
+        engine.CAP_PREF = 'lower'; engine._OV.clear()
+        self.assertGreater(box['lower'][0] - box['mid'][1], 150)
+
+
+class CardsFinish(unittest.TestCase):
+    def test_every_card_is_cached_only_when_its_pop_in_is_over(self):
+        """The title card used to freeze at 70% strength: cached at 0.25 s, animating until 0.5 s."""
+        import numpy as np
+        for kind, params in (('doc', dict(name='EP. 10', latin='Analysta', place='3 AM', zone='top')),
+                             ('text', dict(lines=[['SIGNED.', 60, '#ffd400']], zone='top'))):
+            engine._OV.clear()
+            engine.overlay_at(engine.POP.get(kind, .25) + .01, [], [(0, 4, kind, params)])
+            got = engine.overlay_at(2.0, [], [(0, 4, kind, params)])
+            a = np.asarray(engine.gfx.CARDS[kind](2.0, **params)).astype(int)
+            x0, y0, x1, y1, rgb, inv = got
+            self.assertEqual(int(np.abs((255 - inv[..., 0].astype(int)) - a[y0:y1, x0:x1, 3]).max()), 0, kind)
+
+
+class Workers(unittest.TestCase):
+    def test_helpers_start_fresh_never_as_a_copy(self):
+        """A forked helper next to the running word check froze the Ep 10 build for good."""
+        with engine.workers(1) as ex:
+            self.assertEqual(ex._mp_context.get_start_method(), 'spawn')
+            self.assertEqual(ex.submit(abs, -3).result(timeout=60), 3)
+        src = open(engine.__file__).read()
+        self.assertEqual(src.count('ProcessPoolExecutor('), 1, 'use workers(), not a bare pool')
+
+
+class WarpGate(unittest.TestCase):
+    """Mess is judged next to movement: numbers are real clips measured on Dec 25, 2026."""
+
+    def fails(self, warp, own):
+        got = []; keep = preflight._clip_motion; preflight._clip_motion = lambda f: (warp, own)
+        try:
+            preflight._warp_gate([{'type': 'clip', 'src': os.path.abspath(__file__)}, {'type': 'still'}], '', lambda *a: got.append(a), None)
+        finally:
+            preflight._clip_motion = keep
+        return len(got)
+
+    def test_a_clean_run_passes(self):
+        self.assertEqual(self.fails(5.84, 6.05), 0)          # MiniMax H3, real run cycle
+        self.assertEqual(self.fails(3.11, 2.71), 0)          # our LTX run
+
+    def test_mess_without_movement_fails(self):
+        self.assertEqual(self.fails(2.37, 1.43), 1)          # md-shadow-falls
+        self.assertEqual(self.fails(5.84, 1.0), 1)
+
+    def test_calm_clips_pass(self):
+        self.assertEqual(self.fails(1.6, 0.2), 0)
+
+
+class Act(unittest.TestCase):
+    def test_a_mood_he_cannot_play_is_flagged_and_a_real_one_is_not(self):
+        src = os.path.join(SQUAD, '2026-12-21', 'v2', 'spec.json')
+        spec = json.load(open(src)); d = os.path.dirname(src)
+        for mood, flagged in (('smuggg', False), ('zzz', True), ('dead tired', False)):
+            spec['shots'][0]['act'] = mood
+            with tempfile.NamedTemporaryFile('w', suffix='.json', dir=d, delete=False) as f:
+                json.dump(spec, f)
+            try:
+                r = preflight.analyze(f.name)
+            finally:
+                os.remove(f.name)
+            self.assertEqual(any(w['item'] == 'ACT' and 'mood' in w['msg'] for w in r['warns']), flagged, mood)
+
+
+class Picker(unittest.TestCase):
+    TAGS = {'formats': {'v1': {'good': '', 'bad': '', 'new': ''}},
+            'posts': [{'slug': f'g{i}', 'slot': 'v1', 'format': 'good'} for i in range(3)] + [{'slug': f'b{i}', 'slot': 'v1', 'format': 'bad'} for i in range(4)]}
+
+    def test_reads_the_board(self):
+        v = picker.views('| 2026-12-18 | **gs-x (APOLLO V1, critic 85)** | TikTok | t | 131 | 7 |\n| 2026-12-18 | **gs-x** | IG reel | t | 397 | 5 |\n'
+                         '| 2026-12-19 | gs-x (update ~48 h) | all | t | 1294 | 2 |\n| date | video | n | p | views |')
+        self.assertEqual(v, {'gs-x': 1294})
+
+    def test_good_beats_bad_and_new_still_gets_tries(self):
+        seen = {**{f'g{i}': 1500 + i for i in range(3)}, **{f'b{i}': 250 + i for i in range(4)}}
+        rows, pick = picker.rank('v1', self.TAGS, seen, '2026-12-22')
+        share = {r['format']: r['share'] for r in rows}
+        self.assertEqual(rows[0]['format'], 'good')
+        self.assertGreater(share['new'], 5); self.assertLess(share['bad'], 10)
+        self.assertEqual(pick, picker.rank('v1', self.TAGS, seen, '2026-12-22')[1])       # same day, same answer
+
+
+class Capture(unittest.TestCase):
+    def test_window_edges_fall_between_rows(self):
+        import sitecap
+        from PIL import Image, ImageDraw
+        im = Image.new('RGB', (1080, 3000), (238, 241, 246)); d = ImageDraw.Draw(im)
+        for y in range(20, 2980, 90):
+            for x in range(60, 1000, 24):
+                d.rectangle((x, y, x + 12, y + 40), fill=(20, 30, 60))
+        (a, b), h = sitecap.snap(im, [430, 1240], 1276)
+        ok = sitecap.blank_rows(im)
+        self.assertTrue(ok[a] and ok[b] and ok[a + h - 1] and ok[b + h - 1])
+        self.assertLess(abs(a - 430) + abs(b - 1240), 120)
+
+
+
+class Ahead(unittest.TestCase):
+    def test_states(self):
+        import tempfile, pipeline
+        r = tempfile.mkdtemp()
+        os.makedirs(os.path.join(r, '2026-01-01', 'v1')); os.makedirs(os.path.join(r, '2026-01-01', 'v2'))
+        json.dump({'tiktok': '1', 'instagram': '2', 'facebook': '3'}, open(os.path.join(r, '2026-01-01', 'v1', 'posted.json'), 'w'))
+        json.dump({'tiktok': '1'}, open(os.path.join(r, '2026-01-01', 'v2', 'posted.json'), 'w'))
+        os.makedirs(os.path.join(r, '2026-01-02'))
+        open(os.path.join(r, '2026-01-02', 'brief.md'), 'w').write('x')
+        st = {(d, k): s for d, k, s in pipeline.ahead(r, '2026-01-01', 3)}
+        self.assertEqual(st[('2026-01-01', 'v1')], 'done')
+        self.assertEqual(st[('2026-01-01', 'v2')], 'part')
+        self.assertEqual(st[('2026-01-02', 'v1')], 'brief')
+        self.assertEqual(st[('2026-01-03', 'v2')], 'none')
+        json.dump({'moved_to': '2026-01-03'}, open(os.path.join(r, '2026-01-01', 'v2', 'posted.json'), 'w'))
+        self.assertEqual(dict(((d, k), s) for d, k, s in pipeline.ahead(r, '2026-01-01', 1))[('2026-01-01', 'v2')], 'moved->2026-01-03')
+
+class Schedule(unittest.TestCase):
+    """A restart between creates must leave the exact next call, never a silent half-post (Dec 23, Dec 27)."""
+    def folder(self, root):
+        d = os.path.join(root, '2026-12-29', 'v1'); os.makedirs(d)
+        open(os.path.join(d, 'caption.txt'), 'w').write('Guess 17 x 24? \nline\nTry it free: mnaprep.com/math (link in bio)\n#a')
+        json.dump({'title': 'T'}, open(os.path.join(d, 'spec.json'), 'w'))
+        return d
+
+    def test_resume_after_restart(self):
+        import schedule
+        with tempfile.TemporaryDirectory() as r:
+            d = self.folder(r)
+            self.assertEqual(schedule.next_step(d)[0], 'host')
+            plan = schedule.write_plan(d, 'https://x/v.mp4')
+            tt, ig = (json.loads(plan['calls'][n]['info']) for n in ('tiktok', 'instagram'))
+            self.assertEqual(tt['publicationDate']['dateTime'], '2026-12-29T12:00:00')
+            self.assertEqual(ig['publicationDate']['dateTime'], '2026-12-29T12:10:00')
+            self.assertEqual(plan['calls']['tiktok']['date'], '2026-12-29T12:00:00-05:00')
+            self.assertTrue(tt['tiktokData']['isAigc'] and ig['instagramData']['isAiGenerated'])
+            self.assertEqual(ig['firstCommentText'], 'mnaprep.com/math')
+            self.assertEqual(tt['firstCommentText'], '')
+            self.assertEqual(schedule.next_step(d)[0], 'tiktok')
+            pipeline.posted(d, ['tiktok=1'])                    # ...worker restarts here...
+            net, text = schedule.next_step(d)                   # a fresh session reads the folder alone
+            self.assertEqual(net, 'instagram')
+            self.assertIn('getScheduledPosts', text)            # duplicate check comes first
+            with self.assertRaises(SystemExit):                 # no second upload of a different file
+                schedule.write_plan(d, 'https://y/other.mp4')
+            pipeline.posted(d, ['instagram=2', 'facebook=3'])
+            self.assertIsNone(schedule.next_step(d)[0])
+
+    def test_v2_slot(self):
+        import schedule
+        with tempfile.TemporaryDirectory() as r:
+            d = os.path.join(r, '2026-12-29', 'v2'); os.makedirs(d)
+            p = schedule.build_plan(d, 'u', caption='a\nmnaprep.com/play')
+            self.assertEqual(json.loads(p['calls']['facebook']['info'])['publicationDate']['dateTime'], '2026-12-29T18:10:00')
+
+
+class AheadSibling(unittest.TestCase):
+    def test_extra_folder_counts(self):
+        with tempfile.TemporaryDirectory() as r:
+            a = os.path.join(r, '2026-01-01', 'v1'); b = a + '-math'
+            os.makedirs(a); os.makedirs(b)
+            json.dump({'tiktok': '1', 'instagram': '2', 'facebook': '3', 'moved_to': '2026-01-02'}, open(os.path.join(a, 'posted.json'), 'w'))
+            json.dump({'tiktok': '4', 'instagram': '5', 'facebook': '6'}, open(os.path.join(b, 'posted.json'), 'w'))
+            st = {(d, k): s for d, k, s in pipeline.ahead(r, '2026-01-01', 1)}
+            self.assertEqual(st[('2026-01-01', 'v1')], 'done')
+
+
+
+class RankboardFit(unittest.TestCase):
+    """Dec 24 judge C1: a 6-row board slid under the fictional chip. Every board fits the safe band."""
+    def test_fits_safe_band(self):
+        import rankboard as r
+        for n in range(1, 8):
+            top, rh = r.fit(n)
+            self.assertGreaterEqual(top, r.SAFE_TOP)
+            self.assertLessEqual(top + 92 + 66 + n * (rh + max(12, rh // 7)), r.SAFE_BOT)
+
+
+class TextCheckFrame(unittest.TestCase):
+    """Dec 25: the on-screen text check sampled a caption's middle while a card was still popping in."""
+
+    def test_skips_card_pop_in(self):
+        import engine as E
+        n = E.settled_frame(2.6, 4.6, [(2.6, 4.6, 'x', [])], [(3.44, 4.44, 'text', {})], 30)
+        self.assertGreaterEqual(n / 30, 3.44 + 0.25)
+
+    def test_middle_when_nothing_moves(self):
+        import engine as E
+        self.assertEqual(E.settled_frame(0, 2, [(0, 2, 'y', [])], [], 30), 30)
+
+
+class QuietLine(unittest.TestCase):
+    """KUBRICK Ep 11: Maya's take came back 25 dB under the narrator; QA only noticed after a full build."""
+    def test_flags_the_quiet_speaker_only(self):
+        import numpy as np
+        import preflight
+        sr = 8000
+        rng = np.random.default_rng(0)
+        x = np.concatenate([rng.normal(0, .1, sr * 2), np.zeros(sr), rng.normal(0, .005, sr * 2),
+                            np.zeros(sr), rng.normal(0, .1, sr * 2), np.zeros(sr), rng.normal(0, .1, sr * 2)])
+        w = lambda t, s: [[t + '.', s, s + 2]]
+        words = [['Pencils', 0, .6], ['down,', .7, 1.3], ['noon.', 1.4, 2],
+                 ['My', 3, 3.6], ['mom', 3.7, 4.3], ['her.', 4.4, 5],
+                 ['He', 6, 6.6], ['promises', 6.7, 7.3], ['Sundays.', 7.4, 8],
+                 ['It', 9, 9.6], ['is', 9.7, 10.3], ['not.', 10.4, 11]]
+        q = preflight.quiet_lines(x, words, sr)
+        self.assertEqual(len(q), 1)
+        self.assertTrue(q[0][0].startswith('My mom'))
+        self.assertGreater(q[0][1], 20)
+        x[3 * sr:5 * sr] *= 20      # the fix: raise the take
+        self.assertEqual(preflight.quiet_lines(x, words, sr), [])
+
+class CardPop(unittest.TestCase):
+    """Ep 11: a card is cached as 'static' once POP is over; it must be done animating by then."""
+    def test_notif_is_still_when_cached(self):
+        import numpy as np
+        import engine as E, gfx
+        t = E.POP.get('notif', 0.25)
+        a = np.asarray(gfx.card_notif(t, who='x', msg='y'))
+        b = np.asarray(gfx.card_notif(t + 1.0, who='x', msg='y'))
+        self.assertTrue((a == b).all())
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=1, warnings='ignore')
+
+#@@ FILE vstudio/tilemap.py
+"""US tile map graphic for vstudio (ATHENA, Dec 21, 2026).
+
+Typed, never AI-drawn: one square per state on the common 12-column tile grid, so a RANKED
+video can light up states on the word that names them. Renders a full 1080x1920 frame that
+vstudio uses as a `still` shot (push/punch moves still apply).
+
+    python3 social/studio/vstudio/tilemap.py out.png --lit PA,NY,MA --hot OH --badge PA=x2,NY=x2
+"""
+import argparse
+from PIL import Image, ImageDraw, ImageFont
+
+W, H = 1080, 1920
+_D = '/usr/share/fonts/opentype/inter/'
+GRID = {  # state: (col, row) on a 12 x 8 tile grid
+    'AK': (0, 0), 'ME': (11, 0),
+    'WI': (6, 1), 'VT': (10, 1), 'NH': (11, 1),
+    'WA': (1, 2), 'ID': (2, 2), 'MT': (3, 2), 'ND': (4, 2), 'MN': (5, 2), 'IL': (6, 2), 'MI': (7, 2),
+    'NY': (9, 2), 'MA': (10, 2),
+    'OR': (1, 3), 'NV': (2, 3), 'WY': (3, 3), 'SD': (4, 3), 'IA': (5, 3), 'IN': (6, 3), 'OH': (7, 3),
+    'PA': (8, 3), 'NJ': (9, 3), 'CT': (10, 3), 'RI': (11, 3),
+    'CA': (1, 4), 'UT': (2, 4), 'CO': (3, 4), 'NE': (4, 4), 'MO': (5, 4), 'KY': (6, 4), 'WV': (7, 4),
+    'VA': (8, 4), 'MD': (9, 4), 'DE': (10, 4),
+    'AZ': (2, 5), 'NM': (3, 5), 'KS': (4, 5), 'AR': (5, 5), 'TN': (6, 5), 'NC': (7, 5), 'SC': (8, 5),
+    'OK': (4, 6), 'LA': (5, 6), 'MS': (6, 6), 'AL': (7, 6), 'GA': (8, 6),
+    'HI': (0, 7), 'TX': (4, 7), 'FL': (9, 7),
+}
+assert len(GRID) == 50
+
+BG_TOP, BG_BOT = (16, 26, 70), (6, 10, 32)
+GREY, GREY_TXT = (58, 70, 108), (170, 180, 210)
+YEL, DARK = (255, 212, 0), (12, 18, 48)
+HOT = (232, 72, 72)
+
+
+def font(size, path='Inter-Black.otf'):
+    return ImageFont.truetype(_D + path, size)
+
+
+def render(lit=(), hot=(), badge=None, dim=False, top=450, out=None):  # 450: clear of the fictional chip on a push-in (Dec 25)
+    """lit: states in yellow; hot: states filled red (e.g. 'close, not in'); dim: grey states brighter
+    (the '42 with zero' beat); badge: {state: 'x2'} chip on a tile."""
+    img = Image.new('RGB', (W, H))
+    d = ImageDraw.Draw(img)
+    for y in range(H):  # vertical gradient, no flat fill (frozen-frame QA)
+        t = y / H
+        d.line([(0, y), (W, y)], fill=tuple(int(a + (b - a) * t) for a, b in zip(BG_TOP, BG_BOT)))
+    cell, gap, x0 = 920 // 12, 6, 80
+    f_abbr, f_badge = font(30), font(26)
+    for st, (c, r) in GRID.items():
+        x, y = x0 + c * cell, top + r * cell
+        box = (x, y, x + cell - gap, y + cell - gap)
+        on = st in lit
+        fill = YEL if on else HOT if st in hot else ((88, 102, 150) if dim else GREY)
+        d.rounded_rectangle(box, 12, fill=fill)
+        d.text(((box[0] + box[2]) / 2, (box[1] + box[3]) / 2), st, font=f_abbr,
+               fill=DARK if on else (255, 255, 255) if st in hot or dim else GREY_TXT, anchor='mm')
+        if badge and st in badge:
+            bx, by = box[2] - 4, box[1] + 4
+            bw = 22 + 16 * len(badge[st])
+            d.rounded_rectangle((bx - bw, by - 22, bx + 10, by + 20), 14, fill=HOT if st not in hot else DARK)
+            d.text((bx + 10 - (bw + 10) / 2, by - 1), badge[st], font=f_badge, fill=(255, 255, 255), anchor='mm')
+    if out:
+        img.save(out, quality=94)
+    return img
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser()
+    p.add_argument('out')
+    p.add_argument('--lit', default='')
+    p.add_argument('--hot', default='')
+    p.add_argument('--badge', default='')
+    p.add_argument('--dim', action='store_true')
+    p.add_argument('--top', type=int, default=450)
+    a = p.parse_args()
+    sp = lambda s: [x for x in s.split(',') if x]
+    render(sp(a.lit), sp(a.hot), dict(kv.split('=') for kv in sp(a.badge)), a.dim, top=a.top, out=a.out)
+
+#@@ FILE vstudio/voice.py
+"""Voice track: word timings (ElevenLabs alignment, or local faster-whisper) + pause tightening.
+
+Words are always returned as [[text, start, end], ...] in seconds on the FINAL (tightened) track.
+"""
+import hashlib, json, os, subprocess
+import numpy as np
+
+SR = 48000
+
+
+def decode(path, sr=SR):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(sr), '-f', 'f32le', '-'],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).copy()
+
+
+def write_wav(path, x, sr=SR):
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-',
+                          '-c:a', 'pcm_s16le', path], stdin=subprocess.PIPE)
+    p.stdin.write(x.astype(np.float32).tobytes()); p.stdin.close()
+    if p.wait():
+        raise RuntimeError('wav write failed')
+
+
+def load_words(path):
+    w = json.load(open(path))
+    if isinstance(w, dict):  # ElevenLabs run-status / alignment shapes
+        w = w.get('words') or w.get('alignment', {}).get('words') or []
+    out = []
+    for x in w:
+        if isinstance(x, dict):
+            if x.get('type', 'word') != 'word':
+                continue
+            out.append([x['text'].strip(), float(x['start']), float(x['end'])])
+        else:
+            out.append([str(x[0]).strip(), float(x[1]), float(x[2])])
+    return [x for x in out if x[0]]
+
+
+def whisper_words(path, model='small.en'):
+    from faster_whisper import WhisperModel
+    m = WhisperModel(model, device='cpu', compute_type='int8')
+    audio = decode(path, 16000)
+    segs, _ = m.transcribe(audio, word_timestamps=True, beam_size=5)
+    return [[w.word.strip(), round(w.start, 3), round(w.end, 3)] for s in segs for w in s.words]
+
+
+def tighten(x, words, max_gap=0.32, keep=0.2, lead_keep=0.05, sr=SR, hold=None):
+    """Shorten every pause longer than max_gap down to `keep` seconds (cut from the middle, 10 ms crossfade).
+    Also trims leading silence to lead_keep. Returns new audio + remapped words.
+    hold = {"chat.": 1.2}: the pause after that word (first time it is said) keeps up to 1.2 s (KUBRICK Ep 10: a group
+    chat needs reading time and a "Good work, Jake." needs a beat; the global tighten cut both to 0.3 s)."""
+    hold = dict(hold or {})
+    cuts = []  # (start, end) seconds removed
+    if words and words[0][1] > lead_keep:
+        cuts.append((0.0, words[0][1] - lead_keep))
+    for a, b in zip(words, words[1:]):
+        gap = b[1] - a[2]
+        h = hold.pop(a[0], None)
+        if h is not None:
+            if gap > h:
+                mid = (a[2] + b[1]) / 2
+                cuts.append((mid - (gap - h) / 2, mid + (gap - h) / 2))
+            continue
+        if gap > max_gap:
+            mid = (a[2] + b[1]) / 2
+            cuts.append((mid - (gap - keep) / 2, mid + (gap - keep) / 2))
+    if not cuts:
+        return x, words
+    fade = int(0.01 * sr)
+    pieces, pos = [], 0
+    for s, e in cuts:
+        si, ei = int(s * sr), int(e * sr)
+        seg = x[pos:si].copy()
+        if len(seg) > 2 * fade and pos > 0:
+            seg[:fade] *= np.linspace(0, 1, fade)
+        if len(seg) > 2 * fade:
+            seg[-fade:] *= np.linspace(1, 0, fade)
+        pieces.append(seg)
+        pos = ei
+    tail = x[pos:].copy()
+    if len(tail) > fade:
+        tail[:fade] *= np.linspace(0, 1, fade)
+    pieces.append(tail)
+
+    def remap(t):
+        sh = 0.0
+        for s, e in cuts:
+            if t >= e:
+                sh += e - s
+            elif t > s:
+                sh += t - s
+        return t - sh
+    return np.concatenate(pieces), [[w, round(remap(s), 3), round(remap(e), 3)] for w, s, e in words]
+
+
+def prepare(spec_voice, cache_dir):
+    """spec_voice: {file, words?, tighten?: {max_gap, keep}, gain_db?} -> (wav_path, words, duration)"""
+    src = spec_voice['file']
+    words = load_words(spec_voice['words']) if spec_voice.get('words') else None
+    if words is None:
+        wcache = os.path.join(cache_dir, 'words-' + hashlib.sha1(f'{os.path.abspath(src)}|{os.path.getmtime(src)}'.encode()).hexdigest()[:12] + '.json')
+        if os.path.exists(wcache):
+            words = json.load(open(wcache))
+        else:
+            words = whisper_words(src)
+            json.dump(words, open(wcache, 'w'))
+    x = decode(src)
+    t = spec_voice.get('tighten', {'max_gap': 0.32, 'keep': 0.2})
+    if t:
+        x, words = tighten(x, words, t.get('max_gap', 0.32), t.get('keep', 0.2), hold=t.get('hold'))
+    g = spec_voice.get('gain_db', 0)
+    if g:
+        x = x * 10 ** (g / 20)
+    out = os.path.join(cache_dir, 'vo_final.wav')
+    write_wav(out, x)
+    json.dump(words, open(os.path.join(cache_dir, 'words_final.json'), 'w'))
+    return out, words, len(x) / SR
+
+
+# ---------------------------------------------------------------- does it say what we wrote?
+_NUM = dict(zero='0', one='1', two='2', three='3', four='4', five='5', six='6', seven='7', eight='8', nine='9', ten='10',
+            eleven='11', twelve='12', thirteen='13', fourteen='14', fifteen='15', sixteen='16', seventeen='17', eighteen='18',
+            nineteen='19', twenty='20', thirty='30', forty='40', fifty='50', sixty='60', seventy='70', eighty='80', ninety='90')
+
+
+SPOKEN_AS = {'ee-leet': 'elite'}   # APOLLO Dec 24: phonetic spellings the scripts feed TTS; a listener hears the real word
+
+
+def _tokens(words):
+    """[[word, start, end], ...] -> [(token, start, end)] with numbers and the site name written one way, so
+    "forty-two" = "42", "a hundred sixty K" = "160k" and "mnaprep.com" = "mnaprep dot com"."""
+    import re
+    out = []
+    for w, a, b in words:
+        t = SPOKEN_AS.get(w.lower().strip('.,!?:;'), w.lower()).replace('\u2019', "'").replace('.com', ' dot com').replace('/', ' slash ')
+        t = re.sub(r'(\d),(\d)', r'\1\2', t).replace('%', ' percent').replace('$', '').replace('&', ' and ').replace("'", '')
+        for x in re.sub(r'[^a-z0-9 ]', ' ', t).split():
+            x = re.sub(r'^(\d+)(st|nd|rd|th)$', r'\1', x)     # KUBRICK Dec 24: Whisper writes "31st" for "thirty-first"
+            p = out[-1] if out else None
+            if x in _ORD and p and p[0].isdigit() and int(p[0]) in range(20, 100, 10):
+                x = str(_ORD[x])                                 # "thirty first" -> 30 + 1 -> "31"
+            x = _NUM.get(x, x)
+            if x == 'hundred' and p and (p[0] == 'a' or p[0].isdigit()):
+                out[-1] = (str((1 if p[0] == 'a' else int(p[0])) * 100), p[1], b)
+            elif x.isdigit() and p and p[0].isdigit() and ((int(p[0]) in range(20, 100, 10) and 0 < int(x) < 10) or
+                                                           (int(p[0]) % 100 == 0 and 0 < int(p[0]) < 1000 and 0 < int(x) < 100)):
+                out[-1] = (str(int(p[0]) + int(x)), p[1], b)
+            elif x in ('k', 'm', 'b') and p and p[0].isdigit():
+                out[-1] = (p[0] + x, p[1], b)
+            else:
+                out.append((x, a, b))
+    return _clock(out)
+
+
+def _clock(out):
+    """KUBRICK Dec 25: a clock time is written one way. "twelve oh one" (12 oh 1), "12:01" (12 01) and "1201" all -> "1201";
+    "eleven forty" (11 40) and "11:40" -> "1140". Ep 9's perfect read failed QA as '12 oh 1 -> 1201'."""
+    res, i = [], 0
+    while i < len(out):
+        t = out[i]
+        if t[0].isdigit() and 1 <= int(t[0]) <= 12 and len(t[0]) <= 2 and i + 1 < len(out):
+            n = out[i + 1]
+            if n[0] == 'oh' and i + 2 < len(out) and out[i + 2][0].isdigit() and len(out[i + 2][0]) == 1:
+                res.append((t[0] + '0' + out[i + 2][0], t[1], out[i + 2][2])); i += 3; continue
+            if n[0].isdigit() and len(n[0]) == 2 and int(n[0]) < 60 and (n[0][0] == '0' or int(n[0]) % 10 == 0):
+                res.append((t[0] + n[0], t[1], n[2])); i += 2; continue
+        res.append(t); i += 1
+    return res
+
+
+_ORD = {'first': 1, 'second': 2, 'third': 3, 'fourth': 4, 'fifth': 5, 'sixth': 6, 'seventh': 7, 'eighth': 8, 'ninth': 9}
+SYMBOL_WORDS = {'dollar', 'dollars', 'percent', 'slash', 'dot', 'point'}
+
+
+def real_ends(words, wav, floor=-40.0):
+    """Word ends pulled back to where the sound really stops. Whisper lets the last word of a phrase run on into the
+    silence ("mouth." 24.37-25.07, sound over at 24.7), and the lips, planned on those times, opened after the voice
+    (Ep 10 judge, Dec 27). wav: 16 kHz mono, same clock as words: [[word, start, end], ...]."""
+    import wave
+    import numpy as np
+    with wave.open(wav) as w:
+        sr = w.getframerate(); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+    h = sr // 100; n = len(a) // h
+    db = 20 * np.log10(np.sqrt((a[:n * h].reshape(n, h) ** 2).mean(1)) + 1e-6) if n else np.zeros(0)
+    out = []
+    for t, s, e in words:
+        i, j = max(0, int(s * 100)), min(n, int(e * 100 + .5))
+        loud = np.where(db[i:j] > floor)[0]
+        out.append([t, s, round(float(min(e, max(s + .08, (i + loud[-1] + 1) / 100 + .04))), 3) if len(loud) else e])
+    return out
+
+
+def misheard(words, heard):
+    """What a listener gets wrong: [(said, heard, start, end)]. Both arguments are [[word, start, end], ...]."""
+    import difflib
+    a, b = _tokens(words), _tokens(heard)
+    ta, tb = [x[0] for x in a], [x[0] for x in b]
+    res = []
+    for op, i0, i1, j0, j1 in difflib.SequenceMatcher(None, ta, tb, autojunk=False).get_opcodes():
+        if op == 'equal':
+            continue
+        x, y = ''.join(ta[i0:i1]), ''.join(tb[j0:j1])
+        if x.replace('and', 'n') == y.replace('and', 'n'):        # "dead pan", "M and A" / "MNA": same sound
+            continue
+        xs = ''.join(t for t in ta[i0:i1] if t not in SYMBOL_WORDS)   # APOLLO Dec 22: Whisper writes "$10", "40%",
+        if xs == y:                                                     # "/play", so a unit word has no token of its own
+            continue
+        if xs == 'mnaprep' and y.endswith('prep') and len(y) <= 10:    # "miniprep" / "eminiprep": the brand, heard fine
+            continue
+        if x and y and i1 - i0 == j1 - j0 == 1 and (x.startswith(y) or y.startswith(x)) and abs(len(x) - len(y)) <= 2:
+            continue                                              # "checked" / "check": nobody hears that
+        if i1 > i0:
+            t0, t1 = a[i0][1], a[i1 - 1][2]
+        else:
+            t0 = t1 = a[i0][1] if i0 < len(a) else a[-1][2]      # after the last word: when the voice ends
+        res.append((' '.join(ta[i0:i1]), ' '.join(tb[j0:j1]), round(t0, 2), round(t1, 2)))
+    return res
+
+
+def hear(path, words, cache_dir):
+    """Transcribe audio the way a viewer hears it and compare with the words it should say. Cached by content.
+    Returns the misses, or None when faster-whisper is not installed."""
+    import importlib.util
+    if importlib.util.find_spec('faster_whisper') is None:
+        return None
+    os.makedirs(cache_dir, exist_ok=True)
+    p = os.path.join(cache_dir, 'heard-' + hashlib.sha1(open(path, 'rb').read()).hexdigest()[:12] + '.json')
+    if os.path.exists(p):
+        got = json.load(open(p))
+    else:
+        got = whisper_words(path)
+        json.dump(got, open(p, 'w'))
+    return misheard(words, got)
+
+#@@ FILE vstudio/vqa.py
+"""Automatic QA on the finished mp4. Every check returns pass/fail + the measured value."""
+import json, re, subprocess
+from concurrent.futures import ThreadPoolExecutor
+
+
+def _probe(p):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', p],
+                       capture_output=True, text=True, check=True)
+    return json.loads(r.stdout)
+
+
+def _filter_log(p, vf=None, af=None):
+    cmd = ['ffmpeg', '-hide_banner', '-nostats', '-i', p]
+    cmd += (['-vf', vf, '-an'] if vf else ['-af', af, '-vn'])
+    cmd += ['-f', 'null', '-']
+    return subprocess.run(cmd, capture_output=True, text=True).stderr
+
+
+def check(p, expect_dur=None):
+    info = _probe(p)
+    v = next(s for s in info['streams'] if s['codec_type'] == 'video')
+    a = next((s for s in info['streams'] if s['codec_type'] == 'audio'), None)
+    dur = float(info['format']['duration'])
+    fps = eval(v['r_frame_rate'])
+    res = {}
+    ok = lambda name, cond, val: res.__setitem__(name, {'pass': bool(cond), 'value': val})
+    ok('resolution 1080x1920', (v['width'], v['height']) == (1080, 1920), f"{v['width']}x{v['height']}")
+    ok('24 or 30 fps', min(abs(fps - 30), abs(fps - 24)) < 0.01, round(fps, 3))   # 24 = cinematic montage (no interpolation loss)
+    ok('h264 + yuv420p', v['codec_name'] == 'h264' and v.get('pix_fmt') == 'yuv420p', f"{v['codec_name']}/{v.get('pix_fmt')}")
+    ok('has audio (aac)', a is not None and a['codec_name'] == 'aac', a and a['codec_name'])
+    ok('length 7-90 s', 7 <= dur <= 90, round(dur, 2))
+    if expect_dur:
+        ok('length matches timeline', abs(dur - expect_dur) < 0.15, f'{dur:.2f} vs {expect_dur:.2f}')
+    with ThreadPoolExecutor(4) as ex:      # four full reads of the file: side by side, not one after the other
+        log, bl, fz, fzb = ex.map(lambda k: _filter_log(p, **k), (
+            {'af': 'ebur128=peak=true'}, {'vf': 'blackdetect=d=0.25:pix_th=0.08'}, {'vf': 'freezedetect=n=0.002:d=1.6'},
+            # Captions changing over a frozen picture fooled the full-frame check (Dec 12 critic E1: capture still
+            # for 4.6 s). Check the middle picture band alone, where captions and cards rarely sit.
+            {'vf': 'crop=1080:640:0:640,freezedetect=n=0.003:d=1.8'}))
+    I = re.findall(r'I:\s+(-?\d+\.\d) LUFS', log)
+    TP = re.findall(r'Peak:\s+(-?\d+\.\d) dBFS', log)
+    I = float(I[-1]) if I else None
+    TP = float(TP[-1]) if TP else None
+    ok('loudness -14 LUFS (+/-1)', I is not None and abs(I + 14) <= 1.0, I)
+    ok('true peak <= -1 dBTP', TP is not None and TP <= -1.0, TP)
+    blacks = re.findall(r'black_start:(\S+) black_end:(\S+)', bl)
+    ok('no black frames', not blacks, blacks[:3])
+    frozen = re.findall(r'freeze_start: (\S+)', fz)
+    ok('nothing frozen > 1.6 s', not frozen, frozen[:3])
+    band = re.findall(r'freeze_start: (\S+)', fzb)
+    ok('picture band moves (no still > 1.8 s under captions)', not band, band[:3])
+    sz = int(info['format']['size'])
+    ok('file < 287 MB (TikTok)', sz < 287e6, f'{sz / 1e6:.1f} MB')
+    res['_all_pass'] = all(x['pass'] for k, x in res.items() if not k.startswith('_'))
+    return res
+
+
+if __name__ == '__main__':
+    import sys
+    r = check(sys.argv[1])
+    for k, x in r.items():
+        print(k, x)
+
+#@@ FILE vstudio/setup.sh | shell
+# #!/usr/bin/env bash
+# # Everything a vstudio build needs on a fresh container, about a minute. No talking-head models: run
+# # social/studio/talk/setup.sh only when the spec has a "talk" shot (1.4 GB).
+# set -e
+# need=""
+# python3 -c "import numpy, PIL" 2>/dev/null || need="$need numpy pillow"
+# python3 -c "import cv2" 2>/dev/null || need="$need opencv-python-headless"
+# python3 -c "import faster_whisper" 2>/dev/null || need="$need faster-whisper"
+# # rembg cuts out NEW stills only (library cut-outs are saved in social/vid/lib/jake/mattes)
+# python3 -c "import rembg" 2>/dev/null || need="$need rembg onnxruntime"
+# if [ -n "$need" ]; then
+#   python3 -m pip install -q $need 2>/dev/null || python3 -m pip install -q --break-system-packages $need
+# fi
+# command -v ffmpeg >/dev/null || { echo "ffmpeg is missing"; exit 1; }
+# python3 - <<'P'
+# from faster_whisper import WhisperModel
+# WhisperModel('small.en', device='cpu', compute_type='int8')
+# print('vstudio ready')
+# P
+
+#@@ FILE jakerig/act.py
+"""act: the acting. Turns "this still, this mood, these words, a card pops there" into a performance.
+
+What makes a character read as alive is not that he moves but the ORDER in which he moves, so that is what is modelled:
+  a thought      eyes jump first (2 frames), a blink covers big jumps, brows next, the head follows ~80 ms later,
+                 the body after that, the hair last. While the head catches up the eyes roll back to stay on target.
+  a reaction     lands ON the word: a small wind-up the other way, a snap into the drawn pose, a hair past it, settle.
+  squash, stretch  his head goes short in the wind-up and long on the hit, a few percent, and rings out like something soft
+  staying alive  breathing (he gasps or sighs with the reaction), fixation jitter of the eyes, a head that is never quite still.
+  a second thought  on a later stressed word: one more thing that fits the mood, then he lets go.
+  nothing extra  between thoughts he holds. Holding is what keeps it calm and readable at phone size.
+Everything is a chain of springs solved at 240 Hz and read out at any moment, so there are no steps, no loops and no
+two takes alike (seeded by the shot, so a rebuild gives the same take).
+"""
+import math, re, zlib
+import numpy as np
+
+HZ = 240
+PRE = 1.6                      # seconds simulated before the shot starts, so he is already mid-life on frame 1
+VOR = .0217                    # eye travel that cancels one degree of head turn (eyeball radius = .62 eye widths)
+CH = ['yaw', 'pitch', 'roll', 'browr', 'browl', 'browin', 'smile', 'jaw', 'lx', 'ly', 'push', 'shrug', 'squint', 'hand', 'pupil', 'sq']
+#        how fast (rad/s), how springy (1 = no overshoot), how late (s) each part follows the thought
+BODY = dict(yaw=(11, .82, .075), pitch=(11, .78, .075), roll=(8.5, .85, .10), browr=(21, .70, .02), browl=(21, .70, .035),
+            browin=(17, .8, .02), smile=(12, .85, .05), jaw=(17, .75, .02), lx=(6.5, .85, .13), ly=(8, .75, .11), push=(6, .9, .12),
+            shrug=(9.5, .72, .06), squint=(18, .85, .01), hand=(9, .6, .09), pupil=(5.5, .9, .10),
+            sq=(15, .46, .03))
+
+FAR = dict(yaw=9., pitch=8., roll=8., browr=1.25, browl=1.25, browin=1.2, smile=1.2, jaw=1.2, squint=1.2, shrug=1.6, sq=.08, hand=1.3)
+
+# before = the pose he comes from (undone at the hit), over = how far past the drawn pose the hit throws him,
+# hold = where he stays, drift = slow change over the whole shot
+MOODS = {
+    'shock': dict(before=dict(sq=-0.014, pitch=2.6, browr=-.55, browl=-.55, lid=.16, jaw=-1., ly=.022, push=-.010, hand=-.3),
+                  over=dict(sq=0.014, pitch=-3.4, browr=.6, browl=.6, lid=-.16, jaw=.95, ly=-.020, push=.018, shrug=.62, hand=.8),
+                  hold=dict(lid=-.04, browr=.12, browl=.12, shrug=.12, pupil=-.22, jaw=.18, hand=.25), drift=dict(push=.012, pitch=-.6),
+                  breath=(1.9, 1.15), shiver=.16, gaze='dart', blink=(2.6, 'fast')),
+    'panic': dict(before=dict(sq=-0.012, pitch=1.4, browr=-.35, browl=-.3, lid=.12, yaw=1.6, ly=.012, hand=-.2),
+                  over=dict(sq=0.013, pitch=-1.8, browr=.4, browl=.4, lid=-.14, shrug=.80, ly=-.016, yaw=-1.0, hand=.9),
+                  hold=dict(lid=-.04, shrug=.22, browin=.15, pupil=-.15, hand=.3), drift=dict(push=.014, shrug=.12),
+                  breath=(1.45, 1.25), shiver=.12, gaze='dart', blink=(1.7, 'double')),
+    'tired': dict(before=dict(sq=0.012, pitch=-2.0, browr=.18, browl=.18, lid=-.10, ly=-.014, hand=.4), over=dict(sq=-0.022, pitch=1.4, lid=.12, ly=.010, shrug=-.35, hand=-.7),
+                  hold=dict(lid=.10, browin=.10, hand=-.35), drift=dict(pitch=2.4, ly=.016, lid=.10, roll=1.2, hand=-.35),
+                  breath=(4.2, 1.35), shiver=0, gaze='heavy', blink=(2.7, 'slow')),
+    'sad': dict(before=dict(sq=0.01, pitch=-1.8, browin=-.2, ly=-.012, lid=-.06, hand=.3), over=dict(sq=-0.018, pitch=1.2, browin=.35, shrug=-.3, ly=.008, hand=-.6),
+                hold=dict(browin=.22, lid=.05, hand=-.3), drift=dict(pitch=2.0, ly=.014, roll=-1.0, hand=-.3),
+                breath=(3.9, 1.2), shiver=0, gaze='avoid', blink=(2.6, 'slow')),
+    'smug': dict(before=dict(sq=-0.01, pitch=1.6, roll=-1.2, browl=-.35, browr=-.2, smile=-.5, lid=-.06, hand=-.3), over=dict(sq=0.012, pitch=-1.8, roll=1.4, browl=.9, browr=-.1, smile=.45, lid=.08, hand=.6),
+                 hold=dict(browl=.35, smile=.25, lid=.07, squint=.25, pupil=.08, hand=.18), drift=dict(roll=1.6, pitch=-.8, smile=.25),
+                 breath=(3.6, .9), shiver=0, gaze='lock', blink=(3.2, 'slow')),
+    'deadpan': dict(before=dict(sq=0.006, pitch=-.8, browr=.1, browl=.1), over=dict(sq=-0.008, pitch=.7, lid=.05, hand=.3), hold=dict(lid=.03), drift=dict(push=.010, pitch=.5),
+                    breath=(3.8, .8), shiver=0, gaze='lock', blink=(2.4, 'slow')),
+    'happy': dict(before=dict(sq=-0.04, pitch=2.8, smile=-.5, browr=-.3, browl=-.3, ly=.034, roll=-2.0, hand=-1.), over=dict(sq=0.046, pitch=-3.0, smile=.35, browr=.5, browl=.5, ly=-.042, roll=2.2, shrug=.5, hand=1.2),
+                  hold=dict(smile=.15, pupil=.16), drift=dict(roll=.8), bounce=(1.9, .026), breath=(2.4, 1.1), shiver=0, gaze='lively', blink=(3.1, 'fast')),
+    'cringe': dict(before=dict(sq=0.012, pitch=-1.0, yaw=1.5, browin=-.2, ly=-.006, hand=-.2), over=dict(sq=-0.034, pitch=1.4, yaw=-2.2, browin=.45, shrug=.9, squint=.6, lid=.12, ly=.006, hand=.9),
+                   hold=dict(shrug=.4, squint=.35, browin=.2, hand=.4), drift=dict(yaw=-1.2, shrug=.15), breath=(2.3, 1.0), shiver=.10, gaze='avoid', blink=(2.5, 'hard')),
+    'awkward': dict(before=dict(sq=-0.01, pitch=-.8, smile=-.35, browr=-.2, browl=-.2, hand=-.3), over=dict(sq=0.014, pitch=.8, smile=.35, browr=.35, browl=.35, shrug=.6, roll=1.2, hand=.95),
+                    hold=dict(shrug=.15, hand=.3), drift=dict(roll=1.0, smile=-.2), breath=(2.7, 1.0), shiver=.05, gaze='avoid', blink=(2.4, 'double')),
+    'focus': dict(before=dict(sq=0.006, pitch=-1.2, browin=-.15), over=dict(sq=-0.008, pitch=1.0, browin=.3, squint=.3, hand=.35), hold=dict(browin=.12, squint=.12), drift=dict(push=.018, pitch=.8),
+                  breath=(3.4, .85), shiver=0, gaze='read', blink=(3.1, 'fast')),
+    'sleep': dict(before={}, over={}, hold={}, drift=dict(pitch=.6), breath=(4.6, 1.9), shiver=0, gaze='none', blink=(99, 'slow')),
+}
+KEYS = [('sleep', 'asleep|sleep|dozing|passed out'), ('shock', 'shock|jaw|gasp|stunned|scream|horror|realiz|slam'),
+        ('panic', 'panic|overwhelm|stress|sweat|nervous|search|terrif|freak|scared|worried|anx'), ('cringe', 'cringe|wince|flinch|facepalm|ouch|regret|embarrass'),
+        ('happy', 'cheer|happy|joy|celebrat|relief|relieved|excited|laugh|proud|win|hopeful|friendly|grin|warm|confident'), ('smug', 'smug|sly|scheming|cocky|smirk|bold'),
+        ('awkward', 'awkward|sheepish|fake|shrug|unsure|polite|guilty|confus'), ('tired', 'tired|exhaust|slump|drain|heavy|melt|dead|burn|blank'),
+        ('sad', 'sad|defeat|ghost|lonely|down|disappoint|empty|hurt|gloom'), ('focus', 'focus|typing|working|reading|think|calm|practice'), ('deadpan', 'deadpan|flat|bored|stare|neutral')]
+
+
+# after the reaction he does not just hold: on a later stressed word (or when the shot runs long) he does ONE more thing that fits the
+# mood, holds it, lets go. hold = s; nod / shake = how many; gaze = where the eyes go while he does it
+MORE = {
+    'shock': [dict(shake=2, amp=2.5, browin=.45, lid=-.06, hand=.6, hold=.62), dict(pitch=-2.6, browin=.60, push=.018, lid=-.10, jaw=.25, hand=.7, hold=.65)],
+    'panic': [dict(yaw=3.2, shrug=.45, browin=.35, gaze=(.22, .02), hand=.8, hold=.55), dict(shake=2, amp=2.3, browin=.4, hand=.6, hold=.60)],
+    'tired': [dict(shrug=-.60, pitch=2.4, ly=.016, lid=.20, sq=-.012, hand=-.7, hold=.95), dict(roll=2.4, lid=.12, browr=.35, hand=-.4, hold=.8)],
+    'sad': [dict(pitch=2.4, browin=.40, ly=.010, gaze=(.02, .20), hand=-.5, hold=.95), dict(roll=-2.2, browin=.45, shrug=-.35, hand=-.5, hold=.8)],
+    'smug': [dict(browr=.95, browl=-.25, roll=-2.4, smile=.60, squint=.25, hand=.6, hold=.80), dict(nod=1, amp=2.6, smile=.35, lid=.10, hand=.5, hold=.70)],
+    'deadpan': [dict(browl=.85, roll=1.6, lid=.04, hand=.4, hold=.70), dict(pitch=1.6, lid=.24, browr=-.2, browl=-.2, hand=-.3, hold=.60)],
+    'happy': [dict(nod=2, amp=2.2, smile=.30, browr=.35, browl=.35, hand=.8, hold=.70), dict(roll=2.6, smile=.35, browr=.55, browl=.55, shrug=.50, sq=.014, hand=1, hold=.65)],
+    'cringe': [dict(yaw=-2.6, roll=-1.8, squint=.70, shrug=.55, browin=.35, hand=.8, hold=.70), dict(shake=2, amp=1.3, squint=.5, hand=.5, hold=.60)],
+    'awkward': [dict(smile=.50, browr=.45, browl=.45, shrug=.60, roll=1.4, hand=1, hold=.60), dict(roll=-2.0, yaw=2.0, gaze=(.20, -.06), smile=-.60, hand=.7, hold=.70)],
+    'focus': [dict(pitch=1.8, browin=.45, squint=.35, push=.012, hand=.4, hold=.85), dict(nod=2, amp=1.6, browr=.3, browl=.3, hand=.35, hold=.65)],
+    'sleep': [],
+}
+
+
+def mood_of(text):
+    """Free text ("dead tired, blank") -> one of MOODS. First hit in reading order of the text wins."""
+    if text in MOODS:
+        return text
+    best = None
+    for name, pat in KEYS:
+        m = re.search(pat, (text or '').lower())
+        if m and (best is None or m.start() < best[0]):
+            best = (m.start(), name)
+    return best[1] if best else 'deadpan'
+
+
+def energy(face_px):
+    """Small in the picture = act bigger, close-up = act smaller. face_px = brow to chin on the 1080 px frame."""
+    return float(np.clip((400 / max(face_px, 1)) ** .75, .55, 1.45))
+
+
+def smooth(t):
+    t = np.clip(t, 0, 1)
+    return t * t * t * (t * (6 * t - 15) + 10)
+
+
+class Take:
+    def __init__(self, dur, mood='deadpan', look='camera', seed='', hit=None, beats=(), size=1.0, eyes=True, hands=(), fingers=(), cont=False):
+        """dur s; hit = s when the reaction lands;
+        beats = [{'t': s, 'gaze': (gx, gy), 'kind': 'look'|'accent'}]; size = energy (1 = normal);
+        hands = what the rig's hands can do ({'wave', 'wag', 'rub', 'tap'}); fingers = [(play, how many, thumb)] per hand (rig.talents); cont = the shot before showed the same still: he is
+        already in the pose, so no second wind-up, just a smaller push on the word."""
+        self.dur, self.m = dur, MOODS[mood_of(mood)]
+        self.mood, self.look = mood_of(mood), look
+        self.rng = np.random.default_rng(zlib.crc32(str(seed).encode()))
+        self.n = int(round((dur + PRE) * HZ)) + HZ // 4
+        self.t = np.arange(self.n) / HZ - PRE
+        self.hit = min(max(.10, .16 if hit is None else hit), max(.12, dur - .25))
+        self.E, self.hands, self.cont = size * min(1., .55 + .375 * dur), set(hands), cont      # a one-second shot gets a smaller move
+        self.fingers = list(fingers)
+        self.beats = sorted(beats, key=lambda b: b['t'])
+        self.solve(eyes)
+
+    # ---- targets
+    def step(self, a, at, rise=.10):
+        return a * smooth((self.t - at) / rise + .5)
+
+    def solve(self, eyes):
+        t, m, E, rng, H = self.t, self.m, self.E, self.rng, self.hit
+        T = {c: np.zeros(self.n) for c in CH}
+        lid = np.zeros(self.n)
+
+        def add(ch, v):
+            nonlocal lid
+            if ch == 'lid': lid = lid + v
+            else: T[ch] = T[ch] + v
+        # the reaction: before -> (wind-up) -> over -> hold
+        for ch, v in ({} if self.cont else m['before']).items():
+            add(ch, E * v * (1 - smooth((t - H) / .09 + .5)))
+            add(ch, E * .35 * v * np.exp(-((t - (H - .11)) / .055) ** 2))              # the wind-up goes further away first
+        for ch, v in m['over'].items():
+            e = smooth((t - H) / .09 + .5) * np.exp(-np.maximum(t - H - .05, 0) / .24)
+            add(ch, E * v * e * (.55 if self.cont else 1))
+        for ch, v in m['hold'].items():
+            add(ch, E * v * (1 if self.cont else smooth((t - H) / .30 + .3)))
+        u = np.clip(t / max(self.dur, 1.2), 0, 1)
+        for ch, v in m['drift'].items():
+            add(ch, E * v * u * u * (3 - 2 * u) * min(1., self.dur / 2.2))
+        add('push', .009 * t / max(self.dur, 1.5))                                          # he always leans in a hair: no frame is ever a freeze
+        if m.get('bounce'):
+            f, a = m['bounce']; a *= min(1., self.dur / 1.6)                               # a short shot has no room for a big jump
+            ph = np.maximum(t - H, 0) * f
+            env = np.exp(-np.maximum(t - H, 0) / 1.6) * (t > H)
+            add('ly', -E * a * np.abs(np.sin(math.pi * ph)) * env); add('roll', E * 1.1 * np.sin(math.pi * ph) * env)
+            add('hand', E * .8 * np.abs(np.sin(math.pi * ph)) * env)
+            add('sq', E * .030 * min(1., self.dur / 1.6) * (np.abs(np.sin(math.pi * ph)) - .5) * env)                # long in the air, short on landing
+        self.more = self.plan_more()
+        # thoughts: where the eyes go, when
+        G = self.gaze_plan() if eyes else [(-PRE, (0., 0.))]
+        gx, gy = np.zeros(self.n), np.zeros(self.n)
+        self.jumps = []
+        prev = np.zeros(2)
+        for k, (at, g) in enumerate(G):
+            g = np.asarray(g, float)
+            d = float(np.hypot(*(g - prev)))
+            if k == 0:
+                gx += g[0]; gy += g[1]
+            elif d > 0:
+                rise = .030 + .055 * min(1, d / .5)                                       # bigger jumps take longer: 1-3 frames
+                s = smooth((t - at) / rise)
+                arc = .10 * d * np.sin(math.pi * np.clip((t - at) / rise, 0, 1))           # eyes travel on an arc, never a ruler line
+                gx += s * (g[0] - prev[0]); gy += s * (g[1] - prev[1]) + arc * (1 if abs(g[0] - prev[0]) > abs(g[1] - prev[1]) else 0)
+                if d > .10:
+                    self.jumps.append((at, d))
+            prev = g
+            # the head takes over part of every real look
+            if d > .06 and k:
+                add('yaw', self.step((g[0] - (G[k - 1][1][0])) * 9.0, at + .03, .16))
+                add('pitch', self.step((g[1] - (G[k - 1][1][1])) * 7.0, at + .03, .16))
+                add('roll', self.step((g[0] - (G[k - 1][1][0])) * 2.2, at + .05, .20))
+        for at, b in self.more:
+            on = smooth((t - at) / .16 + .5) * (1 - smooth((t - at - b['hold']) / .26 + .5))
+            for ch, v in b.items():
+                if ch in T or ch == 'lid': add(ch, E * v * on)
+            for key, ch in (('nod', 'pitch'), ('shake', 'yaw')):
+                if key in b:
+                    u = np.clip((t - at) / b['hold'], 0, 1)
+                    add(ch, E * b['amp'] * np.sin(math.pi * 2 * b[key] * u) * np.sin(math.pi * u) ** .5 if ch == 'yaw' else E * b['amp'] * np.sin(math.pi * b[key] * u) ** 2)
+        busy = [at for at, _ in self.more]
+        for b in self.beats:                                                              # a stressed word: brow flash + tiny nod
+            if b.get('kind', 'accent') == 'accent' and abs(b['t'] - H) > .28 and all(abs(b['t'] - x) > .15 for x in busy):
+                a = b.get('amp', 1.) * E
+                p = np.exp(-((t - b['t'] - .02) / .085) ** 2)
+                add('hand', a * (.55 * np.exp(-((t - b['t'] + .10) / .085) ** 2) - .45 * np.exp(-((t - b['t'] - .02) / .075) ** 2)))      # hands beat time with the voice
+                add('pitch', 1.1 * a * p); add('browr', .28 * a * np.exp(-((t - b['t'] + .02) / .11) ** 2)); add('browl', .30 * a * np.exp(-((t - b['t'] + .01) / .11) ** 2))
+        # never quite still
+        for ch, a, f in (('yaw', .34, .42), ('pitch', .26, .37), ('roll', .22, .31), ('lx', .0030, .23), ('browr', .035, .5), ('browl', .035, .53), ('smile', .15, .35), ('jaw', .13, .45), ('hand', .13, .40)):
+            add(ch, a * self.noise(f))
+        if m['shiver']:
+            env = smooth((t - H) / .15) * (.55 + .45 * np.exp(-np.maximum(t - H, 0) / .8))
+            add('jaw', m['shiver'] * .55 * self.noise(5.) * env)                              # the lip trembles
+            add('yaw', E * m['shiver'] * 2.2 * self.noise(6.5) * env); add('ly', E * m['shiver'] * .006 * self.noise(7.5) * env)
+        # springs, each part late by its own delay
+        w = np.array([BODY[c][0] for c in CH]); z = np.array([BODY[c][1] for c in CH])
+        X = np.stack([np.interp(t - BODY[c][2], t, T[c]) for c in CH], 1)
+        x, v, dt = X[0].copy(), np.zeros(len(CH)), 1 / HZ
+        out = np.empty_like(X)
+        for i in range(self.n):
+            v += dt * (w * w * (X[i] - x) - 2 * z * w * v)
+            x += dt * v
+            out[i] = x
+        S = {c: out[:, i] for i, c in enumerate(CH)}
+        for c, a in FAR.items():                                                             # a face only goes so far, however big the acting
+            S[c] = a * np.tanh(S[c] / a)
+        # breathing: in 40%, out 60%. A fright starts with a gasp (breath in on the hit), a letdown with a sigh (breath out)
+        per, amp = m['breath']
+        first = {'shock': .0, 'panic': .0, 'cringe': .0, 'happy': .05, 'tired': .38, 'sad': .38}.get(self.mood, rng.random())
+        ph = ((t - H) / per + first) % 1.0
+        br = np.where(ph < .4, .5 - .5 * np.cos(math.pi * ph / .4), .5 + .5 * np.cos(math.pi * (ph - .4) / .6))
+        S['breath'] = amp * br
+        S['jaw'] = S['jaw'] + .10 * S['breath']; S['smile'] = S['smile'] - .05 * S['breath']      # the mouth breathes too: no frozen lips
+        S['pitch'] = S['pitch'] - .35 * amp * (br - .5)
+        # hair: a loose spring hanging on the head
+        hxt = .0105 * S['yaw'] + S['lx'] + .010 * S['roll']; hyt = -.0085 * S['pitch'] + S['ly'] - .02 * S['breath']
+        S['hx'], S['hy'] = self.trail(hxt, 15., .26), self.trail(hyt, 17., .28)
+        # lids: blinks + follow the gaze (looking down closes them) + brows pull them open
+        k = VOR
+        ex, ey = gx - k * S['yaw'], gy - k * S['pitch']
+        for ax, a in ((0, .012), (1, .009)):                                              # fixation jitter: tiny jumps, not a wobble
+            j = np.zeros(self.n); at = -PRE
+            while at < self.dur + .2:
+                j[t >= at] = a * rng.normal() * .8; at += rng.uniform(.28, .75)
+            j = np.convolve(j, np.ones(7) / 7, 'same')
+            if ax == 0: ex = ex + j
+            else: ey = ey + j
+        L = self.trail_follow(lid + .30 * np.maximum(gy, 0) + .16 * np.minimum(gy, 0), 24., .80)
+        L = np.where(L < 0, .15 * np.tanh(L / .15), L)                                       # wide, never popping out
+        L = L - .03 * np.clip((S['browr'] + S['browl']) / 2, -1, 1)
+        br_, bl_ = self.blinks(eyes)
+        S['lidr'] = L + (1 - np.clip(L, -.3, .95)) * br_; S['lidl'] = L + (1 - np.clip(L, -.3, .95)) * bl_
+        S['browr'] = S['browr'] - .20 * br_; S['browl'] = S['browl'] - .20 * bl_                  # brows dip and cheeks lift with it
+        S['squint'] = S['squint'] + .18 * br_; S['smile'] = S['smile'] + .12 * br_
+        S['pitch'] = S['pitch'] + .22 * np.convolve(br_, np.ones(24) / 24, 'same')           # the head dips a hair with a blink
+        S['gx'], S['gy'] = ex, ey + .10 * br_                                                  # eyes roll down under the closing lid
+        # hands: a wave or a wagging finger after the hit; typing comes in bursts, one finger group at a time
+        z = np.zeros(self.n)
+        f = 2.1 if 'wave' in self.hands else 1.35 if 'rub' in self.hands else 2.6
+        env = smooth((t - H) / .15 + .5) * (1 if 'wave' in self.hands else np.exp(-np.maximum(t - H - (1.5 if 'rub' in self.hands else .5), 0) / .45))
+        S['wave'] = np.sin(2 * math.pi * f * (t - H)) * env if self.hands & {'wave', 'wag', 'rub'} else z
+        S['handb'] = .86 * np.interp(t - .075, t, S['hand']) + .10 * self.noise(.37)
+        self.play(S)
+        for k in (0, 1):
+            y = z.copy(); at = -PRE + .13 * k
+            while 'tap' in self.hands and at < self.dur + .1:
+                y = np.maximum(y, np.exp(-((t - at) / .036) ** 2) * rng.uniform(.5, 1))
+                at += rng.uniform(.15, .26) if rng.random() < .86 else rng.uniform(.40, .80)
+            S[f'tap{k}'] = y
+        self.S = S
+
+    def play(self, S):
+        """The fingers. S['f0'..]: 1 = lifted or spread, 0 = as drawn, below 0 = pressing. What they do follows the mood and the moment:
+        typing stops at the hit, a thumb scrolls until the news lands, nervous hands drum, open hands spread and follow through."""
+        t, H, rng, D, m = self.t, self.hit, self.rng, self.dur, self.mood
+        calm = m in ('tired', 'sad', 'sleep')
+        nerves = m in ('panic', 'awkward', 'shock', 'cringe')
+        react = smooth((t - H) / .10 + .5) * np.exp(-np.maximum(t - H - .10, 0) / .55)
+        lift = lambda at, a, w=.050: a * np.exp(-((t - at + .055) / w) ** 2) - .30 * a * np.exp(-((t - at - .012) / .030) ** 2)       # up, down, a small press
+        k0 = 0
+        for h, (kind, n, thumb) in enumerate(self.fingers):
+            F = [np.zeros(self.n) for _ in range(n)]
+            if kind == 'type':
+                at, last = -PRE + rng.uniform(0, .2), -1
+                stop = H + (.9 if m in ('shock', 'panic', 'cringe') else -9)                 # bad news: the typing stops dead
+                while at < D + .1:
+                    k = int(rng.integers(0, n)); k = (k + 1) % n if k == last else k; last = k
+                    if not H - .12 < at < stop: F[k] += lift(at, rng.uniform(.65, 1.05))
+                    at += rng.uniform(.10, .19) if rng.random() < .85 else rng.uniform(.35, .75)
+            elif kind in ('drum', 'grip'):
+                at = H + rng.uniform(.30, .60) + .2 * h + (1.05 if kind == 'grip' else 0)
+                gap, amp = (rng.uniform(.50, .85), 1.) if nerves else (rng.uniform(1.6, 2.4), .65) if calm else (rng.uniform(.9, 1.4), .9)
+                if kind == 'grip': amp *= .75
+                back = rng.random() < .5
+                while at < D:
+                    step = rng.uniform(.060, .085) * (1.8 if calm else 1)
+                    for i in range(n):                                        # a roll: one finger after the other
+                        k = i if back else n - 1 - i
+                        if k != thumb: F[k] += lift(at + i * step, amp * rng.uniform(.9, 1.15), .062 * (1.7 if calm else 1))
+                    at += n * step + gap * rng.uniform(.8, 1.25)
+                if kind == 'grip':                                            # now and then he takes the phone again: fingers open one by one, stay, close
+                    at = H + rng.uniform(.55, .95)
+                    while at < D:
+                        for k in range(n):
+                            if k != thumb: F[k] += 1.05 * smooth((t - at - .045 * k) / .16) * (1 - smooth((t - at - .30 - .06 * k) / .22))
+                        at += rng.uniform(1.2, 1.9)
+                for k in range(n):                                            # and they grab tighter when it hits
+                    F[k] += self.E * (-.35 if not calm else .30) * np.interp(t - .018 * k, t, react) + .24 * self.noise(.55)
+                if thumb is not None:
+                    at = -PRE + rng.uniform(0, .4)
+                    while at < D:
+                        if not H - .1 < at < H + (1.1 if nerves else .5):
+                            F[thumb] += np.where(t < at, np.exp(-((t - at) / .11) ** 2), np.exp(-((t - at) / .07) ** 2)) * rng.uniform(.8, 1.15) * 1.1
+                        at += rng.uniform(.38, .60) if nerves else rng.uniform(.65, 1.2)
+            elif kind == 'steeple':                                            # the villain: fingertips part and meet, twice
+                for at in (H + .45, H + .72, H + 2.0, H + 2.27, H + 3.6):
+                    for k in range(n): F[k] += (1. if k < 2 else .28) * np.exp(-((t - at - .03 * k) / .075) ** 2)
+                for k in range(n): F[k] += .10 * self.noise(.5)
+            else:                                                              # open hand, pointing finger: the wrist leads, the fingers trail and spread
+                v = np.gradient(S['handb' if h else 'hand'] + .6 * S['wave'], 1 / HZ)
+                for k in range(n):
+                    e = self.E * .75 * np.interp(t - .03 * k, t, react) + .30 * self.noise(.60) - np.clip(.055 * np.interp(t - .022 * k, t, v), -.7, .7)
+                    F[k] = self.trail_follow(e * (.45 if kind == 'point' else 1), 19., .48)
+            for k in range(n):
+                if k0 + k < 10: S[f'f{k0 + k}'] = np.clip(F[k], -.6, 1.35)
+            k0 += n
+        for k in range(k0, 10): S[f'f{k}'] = np.zeros(self.n)
+
+    def plan_more(self):
+        """[(s, what)]: the later moments of the shot, on stressed words when there are any, about 2 s apart."""
+        rng, H, D = self.rng, self.hit, self.dur
+        menu = MORE[self.mood]
+        words = [b['t'] for b in self.beats if b.get('kind', 'accent') == 'accent']
+        looks = [(b['t'], b['t'] + b.get('hold', .7)) for b in self.beats if b.get('kind') == 'look']
+        out, free, k = [], H + (.70 if self.cont else .95), int(rng.integers(0, 2))
+        while menu:
+            b = menu[k % len(menu)]
+            at = next((w for w in words if free <= w <= free + 1.2), free + rng.uniform(.05, .45))
+            for a, z in looks:                                            # never on top of a look at a card
+                if a - .5 < at < z: at = z + .12
+            if at + .42 > D:                                              # the cut may come while he still holds it, not before it reads
+                break
+            out.append((at, b)); k += 1
+            free = at + b['hold'] + rng.uniform(.95, 1.4)
+        return out
+
+    def noise(self, f):
+        """Smooth random wander, about -1..1, around f Hz."""
+        n = max(4, int(math.ceil((self.dur + PRE + 1) * f * 2)) + 4)
+        k = self.rng.normal(0, .6, n)
+        x = (self.t + PRE) * f * 2 + 1.5
+        i = np.floor(x).astype(int); u = x - i
+        p = [k[np.clip(i + d, 0, n - 1)] for d in (-1, 0, 1, 2)]
+        return ((-u ** 3 + 3 * u ** 2 - 3 * u + 1) * p[0] + (3 * u ** 3 - 6 * u ** 2 + 4) * p[1] + (-3 * u ** 3 + 3 * u ** 2 + 3 * u + 1) * p[2] + u ** 3 * p[3]) / 6 * 1.5
+
+    def trail_follow(self, target, w, z):
+        x, v, o = target[0], 0., np.empty(self.n)
+        for i in range(self.n):
+            v += (w * w * (target[i] - x) - 2 * z * w * v) / HZ; x += v / HZ; o[i] = x
+        return o
+
+    def trail(self, target, w, z):
+        """How far something loose lags behind what it hangs on."""
+        return self.trail_follow(target, w, z) - target
+
+    def gaze_plan(self):
+        """[(time, (gx, gy))]: the first entry is where he looks before the shot starts. (0, 0) = as drawn."""
+        rng, H, D, style = self.rng, self.hit, self.dur, self.m['gaze']
+        looks = [b for b in self.beats if b.get('kind') == 'look']
+        P = [(-PRE, (0., 0.))]
+        busy = lambda a: any(abs(a - b['t']) < .35 for b in looks) or any(abs(a - x) < .3 for x, _ in self.more)
+        if style in ('dart', 'lively'):
+            s = 1 if rng.random() < .5 else -1
+            P = [(-PRE, (.10 * s, .05)), (H - .06, (0., 0.))]
+            at = H + rng.uniform(.38, .6)
+            while at < D - .15:
+                if not busy(at):
+                    P.append((at, (float(s * rng.uniform(.13, .26)), float(rng.normal(0, .05))))); s = -s
+                    if rng.random() < .45:
+                        P.append((at + rng.uniform(.22, .4), (0., 0.)))
+                at += rng.uniform(.45, .95)
+        elif style == 'read':
+            at, x = -PRE, -.10
+            P = [(-PRE, (x, 0.))]
+            while at < D:
+                at += rng.uniform(.20, .30); x += rng.uniform(.045, .07)
+                if x > .10: x, at = -.10, at + .05
+                if not busy(at): P.append((at, (x, float(rng.normal(0, .008)))))
+        elif style == 'avoid':
+            s = 1 if rng.random() < .5 else -1
+            P = [(-PRE, (0., 0.)), (H + .06, (.16 * s, .10))]
+            if D > 1.1: P.append((H + rng.uniform(.6, .85), (0., 0.)))
+            if D > 2.2: P.append((H + rng.uniform(1.4, 1.8), (-.12 * s, .08)))
+        elif style == 'heavy':
+            P = [(-PRE, (0., -.04)), (H + .05, (0., .05))]
+            if D > 1.6: P.append((H + rng.uniform(.9, 1.3), (float(rng.normal(0, .10)), .10)))
+        looks = looks + [dict(t=at + .02, gaze=b['gaze'], hold=b['hold']) for at, b in self.more if 'gaze' in b]
+        for b in looks:
+            P = [p for p in P if not b['t'] - .15 < p[0] < b['t'] + b.get('hold', .7)]
+            P.append((b['t'], tuple(b['gaze'])))
+            if b['t'] + b.get('hold', .7) < D - .1:
+                P.append((b['t'] + b.get('hold', .7), tuple(b.get('back', (0., 0.)))))
+        P.sort(key=lambda p: p[0])
+        return P
+
+    def blinks(self, eyes):
+        """Two tracks 0..1 (right, left). Blinks sit where people blink: with a big jump of the eyes, after the point has landed,
+        never on the word itself."""
+        z = np.zeros(self.n)
+        if not eyes:
+            return z, z
+        every, kind = self.m['blink']
+        rng, D, H = self.rng, self.dur, self.hit
+        shape = dict(fast=(.070, .025, .175), slow=(.110, .045, .260), hard=(.075, .130, .230), double=(.070, .020, .185))[kind]
+        at = []
+        for a, d in self.jumps:
+            if d > .24 and a > .05: at.append(a - .035)
+        x = H + rng.uniform(.42, .70)
+        while x < D - .12:
+            at.append(x); x += every * rng.uniform(.75, 1.3)
+        x = -rng.uniform(.35, 1.2)
+        at.append(x)
+        keep = []
+        for a in sorted(at):
+            if keep and a - keep[-1] < 1.0: continue                    # one blink, not a flutter
+            if any(b.get('kind', 'accent') == 'accent' and -.10 < b['t'] - a < .16 for b in self.beats): a += .20
+            if any(-.12 < x - a < .20 for x, _ in self.more): a += .30
+            if -.24 < a < .02: continue                          # never start a shot with his eyes shut
+            if a + sum(shape[:2]) + .7 * shape[2] > D: continue      # nor cut away from him with his eyes shut
+            if H - .22 < a < H + .22: continue                  # nor hide the reaction
+            keep.append(a)
+        self.blink_times = [a for a in keep if a > 0]
+        if kind == 'double' and D > 1.2 and rng.random() < .5:                          # nerves: sometimes one more right after
+            keep += [a + .36 for a in [a for a in keep if a > 0][:1] if a + .7 < D]
+        c, h, o = shape
+        tr = []
+        for lag in (0., 0.):
+            y = z.copy()
+            for a in keep:
+                u = self.t - a - lag
+                b = np.where(u < c, smooth(u / c), np.where(u < c + h, 1., 1 - smooth(np.clip((u - c - h) / o, 0, 1) ** .85)))
+                y = np.maximum(y, np.where((u > 0) & (u < c + h + o), b, 0))
+            tr.append(y)
+        return tr[0], tr[1]
+
+    def at(self, t):
+        """Pose at second t of the shot."""
+        x = (t + PRE) * HZ
+        i = min(max(int(x), 0), self.n - 2); u = min(1., max(0., x - i))
+        return {k: float(v[i] * (1 - u) + v[i + 1] * u) for k, v in self.S.items()}
+
+#@@ FILE jakerig/bake.py
+#!/usr/bin/env python3
+"""bake: stage 2. Turns a still + its measured poses into a rig: vid/lib/jake/rigs/<content hash>.npz (~150 KB).
+
+  python3 social/studio/jakerig/bake.py [still.jpg ...] [--check out.jpg]     # seconds per still, no GPU, no torch
+
+A rig holds no copy of the still, only what is needed to move it:
+  fields   how every point of the face travels for a unit of head turn / nod / tilt / brow / smile / jaw (from neural.py)
+  eyes     lid curves, eyeball without iris, whole iris, light on the eye, closed lid
+  body     chin, brow, eye line and size of the face, so breathing, leaning and hair know where he is
+rigs.json next to the stills holds the few hand corrections (an iris the fit gets wrong, hands that may move, ...).
+"""
+import io, json, math, os, sys
+import numpy as np
+import cv2
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.dirname(HERE)]
+import eyefit as E
+from neural import CACHE
+
+G = 128                       # the motion fields are smooth: a 128 grid over the 512 px face crop is plenty
+FIELDS = ['yaw', 'pitch', 'roll', 'brow', 'browin', 'smile', 'jaw']
+
+
+def png(a, q=95):
+    ext, par = ('.webp', [cv2.IMWRITE_WEBP_QUALITY, q])
+    a = a[..., [2, 1, 0, 3]] if a.ndim == 3 and a.shape[2] == 4 else a[..., ::-1] if a.ndim == 3 else a
+    return np.frombuffer(cv2.imencode(ext, a, par)[1].tobytes(), np.uint8)
+
+
+def flow(d, d0):
+    """Backward motion: a point of the posed face d was at p + flow(p) on the neutral face d0."""
+    g = lambda x: cv2.cvtColor(x, cv2.COLOR_RGB2GRAY)
+    f = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+    f.setFinestScale(0); f.setPatchSize(8); f.setPatchStride(3); f.setVariationalRefinementIterations(12)
+    return f.calc(g(d), g(d0), None)
+
+
+def extend(F, know, s):
+    """Smooth a field where it was measured (know) and carry it on smoothly where it was not."""
+    return E.fill(np.dstack([F, F[..., :1] * 0]).astype(np.float32), know, s)[..., :2]
+
+
+def fields(z, fg, eyes_c, face_c, brow_x, soft=5.):
+    """-> {name: (plus, minus)} smoothed 512-grid fields. fg/eyes_c/face_c = masks in crop px."""
+    yy, xx = np.mgrid[0:512, 0:512].astype(np.float32)
+    edge = np.clip(np.minimum(np.minimum(xx, 511 - xx), np.minimum(yy, 511 - yy)) / 60, 0, 1)
+    edge = edge * edge * (3 - 2 * edge)
+    know = (fg > .9) & ~eyes_c
+    out = {}
+    for k in FIELDS:
+        rigid = k in ('yaw', 'pitch', 'roll')
+        pair = []
+        for sg in '+-':
+            if 'r_' + k + sg not in z:
+                pair.append(None); continue
+            F = flow(z['r_' + k + sg], z['r_0'])
+            F = np.dstack([cv2.medianBlur(F[..., i].copy(), 5) for i in (0, 1)])
+            if k in ('brow', 'browin'):           # the soft render also repaints the eye: keep the brow's own motion only
+                F = brow_field(k, 1 if sg == '+' else -1, *brow_x, eyes_c)
+            else:
+                F = extend(F, know, soft if rigid else 3.)
+            m = edge if rigid else edge * cv2.GaussianBlur(face_c, (0, 0), 14)
+            pair.append(tame(F * m[..., None], .62 if k in ('brow', 'browin') else .42))
+        out[k] = pair
+    return out
+
+
+def tame(F, lim=.42):
+    """No fold, ever: wherever a field stretches skin by more than lim per unit, smooth it until it does not."""
+    n = F.shape[0] - 1
+    yy, xx = np.mgrid[0:n + 1, 0:n + 1].astype(np.float32)
+    rim = np.clip(np.minimum(np.minimum(xx, n - xx), np.minimum(yy, n - yy)) / 24, 0, 1)[..., None]
+    blur = lambda a, s: cv2.GaussianBlur(a, (0, 0), s, borderType=cv2.BORDER_CONSTANT)          # nothing moves outside the face crop
+    for s in (4, 7, 11, 17, 26):
+        g = np.max([np.abs(np.gradient(F[..., i], axis=ax)) for i in (0, 1) for ax in (0, 1)], 0)
+        bad = (g > lim).astype(np.float32)
+        if bad.sum() < 4:
+            break
+        w = np.clip(cv2.GaussianBlur(cv2.dilate(bad, np.ones((9, 9))), (0, 0), 6) * 1.5, 0, 1)[..., None]
+        F = F * (1 - w) + blur(F, s) * w
+    return F * rim
+
+
+def brow_field(kind, sign, lmk, Mi, eyes):
+    """Brows are drawn, not measured: the soft render tilts a worried brow when asked to raise it, and repaints lids and wrinkles.
+    brow +: the whole brow goes up, its arch a little more (-: down). browin +: the inner ends rise (worry), -: they drop and close in
+    (anger). Carried by the forehead, dying out at eye, hairline, temple."""
+    p = lmk @ np.float32(Mi[:2, :2]).T + np.float32(Mi[:2, 2])
+    yy, xx = np.mgrid[0:512, 0:512].astype(np.float32)
+    val, wei = np.zeros((512, 512, 2), np.float32), np.zeros((512, 512), np.float32)
+    keep = np.ones((512, 512), np.float32)
+    mid = p[145:185, 0].mean()
+    for b0, b1, e0 in ((145, 165, 0), (165, 185, 24)):
+        br, e = p[b0:b1], p[e0:e0 + 24]
+        m = cv2.fillConvexPoly(np.zeros((512, 512), np.uint8), cv2.convexHull(np.int32(br)), 1) > 0
+        c, w = br.mean(0), max(12., float(np.ptp(br[:, 0])))
+        X, Y = (xx - c[0]) / w, (yy - c[1]) / w
+        inn = (X * (1 if mid > c[0] else -1)).clip(-.6, .6)                                # -.5 = temple end, +.5 = nose end
+        if kind == 'brow':
+            A = np.dstack([X * 0, sign * w * (.175 - .10 * inn ** 2 - (.03 * inn if sign > 0 else 0))])
+        else:
+            t = np.clip(.5 + inn, 0, 1.1) ** 1.3
+            A = np.dstack([sign * (-.02 if sign > 0 else .05) * w * t * (1 if mid > c[0] else -1), sign * .17 * w * t])
+        A = A.astype(np.float32)
+        drop = max(.12, (e[:, 1].min() - br[:, 1].max()) / w + .10)                       # brow to lid
+        t = Y - (np.interp(xx[0], np.sort(br[:, 0]), br[np.argsort(br[:, 0]), 1]) - c[1])[None] / w
+        fall = np.exp(-np.maximum(np.abs(X) - .45, 0) ** 2 / .10) * np.where(t < 0, np.exp(-(t / .62) ** 2), np.exp(-(np.maximum(t - .10, 0) / drop) ** 2 * 1.6))
+        g = np.exp(-(X ** 2 + Y ** 2) / .5)[..., None]
+        # the eye itself never rides along with the brow: only the skin between lid and brow opens up, and no further than skin can
+        eye = eyes.astype(np.uint8) if eyes.any() else cv2.fillConvexPoly(np.zeros((512, 512), np.uint8), cv2.convexHull(np.int32(np.round(e))), 1)
+        d = cv2.distanceTransform(1 - eye, cv2.DIST_L2, 5)
+        gap = float(np.clip(np.percentile(d[m], 15), .10 * w, .6 * w))
+        amp = float(np.percentile(np.hypot(*(A[m]).T), 80))
+        A = A * min(1., .50 * gap / max(amp, 1e-3))
+        near = g[..., 0] > .02
+        keep = np.where(near, np.minimum(keep, np.clip(d / gap, 0, 1)), keep)
+        val += A * fall[..., None] * g; wei += g[..., 0]
+    keep = cv2.GaussianBlur(keep.astype(np.float32), (0, 0), 1.2) * np.clip(cv2.distanceTransform(1 - eyes.astype(np.uint8), cv2.DIST_L2, 5) / 3, 0, 1)
+    return (val / np.maximum(wei, 1e-4)[..., None] * keep[..., None]).astype(np.float32)
+
+
+def shut_line(C, x0, x1, up, lo):
+    """Where the lids meet on the closed-eye picture: the darkest smooth ARC around the lower lid. (Three numbers describe it, so it
+    can never wriggle, whatever the picture looks like.) -> (line in the picture, line where his lids will meet)"""
+    L = cv2.cvtColor(C, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    n = x1 - x0 + 1
+    h = max(4., float((lo - up).max()))
+    s = max(1., .4 * h / 40 + .6 * n / 60)
+    D = cv2.GaussianBlur(L, (0, 0), s) - cv2.GaussianBlur(L, (0, 0), 5 * s)
+    x = np.arange(x0, x1 + 1, dtype=np.float32)
+    u = np.linspace(-1, 1, n)
+    g = max(h, .55 * n)                                              # a squinting eye still shuts like a normal one
+    c0, c1, c2 = [q.ravel() for q in np.meshgrid(np.linspace(-.40, .24, 33), np.linspace(-.16, .16, 9), np.linspace(-.22, .16, 9), indexing='ij')]
+    ys = lo[x0:x1 + 1][None] + g * (c0[:, None] + c1[:, None] * u + c2[:, None] * (u * u - 1 / 3))
+    ys = np.maximum(ys, up[x0:x1 + 1][None] + .3 * (lo - up)[x0:x1 + 1][None])
+    v = cv2.remap(D, np.repeat(x[None], len(ys), 0), ys.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    m = np.abs(D[int(max(0, up.min())):int(lo.max() + .3 * g) + 1, x0:x1 + 1]).max() + 1e-3
+    w = 1 - .6 * np.abs(u) ** 4
+    cost = (v / m * w).mean(1) + 2.5 * (c0 + .06) ** 2 + .7 * c1 ** 2 + .7 * c2 ** 2
+    line, y = (up + lo) / 2, (up + lo) / 2
+    line[x0:x1 + 1] = E.smooth_curve(ys[int(np.argmin(cost))].astype(float), 2 * s)
+    y[x0:x1 + 1] = np.minimum(line, lo + .02 * n)[x0:x1 + 1]
+    return line, y
+
+
+def lift(C, line, y, x0, x1, k):
+    """Slide the closed lid so its lash line sits where his lids meet (the net shuts squinting eyes lower than they are drawn)."""
+    n = len(C)
+    d = np.zeros(n); d[x0:x1 + 1] = (line - y)[x0:x1 + 1]
+    d = cv2.GaussianBlur(np.float32(d)[None], (0, 0), 4 * k)[0]
+    if np.abs(d).max() < .4:
+        return C
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    w = np.exp(-((yy - y[None]) / (3.2 * np.abs(d).max() + 4 * k)) ** 2)
+    return cv2.remap(C, xx, (yy + d[None] * w).astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+
+
+def clean_lid(C, x0, x1, up, lo, k, solid):
+    """The net sometimes leaves a ghost of the iris or the white of the eye on the closed lid. A lid is skin: colour comes from the skin
+    around the eye, light and dark may only differ a little from it."""
+    n = len(C)
+    lab = cv2.cvtColor(C.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
+    yy, xx = np.arange(n)[:, None], np.arange(n)[None]
+    inside = (yy > up[None] - 3 * k) & (yy < lo[None] + 5 * k) & (xx > x0 - 4 * k) & (xx < x1 + 4 * k)
+    know = ~inside & solid
+    know &= lab[..., 0] > .68 * np.median(lab[..., 0][know])                    # lashes and creases are not skin tone
+    base = E.fill(lab, know, 5 * k)
+    d = lab - base
+    lim = np.float32([6, 2, 2])
+    d = lim * np.tanh(d / lim)
+    m = cv2.GaussianBlur(inside.astype(np.float32), (0, 0), 2.5 * k)[..., None]
+    out = cv2.cvtColor(np.float32(base + d), cv2.COLOR_LAB2RGB) * 255
+    return np.clip(out * m + C * (1 - m), 0, 255).astype(np.uint8)
+
+
+def eye(im, z, side, over, other=None, alpha=None):
+    """One eye taken apart, in px of the 9:16 crop. Returns (dict, iris fit in crop px) or (None, None)."""
+    lmk, i = z['lmk'], E.EYES[side][0]
+    A, span = E.patch_matrix(lmk, side, E.S)
+    k = span / E.S
+    q = cv2.warpAffine(im, A, (E.S, E.S), flags=cv2.INTER_AREA if k > 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    m = None
+    if over.get('open'):                      # hand-drawn outline, 256 patch px
+        m = cv2.fillPoly(np.zeros((E.S, E.S), np.uint8), [np.int32(over['open'])], 1)
+    else:
+        m = E.opening(q, lmk[i:i + 24] @ A[:, :2].T + A[:, 2])
+    if m is None:
+        return None, None
+    if over.get('iris'):
+        el = list(over['iris']) + [0.] * (5 - len(over['iris'])) + [1.]
+    else:
+        el = E.iris(q, m, [v / k for v in other[:4]] if other else None)
+    if el is None:
+        return None, None
+    if not over.get('open'):
+        m = E.lash_off(q, m, el)
+    # native ROI with whole-pixel offset: the eye is pasted back without a second resampling
+    n = int(math.ceil(span))
+    ox, oy = int(round(-A[0, 2] * k)), int(round(-A[1, 2] * k))
+    ox, oy = max(0, min(ox, im.shape[1] - n)), max(0, min(oy, im.shape[0] - n))
+    src = im[oy:oy + n, ox:ox + n]
+    kk = n / E.S
+    ball, ir, gl = E.take_apart(src, m, el, kk)
+    x0, x1, U, D = E.lids(m)
+    xs = (np.arange(n) + .5) / kk - .5
+    up, lo = [np.interp(xs, np.arange(E.S), c) * kk for c in (U, D)]
+    X0, X1 = int(math.ceil(x0 * kk)), int(math.floor((x1 + 1) * kk)) - 1
+    # closed lid: the neural picture, with the still's own light put back
+    B = z['M'].astype(np.float64).copy(); B[0, 2] -= ox; B[1, 2] -= oy
+    W = lambda a: cv2.warpAffine(a, np.float32(B[:2]), (n, n), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+    N0, C = W(z['r_0']), W(z['r_shut'])
+    yy = np.arange(n)[:, None]
+    skin = (yy < up[None] - 5 * kk) | (yy > lo[None] + 5 * kk)
+    solid = alpha[oy:oy + n, ox:ox + n] > .95
+    if (skin & solid).mean() < .15:
+        solid = np.ones_like(solid)
+    C = np.clip(C + E.fill(src.astype(np.float32) - N0, skin & solid, 4 * kk), 0, 255).astype(np.uint8)
+    line, y = shut_line(C, X0, X1, up, lo)
+    C = clean_lid(lift(C, line, y, X0, X1, kk), X0, X1, up, lo, kk, solid)
+    g = cv2.GaussianBlur(alpha[oy:oy + n, ox:ox + n].astype(np.float32), (0, 0), 1.2 * kk)[..., None]
+    C = np.clip(C * g + src * (1 - g), 0, 255).astype(np.uint8)                   # behind his cheek is the room, not skin
+    return dict(off=np.int32([ox, oy, n]), x=np.int32([X0, X1]), up=np.float32(up), lo=np.float32(lo), shut=np.float32(y),
+                iris_fit=np.float32([v * kk for v in el[:4]] + [el[4]]), ball=png(ball), iris=png(ir), glint=png(gl), skin=png(C)), \
+        [v * k for v in el[:4]] + el[4:]
+
+
+def behind(im, hole, band=30, r=4, reach=80):
+    """The room behind him, continued from what is around him (exemplar fill: window bars go on as window bars, books as books).
+    Only the band he can ever uncover is built patch by patch; deeper in, nobody will ever look. im = small RGB, hole = bool."""
+    h, w = hole.shape
+    out = im.astype(np.float32).copy()
+    todo = hole.copy()
+    deep = cv2.distanceTransform(hole.astype(np.uint8), cv2.DIST_L2, 5) > band
+    conf = (~hole).astype(np.float32)
+    k = np.ones((3, 3), np.uint8)
+    src = cv2.erode((~hole).astype(np.uint8), np.ones((2 * r + 1,) * 2, np.uint8), borderType=cv2.BORDER_CONSTANT, borderValue=0) > 0      # centres of whole patches of real room
+    if not src.any():
+        return cv2.inpaint(im, hole.astype(np.uint8) * 255, 7, cv2.INPAINT_TELEA)
+    pad = lambda a, v=0: cv2.copyMakeBorder(a, r, r, r, r, cv2.BORDER_CONSTANT, value=v)
+    out = cv2.copyMakeBorder(out, r, r, r, r, cv2.BORDER_REPLICATE)
+    SY, SX = np.zeros(out.shape[:2], np.float32), np.zeros(out.shape[:2], np.float32)          # where every filled pixel was taken from
+    room = out.copy()
+    todo, deep, conf, srcp = [pad(a.astype(np.uint8)) > 0 if a.dtype == bool else pad(a) for a in (todo, deep, conf, src)]
+    while True:
+        edge = todo & ~deep & (cv2.dilate((~todo).astype(np.uint8), k) > 0)
+        edge[:r] = edge[-r:] = False; edge[:, :r] = edge[:, -r:] = False
+        ys, xs = np.nonzero(edge)
+        if not len(ys):
+            break
+        g = cv2.GaussianBlur(np.where(todo[..., None], 0, out).mean(2), (0, 0), 1.2) / np.maximum(cv2.GaussianBlur((~todo).astype(np.float32), (0, 0), 1.2), .05)
+        gx, gy = cv2.Sobel(g, cv2.CV_32F, 1, 0), cv2.Sobel(g, cv2.CV_32F, 0, 1)
+        m = cv2.GaussianBlur(todo.astype(np.float32), (0, 0), 2)
+        nx, ny = cv2.Sobel(m, cv2.CV_32F, 1, 0), cv2.Sobel(m, cv2.CV_32F, 0, 1)
+        nn = np.sqrt(nx ** 2 + ny ** 2) + 1e-5
+        data = np.abs(-gy * nx + gx * ny) / nn / 255 + .02
+        pr = cv2.blur(conf, (2 * r + 1,) * 2) * data
+        order = np.argsort(-pr[ys, xs])
+        used = np.zeros_like(todo)
+        n = 0
+        for j in order:                                                  # a few far-apart patches per round: same result, much faster
+            y, x = int(ys[j]), int(xs[j])
+            if used[max(0, y - 3 * r):y + 3 * r + 1, max(0, x - 3 * r):x + 3 * r + 1].any():
+                continue
+            used[y, x] = True; n += 1
+            q = (slice(y - r, y + r + 1), slice(x - r, x + r + 1))
+            ok = ~todo[q]
+            y0, y1, x0, x1 = max(r, y - reach), min(h + r, y + reach + 1), max(r, x - reach), min(w + r, x + reach + 1)
+            win = out[y0 - r:y1 + r, x0 - r:x1 + r]
+            e = cv2.matchTemplate(win, out[q], cv2.TM_SQDIFF, mask=np.repeat(ok[..., None], 3, 2).astype(np.float32))
+            yy, xx = np.mgrid[y0:y1, x0:x1]
+            e = e / max(1, ok.sum()) + .02 * np.hypot(yy - y, xx - x)
+            e[~srcp[y0:y1, x0:x1]] = np.inf
+            if not np.isfinite(e).any():
+                e = np.where(srcp[r:h + r, r:w + r], 0, np.inf); y0 = x0 = r
+            a, b = np.unravel_index(np.argmin(e), e.shape); a += y0; b += x0
+            v = ~ok
+            c = conf[q][ok].sum() / (2 * r + 1) ** 2
+            P = out[q]; P[v] = out[a - r:a + r + 1, b - r:b + r + 1][v]
+            SY[q][v], SX[q][v] = a - y, b - x
+            conf[q][v] = c; todo[q][v] = False
+            if n >= 24:
+                break
+    done = (SY != 0) | (SX != 0)                                          # let neighbours vote, so no patch keeps a hard edge
+    yy, xx = np.mgrid[:out.shape[0], :out.shape[1]].astype(np.float32)
+    acc, tot = np.zeros_like(out), np.zeros(out.shape[:2], np.float32)
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            M = np.float32([[1, 0, dx], [0, 1, dy]]); size = out.shape[1::-1]
+            sy, sx, ok = [cv2.warpAffine(a, M, size, flags=cv2.INTER_NEAREST) for a in (SY, SX, (~todo).astype(np.float32))]
+            w = ok * float(np.exp(-(dy * dy + dx * dx) / (2 * (r * .6) ** 2)))
+            fine = cv2.remap(1 - pad(hole.astype(np.float32), 1.), xx + sx, yy + sy, cv2.INTER_NEAREST)
+            w = w * (fine > .5)
+            acc += w[..., None] * cv2.remap(room, xx + sx, yy + sy, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE); tot += w
+    vote = done & (tot > 1e-3)
+    out[vote] = (acc / np.maximum(tot, 1e-3)[..., None])[vote]
+    out, todo = out[r:-r, r:-r], todo[r:-r, r:-r]
+    return cv2.inpaint(np.clip(out, 0, 255).astype(np.uint8), todo.astype(np.uint8) * 255, 5, cv2.INPAINT_TELEA)
+
+
+def geometry(lmk):
+    c = lmk[108:145]
+    brow = lmk[145:185].mean(0)
+    chin = c[np.argmax(((c - brow) ** 2).sum(1))]
+    eyes = (lmk[0:24].mean(0) + lmk[24:48].mean(0)) / 2
+    return dict(chin=chin.tolist(), brow=brow.tolist(), mid=eyes.tolist(), face=float(np.hypot(*(chin - brow))))
+
+
+def bake(path, over=None, log=print):
+    from PIL import Image
+    import still2motion as s2m
+    over = over or {}
+    key = s2m.matte_key(path)
+    p = os.path.join(CACHE, key + '.npz')
+    z = dict(np.load(p)) if os.path.exists(p) else None
+    im = np.asarray(s2m.cover_crop(Image.open(path).convert('RGB')))
+    H, W = im.shape[:2]
+    a = np.asarray(s2m.matte(path).resize((W, H), Image.BICUBIC)).astype(np.float32) / 255
+    out, meta = {}, dict(size=[W, H], eyes={})
+    lmk = z['lmk']
+    meta.update(geometry(lmk)); meta.update(over.get('geo', {}))
+    meta['pose'] = [round(float(v), 1) for v in z['pose']]
+    # eyes: the better-seen one first, its iris guides the other
+    vis = {}
+    for s in 'rl':
+        o = over.get(s, {})
+        vis[s] = (None, None) if o.get('off') or over.get('eyes') is False else eye(im, z, s, o, None, a)
+    fit = {s: v[1] for s, v in vis.items() if v[1]}
+    if len(fit) == 2:
+        s0, s1 = ('r', 'l') if fit['r'][5] >= fit['l'][5] else ('l', 'r')
+        if not over.get(s1, {}).get('iris'):
+            vis[s1] = eye(im, z, s1, over.get(s1, {}), fit[s0], a)
+    openings = np.zeros((H, W), np.uint8)
+    for s, (d, _) in vis.items():
+        if d is None:
+            continue
+        ox, oy, n = d['off']
+        yy = np.arange(n)[:, None]
+        openings[oy:oy + n, ox:ox + n] |= ((yy > d['up'][None] - n * .02) & (yy < d['lo'][None] + n * .02)).astype(np.uint8)
+        meta['eyes'][s] = dict(seen=round(vis[s][1][5], 2))
+        out.update({f'{s}_{k}': v for k, v in d.items()})
+    Mi = np.linalg.inv(z['M'])
+    crop = lambda x: cv2.warpAffine(x, np.float32(Mi[:2]), (512, 512), flags=cv2.INTER_LINEAR)
+    hull = cv2.fillConvexPoly(np.zeros((H, W), np.uint8), cv2.convexHull(np.int32(lmk[108:185])), 1)
+    f = fields(z, crop(a), cv2.dilate(crop(openings), np.ones((9, 9), np.uint8)) > 0, crop(hull).astype(np.float32), (lmk, Mi))
+    pack = []
+    for k in FIELDS:
+        plus, minus = f[k]
+        minus = -plus if minus is None else minus
+        for F in ((plus - minus) / 2, (plus + minus) / 2):        # straight part and bend: F(u) = u*A + u^2*B
+            F = cv2.resize(F, (G, G), interpolation=cv2.INTER_AREA)
+            m = max(1e-3, float(np.abs(F).max()))
+            pack.append((np.round(F / m * 127).astype(np.int8), m))
+    out['fields'] = np.stack([q[0] for q in pack]); out['fscale'] = np.float32([q[1] for q in pack])
+    k = W / 1536
+    hard = cv2.dilate(np.uint8(a * 255), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * round(13 * k) + 1,) * 2)) > 20
+    sm = (W // 4, H // 4)
+    out['room'] = png(behind(cv2.resize(im, sm, interpolation=cv2.INTER_AREA), cv2.resize(hard.astype(np.uint8), sm, interpolation=cv2.INTER_NEAREST) > 0), 88)
+    out['M'] = z['M']; out['lmk'] = np.float32(lmk)
+    if over.get('hands'): meta['hands'] = over['hands']
+    for k in ('anchor', 'axis', 'still'):
+        if k in over: meta[k] = over[k]
+    out['meta'] = json.dumps(meta)
+    d = os.path.join(s2m.LIB, 'rigs'); os.makedirs(d, exist_ok=True)
+    dst = os.path.join(d, key + '.npz')
+    np.savez_compressed(dst, **out)
+    log(f"{os.path.basename(path):30} {os.path.getsize(dst) / 1024:4.0f} KB  eyes {meta['eyes']}")
+    return dst
+
+
+def main():
+    import still2motion as s2m
+    names = [os.path.basename(a) for a in sys.argv[1:] if not a.startswith('--')]
+    op = os.path.join(s2m.LIB, 'rigs.json')
+    over = json.load(open(op)) if os.path.exists(op) else {}
+    if not names:
+        faces = json.load(open(os.path.join(s2m.LIB, 'faces.json')))['_faces']
+        names = [k for k in sorted(faces) if os.path.exists(os.path.join(CACHE, s2m.matte_key(os.path.join(s2m.LIB, k)) + '.npz'))]
+    cv2.setNumThreads(1)
+    from concurrent.futures import ProcessPoolExecutor
+    todo = [(os.path.join(s2m.LIB, n), over.get(n, {})) for n in names if over.get(n, {}).get('rig', True)]
+    with ProcessPoolExecutor(min(4, len(todo) or 1)) as ex:
+        list(ex.map(_one, todo))
+
+
+def _one(a):
+    try:
+        return bake(*a)
+    except Exception as e:
+        print(f'{os.path.basename(a[0])}: FAILED {type(e).__name__}: {e}')
+
+
+if __name__ == '__main__':
+    main()
+
+#@@ FILE jakerig/check.py
+#!/usr/bin/env python3
+"""check: every frame of every take, measured, before anything is drawn. (~0.02 s a frame, no picture needed.)
+
+  python3 social/studio/jakerig/check.py                     # all rigged stills x their own mood x 2 lengths
+  python3 social/studio/jakerig/check.py --moods all         # all stills x all 11 moods
+  python3 social/studio/jakerig/check.py still.jpg --moods shock,smug
+
+Fails a take when any frame has: a fold or smear (skin squeezed below 30% or stretched past 240%), a pop (a jump no spring
+explains), a tremor nobody asked for, a frozen frame, eyes shut on the first frame, a blink longer or shorter than a real one,
+or a head faster than a calm one.
+"""
+import argparse, json, math, os, sys
+import numpy as np
+import cv2
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.dirname(HERE)]
+import still2motion as s2m
+import rig as R
+from act import Take, MOODS, energy, mood_of
+
+LIMIT = dict(squeeze=.30, stretch=2.4, gap=5.0, pop=26., head_mean=3.4, tremor=.9)
+CAM = (1.0, 0.0, 0.0)
+
+
+class Lite(R.Rig):
+    """A rig without its pictures: geometry only."""
+
+    def __init__(self, still):
+        z = dict(np.load(R.rig_path(still)))
+        m = self.meta = R.meta_of(z, still)
+        self.w, self.h = m['size']
+        self.s0, self.o0 = R.W / self.w, (0., 0.)
+        self.fields = z['fields'].astype(np.float32) / 127 * z['fscale'][:, None, None, None]
+        self.J, self.Mi = np.float32(z['M'][:2, :2]), np.float32(np.linalg.inv(z['M'])[:2])
+        self.chin, self.brow, self.mid = [np.float32(m[k]) for k in ('chin', 'brow', 'mid')]
+        self.fs, self.anchor = float(m['face']), float(m.get('anchor', 2.4))
+        self.sides()
+        a = np.asarray(s2m.matte(still).resize((R.W // R.Q, R.H // R.Q)))
+        self.on = a > 128
+        self.finger = np.zeros_like(self.on)                         # round the fingers: a crease may open there
+        for G in self.hands:
+            x0, x1, y0, y1 = [int(np.clip(v * self.s0 / R.Q, 0, 9999)) for v in G['box']]
+            self.finger[y0:y1, x0:x1] = True
+
+
+def analyze(r, take, dur, fps=30):
+    n = round(dur * fps)
+    P = []
+    out = dict(squeeze=9., stretch=0., frames=n)
+    on = r.on[1:, 1:] & r.on[:-1, 1:] & r.on[1:, :-1]
+    q = R.Q / r.s0
+    for i in range(n):
+        X, Y = r.maps(CAM, take.at(i / fps))
+        xx, xy = np.diff(X, axis=1)[1:] / q, np.diff(X, axis=0)[:, 1:] / q
+        yx, yy = np.diff(Y, axis=1)[1:] / q, np.diff(Y, axis=0)[:, 1:] / q
+        full = xx * yy - xy * yx
+        det = full[on]; skin = full[on & ~r.finger[1:, 1:]]
+        out['squeeze'] = min(out['squeeze'], 1 / max(1e-3, float(np.percentile(det, 99.95))), )
+        out['stretch'] = max(out['stretch'], 1 / max(1e-3, float(np.percentile(skin, .05))))
+        out['gap'] = max(out.get('gap', 0), 1 / max(1e-3, float(np.percentile(det, .05))))
+        out['fold'] = min(out.get('fold', 9), float(det.min()))
+        P.append((X * r.s0, Y * r.s0))
+    d = np.array([np.sqrt((P[i][0] - P[i - 1][0]) ** 2 + (P[i][1] - P[i - 1][1]) ** 2)[r.on] for i in range(1, n)])
+    mx = d.max(1)
+    out['pop'] = float(mx.max()); out['frozen'] = int((mx < .015).sum())
+    gx = int(r.mid[0] * r.s0 / R.Q); gy = int((r.mid[1] * .6 + r.chin[1] * .4) * r.s0 / R.Q)
+    gx, gy = min(max(gx, 0), R.W // R.Q - 1), min(max(gy, 0), R.H // R.Q - 1)
+    h = np.array([(p[0][gy, gx], p[1][gy, gx]) for p in P])
+    v = np.diff(h, axis=0)
+    out['head_mean'] = float(np.hypot(*v.T).mean()); out['head_top'] = float(np.hypot(*v.T).max())
+    a = np.diff(v, axis=0)
+    out['tremor'] = float(np.abs(np.diff(a, axis=0)).mean()) if len(a) > 2 else 0.   # change of acceleration, px/frame^3
+    L = np.array([[take.at(i / fps)['lidr'], take.at(i / fps)['lidl']] for i in range(n)])
+    out['shut_first'] = float(L[0].max()); out['shut_last'] = float(L[-1].max())
+    out['blinks'] = len(getattr(take, 'blink_times', []))
+    s, runs, k = L.max(1) > .55, [], 0
+    for x in list(s) + [False]:
+        if x: k += 1
+        elif k: runs.append(k); k = 0
+    out['blink_frames'] = runs
+    return out
+
+
+def problems(o, mood, eyes=True):
+    p = []
+    if o['fold'] <= .05 or o['squeeze'] < LIMIT['squeeze']: p.append(f"fold/smear (squeeze {o['squeeze']:.2f}, det {o['fold']:.2f})")
+    if o['stretch'] > LIMIT['stretch']: p.append(f"stretch {o['stretch']:.2f}")
+    if o['gap'] > LIMIT['gap']: p.append(f"fingers torn {o['gap']:.1f}")
+    if o['pop'] > LIMIT['pop']: p.append(f"pop {o['pop']:.0f} px")
+    if o['frozen']: p.append(f"{o['frozen']} frozen frames")
+    if o['head_mean'] > LIMIT['head_mean']: p.append(f"head {o['head_mean']:.1f} px/frame")
+    if o['tremor'] > LIMIT['tremor'] * (1.6 if MOODS[mood]['shiver'] else 1): p.append(f"tremor {o['tremor']:.2f}")
+    if eyes and mood not in ('sleep',):
+        if o['shut_first'] > .6: p.append('eyes shut on frame 1')
+        if o['shut_last'] > .6: p.append('eyes shut on the last frame')
+        if any(b > 13 for b in o['blink_frames']): p.append(f"blink of {max(o['blink_frames'])} frames")
+    return p
+
+
+def one(a):
+    still, mood, dur = a
+    r = Lite(still)
+    t = Take(dur, mood, seed=os.path.basename(still), hit=min(.35, dur * .3), beats=[dict(t=dur * .62, kind='look', gaze=[.25, -.2], hold=.6)] if dur > 1.4 else [],
+             size=energy(r.fs * r.s0), eyes=bool(r.meta['eyes']), **R.talents(r.meta))
+    o = analyze(r, t, dur)
+    return os.path.basename(still), mood, dur, o, problems(o, mood, bool(r.meta['eyes']))
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('stills', nargs='*'); ap.add_argument('--moods', default='own'); ap.add_argument('--durs', default='1.2,2.4'); ap.add_argument('-v', action='store_true')
+    a = ap.parse_args()
+    faces = json.load(open(os.path.join(s2m.LIB, 'faces.json')))['_faces']
+    names = [os.path.basename(s) for s in a.stills] or [k for k in sorted(faces) if R.has_rig(os.path.join(s2m.LIB, k))]
+    todo = []
+    for n in names:
+        own = mood_of(R.row(n).get('mood') or faces[n].get('mood', ''))
+        for m in ([own] if a.moods == 'own' else [k for k in MOODS if k != 'sleep'] if a.moods == 'all' else a.moods.split(',')):
+            todo += [(os.path.join(s2m.LIB, n), m, float(d)) for d in a.durs.split(',')]
+    cv2.setNumThreads(1)
+    from concurrent.futures import ProcessPoolExecutor
+    bad = 0; res = []
+    with ProcessPoolExecutor(min(4, len(todo))) as ex:
+        for n, m, d, o, p in ex.map(one, todo, chunksize=2):
+            res.append(o); bad += bool(p)
+            if p or a.v:
+                print(f"{'FAIL' if p else 'ok  '} {n[:28]:28} {m:8} {d}s  head {o['head_mean']:.1f} (top {o['head_top']:.0f})  most {o['pop']:.0f} px  squeeze {o['squeeze']:.2f} stretch {o['stretch']:.2f} "
+                      f"tremor {o['tremor']:.2f} blinks {o['blinks']} {o['blink_frames']}  {'; '.join(p)}")
+    f = sum(o['frames'] for o in res)
+    print(f"{len(res)} takes, {f} frames checked, {bad} takes with a problem. Head {np.mean([o['head_mean'] for o in res]):.2f} px/frame on average.")
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == '__main__':
+    main()
+
+#@@ FILE jakerig/eyefit.py
+"""eyefit: take one of Jake's eyes apart on a still: lids, eyeball, iris, light. (Bake time only.)
+
+Face-landmark nets are trained on people; on Jake's huge Pixar eyes their outline is off by up to half an eye, so the
+landmarks only say where to look. The outline comes from the picture itself (skin vs. eyeball colours, GrabCut), the
+iris is an ellipse fitted to its visible rim (the rim hidden behind a lid is ignored). Then:
+  ball   the eyeball with the iris painted away (so the iris can move and nothing is left behind)
+  iris   the whole iris, also the part the lid was hiding, without the light on it
+  glint  the window/lamp reflection: it sits on the wet surface and must not travel with the iris
+"""
+import math
+import numpy as np
+import cv2
+
+EYES = {'r': (0, 197), 'l': (24, 198)}       # first landmark of each 24-point outline (r = left side of the picture)
+S = 256                                       # outlines are measured in a 256 px patch
+sm = lambda x: x * x * (3 - 2 * x)
+
+
+def patch_matrix(lmk, side, size, roll=0.):
+    """2x3 matrix picture px -> patch px. The patch is upright in face space (roll = face tilt in degrees)."""
+    e = lmk[EYES[side][0]:EYES[side][0] + 24]
+    c, s = math.cos(math.radians(roll)), math.sin(math.radians(roll))
+    R = np.float32([[c, s], [-s, c]])
+    q = e @ R.T
+    ctr = (q.min(0) + q.max(0)) / 2
+    r = max(np.ptp(q[:, 0]), np.ptp(q[:, 1])) * 1.15
+    k = size / (2 * r)
+    return np.float32(np.hstack([k * R, (size / 2 - k * ctr)[:, None]])), 2 * r
+
+
+def opening(im, poly):
+    """Mask of the visible eyeball. poly = landmark outline in patch px (rough)."""
+    m = np.full((S, S), cv2.GC_BGD, np.uint8)
+    c = poly.mean(0)
+    grow = lambda s: np.round(c + (poly - c) * s).astype(np.int32)
+    span = np.ptp(poly, axis=0)
+    cv2.ellipse(m, (int(c[0]), int(c[1])), (int(span[0] * .78), int(max(span[1], span[0] * .62))), 0, 0, 360, cv2.GC_PR_BGD, -1)
+    cv2.fillPoly(m, [grow(1.0)], cv2.GC_PR_FGD)
+    cv2.fillPoly(m, [grow(.45)], cv2.GC_FGD)
+    cv2.setRNGSeed(1)
+    cv2.grabCut(cv2.bilateralFilter(im, 7, 30, 5), m, None, np.zeros((1, 65)), np.zeros((1, 65)), 6, cv2.GC_INIT_WITH_MASK)
+    f = ((m == 1) | (m == 3)).astype(np.uint8)
+    f = cv2.morphologyEx(f, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)))
+    n, lb, st, _ = cv2.connectedComponentsWithStats(f)
+    if n < 2:
+        return None
+    f = (lb == 1 + int(np.argmax(st[1:, 4]))).astype(np.uint8)
+    h = cv2.convexHull(cv2.findContours(f, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0][0])
+    return cv2.fillPoly(np.zeros_like(f), [h], 1)
+
+
+def smooth_curve(y, s):
+    """Gaussian smoothing that keeps the ends in place."""
+    r = int(3 * s)
+    p = np.concatenate([2 * y[0] - y[r:0:-1], y, 2 * y[-1] - y[-2:-r - 2:-1]]) if len(y) > r + 1 else y
+    k = np.exp(-np.arange(-r, r + 1) ** 2 / (2 * s * s)); k /= k.sum()
+    return np.convolve(p, k, 'valid') if len(p) > len(y) else y
+
+
+def lids(mask):
+    """Upper and lower lid as y for every patch column (outside the corners both run on, meeting at the corner)."""
+    cols = np.where(mask.any(0))[0]
+    x0, x1 = int(cols[0]), int(cols[-1])
+    up = smooth_curve(np.array([np.argmax(mask[:, x]) for x in range(x0, x1 + 1)], float), 3)
+    lo = smooth_curve(np.array([S - np.argmax(mask[::-1, x]) for x in range(x0, x1 + 1)], float), 3)
+    a, b = (up[0] + lo[0]) / 2, (up[-1] + lo[-1]) / 2
+    U, D = np.empty(S), np.empty(S)
+    U[:x0], D[:x0], U[x1 + 1:], D[x1 + 1:] = a, a, b, b
+    U[x0:x1 + 1], D[x0:x1 + 1] = up, lo
+    return x0, x1, U, D
+
+
+def lash_off(im, mask, el):
+    """The dark lash line belongs to the lid, not to the eyeball (it has to ride on the lid): push the upper edge of the opening under it."""
+    lum = cv2.GaussianBlur(im, (0, 0), .8).astype(np.float32).mean(2)
+    x0, x1, U, D = lids(mask)
+    yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
+    c, s = math.cos(math.radians(el[4])), math.sin(math.radians(el[4]))
+    rho = np.sqrt(((c * (xx - el[0]) + s * (yy - el[1])) / el[2]) ** 2 + ((c * (yy - el[1]) - s * (xx - el[0])) / el[3]) ** 2)
+    core = (mask > 0) & (rho > 1.1)
+    if core.sum() < 80:
+        return mask
+    white = np.percentile(lum[core], 75)
+    h = float((D - U).max())
+    off = np.full(S, np.nan)
+    for x in range(x0 + 2, x1 - 1):
+        y, y1 = int(round(U[x])), int(round(U[x] + min(.30 * h, .7 * (D[x] - U[x]))))
+        if y1 - y < 3 or (rho[y:y1 + 3, x] < 1.12).any():
+            continue
+        dark = np.where(lum[y:y1, x] < .66 * white)[0]
+        if len(dark) and dark[0] <= 4:
+            run = dark[np.concatenate([[True], np.diff(dark) <= 2]).cumprod().astype(bool)]
+            off[x] = run[-1] + 2
+        else:
+            off[x] = 0
+    g = np.isfinite(off)
+    if g.sum() < 8 or np.nanmax(off) < 1.5:
+        return mask
+    o = np.interp(np.arange(S), np.arange(S)[g], off[g])[x0:x1 + 1]
+    o = smooth_curve(cv2.medianBlur(np.float32(o)[None], 5)[0].astype(float), 4)
+    up = np.minimum(U[x0:x1 + 1] + o, D[x0:x1 + 1] - 1)
+    x = np.arange(x0, x1 + 1)
+    p = np.concatenate([np.stack([x, up], 1), np.stack([x, D[x0:x1 + 1] - 1], 1)[::-1]])
+    m = cv2.fillPoly(np.zeros_like(mask), [np.round(p).astype(np.int32)], 1)
+    return m if m.sum() > .5 * mask.sum() else mask
+
+
+def iris(im, mask, other=None):
+    """[cx, cy, rx, ry, tilt deg, seen] of the iris: the ellipse that best matches the dark disc inside the opening.
+    Only what the lids leave visible is compared, so a half-hidden iris still gets its true size.
+    other = the fit of the second eye, in this patch's px: Jake's two irises match, so it settles unclear cases."""
+    from scipy.optimize import minimize
+    lab = cv2.cvtColor(im, cv2.COLOR_RGB2LAB).astype(np.float32)
+    ell = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (r, r))
+    core = cv2.erode(mask, ell(7)) > 0
+    if core.sum() < 200:
+        return None
+    L = lab[..., 0]
+    hi = np.percentile(L[core], 80)
+    sc = np.median(lab[core & (L > hi - 14)], 0)
+    d = np.sqrt((((lab - sc) * [1, 1.3, 1.3]) ** 2).sum(2))
+    d[L > hi + 6] = 0
+    t, _ = cv2.threshold(np.clip(d[core], 0, 255).astype(np.uint8), 0, 255, cv2.THRESH_OTSU)
+    b = ((d > t) & core).astype(np.uint8)
+    b = cv2.morphologyEx(cv2.morphologyEx(b, cv2.MORPH_CLOSE, ell(21)), cv2.MORPH_OPEN, ell(11)) * core
+    n, lb, st, _ = cv2.connectedComponentsWithStats(b)
+    if n < 2:
+        return None
+    b = lb == 1 + int(np.argmax(st[1:, 4]))
+    yy, xx = np.nonzero(core)
+    v = b[yy, xx].astype(np.float32)
+    x, y, w, h = cv2.boundingRect(b.astype(np.uint8))
+    r0 = max(w, h) / 2 if other is None else math.sqrt(other[2] * other[3])
+    asp = 1.0 if other is None else other[2] / other[3]
+
+    def cost(p):
+        rx, ry = math.exp(p[2]), math.exp(p[3])
+        c, s = math.cos(p[4]), math.sin(p[4])
+        X, Y = xx - p[0], yy - p[1]
+        rho = np.sqrt(((c * X + s * Y) / rx) ** 2 + ((c * Y - s * X) / ry) ** 2)
+        e = 1 / (1 + np.exp((rho - 1) * min(rx, ry) / 1.5))
+        iou = (e * v).sum() / (e + v - e * v).sum()
+        k = .02 if other is None else .06
+        return 1 - iou + k * ((p[2] - p[3] - math.log(asp)) / .12) ** 2 + (k * ((p[2] + p[3]) / 2 - math.log(r0)) ** 2 / .01 if other is not None else 0) + .3 * p[4] ** 2
+    best = None
+    for dy in (0, -.5, .5):
+        for sc_ in (1, 1.25):
+            r = minimize(cost, [x + w / 2, y + h / 2 + dy * r0, math.log(r0 * sc_), math.log(r0 * sc_), 0], method='Nelder-Mead',
+                         options=dict(maxiter=400, initial_simplex=None, xatol=.02, fatol=1e-4))
+            if best is None or r.fun < best.fun:
+                best = r
+    p = best.x
+    el = [float(p[0]), float(p[1]), math.exp(p[2]), math.exp(p[3]), math.degrees(p[4])]
+    return el + [float(v.sum() / (math.pi * el[2] * el[3]))]
+
+
+def fill(img, know, sig):
+    """Smooth picture through the known pixels (coarse to fine), known pixels unchanged apart from a soft seam."""
+    out, acc = np.zeros_like(img, np.float32), np.zeros(img.shape[:2], np.float32)
+    k = know.astype(np.float32)
+    for s in (sig, sig * 2.5, sig * 7, sig * 20):
+        w = cv2.GaussianBlur(k, (0, 0), s)
+        v = cv2.GaussianBlur(img * k[..., None], (0, 0), s) / np.maximum(w, 1e-5)[..., None]
+        g = np.clip(w * 6, 0, 1) * (1 - acc)
+        out += v * g[..., None]; acc += g
+    out += (1 - acc)[..., None] * (img * k[..., None]).sum((0, 1)) / max(k.sum(), 1)
+    return out
+
+
+def take_apart(im, mask, el, k):
+    """im = eye patch at full resolution, mask/el measured in the 256 patch, k = full res / 256."""
+    n = im.shape[0]
+    f = im.astype(np.float32)
+    M = cv2.resize(mask.astype(np.float32), (n, n), interpolation=cv2.INTER_CUBIC) > .5
+    cx, cy, rx, ry = [v * k for v in el[:4]]
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    c, s = math.cos(math.radians(el[4])), math.sin(math.radians(el[4]))
+    rho = np.sqrt(((c * (xx - cx) + s * (yy - cy)) / rx) ** 2 + ((c * (yy - cy) - s * (xx - cx)) / ry) ** 2)
+    core = cv2.erode(M.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * max(1, round(2.2 * k)) + 1,) * 2)) > 0
+    # eyeball without the iris
+    know = cv2.erode(M.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * max(1, round(4 * k)) + 1,) * 2)) > 0
+    know &= rho > 1.18
+    if know.sum() < 60:
+        know = core & (rho > 1.05)
+    ball = fill(f, know, 3 * k)
+    s = cv2.GaussianBlur(know.astype(np.float32), (0, 0), 1.6 * k)[..., None]
+    s = np.clip((s - .5) * 2, 0, 1)
+    ball = f * s + ball * (1 - s)
+    # iris: light off, hidden part from the mirrored side, else the ring average
+    lum = f.mean(2)
+    ring = np.clip((rho * 40).astype(int), 0, 47)
+    vis = core & (rho < 1.12)
+    med = np.array([np.median(f[vis & (ring == i)], 0) if (vis & (ring == i)).sum() > 6 else [np.nan] * 3 for i in range(48)])
+    for c in range(3):
+        g = np.isfinite(med[:, c]); med[:, c] = np.interp(np.arange(48), np.arange(48)[g], med[g, c]) if g.any() else 0
+    r40 = np.clip(rho * 40, 0, 46.99); i0 = r40.astype(int); w = (r40 - i0)[..., None]
+    avg = (med[i0] * (1 - w) + med[i0 + 1] * w).astype(np.float32)
+    white = np.percentile(lum[core], 90)      # light = nearly as bright as the white of the eye, and not coloured
+    glint = (lum > .72 * white) & ((lum - avg.mean(2)) > 40) & (f.max(2) - f.min(2) < .45 * f.max(2)) & vis & (rho < .93)
+    glint = cv2.morphologyEx(glint.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    gd = cv2.dilate(glint, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * max(1, round(2.5 * k)) + 1,) * 2)) > 0
+    good = (vis & ~gd).astype(np.float32)
+    mx, my = 2 * cx - xx, yy
+    mir = cv2.remap(f, mx, my, cv2.INTER_LINEAR); mg = cv2.remap(good, mx, my, cv2.INTER_LINEAR)
+    pnt = cv2.remap(f, mx, 2 * cy - yy, cv2.INTER_LINEAR); pg = cv2.remap(good, mx, 2 * cy - yy, cv2.INTER_LINEAR)
+    b = lambda a, s: cv2.GaussianBlur(a, (0, 0), s * k)
+    side = lambda a, g: (avg + (a - avg - b((a - avg) * g[..., None], 6) / np.maximum(b(g, 6), .05)[..., None]))   # texture only, not the light side
+    hid = np.where(mg[..., None] > .98, side(mir, mg), np.where(pg[..., None] > .98, side(pnt, pg), avg))
+    g = np.clip(b(good, 1.4) * 2 - 1, 0, 1)[..., None]
+    spr = f * g + hid * (1 - g)
+    a = np.clip((1.03 - rho) * min(rx, ry) / (1.6 * k) + .5, 0, 1)
+    ga = np.clip(b(gd.astype(np.float32), 1.0), 0, 1) * (vis > 0)
+    gl = np.clip(f - spr, 0, 255) * ga[..., None]
+    q = lambda x: np.clip(np.round(x), 0, 255).astype(np.uint8)
+    return q(ball), np.dstack([q(spr), q(a * 255)]), q(gl)
+
+#@@ FILE jakerig/eyepatch.py
+"""Trace an eye by hand when bake.py can't find it (seen ~0.0: profiles, secondary characters, stylised eyes).
+
+    python3 social/studio/jakerig/eyepatch.py <still.jpg> <l|r> out.jpg
+
+Draws the eye's 256 px rig patch at 3x with a 16 px grid (labels in patch px). Read the lid outline and the iris off
+the grid and put them in rigs.json for that still:
+    "l": {"open": [[x, y], ...], "iris": [cx, cy, rx, ry, tilt]}, "r": {"off": true}
+then bake.py + sheet.py + check.py. Needs the still's neural cache (add.sh step 1). KUBRICK, Dec 28, 2026: Chloe's
+eye in the Ep 9 window two-shot was found at seen 0.0/0.01; traced here it bakes at seen 1.0 and blinks cleanly.
+"""
+import os
+import sys
+
+import cv2
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.dirname(HERE)]
+import bake                     # noqa: E402
+import eyefit as E              # noqa: E402
+import still2motion as s2m      # noqa: E402
+
+
+def patch(path, side, scale=3):
+    if not os.path.exists(path):
+        path = os.path.join(HERE, '..', '..', 'vid', 'lib', 'jake', path)
+    z = dict(np.load(os.path.join(bake.CACHE, s2m.matte_key(path) + '.npz')))
+    im = np.asarray(s2m.cover_crop(Image.open(path).convert('RGB')))
+    A, _ = E.patch_matrix(z['lmk'], side, E.S)
+    q = cv2.warpAffine(im, A, (E.S, E.S), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    n = E.S * scale
+    q = np.ascontiguousarray(cv2.resize(q, (n, n), interpolation=cv2.INTER_CUBIC))
+    for v in range(0, E.S, 16):
+        col = (0, 255, 0) if v % 64 == 0 else (90, 90, 90)
+        cv2.line(q, (v * scale, 0), (v * scale, n - 1), col, 1)
+        cv2.line(q, (0, v * scale), (n - 1, v * scale), col, 1)
+        cv2.putText(q, str(v), (v * scale + 2, 12), 0, .35, (255, 255, 0), 1)
+        cv2.putText(q, str(v), (2, v * scale + 12), 0, .35, (255, 255, 0), 1)
+    return q
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 4 or sys.argv[2] not in ('l', 'r'):
+        sys.exit(__doc__)
+    Image.fromarray(patch(sys.argv[1], sys.argv[2])).save(sys.argv[3])
+    print(sys.argv[3])
+
+#@@ FILE jakerig/live.py
+#!/usr/bin/env python3
+"""live: one still of Jake -> a shot in which he is alive. Same options and same camera as still2motion.py, plus acting.
+
+  python3 social/studio/jakerig/live.py still.jpg out.mp4 --dur 2.4 --move push [--act '{"mood": "shock", ...}']
+
+--act (JSON, all optional): mood (free text or shock panic tired sad smug deadpan happy cringe awkward focus sleep),
+  look (camera down side screen), hit (s when the reaction lands), beats ([{"t": .9, "kind": "look", "gaze": [gx, gy]},
+  {"t": 1.2, "kind": "accent"}]), size (energy, 1 = normal), seed.
+0 credits, CPU only, about 0.1 s a frame. Stills without a rig are refused (exit 3): vstudio then uses still2motion.
+"""
+import argparse, json, math, os, subprocess, sys
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.dirname(HERE)]
+import still2motion as s2m
+from act import Take, energy
+from rig import Rig, has_rig, talents, W, H, FPS
+
+
+def camera(i, n, a, opn):
+    """still2motion's camera at (fractional) frame i -> ((scale, tx, ty) of the set, the same for him)."""
+    i, n = i * FPS / a.fps, n * FPS / a.fps
+    zoom, px = s2m.motion(i, n, a.move, a.punch_at)
+    z, ty = 1.0, 0.0
+    if opn:
+        e = s2m.ease(min(1.0, i / max(1.0, opn[3] * FPS)))
+        z = opn[0] + (opn[1] - opn[0]) * e
+        ty = -opn[2] * H * (z - 1)
+    sx = sy = 0.0
+    if a.shake:
+        t = i / FPS
+        sx = 9 * a.shake * (math.sin(t * 31 + 1) + .6 * math.sin(t * 47 + 2)); sy = 9 * a.shake * (math.sin(t * 37) + .6 * math.sin(t * 53 + 4))
+
+    def view(s, dx, dy):
+        k = s * z
+        return k, (W / 2 + dx - s * W / 2) * z + W / 2 * (1 - z), (H / 2 + dy - s * H / 2) * z + ty
+    room = (zoom - 1) * W / 2                                     # never pan past the edge of the set
+    return view(zoom, float(np.clip(px * .6 + sx, -room - .5, room + .5)) if zoom > 1 else 0., sy), view(zoom * 1.006, px * 1.15 + sx * 1.1, sy * 1.1)
+
+
+EYE = ('gx', 'gy', 'lidr', 'lidl', 'squint', 'pupil')
+
+
+def speed(a, b, k):
+    """How far (output px) the fastest part of him moves between two poses."""
+    d = lambda c: abs(a[c] - b[c])
+    head = math.hypot(d('yaw') * .0125 + d('lx') + d('roll') * .012, d('pitch') * .012 + d('ly') + .02 * d('breath')) + .1 * d('shrug') + .5 * d('push') + .8 * d('sq')
+    face = .10 * max(d('browr'), d('browl')) + .05 * d('jaw')
+    hand = .09 * max(d('hand'), d('handb')) + .06 * max(d(f'f{i}') for i in range(10)) + .04 * d('wave')
+    return k * (head + face + hand)
+
+
+def frames(r, take, dur, a, opn=None):
+    """All frames of the shot, with a real 180 degree shutter where he moves fast."""
+    FPS = getattr(a, 'fps', 30)
+    n = round(dur * FPS)
+    k = r.fs * r.s0
+    for i in range(n):
+        t = i / FPS
+        p, q = take.at(t), take.at(t + .5 / FPS)
+        c0, c1 = camera(i, n, a, opn)[1], camera(i + .5, n, a, opn)[1]
+        v = speed(p, q, k * c0[0]) + abs(c1[0] - c0[0]) * 700 + .5 * math.hypot(c1[1] - c0[1], c1[2] - c0[2])
+        m = int(np.clip(round(v / 3.2), 1, 5))
+        st = [take.at(t + .5 * j / m / FPS) for j in range(m)]
+        for s_ in st[1:]:                                             # lids and irises stay crisp: a blurred blink reads as a ghost
+            s_.update({e: st[0][e] for e in EYE})
+        yield r.frame([camera(i + .5 * j / m, n, a, opn) for j in range(m)], st)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('src'); ap.add_argument('out')
+    ap.add_argument('--dur', type=float, default=3.0)
+    ap.add_argument('--move', default='push', choices=['push', 'pull', 'pan-left', 'pan-right', 'punch', 'still'])
+    ap.add_argument('--shake', type=float, default=0.0)
+    ap.add_argument('--punch-at', type=float, default=None)
+    ap.add_argument('--frame'); ap.add_argument('--open')
+    ap.add_argument('--fps', type=int, default=FPS)
+    ap.add_argument('--act', default='{}')
+    a = ap.parse_args()
+    if not has_rig(a.src):
+        print('no rig for ' + a.src, file=sys.stderr); sys.exit(3)
+    import cv2
+    cv2.setNumThreads(2)
+    act = json.loads(a.act)
+    frame = [float(x) for x in a.frame.split(',')] if a.frame else None
+    opn = [float(x) for x in a.open.split(',')] if a.open else None
+    faces = json.load(open(os.path.join(s2m.LIB, 'faces.json')))['_faces'].get(os.path.basename(a.src), {})
+    r = Rig(a.src, frame, max([1.08] + (opn[:2] if opn else [])))
+    take = Take(a.dur, act.get('mood') or r.meta.get('mood') or faces.get('mood', ''), act.get('look') or faces.get('look', 'camera'),
+                seed=os.path.basename(a.src) + str(act.get('seed', '')), hit=act.get('hit'), beats=act.get('beats', []),
+                size=float(act.get('size', 1.0)) * energy(r.fs * r.s0), eyes=bool(r.eyes), cont=bool(act.get('cont')),
+                **talents(r.meta))
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(a.fps), '-i', '-',
+                          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', a.out],
+                         stdin=subprocess.PIPE)
+    for f in frames(r, take, a.dur, a, opn):
+        p.stdin.write(f.tobytes())
+    p.stdin.close()
+    sys.exit(p.wait())
+
+
+if __name__ == '__main__':
+    main()
+
+#@@ FILE jakerig/lp.py
+"""lp: the neural face model (LivePortrait, MIT), loaded lean: no face detector, no audio model.
+
+Only bake.py uses it, once per still. The InsightFace detector the stock pipeline needs is licensed for research only, so
+it is never loaded here: Jake's face box comes from vid/lib/jake/faces.json and LivePortrait's own landmark net does the
+rest. Run with the talk venv (~/.venvs/jv/bin/python); weights from `bash social/studio/talk/setup.sh`.
+"""
+import os, sys
+import numpy as np
+import cv2
+import torch
+import yaml
+
+REPO = os.environ.get('JOYVASA', os.path.expanduser('~/.cache/talk/JoyVASA'))
+WDIR = os.environ.get('LP_WEIGHTS', os.path.expanduser('~/.cache/talk/weights/liveportrait'))
+sys.path.insert(0, REPO)
+N = 512          # the model's picture size
+
+# expression controls: (keypoint, axis, amount per unit). Same handles as LivePortrait's own retargeting sliders.
+KEYS = {
+    'brow_up': [(1, 1, .001), (2, 1, -.001)],
+    'brow_in': [(1, 0, .001), (2, 0, -.001), (1, 1, -.0003), (2, 1, .0003)],
+    'smile': [(20, 1, -.01), (14, 1, -.02), (17, 1, .0065), (17, 2, .003), (13, 1, -.00275), (16, 1, -.00275), (3, 1, -.0035), (7, 1, -.0035)],
+    'jaw': [(19, 1, .001), (19, 2, .0001), (17, 1, -.0001)],
+    'press': [(20, 2, -.001), (20, 1, -.001), (14, 1, -.001)],
+    'pout': [(14, 1, .001), (3, 1, -.0005), (7, 1, -.0005), (17, 2, -.0005)],
+}
+
+
+class Face:
+    def __init__(self, threads=None):
+        from src.utils.helper import load_model
+        from src.utils import crop as C, camera
+        from src.utils.human_landmark_runner import LandmarkRunner
+        torch.set_num_threads(threads or os.cpu_count() or 4)
+        cfg = yaml.safe_load(open(os.path.join(REPO, 'src/config/models.yaml')))
+        load = lambda f, t: load_model(os.path.join(WDIR, f), cfg, 'cpu', t)
+        self.F = load('base_models/appearance_feature_extractor.pth', 'appearance_feature_extractor').eval()
+        self.M = load('base_models/motion_extractor.pth', 'motion_extractor').eval()
+        self.Wp = load('base_models/warping_module.pth', 'warping_module').eval()
+        self.G = load('base_models/spade_generator.pth', 'spade_generator').eval()
+        self.S = load('retargeting_models/stitching_retargeting_module.pth', 'stitching_retargeting_module')
+        self.lmk = LandmarkRunner(ckpt_path=os.path.join(WDIR, 'landmark.onnx'), onnx_provider='cpu')
+        self.C, self.cam = C, camera
+
+    def landmarks(self, rgb, box):
+        """203 face points in still px. box = brow-to-chin box in px."""
+        x0, y0, x1, y1 = box
+        cx, cy, r = (x0 + x1) / 2, (y0 + y1) / 2, max(x1 - x0, (y1 - y0) * 1.15) / 2 * 1.25
+        s = 2 * r / 224
+        Mi = np.float32([[1 / s, 0, -(cx - r) / s], [0, 1 / s, -(cy - r) / s]])
+        crop = cv2.warpAffine(rgb, Mi, (224, 224), flags=cv2.INTER_AREA)
+        p = self.lmk.run(crop) * s + np.float32([cx - r, cy - r])
+        for _ in range(2):                    # the net wants an upright, centred face: refine twice
+            p = self.lmk.run(rgb, p)
+        return p
+
+    def source(self, rgb, lmk, scale=2.3, vy=-.125, rot=True):
+        ci = self.C.crop_image(rgb, lmk, dsize=N, scale=scale, vy_ratio=vy, flag_do_rot=rot)
+        x = self.tensor(cv2.resize(ci['img_crop'], (256, 256), interpolation=cv2.INTER_AREA))
+        with torch.no_grad():
+            k = self.M(x)
+            bs = 1
+            for a in ('pitch', 'yaw', 'roll'):
+                k[a] = self.cam.headpose_pred_to_degree(k[a])[:, None]
+            k['kp'] = k['kp'].reshape(bs, -1, 3); k['exp'] = k['exp'].reshape(bs, -1, 3)
+            f = self.F(x)
+        self.k, self.f, self.ci = k, f, ci
+        self.xs = self.points()
+        return ci
+
+    @staticmethod
+    def tensor(rgb):
+        return torch.from_numpy(rgb.astype(np.float32) / 255).permute(2, 0, 1)[None]
+
+    def points(self, exp=None, pitch=0., yaw=0., roll=0.):
+        k = self.k
+        R = self.cam.get_rotation_matrix(k['pitch'] + pitch, k['yaw'] + yaw, k['roll'] + roll)
+        p = k['kp'] @ R + (k['exp'] if exp is None else exp)
+        p = p * k['scale'][..., None]
+        p[:, :, :2] += k['t'][:, None, :2]
+        return p
+
+    def render(self, blink=0., gx=0., gy=0., pitch=0., yaw=0., roll=0., stitch=True, **expr):
+        """One 512 px face. blink 0..1 (1 = shut), gx/gy = eye direction (-1..1, right/up +), others in slider units."""
+        e = self.k['exp'].clone()
+        for name, amt in expr.items():
+            for kp, ax, c in KEYS[name]:
+                e[0, kp, ax] += c * amt
+        x, y = gx * 24, gy * 24
+        e[0, 11, 0] += x * (.0007 if x > 0 else .001); e[0, 15, 0] += x * (.001 if x > 0 else .0007)
+        e[0, 11, 1] -= y * .001; e[0, 15, 1] -= y * .001
+        lid = -y / 2
+        e[0, 11, 1] -= lid * .001; e[0, 13, 1] += lid * .0003; e[0, 15, 1] -= lid * .001; e[0, 16, 1] += lid * .0003
+        d = self.points(e, pitch, yaw, roll)
+        with torch.no_grad():
+            if blink:
+                from src.utils.retargeting_utils import calc_eye_close_ratio
+                r0 = calc_eye_close_ratio(self.ci['pt_crop'][None])
+                feat = torch.cat([self.xs.reshape(1, -1), torch.from_numpy(r0).float(), torch.tensor([[0.]])], 1)
+                d = d + blink * self.S['eye'](feat)[:, :63].reshape(1, -1, 3)
+            if stitch:
+                q = self.S['stitching'](torch.cat([self.xs.reshape(1, -1), d.reshape(1, -1)], 1))
+                d = d + q[:, :63].reshape(1, -1, 3); d[..., :2] += q[:, 63:65].reshape(1, 1, 2)
+            with torch.autocast('cpu', dtype=torch.bfloat16):
+                o = self.G(feature=self.Wp(self.f, kp_source=self.xs, kp_driving=d)['out'])
+        return (o.float()[0].permute(1, 2, 0).clamp(0, 1).numpy() * 255).round().astype(np.uint8)
+
+#@@ FILE jakerig/neural.py
+#!/usr/bin/env python3
+"""neural: stage 1 of the bake (slow, once per still, needs the talk venv).
+
+Renders Jake's face in a dozen measured poses with LivePortrait and stores them in ~/.cache/jakerig/poses/. No pixel of
+these soft 512 px renders is ever shown as a face: bake.py reads the MOTION out of them (where does each point of his
+skin go when he turns, frowns, smiles) and moves the still's own sharp pixels with it. The one exception is the closed
+eyelid, which the open-eyed still simply does not contain.
+
+  ~/.venvs/jv/bin/python social/studio/jakerig/neural.py [still.jpg ...]      # default: the whole library
+"""
+import json, os, sys, time
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.dirname(HERE)]
+CACHE = os.path.expanduser('~/.cache/jakerig/poses')
+POSES = {'0': {}, 'yaw+': dict(yaw=10), 'yaw-': dict(yaw=-10), 'pitch+': dict(pitch=8), 'pitch-': dict(pitch=-8),
+         'roll+': dict(roll=8), 'roll-': dict(roll=-8), 'brow+': dict(brow_up=30), 'brow-': dict(brow_up=-20),
+         'browin+': dict(brow_in=25), 'smile+': dict(smile=.8), 'smile-': dict(smile=-.5), 'jaw+': dict(jaw=60),
+         'jaw-': dict(jaw=-40), 'shut': dict(blink=1.)}
+
+
+def main():
+    from PIL import Image
+    import still2motion as s2m
+    import lp
+    os.makedirs(CACHE, exist_ok=True)
+    faces = json.load(open(os.path.join(s2m.LIB, 'faces.json')))['_faces']
+    names = [os.path.basename(a) for a in sys.argv[1:]] or [k for k in sorted(faces) if faces[k].get('box')]
+    f = None
+    for n in names:
+        out = os.path.join(CACHE, s2m.matte_key(os.path.join(s2m.LIB, n)) + '.npz')
+        if os.path.exists(out):
+            continue
+        f = f or lp.Face()
+        t = time.time()
+        im = np.asarray(s2m.cover_crop(Image.open(os.path.join(s2m.LIB, n)).convert('RGB')))
+        h, w = im.shape[:2]
+        b = faces[n]['box']
+        lmk = f.landmarks(im, [b[0] * w, b[1] * h, b[2] * w, b[3] * h])
+        ci = f.source(im, lmk)
+        np.savez(out[:-4] + '.tmp.npz', lmk=lmk, M=ci['M_c2o'], pose=np.float32([float(f.k[q]) for q in ('pitch', 'yaw', 'roll')]),
+                 **{'r_' + k: f.render(**v) for k, v in POSES.items()})
+        os.replace(out[:-4] + '.tmp.npz', out)
+        print(f'{n}: {time.time() - t:.0f} s', flush=True)
+
+
+if __name__ == '__main__':
+    main()
+
+#@@ FILE jakerig/rig.py
+"""rig: draw one frame of a living Jake from his still + rig, at any pose. (Video time: numpy + OpenCV only.)
+
+Every output frame is made in ONE resampling of the still's own pixels, so he stays as sharp as the still:
+  eyes      repainted in place (lids slide, the iris rolls, the light on the eye stays put)
+  face      skin follows the measured motion fields (head turn, nod, tilt, brows, smile, jaw)
+  hair      trails the head
+  body      breathing, leaning, shrugging, all fading out toward the desk, so hands and props stay planted
+  set       a separate layer behind him: it never bends
+"""
+import json, math, os, sys
+import numpy as np
+import cv2
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [os.path.dirname(HERE)]
+import still2motion as s2m
+
+W, H, FPS = s2m.W, s2m.H, 30
+Q = 4                                  # motion is computed on a quarter-size grid, then scaled up smoothly
+FIELDS = ['yaw', 'pitch', 'roll', 'brow', 'browin', 'smile', 'jaw']
+UNIT = dict(yaw=-10, pitch=8, roll=8, brow=1, browin=1, smile=1, jaw=1)      # one unit of a field = this much pose
+# everything a pose can hold. Angles in degrees (yaw + = his face turns to the right of the picture, pitch + = down...),
+# lx/ly/hx/hy in face heights, gx/gy eye travel in half eye widths, lids 0 open .. 1 shut (below 0 = wider than drawn)
+REST = dict(yaw=0., pitch=0., roll=0., browr=0., browl=0., browin=0., smile=0., jaw=0., lx=0., ly=0., push=0., breath=0., shrug=0.,
+            hx=0., hy=0., gx=0., gy=0., lidr=0., lidl=0., squint=0., hand=0., handb=0., wave=0., tap0=0., tap1=0., pupil=0., sq=0.)
+REST.update({f'f{k}': 0. for k in range(10)})                      # one per finger: 1 = lifted (or spread) all the way, below 0 = pressing
+sstep = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
+
+
+def rig_path(still):
+    return os.path.join(s2m.LIB, 'rigs', s2m.matte_key(still) + '.npz')
+
+
+def has_rig(still):
+    return os.path.exists(rig_path(still))
+
+
+_rows = None
+
+
+def row(still):
+    """What rigs.json says about this still. Hands, mood and anchor are read here at video time (no new bake needed)."""
+    global _rows
+    if _rows is None:
+        with open(os.path.join(s2m.LIB, 'rigs.json')) as f:
+            _rows = json.load(f)
+    return _rows.get(os.path.basename(still), {})
+
+
+def meta_of(z, still):
+    m = json.loads(str(z['meta']))
+    m.update({k: v for k, v in row(still).items() if k in ('hands', 'mood', 'anchor')})
+    return m
+
+
+def talents(meta):
+    """What the hands of this still can do, for act.Take: hands = {'wave', 'rub', ...}, fingers = [(play, how many, thumb)] per hand."""
+    hs = meta.get('hands', [])
+    return dict(hands={k for h in hs for k in ('wave', 'wag', 'rub', 'tap') if h.get(k)},
+                fingers=[(h.get('play', 'grip'), len(h['fingers']), h.get('thumb')) for h in hs if h.get('fingers')])
+
+
+def unpack(b):
+    a = cv2.imdecode(b, cv2.IMREAD_UNCHANGED)
+    return a if a.ndim == 2 else a[..., [2, 1, 0, 3]] if a.shape[2] == 4 else a[..., ::-1]
+
+
+class Eye:
+    def __init__(self, z, s, tex):
+        g = lambda k: z[f'{s}_{k}']
+        self.ox, self.oy, self.n = [int(v) for v in g('off')]
+        self.x0, self.x1 = [int(v) for v in g('x')]
+        self.up, self.lo, self.shut = g('up'), g('lo'), g('shut')
+        self.el = g('iris_fit')
+        self.ball = unpack(g('ball')).astype(np.float32)
+        ir = unpack(g('iris')).astype(np.float32)
+        a = ir[..., 3:] / 255
+        self.iris = np.dstack([ir[..., :3] * a, a])                 # premultiplied
+        self.glint = unpack(g('glint')).astype(np.float32)
+        k = self.glint.sum(2); k = k * (k > .5 * k.max()) + 1e-6              # where the light on the eye sits
+        self.gx = int(np.clip((k.sum(0) * np.arange(self.n)).sum() / k.sum(), 0, self.n - 1))
+        self.gy = float(np.where(k.max(1) > 1)[0].min()) if k.max() > 1 else 1e9
+        self.pupil = self.pupil_size()
+        self.skin = unpack(g('skin'))
+        n = self.n
+        self.sl = (slice(self.oy, self.oy + n), slice(self.ox, self.ox + n))
+        self.still = tex[self.sl].copy()
+        self.yy, self.xx = np.mgrid[0:n, 0:n].astype(np.float32)
+        self.h = float((self.lo - self.up)[self.x0:self.x1 + 1].max())
+        self.w = float(self.x1 - self.x0 + 1)
+        self.wide = float(np.clip(1.4 - .8 * self.h / self.w, .3, 1))             # a round eye has little room left to open
+        self.mid = float(((self.lo + self.up) / 2)[self.x0:self.x1 + 1].mean())
+        t = np.clip((np.arange(n) - self.x0) / max(1., self.x1 - self.x0), 0, 1)
+        self.arc = np.float32(4 * t * (1 - t)) ** .6
+        self.ends = np.float32(sstep(0, .17, np.minimum(t, 1 - t)))              # the lash line thins out into the corners, it is never cut off
+        self.top = np.float32(self.up - max(.35 * self.h, .10 * n))
+        self.bot = np.float32(self.lo + max(.22 * self.h, .07 * n))
+        out = cv2.distanceTransform((self.open_mask(self.up, self.lo) < .5).astype(np.uint8), cv2.DIST_L2, 5)
+        big = float(sstep(.50, .85, self.h / self.w))                     # a wide round eye has a thick rim that must go when it shuts
+        self.big = big
+        self.near = 1 - sstep((.045 + .03 * big) * n, (.15 + .05 * big) * n, out)[..., None]          # the closed lid covers the whole rim, then melts into the skin
+        x = np.arange(n); chord = np.interp(x, [self.x0, self.x1], [self.shut[self.x0], self.shut[self.x1]])
+        self.shut = np.float32(self.shut - .22 * np.maximum(self.shut - chord, 0))        # a calm arc, not the bottom of a circle
+        b = np.minimum(np.arange(n), np.arange(n)[::-1])
+        self.inside = np.float32(sstep(1, .10 * n, np.minimum(b[None], b[:, None])))[..., None]      # nothing painted reaches the border of the patch: no seam on his nose
+        self.lid_skin(out)
+        self.rest = None
+        self.rest = self.still.astype(np.float32) - self.draw(0, 0, 0, 0)[0]
+        self.err = float(np.abs(self.rest[self.open_mask(self.up, self.lo) > .5]).mean())
+        self.last = None
+
+    def lid_skin(self, out):
+        """Clean skin where the eye was: his own skin from around the eye, carried smoothly across (no ring, no leftovers of the
+        open eye). The shape of the lid is painted on it per frame (`form`), because it changes as the lid comes down."""
+        n = self.n
+        C = self.skin.astype(np.float32)
+        L = C.mean(2)
+        ring = (out > .075 * n) & (out < .26 * n)
+        ok = ring & (L > .72 * np.median(L[ring])) if ring.any() else np.ones_like(ring)
+        k = ok.astype(np.float32)
+        acc, tot = np.zeros_like(C), np.zeros((n, n), np.float32)
+        for sg, g in ((.05, 1.), (.10, .1), (.20, .01)):                    # near skin first, far skin only where there is no near skin
+            acc += g * cv2.GaussianBlur(C * k[..., None], (0, 0), sg * n); tot += g * cv2.GaussianBlur(k, (0, 0), sg * n)
+        M = cv2.GaussianBlur(acc / np.maximum(tot, 1e-6)[..., None], (0, 0), .03 * n)
+        wide = cv2.GaussianBlur(C * k[..., None], (0, 0), .22 * n) / np.maximum(cv2.GaussianBlur(k, (0, 0), .22 * n), 1e-6)[..., None]
+        M = .3 * M + .7 * M.mean(2, keepdims=True) * wide / wide.mean(2, keepdims=True)      # light from close by, colour from all around: no pink or purple patch
+        fine = C - cv2.GaussianBlur(C, (0, 0), .008 * n)                      # keep a breath of skin grain
+        self.clean = M * np.float32([1., .978, .966]) + np.clip(fine, -4, 4)       # lids are thin: a touch warmer than the skin around them
+        x = np.arange(self.x0, self.x1 + 1)
+        rim = np.concatenate([self.still[np.clip(np.round(self.up[x] + d).astype(int), 0, n - 1), x] for d in np.linspace(-.05 * n, .01 * n, 7)]).astype(np.float32)
+        q = rim.mean(1)
+        self.ink = np.minimum(np.median(rim[q <= np.percentile(q, 15)], 0), np.float32([88, 52, 40])) * np.float32([.72, .62, .56])       # his own lash colour, warm, never grey
+
+    def form(self, yu):
+        """Light and shade of the lid at this moment: a crease on top, a soft bulge over the eyeball, turning under at the lashes."""
+        u = np.abs(self.xx - (self.x0 + self.x1) / 2) / (.5 * self.w)
+        win = 1 - sstep(.35, 1.0, u)
+        lift = (.10 + .10 * self.big) * self.h                              # the fold sits above where the open lid was, flatter than the eyeball
+        top = self.up * (1 - .35 * self.big) + .35 * self.big * float(self.up[self.x0:self.x1 + 1].min()) - lift * .5 + .06 * (self.shut - self.up)
+        v = (self.yy - top) / np.maximum(yu - top, .02 * self.n)
+        far = np.clip((yu - self.up) / np.maximum(self.shut - self.up, 1), 0, 1)
+        lid = .10 * np.exp(-((v - .52) / .26) ** 2) * (1 - .6 * u ** 2) - .13 * sstep(.68, 1.02, v) - .105 * np.exp(-(v / .13) ** 2)
+        under = -.15 * np.exp(-np.maximum(self.yy - yu, 0) / (.045 * self.n))
+        return 1 + win * far * np.where(self.yy <= yu, lid, under)
+
+    def rho(self):
+        c, s = math.cos(math.radians(self.el[4])), math.sin(math.radians(self.el[4]))
+        yy, xx = np.mgrid[0:self.n, 0:self.n].astype(np.float32)
+        X, Y = xx - self.el[0], yy - self.el[1]
+        return X, Y, np.sqrt(((c * X + s * Y) / self.el[2]) ** 2 + ((c * Y - s * X) / self.el[3]) ** 2)
+
+    def pupil_size(self):
+        """Pupil edge as a share of the iris: where the ring average climbs half way from black to iris colour."""
+        X, Y, r = self.rho()
+        L = self.iris[..., :3].mean(2)
+        m = [float(np.median(L[(r >= k / 20) & (r < (k + 1) / 20)])) if ((r >= k / 20) & (r < (k + 1) / 20)).any() else 0. for k in range(18)]
+        lo, hi = min(m[:6]), max(m[8:17])
+        k = next((i for i in range(3, 17) if m[i] > lo + .5 * (hi - lo)), 10)
+        return float(np.clip(k / 20, .25, .72))
+
+    def dilate(self, d):
+        """The iris with its pupil d (share) bigger or smaller."""
+        X, Y, r = self.rho()
+        a, b = self.pupil, float(np.clip(self.pupil * (1 + d), .15, .82))
+        q = np.where(r < b, r * a / b, a + (r - b) * (1 - a) / (1 - b))
+        k = np.where(r < 1, q / np.maximum(r, 1e-3), 1.)
+        return cv2.remap(self.iris, (self.el[0] + X * k).astype(np.float32), (self.el[1] + Y * k).astype(np.float32), cv2.INTER_LINEAR)
+
+    def open_mask(self, yu, yl):
+        x = np.arange(self.x0, self.x1 + 1)
+        m = np.zeros((self.n, self.n), np.uint8)
+        a, b = yu[x], np.maximum(yl[x], yu[x])
+        if (b - a).max() < .35:
+            return m.astype(np.float32)
+        p = np.concatenate([np.stack([x, a], 1), np.stack([x, b - 1], 1)[::-1]])
+        cv2.fillPoly(m, [np.round(p * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
+        return cv2.GaussianBlur(m, (0, 0), .7).astype(np.float32) / 255
+
+    def slide(self, d):
+        """How far the skin slides in each column: past the corners of the eye it dies out softly (a hard stop there is a line on his nose)."""
+        x = np.arange(self.n)
+        away = np.maximum(np.maximum(self.x0 - x, x - self.x1), 0) / (.07 * self.n)
+        d = np.where(x < self.x0, d[self.x0], np.where(x > self.x1, d[self.x1], d))
+        return np.float32(d * np.exp(-away ** 2))
+
+    def reach(self, dx, dy):
+        """Soft stop: the iris may tuck under a corner or a lid, but never leave the eye."""
+        out = []
+        for d, c, a, b, r in ((dx, self.el[0], self.x0, self.x1, self.el[2]), (dy, self.el[1], self.mid - self.h / 2, self.mid + self.h / 2, self.el[3])):
+            lo, hi = min(-.02 * self.n, a + .55 * r - c), max(.02 * self.n, b - .55 * r - c)
+            lim = hi if d > 0 else -lo
+            out.append(math.copysign(lim * math.tanh(abs(d) / lim), d) if lim > 0 else 0.)
+        return out
+
+    def draw(self, gx, gy, lid, squint, pupil=0., share=(1., 1.)):
+        """-> eye patch (float RGB), and how far from the drawn eye it is in px"""
+        n = self.n
+        p = max(0., lid); p = min(1., p + .22 * float(sstep(.50, .78, p)))      # the last bit shuts fast: no sliver of iris under a shut lid
+        yu = self.up + p * (self.shut - self.up) if lid >= 0 else self.up + lid * self.wide * self.h * self.arc
+        q = max(p, .30 * squint)
+        yl = self.lo + q * (self.shut - self.lo)
+        yl = np.maximum(yl, yu)
+        dx, dy = self.reach(gx * self.w / 2, gy * self.w / 2)
+        dx, dy = [math.copysign(min(abs(d), abs(g) * self.w / 2 * k), d) for d, g, k in ((dx, gx, share[0]), (dy, gy, share[1]))]
+        # skin: the lid rolls out of its fold and slides down (up when he stares)
+        yv, yw = self.up + self.slide(yu - self.up), self.lo + self.slide(yl - self.lo)
+        t = np.clip((self.yy - self.top) / np.maximum(yv - self.top, 1), 0, 1) * (self.yy <= yv)
+        b = np.clip((self.bot - self.yy) / np.maximum(self.bot - yw, 1), 0, 1) * (self.yy >= yw)
+        y1 = self.yy + (self.up - yv) * t + (self.lo - yw) * b
+        S = cv2.remap(self.still, self.xx, y1.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+        w = float(sstep(0., .3, p))
+        if w > 0:
+            C = self.clean * self.form(yu)[..., None]
+            v = self.near * w
+            S = S * (1 - v) + C * v
+            slope = np.sqrt(1 + np.gradient(cv2.GaussianBlur(yu[None].astype(np.float32), (0, 0), .01 * n)[0]) ** 2)
+            r = max(1.1, (.0135 + .004 * self.big) * n)
+            r = r * (.55 + .6 * self.arc[None])
+            u = (self.yy - yu + .3 * r) / (r * slope)
+            line = np.exp(-np.where(u > 0, (u / .7) ** 2, (u / 1.35) ** 2)) * self.ends[None] * .93 * w       # lashes ride on the edge of the lid
+            S = S * (1 - line[..., None]) + self.ink * line[..., None]
+        m = self.open_mask(yu, yl)[..., None]
+        if m.max() > 0:
+            R = max(self.w, self.h) * .62
+            cx0, cx1 = self.el[0] - (self.x0 + self.x1) / 2, self.el[0] - (self.x0 + self.x1) / 2 + dx
+            fs = math.sqrt(max(.2, 1 - (cx1 / R) ** 2)) / math.sqrt(max(.2, 1 - (cx0 / R) ** 2))
+            fs = min(1.12, max(.8, fs))
+            A = np.float32([[fs, 0, self.el[0] * (1 - fs) + dx], [0, 1, dy]])
+            I = cv2.warpAffine(self.dilate(pupil) if abs(pupil) > .01 else self.iris, A, (n, n), flags=cv2.INTER_LINEAR)
+            low = float(np.clip(yu[self.gx] + .07 * self.h - self.gy, 0, .5 * self.h)) if p > 0 else 0.      # the lid pushes the light down ahead of it: a half shut eye is never dead
+            g = cv2.warpAffine(self.glint, np.float32([[1, 0, .35 * dx], [0, 1, .35 * dy + low]]), (n, n), flags=cv2.INTER_LINEAR)
+            ball = self.ball
+            if lid < 0:                                                    # staring: the white stretches up with the lid
+                c = (self.up + self.lo) / 2
+                v = np.clip((c - self.yy) / np.maximum(c - yu, 1), 0, 1.2)
+                ball = cv2.remap(ball, self.xx, (self.yy + (self.up - yu) * v).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            if low > 0:                                                    # pushed down it stays on the iris, never a speck on the white
+                g = g * (1 - min(1., low / (.10 * self.h)) * (1 - I[..., 3:]))
+            B = ball * (1 - I[..., 3:]) + I[..., :3] + g
+            drop = np.maximum(yu - self.up, 0)
+            if p > 0:
+                sh = .36 * np.exp(-np.maximum(self.yy - yu, 0) / (.075 * self.h + 2)) * np.clip(drop / (.15 * self.h + 1), 0, 1)
+                B = B * (1 - sh[..., None] * np.float32([.80, 1., 1.12]))             # the lid's shadow is warm (light through skin), so the white never goes teal
+            S = S * (1 - m) + B * m
+        S = self.still + (S - self.still) * self.inside
+        return S, max(math.hypot(dx, dy), abs(lid) * self.h, .3 * abs(squint) * self.h)
+
+    def paint(self, gx, gy, lid, squint, pupil=0., share=(1., 1.)):
+        """-> self.delta: what this eye changes on the still. The patches of the two eyes overlap on his nose, so they are added up, never pasted."""
+        k = tuple(round(v * 8) for v in (gx * self.w / 2, gy * self.w / 2, lid * self.h, squint * self.h * .3)) + (round(pupil, 2), round(share[0], 2), round(share[1], 2))      # to 1/8 px of the still
+        if k == self.last:
+            return
+        self.last = k
+        S, d = self.draw(gx, gy, lid, squint, pupil, share)
+        S = S + self.rest * math.exp(-(d / 2.) ** 2)
+        self.delta = S - self.still
+
+
+class Rig:
+    def __init__(self, still, frame=None, zoom=1.0):
+        """frame = (zoom, anchor) re-crop like still2motion; zoom = the closest the camera gets (keeps close-ups sharp)."""
+        from PIL import Image
+        self.z = z = dict(np.load(rig_path(still), allow_pickle=False))
+        self.meta = m = meta_of(z, still)
+        im = s2m.cover_crop(Image.open(still).convert('RGB'))
+        self.w, self.h = im.size
+        self.rgb = np.asarray(im).copy()
+        a = np.asarray(s2m.matte(still).resize(im.size, Image.BICUBIC))
+        # framing: still px -> output px at zoom 1
+        fz, fy = frame if frame and frame[0] > 1 else (1.0, 0.0)
+        self.s0 = W / (self.w / fz)
+        self.o0 = ((self.w - self.w / fz) / 2, fy * (self.h - self.h / fz))
+        shrink = 1 / (self.s0 * zoom)
+        self.pre = .35 * math.sqrt(max(0., shrink * shrink - 1))
+        self.eyes = {s: Eye(z, s, self.rgb) for s in m['eyes']}
+        k = self.w / 1536
+        se = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * round(r * k) + 1,) * 2)
+        soft = cv2.GaussianBlur(cv2.erode(a, se(3)), (0, 0), 1.6 * k)
+        hard = cv2.dilate(a, se(13)) > 20
+        fill = cv2.GaussianBlur(cv2.resize(unpack(z['room']), (self.w, self.h), interpolation=cv2.INTER_CUBIC), (0, 0), 1.5 * k)      # the room behind him
+        spots = np.float32(row(still).get('wipe', [])).reshape(-1, 3) * np.float32([self.w, self.h, self.w])
+        if len(spots):                                                        # things the rebuilt room made up (a second lamp): gone, filled from around
+            r = float(spots[:, 2].max()); lo, hi = (spots[:, :2].min(0) - 5 * r).clip(0).astype(int), (spots[:, :2].max(0) + 5 * r).astype(int)
+            sl = (slice(lo[1], hi[1]), slice(lo[0], hi[0])); p = fill[sl].astype(np.float32); yy, xx = np.mgrid[lo[1]:lo[1] + p.shape[0], lo[0]:lo[0] + p.shape[1]]
+            d = np.min([np.hypot(xx - x, (yy - y) * 1.1) / q for x, y, q in spots], 0); on = np.float32((d > 1.25) & hard[sl])
+            away = cv2.GaussianBlur(p * on[..., None], (0, 0), 1.1 * r) / np.maximum(cv2.GaussianBlur(on, (0, 0), 1.1 * r), 1e-4)[..., None]
+            f = np.float32(1 - sstep(.85, 1.35, d))[..., None]; fill[sl] = (p * (1 - f) + away * f).astype(fill.dtype)
+        if row(still).get('edge', True):
+            fill = self.edge(hard, fill, k)
+        g = cv2.GaussianBlur(hard.astype(np.float32), (0, 0), 4 * k)[..., None]
+        self.plate = self.smooth((fill * g + self.rgb * (1 - g)).astype(np.uint8))
+        self.alpha = soft
+        self.alpha4 = cv2.resize(soft, (self.w // 4, self.h // 4), interpolation=cv2.INTER_AREA)
+        self.fields = z['fields'].astype(np.float32) / 127 * z['fscale'][:, None, None, None]
+        self.J = np.float32(z['M'][:2, :2])
+        self.Mi = np.float32(np.linalg.inv(z['M'])[:2])
+        self.chin, self.brow = np.float32(m['chin']), np.float32(m['brow'])
+        self.mid, self.fs = np.float32(m['mid']), float(m['face'])
+        self.anchor = float(m.get('anchor', 2.4))             # faces below the chin where the body stops moving
+        self.tex = None
+        self.sides()
+
+    def edge(self, hard, fill, k):
+        """The first centimetre behind his outline is what a small move uncovers: there the room simply carries on in the colours right
+        next to him (no strange patch beside a finger); deeper in, the rebuilt room takes over."""
+        q = 4; h, w = hard.shape
+        a = cv2.resize(self.rgb, (w // q, h // q), interpolation=cv2.INTER_AREA).astype(np.float32)
+        m = (cv2.resize(hard.astype(np.uint8) * 255, (w // q, h // q), interpolation=cv2.INTER_AREA) < 3).astype(np.float32)
+        acc, tot = np.zeros_like(a), np.zeros(m.shape, np.float32)
+        for sg, g in ((1.6, 1.), (4., .04), (11., .0015), (30., .00005)):
+            acc += g * cv2.GaussianBlur(a * m[..., None], (0, 0), sg * k); tot += g * cv2.GaussianBlur(m, (0, 0), sg * k)
+        ext = acc / np.maximum(tot, 1e-7)[..., None]
+        d = cv2.distanceTransform((m < .5).astype(np.uint8), cv2.DIST_L2, 5) / k
+        rm = cv2.GaussianBlur(cv2.resize(fill, (w // q, h // q), interpolation=cv2.INTER_AREA).astype(np.float32), (0, 0), 1.6 * k)
+        ring = ((d > 0) & (d < 3.5)).astype(np.float32)                        # does the rebuilt room meet the real one at his outline?
+        off = cv2.GaussianBlur(np.abs(rm - ext).mean(2) * ring, (0, 0), 7 * k) / np.maximum(cv2.GaussianBlur(ring, (0, 0), 7 * k), 1e-4)
+        bad = sstep(10, 19, off)                                               # yes: keep it (a table edge stays an edge); no: carry the colours on
+        t = cv2.GaussianBlur((1 - bad * (1 - sstep(9, 26, d)) + (tot < 1e-6)).clip(0, 1).astype(np.float32), (0, 0), 1.5)
+        up = lambda x: cv2.resize(x, (w, h), interpolation=cv2.INTER_LINEAR)
+        t = up(t)[..., None]
+        return up(ext) * (1 - t) + fill * t
+
+    def sides(self):
+        mx = float(self.Mi[0] @ np.float32([*self.mid, 1]))              # nose line on the face grid
+        n = self.fields.shape[1]
+        self.hands = []                                                       # fingers in still px: where they start, where they end, where a lift goes
+        for h in self.meta.get('hands', []):
+            F = np.float32(h.get('fingers', [])).reshape(-1, 4) * np.float32([self.w, self.h, self.w, self.h])
+            if len(F):
+                b, t = F[:, :2], F[:, 2:]
+                L = np.linalg.norm(t - b, axis=1); ax = (t - b) / L[:, None]
+                fan = h.get('play', 'grip') in ('open', 'steeple', 'point')
+                if fan:       # an open hand spreads: each finger away from the middle one
+                    pr = np.stack([-ax[:, 1], ax[:, 0]], 1); out = ((t - t.mean(0)) * pr).sum(1)
+                    d = pr * np.clip(out / (np.abs(out).max() + 1e-6) * 1.6, -1, 1)[:, None] + .25 * ax
+                    if len(F) == 1: d = pr
+                else:
+                    d = np.float32([[0, -1]] * len(F))                            # a hand on a phone, a desk or keys: fingers lift off it
+                w = h.get('hw', .015) * self.w
+                pad = 3.2 * w + .16 * self.fs
+                d = np.float32(d) * L[:, None] * h.get('amp', .16)
+                al = (d * ax).sum(1); sd = d - al[:, None] * ax; m = np.linalg.norm(sd, axis=1)      # never further than skin can follow without folding:
+                sd *= np.minimum(1, (.46 if fan and len(F) > 1 else .62) * w / np.maximum(m, 1e-6))[:, None]      # sideways little, along the finger more
+                d = sd + (np.clip(al, -.15 * w, .15 * w) if fan else np.clip(al, -w, w))[:, None] * ax
+                self.hands.append(dict(b=b, ax=ax, L=L, d=np.float32(d), w=w, wide=1.8 + 1.4 * np.linalg.norm(sd, axis=1) / (.4 * w + np.linalg.norm(sd, axis=1)),
+                                       box=(F[:, ::2].min() - pad, F[:, ::2].max() + pad, F[:, 1::2].min() - pad, F[:, 1::2].max() + pad)))
+        self.brow_side = np.float32(sstep(mx - 38, mx + 38, (np.arange(n) + .5) * 512 / n))[None, :, None]
+
+    def smooth(self, a):
+        return cv2.GaussianBlur(a, (0, 0), self.pre) if self.pre > .15 else a
+
+    def texture(self, st):
+        """The still with his eyes repainted, premultiplied by the cut-out."""
+        ch = self.tex is None
+        share = [1., 1.]                                                    # both eyes always look at the same thing: the one that runs out of
+        big = max([e.w for e in self.eyes.values()], default=1)             # room first holds the other back (a sliver of a far eye does not count)
+        for e in self.eyes.values():
+            if e.w > .5 * big:
+                for i, (g, d) in enumerate(zip((st['gx'], st['gy']), e.reach(st['gx'] * e.w / 2, st['gy'] * e.w / 2))):
+                    if abs(g) > 1e-3: share[i] = min(share[i], abs(d) / (abs(g) * e.w / 2))
+        for s, e in self.eyes.items():
+            before = e.last
+            e.paint(st['gx'], st['gy'], st['lid' + s], st['squint'], st['pupil'], share)
+            ch |= before != e.last
+        if ch and self.eyes:
+            E = list(self.eyes.values())
+            y0, x0, y1, x1 = min(e.oy for e in E), min(e.ox for e in E), max(e.oy + e.n for e in E), max(e.ox + e.n for e in E)
+            for e in E: self.rgb[e.sl] = e.still
+            box = self.rgb[y0:y1, x0:x1].astype(np.float32)
+            for e in E: box[e.oy - y0:e.oy - y0 + e.n, e.ox - x0:e.ox - x0 + e.n] += e.delta
+            self.rgb[y0:y1, x0:x1] = np.clip(box + .5, 0, 255).astype(np.uint8)
+        if self.tex is None:
+            rgb = self.smooth(self.rgb)
+            self.tex = np.dstack([(rgb * (self.alpha[..., None].astype(np.float32) / 255)).astype(np.uint8), self.alpha])
+        elif ch:
+            for e in self.eyes.values():
+                r = int(3 * self.pre + 2)
+                y0, x0 = max(0, e.oy - r), max(0, e.ox - r)
+                a = self.smooth(self.rgb[y0:e.oy + e.n + r, x0:e.ox + e.n + r])
+                h, w = a.shape[:2]
+                A = self.alpha[y0:y0 + h, x0:x0 + w, None].astype(np.float32) / 255
+                self.tex[y0:y0 + h, x0:x0 + w, :3] = (a * A).astype(np.uint8)
+        return self.tex
+
+    def sample(self, F, X, Y):
+        """Field on the face grid at still px (X, Y) -> motion in still px."""
+        k = F.shape[0] / 512
+        cx = self.Mi[0, 0] * X + self.Mi[0, 1] * Y + self.Mi[0, 2]
+        cy = self.Mi[1, 0] * X + self.Mi[1, 1] * Y + self.Mi[1, 2]
+        f = cv2.remap(F, (cx + .5) * k - .5, (cy + .5) * k - .5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+        return self.J[0, 0] * f[..., 0] + self.J[0, 1] * f[..., 1], self.J[1, 0] * f[..., 0] + self.J[1, 1] * f[..., 1]
+
+    def mix(self, st, names):
+        F = 0
+        for n in names:
+            u = st[n] / UNIT[n]
+            if abs(u) > 1e-5:
+                i = 2 * FIELDS.index(n)
+                F = F + u * self.fields[i] + u * u * self.fields[i + 1]
+        return None if isinstance(F, int) else F
+
+    def warp(self, X, Y, st):
+        """Output-side still px (X, Y) -> where that point sits on the still. Undone in order: body, head, hair, face."""
+        fs, cx, cy = self.fs, self.chin[0], self.chin[1]
+        s = (Y - cy) / fs
+        r = 1 - sstep(.15, self.anchor, s)                                    # 1 = head and neck, 0 = planted
+        x = (X - cx) / fs
+        side = np.exp(-(x / 1.7) ** 2)                                        # far-out props and hands move less
+        up = sstep(-3.1, -2.1, s)                                             # things high above his head are not him
+        r = r * side * up
+        rib = sstep(.1, .55, s) * (1 - sstep(.8, self.anchor, s))
+        sh = sstep(.05, .4, s) * (1 - sstep(.75, 1.5, s)) * side
+        br = st['breath']
+        dx = st['lx'] * r * fs + br * .010 * fs * rib * x * side
+        dy = st['ly'] * r * fs - br * .020 * fs * r * (1 - .35 * (s < .1)) - st['shrug'] * .09 * fs * sh
+        if st['push']:
+            k = st['push'] * r
+            dx = dx + k * (X - cx); dy = dy + k * (Y - (cy + .8 * fs))
+        if st['sq']:                                                          # squash and stretch of the head, standing on the chin
+            q = st['sq'] * (1 - sstep(-.12, .30, s)) * side * up
+            dx = dx - .55 * q * (X - cx); dy = dy + q * (Y - cy)
+        for i, h in enumerate(self.meta.get('hands', [])):
+            hx, hy, rad = h['at'][0] * self.w, h['at'][1] * self.h, h['r'] * self.w
+            g = np.exp(-(((X - hx) ** 2 + (Y - hy) ** 2) / (rad * rad)) ** h.get('hard', 1.5))      # hard = a stiff hand: the fingertips turn with the wrist
+            u = st['handb' if i else 'hand']                                      # the second hand is always a little late: no mirror twins
+            dx = dx + g * u * h.get('dx', 0) * fs
+            dy = dy + g * (u * h.get('dy', 0) + (st[f"tap{h['tap'][0]}"] * h['tap'][1] if 'tap' in h else 0)) * fs
+            if 'rub' in h:                                                         # rubbing his neck: small strokes along the skin
+                dx = dx + g * st['wave'] * h['rub'][0] * fs; dy = dy + g * st['wave'] * h['rub'][1] * fs
+            if 'rot' in h:
+                th = math.radians(h['rot']) * (st['wave'] if h.get('wave') or h.get('wag') else u)
+                px, py = X - h['piv'][0] * self.w, Y - h['piv'][1] * self.h
+                dx = dx + g * ((1 - math.cos(th)) * px - math.sin(th) * py); dy = dy + g * (math.sin(th) * px + (1 - math.cos(th)) * py)
+        xs, ys = X[0], Y[:, 0]
+        X, Y = (X - dx).astype(np.float32), (Y - dy).astype(np.float32)
+        if self.hands:
+            self.fingers(X, Y, xs, ys, st)
+        if st['hx'] or st['hy']:
+            c = self.mid - np.float32([0, .25 * fs])
+            d = np.sqrt((X - c[0]) ** 2 + (Y - c[1]) ** 2) / fs
+            g = sstep(.55, 1.15, d) * (1 - sstep(-.05, .45, (Y - self.brow[1]) / fs)) * (1 - sstep(1.5, 2.2, d))
+            X, Y = X - g * st['hx'] * fs, Y - g * st['hy'] * fs
+        F = self.mix(st, ('yaw', 'pitch', 'roll'))
+        if F is not None:
+            u, v = self.sample(F, X, Y); X, Y = X + u, Y + v
+        F = self.mix(st, ('browin', 'smile', 'jaw'))
+        g = self.brow_side
+        a, b = st['browr'], st['browl']
+        if abs(a) + abs(b) > 1e-5:                                        # each brow on its own
+            A, B = self.fields[2 * FIELDS.index('brow')], self.fields[2 * FIELDS.index('brow') + 1]
+            w = a * (1 - g) + b * g
+            F = (0 if F is None else F) + w * A + w * w * B
+        if F is not None:
+            u, v = self.sample(F, X, Y); X, Y = X + u, Y + v
+        return X, Y
+
+    def fingers(self, X, Y, xs, ys, st):
+        """Each finger bends from its knuckle: nothing at the base, all of it at the tip. A point belongs to the finger it is nearest to, so
+        the creases between fingers stay creases. Changes X, Y in place, only around the hand."""
+        k0 = 0
+        for G in self.hands:
+            n = len(G['L']); f = [st[f'f{k}'] for k in range(k0, min(10, k0 + n))]; k0 += n
+            if not f or max(abs(v) for v in f) < 1e-3:
+                continue
+            x0, x1, y0, y1 = G['box']
+            i, j = np.where((xs > x0) & (xs < x1))[0], np.where((ys > y0) & (ys < y1))[0]
+            if not len(i) or not len(j):
+                continue
+            sl = (slice(j[0], j[-1] + 1), slice(i[0], i[-1] + 1))
+            x, y = X[sl], Y[sl]
+            q, ramp, env = [], [], []
+            for b, a, L, e in zip(G['b'], G['ax'], G['L'], G['wide']):
+                rx, ry = x - b[0], y - b[1]
+                s = (rx * a[0] + ry * a[1]) / L
+                c = np.clip(s, 0, 1) * L
+                q.append(((rx - c * a[0]) ** 2 + (ry - c * a[1]) ** 2) / G['w'] ** 2); ramp.append(sstep(-.05, .85, s))
+                env.append((1 - sstep(.95, e, np.abs(ry * a[0] - rx * a[1]) / G['w'])) * (1 - sstep(.6, 3.2, np.maximum(s - 1, 0) * L / G['w'])))
+            q = np.stack(q); m = q.min(0)
+            w = np.exp(-.7 * np.minimum(q - m, 40)); w = w / w.sum(0)
+            for k, v in enumerate(f):
+                g = v * w[k] * ramp[k] * env[k]
+                x = x - g * G['d'][k, 0]; y = y - g * G['d'][k, 1]
+            X[sl], Y[sl] = x, y
+
+    def maps(self, cam, st):
+        """cam = (scale, tx, ty): output px = scale * framed px + t"""
+        k = cam[0] * self.s0
+        xs = (np.arange(W // Q, dtype=np.float32) + .5) * Q - .5
+        ys = (np.arange(H // Q, dtype=np.float32) + .5) * Q - .5
+        X = np.repeat(((xs - cam[1]) / k + self.o0[0])[None], H // Q, 0)
+        Y = np.repeat(((ys - cam[2]) / k + self.o0[1])[:, None], W // Q, 1)
+        return self.warp(X.astype(np.float32), Y.astype(np.float32), st)
+
+    def frame(self, cams, states):
+        """cams = [(set camera, his camera)], states = [pose], one per moment of the open shutter. -> 1080x1920 RGB"""
+        cb = cams[len(cams) // 2][0]                           # the set moves under 1 px while the shutter is open: draw it once
+        k = cb[0] * self.s0
+        A = np.float32([[k, 0, cb[1] - k * self.o0[0]], [0, k, cb[2] - k * self.o0[1]]])
+        b = cv2.warpAffine(self.plate, A, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        F, box = [], None
+        for (_, cf), st in zip(cams, states):
+            X, Y = self.maps(cf, st)
+            if box is None:                                    # only the part of the frame he can be in
+                a = cv2.remap(self.alpha4, X / 4, Y / 4, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) > 0
+                ys, xs = np.where(a.any(1))[0], np.where(a.any(0))[0]
+                if not len(ys):
+                    return b
+                box = [max(0, ys[0] - 5), min(H // Q, ys[-1] + 6), max(0, xs[0] - 5), min(W // Q, xs[-1] + 6)]
+                y0, y1, x0, x1 = [int(v) * Q for v in box]
+            X, Y = [cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR)[y0:y1, x0:x1] for m in (X, Y)]
+            F.append(cv2.remap(self.texture(st), X, Y, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE))
+        f = F[0]
+        if len(F) > 1:
+            s = F[0].astype(np.uint16)
+            for g in F[1:]:
+                s = cv2.add(s, g, dtype=cv2.CV_16U)
+            f = cv2.convertScaleAbs(s, alpha=1 / len(F))
+        inv = cv2.cvtColor(255 - f[..., 3], cv2.COLOR_GRAY2RGB)
+        b[y0:y1, x0:x1] = cv2.add(cv2.cvtColor(f, cv2.COLOR_RGBA2RGB), cv2.multiply(b[y0:y1, x0:x1], inv, scale=1 / 255))
+        return b
+
+#@@ FILE jakerig/sheet.py
+#!/usr/bin/env python3
+"""sheet: look at a rig before it is used. One row per still: 12 poses of the face, then both eyes taken apart up close.
+
+  python3 social/studio/jakerig/sheet.py out.jpg [stills ...]      # no stills = every rigged one
+Poses: as drawn, half blink, shut, wide, look left, look right, look up, turn + chin up, turn back + tilt, brows + jaw, worry + smile,
+one brow. Then per eye: outline found (green lids, red line where they meet), half shut, shut, wide, looking left.
+"""
+import json, os, sys
+import numpy as np
+import cv2
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.dirname(HERE)]
+import still2motion as s2m
+import rig as R
+
+P = 170
+POSES = [{}, dict(lidr=.45, lidl=.45), dict(lidr=1, lidl=1), dict(lidr=-.2, lidl=-.2), dict(gx=-.25), dict(gx=.25), dict(gy=-.2), dict(yaw=4, pitch=-3),
+         dict(yaw=-4, pitch=3, roll=4), dict(browr=1, browl=1, jaw=.7), dict(browin=1, smile=1), dict(browl=1, browr=-.5, smile=-.6)]
+
+
+def row(name):
+    cv2.setNumThreads(1)
+    r = R.Rig(os.path.join(s2m.LIB, name))
+    c, q = (r.mid - np.float32(r.o0)) * r.s0, max(60, int(r.fs * r.s0 * .62))
+    x0, y0 = int(np.clip(c[0] - q, 0, R.W - 2 * q)), int(np.clip(c[1] - q * .8, 0, R.H - 2 * q))
+    small = lambda a: cv2.resize(np.clip(a, 0, 255).astype(np.uint8), (P, P), interpolation=cv2.INTER_AREA).copy()
+    out = [small(r.frame([((1, 0, 0),) * 2], [dict(R.REST, **k)])[y0:y0 + 2 * q, x0:x0 + 2 * q]) for k in POSES]
+    for s in 'rl':
+        if s not in r.eyes:
+            out.append(np.zeros((P, 5 * P, 3), np.uint8)); continue
+        e = r.eyes[s]; k = P / e.n; a = small(e.still)
+        for y, col in ((e.up, (0, 255, 0)), (e.lo, (0, 255, 0)), (e.shut, (255, 0, 0))):
+            for x in range(e.x0, e.x1):
+                cv2.circle(a, (int(x * k), int(y[x] * k)), 0, col, -1)
+        out += [a] + [small(e.draw(*v)[0]) for v in ((0, 0, .55, 0), (0, 0, 1, 0), (0, 0, -.2, 0), (-.25, .1, 0, 0))]
+    out = np.hstack(out)
+    cv2.putText(out, name, (3, P - 5), 0, .42, (255, 255, 0), 1, cv2.LINE_AA)
+    return out
+
+
+if __name__ == '__main__':
+    from concurrent.futures import ProcessPoolExecutor
+    names = [os.path.basename(n) for n in sys.argv[2:]] or [k for k in sorted(json.load(open(os.path.join(s2m.LIB, 'faces.json')))['_faces']) if R.has_rig(os.path.join(s2m.LIB, k))]
+    with ProcessPoolExecutor(min(3, len(names))) as ex:
+        cv2.imwrite(sys.argv[1], np.vstack(list(ex.map(row, names)))[..., ::-1], [1, 92])
+    print(sys.argv[1])
+
+#@@ FILE jakerig/test_rig.py
+#!/usr/bin/env python3
+"""Tests of living Jake: python3 social/studio/jakerig/test_rig.py   (~20 s, no torch, no network)"""
+import argparse, json, os, sys, unittest
+import numpy as np
+import cv2
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.dirname(HERE), os.path.join(os.path.dirname(HERE), 'vstudio')]
+import still2motion as s2m
+import act as A, rig as R, live, check
+import acting
+
+cv2.setNumThreads(2)
+STILL = os.path.join(s2m.LIB, 'jaw-drop-phone-dorm.jpg')
+CAM = [((1, 0, 0), (1, 0, 0))]
+_rig = None
+
+
+def rig():
+    global _rig
+    _rig = _rig or R.Rig(STILL)
+    return _rig
+
+
+def pose(**k):
+    return rig().frame(CAM, [dict(R.REST, **k)]).astype(np.float32)
+
+
+def face_box():
+    r = rig(); c, q = r.mid * r.s0, int(r.fs * r.s0 * .6)
+    return slice(int(c[1] - q), int(c[1] + q)), slice(int(c[0] - q), int(c[0] + q))
+
+
+class Acting(unittest.TestCase):
+    def test_eyes_lead_head_follows_body_last(self):
+        t = A.Take(2.4, 'deadpan', seed='x', hit=.3, beats=[dict(t=1.2, kind='look', gaze=[.3, 0], hold=1.)])
+        when = {}
+        for c in ('gx', 'yaw'):
+            v = np.array([t.at(x)[c] for x in np.arange(1.1, 1.75, 1 / 240)])
+            when[c] = np.argmax(np.abs(v - v[0]) > .5 * np.abs(v - v[0]).max()) / 240
+        self.assertLess(when['gx'] + .04, when['yaw'])
+        for a, b in (('yaw', 'lx'), ('browr', 'pitch'), ('pitch', 'push')):
+            self.assertLess(A.BODY[a][2], A.BODY[b][2])
+
+    def test_eyes_stay_on_target_while_the_head_turns(self):
+        t = A.Take(2.4, 'deadpan', seed='x', hit=.3, beats=[dict(t=1.2, kind='look', gaze=[.3, 0], hold=1.)])
+        early, late = t.at(1.32), t.at(1.75)
+        aim = lambda s: s['gx'] + A.VOR * s['yaw']
+        self.assertLess(late['gx'], early['gx'] - .02)                     # eyes roll back ...
+        self.assertAlmostEqual(aim(early), aim(late), delta=.05)           # ... so the line of sight does not move
+
+    def test_reaction_lands_on_the_word(self):
+        for hit in (.2, .5, .8):
+            t = A.Take(2.4, 'shock', seed='x', hit=hit)
+            x = np.arange(0, 1.4, 1 / 120); v = np.array([t.at(i)['browl'] for i in x])
+            top = x[np.argmax(np.gradient(v))]
+            self.assertAlmostEqual(top, hit + .04, delta=.07)
+            self.assertLess(t.at(hit - .12)['browl'], t.at(hit + .15)['browl'] - .5)
+
+    def test_same_shot_same_take_other_shot_other_take(self):
+        a, b, c = [A.Take(2., 'panic', seed=s, hit=.3) for s in ('1', '1', '2')]
+        self.assertEqual(a.at(1.1), b.at(1.1)); self.assertNotEqual(a.at(1.1), c.at(1.1))
+
+    def test_eyes_open_on_the_first_frame_and_on_the_hit(self):
+        for m in A.MOODS:
+            if m == 'sleep': continue
+            for s in range(12):
+                for d in (.8, 1.5, 3.):
+                    t = A.Take(d, m, seed=s, hit=.3)
+                    for x in (0., .3):
+                        self.assertLess(max(t.at(x)['lidr'], t.at(x)['lidl']), .6, (m, s, d, x))
+
+    def test_second_shot_of_the_same_still_does_not_wind_up_again(self):
+        a, b = A.Take(2., 'shock', seed='1', hit=.3), A.Take(2., 'shock', seed='1', hit=.3, cont=True)
+        self.assertLess(a.at(.1)['browl'], -.3); self.assertGreater(b.at(.1)['browl'], -.15)
+
+    def test_hands_act_in_every_mood(self):
+        kit = R.talents(R.meta_of(np.load(R.rig_path(STILL), allow_pickle=False), STILL))
+        self.assertTrue(kit['fingers'])
+        for m in A.MOODS:
+            t = A.Take(2.6, m, seed='h', hit=.5, **kit); P = [t.at(i / 30) for i in range(78)]
+            self.assertGreater(np.ptp([p['hand'] for p in P]), .10, m)
+            n = [k for k in R.REST if k[0] == 'f' and k[1:].isdigit() and np.ptp([p[k] for p in P]) > .15]
+            self.assertGreaterEqual(len(n), 3, m)
+
+    def test_no_joints_no_finger_acting(self):
+        t = A.Take(1.5, 'panic', seed='h', hit=.4)
+        self.assertEqual({t.at(i / 30)[f'f{k}'] for i in range(45) for k in range(10)}, {0.})
+
+    def test_mood_words(self):
+        for text, m in (('dead tired, blank', 'tired'), ('smug, scheming', 'smug'), ('shocked by the number', 'shock'), ('', 'deadpan'), ('sad, ghosted', 'sad')):
+            self.assertEqual(A.mood_of(text), m)
+
+
+class Drawing(unittest.TestCase):
+    def test_rest_pose_is_the_still_itself(self):
+        im = np.asarray(s2m.cover(__import__('PIL.Image').Image.open(STILL).convert('RGB'), R.W, R.H)).astype(np.float32)
+        y, x = face_box()
+        self.assertLess(np.abs(cv2.GaussianBlur(pose(), (0, 0), 1) - cv2.GaussianBlur(im, (0, 0), 1))[y, x].mean(), 2.0)
+
+    def test_sharp_in_every_pose(self):
+        y, x = face_box()
+        sharp = lambda f: cv2.Laplacian(cv2.cvtColor(f[y, x].astype(np.uint8), cv2.COLOR_RGB2GRAY), cv2.CV_32F).std()
+        base = sharp(pose())
+        for k in (dict(yaw=5), dict(pitch=-4, roll=3), dict(browl=1, browr=-1), dict(smile=1, jaw=.6), dict(lx=.04, breath=1.)):
+            self.assertGreater(sharp(pose(**k)), .86 * base, k)
+
+    def test_the_set_does_not_bend(self):
+        a, b = pose(), pose(yaw=6, pitch=-5, lx=.05, breath=1., shrug=1.)
+        far = cv2.resize((cv2.dilate(rig().alpha, np.ones((221, 221))) == 0).astype(np.uint8), (R.W, R.H), interpolation=cv2.INTER_NEAREST) > 0
+        self.assertGreater(far.mean(), .08); self.assertLess(np.abs(a - b)[far].max(), 1.01)
+
+    def test_a_shut_eye_shows_no_iris(self):
+        r = rig()
+        for e in r.eyes.values():
+            m = e.open_mask(e.up, e.lo) > .5
+            S = e.draw(0, 0, 1., 0)[0]
+            self.assertGreater(S[m].mean(1).min(), 25)                 # no black pupil left anywhere
+            self.assertLess(S[m].std(0).mean(), .6 * e.still[m].astype(float).std(0).mean())
+
+    def test_iris_never_leaves_the_eye(self):
+        for e in rig().eyes.values():
+            for gx, gy in ((3, 0), (-3, 0), (0, 3), (0, -3)):
+                dx, dy = e.reach(gx * e.w / 2, gy * e.w / 2)
+                self.assertTrue(e.x0 - 1 <= e.el[0] + dx <= e.x1 + 1)
+                self.assertTrue(e.mid - e.h / 2 - e.el[3] * .6 <= e.el[1] + dy <= e.mid + e.h / 2 + e.el[3] * .6)
+
+    def test_both_eyes_look_at_the_same_thing(self):
+        r = rig(); moved = {}
+        for g in (.6, -.6):
+            r.texture(dict(R.REST, gx=g))
+            for s, e in r.eyes.items():
+                share = [k for k in e.last[-2:]]
+                moved[s] = min(abs(e.reach(g * e.w / 2, 0)[0]), abs(g) * e.w / 2 * share[0]) / (abs(g) * e.w / 2)
+            self.assertAlmostEqual(moved['r'], moved['l'], delta=.03)               # never cross-eyed, never wall-eyed
+        r.texture(R.REST)
+
+    def test_a_shut_lid_is_his_own_skin(self):
+        for e in rig().eyes.values():
+            near = e.still[:, :, :].reshape(-1, 3).astype(np.float32); lid = e.draw(0, 0, 1., 0)[0]
+            c = lid[int(e.mid), (e.x0 + e.x1) // 2]
+            self.assertLess(np.abs(c / c.sum() - np.median(near, 0) / np.median(near, 0).sum()).max(), .06)       # same hue, no white, no iris
+
+    def test_shut_eyes_leave_no_line_on_his_nose(self):
+        r = rig(); a = r.texture(R.REST)[..., :3].astype(np.float32).copy(); b = r.texture(dict(R.REST, lidr=1., lidl=1.))[..., :3].astype(np.float32)
+        e, f = sorted(r.eyes.values(), key=lambda e: e.ox)
+        x0, x1 = e.ox + e.x1 + int(.10 * e.n), f.ox + f.x0 - int(.10 * f.n); y = slice(max(e.oy, f.oy) + 4, min(e.oy + e.n, f.oy + f.n) - 4)
+        step = np.abs(np.diff((b - a)[y, x0:x1].mean(2), axis=1)).mean(0)          # the change from open to shut may not jump from one column to the next
+        self.assertLess(step.max(), 2.5); r.texture(R.REST)
+
+    def test_no_iris_under_a_nearly_shut_lid(self):
+        for e in rig().eyes.values():
+            self.assertLess(e.open_mask(e.up, e.lo).sum() * .02 + 1, e.open_mask(e.up, e.lo).sum())
+            a, b = e.draw(0, 0, .82, 0)[0], e.draw(0, 0, 1., 0)[0]
+            self.assertLess(np.abs(a - b).mean(), 3.)                               # the last bit shuts fast, no green sliver is left
+
+    def test_each_finger_moves_on_its_own(self):
+        r = rig(); self.assertTrue(r.hands); a = pose(); x0, x1, y0, y1 = [int(v * r.s0) for v in r.hands[0]['box']]
+        moved = []
+        for k in range(len(r.hands[0]['L'])):
+            d = np.abs(pose(**{f'f{k}': 1.}) - a).mean(2); moved.append(d)
+            self.assertGreater(d[y0:y1, x0:x1].max(), 8, k)
+            far = d.copy(); far[max(0, y0):y1, max(0, x0):x1] = 0
+            self.assertLess(far.max(), 1.01)                                        # nothing outside the hand moves
+        c = [np.argwhere(m > .5 * m.max()).mean(0) for m in moved]
+        self.assertGreater(min(np.hypot(*(p - q)) for i, p in enumerate(c) for q in c[:i]), 6)          # every finger has its own place
+
+    def test_camera_matches_still2motion(self):
+        a = argparse.Namespace(move='push', punch_at=None, shake=0, fps=30)
+        for i in (0, 20, 59):
+            z, _ = s2m.motion(i, 60, 'push')
+            self.assertAlmostEqual(live.camera(i, 60, a, None)[0][0], z, places=6)
+
+
+class Directing(unittest.TestCase):
+    WORDS = [['Then', 0., .2], ['he', .2, .3], ['checked', .35, .8], ['42', 1.5, 1.9], ['states', 1.9, 2.3], ['today', 3., 3.4]]
+
+    def go(self, cards=(), before=None, **shot):
+        s = dict(type='still', img=STILL, at='w:Then', **shot)
+        return acting.direct(3, s, 0., 3.5, list(cards), [(0., 3.5, 'x', ['checked', '42'])], self.WORDS, before)
+
+    def test_the_hit_is_a_stressed_word_and_later_ones_are_accents(self):
+        a = self.go()
+        self.assertAlmostEqual(a['hit'], .39, places=2)
+        self.assertIn(1.54, [b['t'] for b in a['beats'] if b['kind'] == 'accent'])
+
+    def test_he_looks_at_a_card_just_after_it_pops(self):
+        a = self.go(cards=[(2., 3., 'rank', dict(rank='1', name='Penn'))])
+        look = [b for b in a['beats'] if b['kind'] == 'look']
+        self.assertEqual([b['t'] for b in look], [2.13]); self.assertGreater(look[0]['gaze'][1], .03)          # lower card = eyes go down
+
+    def test_spec_words_win(self):
+        self.assertIsNone(self.go(act=False))
+        self.assertEqual(self.go(act='smug')['mood'], 'smug')
+        self.assertEqual(self.go(act=dict(mood='happy', hit=1.))['hit'], 1.)
+        self.assertTrue(self.go(before=dict(img=STILL))['cont']); self.assertNotIn('cont', self.go(before=dict(img='other.jpg')))
+
+    def test_no_rig_no_acting(self):
+        self.assertIsNone(acting.direct(0, dict(img=os.path.join(s2m.LIB, 'faces.json')), 0, 2, [], [], []))
+
+
+class Everything(unittest.TestCase):
+    def test_every_rig_is_whole_and_every_frame_passes(self):
+        faces = json.load(open(os.path.join(s2m.LIB, 'faces.json')))['_faces']
+        names = [k for k in sorted(faces) if R.has_rig(os.path.join(s2m.LIB, k))]
+        self.assertGreaterEqual(len(names), 30)
+        from concurrent.futures import ProcessPoolExecutor
+        todo = [(os.path.join(s2m.LIB, n), A.mood_of(faces[n].get('mood', '')), 1.6) for n in names]
+        with ProcessPoolExecutor(4) as ex:
+            bad = [(n, m, p) for n, m, d, o, p in ex.map(check.one, todo, chunksize=2) if p]
+        self.assertEqual(bad, [])
+
+
+if __name__ == '__main__':
+    unittest.main(warnings='ignore')
+
+#@@ FILE jakerig/add.sh | shell
+# #!/usr/bin/env bash
+# # Bring a new still of Jake to life (once per still, ~1-2 min each, 0 credits, CPU):
+# #   bash social/studio/jakerig/add.sh new-still.jpg [more.jpg ...]
+# # Before: the still is in social/vid/lib/jake/, has a row in faces.json `_faces` (vstudio faces <still>) and a cut-out
+# # (still2motion.py --mattes <still>). After: look at the sheet, fix a wrong eye in rigs.json, run check.py, commit rigs/ + rigs.json.
+# set -e
+# here=$(cd "$(dirname "$0")" && pwd)
+# [ $# -gt 0 ] || { sed -n 2,6p "$0"; exit 1; }
+# [ -x ~/.venvs/jv/bin/python ] && [ -d ~/.cache/talk/JoyVASA ] || bash "$here/../talk/setup.sh"
+# python3 -c "import scipy" 2>/dev/null || python3 -m pip install -q scipy 2>/dev/null || python3 -m pip install -q --break-system-packages scipy
+# (cd ~/.cache/talk/JoyVASA && ~/.venvs/jv/bin/python "$here/neural.py" "$@")
+# python3 "$here/bake.py" "$@"
+# out=$(mktemp -d)/sheet.jpg
+# python3 "$here/sheet.py" "$out" "$@"
+# python3 "$here/check.py" "$@"
+
+#@@ FILE motion/__init__.py
+
+#@@ FILE motion/__main__.py
+"""One still + words -> a moving clip, on this box, 0 credits.
+
+  cd social/studio && ~/.venvs/jv/bin/python -m motion still.png take.mp4 --prompt "..." [--frames 73] [--seeds 7,21]
+
+Several seeds write take-7.mp4, take-21.mp4. Frames are rounded up to 4k+1 (17 to 121 = 0.7 to 5 s at 24 fps).
+"""
+import argparse
+import os
+import sys
+
+from . import sampler
+
+SETTLE = 7      # the soft background of a still turns crisp in these first frames (Ep 10, Dec 27)
+
+
+def lengths(want, settle=None):
+    """(frames to make, opening frames to throw away) so that `want` good frames are left; the longest take is 121."""
+    settle = SETTLE if settle is None else settle
+    make = sampler.fit_frames(want + settle)
+    return make, max(0, min(settle, make - want))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog='motion', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('still'); ap.add_argument('out')
+    ap.add_argument('--prompt', required=True)
+    ap.add_argument('--frames', type=int, default=73)
+    ap.add_argument('--seeds', default='7')
+    ap.add_argument('--size', default='544x960', help='544x960 is what polish.py takes in; sides divide by 32')
+    ap.add_argument('--raw-color', action='store_true', help="keep the model's own colours")
+    ap.add_argument('--echo', type=int, default=0, help='how many extra times every frame looks at the still (keeps faces)')
+    ap.add_argument('--settle', type=int, default=None, help='opening frames to make and throw away (default 7)')
+    a = ap.parse_args(argv)
+    width, height = map(int, a.size.lower().split('x'))
+    frames, settle = lengths(a.frames, a.settle)
+    sampler.grid(width, height, frames)                    # bad sizes fail here, not ten minutes in
+    if not os.path.exists(a.still):
+        sys.exit(f'motion: no such still: {a.still}')
+    from . import wan
+    if not wan.ready():
+        sys.exit(f'motion: weights missing in {wan.HOME} (run social/studio/setup_film.sh)')
+    wan.generate(a.still, a.prompt, a.out, width, height, frames, [int(s) for s in a.seeds.split(',')],
+                 hold_color=not a.raw_color, echo=a.echo, settle=settle)
+
+
+if __name__ == '__main__':
+    main()
+
+#@@ FILE motion/color.py
+"""Hold the still's light through the whole take. Cost: a few seconds of CPU per take, 0 credits.
+
+Few-step video models let the light slide: contrast jumps on the second frame, and some takes sink or dip for a second
+(Jake snow run, Dec 25, 2026: middle tones -30 to -58 of 255, while MiniMax H3 stays within 5 on the same still).
+
+How: follow the same spots of the scene from frame to frame and look at how they changed. First undo what they all did
+together (one tone curve, black stays black). Then a small colour table takes care of colours that turned on their own:
+"spots of this colour drifted there, bring that colour back". Spots that get covered or leave the frame are thrown out.
+Every STEP frames the last fixed frame becomes the new yardstick, so spots never have to be followed for long.
+
+A story shot whose light really changes (sunrise, a shadow falls) must keep it: use raw colour there (`--raw-color`,
+or `"light": "live"` on the shot in director.py).
+
+Tried and dropped, all looked worse: matching averages per channel (purple suit), matching tones by rank (grey sky as
+Jake grew in frame), a free 3x4 colour matrix (washed-out blacks, orange roses), one fix measured on the first frames
+only (missed the slow slide after them), one saturation knob for everything (it alone made the roses rust brown).
+"""
+import numpy as np
+
+W, H = 136, 240           # size for following spots; tall takes are 544x960
+STEP = 8                  # frames until a fresh yardstick
+KEEP = 0.6                # fit on the best-agreeing spots
+FEW = 0.05                # fewer spots than this share: no trust, keep the last fix
+LIMIT = np.array([[-0.65, -0.3], [2.0, 0.3]])                 # lift, white
+LO, CELLS = np.array([0.0, -100, -100]), (14, 22, 22)       # colour table: Lab from black / -100 / -100 ...
+SIZE = np.array([8.0, 10, 10])                              # ... in steps of this size
+TRUST = 3.0               # a colour seen on fewer spots than this mostly keeps the plain fix
+SMOOTH = 1.0              # frames; takes the jitter out of the fix
+NONE = np.zeros(2)
+
+
+def _lab(f):
+    import cv2
+    return cv2.cvtColor(f.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
+
+
+def bend(lab, fix):
+    """Middle tones up by `lift`, everything brighter by `white`; colour itself is the table's job.
+    The lift curve L(1+a)/(1+aL) keeps black and white in place and can never swap dark and light."""
+    lift, white = fix
+    out = lab.copy()
+    out[..., 0] *= (1 + white) * (1 + lift) / (1 + lift * lab[..., 0] / 100)
+    return out
+
+
+def _corners(lab):
+    """The 8 table cells around each colour and how much each counts."""
+    at = np.clip((lab.reshape(-1, 3) - LO) / SIZE, 0, np.array(CELLS) - 1.001).astype(np.float32)
+    low = at.astype(np.int32); part = at - low
+    for c in range(8):
+        step = np.array([c >> 2 & 1, c >> 1 & 1, c & 1], np.int32)
+        i = low + step
+        yield (i[:, 0] * CELLS[1] + i[:, 1]) * CELLS[2] + i[:, 2], np.abs(1 - step - part).prod(1)
+
+
+def table(x, y):
+    """Colour table from matched spots: what to add to a colour like `x` to land on `y`. Zero where nothing was seen."""
+    x, y = x[::2], y[::2]                                      # half the spots say the same
+    n, gap, ok, near = int(np.prod(CELLS)), y - x, np.ones(len(x)), list(_corners(x))
+
+    def spread(v):                                             # soft neighbours, so the table has no steps
+        v = v.reshape(*CELLS, -1)
+        for ax in range(3):
+            p = np.moveaxis(np.pad(v, [(1, 1) if a == ax else (0, 0) for a in range(4)]), ax, 0)
+            v = np.moveaxis((p[:-2] + 4 * p[1:-1] + p[2:]) / 6, 0, ax)
+        return v.reshape(n, -1)
+
+    for loose in (24, 16, 10, 10):                             # vote loosely first, then tighten
+        tot = np.zeros((n, 4))
+        for i, w in near:
+            for k, v in enumerate((gap[:, 0], gap[:, 1], gap[:, 2], 1.0)):
+                tot[:, k] += np.bincount(i, w * ok * v, n)
+        tot = spread(tot); tab = tot[:, :3] / (tot[:, 3:] + TRUST)
+        miss = np.linalg.norm(gap - sum(tab[i] * w[:, None] for i, w in near), axis=1)
+        ok = 1 / (1 + (miss / loose) ** 2) ** 2                # same colour, own story: counts for little
+    return tab.astype(np.float32)
+
+
+def look_up(tab, lab):
+    return sum(tab[i] * w[:, None] for i, w in _corners(lab)).reshape(lab.shape)
+
+
+def undo(frame, fix, tab=None):
+    import cv2
+    lab = bend(_lab(frame), fix).astype(np.float32)
+    if tab is not None:                                    # looked up at half size: 4x faster, no visible difference
+        h, w = lab.shape[:2]; half = cv2.resize(lab, (max(1, w // 2), max(1, h // 2)), interpolation=cv2.INTER_AREA)
+        lab += cv2.resize(look_up(tab, half).astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR)
+    lab[..., 0] = lab[..., 0].clip(0, 100)
+    return (cv2.cvtColor(lab, cv2.COLOR_LAB2RGB).clip(0, 1) * 255).round().astype(np.uint8)
+
+
+def fit(x, y):
+    """The tone fix that brings Lab spots `x` back to `y`, judged on the spots that agree with each other."""
+    x, y = x[:, 0], y[:, 0]; ok = np.ones(len(x), bool); fix = NONE
+    for _ in range(8):
+        a, b = x[ok], y[ok]
+        # new + lift*old*new = (1+white)(1+lift)*old is a straight line in (gain, lift): plain least squares
+        base = np.stack([a, -a * b / 100], 1)
+        pinch = np.eye(2) * len(a)                             # a pinch of "no change", for flat scenes
+        gain, lift = np.linalg.solve(base.T @ base + pinch, base.T @ b + pinch @ [1, 0])
+        lift = np.clip(lift, *LIMIT[:, 0]); fix = np.clip([lift, gain / (1 + lift) - 1], *LIMIT)
+        miss = np.abs(bend(x[:, None], fix)[:, 0] - y)
+        ok = miss <= np.quantile(miss, KEEP)
+    return fix
+
+
+class Spots:
+    """Where every spot of a start frame went, frame after frame."""
+
+    def __init__(self, small):
+        self.y, self.x = np.mgrid[0:H, 0:W].astype(np.float32)
+        self.ok = np.ones((H, W), bool); self.last = self._shape(small)
+
+    @staticmethod
+    def _shape(small):
+        """Local contrast only: following a spot must not depend on how bright the frame is."""
+        import cv2
+        return cv2.createCLAHE(3, (6, 10)).apply(cv2.cvtColor(small, cv2.COLOR_RGB2GRAY))
+
+    def follow(self, small):
+        import cv2
+        flow = lambda a, b: cv2.calcOpticalFlowFarneback(a, b, None, 0.5, 4, 15, 3, 5, 1.2, 0)
+        at = lambda f, x, y: [cv2.remap(f[..., k], x, y, cv2.INTER_LINEAR) for k in (0, 1)]
+        new = self._shape(small)
+        dx, dy = at(flow(self.last, new), self.x, self.y)
+        x, y = self.x + dx, self.y + dy
+        bx, by = at(flow(new, self.last), x, y)                # and back again: must land where it started
+        self.ok &= (np.hypot(dx + bx, dy + by) < 0.7) & (x > 1) & (x < W - 2) & (y > 1) & (y < H - 2)
+        self.x, self.y, self.last = x, y, new
+
+    def pick(self, lab):
+        import cv2
+        return cv2.remap(lab, self.x, self.y, cv2.INTER_LINEAR)[self.ok]
+
+
+def measure(frames):
+    """One tone fix and one colour table per frame; frame 0 is the still and stays as it is."""
+    import cv2
+    small = [cv2.resize(f, (W, H), interpolation=cv2.INTER_AREA) for f in frames]
+    soft = [cv2.GaussianBlur(_lab(s), (0, 0), 1.5) for s in small]
+    fixes, tabs = [NONE], [np.zeros((int(np.prod(CELLS)), 3), np.float32)]
+    for i in range(1, len(frames)):
+        if (i - 1) % STEP == 0:
+            ref = bend(soft[i - 1], fixes[-1]).astype(np.float32); ref += look_up(tabs[-1], ref).astype(np.float32)
+            spots = Spots(small[i - 1])
+        spots.follow(small[i])
+        if spots.ok.mean() < FEW:
+            fixes.append(fixes[-1]); tabs.append(tabs[-1]); continue
+        x, y = spots.pick(soft[i]), ref[spots.ok]
+        fixes.append(fit(x, y)); tabs.append(table(bend(x, fixes[-1]), y))
+    return np.array(fixes), np.array(tabs)
+
+
+def steady(v):
+    """Smooth over time, frame 0 left out."""
+    out, t = v.copy(), np.arange(1, len(v))
+    for i in t:
+        w = np.exp(-0.5 * ((t - i) / SMOOTH) ** 2)
+        out[i] = np.tensordot(w / w.sum(), v[1:], 1)
+    return out
+
+
+def hold(frames):
+    """Frames (frame 0 = the still) with light and colour held. Returns a list of the same length."""
+    frames = list(frames)
+    if len(frames) < 2:
+        return frames
+    fixes, tabs = map(steady, measure(frames))
+    return frames[:1] + [undo(*job) for job in zip(frames[1:], fixes[1:], tabs[1:])]
+
+#@@ FILE motion/echo.py
+"""Keep the hero on model: every frame looks harder at the still.
+
+In self-attention each patch of the clip gathers information from every other patch. Listing the still's patches n more
+times gives them (1 + n) times the say, which is the same as adding log(1 + n) to their scores. No weights change, and
+it costs a few percent of time. `where` limits the echo to some patches, such as the face.
+"""
+import torch
+from diffusers.models.attention_dispatch import dispatch_attention_fn
+
+
+def turn(x, cos, sin):
+    """Rotary position code, same numbers as diffusers' WanAttnProcessor."""
+    a, b = x.unflatten(-1, (-1, 2)).unbind(-1)
+    c, s = cos[..., 0::2], sin[..., 1::2]
+    return torch.stack((a * c - b * s, a * s + b * c), -1).flatten(-2).type_as(x)
+
+
+class Echo:
+    """Self-attention for a Wan block. where: still patch numbers to repeat; n = 0 gives the stock result."""
+    _attention_backend = None
+    _parallel_config = None
+
+    def __init__(self, where, n):
+        self.where, self.n = where, n
+
+    def __call__(self, attn, hidden_states, encoder_hidden_states=None, attention_mask=None, rotary_emb=None):
+        q = attn.norm_q(attn.to_q(hidden_states)).unflatten(2, (attn.heads, -1))
+        k = attn.norm_k(attn.to_k(hidden_states)).unflatten(2, (attn.heads, -1))
+        v = attn.to_v(hidden_states).unflatten(2, (attn.heads, -1))
+        if rotary_emb is not None:
+            q, k = turn(q, *rotary_emb), turn(k, *rotary_emb)
+        if self.n:
+            k = torch.cat([k] + [k[:, self.where]] * self.n, 1)
+            v = torch.cat([v] + [v[:, self.where]] * self.n, 1)
+        out = dispatch_attention_fn(q, k, v, attn_mask=attention_mask, dropout_p=0.0, is_causal=False)
+        return attn.to_out[1](attn.to_out[0](out.flatten(2, 3).type_as(q)))
+
+
+def patches(shape, box=None, patch=2):
+    """Still patch numbers inside box (x0, y0, x1, y1 as shares of the picture); the whole still without one."""
+    h, w = shape[1] // patch, shape[2] // patch
+    grid = torch.arange(h * w).view(h, w)
+    if box:
+        x0, y0, x1, y1 = box
+        grid = grid[int(y0 * h):max(int(y0 * h) + 1, -int(-y1 * h // 1)), int(x0 * w):max(int(x0 * w) + 1, -int(-x1 * w // 1))]
+    return grid.reshape(-1)
+
+
+def listen(net, where, n):
+    for b in net.blocks:
+        b.attn1.processor = Echo(where, n)
+
+#@@ FILE motion/fastconv.py
+"""Same maths, faster on this CPU: a causal 3D convolution done as one 2D convolution over stacked frames.
+
+A (kt, kh, kw) kernel over time is the same sum as a (kh, kw) kernel whose input channels are the kt neighbouring
+frames side by side. PyTorch runs the 2D form on the chip's AMX units; measured Dec 25, 2026 on the 4-core box, one
+512-channel layer: 1234 ms -> 266 ms. The weights are not changed, only regrouped, so the picture is the same.
+"""
+import types
+
+import torch
+import torch.nn.functional as F
+
+
+def stacked(x, weight, bias, pad_h, pad_w):
+    """x (1, C, T+kt-1, H, W), weight (O, C, kt, kh, kw) -> (1, O, T, H, W); no padding in time."""
+    o, c, kt, kh, kw = weight.shape
+    t = x.shape[2] - kt + 1
+    f = x[0].transpose(0, 1)                                       # frames first
+    s = f if kt == 1 else torch.cat([f[i:i + t] for i in range(kt)], 1)
+    w = weight.transpose(1, 2).reshape(o, kt * c, kh, kw)
+    y = F.conv2d(s.contiguous(memory_format=torch.channels_last), w.contiguous(memory_format=torch.channels_last),
+                 bias, padding=(pad_h, pad_w))
+    return y.transpose(0, 1)[None]
+
+
+def _forward(self, x, cache_x=None):
+    left, right, top, bottom, before, _ = self._padding
+    if cache_x is not None and before > 0:
+        x = torch.cat([cache_x.to(x.device), x], 2)
+        before -= cache_x.shape[2]
+    if before > 0:
+        x = F.pad(x, (0, 0, 0, 0, before, 0))
+    return stacked(x, self.weight, self.bias, top, left)
+
+
+def speed_up(vae):
+    """Swap the slow layers of a diffusers Wan VAE in place. Returns how many were swapped."""
+    from diffusers.models.autoencoders.autoencoder_kl_wan import WanCausalConv3d
+    n = 0
+    for m in vae.modules():
+        if isinstance(m, WanCausalConv3d) and m.stride == (1, 1, 1) and m.dilation == (1, 1, 1) and m.groups == 1:
+            m.forward = types.MethodType(_forward, m)
+            n += 1
+    return n
+
+#@@ FILE motion/pixels.py
+"""Latents -> frames for the Wan 2.2 VAE, laid out for a CPU.
+
+Same weights and same maths as diffusers' WanDecoder3d (test_motion.py checks the two agree). What changes is memory:
+frames stay (time, channels, height, width) in channels-last from the first layer to the last, so the chip spends its
+time on the convolutions instead of on moving data around. Works on one latent frame at a time (1 frame out for the
+first, 4 for each after it) and remembers the last two frames each layer saw, which is all a causal layer needs.
+"""
+import torch
+import torch.nn.functional as F
+
+CL = torch.channels_last
+
+
+class Conv:
+    """Causal 3D convolution as one 2D convolution over stacked neighbour frames."""
+
+    def __init__(self, m, dtype):
+        o, c, kt, kh, kw = m.weight.shape
+        self.kt, self.pad = kt, (kh // 2, kw // 2)
+        self.w = m.weight.transpose(1, 2).reshape(o, kt * c, kh, kw).to(dtype).contiguous(memory_format=CL)
+        self.b = m.bias.to(dtype)
+        self.past = None
+
+    def __call__(self, x):
+        n = self.kt - 1
+        if n:
+            if self.past is None:
+                self.past = x.new_zeros((n, *x.shape[1:])).contiguous(memory_format=CL)
+            f = torch.cat([self.past, x])
+            self.past = f[-n:].clone(memory_format=CL)
+            x = torch.cat([f[i:i + x.shape[0]] for i in range(self.kt)], 1)
+        return F.conv2d(x, self.w, self.b, padding=self.pad)
+
+
+class Norm:
+    """Scale every pixel's channel vector to length one, then by a learned weight per channel."""
+
+    def __init__(self, m, dtype):
+        self.g = (m.gamma.float().flatten() * m.scale).to(dtype).view(1, -1, 1, 1)
+
+    def __call__(self, x):
+        n = torch.linalg.vector_norm(x, dim=1, keepdim=True, dtype=torch.float32).clamp_min(1e-12)
+        return x.mul(n.reciprocal_().to(x.dtype)).mul_(self.g)
+
+
+class Res:
+    def __init__(self, m, dtype):
+        self.n1, self.c1, self.n2, self.c2 = Norm(m.norm1, dtype), Conv(m.conv1, dtype), Norm(m.norm2, dtype), Conv(m.conv2, dtype)
+        self.skip = Conv(m.conv_shortcut, dtype) if hasattr(m.conv_shortcut, 'weight') else None
+
+    def __call__(self, x):
+        y = self.c1(F.silu(self.n1(x), inplace=True))
+        y = self.c2(F.silu(self.n2(y), inplace=True))
+        return y.add_(self.skip(x) if self.skip else x)
+
+
+class Attn:
+    def __init__(self, m, dtype):
+        self.n, self.m = Norm(m.norm, dtype), m.to(dtype)
+
+    def __call__(self, x):
+        t, c, h, w = x.shape
+        q, k, v = self.m.to_qkv(self.n(x)).flatten(2).transpose(1, 2).contiguous().chunk(3, -1)
+        y = F.scaled_dot_product_attention(q[:, None], k[:, None], v[:, None])[:, 0].transpose(1, 2).reshape(t, c, h, w)
+        return self.m.proj(y).add_(x)
+
+
+def weave(parts):
+    """[first half-steps, second half-steps] -> one clip in time order."""
+    return torch.stack(parts, 1).flatten(0, 1).contiguous(memory_format=CL)
+
+
+class Up:
+    """Residual blocks, then double the picture (and, in two of the three stages, the frame rate)."""
+
+    def __init__(self, m, dtype):
+        self.res = [Res(r, dtype) for r in m.resnets]
+        self.up = m.upsampler
+        if self.up is None:
+            return
+        s = m.avg_shortcut
+        self.time = Conv(self.up.time_conv, dtype) if s.factor_t == 2 else None
+        self.conv = self.up.resample[1].to(dtype).to(memory_format=CL)
+        # which input channel feeds each output channel/row/column, per half-step (DupUp3D written as a lookup)
+        o = torch.arange(s.out_channels * s.factor) // s.repeats
+        o = o.view(s.out_channels, s.factor_t, s.factor_s ** 2)
+        self.pick = [o[:, a].reshape(-1) for a in range(s.factor_t)]
+
+    def shortcut(self, x, first):
+        halves = [F.pixel_shuffle(x[:, p], 2) for p in (self.pick[-1:] if first else self.pick)]
+        return halves[0] if len(halves) == 1 else weave(halves)
+
+    def __call__(self, x, first):
+        y = x
+        for r in self.res:
+            y = r(y)
+        if self.up is None:
+            return y
+        if self.time is not None and not first:            # the very first frame is never doubled in time
+            y = weave(self.time(y).chunk(2, 1))
+        y = self.conv(F.interpolate(y, scale_factor=2, mode='nearest'))
+        return y.add_(self.shortcut(x, first))
+
+
+class Decoder:
+    def __init__(self, vae, dtype=torch.bfloat16):
+        d = vae.decoder
+        self.dtype = dtype
+        self.post, self.head = Conv(vae.post_quant_conv, dtype), Conv(d.conv_in, dtype)
+        mid = d.mid_block
+        self.mid = [Res(mid.resnets[0], dtype)]
+        for a, r in zip(mid.attentions, mid.resnets[1:]):
+            self.mid += [Attn(a, dtype), Res(r, dtype)]
+        self.ups = [Up(u, dtype) for u in d.up_blocks]
+        self.norm, self.tail = Norm(d.norm_out, dtype), Conv(d.conv_out, dtype)
+        p = vae.config.patch_size or 1
+        self.patch = p
+        self.order = torch.tensor([c * p * p + col * p + row for c in range(3) for row in range(p) for col in range(p)])
+
+    @torch.no_grad()
+    def __call__(self, lat):
+        """lat (1, C, T, h, w), already un-normalised -> yields float frames (3, H, W) in -1..1."""
+        for c in self._convs():
+            c.past = None
+        for i in range(lat.shape[2]):
+            x = lat[0, :, i:i + 1].transpose(0, 1).to(self.dtype).contiguous(memory_format=CL)
+            x = self.head(self.post(x))
+            for m in self.mid:
+                x = m(x)
+            for u in self.ups:
+                x = u(x, i == 0)
+            x = self.tail(F.silu(self.norm(x), inplace=True)).float()
+            yield from F.pixel_shuffle(x[:, self.order], self.patch).clamp_(-1, 1)
+
+    def _convs(self):
+        todo = [self.post, self.head, self.tail]
+        for r in [m for m in self.mid if isinstance(m, Res)] + [r for u in self.ups for r in u.res]:
+            todo += [r.c1, r.c2] + ([r.skip] if r.skip else [])
+        return todo + [u.time for u in self.ups if getattr(u, 'time', None) is not None]
+
+#@@ FILE motion/sampler.py
+"""Few-step sampler for FastWan 2.2 5B. Pure tensor math: no model files, so it is unit tested (test_motion.py).
+
+The model was distilled (DMD) to jump straight to a clean clip at three noise levels. Each step: guess the clean clip,
+then mix fresh noise back in at the next, lower level. The still is frame 1 and is never noised: it goes back in
+before and after every step, and its tokens are told "time 0" (already clean). That is what keeps Jake on model.
+"""
+import torch
+
+STEPS = (1000, 757, 522)          # the noise levels it was trained at (FastVideo model card)
+
+
+def grid(width, height, frames, spatial=16, temporal=4):
+    """Pixels -> latent size. Sides must divide by 32 (16x VAE, 2x2 patches); frames must be 4k+1."""
+    if width % 32 or height % 32:
+        raise ValueError(f'{width}x{height}: both sides must divide by 32')
+    if (frames - 1) % temporal:
+        raise ValueError(f'{frames} frames: must be 4k+1')
+    return (frames - 1) // temporal + 1, height // spatial, width // spatial
+
+
+def fit_frames(need, lo=17, hi=121):
+    """Smallest 4k+1 count that covers `need`, inside what the model was trained on."""
+    n = -(-(max(1, need) - 1) // 4) * 4 + 1
+    return min(max(n, lo), hi)
+
+
+def token_times(t, shape, patch=2):
+    """One time per token: 0 for the still's tokens, t for every other frame."""
+    f, h, w = shape
+    per = (h // patch) * (w // patch)
+    out = torch.full((1, f * per), float(t))
+    out[:, :per] = 0
+    return out
+
+
+def sample(model, still, shape, generator, steps=STEPS, dtype=torch.float32, on_step=None):
+    """model(x, times) -> velocity. still: (1, C, 1, h, w) clean latent. Returns the clean latent clip."""
+    c = still.shape[1]
+    f, h, w = shape
+
+    def noise():
+        return torch.randn((1, c, f, h, w), generator=generator, dtype=torch.float32)
+
+    x = noise()
+    for i, t in enumerate(steps):
+        x[:, :, :1] = still
+        v = model(x.to(dtype), token_times(t, shape)).float()
+        clean = x - (t / 1000.0) * v
+        clean[:, :, :1] = still
+        if i + 1 < len(steps):
+            s = steps[i + 1] / 1000.0
+            x = (1 - s) * clean + s * noise()
+        else:
+            x = clean
+        if on_step:
+            on_step(i + 1, len(steps))
+    return x
+
+#@@ FILE motion/test_motion.py
+"""python3 social/studio/motion/test_motion.py  -- no model files needed, runs in seconds."""
+import os, sys, unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+try:
+    import torch
+except ImportError:
+    print('SKIP needs torch'); sys.exit(0)
+from motion import color as K, fastconv as C, sampler as S
+import numpy as np
+
+
+class Sampler(unittest.TestCase):
+    def test_grid(self):
+        self.assertEqual(S.grid(704, 1280, 121), (31, 80, 44))
+        for bad in ((700, 1280, 121), (704, 1280, 120)):
+            with self.assertRaises(ValueError):
+                S.grid(*bad)
+
+    def test_fit_frames(self):
+        self.assertEqual([S.fit_frames(n) for n in (1, 17, 18, 72, 73, 500)], [17, 17, 21, 73, 73, 121])
+        self.assertTrue(all(S.fit_frames(n) % 4 == 1 and S.fit_frames(n) >= n for n in range(1, 122)))
+
+    def test_still_tokens_are_time_zero(self):
+        t = S.token_times(757, (3, 8, 4))
+        self.assertEqual(t.shape, (1, 24))
+        self.assertTrue((t[0, :8] == 0).all() and (t[0, 8:] == 757).all())
+
+    def test_perfect_model_gives_the_exact_clip(self):
+        g = torch.Generator().manual_seed(1)
+        target = torch.randn(1, 4, 3, 8, 4, generator=g); still = target[:, :, :1].clone(); seen = []
+
+        def oracle(x, times):                       # velocity = noise - clean, read back from x at this time
+            s = float(times[0, -1]) / 1000; seen.append(times[0, -1].item())
+            self.assertTrue(torch.equal(x[:, :, :1], still))        # the still is never noised
+            return (x - target) / s
+
+        out = S.sample(oracle, still, (3, 8, 4), torch.Generator().manual_seed(2))
+        self.assertTrue(torch.allclose(out, target, atol=1e-4))
+        self.assertEqual(seen, [1000, 757, 522])
+
+    def test_still_survives_a_bad_model(self):
+        still = torch.ones(1, 4, 1, 8, 4)
+        out = S.sample(lambda x, t: torch.randn_like(x) * 9, still, (3, 8, 4), torch.Generator().manual_seed(3))
+        self.assertTrue(torch.equal(out[:, :, :1], still))
+
+    def test_same_seed_same_clip(self):
+        still = torch.zeros(1, 4, 1, 8, 4); f = lambda x, t: x * 0.5
+        a, b, c = (S.sample(f, still, (3, 8, 4), torch.Generator().manual_seed(s)) for s in (5, 5, 6))
+        self.assertTrue(torch.equal(a, b)); self.assertFalse(torch.equal(a, c))
+
+
+class FastConv(unittest.TestCase):
+    def test_same_numbers_as_conv3d(self):
+        for k, p in (((3, 3, 3), 1), ((3, 1, 1), 0), ((1, 1, 1), 0), ((1, 3, 3), 1)):
+            c = torch.nn.Conv3d(6, 5, k, padding=(0, p, p)); x = torch.randn(1, 6, 7, 10, 8)
+            with torch.no_grad():
+                self.assertTrue(torch.allclose(C.stacked(x, c.weight, c.bias, p, p), c(x), atol=1e-5), k)
+
+    def test_real_layer_with_and_without_memory(self):
+        try:
+            from diffusers.models.autoencoders.autoencoder_kl_wan import WanCausalConv3d
+        except ImportError:
+            self.skipTest('needs diffusers')
+        c = WanCausalConv3d(6, 5, 3, padding=1); x = torch.randn(1, 6, 4, 10, 8)
+        with torch.no_grad():
+            want = [c(x), c(x, x[:, :, :1]), c(x, x[:, :, :2])]
+            self.assertEqual(C.speed_up(torch.nn.Sequential(c)), 1)
+            got = [c(x), c(x, x[:, :, :1]), c(x, x[:, :, :2])]
+        for a, b in zip(want, got):
+            self.assertEqual(a.shape, b.shape); self.assertTrue(torch.allclose(a, b, atol=1e-5))
+
+
+class Pixels(unittest.TestCase):
+    def test_same_picture_as_diffusers(self):
+        """Our CPU decoder against the original, on a tiny random network with the real one's layout."""
+        try:
+            from diffusers import AutoencoderKLWan
+        except ImportError:
+            self.skipTest('needs diffusers')
+        from motion.pixels import Decoder
+        torch.manual_seed(0)
+        v = AutoencoderKLWan(base_dim=8, decoder_base_dim=8, z_dim=4, dim_mult=[1, 2, 4, 4], num_res_blocks=2,
+                             temperal_downsample=[False, True, True], is_residual=True, in_channels=12, out_channels=12,
+                             patch_size=2, scale_factor_temporal=4, scale_factor_spatial=16,
+                             latents_mean=[0.] * 4, latents_std=[1.] * 4).eval()
+        z = torch.randn(1, 4, 4, 6, 4)
+        with torch.no_grad():
+            want = v.decode(z, return_dict=False)[0][0].transpose(0, 1)
+        d = Decoder(v, torch.float32)
+        got = torch.stack(list(d(z)))
+        self.assertEqual(got.shape, want.shape)                               # 1 + 4 x 3 frames
+        self.assertLess((got - want).abs().max().item(), 1e-4)
+        self.assertGreater(want.std().item(), 0.1)                            # not two blank clips agreeing
+        self.assertTrue(torch.equal(torch.stack(list(d(z))), got))            # no memory left from the last clip
+
+
+class StillEcho(unittest.TestCase):
+    def setUp(self):
+        try:
+            from diffusers import WanTransformer3DModel
+        except ImportError:
+            self.skipTest('needs diffusers')
+        torch.manual_seed(0)
+        self.net = WanTransformer3DModel(patch_size=(1, 2, 2), num_attention_heads=2, attention_head_dim=12, in_channels=4,
+                                         out_channels=4, text_dim=16, freq_dim=32, ffn_dim=32, num_layers=2).eval()
+        self.shape = (3, 8, 4)
+        x, words = torch.randn(1, 4, 3, 8, 4), torch.randn(1, 5, 16)
+
+        def run():
+            with torch.no_grad():
+                return self.net(hidden_states=x, timestep=S.token_times(757, self.shape), encoder_hidden_states=words,
+                                return_dict=False)[0]
+        self.run_ = run
+
+    def test_no_echo_is_the_stock_network(self):
+        from motion import echo as E
+        want = self.run_(); E.listen(self.net, E.patches(self.shape), 0)
+        self.assertTrue(torch.allclose(self.run_(), want, atol=1e-5))
+
+    def test_echo_equals_a_louder_still(self):
+        """Listing the still's patches n more times must equal adding log(1 + n) to their attention scores."""
+        from motion import echo as E
+        plain = self.run_(); where = E.patches(self.shape)
+        E.listen(self.net, where, 3); got = self.run_()
+
+        class Biased(E.Echo):
+            def __call__(self, attn, x, encoder_hidden_states=None, attention_mask=None, rotary_emb=None):
+                m = torch.zeros(x.shape[1], x.shape[1]); m[:, where] = float(np.log(4))
+                return super().__call__(attn, x, None, m, rotary_emb)
+        for b in self.net.blocks:
+            b.attn1.processor = Biased(where, 0)
+        self.assertTrue(torch.allclose(got, self.run_(), atol=1e-5))
+        self.assertFalse(torch.allclose(got, plain, atol=1e-3))
+
+    def test_patches_in_a_box(self):
+        from motion import echo as E
+        self.assertEqual(E.patches((3, 8, 4)).tolist(), list(range(8)))                      # 4 rows x 2 columns
+        self.assertEqual(E.patches((3, 8, 4), (0.5, 0.0, 1.0, 0.5)).tolist(), [1, 3])
+        self.assertEqual(len(E.patches((3, 8, 4), (0.1, 0.1, 0.11, 0.11))), 1)               # never empty
+
+
+class Color(unittest.TestCase):
+    """A made-up street: blotchy backdrop that slowly slides, a dark coat that grows like someone running closer."""
+
+    def setUp(self):
+        try:
+            import cv2
+        except ImportError:
+            self.skipTest('needs cv2')
+        r = np.random.default_rng(0)
+        wide = cv2.resize(r.integers(30, 230, (48, 40, 3), np.uint8), (640, 768), interpolation=cv2.INTER_CUBIC)
+
+        def scene(i, n=30):
+            f = wide[10:490, 10 + i:282 + i].copy(); k = 30 + 3 * i
+            f[240 - k:240 + 2 * k, 136 - k // 2:136 + k // 2] = (20, 24, 40)
+            return f
+        self.clip = [scene(i) for i in range(30)]
+        self.err = lambda a, b: float(np.abs(a.astype(float) - b.astype(float)).mean())
+
+    @staticmethod
+    def dim(f, k):
+        return (255 * (f / 255.0) ** (1 + k)).round().astype(np.uint8)
+
+    def worst(self, bad):
+        out = K.hold(bad); self.assertEqual(len(out), len(bad)); self.assertTrue(np.array_equal(out[0], self.clip[0]))
+        return max(self.err(o, c) for o, c in zip(out, self.clip)), max(self.err(o, c) for o, c in zip(bad, self.clip))
+
+    def test_slow_slide_is_undone(self):
+        got, was = self.worst([self.dim(f, 0.6 * i / 29) for i, f in enumerate(self.clip)])
+        self.assertGreater(was, 20); self.assertLess(got, 0.35 * was)
+
+    def test_jump_on_frame_two_is_undone(self):
+        got, was = self.worst([self.clip[0]] + [self.dim(f, 0.5) for f in self.clip[1:]])
+        self.assertLess(got, 0.35 * was)
+
+    def test_dip_and_back_is_undone(self):
+        got, was = self.worst([self.dim(f, 0.7 * np.exp(-((i - 14) / 5) ** 2)) for i, f in enumerate(self.clip)])
+        self.assertLess(got, 0.35 * was)
+
+    def test_clean_take_with_a_growing_dark_coat_stays(self):
+        self.assertLess(self.worst(self.clip)[0], 2.0)
+
+    def test_black_and_hue_stay_and_darker_stays_darker(self):
+        ramp = np.repeat(np.arange(256, dtype=np.uint8)[None, :, None], 3, 2)
+        for fix in K.LIMIT:
+            out = K.undo(ramp, fix)[0, :, 0].astype(int)
+            self.assertEqual(out[0], 0); self.assertTrue((np.diff(out) >= 0).all())
+        red = np.full((4, 4, 3), (190, 30, 40), np.uint8); lab = K._lab(red)[0, 0]
+        new = K._lab(K.undo(red, (0.1, 0)))[0, 0]
+        self.assertAlmostEqual(np.arctan2(*lab[1:]), np.arctan2(*new[1:]), delta=0.05)
+
+    def test_one_colour_that_turned_comes_back(self):
+        import cv2
+        def paint(f, i, rgb):
+            f = f.copy(); cv2.circle(f, (60, 90 + i), 34, rgb, -1); return f       # a red ball, no other red around
+        good = [paint(f, i, (200, 25, 40)) for i, f in enumerate(self.clip)]
+        bad = good[:1] + [paint(f, i + 1, (165, 60, 20)) for i, f in enumerate(self.clip[1:])]
+        out = K.hold(bad)
+        for i in (3, 15, 29):
+            self.assertLess(self.err(out[i][70 + i:110 + i, 40:80], good[i][70 + i:110 + i, 40:80]), 15)      # was 30
+        self.assertLess(self.err(out[29][300:], good[29][300:]), 3.0)              # and the rest is left alone
+
+    def test_nothing_left_to_follow_keeps_the_last_fix(self):
+        r = np.random.default_rng(1); noise = [r.integers(0, 255, self.clip[0].shape, np.uint8) for _ in range(4)]
+        self.assertEqual(len(K.hold(self.clip[:3] + noise)), 7)
+
+    def test_short_takes(self):
+        self.assertEqual([len(K.hold(self.clip[:n])) for n in (0, 1, 2, 3)], [0, 1, 2, 3])
+
+
+class Command(unittest.TestCase):
+    def test_the_unsettled_opening_is_made_and_thrown_away(self):
+        from motion.__main__ import lengths
+        for want in (17, 37, 41, 77):
+            make, drop = lengths(want)
+            self.assertEqual((make - 1) % 4, 0); self.assertEqual(drop, 7); self.assertGreaterEqual(make - drop, want)
+        self.assertEqual(lengths(121), (121, 0))                 # already the longest take: nothing to spare
+        self.assertEqual(lengths(118), (121, 3))
+        self.assertEqual(lengths(41, 0), (41, 0))
+
+    def test_bad_input_fails_before_any_weights_load(self):
+        from motion.__main__ import main
+        with self.assertRaises(ValueError):
+            main(['x.png', 'y.mp4', '--prompt', 'p', '--size', '540x960'])
+        with self.assertRaises(SystemExit):
+            main(['/no/such.png', 'y.mp4', '--prompt', 'p'])
+
+
+if __name__ == '__main__':
+    unittest.main()
+
+#@@ FILE motion/wan.py
+"""FastWan 2.2 TI2V 5B on a plain CPU: one still + words in, a moving clip out. Apache 2.0, 0 credits.
+
+Three stages, one big net in memory at a time (15 GB box): words (11 GB) -> motion (10 GB) -> pixels (3 GB).
+"""
+import gc, hashlib, os, time
+
+import numpy as np
+import torch
+
+from . import color, fastconv, pixels, sampler
+
+HOME = os.path.expanduser(os.environ.get('WAN5_DIR', '~/.cache/wan5'))
+FPS = 24
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+def words(prompt):
+    """Text -> embeddings, cached on disk by prompt, so a second seed never reloads the 11 GB text net."""
+    path = os.path.join(HOME, 'emb', hashlib.sha1(prompt.encode()).hexdigest() + '.pt')
+    if os.path.exists(path):
+        try:
+            return torch.load(path)
+        except Exception:
+            os.remove(path)                        # half-written by a killed run
+    from transformers import AutoTokenizer, UMT5EncoderModel
+    tok = AutoTokenizer.from_pretrained(os.path.join(HOME, 'tokenizer'))
+    net = UMT5EncoderModel.from_pretrained(os.path.join(HOME, 'text_encoder'), dtype=torch.bfloat16).eval()
+    t = tok([prompt], padding='max_length', max_length=512, truncation=True, return_tensors='pt')
+    n = int(t.attention_mask.sum())
+    with torch.no_grad():
+        e = net(t.input_ids[:, :n], attention_mask=t.attention_mask[:, :n])[0]
+    out = torch.zeros(1, 512, e.shape[-1], dtype=torch.bfloat16)
+    out[:, :n] = e
+    del net
+    gc.collect()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    torch.save(out, path + '.tmp')
+    os.replace(path + '.tmp', path)
+    return out
+
+
+def load_vae(dtype=torch.bfloat16):
+    from diffusers import AutoencoderKLWan
+    vae = AutoencoderKLWan.from_pretrained(os.path.join(HOME, 'vae'), torch_dtype=dtype).eval()
+    fastconv.speed_up(vae)
+    return vae
+
+
+def stats(vae):
+    m = torch.tensor(vae.config.latents_mean).view(1, -1, 1, 1, 1)
+    s = torch.tensor(vae.config.latents_std).view(1, -1, 1, 1, 1)
+    return m, s
+
+
+def cover(path, width, height):
+    """Open a still and crop it to fill the frame (never stretch)."""
+    from PIL import Image
+    im = Image.open(path).convert('RGB')
+    k = max(width / im.width, height / im.height)
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    x, y = (im.width - width) // 2, (im.height - height) // 2
+    return im.crop((x, y, x + width, y + height))
+
+
+def encode(vae, image):
+    px = torch.from_numpy(np.asarray(image).copy()).permute(2, 0, 1)[None, :, None].float() / 127.5 - 1
+    m, s = stats(vae)
+    with torch.no_grad():
+        return (vae.encode(px.to(vae.dtype)).latent_dist.mode().float() - m) / s
+
+
+def decode(vae, lat):
+    """Latent clip -> frames, yielded as they are made, so a long clip never sits in memory."""
+    m, s = stats(vae)
+    for f in pixels.Decoder(vae)(lat * s + m):
+        yield ((f + 1) * 127.5).round().byte().permute(1, 2, 0).numpy()
+
+
+def write(path, frames):
+    """Near-lossless mp4, under a temporary name until it is whole: a killed run never leaves half a take behind."""
+    import imageio.v2 as imageio
+    tmp = os.path.splitext(path)[0] + '.part.mp4'
+    with imageio.get_writer(tmp, fps=FPS, codec='libx264', macro_block_size=1,
+                            output_params=['-crf', '10', '-pix_fmt', 'yuv420p']) as w:
+        for f in frames:
+            w.append_data(f)
+    os.replace(tmp, path)
+
+
+def ready():
+    """Are the weights on this box?"""
+    need = ('tokenizer', 'text_encoder/config.json', 'vae/diffusion_pytorch_model.safetensors',
+            'transformer/diffusion_pytorch_model.safetensors')
+    return all(os.path.exists(os.path.join(HOME, n)) for n in need)
+
+
+def load_motion():
+    from diffusers import WanTransformer3DModel
+    return WanTransformer3DModel.from_pretrained(os.path.join(HOME, 'transformer'), torch_dtype=torch.bfloat16).eval()
+
+
+def generate(still, prompt, out, width=544, height=960, frames=73, seeds=(7,), keep_latents=False, hold_color=True,
+             echo=0, settle=0):
+    """One still, one prompt, any number of seeds (the big nets load once). Returns the clips written.
+    `settle`: that many opening frames are left out of the clip (light and colour are still matched to the picture)."""
+    shape = sampler.grid(width, height, frames)
+    torch.set_num_threads(os.cpu_count() or 4)
+    t0 = time.time()
+    emb = words(prompt); log(f'words {time.time() - t0:.0f}s')
+    t = time.time()
+    picture = cover(still, width, height)
+    vae = load_vae(); first = encode(vae, picture); del vae; gc.collect()
+    log(f'still {time.time() - t:.0f}s')
+    t = time.time(); net = load_motion(); log(f'load {time.time() - t:.0f}s')
+    if echo:
+        from . import echo as still_echo
+        still_echo.listen(net, still_echo.patches(shape), echo)
+
+    def model(x, times):
+        with torch.no_grad():
+            return net(hidden_states=x, timestep=times, encoder_hidden_states=emb, return_dict=False)[0]
+
+    lats = []
+    for seed in seeds:
+        t = time.time()
+        g = torch.Generator().manual_seed(seed)
+        lats.append(sampler.sample(model, first, shape, g, dtype=torch.bfloat16,
+                                   on_step=lambda i, n: log(f'  seed {seed} step {i}/{n} {time.time() - t:.0f}s')))
+        if keep_latents:
+            torch.save(lats[-1], f'{os.path.splitext(out)[0]}-{seed}.lat.pt')
+    del net, model
+    gc.collect()
+    vae = load_vae(); made = []
+    for seed, lat in zip(seeds, lats):
+        t = time.time()
+        path = out if len(seeds) == 1 else f'{os.path.splitext(out)[0]}-{seed}.mp4'
+        shots = decode(vae, lat)
+        write(path, (color.hold(shots) if hold_color else shots)[settle:])
+        made.append(path)
+        log(f'pixels {time.time() - t:.0f}s -> {path}')
+    log(f'total {time.time() - t0:.0f}s')
+    return made
+
 #@@ FILE animate.py
 #!/usr/bin/env python3
 """animate: our own image-to-video engine. One AI still -> a living, moving 1080x1920 shot, on CPU, 0 credits.
@@ -5144,3 +12750,181 @@ if __name__ == '__main__':
     print(' | '.join(keys))
     for r in rows:
         print(' | '.join(str(r[k]) for k in keys))
+
+#@@ FILE bestof.sh | shell
+# #!/bin/bash
+# # bestof: every shot gets N stills and K animated takes; shotscore.py keeps the best, the rest are thrown away.
+# #   bash social/studio/bestof.sh <project_dir> <shots.tsv>
+# # shots.tsv: name <TAB> still prompt <TAB> init still (or empty) <TAB> strengths "0.65,0.75,0.85" <TAB> motion prompt
+# # Each heavy step is its own process (15 GB box). Output: stills/<name>.png, ltx/<name>.mp4, ltx/<name>-pol.mp4,
+# # scores in <name>.scores.json. Takes: ~20 min of stills + ~15 min of takes per shot.
+# cd "$1" || exit 1
+# PY=~/.venvs/jv/bin/python; S=/home/user/MA/social/studio; JV=~/.cache/talk/JoyVASA
+# mkdir -p stills ltx cand
+# while IFS=$'\t' read -r n prompt init strengths motion <&3; do
+#   [ -z "$n" ] && continue
+#   if [ ! -f stills/$n.png ]; then
+#     k=0; c=()
+#     for st in ${strengths//,/ }; do
+#       k=$((k+1)); raw=cand/$n-s$k.raw.png; out=cand/$n-s$k.png
+#       if [ ! -f $out ]; then
+#         if [ -n "$init" ]; then
+#           $PY $S/flux_stills.py $raw --prompt "$prompt" --init "$init" --strength $st --seed $k < /dev/null > cand/$n-s$k.log 2>&1
+#         else
+#           $PY $S/flux_stills.py $raw --prompt "$prompt" --seed $k < /dev/null > cand/$n-s$k.log 2>&1
+#         fi
+#         (cd $JV && $PY $S/jake_face.py $OLDPWD/$raw $OLDPWD/$out --strength 0.35 < /dev/null 2>/dev/null | tail -1) >> cand/$n-s$k.log
+#       fi
+#       [ -f $out ] && c+=($PWD/$out)
+#     done
+#     best=$(cd $JV && $PY $S/shotscore.py --prompt "$prompt" "${c[@]}" < /dev/null 2>/dev/null | tee $OLDPWD/$n.stills.scores | grep '^BEST' | sed 's/^BEST //' | $PY -c "import json,sys; print(json.load(sys.stdin)['file'])")
+#     [ -n "$best" ] && cp cand/$best stills/$n.png && echo "still $n <- $best" || echo "FAIL still $n"
+#   fi
+#   if [ ! -f ltx/$n.mp4 ]; then
+#     t=()
+#     for seed in 7 21; do
+#       o=cand/$n-t$seed.mp4
+#       [ -f $o ] || $PY $S/ltx_i2v.py stills/$n.png $o --seed $seed --prompt "Pixar 3D animated feature film shot in New York. $prompt. $motion. Smooth natural motion, consistent character, cinematic." < /dev/null > cand/$n-t$seed.log 2>&1
+#       [ -f $o ] && t+=($PWD/$o)
+#     done
+#     best=$(cd $JV && $PY $S/shotscore.py --video --prompt "$prompt" "${t[@]}" < /dev/null 2>/dev/null | tee $OLDPWD/$n.takes.scores | grep '^BEST' | sed 's/^BEST //' | $PY -c "import json,sys; print(json.load(sys.stdin)['file'])")
+#     [ -n "$best" ] && cp cand/$best ltx/$n.mp4 && echo "take $n <- $best" || echo "FAIL take $n"
+#   fi
+#   [ -f ltx/$n-pol.mp4 ] || $PY $S/polish.py ltx/$n.mp4 ltx/$n-pol.mp4 --sr anime --grain 0 --fps 24 --max 33 < /dev/null > /dev/null 2>&1 || echo "FAIL pol $n"
+#   echo "done $n"
+# done 3< "$2"
+# echo ALLDONE
+
+#@@ FILE queue.sh | shell
+# #!/bin/bash
+# # queue.sh: run director.py over projects one after another, detached from any tool time limit.
+# #   setsid nohup bash social/studio/queue.sh <projdir> [<projdir> ...] >/dev/null 2>&1 &
+# for d in "$@"; do
+#   cd "$d" || continue
+#   echo "START $d $(date +%T)" >> director.log
+#   python3 /home/user/MA/social/studio/director.py shots.json >> director.log 2>&1
+#   echo "END $d $(date +%T)" >> director.log
+# done
+# echo "QUEUE_DONE $(date +%T)" >> $HOME/queue.log
+
+#@@ FILE setup.sh | shell
+# #!/bin/sh
+# # Rebuild the M&A Prep video studio in a fresh container (idempotent).
+# # Usage: sh social/studio/setup.sh            (from the repo root)
+# # Puts the code where the pipelines expect it:
+# #   /home/user/jake2/eng   PS2 character engine (three.js + Playwright)   build: python build.py <story>
+# #   /home/user/voicelab    narrator voice (Chatterbox clone + Whisper check)
+# #   /home/user/ranked-big12 RANKED series template
+# # The narrator's voice sample (narrator_ref.wav) is Bekir's real voice: it is NOT in this public repo.
+# # Put it at /home/user/voicelab/refs/narrator_ref.wav yourself (ask Bekir where he keeps it).
+# set -e
+# R=$(cd "$(dirname "$0")" && pwd)
+# mkdir -p /home/user/jake2/eng /home/user/voicelab/refs /home/user/ranked-big12/refs
+# cp -n "$R"/ps2/*.js "$R"/ps2/*.html "$R"/ps2/*.png "$R"/ps2/package.json /home/user/jake2/eng/ 2>/dev/null || true
+# cp "$R"/ps2/engine.html "$R"/ps2/common.js "$R"/ps2/dlcommon.js "$R"/ps2/render.js /home/user/jake2/eng/
+# cp "$R"/ps2/build.py /home/user/jake2/build.py
+# cp "$R"/voice/*.py "$R"/voice/README_voice.md /home/user/voicelab/
+# cp -n "$R"/ranked/* /home/user/ranked-big12/ 2>/dev/null || true
+# # Python env for voice + Whisper checks (large: ~6 GB). Skip if it already exists.
+# if [ ! -x /home/user/cb-env/bin/python ]; then
+#   python3 -m venv /home/user/cb-env
+#   /home/user/cb-env/bin/pip install -q chatterbox-tts faster-whisper jiwer num2words soundfile numpy
+# fi
+# # Kokoro voices (Echo/George): separate env
+# if [ ! -x /home/user/tts-env/bin/python ]; then
+#   python3 -m venv /home/user/tts-env && /home/user/tts-env/bin/pip install -q kokoro misaki soundfile numpy num2words
+# fi
+# # Slide/video renderers
+# (cd "$R/../gen" && npm install --no-audit --no-fund >/dev/null 2>&1) || true
+# pip install -q qrcode --break-system-packages 2>/dev/null || true
+# [ -f /home/user/voicelab/refs/narrator_ref.wav ] || echo "NOTE: narrator_ref.wav missing: voice lines can't be recorded until it's added (see header)."
+# echo "studio ready"
+
+#@@ FILE setup_film.sh | shell
+# #!/bin/bash
+# # setup_film.sh: rebuild the zero-credit film pipeline's model caches on a fresh container. Run from the repo root.
+# #
+# #   bash social/studio/setup_film.sh            what the director needs to animate stills we own (~40 GB)
+# #   bash social/studio/setup_film.sh stills     + FLUX, to draw new stills here (18 GB more)
+# #   bash social/studio/setup_film.sh ltx        + LTX-Video, for shots with an "end" picture (15 GB more, 6 with stills)
+# #
+# # Take only the parts the episode needs: a cloud box holds about 70 GB, so everything at once does not fit (Dec 25).
+# # If a link 404s, the comment in the code that loads the file names what it needs. Every step skips what exists.
+# set -e
+# for part in "$@"; do case "$part" in stills|ltx) ;; *) echo "setup_film: no part called '$part' (stills, ltx)"; exit 2 ;; esac; done
+# HF="https://huggingface.co"
+# get() { [ -s "$2" ] || { mkdir -p "$(dirname "$2")"; curl -fL --retry 4 -o "$2.part" "$1" && mv "$2.part" "$2"; }; }
+# 
+# # 0. talk venv + JoyVASA/LivePortrait + insightface (also the ~/.venvs/jv python every studio script uses)
+# bash social/studio/talk/setup.sh
+# ~/.venvs/jv/bin/pip install -q "diffusers>=0.36" transformers accelerate gguf sentencepiece pyiqa open_clip_torch timm einops \
+#   opencv-python-headless imageio imageio-ffmpeg faster-whisper
+# 
+# # director.py itself runs on the system python3 (stretch/stillness/camera_push use cv2)
+# pip install -q opencv-python-headless numpy pillow
+# 
+# # 1. FastWan 2.2 TI2V 5B (motion/): the animator. Apache 2.0, 23 GB. Pinned to the commit it was tested on.
+# W5="$HF/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers/resolve/3e187042a324f6f5fb68fd22110a78725253de8f"
+# for f in tokenizer/special_tokens_map.json tokenizer/spiece.model tokenizer/tokenizer.json tokenizer/tokenizer_config.json \
+#          text_encoder/config.json text_encoder/model.safetensors.index.json \
+#          text_encoder/model-0000{1,2,3}-of-00003.safetensors \
+#          vae/config.json vae/diffusion_pytorch_model.safetensors \
+#          transformer/config.json transformer/diffusion_pytorch_model.safetensors; do
+#   get "$W5/$f" ~/.cache/wan5/$f
+# done
+# ~/.venvs/jv/bin/python social/studio/motion/test_motion.py
+# 
+# # 2. The checks: sign finder (flawcheck.py), depth (animate.py), Jake's face (jake_face.py), look + scene match (shotscore.py)
+# ~/.venvs/jv/bin/python - <<'EOF'
+# from huggingface_hub import snapshot_download as s
+# s('florence-community/Florence-2-large')
+# s('depth-anything/Depth-Anything-V2-Small-hf')
+# EOF
+# for f in config.json model.safetensors; do
+#   get "$HF/h94/IP-Adapter/resolve/main/models/image_encoder/$f" ~/.cache/sdxl/ip/models/image_encoder/$f
+# done
+# get "https://openaipublic.azureedge.net/clip/models/b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836/ViT-L-14.pt" ~/.cache/clip/ViT-L-14.pt
+# 
+# # 3. SDXL base + LCM LoRA + IP-Adapter plus-face ViT-H (jake_face.py redraw, flawcheck.py paint-out)
+# get "$HF/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/sd_xl_base_1.0.safetensors" ~/.cache/sdxl/sd_xl_base_1.0.safetensors
+# get "$HF/latent-consistency/lcm-lora-sdxl/resolve/main/pytorch_lora_weights.safetensors" ~/.cache/sdxl/lcm-lora-sdxl.safetensors
+# get "$HF/h94/IP-Adapter/resolve/main/sdxl_models/ip-adapter-plus-face_sdxl_vit-h.safetensors" ~/.cache/sdxl/ip/sdxl_models/ip-adapter-plus-face_sdxl_vit-h.safetensors
+# 
+# # 4. Real-ESRGAN compact nets (polish.py)
+# get "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-animevideov3.pth" ~/.cache/animate/w/realesr-animevideov3.pth
+# get "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth" ~/.cache/animate/w/realesr-general-x4v3.pth
+# 
+# # --- extra parts, by name ---------------------------------------------------------------------------------------------
+# t5() {   # T5-XXL text encoder, shared by FLUX stills and LTX (9.5 GB as bf16)
+#   get "$HF/Lightricks/LTX-Video-0.9.7-distilled/resolve/main/text_encoder/config.json" ~/.cache/ltx/t5/config.json
+#   ~/.venvs/jv/bin/python social/studio/t5_fetch.py   # HF ships 4 fp32 shards now (single file 404s): fetched + cast to bf16
+#   for f in spiece.model tokenizer_config.json special_tokens_map.json; do
+#     get "$HF/Lightricks/LTX-Video-0.9.7-distilled/resolve/main/tokenizer/$f" ~/.cache/ltx/t5/$f || true
+#   done
+# }
+# 
+# flux() {   # FLUX.1-schnell GGUF Q5_K_S (flux_stills.py) + CLIP-L/VAE/scheduler configs (ostris/Flex.1-alpha layout)
+#   get "$HF/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q5_K_S.gguf" ~/.cache/flux/flux1-schnell-Q5_K_S.gguf
+#   for f in text_encoder/config.json text_encoder/model.safetensors vae/config.json vae/diffusion_pytorch_model.safetensors \
+#            scheduler/scheduler_config.json tokenizer/tokenizer_config.json tokenizer/special_tokens_map.json \
+#            tokenizer/vocab.json tokenizer/merges.txt transformer/config.json; do
+#     get "$HF/ostris/Flex.1-alpha/resolve/main/$f" ~/.cache/flux/$f || true
+#   done
+# }
+# 
+# ltx() {   # LTX-Video 2B 0.9.8 distilled (ltx_i2v.py): second-choice animator, the only one that lands on an "end" picture
+#   get "$HF/Lightricks/LTX-Video/resolve/main/ltxv-2b-0.9.8-distilled.safetensors" ~/.cache/ltx/ltxv-2b-0.9.8-distilled.safetensors
+#   ~/.venvs/jv/bin/python - <<'EOF'
+# from huggingface_hub import snapshot_download as s
+# s('Lightricks/LTX-Video-0.9.7-distilled', allow_patterns=['*.json', '*.txt'])
+# s('Lightricks/ltxv-spatial-upscaler-0.9.7')
+# EOF
+# }
+# 
+# for part in "$@"; do
+#   t5
+#   case "$part" in stills) flux ;; ltx) ltx ;; esac
+# done
+# 
+# # pyiqa (laion_aes, musiq, topiq) downloads its own weights on first use into ~/.cache/torch/hub/pyiqa
+# echo "setup_film: done. Smoke test: python3 social/studio/director.py <proj>/shots.json --only s01"

@@ -19,6 +19,11 @@ test('old news scores low: a 90-day-old signal drops a nameless lead', () => {
   assert.equal(S({ signal_date: '2026-09-29', person: '', size: '' }).verdict, 'DROP');
 });
 test('their tool already does it = blocked', () => assert.match(S({ tool_covers_it: 'yes' }).blocks[0], /already does this/));
+test('a partner who pushes a rival tool is blocked; a late-evening UTC date is fine', () => {
+  assert.equal(S({ lane: 'partner', tool_covers_it: 'yes' }).verdict, 'DROP');
+  assert.equal(S({ lane: 'partner', tool_covers_it: 'unknown' }).score, 100);
+  assert.equal(S({ seen_on: '2026-12-29', signal_date: 'live 2026-12-29' }).score, 100);
+});
 test('an email with no page showing it is a guess = blocked', () => assert.match(S({ email_url: '' }).blocks[0], /never guess/));
 test('not checked this week = blocked', () => assert.equal(S({ seen_on: '2026-12-20' }).verdict, 'DROP'));
 test('no email but a form or phone = other channel, not email', () => assert.equal(S({ email: '', email_url: '' }).verdict, 'OTHER CHANNEL'));

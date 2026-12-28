@@ -48,7 +48,8 @@ export function scoreLead(l, { today, lanes = {} } = {}) {
   const blocks = [], parts = { signal: 0, fit: 0, reach: 0, person: 0, size: 0 };
   const live = /^live/i.test(l.signal_date || ''), a = age(l.signal_date, today), seen = age(l.seen_on, today);
   if (!has(l.signal) || !url(l.signal_url)) blocks.push('no reason to care now (signal + page it was seen on)');
-  else parts.signal = a >= 0 && a <= (live ? FRESH_DAYS : SIGNAL_DAYS) ? 35 : 15;
+  else parts.signal = a >= -1 && a <= (live ? FRESH_DAYS : SIGNAL_DAYS) ? 35 : 15;
+  // For a partner, yes = they already push a rival tool that does this.
   if (l.tool_covers_it === 'yes') blocks.push('their current tool already does this');
   else parts.fit = PEOPLE_LANES.includes(l.lane) ? (has(l.size) ? 20 : 8) : l.tool_covers_it === 'no' ? 20 : 8;
   const other = [l.contact_form, l.instagram, l.phone].some(has);
@@ -56,7 +57,8 @@ export function scoreLead(l, { today, lanes = {} } = {}) {
   if (has(l.email) && url(l.email_url)) parts.reach += 12;
   if (other) parts.reach += 8;
   if (!has(l.email) && !other) blocks.push('no way to reach them');
-  if (!(seen >= 0 && seen <= FRESH_DAYS)) blocks.push(`not checked in the last ${FRESH_DAYS} days`);
+  // -1: a hunt late in the ET evening stamps tomorrow's UTC date.
+  if (!(seen >= -1 && seen <= FRESH_DAYS)) blocks.push(`not checked in the last ${FRESH_DAYS} days`);
   parts.person = has(l.person) ? 15 : 5;
   if (has(l.size)) parts.size = 10;
   if (lanes[l.lane] && !lanes[l.lane].open) blocks.push(`lane "${l.lane}" is closed: ${lanes[l.lane].tried} tried, ${lanes[l.lane].wins} wins`);
@@ -118,16 +120,14 @@ export function checkBook(name, today = etToday()) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const [cmd, a, b] = process.argv.slice(2), today = etToday();
-  // Lead files written late in the ET evening can carry tomorrow's UTC date; count them as today.
-  const clamp = l => ({ ...l, seen_on: l.seen_on > today ? today : l.seen_on, signal_date: String(l.signal_date || '').replace(/\d{4}-\d{2}-\d{2}/, d => (d > today ? today : d)) });
   if (cmd === 'lanes') {
     for (const [p, k] of Object.entries(BOOKS)) for (const [lane, s] of Object.entries(laneStats(k.firsts()))) console.log(`${p}  ${lane}  tried ${s.tried}  replies ${s.replies}  wins ${s.wins}  ${s.open ? 'OPEN' : 'CLOSED'}`);
   } else if (cmd === 'check') {
-    for (const l of json(a, []).map(clamp)) { const r = scoreLead(l, { today, lanes: BOOKS[l.project] ? laneStats(BOOKS[l.project].firsts()) : {} }); console.log(`${r.verdict.padEnd(13)} ${String(r.score).padStart(3)}  ${l.business}${r.blocks.length ? '  <- ' + r.blocks.join('; ') : ''}`); }
+    for (const l of json(a, [])) { const r = scoreLead(l, { today, lanes: BOOKS[l.project] ? laneStats(BOOKS[l.project].firsts()) : {} }); console.log(`${r.verdict.padEnd(13)} ${String(r.score).padStart(3)}  ${l.business}${r.blocks.length ? '  <- ' + r.blocks.join('; ') : ''}`); }
   } else if ((cmd === 'add' || cmd === 'next') && BOOKS[a]) {
     const k = BOOKS[a], book = json(k.file, []), firsts = k.firsts(), lanes = laneStats(firsts), contacted = [...firsts.map(f => f.email), ...k.never()];
     if (cmd === 'add') {
-      const r = mergeLeads(book, json(b, []).map(clamp), { today, lanes, contacted, toRow: k.toRow, toLead: k.toLead });
+      const r = mergeLeads(book, json(b, []), { today, lanes, contacted, toRow: k.toRow, toLead: k.toLead });
       writeFileSync(k.file, JSON.stringify(r.book, null, 1) + '\n');
       for (const x of r.added) console.log(`added    ${x.score}  ${x.business} (${x.verdict})`);
       for (const x of r.dropped) console.log(`dropped  ${x.business}: ${x.why}`);

@@ -402,6 +402,8 @@ class Ahead(unittest.TestCase):
         self.assertEqual(st[('2026-01-01', 'v2')], 'part')
         self.assertEqual(st[('2026-01-02', 'v1')], 'brief')
         self.assertEqual(st[('2026-01-03', 'v2')], 'none')
+        json.dump({'moved_to': '2026-01-03'}, open(os.path.join(r, '2026-01-01', 'v2', 'posted.json'), 'w'))
+        self.assertEqual(dict(((d, k), s) for d, k, s in pipeline.ahead(r, '2026-01-01', 1))[('2026-01-01', 'v2')], 'moved->2026-01-03')
 
 if __name__ == '__main__':
     unittest.main(verbosity=1, warnings='ignore')

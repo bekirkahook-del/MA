@@ -39,18 +39,15 @@
   },
   {
    "type": "color",
-   "at": "w:First-year-0.05",
-   "todo": "bar: analyst $160K"
+   "at": "w:First-year-0.05"
   },
   {
    "type": "color",
-   "at": "w:Managing-0.05",
-   "todo": "bar shoots up off the screen: MD $1.6M"
+   "at": "w:Managing-0.05"
   },
   {
    "type": "color",
-   "at": "w:one#2-0.05",
-   "todo": "MD bar keeps rising, counter lands on $1.6M"
+   "at": "w:one#2-0.05"
   },
   {
    "type": "still",
@@ -74,14 +71,12 @@
   },
   {
    "type": "color",
-   "at": "w:Jake-0.05",
-   "todo": "phone text: Jake 'any tips?' -> MD 'grind.' (read receipt)"
+   "at": "w:Jake-0.05"
   },
   {
    "type": "clip",
    "src": "cap/pay-levels.mp4",
-   "at": "w:The#2-0.05",
-   "todo": "mnaprep.com/tools/investment-banking-pay/: scroll Analyst 1 -> MD (4+ yrs) rows; <= 3 s"
+   "at": "w:The#2-0.05"
   },
   {
    "type": "still",
@@ -114,6 +109,26 @@
   {
    "kind": "text",
    "from": "w:First-year-0.05",
+   "to": "w:about#2-0.05",
+   "lines": [
+    [
+     "1ST-YEAR ANALYST",
+     90,
+     "white"
+    ],
+    [
+     "MEDIAN PAY = ?",
+     60,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "Prospect Rock 2025 IB pay survey"
+  },
+  {
+   "kind": "text",
+   "from": "w:about#2-0.05",
    "to": "w:Managing-0.05",
    "lines": [
     [
@@ -134,6 +149,51 @@
   {
    "kind": "text",
    "from": "w:Managing-0.05",
+   "to": "w:four-0.05",
+   "lines": [
+    [
+     "MANAGING DIRECTOR",
+     90,
+     "white"
+    ],
+    [
+     "BULGE BRACKET",
+     48,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "Prospect Rock 2025 IB pay survey"
+  },
+  {
+   "kind": "text",
+   "from": "w:four-0.05",
+   "to": "w:one#2-0.05",
+   "lines": [
+    [
+     "MANAGING DIRECTOR",
+     90,
+     "white"
+    ],
+    [
+     "BULGE BRACKET · 4+ YRS",
+     48,
+     "white"
+    ],
+    [
+     "= ?",
+     110,
+     "yel"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "Prospect Rock 2025 IB pay survey"
+  },
+  {
+   "kind": "text",
+   "from": "w:one#2-0.05",
    "to": "w:Same-0.05",
    "lines": [
     [
@@ -142,7 +202,7 @@
      "yel"
     ],
     [
-     "MD \u00b7 BULGE BRACKET \u00b7 4+ YRS",
+     "MD · BULGE BRACKET · 4+ YRS",
      48,
      "white"
     ]
@@ -157,21 +217,22 @@
    "to": "w:Level-0.05",
    "lines": [
     [
-     "Survey medians \u00b7 real offers vary",
+     "Survey medians · real offers vary",
      40,
      "white"
     ]
    ],
    "zone": "low",
-   "opaque": true
+   "opaque": true,
+   "caps_free": true
   },
   {
    "kind": "text",
    "from": "w:First-year-0.05",
-   "to": "end",
+   "to": "w:The#2-0.05",
    "lines": [
     [
-     "Jake is fictional \u00b7 AI-generated",
+     "Jake is fictional · AI-generated",
      40,
      "grey"
     ]
@@ -186,8 +247,60 @@
    "lines": [
     "Comment \"PREP\" for the course",
     "mnaprep.com/play",
-    "Level 1 \u00b7 5 min \u00b7 free to start"
+    "Level 1 · 5 min · free to start"
    ]
+  },
+  {
+   "kind": "text",
+   "from": "w:Level-0.05",
+   "to": "end",
+   "lines": [
+    [
+     "Jake is fictional · AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  },
+  {
+   "kind": "text",
+   "from": "w:Jake-0.05",
+   "to": "w:The-0.05",
+   "lines": [
+    [
+     "Jake: any tips?",
+     90,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true
+  },
+  {
+   "kind": "text",
+   "from": "w:The-0.05",
+   "to": "w:The#2-0.05",
+   "lines": [
+    [
+     "Jake: any tips?",
+     60,
+     "white"
+    ],
+    [
+     "MD: grind.",
+     120,
+     "yel"
+    ],
+    [
+     "Read",
+     36,
+     "grey"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true
   }
  ],
  "sfx": [
@@ -223,7 +336,7 @@
    ],
    [
     "one point six million",
-    "$1.6M"
+    "$1.6M."
    ],
    [
     "ten times",

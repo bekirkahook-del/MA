@@ -2693,7 +2693,8 @@ def ahead(root, start, days=3):
             f = os.path.join(root, day, kind)
             ids = _load(os.path.join(f, 'posted.json'), {})
             n = sum(1 for k in NETS if ids.get(k))
-            if n == 3: st = 'done'
+            if ids.get('moved_to'): st = 'moved->' + ids['moved_to']   # Dec 27: md-10x built for Dec 29, slot taken, posted Dec 30
+            elif n == 3: st = 'done'
             elif n: st = 'part'
             elif os.path.exists(os.path.join(f, 'builds.json')): st = 'built'
             elif os.path.exists(os.path.join(root, day, 'brief.md')): st = 'brief'
@@ -3789,6 +3790,8 @@ class Ahead(unittest.TestCase):
         self.assertEqual(st[('2026-01-01', 'v2')], 'part')
         self.assertEqual(st[('2026-01-02', 'v1')], 'brief')
         self.assertEqual(st[('2026-01-03', 'v2')], 'none')
+        json.dump({'moved_to': '2026-01-03'}, open(os.path.join(r, '2026-01-01', 'v2', 'posted.json'), 'w'))
+        self.assertEqual(dict(((d, k), s) for d, k, s in pipeline.ahead(r, '2026-01-01', 1))[('2026-01-01', 'v2')], 'moved->2026-01-03')
 
 if __name__ == '__main__':
     unittest.main(verbosity=1, warnings='ignore')

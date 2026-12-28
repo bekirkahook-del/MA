@@ -58,3 +58,4 @@ Balance check = 242,266 limit minus account_get_usage character_count.
 | 2026-12-26 | ATHENA v1 (Dec 28, Bekir ask) superday-ev-borrow: Liam voice 185; 0 new stills (typed quiz + chat boards) | 185 | 59,318 |
 | 2026-12-27 | KUBRICK Jake Ep 10 Signing (backup cut, social/vid/2026-12-28/ep10-signing-kubrick): Magellan narrator 113 + Liam (Jake line, v3 whisper) 29 + Emma (Priya line) 8, 1 take each; 4 new stills Nano Banana 2.1 (1 x 204 last discounted slot + 3 x 407 full price = 1,425); rigs/talk local (0), 0 LTX | 1,575 | ~62,950 |
 | 2026-12-27 | Ep 10 Signing, second round: head-on pen still 204; Magellan retake "Every pen hovers" (the first take sounded like "pans") 28. Episode total 3,488 | 232 | 58,900 (measured 07:45Z; ATHENA Dec 28 V1 185 is in it, another 186 is not in any row yet) |
+| 2026-12-27 | APOLLO | 195 | gs-md-10x, 1 Liam take |

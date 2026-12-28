@@ -232,7 +232,8 @@ def ahead(root, start, days=3):
             f = os.path.join(root, day, kind)
             ids = _load(os.path.join(f, 'posted.json'), {})
             n = sum(1 for k in NETS if ids.get(k))
-            if n == 3: st = 'done'
+            if ids.get('moved_to'): st = 'moved->' + ids['moved_to']   # Dec 27: md-10x built for Dec 29, slot taken, posted Dec 30
+            elif n == 3: st = 'done'
             elif n: st = 'part'
             elif os.path.exists(os.path.join(f, 'builds.json')): st = 'built'
             elif os.path.exists(os.path.join(root, day, 'brief.md')): st = 'brief'

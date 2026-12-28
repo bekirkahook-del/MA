@@ -1,3 +1,5 @@
+> **ARCHIVED (Dec 27, 2026, ~10 PM ET): Bekir scrapped The First-Year Analyst series. Do not build, voice or schedule anything from this folder. Kept for reference only.**
+
 # Act 2 episodes 12-20, pre-written + pre-voiced (Dec 27, 2026; Bekir: "Voice series episodes")
 
 Each `epNN-<slug>/` holds `script.json` (hook card, narration, character lines with voice ids, caption question) and `vo/` with 2 takes of every track:

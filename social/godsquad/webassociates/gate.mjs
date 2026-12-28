@@ -26,6 +26,7 @@ export function gate(d, { now = new Date(), sent = sentList(), book } = {}) {
   if (!/80 W 11th Ave, Columbus, OH 43210/.test(body)) fails.push("missing postal address");
   if (!/no thanks/i.test(body)) fails.push("missing opt-out line");
   if (/^\s*(re|fwd?):/i.test(d.subject || "")) fails.push("fake Re:/Fwd: subject");
+  if (body.trim().split(/\s+/).length > 120) fails.push("over 120 words with the footer");
   if (/—/.test(body)) fails.push("em dash");
   return { pass: !fails.length, fails };
 }

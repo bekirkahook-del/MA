@@ -38,6 +38,13 @@ Store: DORMANT since Dec 22 (storefront offline, HTTP 402 since Dec 15; store sc
 - What we may claim: we start with the people already lost, on each client's own rhythm. Never "the only one".
 - Checkpoint Jan 18: 40 scored emails out, 3+ replies, 1 trial. Miss = cold email is over for DueBack; partners, search pages and in-person near campus only.
 
+**Web Associates: fix what is broken today, then sell.**
+- Old list was home bakers, vintage and gift shops. A one-person Ohio bakery sells about $21,900 a year (Census), so a $499 store was never a fair ask. New list: remodelers, roofers, HVAC, plumbing, landscaping, fence. Ohio firms with staff average $0.9M to $3.2M.
+- Reason to write: one fault on their own site we can show (call button dials the wrong number, site down, template address). The email says what is wrong, how to fix it, and offers to do it free (first 20 projects). A fault alone is not enough: 9% of 1,009 professionals said it makes them reply, 26% said something useful does.
+- Offer order: website repair ($249, up to five faults), trades lead page ($399), care plan ($79/month) only after a fix. Stop pitching review replies, menus, flyers, newsletters.
+- Partners: local trade groups and designers who do not build sites.
+- First batch: week of Jan 4 (December is the weakest reply month). Checkpoint Jan 18: 14 fault emails out, 1+ yes. Miss = change the channel to phone and in person, not the offer.
+
 **Briefs with every source:** private repo `dueback-app/tools/godsquad/data/research/`. Leads: ORION, Mon/Wed/Fri. Research: CLIO, Fri.
 
 ## Starting line (Dec 14)

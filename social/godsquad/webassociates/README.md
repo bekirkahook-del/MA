@@ -19,3 +19,11 @@ Log every send in `sent.csv`. Run the gate before every send: `node social/godsq
 - 5 more on Dec 15 (7:26 PM ET, "review replies" to restaurants) hit Gmail's sending limit and never arrived. They are not in `sent.csv`, so those 5 may still be written to if they score.
 - The pitch was "here is a store idea" to shops that had not asked. New lanes: `fix-now` (something on their site is broken today and we can show it) and `partner`. No more `store-pitch`.
 - The gate now refuses anyone not in the lead book: `node social/godsquad/leads/score.mjs add webassociates <file>` first. The book is in the private dueback-app repo (this repo is public). Rules: `social/godsquad/leads/README.md`.
+
+## Dec 28, 2026: who, what and how now
+- Who: trades and remodelers with a fault on their own site, plus partners. Not home bakers, vintage or gift shops (too small to pay). Brief: private repo `dueback-app/tools/godsquad/data/research/2026-12-28-webassociates.md`.
+- Email shape: the fault in one line -> how to fix it themselves -> we do it free (first 20 projects) -> one question. Max 120 words with the footer (gate). Never claim lost calls or how long it has been broken.
+- Re-open the page on a phone the morning of the send. Fixed already = mark the lead lost, no email.
+- Max 3 a day: this inbox also sends DueBack's 10.
+- Log each send in `sent.csv` with the new last column `lane` (`fix-now` or `partner`), subject "site fix": this file is public, so it never says what was wrong with whose site.
+- Drafts wait in the private repo, `tools/godsquad/data/webassociates-drafts.json`. No bot sends them; they go out only after Bekir says send.

@@ -8,5 +8,6 @@
 - [ ] P1 mnaprep: write back to the Rutgers yes (thread 1a1e4a4f7b6e01c3) when students return in January; 0 other people have agreed to share the site with a whole program
 - [ ] P2 dueback: a true partner page (what a teacher or podcast gets) so the partner lane has something to point at; no commission until Bekir sets one
 - [ ] P2 all: outreach beyond email, 2+ channels per endeavor (creator partners, communities, directories) with a weekly results row
-- [ ] P2 webassociates: reevaluate offer + outreach (see social/godsquad/webassociates/README.md)
+- [x] P2 webassociates: reevaluate offer + outreach (done Dec 27: new buyer, new lanes, 21 scored leads, brief in dueback-app research/)
+- [ ] P2 webassociates: site leads with website repair ($249, up to five faults, first 20 free) and the trades lead page; drop review replies, menu, flyer, newsletter from the pitch (done when live on web-associates.vercel.app)
 - [ ] P3 bluechip: store back online needs Bekir's physical card (blocked on him); prep everything else so it relaunches in 1 day

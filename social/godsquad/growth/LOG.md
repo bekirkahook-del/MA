@@ -8,6 +8,17 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-28 (Mon, 1:20 AM ET) PROMETHEUS site run #20: HELIOS (Level 1 video card on phones)
+**Scoreboard:** 42 accounts total, 0 today, 1 in the last 7 d (prev 7 d: 2). Visits Dec 25-27: 10 / 13 / 35 (9 / 13 / 27 cities). 1 error Dec 27: Bing-bot "Object Not Found Matching Id" noise, ignored.
+**Deploys:** none since Dec 26 04:01. Texas A&M `3f594dca` is still staged.
+**Leak found:** Level 1 became a video lesson (vlesson.js, ~Dec 25). Dec 27: 8 in-app visitors got Level 1 auto-opened (`iab_l1_auto` 8, `vlesson_open` 8), and **0 played it**. On Dec 21-24, with the text lesson, there were 4 lesson_done and 4 level_clear.
+- Phone check (iPhone 13 + IG, 390x664): playing works (`vlesson_play` fires on tap). But "Start the lesson" sat at y=617, under the cookie banner (which starts at ~592), and "Skip video" was below the fold. Visitors saw a big video with no visible way forward.
+- Fix (staging `ebe839f9`): on phones the buttons now come right after the video, ahead of the info chips, and the video is capped at 44vh on screens under 760px tall. "Start the lesson" is now at y=503 (bottom 550), clear of the banner. Added a `vlesson_skip` event, since skips were untracked.
+- Re-check 3-7 days after deploy: vlesson_play + vlesson_skip per vlesson_open (baseline 0/8).
+**Main tests:** red 2 again. The video bots added new cv2 uses (director tone-match test, vstudio text_check) that this container can't import. Those 2 tests now skip when cv2 is missing (importlib find_spec), and videom8 was repacked. Main 389/0, staging 363/0.
+**Gate decision:** still due Dec 30.
+**DEMETER (Mon):** skipped tonight for the lesson-card leak. Next run: Harvard or UCLA.
+
 ## 2026-12-27 (Sun, 1:20 AM ET) PROMETHEUS site run #19: DEMETER (Texas A&M)
 **Scoreboard:** 42 accounts total, 0 today, **1 in the last 7 d** (prev 7 d: 2). Visits Dec 24-26: 37 / 10 / 13 (22 / 9 / 13 cities). 0 JS-error visits Dec 25-26.
 **Shipped:** deploy Dec 26 04:01 ET. The invite nudge `dfe4b234` and the school-named plan bar `9afaaa2e` are live. Live phone check (Wharton): the bar shows the school version (366x54), no JS errors. The videom8 auto-repack workflow has already fired once (`1372877f`).

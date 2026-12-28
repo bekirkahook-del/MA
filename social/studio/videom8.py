@@ -3558,7 +3558,7 @@ def next_step(folder):
 
 #@@ FILE vstudio/test_vstudio.py
 """python3 social/studio/vstudio/test_vstudio.py     (about 15 s, no render, no network, no credits)"""
-import json, os, sys, tempfile, unittest
+import importlib.util, json, os, sys, tempfile, unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
 import engine, layout, picker, pipeline, preflight, voice  # noqa: E402
@@ -3763,6 +3763,7 @@ class TextOnScreen(unittest.TestCase):
             p.stdin.write(f.tobytes())
         p.stdin.close(); p.wait(); engine._OV.clear()
 
+    @unittest.skipUnless(importlib.util.find_spec('cv2'), 'needs OpenCV (cv2); skipped where it is not installed')
     def test_a_right_card_passes_and_a_wrong_word_fails(self):
         """Ep 10: the rims of yellow letters read as a wrong card. A really wrong name must still be caught."""
         import tempfile, os
@@ -12433,7 +12434,7 @@ print('t5 ok')
 
 #@@ FILE test_director.py
 """python3 social/studio/test_director.py  -- the director's choices, with every heavy tool faked. Runs in a second."""
-import json, os, shutil, sys, tempfile, unittest
+import importlib.util, json, os, shutil, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -12478,6 +12479,7 @@ class Gates(unittest.TestCase):
         self.assertTrue(D.passes({**GOOD, 'same': 0.966, 'keeps': 0.91}, {}))    # turns to profile, still Jake (Dec 26)
         self.assertFalse(D.passes({**GOOD, 'same': 0.966, 'keeps': 0.70}, {}))   # someone else halfway through
 
+    @unittest.skipUnless(importlib.util.find_spec('cv2'), 'needs OpenCV (cv2); skipped where it is not installed')
     def test_tone_match_gives_a_take_the_light_of_its_still(self):
         """Dec 27: the motion model darkens shadows; a cut from the still to its take looked like a lamp going out."""
         import cv2

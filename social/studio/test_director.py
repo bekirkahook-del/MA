@@ -1,5 +1,5 @@
 """python3 social/studio/test_director.py  -- the director's choices, with every heavy tool faked. Runs in a second."""
-import json, os, shutil, sys, tempfile, unittest
+import importlib.util, json, os, shutil, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -44,6 +44,7 @@ class Gates(unittest.TestCase):
         self.assertTrue(D.passes({**GOOD, 'same': 0.966, 'keeps': 0.91}, {}))    # turns to profile, still Jake (Dec 26)
         self.assertFalse(D.passes({**GOOD, 'same': 0.966, 'keeps': 0.70}, {}))   # someone else halfway through
 
+    @unittest.skipUnless(importlib.util.find_spec('cv2'), 'needs OpenCV (cv2); skipped where it is not installed')
     def test_tone_match_gives_a_take_the_light_of_its_still(self):
         """Dec 27: the motion model darkens shadows; a cut from the still to its take looked like a lamp going out."""
         import cv2

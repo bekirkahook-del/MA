@@ -1,5 +1,5 @@
 """python3 social/studio/vstudio/test_vstudio.py     (about 15 s, no render, no network, no credits)"""
-import json, os, sys, tempfile, unittest
+import importlib.util, json, os, sys, tempfile, unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
 import engine, layout, picker, pipeline, preflight, voice  # noqa: E402
@@ -204,6 +204,7 @@ class TextOnScreen(unittest.TestCase):
             p.stdin.write(f.tobytes())
         p.stdin.close(); p.wait(); engine._OV.clear()
 
+    @unittest.skipUnless(importlib.util.find_spec('cv2'), 'needs OpenCV (cv2); skipped where it is not installed')
     def test_a_right_card_passes_and_a_wrong_word_fails(self):
         """Ep 10: the rims of yellow letters read as a wrong card. A really wrong name must still be caught."""
         import tempfile, os

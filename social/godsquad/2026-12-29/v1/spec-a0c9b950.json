@@ -1,0 +1,353 @@
+{
+ "title": "Your MD makes 10x your pay? Guess the number.",
+ "out": "out/v1-md-10x.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.3,
+   "keep": 0.18
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24,
+  "skip": 2.5,
+  "floor": 0.3
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "script": "Your MD makes about ten times your pay. First-year analyst median: about one sixty K. Managing director at a bulge bracket, four plus years: one point six million. Same Excel. Different Christmas bonus. Jake asked his MD for tips. The MD said grind. The M and A Prep pay page shows every level in between. Real offers vary. Level one, five minutes, free to start: mnaprep dot com slash play.",
+ "credits": {
+  "voice_est": 200,
+  "new_stills_est": 0
+ },
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/jaw-drop-phone-dorm.jpg",
+   "at": 0,
+   "move": "push",
+   "zoom": [
+    1.8,
+    1.0,
+    0.35,
+    1.3
+   ],
+   "act": "shock"
+  },
+  {
+   "type": "color",
+   "at": "w:First-year-0.05"
+  },
+  {
+   "type": "color",
+   "at": "w:Managing-0.05"
+  },
+  {
+   "type": "color",
+   "at": "w:one#2-0.05"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "at": "w:Same-0.05",
+   "move": "punch",
+   "punch": "w:Excel.",
+   "zoom": [
+    1.2,
+    1.2,
+    1.0,
+    0.1
+   ]
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/facepalm-dorm-night.jpg",
+   "at": "w:Different-0.05",
+   "move": "punch",
+   "punch": "w:bonus."
+  },
+  {
+   "type": "color",
+   "at": "w:Jake-0.05"
+  },
+  {
+   "type": "clip",
+   "src": "cap/pay-levels.mp4",
+   "at": "w:The#2-0.05"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
+   "at": "w:Level-0.05",
+   "move": "push",
+   "act": "proud"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
+   "at": "w:free-0.05",
+   "move": "punch",
+   "punch": "w:start:"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:First-year-0.05",
+   "lines": [
+    "Your MD makes 10x your pay.",
+    "Guess the number?"
+   ],
+   "y": 1300,
+   "lint_ok": true,
+   "hide_captions": true
+  },
+  {
+   "kind": "text",
+   "from": "w:First-year-0.05",
+   "to": "w:about#2-0.05",
+   "lines": [
+    [
+     "1ST-YEAR ANALYST",
+     90,
+     "white"
+    ],
+    [
+     "MEDIAN PAY = ?",
+     60,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "Prospect Rock 2025 IB pay survey"
+  },
+  {
+   "kind": "text",
+   "from": "w:about#2-0.05",
+   "to": "w:Managing-0.05",
+   "lines": [
+    [
+     "~$160K",
+     150,
+     "white"
+    ],
+    [
+     "1ST-YEAR ANALYST MEDIAN",
+     48,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "Prospect Rock 2025 IB pay survey"
+  },
+  {
+   "kind": "text",
+   "from": "w:Managing-0.05",
+   "to": "w:four-0.05",
+   "lines": [
+    [
+     "MANAGING DIRECTOR",
+     90,
+     "white"
+    ],
+    [
+     "BULGE BRACKET",
+     48,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "Prospect Rock 2025 IB pay survey"
+  },
+  {
+   "kind": "text",
+   "from": "w:four-0.05",
+   "to": "w:one#2-0.05",
+   "lines": [
+    [
+     "MANAGING DIRECTOR",
+     90,
+     "white"
+    ],
+    [
+     "BULGE BRACKET · 4+ YRS",
+     48,
+     "white"
+    ],
+    [
+     "= ?",
+     110,
+     "yel"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "Prospect Rock 2025 IB pay survey"
+  },
+  {
+   "kind": "text",
+   "from": "w:one#2-0.05",
+   "to": "w:Same-0.05",
+   "lines": [
+    [
+     "$1.6M",
+     170,
+     "yel"
+    ],
+    [
+     "MD · BULGE BRACKET · 4+ YRS",
+     48,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "Prospect Rock 2025 IB pay survey"
+  },
+  {
+   "kind": "text",
+   "from": "w:The#2-0.05",
+   "to": "w:Level-0.05",
+   "lines": [
+    [
+     "Survey medians · real offers vary",
+     40,
+     "white"
+    ]
+   ],
+   "zone": "low",
+   "opaque": true,
+   "caps_free": true
+  },
+  {
+   "kind": "text",
+   "from": "w:First-year-0.05",
+   "to": "w:The#2-0.05",
+   "lines": [
+    [
+     "Jake is fictional · AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  },
+  {
+   "kind": "cta",
+   "from": "w:Level-0.05",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com/play",
+    "Level 1 · 5 min · free to start"
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:Level-0.05",
+   "to": "end",
+   "lines": [
+    [
+     "Jake is fictional · AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  },
+  {
+   "kind": "text",
+   "from": "w:Jake-0.05",
+   "to": "w:The-0.05",
+   "lines": [
+    [
+     "Jake: any tips?",
+     90,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true
+  },
+  {
+   "kind": "text",
+   "from": "w:The-0.05",
+   "to": "w:The#2-0.05",
+   "lines": [
+    [
+     "Jake: any tips?",
+     60,
+     "white"
+    ],
+    [
+     "MD: grind.",
+     120,
+     "yel"
+    ],
+    [
+     "Read",
+     36,
+     "grey"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:million..end+0.05",
+   "gain": 0.7
+  },
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:bonus..end+0.05",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:grind..end+0.05",
+   "gain": 0.8
+  }
+ ],
+ "captions": {
+  "phrases": [
+   [
+    "M and A Prep",
+    "M&A Prep"
+   ],
+   [
+    "mnaprep dot com slash play",
+    "mnaprep.com/play"
+   ],
+   [
+    "one sixty K",
+    "$160K"
+   ],
+   [
+    "one point six million",
+    "$1.6M."
+   ],
+   [
+    "ten times",
+    "10x"
+   ]
+  ],
+  "highlight": [
+   "10x",
+   "$1.6M.",
+   "bonus.",
+   "grind."
+  ]
+ }
+}

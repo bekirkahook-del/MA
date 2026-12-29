@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T16:53:59Z",
+  "updated": "2026-12-29T16:58:24Z",
   "TICKER_DATE": "Nov 20",
   "TICKER": [
     [
@@ -109,8 +109,8 @@
     ]
   ],
   "RECAP": {
-    "d": "Dec 24",
-    "t": "Dec 24 close (1pm ET half-day): S&P 500 7,430.93, up 0.7%; Dow 50,539.15, up 0.9%; Nasdaq Composite 25,187.15, up 0.6%; Russell 2000 2,701.40, up 0.5%. All 11 S&P sectors rose; 438 stocks rose and 60 fell, and volume was light at about 10.42 billion shares. The VIX fell 5.4% to 14.83 and the 10-year yield was near 5.03% (AP via La Nacion, Kalkine)."
+    "d": "Dec 28",
+    "t": "Dec 28 close: S&P 500 7,418.97, down 0.2%; Dow 50,481.92, down 0.1%; Nasdaq Composite 25,090.63, down 0.4%; Russell 2000 2,692.19, down 0.3%. Chip stocks fell after Trump said the chip export bill would become law without his signature, and the US struck Cuba; the 10-year yield was 5.04%. Volume and the VIX were not reported in the sources read (Yahoo Finance, Vista Partners)."
   },
   "CAL": [
     [
@@ -186,8 +186,48 @@
       "https://www.atlas-stocks.com/calendar/earnings/next-week"
     ]
   ],
-  "NEWS_DATE": "Dec 28, 2026",
+  "NEWS_DATE": "Dec 29, 2026",
   "NEWS": [
+    {
+      "k": "Markets",
+      "d": "Dec 28",
+      "h": "S&P 500 slips 0.2% to 7,418.97 as chip stocks fall and the US strikes Cuba; 10-year yield at 5.04%",
+      "w": "The S&P 500 fell 11.96 points to 7,418.97, the Dow fell 57.23 to 50,481.92, the Nasdaq Composite fell 96.52 (0.4%) to 25,090.63 and the Russell 2000 fell 9.20 (0.3%) to 2,692.19 (Yahoo Finance). Vista Partners ties the drop to a US 'precision strike' on Cuba's drone and missile program and to chip weakness after Trump said he would let the Export Controls Modernization Act of 2026 become law without his signature; midday Nvidia fell more than 1%, Micron almost 3% and AMD more than 2%. The 10-year Treasury yield was 5.04%, up 0.01. Gold fell more than 1% and bitcoin dropped (Vista Partners, a single third-party summary).",
+      "m": "A 10-year yield above 5% raises the discount rate used in DCF valuations and the cost of LBO debt, which weighs on long-duration growth stocks and deal math.",
+      "a": "Interview point: if the 10-year yield rises from 4.90% to 5.04%, what happens to a DCF's enterprise value, all else equal?",
+      "s": [
+        [
+          "How major US stock indexes fared Monday 12/28/2026 (Yahoo Finance)",
+          "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html"
+        ],
+        [
+          "Daily Market Summary for December 28, 2026 (Vista Partners)",
+          "https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/"
+        ]
+      ]
+    },
+    {
+      "k": "M&A",
+      "d": "Dec 26",
+      "h": "Ares to take XPLR Infrastructure private at $11 a unit; DuPont buys Nelipak from Kohlberg for $1.625B; Renesas buys Aras from GI Partners for $2.25B",
+      "w": "Ares agreed to take XPLR Infrastructure private at $11.00 per common unit in cash, about double its last close (BuyoutDesk, Headlines Briefing). DuPont is acquiring Nelipak from Kohlberg for $1.625 billion, about 15x Nelipak's 2026 forecast adjusted EBITDA, and Renesas is buying Aras from GI Partners for $2.25 billion in cash, ending GI's stake that began in 2021 (Headlines Briefing). The briefing also lists a $2.1 billion continuation fund for Actus Nutrition led by Ares, and Reverence Capital closing Fund IV at its $4 billion hard cap versus a $2.75 billion target.",
+      "m": "Sponsor exits to strategic buyers at about 15x EBITDA show corporates still paying full prices for carve-outs and niche manufacturers, while continuation funds give PE firms another exit route.",
+      "a": "Interview point: why might a sponsor sell to a strategic buyer instead of IPOing or selling to another PE firm?",
+      "s": [
+        [
+          "Public & Private Markets: Saturday, December 26, 2026 (Headlines Briefing)",
+          "https://headlinesbriefing.substack.com/p/public-and-private-markets-saturday-dce"
+        ],
+        [
+          "Private equity deals, December 2026 (BuyoutDesk)",
+          "https://www.buyoutdesk.com/archive/2026-12"
+        ],
+        [
+          "DuPont to buy medical packager Nelipak for $1.63B in cash (Dealroom)",
+          "https://dealroom.co/news/183743-dupont-to-buy-medical-packager-nelipak-for-1-63b-in-cash/"
+        ]
+      ]
+    },
     {
       "k": "Markets",
       "d": "Dec 24",
@@ -413,85 +453,118 @@
           "https://pro.thestreet.com/stock-market-today/hammack-expects-a-few-more-hikes-in-2027-as-the-hawkish-tally-grows"
         ]
       ]
-    },
-    {
-      "k": "Markets",
-      "d": "Dec 17",
-      "h": "S&P 500 jumps 3.2%, Nasdaq 4.1% as chips surge; Dow adds 1,057 points",
-      "w": "The S&P 500 rose 222.52 points (3.2%) to 7,196.60, the Dow gained 1,057.37 points (2.2%) to 48,973.79, the Nasdaq Composite climbed 971.68 points (4.1%) to 24,420.18 and the Russell 2000 added 2.3% to 2,667.86. Technology rose 5.71%: Nvidia +11.75%, Broadcom +7.87%, Alphabet +5.23%, Microsoft +4.00%. Every sector finished higher; consumer staples was weakest at +0.34%. The VIX fell 14.26% to 20.38. Micron rose 7.24% ahead of its report, then headlines had it lower after hours despite record quarterly results. The S&P 500 is still 7.96% below its Oct 6 record of 7,818.93.",
-      "m": "A one-day, chip-led jump recovers part of the week's losses but leaves the index below its record, and the 10-year yield near 4.97% keeps the rate backdrop tight.",
-      "a": "Interview point: explain why the Nasdaq (+4.1%) outran the Dow (+2.2%) when chips lead a rally.",
-      "s": [
-        [
-          "Stock Market Close Dec 17, 2026 (portfolio-terminal)",
-          "https://portfolio-terminal.com/markets/stock-market-close"
-        ],
-        [
-          "Stocks close sharply higher (The Company Chronicle)",
-          "https://thecompanychronicle.com/story/stocks-close-sp500-up-3-2-percent-nasdaq-4-1-percent-chips-december-17-2026"
-        ],
-        [
-          "How major US stock indexes fared Thursday 12/17/2026 (ABC News/AP)",
-          "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-thursday-12172026-139020454"
-        ]
-      ]
-    },
-    {
-      "k": "Markets",
-      "d": "Dec 16",
-      "h": "Tech rebound lifts S&P 500 1.2% as Micron and AMD surge; 10-year yield edges to 4.90%",
-      "w": "The S&P 500 rose 1.17% to 6,974.08, the Dow added 202.91 points to 47,916.42 and the Nasdaq gained 1.48% to 23,448.50, snapping a five-day Dow losing streak. Tech rose 2.99%: Micron +7.9% on an $8.5B Apple deal to make memory chips in the US, AMD +9.3%, Nvidia +3.4%. The Russell 2000 closed at 2,606.77 (+0.82%), the VIX fell to 23.77 and the 10-year yield rose about 6 bp to roughly 4.90%. November retail sales were flat, as expected. The S&P 500 is still 10.8% below its Oct 6 record of 7,818.93.",
-      "m": "One day of chip-led buying did not change the rate backdrop: yields are rising while the Fed signals more hikes.",
-      "a": "Interview point: explain why a supply deal like Apple-Micron moves a supplier's stock more than the whole index.",
-      "s": [
-        [
-          "Stock Market Close Dec 16, 2026 (portfolio-terminal)",
-          "https://portfolio-terminal.com/markets/stock-market-close/december-16-2026"
-        ],
-        [
-          "Wall Street rebounds as tech rallies (Eurasia Business News)",
-          "https://eurasiabusinessnews.com/2026/12/17/stock-market-at-close-december-16-2026-nasdaq-jumps-1-5-as-micron-apple-deal-sparks-tech-rebound/"
-        ]
-      ]
     }
   ],
   "NEWS_QUIZ": [
     [
-      "Core PCE rose to 3.4% year over year, above the 3.3% survey forecast. What does hotter-than-expected inflation usually do to Fed rate-hike odds?",
+      "The 10-year Treasury yield was 5.04% on Dec 28. In a DCF, what does a higher discount rate do to enterprise value, all else equal?",
       [
-        "Raises them",
-        "Lowers them",
+        "Lowers it",
+        "Raises it",
         "Has no effect",
-        "Ends the meeting calendar"
+        "Doubles terminal growth"
       ],
       0,
-      "Higher inflation pushes the Fed toward more hikes to cool prices."
+      "Future cash flows are discounted more heavily, so present value falls."
     ],
     [
-      "Higher interest rates make debt more expensive. How do they affect an LBO's returns, all else equal?",
+      "Ares is taking XPLR Infrastructure private at $11 a unit, about double its last close. What is a take-private?",
       [
-        "They lower them",
-        "They raise them",
-        "They remove the need for equity",
-        "They only change taxes"
+        "A buyer acquires all public shares and delists the company",
+        "A company issues new shares",
+        "A company spins off a unit",
+        "A bank lends against stock"
       ],
       0,
-      "More interest cost means less cash flow to repay debt, so returns fall."
+      "A take-private buys out public shareholders so the company is no longer listed."
     ],
     [
-      "The 10-year minus 2-year yield spread narrowed from 0.74% to 0.17% in 2026. What does a flatter curve do to banks that borrow short and lend long?",
+      "DuPont is paying about 15x forecast adjusted EBITDA for Nelipak. What does a higher EV/EBITDA multiple signal about the price paid?",
       [
-        "Squeezes their lending spread",
-        "Widens their spread",
-        "Removes credit risk",
-        "Raises the share count"
+        "A richer price per dollar of earnings",
+        "A cheaper price",
+        "No change in price",
+        "That EBITDA is negative"
       ],
       0,
-      "Short-term funding costs rise toward long-term lending yields, so the spread banks earn shrinks."
+      "A higher multiple means the buyer pays more for each dollar of EBITDA."
     ]
   ],
-  "DEALS_DATE": "Dec 22, 2026",
+  "DEALS_DATE": "Dec 29, 2026",
   "DEALS": [
+    {
+      "id": "d79",
+      "buyer": "Renesas",
+      "target": "Aras (from GI Partners)",
+      "value": "$2.25B",
+      "usd": 2.25,
+      "date": "Reported Dec 26, 2026",
+      "terms": [
+        "$2.25 billion in cash",
+        "Seller: GI Partners, invested since 2021 (Headlines Briefing)"
+      ],
+      "what": "Renesas agreed to buy Aras from GI Partners for $2.25 billion in cash.",
+      "why": "The sale ends GI Partners' stake in Aras, which began in 2021, a hold of roughly five years.",
+      "say": "\"Renesas is buying Aras from GI Partners for $2.25 billion in cash, ending GI's stake held since 2021.\"",
+      "src": [
+        [
+          "Public & Private Markets: Saturday, December 26, 2026 (Headlines Briefing)",
+          "https://headlinesbriefing.substack.com/p/public-and-private-markets-saturday-dce"
+        ]
+      ],
+      "q": [
+        [
+          "GI Partners invested in Aras in 2021 and is now selling. What is this called for a private equity firm?",
+          [
+            "An exit",
+            "An LBO",
+            "A recapitalization",
+            "A spin-off"
+          ],
+          0,
+          "Selling a portfolio company to realize returns is an exit."
+        ]
+      ]
+    },
+    {
+      "id": "d78",
+      "buyer": "DuPont",
+      "target": "Nelipak (from Kohlberg)",
+      "value": "$1.625B",
+      "usd": 1.625,
+      "date": "Reported Dec 26, 2026",
+      "terms": [
+        "$1.625 billion in cash",
+        "About 15x Nelipak's 2026 forecast adjusted EBITDA",
+        "Seller: Kohlberg (Headlines Briefing)"
+      ],
+      "what": "DuPont agreed to buy medical packager Nelipak from private equity firm Kohlberg for $1.625 billion in cash.",
+      "why": "The price is about 15x Nelipak's 2026 forecast adjusted EBITDA, a full multiple for a sponsor-owned carve-out sold to a strategic buyer.",
+      "say": "\"DuPont is buying Nelipak from Kohlberg for $1.625 billion, about 15 times forecast 2026 adjusted EBITDA.\"",
+      "src": [
+        [
+          "Public & Private Markets: Saturday, December 26, 2026 (Headlines Briefing)",
+          "https://headlinesbriefing.substack.com/p/public-and-private-markets-saturday-dce"
+        ],
+        [
+          "DuPont to buy medical packager Nelipak for $1.63B in cash (Dealroom)",
+          "https://dealroom.co/news/183743-dupont-to-buy-medical-packager-nelipak-for-1-63b-in-cash/"
+        ]
+      ],
+      "q": [
+        [
+          "Nelipak sells for $1.625B at about 15x forecast 2026 adjusted EBITDA. About how much adjusted EBITDA is that?",
+          [
+            "About $108M",
+            "About $15M",
+            "About $24B",
+            "About $1.6B"
+          ],
+          0,
+          "$1.625B divided by 15 is roughly $108M."
+        ]
+      ]
+    },
     {
       "id": "d77",
       "buyer": "Capital One Financial",
@@ -814,43 +887,6 @@
       ]
     },
     {
-      "id": "d68",
-      "buyer": "Hershey",
-      "target": "BUILT Brands",
-      "value": "$2.8B + up to $400M",
-      "usd": 2.8,
-      "date": "Dec 3, 2026",
-      "terms": [
-        "$2.8 billion cash",
-        "Up to $400 million contingent",
-        "About 5.6x projected sales",
-        "Houlihan Lokey advised BUILT",
-        "Expected close Q1 2027"
-      ],
-      "what": "Hershey agreed to buy protein-bar maker BUILT Brands for $2.8 billion in cash plus up to $400 million in contingent payments.",
-      "why": "BUILT is the No. 2 U.S. protein bar brand by measured retail sales and expects about $500 million of 2026 net sales, up roughly 17%.",
-      "say": "\"Hershey is paying about 5.6 times projected sales, and the net price is about $2.3 billion after expected tax benefits.\"",
-      "src": [
-        [
-          "Utah Business (Dec 3)",
-          "https://www.utahbusiness.com/industry/2026/12/03/hershey-to-buy-utahs-built-brands-in-28-billion-deal/"
-        ]
-      ],
-      "q": [
-        [
-          "Part of Hershey's price is contingent. What does that mean?",
-          [
-            "It is paid only if agreed targets are met",
-            "It is a breakup fee",
-            "It is a dividend",
-            "It is already paid"
-          ],
-          0,
-          "Contingent payments are extra price tied to future performance."
-        ]
-      ]
-    },
-    {
       "id": "d65",
       "buyer": "Balchem",
       "target": "Everwell Health (RoundTable-backed)",
@@ -883,42 +919,6 @@
           ],
           0,
           "An earnout pays more only if the target hits agreed targets."
-        ]
-      ]
-    },
-    {
-      "id": "d64",
-      "buyer": "KKR",
-      "target": "Ichibanya",
-      "value": "~$1.06B (about 169B yen)",
-      "usd": 1.06,
-      "date": "Dec 1, 2026",
-      "terms": [
-        "Tender offer at 1,250 yen per share, a 3.6% premium to Monday's 1,206 yen close",
-        "After the tender, Ichibanya buys out House Foods at 873 yen per share",
-        "Total about 169 billion yen per Bloomberg calculations",
-        "Tender expected to start around late January"
-      ],
-      "what": "KKR plans a tender offer to take Japanese curry restaurant operator Ichibanya, owner of CoCo Ichibanya, private.",
-      "why": "Bloomberg said overseas private equity firms have been buying Japanese fast-food chains as governance reforms push listed companies to go private.",
-      "say": "\"The premium is only 3.6% because the stock already jumped two weeks ago on the report that KKR was preferred bidder, and the board endorsed the offer.\"",
-      "src": [
-        [
-          "Bloomberg via Japan Times (Dec 1)",
-          "https://www.japantimes.co.jp/business/2026/12/01/companies/kkr-japan-curry-chain-ichibanya/"
-        ]
-      ],
-      "q": [
-        [
-          "KKR's offer is a 3.6% premium. Why so thin?",
-          [
-            "The shares had already run up on bidder reports",
-            "KKR is paying with debt only",
-            "House Foods blocked a higher price",
-            "Japan caps premiums"
-          ],
-          0,
-          "The share price already reflected the expected bid."
         ]
       ]
     },

@@ -6,42 +6,42 @@ The radar says what's hot, never what's true: every number in a video still need
 Samples: 25.
 
 ## ZEUS: ride now (core audience, before the peak)
-1. **JPMorgan** (SPIKE, news-volume + news-name, 25 samples) - "JPMorgan Facilitates $747M Payment to Syria: A Milestone for Financial Reconnection" https://news.google.com/search?q=JPMorgan
-2. **Goldman Sachs** (SPIKE, news-volume + news-name, 25 samples) - "Goldman Sachs Identifies Potential Federal Reserve Policy Shift as Key Driver of Equity Gains in 2027" https://news.google.com/search?q=Goldman%20Sachs
-3. **Gratitude in the Time of Private Equity** (RISING, hackernews, 2 samples) https://news.ycombinator.com/item?id=51098599
+1. **Goldman Sachs** (SPIKE, news-volume + news-name, 25 samples) - "Goldman Sachs CEO delivers a blunt warning behind closed doors" https://news.google.com/search?q=Goldman%20Sachs
+2. **Nasdaq** (EARLY, news-name, 21 samples) - "American Rare Earths bolsters board ahead of Nasdaq listing" https://news.google.com/search?q=Nasdaq
+3. **NYSE** (EARLY, news-name, 20 samples) - "Goldman Sachs: I'm Willing To Pay A Premium For Its Earnings (NYSE:GS)" https://news.google.com/search?q=NYSE
 
 ## ZEUS: last call (peak is close)
-1. **private equity blue star donuts** (LAST CALL, autocomplete, 3 samples) https://www.google.com/search?q=private%20equity%20blue%20star%20donuts
+1. **Gratitude in the Time of Private Equity** (LAST CALL, hackernews, 3 samples) https://news.ycombinator.com/item?id=51098599
 
 ## Board
 | Stage | Topic | Growth | Call | Fit | Sources | Based on | Source URL |
 |---|---|---|---|---|---|---|---|
 | EARLY | Economy of Cuba | +1058666%/day | ride now | near | wikipedia | daily history | https://en.wikipedia.org/wiki/Economy_of_Cuba |
-| SPIKE | JPMorgan | +312%/day | ride now | core | news-volume, news-name | 25 samples | https://news.google.com/search?q=JPMorgan |
-| SPIKE | Goldman Sachs | +95%/day | ride now | core | news-volume, news-name | 25 samples | https://news.google.com/search?q=Goldman%20Sachs |
+| SPIKE | Goldman Sachs | +467%/day | ride now | core | news-volume, news-name | 25 samples | https://news.google.com/search?q=Goldman%20Sachs |
+| EARLY | $PANW | +13013576%/day | ride now | near | ticker, stocktwits | 8 samples | https://finance.yahoo.com/quote/PANW |
+| EARLY | Nasdaq | +388%/day | ride now | core | news-name | 21 samples | https://news.google.com/search?q=Nasdaq |
+| RISING | Top Analysts Say Buy 6 Stocks Ahead of 2027 | +8837%/day | ride now | near | youtube | 2 samples | https://youtube.com/watch?v=0Ah1Egd1UvQ |
 | EARLY | Student List | +32%/day | ride now | near | wikipedia | daily history | https://en.wikipedia.org/wiki/Student_List |
-| EARLY | Invest in Movies? Know These 3 Risks Before You Start! Ep.114 Ft.Vivek | +217872%/day | ride now | near | youtube | 8 samples | https://youtube.com/watch?v=M_FPlynvuvQ |
-| RISING | Gratitude in the Time of Private Equity | +763%/day | ride now | core | hackernews | 2 samples | https://news.ycombinator.com/item?id=51098599 |
-| EARLY | Merger | +249%/day | ride now | core | news-name | 24 samples | https://news.google.com/search?q=Merger |
-| EARLY | JPMorgan Chase | +258%/day | ride now | core | news-name | 25 samples | https://news.google.com/search?q=JPMorgan%20Chase |
-| EARLY | $IONQ | +1710%/day | ride now | near | ticker, stocktwits | 13 samples | https://finance.yahoo.com/quote/IONQ |
-| EARLY | JPM | +184%/day | ride now | core | news-name | 24 samples | https://news.google.com/search?q=JPM |
-| EARLY | Private | +170%/day | ride now | core | news-name | 24 samples | https://news.google.com/search?q=Private |
-| NEW | 💰 Bankers Make MORE From THIS Than Salary?! | +0%/day | watch / ride | core | youtube | 1 sample | https://youtube.com/watch?v=i8IeIFFMkFI |
-| NEW | OICL AO Recruitment 2027 Notification OUT / Vacancy, Eligibility & Com | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=uw6KyxV6qiI |
-| NEW | Bank Exams 2027 English Foundation Batch🔥/ Complete English Roadmap / | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=fToHt4wQ7cs |
-| NEW | IDFC FIRST Bank vs Karur Vysya Bank: Can IDFC Repeat KVB's Turnaround? | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=fZcIYy7-mf8 |
-| EARLY | $SPCX | +184%/day | ride now | near | ticker, stocktwits | 25 samples | https://finance.yahoo.com/quote/SPCX |
-| EARLY | $MU | +15955%/day | ride now | near | stocktwits | 6 samples | https://stocktwits.com/symbol/MU |
-| EARLY | Healthcare Conference | +333%/day | ride now | near | news-name | 21 samples | https://news.google.com/search?q=Healthcare%20Conference |
+| EARLY | $GLD | +4608%/day | ride now | near | ticker, stocktwits | 13 samples | https://finance.yahoo.com/quote/GLD |
+| EARLY | NYSE | +216%/day | ride now | core | news-name | 20 samples | https://news.google.com/search?q=NYSE |
+| EARLY | Merger | +316%/day | ride now | core | news-name | 25 samples | https://news.google.com/search?q=Merger |
+| EARLY | IPOs | +342%/day | ride now | core | news-name | 17 samples | https://news.google.com/search?q=IPOs |
+| EARLY | Invest in Movies? Know These 3 Risks Before You Start! Ep.114 Ft.Vivek | +13427%/day | ride now | near | youtube | 9 samples | https://youtube.com/watch?v=M_FPlynvuvQ |
+| EARLY | Private | +234%/day | ride now | core | news-name | 25 samples | https://news.google.com/search?q=Private |
+| LAST CALL | Gratitude in the Time of Private Equity | +54%/day | peak in ~2 h | core | hackernews | 3 samples | https://news.ycombinator.com/item?id=51098599 |
+| SPIKE | Wall Street layoffs | +83%/day | ride now | core | news-volume | 25 samples | https://news.google.com/search?q=Wall%20Street%20layoffs |
+| NEW | 3 Cr in 10 yrs - How much should you Invest by age? | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=wPzAbSM4lzc |
+| EARLY | $CSCO | +195%/day | ride now | near | ticker, stocktwits | 25 samples | https://finance.yahoo.com/quote/CSCO |
+| NEW | Top 1% Analyst Says BUY These 2 Industrial Stocks | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=tEQGfw8JgYQ |
+| NEW | 🏦 Average Mock Interviewer, Goldman Offer | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=5a6ZeeGTd4k |
 
 ## Too late (peaked or fading: do not chase)
 - Breaking Down My $39,000 Salary In Tokyo, Japan | The Pay Check (PEAK, youtube)
 - The Economy Is Breaking Where Nobody Is Looking (PEAK, youtube)
-- Private Equity Careers: Pay, Hours, Carry, and the Real Trade-Offs #shorts (PEAK, youtube)
 - AI and the Future of Finance Careers | King's College London (PEAK, youtube)
 - Which Finance Jobs Will AI Replace First? Skills to Learn Now (PEAK, youtube)
+- WSJ’s Take On the Year: Top Stocks & What Could Break Markets in 2027 (PEAK, youtube)
 - Daily Stock Market News (28 December 2026): Gold Loan Stress, AMCA Fighter Jet, Xerox Doubles (PEAK, youtube)
 
-Sources that answered: autocomplete, yahoo-trending, google-trends, bluesky, stocktwits, hackernews, wikipedia, youtube, mastodon, google-news. Signals: autocomplete 73, ticker 15, google-trends 10, bluesky 10, stocktwits 20, youtube 62, news-volume 10, hackernews 1, wikipedia 5, mastodon 12, news-name 15.
+Sources that answered: autocomplete, google-trends, bluesky, yahoo-trending, stocktwits, hackernews, youtube, wikipedia, mastodon, google-news. Signals: autocomplete 73, google-trends 10, bluesky 10, ticker 15, stocktwits 20, youtube 60, news-volume 10, hackernews 1, wikipedia 5, mastodon 12, news-name 15.
 

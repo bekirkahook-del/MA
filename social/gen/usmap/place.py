@@ -2,7 +2,7 @@
   python place.py spec.json        -> writes the file named in map.labels: {"TX":[x, y, "v"|"h", logo px, pay px, 1 if the pay sits in a tag], ...} (screen spots, v = logo over pay, h = side by side)
 States in map.side get a chip off the map instead; their entry is the point the line starts from. Needs shapely."""
 import json,sys,math,os,numpy as np,shapely
-from shapely.geometry import Polygon,box; from shapely.affinity import translate; from shapely.ops import unary_union
+from shapely.geometry import Polygon,box; from shapely.affinity import translate; from shapely.ops import unary_union,polylabel
 D=json.load(open(sys.argv[1],encoding='utf-8')); M=D['map']; R={r['state']:r for r in D['rows']}
 G=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'states.json'))); t=math.radians(M['tilt']); s=M['scale']
 flat={k:unary_union([Polygon([(M['sx']+s*(x-M['cx']),M['sy']+s*(y-M['cy'])*math.cos(t)) for x,y in r]).buffer(0) for r in rs]) for k,rs in G.items()}
@@ -54,5 +54,9 @@ for _,k,V in sorted(weak,key=lambda w:w[0]):
     l=tag(V,R[k]['pay'],busy)
     if l: out[k]=l; busy+=rects(k,l)
     else: print('NO ROOM:',k)
+for k,l in out.items():                                       # a side state's dot must not hide under a neighbor's tag: move it to the open part of the state
+    if l[2]=='c' and any(q[0]-5<l[0]<q[2]+5 and q[1]-5<l[1]<q[3]+5 for q in busy):
+        F=seen(k).difference(unary_union([box(q[0]-5,q[1]-5,q[2]+5,q[3]+5) for q in busy])); F=max(getattr(F,'geoms',[F]),key=lambda g:g.area)
+        if not F.is_empty: c=polylabel(F,1); l[0],l[1]=round(c.x,1),round(c.y,1); print('dot moved:',k,l[:2])
 json.dump(out,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..',M['labels']),'w'),separators=(',',':')); print(len(out),'of',len(R),'placed. Tags:',[(k,l[2:5]) for k,l in out.items() if len(l)>5])
 if len(out)<len(R): sys.exit(2)

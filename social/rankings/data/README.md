@@ -34,3 +34,7 @@ Business grads' pay at every school in five conferences, and pay by major, from 
 The best paid finance program in each state: median pay 1 year after a bachelor's in finance, from the same two College Scorecard files. Made by `social/rankings/finstates.py` (322 programs, 30+ grads counted in the pay number, public and nonprofit). Checked against the government's live site: 49 of 49 numbers and grad counts the same.
 Blank: Alaska, Montana, Vermont. Not in it: schools that file every student under general business (Michigan, UVA, Berkeley, Indiana, USC, Emory, UNC, William & Mary).
 `pick_*` = Ohio State, Bekir's home pick for Ohio ("Make Ohio b osu"). It is not the top number: Miami (Ohio) is. Always star it and name Miami on the slide.
+
+## acctstates.csv (Dec 29, 2026)
+Same as finstates.csv for accounting (code 52.03): run `finstates.py` with `accounting` at the end. 362 programs, 49 places. Checked against the government's live site: 50 of 50 the same. Blank: Montana, D.C. Not in it: schools that file everyone under general business (Michigan, UVA, Berkeley, Indiana, UNC).
+Trap fixed: the raw file repeats the main campus's number on every branch, so WVU Tech "won" West Virginia with WVU's number. The script now keeps the main campus only. Finance winners did not change, only its program count (322 to 307).

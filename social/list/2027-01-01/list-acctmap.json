@@ -1,0 +1,1150 @@
+{
+ "key": "list-acctmap",
+ "format": "list",
+ "layout": "map",
+ "askedHook": true,
+ "hook": "THE COLLEGE WHERE ACCOUNTING MAJORS MAKE THE MOST IN EACH STATE",
+ "hookSize": 78,
+ "title": "Where Accounting Majors<br>Make The <em>Most</em> In Each State",
+ "titleSize": 70,
+ "subtitle": "Median pay 1 year after graduation. Taller state = bigger pay",
+ "rows": [
+  {
+   "state": "CA",
+   "place": "California",
+   "logo": "scu.edu",
+   "name": "Santa Clara",
+   "pay": "$88K",
+   "v": 88.383,
+   "cells": [
+    "$88K"
+   ]
+  },
+  {
+   "state": "PA",
+   "place": "Pennsylvania",
+   "logo": "bucknell.edu",
+   "name": "Bucknell",
+   "pay": "$87K",
+   "v": 87.15,
+   "cells": [
+    "$87K"
+   ]
+  },
+  {
+   "state": "MA",
+   "place": "Massachusetts",
+   "logo": "bc.edu",
+   "name": "Boston College",
+   "pay": "$85K",
+   "v": 85.089,
+   "cells": [
+    "$85K"
+   ]
+  },
+  {
+   "state": "NY",
+   "place": "New York",
+   "logo": "binghamton.edu",
+   "name": "Binghamton",
+   "pay": "$82K",
+   "v": 81.789,
+   "cells": [
+    "$82K"
+   ]
+  },
+  {
+   "state": "IN",
+   "place": "Indiana",
+   "logo": "nd.edu",
+   "name": "Notre Dame",
+   "pay": "$81K",
+   "v": 81.226,
+   "cells": [
+    "$81K"
+   ]
+  },
+  {
+   "state": "NJ",
+   "place": "New Jersey",
+   "logo": "tcnjathletics.com",
+   "name": "TCNJ",
+   "pay": "$81K",
+   "v": 80.569,
+   "cells": [
+    "$81K"
+   ]
+  },
+  {
+   "state": "CT",
+   "place": "Connecticut",
+   "logo": "uconn.edu",
+   "name": "UConn",
+   "pay": "$80K",
+   "v": 79.778,
+   "cells": [
+    "$80K"
+   ]
+  },
+  {
+   "state": "IL",
+   "place": "Illinois",
+   "logo": "illinois.edu",
+   "name": "Illinois",
+   "pay": "$79K",
+   "v": 78.92,
+   "cells": [
+    "$79K"
+   ]
+  },
+  {
+   "state": "RI",
+   "place": "Rhode Island",
+   "logo": "providence.edu",
+   "name": "Providence",
+   "pay": "$79K",
+   "v": 78.9,
+   "cells": [
+    "$79K"
+   ]
+  },
+  {
+   "state": "DE",
+   "place": "Delaware",
+   "logo": "udel.edu",
+   "name": "Delaware",
+   "pay": "$77K",
+   "v": 76.731,
+   "cells": [
+    "$77K"
+   ]
+  },
+  {
+   "state": "TX",
+   "place": "Texas",
+   "logo": "baylor.edu",
+   "name": "Baylor",
+   "pay": "$75K",
+   "v": 75.366,
+   "cells": [
+    "$75K"
+   ]
+  },
+  {
+   "state": "UT",
+   "place": "Utah",
+   "logo": "byu.edu",
+   "name": "BYU",
+   "pay": "$75K",
+   "v": 75.12,
+   "cells": [
+    "$75K"
+   ]
+  },
+  {
+   "state": "VA",
+   "place": "Virginia",
+   "logo": "vt.edu",
+   "name": "Virginia Tech",
+   "pay": "$75K",
+   "v": 74.516,
+   "cells": [
+    "$75K"
+   ]
+  },
+  {
+   "state": "MD",
+   "place": "Maryland",
+   "logo": "umd.edu",
+   "name": "Maryland",
+   "pay": "$74K",
+   "v": 73.524,
+   "cells": [
+    "$74K"
+   ]
+  },
+  {
+   "state": "IA",
+   "place": "Iowa",
+   "logo": "uiowa.edu",
+   "name": "Iowa",
+   "pay": "$73K",
+   "v": 73.222,
+   "cells": [
+    "$73K"
+   ]
+  },
+  {
+   "state": "GA",
+   "place": "Georgia",
+   "logo": "georgiadogs.com",
+   "name": "Georgia",
+   "pay": "$71K",
+   "v": 70.952,
+   "cells": [
+    "$71K"
+   ]
+  },
+  {
+   "state": "OK",
+   "place": "Oklahoma",
+   "logo": "ou.edu",
+   "name": "Oklahoma",
+   "pay": "$71K",
+   "v": 70.76,
+   "cells": [
+    "$71K"
+   ]
+  },
+  {
+   "state": "MN",
+   "place": "Minnesota",
+   "logo": "umn.edu",
+   "name": "Minnesota",
+   "pay": "$71K",
+   "v": 70.699,
+   "cells": [
+    "$71K"
+   ]
+  },
+  {
+   "state": "NE",
+   "place": "Nebraska",
+   "logo": "creighton.edu",
+   "name": "Creighton",
+   "pay": "$70K",
+   "v": 70.449,
+   "cells": [
+    "$70K"
+   ]
+  },
+  {
+   "state": "MO",
+   "place": "Missouri",
+   "logo": "missouri.edu",
+   "name": "Missouri",
+   "pay": "$70K",
+   "v": 70.405,
+   "cells": [
+    "$70K"
+   ]
+  },
+  {
+   "state": "WA",
+   "place": "Washington",
+   "logo": "washington.edu",
+   "name": "Washington",
+   "pay": "$70K",
+   "v": 70.384,
+   "cells": [
+    "$70K"
+   ],
+   "badge": [
+    "W",
+    "#4B2E83",
+    "#E8D3A2"
+   ]
+  },
+  {
+   "state": "FL",
+   "place": "Florida",
+   "logo": "fsu.edu",
+   "name": "Florida State",
+   "pay": "$70K",
+   "v": 69.667,
+   "cells": [
+    "$70K"
+   ]
+  },
+  {
+   "state": "WI",
+   "place": "Wisconsin",
+   "logo": "marquette.edu",
+   "name": "Marquette",
+   "pay": "$70K",
+   "v": 69.572,
+   "cells": [
+    "$70K"
+   ]
+  },
+  {
+   "state": "OR",
+   "place": "Oregon",
+   "logo": "osubeavers.com",
+   "name": "Oregon State",
+   "pay": "$68K",
+   "v": 67.692,
+   "cells": [
+    "$68K"
+   ]
+  },
+  {
+   "state": "OH",
+   "place": "Ohio",
+   "logo": "osu.edu",
+   "name": "Ohio State*",
+   "pay": "$67K*",
+   "v": 66.912,
+   "cells": [
+    "$67K"
+   ]
+  },
+  {
+   "state": "VT",
+   "place": "Vermont",
+   "logo": "champlain.edu",
+   "name": "Champlain",
+   "pay": "$67K",
+   "v": 66.879,
+   "cells": [
+    "$67K"
+   ]
+  },
+  {
+   "state": "AZ",
+   "place": "Arizona",
+   "logo": "arizona.edu",
+   "name": "Arizona",
+   "pay": "$67K",
+   "v": 66.599,
+   "cells": [
+    "$67K"
+   ]
+  },
+  {
+   "state": "AL",
+   "place": "Alabama",
+   "logo": "auburn.edu",
+   "name": "Auburn",
+   "pay": "$67K",
+   "v": 66.574,
+   "cells": [
+    "$67K"
+   ]
+  },
+  {
+   "state": "AR",
+   "place": "Arkansas",
+   "logo": "uark.edu",
+   "name": "Arkansas",
+   "pay": "$66K",
+   "v": 65.922,
+   "cells": [
+    "$66K"
+   ]
+  },
+  {
+   "state": "MI",
+   "place": "Michigan",
+   "logo": "msu.edu",
+   "name": "Michigan State",
+   "pay": "$66K",
+   "v": 65.532,
+   "cells": [
+    "$66K"
+   ]
+  },
+  {
+   "state": "CO",
+   "place": "Colorado",
+   "logo": "msudenver.edu",
+   "name": "MSU Denver",
+   "pay": "$65K",
+   "v": 64.931,
+   "cells": [
+    "$65K"
+   ]
+  },
+  {
+   "state": "SC",
+   "place": "South Carolina",
+   "logo": "gamecocksonline.com",
+   "name": "South Carolina",
+   "pay": "$65K",
+   "v": 64.739,
+   "cells": [
+    "$65K"
+   ]
+  },
+  {
+   "state": "NC",
+   "place": "North Carolina",
+   "logo": "ncsu.edu",
+   "name": "NC State",
+   "pay": "$64K",
+   "v": 64.01,
+   "cells": [
+    "$64K"
+   ]
+  },
+  {
+   "state": "ND",
+   "place": "North Dakota",
+   "logo": "und.edu",
+   "name": "North Dakota",
+   "pay": "$64K",
+   "v": 63.917,
+   "cells": [
+    "$64K"
+   ]
+  },
+  {
+   "state": "TN",
+   "place": "Tennessee",
+   "logo": "mtsu.edu",
+   "name": "Middle Tenn.",
+   "pay": "$64K",
+   "v": 63.848,
+   "cells": [
+    "$64K"
+   ]
+  },
+  {
+   "state": "NV",
+   "place": "Nevada",
+   "logo": "nevadawolfpack.com",
+   "name": "Nevada",
+   "pay": "$64K",
+   "v": 63.623,
+   "cells": [
+    "$64K"
+   ]
+  },
+  {
+   "state": "KS",
+   "place": "Kansas",
+   "logo": "ku.edu",
+   "name": "Kansas",
+   "pay": "$63K",
+   "v": 63.395,
+   "cells": [
+    "$63K"
+   ]
+  },
+  {
+   "state": "KY",
+   "place": "Kentucky",
+   "logo": "uky.edu",
+   "name": "Kentucky",
+   "pay": "$62K",
+   "v": 62.046,
+   "cells": [
+    "$62K"
+   ]
+  },
+  {
+   "state": "ID",
+   "place": "Idaho",
+   "logo": "byui.edu",
+   "name": "BYU-Idaho",
+   "pay": "$61K",
+   "v": 61.152,
+   "cells": [
+    "$61K"
+   ]
+  },
+  {
+   "state": "MS",
+   "place": "Mississippi",
+   "logo": "olemiss.edu",
+   "name": "Ole Miss",
+   "pay": "$60K",
+   "v": 60.424,
+   "cells": [
+    "$60K"
+   ]
+  },
+  {
+   "state": "AK",
+   "place": "Alaska",
+   "logo": "goseawolves.com",
+   "name": "UA Anchorage",
+   "pay": "$59K",
+   "v": 59.334,
+   "cells": [
+    "$59K"
+   ]
+  },
+  {
+   "state": "NH",
+   "place": "New Hampshire",
+   "logo": "snhupenmen.com",
+   "name": "Southern NH",
+   "pay": "$57K",
+   "v": 57.136,
+   "cells": [
+    "$57K"
+   ]
+  },
+  {
+   "state": "WY",
+   "place": "Wyoming",
+   "logo": "uwyo.edu",
+   "name": "Wyoming",
+   "pay": "$56K",
+   "v": 56.481,
+   "cells": [
+    "$56K"
+   ]
+  },
+  {
+   "state": "SD",
+   "place": "South Dakota",
+   "logo": "usfcougars.com",
+   "name": "Sioux Falls",
+   "pay": "$56K",
+   "v": 56.018,
+   "cells": [
+    "$56K"
+   ]
+  },
+  {
+   "state": "WV",
+   "place": "West Virginia",
+   "logo": "wvu.edu",
+   "name": "West Virginia",
+   "pay": "$55K",
+   "v": 54.731,
+   "cells": [
+    "$55K"
+   ]
+  },
+  {
+   "state": "HI",
+   "place": "Hawaii",
+   "logo": "hawaiiathletics.com",
+   "name": "Hawaii",
+   "pay": "$54K",
+   "v": 54.344,
+   "cells": [
+    "$54K"
+   ]
+  },
+  {
+   "state": "ME",
+   "place": "Maine",
+   "logo": "umaine.edu",
+   "name": "Maine",
+   "pay": "$54K",
+   "v": 53.853,
+   "cells": [
+    "$54K"
+   ]
+  },
+  {
+   "state": "LA",
+   "place": "Louisiana",
+   "logo": "lsu.edu",
+   "name": "LSU",
+   "pay": "$53K",
+   "v": 53.475,
+   "cells": [
+    "$53K"
+   ]
+  },
+  {
+   "state": "NM",
+   "place": "New Mexico",
+   "logo": "nmstatesports.com",
+   "name": "New Mexico St.",
+   "pay": "$51K",
+   "v": 50.627,
+   "cells": [
+    "$51K"
+   ]
+  }
+ ],
+ "map": {
+  "img": "social/gen/usmap/acctmap.jpg",
+  "labels": "social/gen/usmap/acctmap.labels.json",
+  "big": {
+   "TX": 64,
+   "CA": 54
+  },
+  "sidePx": [
+   38,
+   23
+  ],
+  "w": 1080,
+  "h": 1350,
+  "tilt": 27,
+  "scale": 1.06,
+  "cx": 487,
+  "cy": 305,
+  "sx": 505,
+  "sy": 622,
+  "full": 200,
+  "max": 155,
+  "values": {
+   "CA": 88.383,
+   "PA": 87.15,
+   "MA": 85.089,
+   "NY": 81.789,
+   "IN": 81.226,
+   "NJ": 80.569,
+   "CT": 79.778,
+   "IL": 78.92,
+   "RI": 78.9,
+   "DE": 76.731,
+   "TX": 75.366,
+   "UT": 75.12,
+   "VA": 74.516,
+   "MD": 73.524,
+   "IA": 73.222,
+   "GA": 70.952,
+   "OK": 70.76,
+   "MN": 70.699,
+   "NE": 70.449,
+   "MO": 70.405,
+   "WA": 70.384,
+   "FL": 69.667,
+   "WI": 69.572,
+   "OR": 67.692,
+   "OH": 66.912,
+   "VT": 66.879,
+   "AZ": 66.599,
+   "AL": 66.574,
+   "AR": 65.922,
+   "MI": 65.532,
+   "CO": 64.931,
+   "SC": 64.739,
+   "NC": 64.01,
+   "ND": 63.917,
+   "TN": 63.848,
+   "NV": 63.623,
+   "KS": 63.395,
+   "KY": 62.046,
+   "ID": 61.152,
+   "MS": 60.424,
+   "AK": 59.334,
+   "NH": 57.136,
+   "WY": 56.481,
+   "SD": 56.018,
+   "WV": 54.731,
+   "HI": 54.344,
+   "ME": 53.853,
+   "LA": 53.475,
+   "NM": 50.627
+  },
+  "breaks": [
+   59.5,
+   64.5,
+   69.5,
+   79.5
+  ],
+  "colors": [
+   "#06402C",
+   "#0B7A50",
+   "#1FB878",
+   "#93EFC0",
+   "#F2A516"
+  ],
+  "blank": "#39434A",
+  "ink": [
+   "#fff",
+   "#fff",
+   "#04251A",
+   "#04251A",
+   "#04251A"
+  ],
+  "floor": "#05150F",
+  "theme": {
+   "tag": "#05251A",
+   "card": "16,66,46",
+   "card2": "5,28,20",
+   "ft": "3,17,12",
+   "bg": "#05150F",
+   "dim": "#A9CDBB"
+  },
+  "key": [
+   [
+    "#0E5239",
+    "Under $60K"
+   ],
+   [
+    "#1A8C5E",
+    "$60–64K"
+   ],
+   [
+    "#4CC68D",
+    "$65–69K"
+   ],
+   [
+    "#BFDFCE",
+    "$70–79K"
+   ],
+   [
+    "#F7A92B",
+    "$80K+"
+   ]
+  ],
+  "side": {
+   "VT": [
+    770,
+    318
+   ],
+   "NH": [
+    888,
+    290
+   ],
+   "MA": [
+    1032,
+    441,
+    "v"
+   ],
+   "RI": [
+    966,
+    530,
+    8
+   ],
+   "CT": [
+    966,
+    580,
+    15
+   ],
+   "NJ": [
+    966,
+    630,
+    21
+   ],
+   "DE": [
+    966,
+    680,
+    21
+   ],
+   "MD": [
+    966,
+    730,
+    21
+   ],
+   "HI": [
+    250,
+    884
+   ]
+  },
+  "notes": [
+   [
+    318,
+    395,
+    "no number"
+   ]
+  ]
+ },
+ "why": {
+  "layout": "grid",
+  "dark": {
+   "tag": "#05251A",
+   "card": "16,66,46",
+   "card2": "5,28,20",
+   "ft": "3,17,12",
+   "bg": "#05150F",
+   "dim": "#A9CDBB"
+  },
+  "title": "<em>Every State</em>, Ranked",
+  "subtitle": "In 22 states, the top accounting school out-earns the top finance school",
+  "nameSize": 22,
+  "rows": [
+   {
+    "rank": 1,
+    "logo": "scu.edu",
+    "name": "Santa Clara",
+    "sub": "California",
+    "right": "$88K",
+    "hot": true
+   },
+   {
+    "rank": 2,
+    "logo": "bucknell.edu",
+    "name": "Bucknell",
+    "sub": "Pennsylvania",
+    "right": "$87K",
+    "hot": true
+   },
+   {
+    "rank": 3,
+    "logo": "bc.edu",
+    "name": "Boston College",
+    "sub": "Massachusetts",
+    "right": "$85K",
+    "hot": true
+   },
+   {
+    "rank": 4,
+    "logo": "binghamton.edu",
+    "name": "Binghamton",
+    "sub": "New York",
+    "right": "$82K",
+    "hot": true
+   },
+   {
+    "rank": 5,
+    "logo": "nd.edu",
+    "name": "Notre Dame",
+    "sub": "Indiana",
+    "right": "$81K",
+    "hot": true
+   },
+   {
+    "rank": 6,
+    "logo": "tcnjathletics.com",
+    "name": "TCNJ",
+    "sub": "New Jersey",
+    "right": "$81K",
+    "hot": true
+   },
+   {
+    "rank": 7,
+    "logo": "uconn.edu",
+    "name": "UConn",
+    "sub": "Connecticut",
+    "right": "$80K",
+    "hot": true
+   },
+   {
+    "rank": 8,
+    "logo": "illinois.edu",
+    "name": "Illinois",
+    "sub": "Illinois",
+    "right": "$79K",
+    "hot": false
+   },
+   {
+    "rank": 9,
+    "logo": "providence.edu",
+    "name": "Providence",
+    "sub": "Rhode Island",
+    "right": "$79K",
+    "hot": false
+   },
+   {
+    "rank": 10,
+    "logo": "udel.edu",
+    "name": "Delaware",
+    "sub": "Delaware",
+    "right": "$77K",
+    "hot": false
+   },
+   {
+    "rank": 11,
+    "logo": "baylor.edu",
+    "name": "Baylor",
+    "sub": "Texas",
+    "right": "$75K",
+    "hot": false
+   },
+   {
+    "rank": 12,
+    "logo": "byu.edu",
+    "name": "BYU",
+    "sub": "Utah",
+    "right": "$75K",
+    "hot": false
+   },
+   {
+    "rank": 13,
+    "logo": "vt.edu",
+    "name": "Virginia Tech",
+    "sub": "Virginia",
+    "right": "$75K",
+    "hot": false
+   },
+   {
+    "rank": 14,
+    "logo": "umd.edu",
+    "name": "Maryland",
+    "sub": "Maryland",
+    "right": "$74K",
+    "hot": false
+   },
+   {
+    "rank": 15,
+    "logo": "uiowa.edu",
+    "name": "Iowa",
+    "sub": "Iowa",
+    "right": "$73K",
+    "hot": false
+   },
+   {
+    "rank": 16,
+    "logo": "georgiadogs.com",
+    "name": "Georgia",
+    "sub": "Georgia",
+    "right": "$71K",
+    "hot": false
+   },
+   {
+    "rank": 17,
+    "logo": "ou.edu",
+    "name": "Oklahoma",
+    "sub": "Oklahoma",
+    "right": "$71K",
+    "hot": false
+   },
+   {
+    "rank": 18,
+    "logo": "umn.edu",
+    "name": "Minnesota",
+    "sub": "Minnesota",
+    "right": "$71K",
+    "hot": false
+   },
+   {
+    "rank": 19,
+    "logo": "creighton.edu",
+    "name": "Creighton",
+    "sub": "Nebraska",
+    "right": "$70K",
+    "hot": false
+   },
+   {
+    "rank": 20,
+    "logo": "missouri.edu",
+    "name": "Missouri",
+    "sub": "Missouri",
+    "right": "$70K",
+    "hot": false
+   },
+   {
+    "rank": 21,
+    "logo": "washington.edu",
+    "name": "Washington",
+    "sub": "Washington",
+    "right": "$70K",
+    "hot": false,
+    "badge": [
+     "W",
+     "#4B2E83",
+     "#E8D3A2"
+    ]
+   },
+   {
+    "rank": 22,
+    "logo": "fsu.edu",
+    "name": "Florida State",
+    "sub": "Florida",
+    "right": "$70K",
+    "hot": false
+   },
+   {
+    "rank": 23,
+    "logo": "marquette.edu",
+    "name": "Marquette",
+    "sub": "Wisconsin",
+    "right": "$70K",
+    "hot": false
+   },
+   {
+    "rank": 24,
+    "logo": "osubeavers.com",
+    "name": "Oregon State",
+    "sub": "Oregon",
+    "right": "$68K",
+    "hot": false
+   },
+   {
+    "rank": 25,
+    "logo": "osu.edu",
+    "name": "Ohio State*",
+    "sub": "Ohio",
+    "right": "$67K*",
+    "hot": false
+   },
+   {
+    "rank": 26,
+    "logo": "champlain.edu",
+    "name": "Champlain",
+    "sub": "Vermont",
+    "right": "$67K",
+    "hot": false
+   },
+   {
+    "rank": 27,
+    "logo": "arizona.edu",
+    "name": "Arizona",
+    "sub": "Arizona",
+    "right": "$67K",
+    "hot": false
+   },
+   {
+    "rank": 28,
+    "logo": "auburn.edu",
+    "name": "Auburn",
+    "sub": "Alabama",
+    "right": "$67K",
+    "hot": false
+   },
+   {
+    "rank": 29,
+    "logo": "uark.edu",
+    "name": "Arkansas",
+    "sub": "Arkansas",
+    "right": "$66K",
+    "hot": false
+   },
+   {
+    "rank": 30,
+    "logo": "msu.edu",
+    "name": "Michigan State",
+    "sub": "Michigan",
+    "right": "$66K",
+    "hot": false
+   },
+   {
+    "rank": 31,
+    "logo": "msudenver.edu",
+    "name": "MSU Denver",
+    "sub": "Colorado",
+    "right": "$65K",
+    "hot": false
+   },
+   {
+    "rank": 32,
+    "logo": "gamecocksonline.com",
+    "name": "South Carolina",
+    "sub": "South Carolina",
+    "right": "$65K",
+    "hot": false
+   },
+   {
+    "rank": 33,
+    "logo": "ncsu.edu",
+    "name": "NC State",
+    "sub": "North Carolina",
+    "right": "$64K",
+    "hot": false
+   },
+   {
+    "rank": 34,
+    "logo": "und.edu",
+    "name": "North Dakota",
+    "sub": "North Dakota",
+    "right": "$64K",
+    "hot": false
+   },
+   {
+    "rank": 35,
+    "logo": "mtsu.edu",
+    "name": "Middle Tenn.",
+    "sub": "Tennessee",
+    "right": "$64K",
+    "hot": false
+   },
+   {
+    "rank": 36,
+    "logo": "nevadawolfpack.com",
+    "name": "Nevada",
+    "sub": "Nevada",
+    "right": "$64K",
+    "hot": false
+   },
+   {
+    "rank": 37,
+    "logo": "ku.edu",
+    "name": "Kansas",
+    "sub": "Kansas",
+    "right": "$63K",
+    "hot": false
+   },
+   {
+    "rank": 38,
+    "logo": "uky.edu",
+    "name": "Kentucky",
+    "sub": "Kentucky",
+    "right": "$62K",
+    "hot": false
+   },
+   {
+    "rank": 39,
+    "logo": "byui.edu",
+    "name": "BYU-Idaho",
+    "sub": "Idaho",
+    "right": "$61K",
+    "hot": false
+   },
+   {
+    "rank": 40,
+    "logo": "olemiss.edu",
+    "name": "Ole Miss",
+    "sub": "Mississippi",
+    "right": "$60K",
+    "hot": false
+   },
+   {
+    "rank": 41,
+    "logo": "goseawolves.com",
+    "name": "UA Anchorage",
+    "sub": "Alaska",
+    "right": "$59K",
+    "hot": false
+   },
+   {
+    "rank": 42,
+    "logo": "snhupenmen.com",
+    "name": "Southern NH",
+    "sub": "New Hampshire",
+    "right": "$57K",
+    "hot": false
+   },
+   {
+    "rank": 43,
+    "logo": "uwyo.edu",
+    "name": "Wyoming",
+    "sub": "Wyoming",
+    "right": "$56K",
+    "hot": false
+   },
+   {
+    "rank": 44,
+    "logo": "usfcougars.com",
+    "name": "Sioux Falls",
+    "sub": "South Dakota",
+    "right": "$56K",
+    "hot": false
+   },
+   {
+    "rank": 45,
+    "logo": "wvu.edu",
+    "name": "West Virginia",
+    "sub": "West Virginia",
+    "right": "$55K",
+    "hot": false
+   },
+   {
+    "rank": 46,
+    "logo": "hawaiiathletics.com",
+    "name": "Hawaii",
+    "sub": "Hawaii",
+    "right": "$54K",
+    "hot": false
+   },
+   {
+    "rank": 47,
+    "logo": "umaine.edu",
+    "name": "Maine",
+    "sub": "Maine",
+    "right": "$54K",
+    "hot": false
+   },
+   {
+    "rank": 48,
+    "logo": "lsu.edu",
+    "name": "LSU",
+    "sub": "Louisiana",
+    "right": "$53K",
+    "hot": false
+   },
+   {
+    "rank": 49,
+    "logo": "nmstatesports.com",
+    "name": "New Mexico St.",
+    "sub": "New Mexico",
+    "right": "$51K",
+    "hot": false
+   }
+  ],
+  "sourceLine": "* Ohio State is our home pick; Miami (Ohio) tops Ohio at $72K. Not here: schools with no separate accounting number, like Michigan, UVA and Indiana. Data: U.S. Dept. of Education."
+ },
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/finstates.py",
+ "sourceLine": "* Ohio State is our home pick; Miami (Ohio) tops Ohio at $72K. Accounting degrees, grads with federal aid, 30+ counted. Data: U.S. Dept. of Education.",
+ "caption": "The best paying accounting program in every state, 1 year out (Ohio is our home pick). In 22 states it beats the best finance program. Is yours one of them?\n\n#accounting #accountingmajor #cpa #college #salary"
+}

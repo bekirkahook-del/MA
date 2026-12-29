@@ -1,0 +1,412 @@
+rank,school,state,median_pay_1_year_out,median_pay_5_years_out,combines_campuses
+1,University of Pennsylvania,PA,154404,228201,no
+2,Washington University in St Louis,MO,108590,206525,no
+3,Wake Forest University,NC,116242,182268,no
+4,University of Notre Dame,IN,141543,175480,no
+5,Georgetown University,DC,126622,174282,no
+6,Boston College,MA,92127,154741,no
+7,Southern Methodist University,TX,93440,152428,no
+8,Fordham University,NY,91218,151428,no
+9,George Washington University,DC,78114,151129,no
+10,Villanova University,PA,90558,146896,no
+11,Lehigh University,PA,84219,141015,no
+12,University of Texas at Austin,TX,81536,140429,no
+13,Tulane University of Louisiana,LA,80282,140060,no
+14,University of Illinois Urbana-Champaign,IL,86669,134215,no
+15,University of San Francisco,CA,70026,133740,no
+16,Brigham Young University,UT,89500,132789,no
+17,American University,DC,76317,131818,no
+18,Texas Christian University,TX,81791,128004,no
+19,Santa Clara University,CA,88868,125893,no
+20,University of Miami,FL,79813,125814,no
+21,University of Maryland-College Park,MD,79340,125324,no
+22,Syracuse University,NY,80290,124129,no
+23,Miami University-Oxford,OH,72332,123613,no
+24,Illinois Wesleyan University,IL,66227,122479,no
+25,James Madison University,VA,71110,121170,no
+26,University of Wisconsin-Madison,WI,71913,119644,no
+27,University of Washington,WA,76160,119412,yes
+28,Bentley University,MA,77361,118085,no
+29,Elon University,NC,75885,117650,no
+30,Drexel University,PA,,116723,no
+31,Providence College,RI,75735,116544,no
+32,University of Utah,UT,72186,116355,no
+33,Pennsylvania State University,PA,69230,115485,yes
+34,University of Minnesota-Twin Cities,MN,72692,115402,no
+35,University of Connecticut,CT,73532,115169,yes
+36,Seattle University,WA,70516,115083,no
+37,Texas A&M University-College Station,TX,73192,113869,no
+38,Baylor University,TX,77600,113509,no
+39,Muhlenberg College,PA,67873,113507,no
+40,Fairfield University,CT,75667,113364,no
+41,University of Florida,FL,81782,112861,no
+42,University of Arizona,AZ,68684,112782,no
+43,Binghamton University,NY,78985,112484,no
+44,University of Delaware,DE,73286,112326,no
+45,Loyola Marymount University,CA,74882,111873,no
+46,Sacred Heart University,CT,68436,111763,no
+47,Howard University,DC,87804,111443,no
+48,Michigan State University,MI,71484,110548,no
+49,Stonehill College,MA,76810,110504,no
+50,Endicott College,MA,72355,109873,no
+51,Marquette University,WI,71150,109469,no
+52,Loyola University Chicago,IL,72192,109039,no
+53,Creighton University,NE,69833,108800,no
+54,University of Tulsa,OK,68944,108398,no
+55,University of San Diego,CA,71135,108232,no
+56,University of Dayton,OH,64890,108214,no
+57,Saint Anselm College,NH,65765,107715,no
+58,Siena University,NY,66840,107576,no
+59,University of Massachusetts-Amherst,MA,71584,106937,no
+60,Rutgers University-New Brunswick,NJ,75103,106915,yes
+61,Virginia Polytechnic Institute and State University,VA,71665,106877,no
+62,University of Georgia,GA,74200,105348,no
+63,University of Oklahoma,OK,65204,105209,no
+64,University of Denver,CO,68889,104656,no
+65,Manhattan University,NY,69107,104489,no
+66,Ohio State University,OH,69964,103876,no
+67,Menlo College,CA,71822,103710,no
+68,Abilene Christian University,TX,57507,103468,no
+69,Saint Joseph's University - Philadelphia,PA,65587,102711,no
+70,San Jose State University,CA,,102696,no
+71,Saint Edward's University,TX,60963,102383,no
+72,Saint Mary's University of Minnesota,MN,56086,102098,no
+73,Saint Louis University,MO,68072,101875,no
+74,Louisiana State University and Agricultural & Mechanical College,LA,65667,101304,no
+75,DePaul University,IL,70933,101145,no
+76,George Mason University,VA,65183,100994,no
+77,North Central College,IL,60009,100693,no
+78,Manhattanville University,NY,,100539,no
+79,Seton Hall University,NJ,63018,100411,no
+80,Gordon College,MA,,100331,no
+81,University of Pittsburgh,PA,68739,100148,yes
+82,Florida State University,FL,62381,100050,no
+83,Trinity University,TX,72138,99930,no
+84,Bryant University,RI,66971,99794,no
+85,University of St Thomas,MN,68672,99247,no
+86,Utah Valley University,UT,70145,98839,no
+87,Roger Williams University,RI,66562,98677,no
+88,St. John's University-New York,NY,58448,98636,no
+89,Quinnipiac University,CT,69388,98067,no
+90,University of South Carolina-Columbia,SC,69692,97909,no
+91,College of Charleston,SC,61455,97395,no
+92,Case Western Reserve University,OH,73573,97266,no
+93,Utah State University,UT,67388,96848,no
+94,Bradley University,IL,66266,96529,no
+95,University of Alabama,AL,62101,96451,no
+96,Point Loma Nazarene University,CA,63772,96406,no
+97,University of Arkansas,AR,61923,95984,no
+98,Texas Tech University,TX,67908,95825,no
+99,Salisbury University,MD,58526,95726,no
+100,Clemson University,SC,67685,95494,no
+101,Pace University,NY,68440,95410,no
+102,Salve Regina University,RI,52697,95388,no
+103,Jacksonville University,FL,,95116,no
+104,Capella University,MN,,95049,no
+105,Arizona State University,AZ,66711,94985,no
+106,Queens University of Charlotte,NC,,94599,no
+107,Brigham Young University-Idaho,ID,60282,94472,no
+108,University of Iowa,IA,67881,94395,no
+109,Southern New Hampshire University,NH,65606,93967,no
+110,St Bonaventure University,NY,46236,93921,no
+111,Aurora University,IL,59426,93709,no
+112,University of Scranton,PA,66207,93545,no
+113,John Carroll University,OH,64488,93430,no
+114,Hofstra University,NY,65360,93401,no
+115,DeSales University,PA,57538,93168,no
+116,La Salle University,PA,60538,93136,no
+117,Lake Forest College,IL,69803,92997,no
+118,Ouachita Baptist University,AR,60608,92763,no
+119,San Diego State University,CA,59206,92275,no
+120,Kennesaw State University,GA,60273,92259,no
+121,Illinois State University,IL,62209,92250,no
+122,Iona University,NY,55893,91833,no
+123,Benedictine University,IL,64600,91656,no
+124,University of Kansas,KS,66413,91621,no
+125,Purdue University,IN,67193,91563,no
+126,University of Texas at Dallas,TX,66810,91468,no
+127,Cedarville University,OH,56806,91430,no
+128,Suffolk University,MA,64894,91216,no
+129,Northeastern University,MA,,91189,yes
+130,Drake University,IA,67902,91177,no
+131,University of Rhode Island,RI,61646,91065,no
+132,University of Alabama in Huntsville,AL,48355,90910,no
+133,CUNY Bernard M Baruch College,NY,63219,90733,no
+134,Duquesne University,PA,53792,90648,no
+135,George Fox University,OR,67019,90647,no
+136,Ohio University,OH,61403,90477,yes
+137,King's College,PA,60571,90410,no
+138,Washington State University,WA,56571,90300,no
+139,The Catholic University of America,DC,66279,90281,no
+140,Elmhurst University,IL,72349,90272,no
+141,Wofford College,SC,60562,90245,no
+142,Oregon State University,OR,60472,90144,yes
+143,Dallas Baptist University,TX,65255,89939,no
+144,Bellarmine University,KY,,89869,no
+145,Rochester Institute of Technology,NY,,89526,no
+146,Northern Illinois University,IL,63036,89524,no
+147,Auburn University,AL,63634,89492,no
+148,Susquehanna University,PA,67368,89491,no
+149,Temple University,PA,64646,89190,no
+150,University of Kentucky,KY,61293,89014,no
+151,University of Northern Iowa,IA,58372,88891,no
+152,University of Maryland Global Campus,MD,58302,88818,no
+152,Widener University,PA,58736,88818,no
+154,University of Nebraska-Lincoln,NE,61616,88756,no
+155,University of Tennessee-Knoxville,TN,62997,88651,no
+156,Fairleigh Dickinson University-Florham Campus,NJ,57656,88510,yes
+157,Harding University,AR,50668,88505,no
+158,Marian University,IN,54899,88451,no
+159,Georgia State University,GA,63321,88386,no
+160,West Chester University of Pennsylvania,PA,61670,88337,no
+161,York College of Pennsylvania,PA,54576,88291,no
+162,Park University,MO,,88277,no
+163,Utah Tech University,UT,,87988,no
+164,Samford University,AL,63012,87952,no
+165,Xavier University,OH,64668,87488,no
+166,Central Michigan University,MI,65020,87453,no
+167,Rider University,NJ,67053,87436,no
+168,University of Michigan-Dearborn,MI,62589,86467,no
+169,University of Wisconsin-Eau Claire,WI,61060,86451,no
+170,CUNY Brooklyn College,NY,50853,86185,no
+171,Le Moyne College,NY,49206,86173,no
+172,University of North Florida,FL,61485,86104,no
+173,Albion College,MI,57368,85847,no
+174,University of Cincinnati,OH,61280,85622,no
+175,Butler University,IN,68256,85606,no
+176,University of Mississippi,MS,55622,85565,no
+177,University of Central Florida,FL,62565,85390,no
+178,Saint Ambrose University,IA,,85360,no
+179,CUNY Queens College,NY,52479,85317,no
+180,Lasell University,MA,,85112,no
+181,University of Michigan-Flint,MI,61689,85017,no
+182,Florida Gulf Coast University,FL,56723,85007,no
+183,University of Minnesota-Duluth,MN,59946,84867,no
+184,University of Illinois Chicago,IL,60498,84866,no
+185,St. Mary's University,TX,63639,84831,no
+186,University of North Texas,TX,60242,84724,no
+187,University of Louisville,KY,57643,84689,no
+188,Adelphi University,NY,61930,84608,no
+189,University of North Carolina at Charlotte,NC,59618,84544,no
+190,Oklahoma State University,OK,62830,84480,no
+191,Immaculata University,PA,,84277,no
+192,University of Texas at Tyler,TX,44078,84216,no
+193,St. John Fisher University,NY,55983,84204,no
+194,Northern Arizona University,AZ,53966,84164,no
+195,University of Hartford,CT,62765,84160,no
+196,Kansas State University,KS,57056,84022,no
+197,Lewis University,IL,61238,83863,no
+198,Carthage College,WI,59570,83771,no
+199,Lindenwood University,MO,50331,83738,no
+200,Portland State University,OR,60668,83665,no
+201,Ball State University,IN,51243,83547,no
+202,Campbell University,NC,66360,83431,no
+203,Valdosta State University,GA,,83366,no
+204,West Virginia University,WV,54663,83362,no
+205,Mercyhurst University,PA,54906,83320,no
+206,Nichols College,MA,57783,83303,no
+207,University of Mount Union,OH,,83205,no
+208,Southern Utah University,UT,59168,83143,no
+209,University of Nevada-Reno,NV,54950,83070,no
+210,University of Portland,OR,,82982,no
+211,Regis University,CO,,82850,no
+212,East Texas A&M University,TX,60184,82816,no
+213,Canisius University,NY,57793,82549,no
+214,Metropolitan State University of Denver,CO,58080,82481,no
+215,Austin College,TX,52547,82383,no
+216,Weber State University,UT,,82379,no
+217,University of Tampa,FL,62043,82297,no
+218,Nova Southeastern University,FL,47840,82277,no
+219,Wayne State University,MI,57162,82205,no
+220,University of South Florida,FL,58085,82141,no
+221,Johnson & Wales University-Providence,RI,52623,82122,yes
+222,Boise State University,ID,62950,81970,no
+223,State University of New York at Oswego,NY,53569,81908,no
+224,Valparaiso University,IN,71168,81804,no
+225,University of Wisconsin-La Crosse,WI,59445,81746,no
+226,Oakland University,MI,57334,81675,no
+227,Texas State University,TX,55255,81667,no
+228,Western Connecticut State University,CT,55795,81629,no
+229,Saint Xavier University,IL,61992,81583,no
+230,Iowa State University,IA,64168,81454,no
+231,Winona State University,MN,56908,81367,no
+232,University of Maine,ME,53557,81289,no
+233,Augsburg University,MN,60944,81286,no
+234,University of West Georgia,GA,51155,81157,no
+235,Appalachian State University,NC,56909,80894,no
+236,Dordt University,IA,61022,80852,no
+237,University of Texas at Arlington,TX,59927,80766,no
+238,Linfield University,OR,,80762,no
+239,University of Findlay,OH,,80747,no
+240,Stetson University,FL,56564,80667,no
+241,Western Washington University,WA,62980,80600,no
+242,North Dakota State University,ND,54392,80493,no
+243,Saint Vincent College,PA,54996,80224,no
+244,University of West Florida,FL,,80222,no
+245,Rowan University,NJ,61873,80167,no
+246,University of Idaho,ID,56060,80127,no
+247,Mercer University,GA,68995,80042,no
+248,Columbus State University,GA,45526,79938,no
+249,Wilkes University,PA,51290,79890,no
+250,California State University-San Marcos,CA,58814,79800,no
+251,State University of New York at Plattsburgh,NY,,79758,no
+252,Bowling Green State University,OH,55591,79689,no
+253,Midwestern State University,TX,53189,79675,no
+254,University of Nevada-Las Vegas,NV,56216,79617,no
+255,Michigan Technological University,MI,,79495,no
+256,Mississippi Christian University,MS,,79457,no
+257,Grand Valley State University,MI,54928,79422,no
+258,Northwood University,MI,63065,79371,no
+259,Gannon University,PA,52876,79351,no
+260,Illinois College,IL,57362,79316,no
+260,University of Houston,TX,62157,79316,no
+262,University of Wisconsin-Oshkosh,WI,60213,79260,no
+263,Wright State University,OH,48696,79231,no
+264,Georgia Southern University,GA,54283,79172,no
+265,University of Phoenix-Arizona,AZ,60741,79069,no
+266,East Carolina University,NC,54672,79015,no
+267,University of South Dakota,SD,49843,79008,no
+268,Westminster University,UT,68803,78935,no
+269,Central Connecticut State University,CT,56681,78903,no
+270,California State University-Long Beach,CA,56158,78901,no
+271,Missouri State University-Springfield,MO,55600,78706,no
+272,Indiana Wesleyan University-Marion,IN,54566,78255,yes
+273,SUNY at Fredonia,NY,53902,78125,no
+274,University of Texas at San Antonio,TX,55304,78121,no
+275,Radford University,VA,53760,78109,no
+276,Metropolitan State University,MN,58367,78082,no
+277,Davenport University,MI,50140,77928,no
+278,University of Southern Indiana,IN,52181,77910,no
+279,Eastern Illinois University,IL,49064,77885,no
+280,University of Toledo,OH,57498,77798,no
+281,Ashland University,OH,,77766,no
+282,Shippensburg University of Pennsylvania,PA,54031,77733,no
+283,University of Akron,OH,56585,77716,no
+284,California State University-Fresno,CA,50127,77699,no
+285,Texas A&M University-Victoria,TX,54759,77561,no
+286,William Paterson University of New Jersey,NJ,53654,77555,no
+287,Southern Illinois University-Carbondale,IL,61740,77427,no
+288,Florida International University,FL,57133,77297,no
+289,Niagara University,NY,,76976,no
+290,Concordia University-Wisconsin,WI,65259,76916,yes
+291,Western Michigan University,MI,55156,76851,no
+292,Baldwin Wallace University,OH,52435,76777,no
+293,Idaho State University,ID,44436,76720,no
+294,Rhode Island College,RI,54774,76622,no
+295,Walsh College,MI,51008,76573,no
+296,California State University-Northridge,CA,55572,76530,no
+297,Indiana State University,IN,55323,76446,no
+298,University of Massachusetts-Dartmouth,MA,53877,76178,no
+299,Florida Atlantic University,FL,52350,76157,no
+300,State University of New York at New Paltz,NY,51365,76132,no
+301,University of Houston-Clear Lake,TX,56686,76098,no
+302,Minnesota State University-Mankato,MN,55199,76063,no
+303,California State University-San Bernardino,CA,46248,76043,no
+304,Kent State University at Kent,OH,55160,76032,no
+305,Framingham State University,MA,52702,75879,no
+306,Washburn University,KS,52752,75847,no
+307,Western Illinois University,IL,47557,75817,no
+308,Northern Kentucky University,KY,59723,75802,no
+309,University of North Dakota,ND,55129,75737,no
+310,Kean University,NJ,53095,75693,no
+311,Old Dominion University,VA,57644,75598,no
+312,Indiana University of Pennsylvania,PA,52090,75509,no
+313,Grand Canyon University,AZ,60514,75422,no
+314,Eastern Michigan University,MI,58179,75283,no
+315,Wilmington University,DE,62256,75217,no
+316,University of Wisconsin-Whitewater,WI,57192,75201,no
+317,University of Alabama at Birmingham,AL,51715,75179,no
+318,University of Southern Maine,ME,53149,75011,no
+319,Tennessee Technological University,TN,49965,74751,no
+320,SUNY Old Westbury,NY,49156,74430,no
+321,Saint Cloud State University,MN,57215,74285,no
+322,Rasmussen University-Florida,FL,61711,74269,yes
+323,Texas A&M University-San Antonio,TX,50538,74222,no
+324,University of Memphis,TN,53431,74105,no
+325,University of North Georgia,GA,52177,74058,no
+326,University of Wisconsin-Milwaukee,WI,58914,73821,no
+327,Franklin University,OH,57320,73741,no
+328,University of Houston-Downtown,TX,56883,73631,no
+329,Roosevelt University,IL,45816,73527,no
+330,Post University,CT,65404,73268,no
+331,University of Minnesota-Crookston,MN,56556,72827,no
+332,Berkeley College-New York,NY,,72767,no
+333,University of Central Missouri,MO,56952,72702,no
+334,Jacksonville State University,AL,46892,72440,no
+335,University of Arizona Global Campus,AZ,59325,72386,no
+336,Cleveland State University,OH,53753,72361,no
+337,Middle Tennessee State University,TN,54959,72322,no
+338,Minnesota State University Moorhead,MN,51391,72153,no
+339,Texas Wesleyan University,TX,,72150,no
+340,Coastal Carolina University,SC,55513,71998,no
+341,Baker College,MI,,71707,no
+342,SUNY Brockport,NY,49769,71475,no
+343,Stephen F Austin State University,TX,53294,71399,no
+344,Sam Houston State University,TX,56982,71150,no
+345,Goldey-Beacom College,DE,,70991,no
+346,Northeastern Illinois University,IL,54433,70751,no
+347,Eastern Connecticut State University,CT,49007,70665,no
+348,University of Wyoming,WY,53140,70249,no
+349,Eastern Washington University,WA,55524,70211,no
+350,Pittsburg State University,KS,51726,69802,no
+351,University of Hawaii at Manoa,HI,46678,69798,no
+352,Eastern Kentucky University,KY,46192,69673,no
+353,Angelo State University,TX,51862,69511,no
+354,Western Kentucky University,KY,51468,69482,no
+355,Wichita State University,KS,59986,69250,no
+356,Slippery Rock University of Pennsylvania,PA,50701,69248,no
+357,Southeast Missouri State University,MO,51224,69235,no
+358,Texas A&M University-Corpus Christi,TX,49227,69152,no
+359,Youngstown State University,OH,48786,68918,no
+360,Marshall University,WV,41391,68848,no
+361,New Jersey City University,NJ,45244,68774,no
+362,Mississippi State University,MS,53927,68765,no
+363,Saginaw Valley State University,MI,55678,68741,no
+364,Pennsylvania Western University,PA,48563,68679,no
+365,Northwest Missouri State University,MO,49287,68387,no
+366,Ferris State University,MI,,68363,no
+367,Columbia College,MO,56844,68084,no
+368,University of North Carolina at Greensboro,NC,53797,67613,no
+369,Grand View University,IA,59277,67561,no
+370,Southwest Minnesota State University,MN,,67382,no
+371,Loras College,IA,60590,67350,no
+372,Missouri Western State University,MO,,67330,no
+373,Upper Iowa University,IA,60423,66814,no
+374,Southeastern Louisiana University,LA,51578,66738,no
+375,University of North Alabama,AL,48743,66635,no
+376,University of Tennessee-Martin,TN,44669,66622,no
+377,Morgan State University,MD,66982,66262,no
+378,Texas Woman's University,TX,57816,65699,no
+379,Louisiana Tech University,LA,46965,65451,no
+380,University of Central Oklahoma,OK,52200,65144,no
+381,Mount Mercy University,IA,55292,64848,no
+382,Quincy University,IL,,64552,no
+383,Northern Michigan University,MI,49513,64544,no
+384,Northeastern State University,OK,52588,64249,no
+385,Arkansas State University,AR,39110,64057,no
+386,McNeese State University,LA,,63404,no
+387,Buena Vista University,IA,55443,63323,no
+388,Western Carolina University,NC,50769,62961,no
+389,University of Louisiana at Lafayette,LA,45700,62724,no
+390,University of South Alabama,AL,46284,62572,no
+391,University of Southern Mississippi,MS,45741,62258,no
+392,Fayetteville State University,NC,,62124,no
+393,Robert Morris University,PA,58886,61648,no
+394,University of Texas at El Paso,TX,55245,61590,no
+395,West Texas A&M University,TX,55550,60883,no
+396,Northern State University,SD,,59674,no
+397,Texas Southern University,TX,64065,58946,no
+398,University of Arkansas at Little Rock,AR,,58824,no
+399,University of Central Arkansas,AR,44179,58399,no
+400,Minot State University,ND,,58193,no
+401,East Tennessee State University,TN,42453,57427,no
+402,New Mexico State University,NM,46889,56799,no
+403,University of New Orleans,LA,50447,56297,no
+404,University of Texas Rio Grande Valley,TX,41387,55660,no
+405,SUNY College of Technology at Canton,NY,52057,55426,no
+406,University of Puerto Rico-Rio Piedras,PR,16524,55071,no
+407,Auburn University at Montgomery,AL,,54797,no
+408,Murray State University,KY,45889,52409,no
+409,University of Puerto Rico,PR,,46891,no
+410,University of Puerto Rico-Aguadilla,PR,,36434,no
+411,University of Puerto Rico-Carolina,PR,,34967,no

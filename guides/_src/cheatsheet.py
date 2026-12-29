@@ -126,7 +126,7 @@ footer{{border-top:1px solid var(--rule);margin-top:40px;padding:22px 0 40px;fon
 <h2>What's inside</h2><div class="cats">{''.join(f'<div><b>{len(i)}</b>{e(c)}</div>' for c, i in Q)}</div>
 <h2>A few of the questions</h2><ul class="in">{preview}</ul>
 <p>Want to practice instead of just read? <a href="/">Train with 1,000+ questions as 5-minute levels</a> or take the <a href="/tools/superday-readiness-test/">Superday readiness test</a>.</p></main>
-<footer><div class="wrap">M&amp;A Prep is a free, game-style way to train for investment banking, private equity, hedge fund, restructuring and consulting interviews. <a href="/">Start training</a>.</div></footer>
+<footer><div class="wrap"><a href="/">mnaprep</a> (M&amp;A Prep) is a free, game-style way to train for investment banking, private equity, hedge fund, restructuring and consulting interviews. <a href="/">Start training</a>.</div></footer>
 <script>
 const f=document.getElementById("f"),m=document.querySelector("#get .msg"),PDF="/cheat-sheet/50-investment-banking-interview-questions.pdf";
 const ok=()=>{{document.getElementById("get").innerHTML='<div class="k">IT\\'S YOURS ✓</div><p style="margin:6px 0 12px">We also emailed you the link so you have it later.</p><a class="dl" href="'+PDF+'" download>Download the PDF</a>'}};

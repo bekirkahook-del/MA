@@ -22,11 +22,13 @@ const GUIDE = {
   mc: "The reader is the client's CEO. Answer the question first, then prove it with three reasons that do not overlap. Compare real options on the same criteria, show the economics, and end with a plan that has owners and early results.",
 };
 // Rules of the trade the AI got wrong in real tests (Dec 25). Used when writing and again when checking.
+// Dec 27: a bull case said older gyms "reach" 31% margins when the case says they already earn that and the newer gyms are the ones behind
+const GROUPS = "When a case gives two groups different figures, the group that already has the better one can't be the one that reaches it: say the lagging group catches up.";
 const KNOW = {
   ib: "An all-cash bid is not a certain bid: if it needs an antitrust review, that review is its weakness, never its strength. An earnout is only paid if its target is met. A deal is accretive when the buyer's earnings per share go up.",
   pe: "Paying a lower price raises the return and paying more lowers it. A higher exit multiple than the entry multiple is a bet, not a plan. EBITDA margin and EBITDA growth are different things.",
-  hf: "Upside and downside are measured from today's share price. A stock can fall even when earnings rise. Odds and cases are the team's own, not facts from the case.",
-  er: "Upside and downside are measured from today's share price. Consensus is the market's estimate, not the company's guidance. Odds and cases are the team's own, not facts from the case.",
+  hf: "Upside and downside are measured from today's share price. A stock can fall even when earnings rise. Odds and cases are the team's own, not facts from the case. " + GROUPS,
+  er: "Upside and downside are measured from today's share price. Consensus is the market's estimate, not the company's guidance. Odds and cases are the team's own, not facts from the case. " + GROUPS,
   rx: "In Chapter 11 a class accepts a plan with two-thirds of the dollars and more than half of the holders that vote. So a holder of more than one-third of a class can block it but can't carry the vote alone. An out-of-court exchange binds only the holders who agree. In a prepackaged Chapter 11 the votes are collected before filing. The fulcrum is the first claim that isn't paid in full.",
   mc: "Payback is upfront cost divided by yearly gain, so shorter is better. Profit can fall while sales rise. A survey shows what customers say, not what they will do.",
 };
@@ -133,7 +135,7 @@ Return JSON {"scores":[{"s":number,"why":string}] (same order as the criteria),"
 };
 const EXTRA = {
   ib: "Put each valuation method the case gives in methods. A bid's value is its full headline value; cash is only what is paid at closing.",
-  hf: "Give three cases named Bull, Base and Bear whose odds add up to 100.", er: "Give three cases named Bull, Base and Bear whose odds add up to 100.",
+  hf: "Give three cases named Bull, Base and Bear whose odds add up to 100. " + GROUPS, er: "Give three cases named Bull, Base and Bear whose odds add up to 100. " + GROUPS,
   rx: "List debt from first paid to last paid. Claims that rank equally get the same rank number. Leave spare cash and bankruptcy costs blank unless the case states them.",
   mc: "Use pl only when the case compares profit in two periods, and list every revenue and cost line so they add up to profit. Use size only when the case asks how big a market is. Use opts for choices the case puts a cost or yearly gain on.",
 };

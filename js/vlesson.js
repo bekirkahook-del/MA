@@ -77,8 +77,12 @@
     ".vl-card{display:flex;flex-direction:column;gap:0}.vl-info{display:contents}",
     ".vl-card>.vl-frame{order:1;width:100%;max-width:270px;margin:4px auto 0}.vl-frame video{max-height:54vh}",
     "#panel .vl-info .sub{margin-bottom:12px}.vl-cover-list{display:none}",
-    ".vl-facts{order:2;justify-content:center;margin-top:14px}",
-    ".vl-acts{order:3;padding-top:16px;flex-direction:column;align-items:stretch;gap:2px}.vl-acts .btn{width:100%}",
+    /* Dec 28, 2026: on a 390x664 in-app screen "Start the lesson" sat at y=617, under the cookie banner, and "Skip video"
+       was below the fold (Dec 27: 8 auto-opened Level 1, 0 plays). Buttons now come right after the video, and the video
+       is capped lower on short screens so they stay in view. */
+    ".vl-facts{order:3;justify-content:center;margin-top:10px}",
+    ".vl-acts{order:2;padding-top:14px;flex-direction:column;align-items:stretch;gap:2px}.vl-acts .btn{width:100%}",
+    "@media (max-height:760px){.vl-frame video{max-height:44vh}}",
     ".vl-congrats{grid-template-columns:1fr;text-align:center}.vl-congrats .vl-frame{max-width:200px;margin:0 auto}}",
     "@media (prefers-reduced-motion:reduce){.vl-spin{animation:none}.vl-play,.vl-cover{transition:none}}"
   ].join("");
@@ -168,7 +172,7 @@
       err: function () { if (sk) sk.hidden = true; }
     });
     fr.querySelector(".vl-cover").focus();
-    function leave(skip) { try { v.pause(); } catch (e) {} unwide(); o.go(skip); }
+    function leave(skip) { if (skip) evt("vlesson_skip"); try { v.pause(); } catch (e) {} unwide(); o.go(skip); }
     if (go) go.onclick = function () { leave(false); };
     if (sk) sk.onclick = function () { leave(true); };
   }

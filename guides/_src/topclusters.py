@@ -841,7 +841,7 @@ def build(g, css, T):
     body.append('<div class="cta"><p>Practice these questions with instant feedback, free.</p><a href="/">Start training</a></div>')
     rel = "".join(f'<li><a href="/guides/{s}/">{e(T[s])}</a></li>' for s in g["related"] if s in T)
     body.append(f'<h2>More free guides</h2><ul class="more">{rel}</ul></main>')
-    foot = ('<footer><div class="wrap">M&amp;A Prep is a free, game-style way to train for investment banking, private equity, hedge fund, restructuring and consulting interviews. <a href="/">Start training</a>.</div></footer>\n'
+    foot = ('<footer><div class="wrap"><a href="/">mnaprep</a> (M&amp;A Prep) is a free, game-style way to train for investment banking, private equity, hedge fund, restructuring and consulting interviews. <a href="/">Start training</a>.</div></footer>\n'
             '<script src="/js/hit.js" defer></script><script src="/js/grow.js" defer></script>\n<script src="/js/email.js" defer></script>\n</body></html>\n' + MARK + '\n')
     return head + "\n".join(body) + "\n" + foot
 

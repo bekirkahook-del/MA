@@ -67,7 +67,7 @@ PATHS = [
                 "corporate-finance-vs-m-and-a", "capital-allocation"]}),
 ]
 SHARED = ["finance-glossary", "tell-me-about-yourself-finance", "walk-me-through-your-resume", "behavioral-interview-questions-finance", "questions-to-ask-interviewer-finance",
-          "coffee-chat-questions", "how-to-prepare-for-a-coffee-chat", "mental-math-finance-interviews", "brain-teasers-finance-interviews", "where-business-grads-go"]
+          "coffee-chat-questions", "how-to-prepare-for-a-coffee-chat", "mental-math-finance-interviews", "brain-teasers-finance-interviews", "where-business-grads-go", "finance-major-salary-by-school"]
 # Google search clicks, Nov 4 - Dec 18, 2026 (own visit tracker). Refresh when the data moves.
 MOST_SEARCHED = ["irr-moic-cheat-sheet", "investment-banking-hours", "private-equity-vs-investment-banking", "wells-fargo-investment-banking-interview",
                  "tell-me-about-yourself-finance", "how-to-get-into-investment-banking"]
@@ -268,7 +268,7 @@ def build():
         opn = " open" if sfx == "-investment-banking" else ""
         out.append(f'<details class="trk" data-g{opn}><summary>{label}<span>{len(items)} schools</span></summary><ul class="cols">{az(items)}</ul></details>')
     out.append("</section></main>")
-    out.append('<footer><div class="wrap">M&amp;A Prep is a free, game-style way to train for investment banking, private equity, hedge fund, '
+    out.append('<footer><div class="wrap"><a href="/">mnaprep</a> (M&amp;A Prep) is a free, game-style way to train for investment banking, private equity, hedge fund, '
                'restructuring and consulting interviews. <a href="/">Start training</a>.</div></footer>')
     out.append(SEARCH_JS)
     out.append('<script src="/js/hit.js" defer></script><script src="/js/grow.js" defer></script>\n<script src="/js/email.js" defer></script>\n</body></html>\n')

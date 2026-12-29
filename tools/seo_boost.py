@@ -15,8 +15,8 @@ Usage: python3 tools/seo_boost.py [--bump] [--date YYYY-MM-DD]
 import datetime, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ORG = {"@type": "Organization", "name": "M&A Prep", "url": "https://mnaprep.com/"}
-PUB = {"@type": "Organization", "name": "M&A Prep", "url": "https://mnaprep.com",
+ORG = {"@type": "Organization", "name": "M&A Prep", "alternateName": "mnaprep", "url": "https://mnaprep.com/"}
+PUB = {"@type": "Organization", "name": "M&A Prep", "alternateName": "mnaprep", "url": "https://mnaprep.com",
        "logo": {"@type": "ImageObject", "url": "https://mnaprep.com/favicon-512.png", "width": 512, "height": 512}}
 LD = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -48,6 +48,9 @@ def main():
             pub = j.get("publisher") or {}
             if "logo" not in pub:
                 j["publisher"] = PUB
+            for k in ("author", "publisher"):  # Google "corrected" mnaprep to MiaPrep (Dec 28, 2026)
+                if isinstance(j.get(k), dict) and j[k].get("name") == "M&A Prep":
+                    j[k].setdefault("alternateName", "mnaprep")
             if og and "image" not in j:
                 j["image"] = og.group(1)
             if fresh and j.get("dateModified", "") < date:

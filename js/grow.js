@@ -86,6 +86,12 @@
       authLoading=add("/vendor/supabase.js").then(()=>add("/js/backend.js")).then(()=>add("/js/auth.js"))}
     authLoading.then(()=>{if(window.maOpenAuth)maOpenAuth(mode);else location.href="/"}).catch(()=>{location.href="/"})}
   window.maOpenAuthLazy=openAuthLazy;
+  /* came from a search engine or an AI answer (or is its crawler): used by the tool wall and the guide gate below */
+  const fromSearch=()=>{try{if(SS.get("ma-tw-search"))return true;
+      const r=document.referrer||"",q=new URLSearchParams(location.search),u=(q.get("utm_source")||"").toLowerCase();
+      const hit=/(^|\.)(google|bing|duckduckgo|yahoo|ecosia|brave|yandex|baidu|startpage|qwant|chatgpt|openai|perplexity|claude|gemini|copilot|you)\.[a-z.]+(\/|$)/i.test(r.replace(/^https?:\/\//,""))
+        ||/^(chatgpt|chatgpt\.com|openai|perplexity|claude|gemini|copilot)$/.test(u)||/Googlebot|Google-InspectionTool|GoogleOther|bingbot|Applebot|DuckDuckBot|YandexBot|GPTBot|OAI-SearchBot|ChatGPT-User|PerplexityBot|ClaudeBot/i.test(navigator.userAgent||"");
+      if(hit)SS.set("ma-tw-search","1");return hit}catch(e){return false}};
   /* ---------- tool pages: the tools are for members who made their plan. The page (and its text) stays for search,
      but the tool itself sits behind a wall that sends people to Make my plan. ---------- */
   if(!isApp&&/^\/tools\/[^/]+/.test(location.pathname)){
@@ -94,11 +100,6 @@
        These visitors convert best (Google ~8%, ChatGPT ~16% of visits -> sign-up), while the wall turned 42 views into 3 clicks
        and hides the content Google ranks the page for. They still see the plan box, the sticky plan bar and the end CTA.
        The flag lasts the browser session, so clicking around other tools keeps them open. Revert = drop fromSearch(). */
-    const fromSearch=()=>{try{if(SS.get("ma-tw-search"))return true;
-      const r=document.referrer||"",q=new URLSearchParams(location.search),u=(q.get("utm_source")||"").toLowerCase();
-      const hit=/(^|\.)(google|bing|duckduckgo|yahoo|ecosia|brave|yandex|baidu|startpage|qwant|chatgpt|openai|perplexity|claude|gemini|copilot|you)\.[a-z.]+(\/|$)/i.test(r.replace(/^https?:\/\//,""))
-        ||/^(chatgpt|chatgpt\.com|openai|perplexity|claude|gemini|copilot)$/.test(u)||/Googlebot|bingbot|DuckDuckBot|GPTBot|OAI-SearchBot|PerplexityBot|ClaudeBot/i.test(navigator.userAgent||"");
-      if(hit)SS.set("ma-tw-search","1");return hit}catch(e){return false}};
     /* Dec 18, 2026 (Bekir: "unlock the tools for everyone, not just Google"): the wall is off for every visitor.
        Tools sell the plan through the plan box, sticky bar and end CTA instead. fromSearch() still tags search arrivals.
        Revert = set TOOL_WALL back to true. */
@@ -127,16 +128,21 @@
     const place=()=>{if(!guest()||document.querySelector(".gw-cta"))return;
       const main=document.querySelector("main")||document.body;const hs=[...main.querySelectorAll("h2")].filter(h=>!/more free guides/i.test(h.textContent));
       /* A/B test (Nov 21, 2026): half of guests on /guides/ hit a soft gate at the halfway heading: the rest of the
-         article fades out behind "Sign up free to keep reading". The text stays in the page (marked as paywalled
-         content for Google), and "Keep reading" always unlocks it, so nothing is truly blocked. */
+         article fades out behind "Sign up free to keep reading". The text stays in the page and
+         "Keep reading" always unlocks it, so nothing is truly blocked (and nothing is marked as paywalled). */
       /* Nov 22, 2026 (Bekir): every logged-out reader hits the wall at the halfway point; the A/B test is over. */
-      const gate="g";
+      /* Dec 29, 2026: people from Google / AI answers, and their crawlers, read the whole guide (same rule Bekir set for tools on
+         Dec 17). Googlebot was getting half of every guide folded into a 220px strip plus markup saying the page is not free:
+         Google visits to guides went from 3-7 a day to 0 within four days of the gate reaching 100% (Nov 22), while the gate got
+         3 clicks in five weeks. Everyone else still gets the gate. Revert = const gate="g". */
+      const gate=fromSearch()?"c":"g";
       const isGuide=/^\/guides\/[^/]+\//.test(location.pathname); /* articles only, never the /guides/ hub (Dec 18, 2026) */
       /* halfway point: the middle section heading, or for short guides (under 2 sections) the middle content block */
       const midEl=(()=>{if(hs.length>=2){const par0=hs[0].parentNode,all=[...par0.children],moreH=all.find(n=>n.tagName==="H2"&&/more free guides/i.test(n.textContent)),
           body=moreH?all.slice(0,all.indexOf(moreH)):all,tot=body.reduce((a,n)=>a+n.textContent.length,0)||1;let acc=0,best=null,bd=9;
           /* nearest block boundary to 50% of the text; a section heading wins if it is within 8 points of it */
-          let bh=null,bhd=9;const skip=n=>/^(SCRIPT|STYLE)$/.test(n.tagName)||n.classList.contains("crumb")||n.classList.contains("upd")||n.tagName==="H1";
+          let bh=null,bhd=9;const skip=n=>/^(SCRIPT|STYLE)$/.test(n.tagName)||n.classList.contains("crumb")||n.classList.contains("upd")||n.tagName==="H1"
+            ||/^H[23]$/.test((n.previousElementSibling||{}).tagName); /* never split a heading from the block under it */
           for(const n of body){if(acc>0&&!skip(n)){const d=Math.abs(acc/tot-.5);if(d<bd){bd=d;best=n}if(n.tagName==="H2"&&d<bhd){bhd=d;bh=n}}acc+=n.textContent.length}
           return (bh&&bhd<=bd+.08?bh:best)||hs[Math.floor(hs.length/2)]}const a=hs[0]||main.querySelector("p");const pp=a?a.parentNode:main;
         const kids=[...pp.children].filter(n=>!/^(SCRIPT|STYLE)$/.test(n.tagName)&&!(n.tagName==="H2"&&/more free guides/i.test(n.textContent)));return kids.length>=4?kids[Math.floor(kids.length/2)]:null})();
@@ -163,7 +169,6 @@
           if(!t||!w.contains(t)||!w.classList.contains("lock"))return;
           w.classList.remove("lock");g.querySelector("[data-gate-keep]").remove();ev("guide_gate_hash");t.scrollIntoView()}catch(e){}};
         hop();addEventListener("hashchange",hop);
-        try{const ld=document.createElement("script");ld.type="application/ld+json";ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Article","headline":document.title,"isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".gw-pw"}});document.head.appendChild(ld)}catch(e){}
         ev("guide_gate_shown");
         /* Dec 16, 2026 (HELIOS): guide_gate_shown fires on page load, so it counts readers who never reach the gate. Count real sightings too. */
         try{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();ev("guide_gate_seen")}},{threshold:.5});io.observe(g)}catch(e){}}
@@ -177,7 +182,18 @@
         else mid.parentNode.insertBefore(mk("mid","Get your step-by-step recruiting plan","Pick your school and year and see your first steps. Takes 30 seconds, no card.","Build my plan →"),mid);if(isGuide)ev("guide_ctl_shown")}
       const more=[...main.querySelectorAll("h2")].find(h=>/more free guides/i.test(h.textContent));
       if(!document.querySelector(".gw-gate")){const end=mk("end","Turn this guide into your plan","Tell us your school and year. We build your step-by-step path to an offer, then save it so it follows you. Free to start, 30 seconds, no card.","Build my plan →");
-      if(more)more.parentNode.insertBefore(end,more);else main.appendChild(end);ev("guide_cta_shown")}};
+      if(more)more.parentNode.insertBefore(end,more);else main.appendChild(end);ev("guide_cta_shown")}
+      /* Dec 29, 2026 (NIKE): school guides had no way to pass them on (K about 0). One quiet line under the end card:
+         native share sheet on phones, copy link elsewhere. Link carries utm_source=share so new visits are counted. */
+      try{const h1s=(document.querySelector("h1")||{}).textContent||"";const ms=isGuide&&h1s.match(/\b(?:from|at)\s+(.{2,60}?)\s*$/i);
+        if(ms&&!document.querySelector(".gw-share")){const sch=ms[1].trim();const url=location.origin+location.pathname+"?utm_source=share&utm_campaign="+encodeURIComponent(slug);
+          const sh=document.createElement("p");sh.className="gw-share";sh.style.cssText="margin:10px 0 22px;font-size:15px";
+          sh.innerHTML=`Know someone recruiting from ${E0(sch)}? <a href="${E0(url)}">Send them this guide →</a>`;
+          const a2=sh.querySelector("a");a2.addEventListener("click",async e=>{e.preventDefault();ev("guide_share_click");flush();
+            try{if(navigator.share){await navigator.share({title:document.title,url});ev("guide_share_done");flush();return}}catch(err){return}
+            try{await navigator.clipboard.writeText(url);a2.textContent="Link copied ✓";ev("guide_share_copy");flush()}catch(err){location.href=url}});
+          const endc=document.querySelector('.gw-cta[data-cta="end"]');const tools=document.getElementById("free-tools");
+          if(endc)endc.parentNode.insertBefore(sh,endc.nextSibling);else if(tools)tools.parentNode.insertBefore(sh,tools);else main.appendChild(sh);ev("guide_share_shown")}}catch(e){}};
     /* Dec 22, 2026: the bar sat at left:50% so on phones it could only shrink into half the screen (one word per line;
        14 d: 74 shown, 0 clicks). width:max-content lets it use the full max-width. Copy says "Your plan", not "Free". */
     /* Nov 26, 2026: most readers never reach the box at the bottom (860 saw it load, 1 clicked), so a slim sticky bar

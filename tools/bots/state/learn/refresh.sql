@@ -13,3 +13,8 @@ select count(*) as docs,
        count(*) filter (where data->>'status' = 'active') as active,
        count(*) filter (where (data->>'cancelAtPeriodEnd') = 'true') as cancel_at_end
 from docs where col = 'billing';
+-- 4) googleByWeek: visits that came from Google search, by week (Monday). Weeks with none are simply missing.
+select to_char(date_trunc('week', (data->>'d')::date), 'YYYY-MM-DD') as week, count(*) as n
+from docs where col = 'visits'
+  and ((data->>'ref' ~ '(^|\.)google\.' and data->>'ref' <> 'accounts.google.com') or data->>'ref' like '%googlequicksearchbox%')
+group by 1 order by 1;

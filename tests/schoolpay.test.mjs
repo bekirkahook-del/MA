@@ -79,3 +79,12 @@ test("Google, AI answers and their crawlers read whole guides; nothing tells Goo
   assert.ok(from("", "Mozilla/5.0 (compatible; Google-InspectionTool/1.0;)"));
   assert.ok(!from("") && !from("https://www.instagram.com/") && !from("https://mnaprep.com/guides/"));
 });
+
+test("the Google drop alarm would have caught November's fall a week later, and counts empty weeks as zero", async () => {
+  const { googleDrop } = await import("../tools/bots/flywheel/growdefs.mjs");
+  const g = { "2026-11-09": 27, "2026-11-16": 104, "2026-11-23": 29, "2026-11-30": 6 };
+  assert.deepEqual(googleDrop(g, new Date("2026-12-08T12:00:00Z")), { week: "2026-11-30", last: 6, avg: 53, drop: true });
+  assert.equal(googleDrop({ "2026-12-07": 6, "2026-12-14": 7, "2026-11-30": 6 }, new Date("2026-12-28T12:00:00Z")).drop, true); // no row for Dec 21
+  assert.equal(googleDrop({ "2026-12-07": 9, "2026-12-14": 10, "2026-12-21": 11 }, new Date("2026-12-28T12:00:00Z")).drop, false);
+  assert.equal(googleDrop({}, new Date("2026-12-28T12:00:00Z")).drop, false);
+});

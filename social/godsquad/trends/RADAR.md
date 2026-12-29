@@ -6,9 +6,9 @@ The radar says what's hot, never what's true: every number in a video still need
 Samples: 25.
 
 ## ZEUS: ride now (core audience, before the peak)
-1. **How to Read Concalls & Spot the Next Ola or Laurus | ER December Batch Demo 2 | The Valuation School** (EARLY, youtube, 8 samples) - "4.8x this channel's normal views/hour, 51 h old" https://youtube.com/watch?v=L62VhZ9h_MY
-2. **Breaking Down My $39,000 Salary In Tokyo, Japan | The Pay Check** (NEW, youtube, 1 sample) - "77.1x this channel's normal views/hour, 2 h old" https://youtube.com/watch?v=tJXxh_lzGvs
-3. **JPMorgan Chase** (EARLY, news-name, 25 samples) - "JPMorgan Chase stock at EUR 291.43, up 1.00%" https://news.google.com/search?q=JPMorgan%20Chase
+1. **How to Read Concalls & Spot the Next Ola or Laurus | ER December Batch Demo 2 | The Valuation School** (EARLY, youtube, 9 samples) - "4.6x this channel's normal views/hour, 60 h old" https://youtube.com/watch?v=L62VhZ9h_MY
+2. **Breaking Down My $39,000 Salary In Tokyo, Japan | The Pay Check** (RISING, youtube, 2 samples) - "105.4x this channel's normal views/hour, 12 h old" https://youtube.com/watch?v=tJXxh_lzGvs
+3. **Goldman Sachs** (SPIKE, news-volume + news-name, 25 samples) - "Goldman Sachs stock rises 0.90% to EUR 763.40 premarket" https://news.google.com/search?q=Goldman%20Sachs
 
 ## ZEUS: last call (peak is close)
 None.
@@ -16,29 +16,32 @@ None.
 ## Board
 | Stage | Topic | Growth | Call | Fit | Sources | Based on | Source URL |
 |---|---|---|---|---|---|---|---|
-| EARLY | How to Read Concalls & Spot the Next Ola or Laurus / ER December Batch | +66803620368%/day | ride now | core | youtube | 8 samples | https://youtube.com/watch?v=L62VhZ9h_MY |
-| EARLY | OIL UP 13%, INFLATION AT 3-YEAR HIGH — So Why Did Gold Drop Again?! | +5345643593870%/day | ride now | near | youtube | 4 samples | https://youtube.com/watch?v=KhRQ7lDlc4g |
-| EARLY | Nvidia Fell 50%. Is This the Time to Buy US Stocks? | +1328005886144%/day | ride now | near | youtube | 8 samples | https://youtube.com/watch?v=CY0OT1UqLHA |
-| EARLY | WSJ’s Take On the Year: Top Stocks & What Could Break Markets in 2027 | +221615432496%/day | ride now | near | youtube | 5 samples | https://youtube.com/watch?v=bHzGjyWL9fo |
-| EARLY | $5 Billion Bet: Buffett's 2008 Goldman Deal 💰 | +16413454567%/day | ride now | near | youtube | 4 samples | https://youtube.com/watch?v=tPBvU39IfaE |
-| EARLY | Student List | +1229036%/day | ride now | near | wikipedia | daily history | https://en.wikipedia.org/wiki/Student_List |
-| EARLY | $SPY | +67820%/day | ride now | near | stocktwits, ticker | 6 samples | https://stocktwits.com/symbol/SPY |
-| EARLY | JPMorgan Chase | +192%/day | ride now | core | news-name | 25 samples | https://news.google.com/search?q=JPMorgan%20Chase |
-| EARLY | $USAR | +1265%/day | ride now | near | stocktwits, ticker | 23 samples | https://stocktwits.com/symbol/USAR |
-| EARLY | Weekly Recap | +264%/day | ride now | near | news-name | 25 samples | https://news.google.com/search?q=Weekly%20Recap |
-| RISING | Samsung Biologics | +101%/day | ride now | core | news-name | 2 samples | https://news.google.com/search?q=Samsung%20Biologics |
-| NEW | spx | +0%/day | watch / ride | near | google-trends | 1 sample | https://trends.google.com/trending?geo=US |
-| NEW | netflix stock | +0%/day | watch / ride | near | google-trends | 1 sample | https://trends.google.com/trending?geo=US |
-| EARLY | Goldman | +352%/day | ride now | near | news-name | 24 samples | https://news.google.com/search?q=Goldman |
-| EARLY | Healthcare Conference | +357%/day | ride now | near | news-name | 18 samples | https://news.google.com/search?q=Healthcare%20Conference |
-| EARLY | $IWM | +2352%/day | ride now | near | stocktwits | 6 samples | https://stocktwits.com/symbol/IWM |
-| EARLY | $DRTS | +619%/day | ride now | near | stocktwits | 13 samples | https://stocktwits.com/symbol/DRTS |
-| EARLY | $UUUU | +216%/day | ride now | near | stocktwits | 23 samples | https://stocktwits.com/symbol/UUUU |
+| EARLY | How to Read Concalls & Spot the Next Ola or Laurus / ER December Batch | +4479095%/day | ride now | core | youtube | 9 samples | https://youtube.com/watch?v=L62VhZ9h_MY |
+| EARLY | Nvidia Fell 50%. Is This the Time to Buy US Stocks? | +20816030%/day | ride now | near | youtube | 9 samples | https://youtube.com/watch?v=CY0OT1UqLHA |
+| RISING | Breaking Down My $39,000 Salary In Tokyo, Japan / The Pay Check | +577%/day | ride now | core | youtube | 2 samples | https://youtube.com/watch?v=tJXxh_lzGvs |
+| SPIKE | Goldman Sachs | +367%/day | ride now | core | news-volume, news-name | 25 samples | https://news.google.com/search?q=Goldman%20Sachs |
+| EARLY | Best Mutual Funds to Invest in 2027 / Flexi, Mid, Small & Large Cap (M | +524707%/day | ride now | near | youtube | 9 samples | https://youtube.com/watch?v=dTehvdqSZHg |
+| SPIKE | JPMorgan | +268%/day | ride now | core | news-volume, news-name | 25 samples | https://news.google.com/search?q=JPMorgan |
+| EARLY | OpenAI | +121911%/day | ride now | core | news-name | 7 samples | https://news.google.com/search?q=OpenAI |
+| RISING | AI and the Future of Finance Careers / King's College London | +245%/day | ride now | core | youtube | 2 samples | https://youtube.com/watch?v=K5gWXuijWPE |
+| EARLY | Weekly Recap | +690%/day | ride now | core | news-name | 25 samples | https://news.google.com/search?q=Weekly%20Recap |
+| EARLY | JPMorgan Chase | +452%/day | ride now | core | news-name | 25 samples | https://news.google.com/search?q=JPMorgan%20Chase |
+| EARLY | $IONQ | +9088%/day | ride now | near | stocktwits, ticker | 11 samples | https://stocktwits.com/symbol/IONQ |
+| SPIKE | merger acquisition | +72%/day | ride now | core | news-volume | 25 samples | https://news.google.com/search?q=merger%20acquisition |
+| EARLY | Merger | +241%/day | ride now | core | news-name | 22 samples | https://news.google.com/search?q=Merger |
+| EARLY | $USAR | +965%/day | ride now | near | stocktwits, ticker | 24 samples | https://stocktwits.com/symbol/USAR |
+| EARLY | JPM | +186%/day | ride now | core | news-name | 22 samples | https://news.google.com/search?q=JPM |
+| SPIKE | finance internship | +54%/day | ride now | core | news-volume | 25 samples | https://news.google.com/search?q=finance%20internship |
+| SPIKE | Wall Street bonus | +64%/day | ride now | core | news-volume | 25 samples | https://news.google.com/search?q=Wall%20Street%20bonus |
+| RISING | University of Arizona Systems Down After Cybersecurity Incident | +45%/day | ride now | near | hackernews | 2 samples | https://news.ycombinator.com/item?id=51081476 |
 
 ## Too late (peaked or fading: do not chase)
+- OIL UP 13%, INFLATION AT 3-YEAR HIGH — So Why Did Gold Drop Again?! (PEAK, youtube)
+- WSJ’s Take On the Year: Top Stocks & What Could Break Markets in 2027 (PEAK, youtube)
+- $5 Billion Bet: Buffett's 2008 Goldman Deal 💰 (PEAK, youtube)
+- Will the S&P 500 Break Its 3-Year Santa Claus Rally Drought? (PEAK, youtube)
 - investment banking associate salary (FADING, autocomplete)
-- Friday Investment Satsang with Parimal & Gaurav (FADING, youtube)
-- A Quantitative Finance Story (FADING, youtube)
+- Which Finance Jobs Will AI Replace First? Skills to Learn Now (FADING, youtube)
 
-Sources that answered: autocomplete, google-trends, stocktwits, bluesky, yahoo-trending, hackernews, youtube, wikipedia, mastodon, google-news. Signals: autocomplete 73, google-trends 10, youtube 61, stocktwits 20, bluesky 10, ticker 15, hackernews 2, news-volume 10, wikipedia 5, mastodon 12, news-name 15.
+Sources that answered: autocomplete, google-trends, stocktwits, bluesky, yahoo-trending, hackernews, wikipedia, youtube, mastodon, google-news. Signals: autocomplete 73, google-trends 10, stocktwits 20, bluesky 10, ticker 15, news-volume 10, hackernews 1, youtube 60, wikipedia 4, mastodon 12, news-name 15.
 

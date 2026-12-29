@@ -4,6 +4,9 @@ One line per URL. The daily task requests the first 10 unchecked ones in Search 
 
 - [ ] https://mnaprep.com/about/
 - [ ] https://mnaprep.com/
+- [ ] https://mnaprep.com/guides/finance-major-salary-by-school/
+- [ ] https://mnaprep.com/guides/best-majors-for-investment-banking/
+- [ ] https://mnaprep.com/guides/ohio-state-investment-banking/
 - [x] https://mnaprep.com/guides/wharton-investment-banking/
 - [x] https://mnaprep.com/guides/nyu-stern-investment-banking/
 - [x] https://mnaprep.com/guides/georgetown-investment-banking/

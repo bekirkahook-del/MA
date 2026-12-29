@@ -114,3 +114,7 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 
 ## No chores for Bekir (Bekir, Dec 24, 2026)
 - **"Never ask me to do some bullshit like that again."** Never hand Bekir manual setup steps (re-save keys, edit network secrets, install extensions, restart apps, run prompts). Find a path that uses what the apps already have (e.g. DueBack's Twilio keys live in Vercel: the `sms-check` cron uses them and saves results to Supabase `ops_checks`).
+
+## Google visitors read whole guides + school pay data (Dec 29, 2026)
+- `js/grow.js`: search and AI visitors and their crawlers (`fromSearch()`) never get the halfway guide gate; everyone else does. Never add `isAccessibleForFree: false`. Google visits to guides went to 0 four days after the gate reached everyone (Nov 22). Before calling any page fine for Google, render it as Googlebot and count the visible headings and tables, not just full-page walls.
+- The 210 IB school pages carry pay by major from the US Dept. of Education College Scorecard. Never type those numbers by hand: change `guides/_src/scorecard.json` through `tools/scorecard_extract.py`, then run `python3 tools/school_pay.py`, `toc.py`, `seo_boost.py`, `guides_hub.py`, `guideidx.py`, `llms_build.py`.

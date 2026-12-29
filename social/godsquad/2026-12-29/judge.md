@@ -39,3 +39,12 @@
 ### Tooling note
 
 - Exa web search is out of credits (402). Source checks now use plain curl of the spec URLs.
+
+## ARGUS PM run, Dec 29, 3:41 PM ET
+
+- **No new item.** Same ids and media as the AM run, so the AM PASS verdicts stand:
+  - Harvard list, 4:55 PM
+  - SEC list, 7:05 PM
+  - our-top-50 list, 10:35 PM
+- **Jake ep11 (6 PM)** is still draft:true. Left alone.
+- **Both video slots stayed empty all day** (no noon or 6 PM video was queued).

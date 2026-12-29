@@ -182,7 +182,18 @@
         else mid.parentNode.insertBefore(mk("mid","Get your step-by-step recruiting plan","Pick your school and year and see your first steps. Takes 30 seconds, no card.","Build my plan →"),mid);if(isGuide)ev("guide_ctl_shown")}
       const more=[...main.querySelectorAll("h2")].find(h=>/more free guides/i.test(h.textContent));
       if(!document.querySelector(".gw-gate")){const end=mk("end","Turn this guide into your plan","Tell us your school and year. We build your step-by-step path to an offer, then save it so it follows you. Free to start, 30 seconds, no card.","Build my plan →");
-      if(more)more.parentNode.insertBefore(end,more);else main.appendChild(end);ev("guide_cta_shown")}};
+      if(more)more.parentNode.insertBefore(end,more);else main.appendChild(end);ev("guide_cta_shown")}
+      /* Dec 29, 2026 (NIKE): school guides had no way to pass them on (K about 0). One quiet line under the end card:
+         native share sheet on phones, copy link elsewhere. Link carries utm_source=share so new visits are counted. */
+      try{const h1s=(document.querySelector("h1")||{}).textContent||"";const ms=isGuide&&h1s.match(/\b(?:from|at)\s+(.{2,60}?)\s*$/i);
+        if(ms&&!document.querySelector(".gw-share")){const sch=ms[1].trim();const url=location.origin+location.pathname+"?utm_source=share&utm_campaign="+encodeURIComponent(slug);
+          const sh=document.createElement("p");sh.className="gw-share";sh.style.cssText="margin:10px 0 22px;font-size:15px";
+          sh.innerHTML=`Know someone recruiting from ${E0(sch)}? <a href="${E0(url)}">Send them this guide →</a>`;
+          const a2=sh.querySelector("a");a2.addEventListener("click",async e=>{e.preventDefault();ev("guide_share_click");flush();
+            try{if(navigator.share){await navigator.share({title:document.title,url});ev("guide_share_done");flush();return}}catch(err){return}
+            try{await navigator.clipboard.writeText(url);a2.textContent="Link copied ✓";ev("guide_share_copy");flush()}catch(err){location.href=url}});
+          const endc=document.querySelector('.gw-cta[data-cta="end"]');const tools=document.getElementById("free-tools");
+          if(endc)endc.parentNode.insertBefore(sh,endc.nextSibling);else if(tools)tools.parentNode.insertBefore(sh,tools);else main.appendChild(sh);ev("guide_share_shown")}}catch(e){}};
     /* Dec 22, 2026: the bar sat at left:50% so on phones it could only shrink into half the screen (one word per line;
        14 d: 74 shown, 0 clicks). width:max-content lets it use the full max-width. Copy says "Your plan", not "Free". */
     /* Nov 26, 2026: most readers never reach the box at the bottom (860 saw it load, 1 clicked), so a slim sticky bar

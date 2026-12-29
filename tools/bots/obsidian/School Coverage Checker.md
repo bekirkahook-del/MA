@@ -9,7 +9,7 @@ status: built, not scheduled
 
 # School Coverage Checker
 
-Schools that have some career pages but not all five.
+Flags any school that has a private equity, hedge fund, consulting or trading page again (cut Dec 29, 2026).
 
 **File:** `tools/bots/seoschoolgap.mjs`
 

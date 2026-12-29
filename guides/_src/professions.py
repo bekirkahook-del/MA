@@ -4,6 +4,7 @@ that already has an investment banking guide. Reuses each school's sourced club/
 profession facts already published in the site's own guides (no new numbers). Idempotent.
 Run from anywhere: python3 guides/_src/professions.py   (then run seo.py)"""
 import os, re, sys
+raise SystemExit("Retired Dec 29, 2026 (Bekir: cut the weakest school pages). These 840 near-copy pages hurt the site in Google. Do not rebuild them.")
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 src = open(os.path.join(HERE, "build.py"), encoding="utf-8").read()
 exec(src[:src.index("for p in PAGES:")])          # block(), page(), STYLE, TODAY, e, ROOT, G, PAGES ...

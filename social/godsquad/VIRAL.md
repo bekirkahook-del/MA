@@ -54,6 +54,10 @@ That is 4-5 posts a day per network, not 6.
 
 **Make one:** `python3 social/gen/mklists.py` shows what is ready. `python3 social/gen/mklists.py <key> <date>` writes the spec, `node social/gen/listpost.js <spec> <folder>` draws it (refuses on a failed gate or cut-off text). Look at slide 2 before posting. New topic = a new builder in `mklists.py`.
 
+## 3D pay map (Bekir, Dec 29, 2026: "I value the graphics sake idc if it's a repeat idea")
+- **Graphics come first. A repeat topic is fine if the picture is better.** The map: `social/gen/usmap/` (every state is a block as tall as its number, logos and pay on top). Use it for any number that has one winner per state. Steps are in the note above `list-finmap` in `social/gen/mklists.py`.
+- Lines from small states never cross; if they do, move the chips in `map.side`. Look at the Northeast zoomed in before it ships.
+
 ## TOPIC QUEUE (next first; mix schools and careers, never the same kind twice in a day)
 Made and waiting: `social/list/2027-01-01/` (public, SAT), `social/list/2027-01-02/` (private).
 **Taken (Bekir, Dec 29: "career walk throughs ... everything", "make more lists like these"):** every list slot from Jan 2 7:05 PM to Jan 18 7:05 PM is filled, except 4:55 PM on Jan 12 to Jan 18 (open for school lists). Career paths and pay lists: `social/list/2027-01-03/READY.md` (18 posts: private credit, asset, wealth, PE, consulting, Big 4, trading, corporate finance, commercial banking, starting pay, hedge funds, five conferences by pay, two majors lists). CEO pay, best paid school in every state and high paying schools that accept over half stay on Jan 2, 3 and 5 (`social/list/2027-01-02/READY.md`); take-home pay, biggest LBOs, superday questions, LBO step by step and superday in 3 days moved to Jan 14 to 18. Next free list slot: Jan 12 4:55 PM.

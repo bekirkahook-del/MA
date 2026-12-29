@@ -29,3 +29,8 @@ Not used on purpose: Charles Schwab's RIA pay report (marked not to be forwarded
 
 ## confpay.csv, majorpay.csv (Dec 29, 2026)
 Business grads' pay at every school in five conferences, and pay by major, from the same two College Scorecard files. Made by `social/rankings/majorpay.py` (hospitality and the other majors in ourtop50's SKIP list are left out of the school numbers). Every major recomputed with other code: 0 differences.
+
+## finstates.csv (Dec 29, 2026)
+The best paid finance program in each state: median pay 1 year after a bachelor's in finance, from the same two College Scorecard files. Made by `social/rankings/finstates.py` (322 programs, 30+ grads counted in the pay number, public and nonprofit). Checked against the government's live site: 49 of 49 numbers and grad counts the same.
+Blank: Alaska, Montana, Vermont. Not in it: schools that file every student under general business (Michigan, UVA, Berkeley, Indiana, USC, Emory, UNC, William & Mary).
+`pick_*` = Ohio State, Bekir's home pick for Ohio ("Make Ohio b osu"). It is not the top number: Miami (Ohio) is. Always star it and name Miami on the slide.

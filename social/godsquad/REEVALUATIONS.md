@@ -302,3 +302,9 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Root cause: marker-stripping is only safe for append-only text logs; I ran it on every conflicted path. And two bots can claim the same slot folder.
 - Change: resolve markers only in runs.log / credits-ledger.md / EVOLUTION.md / REEVALUATIONS.md / SERVICES.md; anything else stops the push for a by-hand fix. A second video for a taken slot goes in a sibling folder (<kind>-<slug>); `vstudio ahead` counts siblings.
 - 7-day test: zero commits with conflict debris in JSON/binary files (`git log -p` grep for <<<<<<< in social/godsquad/*/v*/).
+
+## 2026-12-29: judged pay video missed two 6 PM slots (ATHENA)
+- Facts: gs-ib-pay-ladder passed (95) and was hosted Dec 28 05:16 ET; a restart hit before the first create; the next run re-planned for Dec 29 6 PM and a 13 h restart hit again before the create. Posted Dec 29 8:00/8:10 PM. ARGUS logged "noon + 6 PM videos NOT queued (2nd day)".
+- Root cause: the plan (schedule.json) survived, but nothing resumes it between runs: only the 05:07 ATHENA trigger looks, and it re-plans instead of creating at once.
+- Change: create TikTok in the same turn as the judge save (no git push in between); ARGUS/HERMES should run `vstudio next` on any folder with a schedule.json and fewer than 3 ids and finish it (they have the same tools). Logged for HEPHAESTUS: a `vstudio pending` list for all dates.
+- 7-day test: zero judged videos older than 2 h without 3 ids (check runs.log + `vstudio ahead`).

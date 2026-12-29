@@ -436,6 +436,7 @@ class Schedule(unittest.TestCase):
             self.assertEqual(ig['publicationDate']['dateTime'], '2026-12-29T12:10:00')
             self.assertEqual(plan['calls']['tiktok']['date'], '2026-12-29T12:00:00-05:00')
             self.assertTrue(tt['tiktokData']['isAigc'] and ig['instagramData']['isAiGenerated'])
+            self.assertTrue(json.loads(plan['calls']['facebook']['info'])['facebookData']['isAiGenerated'])
             self.assertEqual(ig['firstCommentText'], 'mnaprep.com/math')
             self.assertEqual(tt['firstCommentText'], '')
             self.assertEqual(schedule.next_step(d)[0], 'tiktok')

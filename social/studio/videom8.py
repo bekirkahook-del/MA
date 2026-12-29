@@ -3511,7 +3511,7 @@ def build_plan(folder, media, day=None, at=None, title=None, caption=None):
         elif net == 'instagram':
             info['instagramData'] = {'type': 'REEL', 'showReelOnFeed': True, 'isAiGenerated': True}
         else:
-            info['facebookData'] = {'type': 'REEL', 'title': title}
+            info['facebookData'] = {'type': 'REEL', 'title': title, 'isAiGenerated': True}   # Dec 29: FB has its own AI flag
         plan['calls'][net] = {'blogId': BRAND, 'date': f'{day}T{hhmm}:00{_offset(day, hhmm)}',
                               'info': json.dumps(info, ensure_ascii=False)}
     return plan
@@ -3995,6 +3995,7 @@ class Schedule(unittest.TestCase):
             self.assertEqual(ig['publicationDate']['dateTime'], '2026-12-29T12:10:00')
             self.assertEqual(plan['calls']['tiktok']['date'], '2026-12-29T12:00:00-05:00')
             self.assertTrue(tt['tiktokData']['isAigc'] and ig['instagramData']['isAiGenerated'])
+            self.assertTrue(json.loads(plan['calls']['facebook']['info'])['facebookData']['isAiGenerated'])
             self.assertEqual(ig['firstCommentText'], 'mnaprep.com/math')
             self.assertEqual(tt['firstCommentText'], '')
             self.assertEqual(schedule.next_step(d)[0], 'tiktok')

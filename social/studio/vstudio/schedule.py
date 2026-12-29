@@ -74,7 +74,7 @@ def build_plan(folder, media, day=None, at=None, title=None, caption=None):
         elif net == 'instagram':
             info['instagramData'] = {'type': 'REEL', 'showReelOnFeed': True, 'isAiGenerated': True}
         else:
-            info['facebookData'] = {'type': 'REEL', 'title': title}
+            info['facebookData'] = {'type': 'REEL', 'title': title, 'isAiGenerated': True}   # Dec 29: FB has its own AI flag
         plan['calls'][net] = {'blogId': BRAND, 'date': f'{day}T{hhmm}:00{_offset(day, hhmm)}',
                               'info': json.dumps(info, ensure_ascii=False)}
     return plan

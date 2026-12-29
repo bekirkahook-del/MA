@@ -22,11 +22,11 @@ NETS = {'tiktok':'TikTok','igreel':'IG reels','igpost':'IG feed posts','fbreel':
 R = lambda p: re.compile(p, re.I)
 SERIES = R(r'nature documentary|^part \d+\b|jake-ep\d')
 QUIZ = R(r'brain ?teaser|mental ?math|no calculator|in your head|\bEV\?|comment (your|my) (answer|score)|answer before|before you swipe|5 seconds|a, b, c or d|how many (of the|did you)')
-AD = R(r'✅|❌|3-day trial|go check out mnaprep|deck due|study with us|four ready-to-edit|free to start\. link|website made by')
+AD = R(r'✅|❌|3-day trial|go check out mnaprep|deck due|study with us|four ready-to-edit|free to start\. link|website made by|m&a prep\'s [\w -]{0,30}(calculator|generator|templates)')
 SCHOOL = R(r'business school|b-?school|u\.?s\.? news|big ?(10|ten|12|east)|\bsec\b|\bacc\b|ivy|schools? (for|in|that|aren)|best (public )?(schools|universities)|target school|top 10\?|\bmba|wharton|public schools?|patriot league|atlantic 10|ranked')
 CAREER = R(r'internships?.{0,40}(hardest|toughest|challenging|difficult|only go to|2027|to land)|hardest .{0,40}internship|consulting recruiting|career ?path|consulting path|path to|wealth management|asset manage|titles soon')
 PAY = R(r'\bpay|salary|bonus|\$\d+(\.\d+)?k|10x|worth|net worth|per employee|billionaire|ceo')
-MARKET = R(r'nvidia|anthropic|openai|\bipo|earnings|m&a|deals?\b|jpmorgan|goldman|blackrock|stock|hedge fund|trillion|billion')
+MARKET = R(r'nvidia|anthropic|openai|\bipo|(?<!retained )earnings|m&a(?! prep)|deals?\b|jpmorgan|goldman|blackrock|stock|hedge fund|trillion|billion')
 DROPPED = {'jake analyst series', 'jake story video'}  # Bekir scrapped these Dec 27, 2026. No number brings them back.
 LISTCAP = lambda c: 'mnaprep' not in c.lower() and len(re.sub(r'#\w+', '', c)) < 260
 

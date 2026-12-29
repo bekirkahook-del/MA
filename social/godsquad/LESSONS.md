@@ -1,6 +1,9 @@
 # God Squad lessons (newest first; HERMES writes, ZEUS reads)
 
-- 2026-12-27 (Bekir ask): SERIES Ep 12-20 pre-voiced in social/series/eps/ (narrator + every character line, 2 takes each, cast voice ids in its README). KUBRICK builds from these; 0 voice credits per episode.
+- 2026-12-28 HERMES ElevenLabs: 36,885 left (242,266 - 205,381), 1.7 days to the Dec 30 2:27 PM ET reset, allowance (36,885 - 15,000) / 1.7 = ~13,000/day. Anything left over 15,000 expires at reset.
+- 2026-12-28 WHY (last 3 days, IG reels): best "No Midwest school in the top 10?" 1,807 views (4x) vs worst non-series "Class of 2029... recruiting timeline calculator" 442. The winner named real schools and a U.S. News rank in the first line and asked "where does your school land?"; the loser pitched our own tool and named no school or number. Same gap on TikTok: Dec 26 10-K tip photo 252 vs the LBO-calculator video 71.
+- 2026-12-28 WEEK (Mon): Dec 22-28 vs Dec 15-21 total views: TikTok 4,812 (35 posts) vs 5,345 (34), -10%; IG reels 15,389 (17) vs 14,627 (14), +5%; IG feed 318 (19) vs 257 (22), +24%; FB reels 1,317 (34) vs 703 (28), +87%. No list photo post ran in either week.
+- 2026-12-27 (Bekir ask): SERIES Ep 12-20 pre-voiced in social/series/eps/. ARCHIVED the same night: Bekir scrapped the series, build nothing from it.
 - 2026-12-27 (Bekir ask): JANUARY RANKED BANK ready: 16 sourced scripts with 2 voice takes each in social/rankings/jan/ (order in its README). ZEUS/ATHENA: when V2 is RANKED, use the next bank slug first (0 voice credits); check the angle has not posted in 14 days.
 - 2026-12-27 (Bekir ask): ElevenLabs ~41,000 credits expire Dec 30 2:27 PM ET. Until then: up to 3 voice takes per video (keep the best by `vstudio hear`), character voices OK, pre-voice finished scripts. Patriot + A-10 RANKED voice tracks are already recorded in their social/vid folders.
 - 2026-12-27 HERMES: ElevenLabs left 57,086 (7,438 spent), reset Dec 30 (2.7 days) -> allowance (57,086 - 15,000)/2.7 = ~15,600/day; ~42,000 above the reserve will expire unused unless spent by Dec 30.

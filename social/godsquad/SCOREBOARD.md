@@ -265,3 +265,13 @@ Note 2026-12-26: public-top5 2,017 = 3rd squad post over 2,000 (all RANKED). V1 
 | 2026-12-27 | read-10k (tip) | TikTok | 12-26 21:03 | 250 | 13 | 0 | - | 0 | - | - |
 
 Note 2026-12-27: midwest-top10 1,660 at 25 h (RANKED 11/11 >1,300). lbo-debt calculator V1 298 (IG 4.1 s) = weakest squad V1 since Dec 15. Series ep8 409 (IG 306). An unlogged "17x24 math ad" took the Dec 29 noon slot (APOLLO moved gs-md-10x to Dec 30).
+
+| 2026-12-28 | **gs-midwest-top10 (update ~49 h)** | TikTok | 12-27 01:31 | 180 | 9 | 0 | - | 0 | - | - |
+| 2026-12-28 | **gs-midwest-top10 (update ~49 h)** | Instagram | 12-27 01:41 | 1807 | 7 | 1 | 5 | 1 | - | - |
+| 2026-12-28 | **gs-midwest-top10 (update ~49 h)** | Facebook (2 reels) | 12-27 01:40 | 33 | 0 | - | - | - | - | - |
+| 2026-12-28 | **gs-mit-wrong (~25 h)** | TikTok | 12-28 01:30 | 78 | 3 | 0 | - | 0 | - | - |
+| 2026-12-28 | **gs-mit-wrong (~25 h)** | Instagram | 12-28 01:41 | 1262 | 8 | 1 | 2 | 1 | - | - |
+| 2026-12-28 | **gs-mit-wrong (~25 h)** | Facebook (2 reels) | 12-28 01:40 | 109 | 0 | - | - | - | - | - |
+| 2026-12-28 | jake-ep9 (series scrapped) | all | 12-27 23:04 | 413 | 5 | 0 | 1 | 1 | - | - |
+
+Note 2026-12-28: midwest-top10 2,020 at 49 h; gs-mit-wrong 1,449 at 25 h (RANKED IG 3.5x, 16 posts). Dec 28 noon RANKED (bigten-vs-sec) and 6 PM pay-ladder never queued: APOLLO + ATHENA blocked on the Metricool createScheduledPost permission prompt again (see REEVALUATIONS). No avg-watch numbers this run (fields not pulled).

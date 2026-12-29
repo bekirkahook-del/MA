@@ -4,7 +4,8 @@
 - [x] P1 mnaprep: Bekir's "Expand on all of these ideas" (Dec 29): the four city ads became eight list posts, Jan 2 to Jan 6 (`social/list/2027-01-02/READY.md`)
 - [x] P1 mnaprep: Bekir's "career walk throughs in finance ... everything" + "make more lists like these" (Dec 29): 18 posts, Jan 3 to Jan 13 (`social/list/2027-01-03/READY.md`)
 - [x] P1 mnaprep: Bekir's idea drop (Dec 29): "Where finance majors make the most in each state", our own 3D pay map (`social/list/2026-12-30/READY.md`)
-- [ ] P2 mnaprep: read the 3D map post on Jan 6. If it beats the median list on saves or views, make the next map with the same code (accounting majors, business majors, economics majors; `layout:"map"`)
+- [x] P1 mnaprep: Bekir's "Now make the accounting majors map" (Dec 29): green 3D map, Jan 1 4:55 PM (`social/list/2027-01-01/READY.md`)
+- [ ] P2 mnaprep: read both 3D map posts (finance Dec 30, accounting Jan 1) on Jan 8. If it beats the median list on saves or views, make the next map with the same code (economics, marketing or computer science majors; `layout:"map"`)
 - [ ] P2 mnaprep: on Jan 10 compare career paths vs school-by-pay lists vs the older idea lists: the best kind gets 3 more, the worst kind stops. If the first three paths (Jan 3 to 5) run under the school lists, change the hooks of the later ones first (done when the call is written in LESSONS.md)
 - [ ] P3 mnaprep: next career paths, only when a clean source is found: equity research, venture capital, real estate, hedge fund analyst to PM, insurance. Data on file: `social/rankings/data/careerpay.csv`
 - [ ] P1 mnaprep: read the first 5 countdown posts on Jan 7 (#25 to #21): views, saves, comments vs the other lists. If they run under half the list average, rewrite the covers of #19 to #1 around the school name (update the queued posts, ids in social/posted.md) (done when the numbers and the call are in VIRAL.md)

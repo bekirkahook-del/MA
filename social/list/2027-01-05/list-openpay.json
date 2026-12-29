@@ -1,0 +1,175 @@
+{
+ "key": "list-openpay",
+ "format": "list",
+ "layout": "table",
+ "hook": "HIGHEST PAYING SCHOOLS THAT ACCEPT OVER HALF",
+ "hookSize": 78,
+ "title": "Easy To Get In, <em>Paid Well</em>",
+ "titleSize": 66,
+ "subtitle": "Colleges that let in over half, ranked by business grad pay",
+ "cols": [
+  "School",
+  "Let in",
+  "Pay, year 1",
+  "Pay, year 5"
+ ],
+ "bigCol": 1,
+ "cellSize": 31,
+ "bigSize": 34,
+ "rowName": 31,
+ "rows": [
+  {
+   "rank": 1,
+   "logo": "wit.edu",
+   "name": "Wentworth",
+   "cells": [
+    "91%",
+    "$86K",
+    "$113K"
+   ]
+  },
+  {
+   "rank": 2,
+   "logo": "byu.edu",
+   "name": "BYU",
+   "cells": [
+    "68%",
+    "$81K",
+    "$122K"
+   ]
+  },
+  {
+   "rank": 3,
+   "logo": "smu.edu",
+   "name": "SMU",
+   "cells": [
+    "63%",
+    "$81K",
+    "$123K"
+   ]
+  },
+  {
+   "rank": 4,
+   "logo": "fordham.edu",
+   "name": "Fordham",
+   "cells": [
+    "59%",
+    "$77K",
+    "$123K"
+   ]
+  },
+  {
+   "rank": 5,
+   "logo": "indiana.edu",
+   "name": "Indiana",
+   "cells": [
+    "78%",
+    "$77K",
+    "$119K"
+   ]
+  },
+  {
+   "rank": 6,
+   "logo": "pepperdine.edu",
+   "name": "Pepperdine",
+   "cells": [
+    "63%",
+    "$73K",
+    "$96K"
+   ]
+  },
+  {
+   "rank": 7,
+   "logo": "vt.edu",
+   "name": "Virginia Tech",
+   "cells": [
+    "55%",
+    "$73K",
+    "$106K"
+   ]
+  },
+  {
+   "rank": 8,
+   "logo": "baylor.edu",
+   "name": "Baylor",
+   "cells": [
+    "51%",
+    "$71K",
+    "$101K"
+   ]
+  },
+  {
+   "rank": 9,
+   "logo": "manhattan.edu",
+   "name": "Manhattan Univ.",
+   "cells": [
+    "79%",
+    "$71K",
+    "$92K"
+   ]
+  },
+  {
+   "rank": 10,
+   "logo": "drexel.edu",
+   "name": "Drexel",
+   "cells": [
+    "79%",
+    "$71K",
+    "$105K"
+   ]
+  },
+  {
+   "rank": 11,
+   "logo": "providence.edu",
+   "name": "Providence",
+   "cells": [
+    "51%",
+    "$70K",
+    "$108K"
+   ]
+  },
+  {
+   "rank": 12,
+   "logo": "msu.edu",
+   "name": "Michigan State",
+   "cells": [
+    "85%",
+    "$70K",
+    "$101K"
+   ]
+  },
+  {
+   "rank": 13,
+   "logo": "catholic.edu",
+   "name": "Catholic Univ.",
+   "cells": [
+    "83%",
+    "$70K",
+    "$95K"
+   ]
+  },
+  {
+   "rank": 14,
+   "logo": "rutgers.edu",
+   "name": "Rutgers",
+   "cells": [
+    "58%",
+    "$70K",
+    "$96K"
+   ]
+  },
+  {
+   "rank": 15,
+   "logo": "tamu.edu",
+   "name": "Texas A&M",
+   "cells": [
+    "57%",
+    "$70K",
+    "$101K"
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method and filters: social/rankings/moreschools.py",
+ "sourceLine": "Let in = the whole college, so the business program can be harder. Pay: business majors with federal aid, 100+ grads a year. Data: U.S. Dept. of Education.",
+ "caption": "You don't need a 5% acceptance rate to get paid. 15 schools that let in over half, ranked by what business grads make.\n\n#nontarget #businessschool #college #finance"
+}

@@ -1,0 +1,92 @@
+{
+ "key": "list-superdayq",
+ "format": "list",
+ "layout": "table",
+ "hook": "SUPERDAY QUESTIONS, RANKED EASIEST TO HARDEST",
+ "hookSize": 72,
+ "title": "10 <em>Superday</em> Questions",
+ "subtitle": "Easiest to hardest. How many can you do out loud?",
+ "noLogo": true,
+ "rankHead": "No.",
+ "cols": [
+  "They ask",
+  "You say"
+ ],
+ "cellSize": 27,
+ "rowName": 27,
+ "rows": [
+  {
+   "rank": 1,
+   "name": "What is EBITDA?",
+   "cells": [
+    "Earnings before interest, taxes, depreciation and amortization"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Name three ways to value a company",
+   "cells": [
+    "Similar public companies, past deals, and a DCF"
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "How do you go from equity value to enterprise value?",
+   "cells": [
+    "Add debt, preferred stock and minority interest. Subtract cash."
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "How do the three statements connect?",
+   "cells": [
+    "Net income starts the cash flow statement. Ending cash lands on the balance sheet."
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Why borrow instead of selling stock?",
+   "cells": [
+    "Debt is usually cheaper, interest cuts your taxes, and owners keep their share"
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Depreciation goes up $10. Tax is 25%. What moves?",
+   "cells": [
+    "Net income falls $7.50. Cash goes up $2.50."
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Which discount rate goes with unlevered cash flow?",
+   "cells": [
+    "WACC. For levered cash flow, use the cost of equity."
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "A company at 20x earnings buys one at 10x, all stock. Good for EPS?",
+   "cells": [
+    "Yes. The buyer pays less for each dollar of profit, so EPS goes up."
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "You put in $40M and get $120M in 5 years. What is the IRR?",
+   "cells": [
+    "3 times your money in 5 years is about 25% a year"
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "You borrow at 8%, tax is 25%. Highest P/E that still adds to EPS?",
+   "cells": [
+    "16.7x. The loan costs 6% after tax, and 1 divided by 6% is 16.7."
+   ]
+  }
+ ],
+ "source": "Standard answers, as in our own guides: https://mnaprep.com/guides/",
+ "sourceLine": "The order is our own call. Answers are the standard ones: no premium, fees or synergies in the deal questions.",
+ "caption": "10 superday questions, easiest to hardest. What number did you get stuck on?\n\n#superday #investmentbanking #interview #finance #internship"
+}

@@ -141,6 +141,109 @@ add(dict(key='list-bankhire',format='list',layout='table',noRank=True,hook='TOP 
  bk('Fordham','fordham.edu','2025, #1 tie',(JP,'15'),(MS,'15'),(UB,'10'))],
  source='; '.join(f'{k}: {v}' for k,v in BANKSRC.items()),sourceLine="Each school's own career report or tool. Years differ, so compare banks inside a row, not schools. Order only = the school prints no count.",
  caption="JPMorgan is top 3 at all 10 of these schools. Which bank runs your school?\n\n#investmentbanking #jpmorgan #goldmansachs #college #finance"))
+# Bekir (Dec 29, 2026): "Expand on all of these ideas" = the four city ads (superday, MD pay, LBO, non-target), two lists each. Ads lose, lists win, so each idea became lists.
+# 1. MD pay. CEO pay, typical worker and the ratio are each bank's own SEC filing (2026 proxy, year 2025), read Dec 29, 2026. Capital One's filing was read through a search excerpt (ratio + worker pay); its CEO total is from two pay sites and matches the ratio.
+ceo=lambda i,logo,bank,name,pay,wk,x:dict(rank=i,logo=logo,name=bank,sub=name,cells=[pay,wk,x])
+add(dict(key='list-ceopay',format='list',layout='table',hook='BANK CEOS RANKED BY PAY',title='Bank CEOs vs <em>Their Workers</em>',titleSize=66,subtitle='2025 pay at 11 big U.S. banks',cols=['Bank','CEO pay','Typical worker','Times more'],bigCol=0,cellSize=31,bigSize=36,rowName=31,rowSub=21,rows=[
+ ceo(1,'goldmansachs.com','Goldman Sachs','David Solomon','$118.9M*','$160,667','740x'),
+ ceo(2,'citi.com','Citi','Jane Fraser','$95.8M*','$73,145','1,309x'),
+ ceo(3,'wellsfargo.com','Wells Fargo','Charles Scharf','$94.5M*','$82,044','1,152x'),
+ ceo(4,'capitalone.com','Capital One','Richard Fairbank','$65.0M*','$123,454','526x'),
+ ceo(5,'jpmorganchase.com','JPMorgan','Jamie Dimon','$40.6M','$111,905','363x'),
+ ceo(6,'morganstanley.com','Morgan Stanley','Ted Pick','$37.2M','$136,396','273x'),
+ ceo(7,'bankofamerica.com','Bank of America','Brian Moynihan','$33.7M','$123,990','272x'),
+ ceo(8,'pnc.com','PNC','Bill Demchak','$29.5M','$130,900','226x'),
+ ceo(9,'usbank.com','U.S. Bank','Gunjan Kedia','$17.0M','$95,307','178x'),
+ ceo(10,'huntington.com','Huntington','Steve Steinour','$12.1M','$89,658','135x'),
+ ceo(11,'key.com','KeyBank','Chris Gorman','$11.5M','$91,077','127x')],
+ source='2026 proxy statements (year 2025), CEO pay ratio pages. Goldman: https://www.goldmansachs.com/investor-relations/financials/proxy-statements/2026/proxy-statement.pdf | Citi: https://www.citigroup.com/rcs/citigpa/storage/public/Annual_Report/2025/2026-citi-proxy-statement.pdf | Wells Fargo: https://www.wellsfargo.com/assets/pdf/about/investor-relations/annual-reports/2026-proxy-statement.pdf | Capital One: https://www.sec.gov/Archives/edgar/data/927628/000119312526124131/d701179ddef14a.htm (CEO total $64,971,137 via https://www.salary.com/research/executive-compensation/capital-one-financial-corp-executive-salary) | JPMorgan: https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/proxy-statement2026.pdf | Morgan Stanley: https://www.morganstanley.com/content/dam/msdotcom/en/about-us-2026ams/2026_Proxy_Statement.pdf | Bank of America: https://www.sec.gov/Archives/edgar/data/70858/000119312526118929/d43888ddef14a1.pdf | PNC: https://investor.pnc.com/sec-filings/all-sec-filings/content/0001193125-26-102189/d62941ddef14a.htm | U.S. Bank: https://s203.q4cdn.com/711684571/files/doc_financials/2026/ar/US_Bancorp_Proxy_Statement_BookmarkPDF_ADA.pdf | Huntington: https://ir.huntington.com/regulatory-sec-filings/all-sec-filings/content/0001193125-26-103196/0001193125-26-103196.pdf | KeyBank: https://s23.q4cdn.com/646737342/files/doc_financials/2025/ar/KEY-2026-Proxy-Statement.pdf',
+ sourceLine="From each bank's 2026 SEC filing. Typical worker = the middle one, all jobs. * = includes a one-time stock award. U.S. Bank CEO is scaled to a full year.",
+ caption="What bank CEOs made in 2025 next to their typical worker. At Citi it's 1,309 to 1. Which one shocked you?\n\n#investmentbanking #goldmansachs #jpmorgan #finance #salary"))
+sys.path.insert(0,B+'rankings'); from takehome import keep
+k0=lambda v:f'${v/1e6:.2f}M'.replace('0M','M') if v>=1e6 else f'${v/1000:.0f}K'
+def net(i,name,sub,pay): t=keep(pay); return dict(rank=i,name=name,sub=sub,cells=[k0(pay),k0(t['tax']),k0(t['keep']),f"{t['keep']/pay*100:.0f}%"])
+add(dict(key='list-takehome',format='list',layout='table',hook='BANKER PAY AFTER NYC TAXES, RANKED',title='What Bankers <em>Really Keep</em>',titleSize=70,subtitle='Big bank pay in 2025, after every New York City tax',noLogo=True,rankHead='Step',cols=['Level','Pay','Taxes','You keep','Share'],bigCol=2,cellSize=33,bigSize=40,rowName=32,rows=[
+ net(1,'Analyst 1','first job after college',160e3),net(2,'Associate 1','',280e3),net(3,'Associate 2','',339e3),net(4,'Associate 3','',450e3),net(5,'VP 1','',525e3),net(6,'VP 2','',580e3),net(7,'Exec. Director','',878e3),net(8,'MD, years 1-3','managing director',1.2e6),net(9,'MD, year 4+','',1.6e6)],
+ source='Pay: Prospect Rock Partners 2025 survey of 866 bankers, big banks, as on https://mnaprep.com/tools/investment-banking-pay/ | Tax: our own math (social/rankings/takehome.py) on the official 2025 rules: https://www.irs.gov/filing/federal-income-tax-rates-and-brackets , https://www.irs.gov/instructions/i1040sca , https://www.tax.ny.gov/forms/html-instructions/2025/it/it201i-2025.htm',
+ sourceLine='Pay: Prospect Rock survey of 866 bankers. Taxes: our math from 2025 IRS and New York rules. Single, lives in the city, no 401(k). Federal, state, city, Social Security, Medicare.',
+ caption="A first-year analyst on $160K keeps about $105K in New York. A managing director on $1.6M keeps about half. Still worth it?\n\n#investmentbanking #salary #nyc #taxes #finance"))
+# 2. LBO. Deal values with debt: Dealogic through the Reuters factbox (Sept 29, 2025) EA closed since. AES ($35.1B with debt, closed Dec 2, 2026) is out: the buyers paid 100% equity, no new debt, so it is not an LBO (8-K, Dec 2, 2026).
+buy=lambda i,name,yr,price,who,then:dict(rank=i,name=name,sub=yr,cells=[price,who,then])
+add(dict(key='list-biglbo',format='list',layout='table',hook='BIGGEST LEVERAGED BUYOUTS EVER',title='The <em>Biggest</em> Buyouts Ever',subtitle='Leveraged buyouts, price with debt included',noLogo=True,cols=['Company','Price','Who bought it','What happened'],bigCol=0,cellSize=25,bigSize=36,rowName=30,rows=[
+ buy(1,'EA','2025 deal','$55B','PIF, Silver Lake, Affinity','Closed Aug 4, 2026'),
+ buy(2,'Atlantia','2022 deal','$46.4B','Blackstone, Edizione','Now called Mundys'),
+ buy(3,'TXU','2007 deal','$43.8B','KKR, TPG, Goldman Sachs','Bankrupt in 2014'),
+ buy(4,'HCA','2006 deal','$32.7B','Bain, KKR, Merrill Lynch','Back on the stock market'),
+ buy(5,'Medline','2021 deal','$30.0B','Blackstone, Carlyle, H&F','Public in Dec 2025'),
+ buy(6,'Alltel','2007 deal','$27.9B','TPG, Goldman Sachs','Sold to Verizon'),
+ buy(7,'First Data','2007 deal','$27.7B','KKR','Bought by Fiserv in 2019'),
+ buy(8,'Heinz','2013 deal','$27.5B','Berkshire Hathaway, 3G','Merged with Kraft in 2015'),
+ buy(9,'Air Lease','2025 deal','$27.5B','Sumitomo, Apollo, Brookfield','Closed Apr 8, 2026'),
+ buy(10,"Harrah's",'2006 deal','$27.4B','Apollo, TPG','Renamed Caesars'),
+ buy(11,'Hilton','2007 deal','$25.8B','Blackstone','Public again in 2013')],
+ source='Dealogic list, Reuters, Sept 29, 2025: https://ca.finance.yahoo.com/news/factbox-private-equity-sovereign-wealth-152333072.html | EA closed: https://www.ea.com/news/ea-announces-completion-of-acquisition | Why AES is not here (paid with equity only): https://app.edgar.tools/news/80e43163ee48d6c9 | Air Lease closed: https://avitrader.com/2026/04/09/sumitomo-completes-air-lease-take-over-creates-sumisho-air-lease/ | Medline IPO: https://www.cnbc.com/2025/12/17/medline-debuts-nasdaq-biggest-ipo-2025.html',
+ sourceLine='Dealogic list via Reuters, Sept 2025. Other lists count debt a bit differently. Not here: real estate deals, and AES ($35.1B, 2026), bought with no new debt.',
+ caption="The 11 biggest leveraged buyouts ever, debt included. One of the top 3 was bankrupt seven years later. Did you know which?\n\n#privateequity #lbo #investmentbanking #finance"))
+stp=lambda i,name,plain,n,**k:dict(rank=i,name=name,cells=[plain,n],**k)
+E0,E1,MULT,DEBT,DEBT1=10,13,10,60,30; P0,P1=E0*MULT,E1*MULT; EQ0,EQ1=P0-DEBT,P1-DEBT1; MOIC=EQ1/EQ0; IRR=MOIC**(1/5)-1; assert (P0,EQ0,P1,EQ1,MOIC)==(100,40,130,100,2.5) and .20<=IRR<.2025
+add(dict(key='list-lbopath',format='list',layout='table',hook=f'LBO PATH: HOW ${EQ0}M BECOMES ${EQ1}M',title='An <em>LBO</em>, Step by Step',subtitle='One simple company, held for 5 years',noLogo=True,rankHead='Step',cols=['What happens','In plain words','The math'],bigCol=1,cellSize=28,bigSize=42,rowName=32,rows=[
+ stp(1,'Find a company',f'It makes ${E0}M a year before interest, tax and depreciation',f'${E0}M'),
+ stp(2,'Agree on a price',f'You pay {MULT} times that profit',f'${P0}M'),
+ stp(3,'Borrow',"The company's own cash will pay this loan back",f'${DEBT}M'),
+ stp(4,'Add your own cash','The rest of the price comes from you',f'${EQ0}M'),
+ stp(5,'Grow the profit',f'Lower costs, more customers. ${E0}M a year turns into ${E1}M.',f'${E1}M'),
+ stp(6,'Pay down the loan',f'Five years of spare cash cuts the ${DEBT}M loan in half',f'${DEBT1}M'),
+ stp(7,'Sell it',f'Same {MULT} times price, bigger profit',f'${P1}M'),
+ stp(8,'Clear the loan','The bank gets paid before you do',f'-${DEBT1}M'),
+ stp(9,'Keep the rest',f'${EQ0}M in, ${EQ1}M out. {MOIC:.1f}x, or {IRR*100:.0f}% a year',f'${EQ1}M',hot=True)],
+ source='Worked example, same method as our guide: https://mnaprep.com/guides/what-is-an-lbo/',
+ sourceLine='Made-up company, real math. 2.5 times your money in 5 years = 20% a year. Fees and exit taxes left out to keep it simple.',
+ caption="How a buyout firm turns $40M into $100M without a miracle. Save it for when they ask you to walk through an LBO.\n\n#lbo #privateequity #investmentbanking #finance"))
+# 3. Superday. Answers are standard accounting and valuation; the easy-to-hard order is our own call and the slide says so.
+ask=lambda i,q,a:dict(rank=i,name=q,cells=[a])
+assert 10*(1-.25)==7.5 and 10-7.5==2.5 and round(1/(.08*.75),1)==16.7 and round((3**.2-1)*100)==25
+add(dict(key='list-superdayq',format='list',layout='table',hook='SUPERDAY QUESTIONS, RANKED EASIEST TO HARDEST',hookSize=72,title='10 <em>Superday</em> Questions',subtitle='Easiest to hardest. How many can you do out loud?',noLogo=True,rankHead='No.',cols=['They ask','You say'],cellSize=27,rowName=27,rows=[
+ ask(1,'What is EBITDA?','Earnings before interest, taxes, depreciation and amortization'),
+ ask(2,'Name three ways to value a company','Similar public companies, past deals, and a DCF'),
+ ask(3,'How do you go from equity value to enterprise value?','Add debt, preferred stock and minority interest. Subtract cash.'),
+ ask(4,'How do the three statements connect?','Net income starts the cash flow statement. Ending cash lands on the balance sheet.'),
+ ask(5,'Why borrow instead of selling stock?','Debt is usually cheaper, interest cuts your taxes, and owners keep their share'),
+ ask(6,'Depreciation goes up $10. Tax is 25%. What moves?','Net income falls $7.50. Cash goes up $2.50.'),
+ ask(7,'Which discount rate goes with unlevered cash flow?','WACC. For levered cash flow, use the cost of equity.'),
+ ask(8,'A company at 20x earnings buys one at 10x, all stock. Good for EPS?','Yes. The buyer pays less for each dollar of profit, so EPS goes up.'),
+ ask(9,'You put in $40M and get $120M in 5 years. What is the IRR?','3 times your money in 5 years is about 25% a year'),
+ ask(10,'You borrow at 8%, tax is 25%. Highest P/E that still adds to EPS?','16.7x. The loan costs 6% after tax, and 1 divided by 6% is 16.7.')],
+ source='Standard answers, as in our own guides: https://mnaprep.com/guides/',
+ sourceLine='The order is our own call. Answers are the standard ones: no premium, fees or synergies in the deal questions.',
+ caption="10 superday questions, easiest to hardest. What number did you get stuck on?\n\n#superday #investmentbanking #interview #finance #internship"))
+day=lambda d,when,do,done:dict(rank=d,name=when,cells=[do,done])
+add(dict(key='list-superdayplan',format='list',layout='table',hook='SUPERDAY IN 3 DAYS: THE STUDY PATH',title='Superday In <em>3 Days</em>',subtitle='What to do, and how you know you can stop',noLogo=True,rankHead='Day',cols=['When','Do this','Stop when'],cellSize=27,rowName=32,rows=[
+ day(1,'Morning','Accounting. Run $10 of depreciation through all three statements.','You can do it out loud with no notes'),
+ day(1,'Afternoon','Valuation. Comps, past deals, DCF, and equity to enterprise value.','You can say when each one is the wrong tool'),
+ day(1,'Night','Your story. Why banking, why this bank, why you.','It fits in 90 seconds'),
+ day(2,'Morning','Merger math and a simple LBO on paper.','You get the IRR without a calculator'),
+ day(2,'Afternoon','One deal this bank worked on. Price, buyer, reason.','You have your own view on it'),
+ day(2,'Night','Five short stories: team, conflict, failure, lead, pressure.','Each one ends with a result'),
+ day(3,'Morning','Full mock interview, 30 minutes, with a real person.','You stop saying "um" before answers'),
+ day(3,'Afternoon','Redo only what you missed in the mock.','You get each one right twice'),
+ day(3,'Night','Two questions for each interviewer. Clothes out. Sleep.','Lights off by 11')],
+ source='Our own study plan. Practice material: https://mnaprep.com/guides/',
+ sourceLine='Our own plan, not a bank\'s. If you only have one day, do day 1 in the morning and the mock at night.',
+ caption="Superday in 3 days? Here's what to do, block by block. Send it to the friend who just got the email.\n\n#superday #investmentbanking #interview #internship #finance"))
+# 4. Non-target. Both from College Scorecard through social/rankings/moreschools.py (filters are written there).
+ST={104151:('Arizona State','asu.edu'),100858:('Auburn','auburn.edu'),106397:('Arkansas','uark.edu'),110635:('UC Berkeley','berkeley.edu'),127060:('Denver','du.edu'),129242:('Fairfield','fairfield.edu'),130943:('Delaware','udel.edu'),131496:('Georgetown','georgetown.edu'),135726:('Miami','miami.edu'),139658:('Emory','emory.edu'),141574:('Hawaii','hawaii.edu'),142115:('Boise State','boisestate.edu'),145637:('Illinois','illinois.edu'),152080:('Notre Dame','nd.edu'),153269:('Drake','drake.edu'),155317:('Kansas','ku.edu'),157447:('N. Kentucky','nku.edu'),160755:('Tulane','tulane.edu'),161253:('Maine','umaine.edu'),163286:('Maryland','umd.edu'),164924:('Boston College','bc.edu'),170976:('Michigan','umich.edu'),174066:('Minnesota','umn.edu'),176017:('Ole Miss','olemiss.edu'),179867:('WashU','wustl.edu'),180461:('Montana State','montana.edu'),181002:('Creighton','creighton.edu'),182281:('UNLV','unlv.edu'),183044:('New Hampshire','unh.edu'),186867:('Stevens','stevens.edu'),187985:('New Mexico','unm.edu'),190415:('Cornell','cornell.edu'),199847:('Wake Forest','wfu.edu'),200280:('North Dakota','und.edu'),201645:('Case Western','case.edu'),207971:('Tulsa','utulsa.edu'),208822:('George Fox','georgefox.edu'),215062:('Penn','upenn.edu'),217402:('Providence','providence.edu'),218663:('South Carolina','sc.edu'),219356:('S. Dakota State','sdstate.edu'),221759:('Tennessee','utk.edu'),228246:('SMU','smu.edu'),230038:('BYU','byu.edu'),231174:('Vermont','uvm.edu'),234076:('Virginia','virginia.edu'),235316:('Gonzaga','gonzaga.edu'),238032:('West Virginia','wvu.edu'),240444:('Wisconsin','wisc.edu'),240727:('Wyoming','uwyo.edu'),
+ 168227:('Wentworth','wit.edu'),191241:('Fordham','fordham.edu'),151351:('Indiana','indiana.edu'),121150:('Pepperdine','pepperdine.edu'),233921:('Virginia Tech','vt.edu'),223232:('Baylor','baylor.edu'),192703:('Manhattan Univ.','manhattan.edu'),212054:('Drexel','drexel.edu'),171100:('Michigan State','msu.edu'),131283:('Catholic Univ.','catholic.edu'),186380:('Rutgers','rutgers.edu'),228723:('Texas A&M','tamu.edu')}
+CSV=lambda f:list(csv.DictReader(open(B+'rankings/data/'+f,encoding='utf-8')))
+FED2='U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method and filters: social/rankings/moreschools.py'
+AK=dict(state='AK',pay=(53001*63+59334*48+56307*26)/137)  # University of Alaska Anchorage: business admin, accounting, marketing, weighted by graduates counted
+bys=[dict(rank=r['state'],logo=ST[int(r['unitid'])][1],name=ST[int(r['unitid'])][0],sub=K(r['pay_1yr']),cells=[]) for r in CSV('bystate.csv')]+[dict(rank='AK',logo='uaa.alaska.edu',name='Anchorage*',sub=K(AK['pay']),cells=[])]
+add(dict(key='list-bystate',format='list',layout='grid',hook='HIGHEST PAYING BUSINESS SCHOOL IN EVERY STATE',hookSize=88,title='<em>Best Paid</em> In Every State',subtitle='The school whose business grads earn the most, 1 year out',nameSize=26,rows=sorted(bys,key=lambda r:r['rank']),
+ source=FED2,sourceLine='Only schools with 100+ business grads a year, so MIT (36) is out. * = Alaska has none that big. Pay: business majors with federal aid. Data: U.S. Dept. of Education.',
+ caption=f"The business school with the best paid grads in every state, 1 year out. Did your state get it right?\n\n{TAGS} #collegedecision"))
+opn=[r for r in CSV('openpay.csv') if r['name'] not in ('Rutgers University-Newark','Rutgers University-Camden')][:15]
+add(dict(key='list-openpay',format='list',layout='table',hook='HIGHEST PAYING SCHOOLS THAT ACCEPT OVER HALF',hookSize=78,title='Easy To Get In, <em>Paid Well</em>',titleSize=66,subtitle='Colleges that let in over half, ranked by business grad pay',cols=['School','Let in','Pay, year 1','Pay, year 5'],bigCol=1,cellSize=31,bigSize=34,rowName=31,rows=[dict(rank=i,logo=ST[int(r['unitid'])][1],name=ST[int(r['unitid'])][0],cells=[PC(r['admit_rate']),K(r['pay_1yr']),K(r['pay_5yr'])]) for i,r in enumerate(opn,1)],
+ source=FED2,sourceLine='Let in = the whole college, so the business program can be harder. Pay: business majors with federal aid, 100+ grads a year. Data: U.S. Dept. of Education.',
+ caption=f"You don't need a 5% acceptance rate to get paid. 15 schools that let in over half, ranked by what business grads make.\n\n#nontarget {TAGS}"))
 def used(): return {os.path.basename(f)[:-5]:f.replace(os.sep,'/').split('/')[-2] for f in sorted(glob.glob(B+'list/*/list-*.json'))}
 if __name__=='__main__':
     a=sys.argv[1:]

@@ -56,12 +56,14 @@ That is 4-5 posts a day per network, not 6.
 
 ## TOPIC QUEUE (next first; mix schools and careers, never the same kind twice in a day)
 Made and waiting: `social/list/2027-01-01/` (public, SAT), `social/list/2027-01-02/` (private).
+**Taken (Bekir, Dec 29: "Expand on all of these ideas"):** Jan 2 7:05 PM to Jan 6 4:55 PM are filled by eight lists made from the four city ads (`social/list/IDEAS-READY.md`): CEO pay vs workers, best paid school in every state, biggest LBOs, banker pay after NYC taxes, superday questions, high paying schools that accept over half, LBO step by step, superday in 3 days. Next free list slot: Jan 6 7:05 PM.
+**Ads become lists.** The ✅/❌ ad format loses (ORDERS 4). When an ad idea is good, make the list version.
 1. Best paying entry-level finance jobs (published salary surveys or BLS, named and linked)
 2. Biggest private equity firms (assets, from the firms' own latest reports or PEI 300)
 3. Biggest hedge funds (assets, one published ranking)
 4. Top investment banks by fees this year (one published league table)
 5. Consulting career path, ranked by pay (one published survey). The Sept path posts did 28,802 and 8,496
-6. Bank CEO pay (proxy filings). The Nov 5 one did 2,485
+6. (done, runs Jan 2) Bank CEO pay
 7. MBA salary by school (each school's own employment report). The Nov 13 one did 1,536
 8. Big East, Ivy League, California, Texas, New York business schools (`usnews2027.csv`; add the missing schools to `schools.json` with a real logo)
 9. Internships that open next, by deadline (each firm's own careers page, checked that day)

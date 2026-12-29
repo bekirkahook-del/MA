@@ -1,0 +1,94 @@
+{
+ "key": "list-superdayplan",
+ "format": "list",
+ "layout": "table",
+ "hook": "SUPERDAY IN 3 DAYS: THE STUDY PATH",
+ "title": "Superday In <em>3 Days</em>",
+ "subtitle": "What to do, and how you know you can stop",
+ "noLogo": true,
+ "rankHead": "Day",
+ "cols": [
+  "When",
+  "Do this",
+  "Stop when"
+ ],
+ "cellSize": 27,
+ "rowName": 32,
+ "rows": [
+  {
+   "rank": 1,
+   "name": "Morning",
+   "cells": [
+    "Accounting. Run $10 of depreciation through all three statements.",
+    "You can do it out loud with no notes"
+   ]
+  },
+  {
+   "rank": 1,
+   "name": "Afternoon",
+   "cells": [
+    "Valuation. Comps, past deals, DCF, and equity to enterprise value.",
+    "You can say when each one is the wrong tool"
+   ]
+  },
+  {
+   "rank": 1,
+   "name": "Night",
+   "cells": [
+    "Your story. Why banking, why this bank, why you.",
+    "It fits in 90 seconds"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Morning",
+   "cells": [
+    "Merger math and a simple LBO on paper.",
+    "You get the IRR without a calculator"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Afternoon",
+   "cells": [
+    "One deal this bank worked on. Price, buyer, reason.",
+    "You have your own view on it"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Night",
+   "cells": [
+    "Five short stories: team, conflict, failure, lead, pressure.",
+    "Each one ends with a result"
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Morning",
+   "cells": [
+    "Full mock interview, 30 minutes, with a real person.",
+    "You stop saying \"um\" before answers"
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Afternoon",
+   "cells": [
+    "Redo only what you missed in the mock.",
+    "You get each one right twice"
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Night",
+   "cells": [
+    "Two questions for each interviewer. Clothes out. Sleep.",
+    "Lights off by 11"
+   ]
+  }
+ ],
+ "source": "Our own study plan. Practice material: https://mnaprep.com/guides/",
+ "sourceLine": "Our own plan, not a bank's. If you only have one day, do day 1 in the morning and the mock at night.",
+ "caption": "Superday in 3 days? Here's what to do, block by block. Send it to the friend who just got the email.\n\n#superday #investmentbanking #interview #internship #finance"
+}

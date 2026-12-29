@@ -1,0 +1,372 @@
+{
+ "key": "list-bystate",
+ "format": "list",
+ "layout": "grid",
+ "hook": "HIGHEST PAYING BUSINESS SCHOOL IN EVERY STATE",
+ "hookSize": 88,
+ "title": "<em>Best Paid</em> In Every State",
+ "subtitle": "The school whose business grads earn the most, 1 year out",
+ "nameSize": 26,
+ "rows": [
+  {
+   "rank": "AK",
+   "logo": "uaa.alaska.edu",
+   "name": "Anchorage*",
+   "sub": "$56K",
+   "cells": []
+  },
+  {
+   "rank": "AL",
+   "logo": "auburn.edu",
+   "name": "Auburn",
+   "sub": "$61K",
+   "cells": []
+  },
+  {
+   "rank": "AR",
+   "logo": "uark.edu",
+   "name": "Arkansas",
+   "sub": "$62K",
+   "cells": []
+  },
+  {
+   "rank": "AZ",
+   "logo": "asu.edu",
+   "name": "Arizona State",
+   "sub": "$64K",
+   "cells": []
+  },
+  {
+   "rank": "CA",
+   "logo": "berkeley.edu",
+   "name": "UC Berkeley",
+   "sub": "$95K",
+   "cells": []
+  },
+  {
+   "rank": "CO",
+   "logo": "du.edu",
+   "name": "Denver",
+   "sub": "$66K",
+   "cells": []
+  },
+  {
+   "rank": "CT",
+   "logo": "fairfield.edu",
+   "name": "Fairfield",
+   "sub": "$69K",
+   "cells": []
+  },
+  {
+   "rank": "DC",
+   "logo": "georgetown.edu",
+   "name": "Georgetown",
+   "sub": "$113K",
+   "cells": []
+  },
+  {
+   "rank": "DE",
+   "logo": "udel.edu",
+   "name": "Delaware",
+   "sub": "$69K",
+   "cells": []
+  },
+  {
+   "rank": "FL",
+   "logo": "miami.edu",
+   "name": "Miami",
+   "sub": "$70K",
+   "cells": []
+  },
+  {
+   "rank": "GA",
+   "logo": "emory.edu",
+   "name": "Emory",
+   "sub": "$88K",
+   "cells": []
+  },
+  {
+   "rank": "HI",
+   "logo": "hawaii.edu",
+   "name": "Hawaii",
+   "sub": "$46K",
+   "cells": []
+  },
+  {
+   "rank": "IA",
+   "logo": "drake.edu",
+   "name": "Drake",
+   "sub": "$66K",
+   "cells": []
+  },
+  {
+   "rank": "ID",
+   "logo": "boisestate.edu",
+   "name": "Boise State",
+   "sub": "$58K",
+   "cells": []
+  },
+  {
+   "rank": "IL",
+   "logo": "illinois.edu",
+   "name": "Illinois",
+   "sub": "$80K",
+   "cells": []
+  },
+  {
+   "rank": "IN",
+   "logo": "nd.edu",
+   "name": "Notre Dame",
+   "sub": "$109K",
+   "cells": []
+  },
+  {
+   "rank": "KS",
+   "logo": "ku.edu",
+   "name": "Kansas",
+   "sub": "$60K",
+   "cells": []
+  },
+  {
+   "rank": "KY",
+   "logo": "nku.edu",
+   "name": "N. Kentucky",
+   "sub": "$58K",
+   "cells": []
+  },
+  {
+   "rank": "LA",
+   "logo": "tulane.edu",
+   "name": "Tulane",
+   "sub": "$72K",
+   "cells": []
+  },
+  {
+   "rank": "MA",
+   "logo": "bc.edu",
+   "name": "Boston College",
+   "sub": "$87K",
+   "cells": []
+  },
+  {
+   "rank": "MD",
+   "logo": "umd.edu",
+   "name": "Maryland",
+   "sub": "$74K",
+   "cells": []
+  },
+  {
+   "rank": "ME",
+   "logo": "umaine.edu",
+   "name": "Maine",
+   "sub": "$52K",
+   "cells": []
+  },
+  {
+   "rank": "MI",
+   "logo": "umich.edu",
+   "name": "Michigan",
+   "sub": "$97K",
+   "cells": []
+  },
+  {
+   "rank": "MN",
+   "logo": "umn.edu",
+   "name": "Minnesota",
+   "sub": "$70K",
+   "cells": []
+  },
+  {
+   "rank": "MO",
+   "logo": "wustl.edu",
+   "name": "WashU",
+   "sub": "$96K",
+   "cells": []
+  },
+  {
+   "rank": "MS",
+   "logo": "olemiss.edu",
+   "name": "Ole Miss",
+   "sub": "$54K",
+   "cells": []
+  },
+  {
+   "rank": "MT",
+   "logo": "montana.edu",
+   "name": "Montana State",
+   "sub": "$52K",
+   "cells": []
+  },
+  {
+   "rank": "NC",
+   "logo": "wfu.edu",
+   "name": "Wake Forest",
+   "sub": "$96K",
+   "cells": []
+  },
+  {
+   "rank": "ND",
+   "logo": "und.edu",
+   "name": "North Dakota",
+   "sub": "$58K",
+   "cells": []
+  },
+  {
+   "rank": "NE",
+   "logo": "creighton.edu",
+   "name": "Creighton",
+   "sub": "$66K",
+   "cells": []
+  },
+  {
+   "rank": "NH",
+   "logo": "unh.edu",
+   "name": "New Hampshire",
+   "sub": "$62K",
+   "cells": []
+  },
+  {
+   "rank": "NJ",
+   "logo": "stevens.edu",
+   "name": "Stevens",
+   "sub": "$79K",
+   "cells": []
+  },
+  {
+   "rank": "NM",
+   "logo": "unm.edu",
+   "name": "New Mexico",
+   "sub": "$48K",
+   "cells": []
+  },
+  {
+   "rank": "NV",
+   "logo": "unlv.edu",
+   "name": "UNLV",
+   "sub": "$53K",
+   "cells": []
+  },
+  {
+   "rank": "NY",
+   "logo": "cornell.edu",
+   "name": "Cornell",
+   "sub": "$97K",
+   "cells": []
+  },
+  {
+   "rank": "OH",
+   "logo": "case.edu",
+   "name": "Case Western",
+   "sub": "$74K",
+   "cells": []
+  },
+  {
+   "rank": "OK",
+   "logo": "utulsa.edu",
+   "name": "Tulsa",
+   "sub": "$65K",
+   "cells": []
+  },
+  {
+   "rank": "OR",
+   "logo": "georgefox.edu",
+   "name": "George Fox",
+   "sub": "$66K",
+   "cells": []
+  },
+  {
+   "rank": "PA",
+   "logo": "upenn.edu",
+   "name": "Penn",
+   "sub": "$131K",
+   "cells": []
+  },
+  {
+   "rank": "RI",
+   "logo": "providence.edu",
+   "name": "Providence",
+   "sub": "$70K",
+   "cells": []
+  },
+  {
+   "rank": "SC",
+   "logo": "sc.edu",
+   "name": "South Carolina",
+   "sub": "$64K",
+   "cells": []
+  },
+  {
+   "rank": "SD",
+   "logo": "sdstate.edu",
+   "name": "S. Dakota State",
+   "sub": "$57K",
+   "cells": []
+  },
+  {
+   "rank": "TN",
+   "logo": "utk.edu",
+   "name": "Tennessee",
+   "sub": "$64K",
+   "cells": []
+  },
+  {
+   "rank": "TX",
+   "logo": "smu.edu",
+   "name": "SMU",
+   "sub": "$81K",
+   "cells": []
+  },
+  {
+   "rank": "UT",
+   "logo": "byu.edu",
+   "name": "BYU",
+   "sub": "$81K",
+   "cells": []
+  },
+  {
+   "rank": "VA",
+   "logo": "virginia.edu",
+   "name": "Virginia",
+   "sub": "$95K",
+   "cells": []
+  },
+  {
+   "rank": "VT",
+   "logo": "uvm.edu",
+   "name": "Vermont",
+   "sub": "$56K",
+   "cells": []
+  },
+  {
+   "rank": "WA",
+   "logo": "gonzaga.edu",
+   "name": "Gonzaga",
+   "sub": "$67K",
+   "cells": []
+  },
+  {
+   "rank": "WI",
+   "logo": "wisc.edu",
+   "name": "Wisconsin",
+   "sub": "$71K",
+   "cells": []
+  },
+  {
+   "rank": "WV",
+   "logo": "wvu.edu",
+   "name": "West Virginia",
+   "sub": "$55K",
+   "cells": []
+  },
+  {
+   "rank": "WY",
+   "logo": "uwyo.edu",
+   "name": "Wyoming",
+   "sub": "$51K",
+   "cells": []
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method and filters: social/rankings/moreschools.py",
+ "sourceLine": "Only schools with 100+ business grads a year, so MIT (36) is out. * = Alaska has none that big. Pay: business majors with federal aid. Data: U.S. Dept. of Education.",
+ "caption": "The business school with the best paid grads in every state, 1 year out. Did your state get it right?\n\n#businessschool #college #finance #collegedecision"
+}

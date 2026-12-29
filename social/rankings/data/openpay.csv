@@ -1,0 +1,26 @@
+unitid,state,name,pay_1yr,pay_5yr,sat_avg,admit_rate,share_25plus,business_grads,url
+168227,MA,Wentworth Institute of Technology,86274,112651,1229,0.9121,0.0391,142,https://wit.edu/
+230038,UT,Brigham Young University,81081,121983,1376,0.6778,0.0739,966,https://byu.edu/
+228246,TX,Southern Methodist University,80720,123135,1428,0.6335,0.0191,537,https://www.smu.edu/
+191241,NY,Fordham University,77040,123492,1418,0.5931,0.0357,639,https://www.fordham.edu/
+151351,IN,Indiana University-Bloomington,76574,118983,1313,0.7821,0.0127,2407,https://bloomington.iu.edu/
+121150,CA,Pepperdine University,73028,96178,1384,0.6286,0.0306,244,www.pepperdine.edu/
+233921,VA,Virginia Polytechnic Institute and State University,72911,105845,1364,0.5478,0.0158,1683,www.vt.edu/
+223232,TX,Baylor University,71466,100817,1329,0.5128,0.0207,1414,www.baylor.edu/
+192703,NY,Manhattan University,70826,92092,1270,0.7894,0.0581,168,www.manhattan.edu/
+212054,PA,Drexel University,70556,104763,1345,0.7944,0.0729,701,https://drexel.edu/
+217402,RI,Providence College,70159,107502,1346,0.5089,0.0215,458,https://www.providence.edu/
+171100,MI,Michigan State University,69822,100666,1269,0.848,0.0183,1272,https://www.msu.edu/
+131283,DC,The Catholic University of America,69726,95366,,0.8278,0.073,158,https://www.catholic.edu/
+186380,NJ,Rutgers University-New Brunswick,69709,95675,1410,0.5815,0.0485,1420,https://newbrunswick.rutgers.edu/
+186399,NJ,Rutgers University-Newark,69709,95675,,0.7136,0.1708,656,https://www.newark.rutgers.edu/
+228723,TX,Texas A&M University-College Station,69678,101032,1280,0.5743,0.0169,1686,https://www.tamu.edu/
+174066,MN,University of Minnesota-Twin Cities,69602,100221,1362,0.7975,0.0531,967,https://twin-cities.umn.edu/
+197708,NY,Yeshiva University,69462,103974,1426,0.5562,0.0039,196,www.yu.edu/
+198516,NC,Elon University,69369,114826,1208,0.6635,0.0067,482,https://www.elon.edu/
+194310,NY,Pace University,69035,94608,1266,0.7592,0.0592,322,www.pace.edu/
+130943,DE,University of Delaware,68822,106084,1292,0.706,0.0213,1019,www.udel.edu/
+129020,CT,University of Connecticut,68419,102786,1348,0.5239,0.0211,770,https://uconn.edu/
+239105,WI,Marquette University,68264,101616,1310,0.8134,0.0137,427,www.marquette.edu/
+166629,MA,University of Massachusetts-Amherst,68227,100951,1423,0.5973,0.0474,1038,www.umass.edu/
+186371,NJ,Rutgers University-Camden,68092,94943,1178,0.6629,0.2399,301,https://camden.rutgers.edu/

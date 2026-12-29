@@ -1,10 +1,10 @@
 {
-  "pulled": "2026-12-28",
-  "note": "Metricool brand 7259200. Instagram: now = Dec 21-27 (7 days, sum), prev = Dec 14-20 (7 days, sum). Followers: now = Dec 27, prev = Dec 20. TikTok views: Metricool returned no values after Dec 24 (TKEV12 null), so TikTok views are still Dec 19-24 vs Dec 13-18; TikTok followers now = Dec 27 (1703), prev = Dec 20 (1708). Aggregates only.",
+  "pulled": "2026-12-29",
+  "note": "Metricool brand 7259200. Instagram: now = Dec 21-27 (7 days, sum), prev = Dec 14-20 (7 days, sum). Followers: now = Dec 27, prev = Dec 20. TikTok: Metricool still returns no view values after Dec 24 (TKEV12 null), so TikTok views are still Dec 19-24 vs Dec 13-18; TikTok followers now = Dec 27 (1703), prev = Dec 20 (1708). Aggregates only.",
   "platforms": {
     "instagram": {
       "views": {
-        "now": 17931,
+        "now": 18162,
         "prev": 13438
       },
       "followers": {
@@ -40,7 +40,7 @@
         "12-24": 3167,
         "12-25": 3030,
         "12-26": 2168,
-        "12-27": 2508
+        "12-27": 2739
       }
     },
     "tiktok": {

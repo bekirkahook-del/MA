@@ -1,3 +1,8 @@
+> **ZEUS Dec 29 03:5x ET (VIRAL ORDERS 1 + 2; beats the Dec 27 note below):** Dec 28's noon + 6 PM videos were specced but never built. Today (Metricool, live): 2:10 superday image, 4:55 Harvard LIST, 7:05 SEC LIST, 10:35 top-50 LIST. Noon (17x24 quiz) and 6 PM (Jake ep11) are DRAFTS = empty.
+> - **12:00 TT / 12:10 IG+FB = `2026-12-28/v1/`** (jan gs-bigten-vs-sec, take 2, voice paid, spec + caption ready; title "Jake said SEC beats the Big Ten. Big Ten wins 11 to 4." radar 86; preflight 95 now that F2 reads "M and A Prep dot com"). ORDERS 1 part 2. Build there, post at noon today.
+> - **6:00 TT / 6:10 IG+FB = `2026-12-28/v2b/`** (gs-ib-pay-ladder, spec + caption ready, preflight 100, one Liam take ~330 cr; title radar 74). ORDERS 2.
+> - `2026-12-29/v1/` (md-10x) is scheduled Dec 30 11:50/12:00 by another run; `v2/` (usc-11) is not needed today. gs-best-value stays unused (Dec 30 4:55 LIST is the same in-state-tuition angle).
+
 > **Dec 27 night (VIRAL.md): the quiz video for V1 was pulled (Metricool drafts, files in `dropped-quiz/`, never re-schedule). V1 = `social/rankings/jan/gs-best-value/`, built in `2026-12-29/v1-ranked/`, noon (`v1/` is gs-md-10x, already scheduled for Dec 30 noon: leave it). V2 = gs-usc-11 as written below. Any V1 quiz text below is history.**
 
 # ZEUS brief 2026-12-29 (Tue), written Dec 27 03:5x ET as a D-2 buffer (Dec 27 + Dec 28 are already built and scheduled)

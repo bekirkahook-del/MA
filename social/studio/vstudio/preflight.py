@@ -344,7 +344,7 @@ def analyze(path, auto=True, words=None):
             if t and ' '.join(t) not in ' '.join(nrm(said)):
                 (Wn if p.get('lint_ok') else F)('F1', f'hook card "{" ".join(t)}" is not what the voice says', 'same words on screen and in the voice (Dec 14)')
     txt_all = said + ' ' + script
-    if not re.search(r'm\s*-?\s*n\s*-?\s*a\s*-?\s*prep\s*(dot|\.)\s*com|mnaprep', txt_all, re.I):
+    if not re.search(r'm\s*-?\s*(n|and|&)\s*-?\s*a\s*-?\s*prep\s*(dot|\.)\s*com|mnaprep', txt_all, re.I):
         F('F2', 'the voice never says the site', 'last line: "Try Level 1 free, five minutes: mnaprep dot com slash play." (docked in all 3 rounds Dec 21)')
     ctas = [p for _, _, k, p in cards if k == 'cta']
     ct = ' '.join(text_of(p, 'cta') for p in ctas)

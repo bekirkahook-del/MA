@@ -1,16 +1,11 @@
 {
  "draft": false,
- "score_max": 92,
+ "score_max": 95,
  "fails": [
   {
    "item": "E1",
    "msg": "1.7s of silence after the last word",
    "fix": "\"tail\": 0.8"
-  },
-  {
-   "item": "F2",
-   "msg": "the voice never says the site",
-   "fix": "last line: \"Try Level 1 free, five minutes: mnaprep dot com slash play.\" (docked in all 3 rounds Dec 21)"
   }
  ],
  "warns": [
@@ -48,5 +43,5 @@
  "length": 27.2,
  "words": 67,
  "voice_credits_est": null,
- "secs": 0.3
+ "secs": 0.5
 }

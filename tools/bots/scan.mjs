@@ -25,6 +25,10 @@ export function group(items, notes = {}) {
 }
 export const report = (bot, findings, stats = {}) => ({ bot, findings, stats, ok: !findings.some(f => f.severity === "critical") });
 
+/* guides taken off the site: a forced redirect ("301!") in _redirects. The file is still in the repo, nobody can open it. */
+export function cutGuides(root = ROOT) {
+  try { return new Set([...fs.readFileSync(path.join(root, "_redirects"), "utf8").matchAll(/^\/guides\/([a-z0-9-]+)\/ \S+ 301!$/gm)].map(m => m[1])); } catch (e) { return new Set(); }
+}
 /* tracked files (git), falling back to a walk when the folder is not a repo */
 export function trackedFiles(root = ROOT) {
   const out = git(["ls-files"], root);

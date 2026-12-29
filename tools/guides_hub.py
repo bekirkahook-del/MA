@@ -83,7 +83,8 @@ def meta(f):
 
 
 def load():
-    pages = {d.name: meta(d / "index.html") for d in G.iterdir() if d.is_dir() and d.name != "_src" and (d / "index.html").exists()}
+    cut = set(re.findall(r"^/guides/([a-z0-9-]+)/ \S+ 301!$", (ROOT / "_redirects").read_text(encoding="utf-8"), re.M))  # pages taken off the site
+    pages = {d.name: meta(d / "index.html") for d in G.iterdir() if d.is_dir() and d.name != "_src" and d.name not in cut and (d / "index.html").exists()}
     schools = {l.split("|")[0].strip() for l in (G / "_src" / "scorecard_schools.txt").read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")}
     school_pages, banks, topical = {}, [], {}
     for n, m in pages.items():

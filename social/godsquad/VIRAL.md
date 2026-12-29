@@ -10,6 +10,9 @@
 ## THE COVER (Bekir, Dec 28, 2026: "same backdrop for every single video", "insanely cool, but realistic, like a real city like New York", "Don't make it a real pic", "Made by u")
 - One backdrop for everything: `social/gen/city/nyc.jpg`. A 3D New York we built in code (Blender, `city/nyc.py`, then `city/grade.py`). Not a photo, no AI credits. Every maker in `social/gen/` already points at it. Never go back to `jpm.png`, never swap in a stock photo.
 - Title sits in the open sky above the Empire State Building, `listpost.js` does it.
+- The Empire State crown is plain white light. Bekir, Dec 28: "Fix the weird green top". No colored crowns.
+- What is in it (v3): camera at 235 m over Fifth Avenue looking south, Empire State in the middle, Chrysler left, glass spire tower right, One World Trade far back, sun on the horizon, red and white light trails, blue light on the walls against the gold sky. Bekir called v1 "ass": it looked like boxes seen from above. What fixed it: a lower camera (towers cut the sky), blue against gold, one strong line of light.
+- Redraw: `python nyc.py full.exr 1440 64` (~4 min, needs `pip install bpy numpy scipy pillow OpenEXR`), then `python grade.py full.exr nyc.jpg`. Test look first: `python nyc.py t.exr 720 20` (20 s).
 
 ## THE COUNTDOWN (Bekir, Dec 28, 2026: "1 by 1, 25 to 1, post for each school")
 - One school a night, 10:35 PM TikTok, 10:45 PM IG + FB: #25 on Jan 2 to #1 on Jan 26. Already queued, files in `social/list/top25/`. This slot is taken: other lists use 4:55 and 7:05 PM.

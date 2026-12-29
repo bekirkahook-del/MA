@@ -1,0 +1,16 @@
+{
+ "fails": [
+  {
+   "item": "D1",
+   "t": 10.8,
+   "why": "Michigan swallowed under music"
+  },
+  {
+   "item": "D1",
+   "t": 19.5,
+   "why": "Purdue not clearly spoken"
+  }
+ ],
+ "best": "numbers right, tally builds",
+ "worst": "two names slurred"
+}

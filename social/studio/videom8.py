@@ -8171,7 +8171,10 @@ def list_gate(d):
     if not h or h != h.upper(): why.append('cover title must be ALL CAPS')
     if len(h.split()) > 8: why.append(f'cover title is {len(h.split())} words (max 8)')
     if not LISTY.search(h): why.append('cover title must say what is ranked (BEST, TOP 50, HARDEST, HIGHEST PAID, PATH...)')
-    if len(d.get('rows') or []) < 8: why.append('a list needs 8+ rows: people look for their own school or firm')
+    need = 5 if d.get('askedTop5') else 8  # askedTop5 = Bekir asked for a top 5 by name
+    if len(d.get('rows') or []) < need: why.append(f'a list needs {need}+ rows: people look for their own school or firm')
+    ours = any(re.search(r'M&A Prep|mnaprep', str(r.get('name')), re.I) for r in d.get('rows') or [])
+    if ours and not (d.get('ownBrand') and d.get('handle') == '@mnaprep'): why.append('M&A Prep is on the list: sign it "handle":"@mnaprep" and set ownBrand (TikTok promo label on), so viewers know who made it')
     if not re.search(r'https?://', d.get('source') or ''): why.append('source needs a link')
     if not d.get('sourceLine'): why.append('sourceLine (printed on the list) is missing')
     if not cap: why.append('caption missing')

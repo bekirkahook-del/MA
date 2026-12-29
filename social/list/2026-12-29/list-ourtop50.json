@@ -1,0 +1,422 @@
+{
+ "key": "list-ourtop50",
+ "format": "list",
+ "layout": "grid",
+ "hook": "TOP 50 BUSINESS SCHOOLS, RANKED BY RESULTS",
+ "title": "The <em>Top 50</em> Business Schools",
+ "subtitle": "Based off the YASR algorithm",
+ "rows": [
+  {
+   "rank": 1,
+   "logo": "upenn.edu",
+   "name": "Penn",
+   "sub": "$131K · 1553 SAT · 5% in",
+   "cells": []
+  },
+  {
+   "rank": 2,
+   "logo": "mit.edu",
+   "name": "MIT",
+   "sub": "$119K · 1560 SAT · 5% in",
+   "cells": []
+  },
+  {
+   "rank": 3,
+   "logo": "georgetown.edu",
+   "name": "Georgetown",
+   "sub": "$113K · 1487 SAT · 13% in",
+   "cells": []
+  },
+  {
+   "rank": 4,
+   "logo": "nd.edu",
+   "name": "Notre Dame",
+   "sub": "$109K · 1520 SAT · 11% in",
+   "cells": []
+  },
+  {
+   "rank": 5,
+   "logo": "wustl.edu",
+   "name": "WashU",
+   "sub": "$96K · 1530 SAT · 12% in",
+   "cells": []
+  },
+  {
+   "rank": 6,
+   "logo": "cmu.edu",
+   "name": "Carnegie Mellon",
+   "sub": "$97K · 1546 SAT · 12% in",
+   "cells": []
+  },
+  {
+   "rank": 7,
+   "logo": "umich.edu",
+   "name": "Michigan",
+   "sub": "$97K · 1465 SAT · 16% in",
+   "cells": []
+  },
+  {
+   "rank": 8,
+   "logo": "wfu.edu",
+   "name": "Wake Forest",
+   "sub": "$96K · 1475 SAT · 22% in",
+   "cells": []
+  },
+  {
+   "rank": 9,
+   "logo": "cornell.edu",
+   "name": "Cornell",
+   "sub": "$97K · 1535 SAT · 9% in",
+   "cells": []
+  },
+  {
+   "rank": 10,
+   "logo": "virginia.edu",
+   "name": "Virginia",
+   "sub": "$95K · 1480 SAT · 17% in",
+   "cells": []
+  },
+  {
+   "rank": 11,
+   "logo": "berkeley.edu",
+   "name": "UC Berkeley",
+   "sub": "$95K · 11% in",
+   "cells": []
+  },
+  {
+   "rank": 12,
+   "logo": "stern.nyu.edu",
+   "name": "NYU",
+   "sub": "$92K · 1520 SAT · 9% in",
+   "cells": []
+  },
+  {
+   "rank": 13,
+   "logo": "emory.edu",
+   "name": "Emory",
+   "sub": "$88K · 1520 SAT · 11% in",
+   "cells": []
+  },
+  {
+   "rank": 14,
+   "logo": "bc.edu",
+   "name": "Boston College",
+   "sub": "$87K · 1507 SAT · 16% in",
+   "cells": []
+  },
+  {
+   "rank": 15,
+   "logo": "unc.edu",
+   "name": "UNC",
+   "sub": "$88K · 1439 SAT · 15% in",
+   "cells": []
+  },
+  {
+   "rank": 16,
+   "logo": "wlu.edu",
+   "name": "W&L",
+   "sub": "$84K · 1498 SAT · 14% in",
+   "cells": []
+  },
+  {
+   "rank": 17,
+   "logo": "villanova.edu",
+   "name": "Villanova",
+   "sub": "$85K · 1460 SAT · 27% in",
+   "cells": []
+  },
+  {
+   "rank": 18,
+   "logo": "northeastern.edu",
+   "name": "Northeastern",
+   "sub": "$81K · 1497 SAT · 5% in",
+   "cells": []
+  },
+  {
+   "rank": 19,
+   "logo": "wm.edu",
+   "name": "William & Mary",
+   "sub": "$85K · 1473 SAT · 34% in",
+   "cells": []
+  },
+  {
+   "rank": 20,
+   "logo": "usc.edu",
+   "name": "USC",
+   "sub": "$77K · 1495 SAT · 10% in",
+   "cells": []
+  },
+  {
+   "rank": 21,
+   "logo": "bucknell.edu",
+   "name": "Bucknell",
+   "sub": "$87K · 1410 SAT · 29% in",
+   "cells": []
+  },
+  {
+   "rank": 22,
+   "logo": "gatech.edu",
+   "name": "Georgia Tech",
+   "sub": "$82K · 1480 SAT · 14% in",
+   "cells": []
+  },
+  {
+   "rank": 23,
+   "logo": "bu.edu",
+   "name": "Boston University",
+   "sub": "$77K · 1480 SAT · 11% in",
+   "cells": []
+  },
+  {
+   "rank": 24,
+   "logo": "richmond.edu",
+   "name": "Richmond",
+   "sub": "$79K · 1497 SAT · 22% in",
+   "cells": []
+  },
+  {
+   "rank": 25,
+   "logo": "babson.edu",
+   "name": "Babson",
+   "sub": "$76K · 1457 SAT · 17% in",
+   "cells": []
+  },
+  {
+   "rank": 26,
+   "logo": "lehigh.edu",
+   "name": "Lehigh",
+   "sub": "$79K · 1440 SAT · 26% in",
+   "cells": []
+  },
+  {
+   "rank": 27,
+   "logo": "scu.edu",
+   "name": "Santa Clara",
+   "sub": "$84K · 1426 SAT · 48% in",
+   "cells": []
+  },
+  {
+   "rank": 28,
+   "logo": "brandeis.edu",
+   "name": "Brandeis",
+   "sub": "$82K · 1462 SAT · 40% in",
+   "cells": []
+  },
+  {
+   "rank": 29,
+   "logo": "stevens.edu",
+   "name": "Stevens",
+   "sub": "$79K · 1446 SAT · 48% in",
+   "cells": []
+  },
+  {
+   "rank": 30,
+   "logo": "utexas.edu",
+   "name": "Texas",
+   "sub": "$79K · 1395 SAT · 27% in",
+   "cells": []
+  },
+  {
+   "rank": 31,
+   "logo": "tulane.edu",
+   "name": "Tulane",
+   "sub": "$72K · 1448 SAT · 14% in",
+   "cells": []
+  },
+  {
+   "rank": 32,
+   "logo": "illinois.edu",
+   "name": "Illinois",
+   "sub": "$80K · 1440 SAT · 42% in",
+   "cells": []
+  },
+  {
+   "rank": 33,
+   "logo": "case.edu",
+   "name": "Case Western",
+   "sub": "$74K · 1513 SAT · 37% in",
+   "cells": []
+  },
+  {
+   "rank": 34,
+   "logo": "gwu.edu",
+   "name": "GW",
+   "sub": "$74K · 1433 SAT · 47% in",
+   "cells": []
+  },
+  {
+   "rank": 35,
+   "logo": "smu.edu",
+   "name": "SMU",
+   "sub": "$81K · 1428 SAT · 63% in",
+   "cells": []
+  },
+  {
+   "rank": 36,
+   "logo": "rochester.edu",
+   "name": "Rochester",
+   "sub": "$71K · 1488 SAT · 40% in",
+   "cells": []
+  },
+  {
+   "rank": 37,
+   "logo": "miami.edu",
+   "name": "Miami",
+   "sub": "$70K · 1415 SAT · 19% in",
+   "cells": []
+  },
+  {
+   "rank": 38,
+   "logo": "umd.edu",
+   "name": "Maryland",
+   "sub": "$74K · 1473 SAT · 45% in",
+   "cells": []
+  },
+  {
+   "rank": 39,
+   "logo": "fordham.edu",
+   "name": "Fordham",
+   "sub": "$77K · 1418 SAT · 59% in",
+   "cells": []
+  },
+  {
+   "rank": 40,
+   "logo": "byu.edu",
+   "name": "BYU",
+   "sub": "$81K · 1376 SAT · 68% in",
+   "cells": []
+  },
+  {
+   "rank": 41,
+   "logo": "wisc.edu",
+   "name": "Wisconsin",
+   "sub": "$71K · 1427 SAT · 45% in",
+   "cells": []
+  },
+  {
+   "rank": 42,
+   "logo": "bentley.edu",
+   "name": "Bentley",
+   "sub": "$74K · 1352 SAT · 45% in",
+   "cells": []
+  },
+  {
+   "rank": 43,
+   "logo": "calpoly.edu",
+   "name": "Cal Poly SLO",
+   "sub": "$76K · 31% in",
+   "cells": []
+  },
+  {
+   "rank": 44,
+   "logo": "binghamton.edu",
+   "name": "Binghamton",
+   "sub": "$70K · 1415 SAT · 39% in",
+   "cells": []
+  },
+  {
+   "rank": 45,
+   "logo": "uga.edu",
+   "name": "Georgia",
+   "sub": "$70K · 1397 SAT · 38% in",
+   "cells": []
+  },
+  {
+   "rank": 46,
+   "logo": "ufl.edu",
+   "name": "Florida",
+   "sub": "$66K · 1403 SAT · 24% in",
+   "cells": []
+  },
+  {
+   "rank": 47,
+   "logo": "syracuse.edu",
+   "name": "Syracuse",
+   "sub": "$74K · 1375 SAT · 46% in",
+   "cells": []
+  },
+  {
+   "rank": 48,
+   "logo": "yu.edu",
+   "name": "Yeshiva",
+   "sub": "$69K · 1426 SAT · 56% in",
+   "cells": []
+  },
+  {
+   "rank": 49,
+   "logo": "trinity.edu",
+   "name": "Trinity (TX)",
+   "sub": "$66K · 1416 SAT · 26% in",
+   "cells": []
+  },
+  {
+   "rank": 50,
+   "logo": "vt.edu",
+   "name": "Virginia Tech",
+   "sub": "$73K · 1364 SAT · 55% in",
+   "cells": []
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/ourtop50.py",
+ "sourceLine": "Undergrad. Under each school: grad pay after 1 year, average SAT, share of applicants let in. Data: U.S. Dept. of Education.",
+ "why": {
+  "layout": "table",
+  "noLogo": true,
+  "rankHead": "Weight",
+  "title": "Why They <em>Rank</em> Here",
+  "subtitle": "What the YASR algorithm counts, and why",
+  "cols": [
+   "What counts",
+   "Why it counts",
+   "Best school"
+  ],
+  "bigCol": 1,
+  "cellSize": 28,
+  "bigSize": 28,
+  "rowName": 32,
+  "rows": [
+   {
+    "rank": "40%",
+    "name": "Pay after 1 year",
+    "cells": [
+     "Your first job is the first proof the degree works.",
+     "$131K Penn"
+    ]
+   },
+   {
+    "rank": "20%",
+    "name": "Pay after 5 years",
+    "cells": [
+     "Shows if grads keep moving up, or only start well.",
+     "$187K Penn"
+    ]
+   },
+   {
+    "rank": "20%",
+    "name": "Average SAT",
+    "cells": [
+     "Strong classmates push you harder.",
+     "1560 MIT"
+    ]
+   },
+   {
+    "rank": "10%",
+    "name": "Share let in",
+    "cells": [
+     "Hard to get in means more people want it.",
+     "5% MIT"
+    ]
+   },
+   {
+    "rank": "10%",
+    "name": "Share who graduate",
+    "cells": [
+     "A degree only pays if you finish it.",
+     "97% Penn"
+    ]
+   }
+  ],
+  "sourceLine": "Schools with a business school and 30+ business grads a year. Pay: business majors with federal aid. If a school skips a number, the rest count more."
+ },
+ "caption": "Our top 50 business schools, ranked by what grads earn, SAT, who gets in and who finishes. Last slide shows the math. Is yours too low?\n\n#wharton #businessschool #college #finance"
+}

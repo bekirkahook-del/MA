@@ -1,0 +1,79 @@
+{
+ "key": "list-prepsites",
+ "format": "list",
+ "layout": "table",
+ "askedTop5": true,
+ "ownBrand": true,
+ "handle": "@mnaprep",
+ "hook": "BEST HIGH FINANCE PREP SITES, BY PRICE",
+ "title": "Best <em>High Finance</em> Prep Sites",
+ "titleSize": 66,
+ "subtitle": "Top 5, ranked by price of interview prep, lowest first",
+ "cols": [
+  "Site",
+  "Price",
+  "What you get"
+ ],
+ "bigCol": 0,
+ "cellSize": 27,
+ "bigSize": 46,
+ "rowName": 36,
+ "rowSub": 24,
+ "rowLogo": 104,
+ "rows": [
+  {
+   "rank": "T1",
+   "logo": "mnaprep.com",
+   "name": "M&A Prep",
+   "sub": "Holistic preparation",
+   "cells": [
+    "$0",
+    "1,500+ practice questions, short lessons, free tools"
+   ],
+   "hot": true
+  },
+  {
+   "rank": "T1",
+   "logo": "rareliquid.com",
+   "name": "Rareliquid",
+   "sub": "free library",
+   "cells": [
+    "$0",
+    "6-hour recruiting course, 17 Excel models, 268 videos"
+   ]
+  },
+  {
+   "rank": 3,
+   "logo": "wallstreetprep.com",
+   "name": "Wall Street Prep",
+   "sub": "The Red Book",
+   "cells": [
+    "$99",
+    "1,000+ interview questions with answers"
+   ]
+  },
+  {
+   "rank": "T4",
+   "logo": "breakingintowallstreet.com",
+   "name": "Breaking Into Wall Street",
+   "sub": "IB Interview Guide",
+   "cells": [
+    "$197",
+    "578+ pages, 17 case studies, 218+ quiz questions"
+   ]
+  },
+  {
+   "rank": "T4",
+   "logo": "wallstreetoasis.com",
+   "name": "Wall Street Oasis",
+   "sub": "IB Interview Course",
+   "cells": [
+    "$197",
+    "250+ lessons, 9+ hours of video"
+   ]
+  }
+ ],
+ "source": "Each site's own page, opened Dec 28, 2026: https://rareliquid.com/ | https://www.wallstreetprep.com/self-study-programs/the-red-book/ | https://breakingintowallstreet.com/breaking-into-wall-street-courses/ | https://corporatefinanceinstitute.com/pricing/ ($497 a year list, $298.20 on sale that day) | Wall Street Oasis (page blocks bots; $197 checked Dec 18 for our guide, same price in the search index Dec 28): https://www.wallstreetoasis.com/courses/interview-prep/investment-banking | M&A Prep: our own Pro page. Mergers & Inquisitions left out: its articles are free but the prep it sells is the BIWS courses.",
+ "sourceLine": "Prices from each site's own page, Dec 28, 2026 (WSO: Dec 18). T = tied. Lowest price that covers interview prep. M&A Prep and Rareliquid also sell paid upgrades.",
+ "caption": "Top 5 high finance prep sites, cheapest first. Which one did you actually use?\n\n#investmentbanking #highfinance #finance #internship"
+}

@@ -6,3 +6,10 @@ Source: https://poetsandquants.com/2026/09/23/u-s-news-2027-best-undergrad-busin
 
 Article facts also used: 96 of the top 100 share their rank; only Wharton (#1), MIT (#2), Berkeley (#3) and USC (#11) hold a rank alone; 18 schools tie at #83; 443 of 1,073 surveys answered.
 Northwestern, UChicago, Harvard and Stanford are not on this list; say "not on the list", never "ranked last".
+
+# Our own top 50, "the YASR algorithm" (saved Dec 28, 2026)
+
+`ourtop50.csv` is made by `social/rankings/ourtop50.py` from two U.S. Department of Education College Scorecard files (https://collegescorecard.ed.gov/data/). No other ranking goes in. Formula and rules are at the top of the script.
+- Pay is an average of each business major's median, weighted by graduates counted, and only covers students who got federal aid: say "grad pay", never "median salary".
+- Small counts: MIT's pay is 20 graduates, Georgia Tech 17, Case Western 20. MIT and Virginia have no 5-year pay; Berkeley and Cal Poly have no SAT.
+- Checked four ways on Dec 28: file vs the live API (56 schools, 0 differences), score redone with separate code, SAT vs the published range, slide text vs the file.

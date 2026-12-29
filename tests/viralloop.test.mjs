@@ -18,6 +18,24 @@ test('list gate: good list passes, bad ones fail', () => {
     assert.notEqual(gate({ ...good, ...bad }).status, 0, JSON.stringify(bad));
 });
 
+test('list gate: a top 5 only when Bekir asked, and M&A Prep on a list is always signed by us', () => {
+  const five = { ...good, askedTop5: true, rows: good.rows.slice(0, 5) }, ours = { ...five, rows: [{ name: 'M&A Prep', cells: ['$0'] }, ...good.rows.slice(0, 4)] };
+  assert.equal(gate(five).status, 0);
+  assert.notEqual(gate({ ...five, rows: good.rows.slice(0, 4) }).status, 0);
+  assert.equal(gate({ ...ours, ownBrand: true, handle: '@mnaprep' }).status, 0);
+  for (const miss of [{}, { ownBrand: true }, { handle: '@mnaprep' }]) assert.notEqual(gate({ ...ours, ...miss }).status, 0, JSON.stringify(miss));
+});
+
+test('our top 50 (YASR): 50 schools, Penn first, every logo there, no other ranking named', () => {
+  const r = run(['-c', `import sys,json,os; sys.path.insert(0,'social/gen'); import mklists as m
+d=m.LISTS['list-ourtop50']; R=d['rows']
+assert len(R)==50 and R[0]['name']=='Penn' and [r['rank'] for r in R]==list(range(1,51)) and len({r['name'] for r in R})==50
+assert all(os.path.exists('social/gen/logos/'+r['logo']+'.png') for r in R)
+assert sum(int(x['rank'][:-1]) for x in d['why']['rows'])==100
+assert not any(w in json.dumps(d).lower() for w in ('u.s. news','poets','princeton review','niche'))`]);
+  assert.equal(r.status, 0, r.stderr);
+});
+
 test('every list already made still passes the gate', () => {
   for (const d of readdirSync('social/list')) for (const f of readdirSync(join('social/list', d)).filter(f => f.endsWith('.json')))
     assert.equal(run(['social/studio/copygate.py', '--list', join('social/list', d, f)]).status, 0, f);

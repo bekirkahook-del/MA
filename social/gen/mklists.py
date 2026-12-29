@@ -59,6 +59,37 @@ add(dict(key='list-ibpay',format='list',layout='table',hook='INVESTMENT BANKING 
  source='Prospect Rock Partners 2025 IB Compensation Report, 866 bankers, as published on our own sourced page: https://mnaprep.com/tools/investment-banking-pay/',
  sourceLine='Prospect Rock Partners 2025 survey of 866 bankers. Survey medians or reported figures. * = one figure for all banks. – = not reported.',
  caption="What investment bankers make at every level, from first job to managing director. Where would you stop?\n\n#investmentbanking #finance #salary #careertok"))
+site=lambda rank,logo,name,sub,price,got,**k: dict(rank=rank,logo=logo,name=name,sub=sub,cells=[price,got],**k)
+# Bekir asked for this one by name (Dec 28, 2026): a top 5, with M&A Prep on it. Ranked by price because it is the one number every site publishes. Bekir: no "our site" on the row, put "Holistic preparation". The list is signed @mnaprep and TikTok's own-brand label is on.
+add(dict(key='list-prepsites',format='list',layout='table',askedTop5=True,ownBrand=True,handle='@mnaprep',hook='BEST HIGH FINANCE PREP SITES, BY\u00a0PRICE',title='Best <em>High Finance</em> Prep Sites',titleSize=66,subtitle='Top 5, ranked by price of interview prep, lowest first',
+ cols=['Site','Price','What you get'],bigCol=0,cellSize=27,bigSize=46,rowName=36,rowSub=24,rowLogo=104,rows=[
+ site('T1','mnaprep.com','M&A Prep','Holistic preparation','$0','1,500+ practice questions, short lessons, free tools',hot=True),
+ site('T1','rareliquid.com','Rareliquid','free library','$0','6-hour recruiting course, 17 Excel models, 268 videos'),
+ site(3,'wallstreetprep.com','Wall Street Prep','The Red Book','$99','1,000+ interview questions with answers'),
+ site('T4','breakingintowallstreet.com','Breaking Into Wall Street','IB Interview Guide','$197','578+ pages, 17 case studies, 218+ quiz questions'),
+ site('T4','wallstreetoasis.com','Wall Street Oasis','IB Interview Course','$197','250+ lessons, 9+ hours of video')],
+ source="Each site's own page, opened Dec 28, 2026: https://rareliquid.com/ | https://www.wallstreetprep.com/self-study-programs/the-red-book/ | https://breakingintowallstreet.com/breaking-into-wall-street-courses/ | https://corporatefinanceinstitute.com/pricing/ ($497 a year list, $298.20 on sale that day) | Wall Street Oasis (page blocks bots; $197 checked Dec 18 for our guide, same price in the search index Dec 28): https://www.wallstreetoasis.com/courses/interview-prep/investment-banking | M&A Prep: our own Pro page. Mergers & Inquisitions left out: its articles are free but the prep it sells is the BIWS courses.",
+ sourceLine="Prices from each site's own page, Dec 28, 2026 (WSO: Dec 18). T = tied. Lowest price that covers interview prep. M&A Prep and Rareliquid also sell paid upgrades.",
+ caption="Top 5 high finance prep sites, cheapest first. Which one did you actually use?\n\n#investmentbanking #highfinance #finance #internship"))
+# Bekir's own top 50 (Dec 28, 2026): our formula, called the YASR algorithm, federal numbers only, no other ranking named. Numbers: social/rankings/ourtop50.py. Last slide says what is in the score and why.
+OWN={215062:'Penn',166683:'MIT',131496:'Georgetown',152080:'Notre Dame',179867:'WashU',211440:'Carnegie Mellon',170976:'Michigan',199847:'Wake Forest',190415:'Cornell',234076:'Virginia',110635:'UC Berkeley',193900:'NYU',139658:'Emory',164924:'Boston College',199120:'UNC',234207:('W&L','wlu.edu'),216597:'Villanova',167358:'Northeastern',231624:'William & Mary',123961:'USC',211291:('Bucknell','bucknell.edu'),139755:'Georgia Tech',164988:'Boston University',233374:('Richmond','richmond.edu'),164580:'Babson',213543:('Lehigh','lehigh.edu'),122931:('Santa Clara','scu.edu'),165015:('Brandeis','brandeis.edu'),186867:('Stevens','stevens.edu'),228778:'Texas',160755:'Tulane',145637:'Illinois',201645:'Case Western',131469:'GW',228246:'SMU',195030:('Rochester','rochester.edu'),135726:'Miami',163286:'Maryland',191241:('Fordham','fordham.edu'),230038:'BYU',240444:'Wisconsin',164739:('Bentley','bentley.edu'),110422:('Cal Poly SLO','calpoly.edu'),196079:('Binghamton','binghamton.edu'),139959:'Georgia',134130:'Florida',196413:'Syracuse',197708:('Yeshiva','yu.edu'),229267:('Trinity (TX)','trinity.edu'),233921:'Virginia Tech'}
+top50=[r for r in csv.DictReader(open(B+'rankings/data/ourtop50.csv',encoding='utf-8')) if int(r['rank'])<=50]; LOGO={v['short']:v['logo'] for v in S.values()}
+def own(r):
+    o=OWN[int(r['unitid'])]; n,l=o if isinstance(o,tuple) else (o,LOGO[o]); pct=float(r['admit_rate'])*100
+    return dict(rank=int(r['rank']),logo=l,name=n,sub=' · '.join([f"${int(r['pay_1yr'])/1000:.0f}K"]+([f"{r['sat_avg']} SAT"] if r['sat_avg'] else [])+[f'{pct:.0f}% in']),cells=[])
+lead=lambda k,f,lo=False:(lambda r:f(float(r[k]))+' '+own(r)['name'])((min if lo else max)([r for r in top50 if r[k]],key=lambda r:float(r[k])))
+why=lambda name,w,reason,best:dict(rank=w,name=name,cells=[reason,best])
+add(dict(key='list-ourtop50',format='list',layout='grid',hook='TOP 50 BUSINESS SCHOOLS, RANKED BY RESULTS',title='The <em>Top 50</em> Business Schools',subtitle='Based off the YASR algorithm',rows=[own(r) for r in top50],
+ source='U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/ourtop50.py',
+ sourceLine='Undergrad. Under each school: grad pay after 1 year, average SAT, share of applicants let in. Data: U.S. Dept. of Education.',
+ why=dict(layout='table',noLogo=True,rankHead='Weight',title='Why They <em>Rank</em> Here',subtitle='What the YASR algorithm counts, and why',cols=['What counts','Why it counts','Best school'],bigCol=1,cellSize=28,bigSize=28,rowName=32,rows=[
+  why('Pay after 1 year','40%','Your first job is the first proof the degree works.',lead('pay_1yr',lambda v:f'${v/1000:.0f}K')),
+  why('Pay after 5 years','20%','Shows if grads keep moving up, or only start well.',lead('pay_5yr',lambda v:f'${v/1000:.0f}K')),
+  why('Average SAT','20%','Strong classmates push you harder.',lead('sat_avg',lambda v:f'{v:.0f}')),
+  why('Share let in','10%','Hard to get in means more people want it.',lead('admit_rate',lambda v:f'{v*100:.0f}%',True)),
+  why('Share who graduate','10%','A degree only pays if you finish it.',lead('grad_rate',lambda v:f'{v*100:.0f}%'))],
+  sourceLine='Schools with a business school and 30+ business grads a year. Pay: business majors with federal aid. If a school skips a number, the rest count more.'),
+ caption=f"Our top 50 business schools, ranked by what grads earn, SAT, who gets in and who finishes. Last slide shows the math. Is yours too low?\n\n#wharton {TAGS}"))
 def used(): return {os.path.basename(f)[:-5]:f.replace(os.sep,'/').split('/')[-2] for f in sorted(glob.glob(B+'list/*/list-*.json'))}
 if __name__=='__main__':
     a=sys.argv[1:]

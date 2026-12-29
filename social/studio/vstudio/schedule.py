@@ -53,7 +53,7 @@ def first_link(text):
 
 def build_plan(folder, media, day=None, at=None, title=None, caption=None):
     """Every network's createScheduledPost arguments, from caption.txt + spec title."""
-    kind = os.path.basename(os.path.normpath(folder))
+    kind = (re.match(r'v\d', os.path.basename(os.path.normpath(folder))) or [''])[0]   # v2b, v1-math -> v2, v1 (Dec 28)
     day = day or re.search(r'(\d{4}-\d\d-\d\d)', os.path.abspath(folder)).group(1)
     at = at or SLOTS.get(kind, '12:00')
     caption = caption if caption is not None else open(os.path.join(folder, 'caption.txt')).read().strip()

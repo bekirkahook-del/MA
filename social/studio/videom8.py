@@ -2618,7 +2618,7 @@ def brief(d):
 
 # ---------------------------------------------------------------- state machine
 def _clock_left(d, now=None):
-    v = os.path.basename(d)
+    v = (re.match(r'v\d', os.path.basename(d)) or [''])[0]   # v2b / v1-math use their kind's slot
     m = re.search(r'(\d{4}-\d\d-\d\d)', d)
     if v not in SLOTS or not m:
         return ''
@@ -3490,7 +3490,7 @@ def first_link(text):
 
 def build_plan(folder, media, day=None, at=None, title=None, caption=None):
     """Every network's createScheduledPost arguments, from caption.txt + spec title."""
-    kind = os.path.basename(os.path.normpath(folder))
+    kind = (re.match(r'v\d', os.path.basename(os.path.normpath(folder))) or [''])[0]   # v2b, v1-math -> v2, v1 (Dec 28)
     day = day or re.search(r'(\d{4}-\d\d-\d\d)', os.path.abspath(folder)).group(1)
     at = at or SLOTS.get(kind, '12:00')
     caption = caption if caption is not None else open(os.path.join(folder, 'caption.txt')).read().strip()
@@ -4013,6 +4013,9 @@ class Schedule(unittest.TestCase):
             d = os.path.join(r, '2026-12-29', 'v2'); os.makedirs(d)
             p = schedule.build_plan(d, 'u', caption='a\nmnaprep.com/play')
             self.assertEqual(json.loads(p['calls']['facebook']['info'])['publicationDate']['dateTime'], '2026-12-29T18:10:00')
+            d2 = os.path.join(r, '2026-12-29', 'v2b'); os.makedirs(d2)   # Dec 28: a second V2 folder fell back to noon
+            p = schedule.build_plan(d2, 'u', caption='a\nmnaprep.com/play')
+            self.assertEqual(json.loads(p['calls']['tiktok']['info'])['publicationDate']['dateTime'], '2026-12-29T18:00:00')
 
 
 class AheadSibling(unittest.TestCase):

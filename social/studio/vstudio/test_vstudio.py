@@ -454,6 +454,9 @@ class Schedule(unittest.TestCase):
             d = os.path.join(r, '2026-12-29', 'v2'); os.makedirs(d)
             p = schedule.build_plan(d, 'u', caption='a\nmnaprep.com/play')
             self.assertEqual(json.loads(p['calls']['facebook']['info'])['publicationDate']['dateTime'], '2026-12-29T18:10:00')
+            d2 = os.path.join(r, '2026-12-29', 'v2b'); os.makedirs(d2)   # Dec 28: a second V2 folder fell back to noon
+            p = schedule.build_plan(d2, 'u', caption='a\nmnaprep.com/play')
+            self.assertEqual(json.loads(p['calls']['tiktok']['info'])['publicationDate']['dateTime'], '2026-12-29T18:00:00')
 
 
 class AheadSibling(unittest.TestCase):

@@ -144,7 +144,7 @@ def brief(d):
 
 # ---------------------------------------------------------------- state machine
 def _clock_left(d, now=None):
-    v = os.path.basename(d)
+    v = (re.match(r'v\d', os.path.basename(d)) or [''])[0]   # v2b / v1-math use their kind's slot
     m = re.search(r'(\d{4}-\d\d-\d\d)', d)
     if v not in SLOTS or not m:
         return ''

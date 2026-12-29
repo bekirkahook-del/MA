@@ -8,6 +8,17 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-29 (Tue) PROMETHEUS outreach run #14: 9/9 sent (4 new leads + 5 bumps)
+**Scoreboard** (Supabase): 42 accounts total, 0 today, 1 in the last 7 d. Email/gso/join visits: 13 all-time (no change).
+**Replies:** workafterclass said no to codes or commission, but they're open to a **paid** sponsored video. They asked for deliverables, timing and budget. I haven't replied: a paid slot needs a Plutus PASS first (logged in creator-partners.md). No opt-outs, no bounces. The Dec 28 batch (TIG, Hannah, Reagan, Aashka) hasn't answered yet.
+**First emails (4, lead book 92, proof Dec 28, hook-first, gate PASS):** Dvon Currie (dvon50, winter break plan + networking generator + Superday test), Cade Brazier (cade50, finance career quiz), Gary Guo (gary50), Annette @annettewrk (annette50, Superday test).
+**Bumps (5):** angie, becca, oba, thomas, avery.
+**Fixes:** the gate refused one draft for the phrase "land an internship" (banned claim), so it was rewritten. Thomas's sent record had a capitalized address, so the bump gate couldn't match his first email; it's lowercased now.
+**Bumps still due:** jack, emily (next run).
+**Blockers:** none.
+
+---
+
 ## 2026-12-29 (Tue, 1:20 AM ET) PROMETHEUS site run #21: NIKE (school guide share line)
 **Scoreboard:** 42 accounts total, 0 today, 1 in the last 7 d (prev 7 d: 2). Visits Dec 26-28: 13 / 35 / 38 (13 / 27 / 25 cities). 0 JS-error visits Dec 28.
 **Deploys:** none since Dec 26 04:01. A one-time "4am deploy" task (made by another session) fires Dec 29 09:00 UTC, which should ship Texas A&M `3f594dca`, the Level 1 button fix `ebe839f9` and this run's change.

@@ -56,7 +56,7 @@ That is 4-5 posts a day per network, not 6.
 
 ## TOPIC QUEUE (next first; mix schools and careers, never the same kind twice in a day)
 Made and waiting: `social/list/2027-01-01/` (public, SAT), `social/list/2027-01-02/` (private).
-**Taken (Bekir, Dec 29: "Expand on all of these ideas"):** Jan 2 7:05 PM to Jan 6 4:55 PM are filled by eight lists made from the four city ads (`social/list/IDEAS-READY.md`): CEO pay vs workers, best paid school in every state, biggest LBOs, banker pay after NYC taxes, superday questions, high paying schools that accept over half, LBO step by step, superday in 3 days. Next free list slot: Jan 6 7:05 PM.
+**Taken (Bekir, Dec 29: "Expand on all of these ideas"):** Jan 2 7:05 PM to Jan 6 4:55 PM are filled by eight lists made from the four city ads (`social/list/2027-01-02/READY.md`): CEO pay vs workers, best paid school in every state, biggest LBOs, banker pay after NYC taxes, superday questions, high paying schools that accept over half, LBO step by step, superday in 3 days. Next free list slot: Jan 6 7:05 PM.
 **Ads become lists.** The ✅/❌ ad format loses (ORDERS 4). When an ad idea is good, make the list version.
 1. Best paying entry-level finance jobs (published salary surveys or BLS, named and linked)
 2. Biggest private equity firms (assets, from the firms' own latest reports or PEI 300)

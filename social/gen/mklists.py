@@ -176,7 +176,7 @@ add(dict(key='list-biglbo',format='list',layout='table',hook='BIGGEST LEVERAGED 
  buy(4,'HCA','2006 deal','$32.7B','Bain, KKR, Merrill Lynch','Back on the stock market'),
  buy(5,'Medline','2021 deal','$30.0B','Blackstone, Carlyle, H&F','Public in Dec 2025'),
  buy(6,'Alltel','2007 deal','$27.9B','TPG, Goldman Sachs','Sold to Verizon'),
- buy(7,'First Data','2007 deal','$27.7B','KKR','Bought by Fiserv in 2019'),
+ buy(7,'First\u00a0Data','2007 deal','$27.7B','KKR','Bought by Fiserv in 2019'),
  buy(8,'Heinz','2013 deal','$27.5B','Berkshire Hathaway, 3G','Merged with Kraft in 2015'),
  buy(9,'Air Lease','2025 deal','$27.5B','Sumitomo, Apollo, Brookfield','Closed Apr 8, 2026'),
  buy(10,"Harrah's",'2006 deal','$27.4B','Apollo, TPG','Renamed Caesars'),

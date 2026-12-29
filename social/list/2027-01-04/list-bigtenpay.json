@@ -1,0 +1,173 @@
+{
+ "key": "list-bigtenpay",
+ "format": "list",
+ "layout": "table",
+ "hook": "BIG TEN BUSINESS SCHOOLS RANKED BY PAY",
+ "hookSize": 88,
+ "title": "Big Ten, <em>Ranked By Pay</em>",
+ "titleSize": 66,
+ "subtitle": "What business grads make 1 year and 5 years after college",
+ "cols": [
+  "School",
+  "Pay, year 1",
+  "Pay, year 5"
+ ],
+ "bigCol": 0,
+ "cellSize": 32,
+ "bigSize": 40,
+ "rowName": 32,
+ "rows": [
+  {
+   "rank": 1,
+   "logo": "umich.edu",
+   "name": "Michigan",
+   "cells": [
+    "$97K",
+    "$168K"
+   ]
+  },
+  {
+   "rank": 2,
+   "logo": "illinois.edu",
+   "name": "Illinois",
+   "cells": [
+    "$80K",
+    "$117K"
+   ]
+  },
+  {
+   "rank": 3,
+   "logo": "usc.edu",
+   "name": "USC",
+   "cells": [
+    "$77K",
+    "$120K"
+   ]
+  },
+  {
+   "rank": 4,
+   "logo": "indiana.edu",
+   "name": "Indiana",
+   "cells": [
+    "$77K",
+    "$119K"
+   ]
+  },
+  {
+   "rank": 5,
+   "logo": "umd.edu",
+   "name": "Maryland",
+   "cells": [
+    "$74K",
+    "$107K"
+   ]
+  },
+  {
+   "rank": 6,
+   "logo": "wisc.edu",
+   "name": "Wisconsin",
+   "cells": [
+    "$71K",
+    "$109K"
+   ]
+  },
+  {
+   "rank": 7,
+   "logo": "msu.edu",
+   "name": "Michigan State",
+   "cells": [
+    "$70K",
+    "$101K"
+   ]
+  },
+  {
+   "rank": 8,
+   "logo": "rutgers.edu",
+   "name": "Rutgers",
+   "cells": [
+    "$70K",
+    "$96K"
+   ]
+  },
+  {
+   "rank": 9,
+   "logo": "umn.edu",
+   "name": "Minnesota",
+   "cells": [
+    "$70K",
+    "$100K"
+   ]
+  },
+  {
+   "rank": 10,
+   "logo": "osu.edu",
+   "name": "Ohio State",
+   "cells": [
+    "$66K",
+    "$95K"
+   ]
+  },
+  {
+   "rank": 11,
+   "logo": "purdue.edu",
+   "name": "Purdue",
+   "cells": [
+    "$66K",
+    "$91K"
+   ]
+  },
+  {
+   "rank": 12,
+   "logo": "washington.edu",
+   "name": "Washington",
+   "cells": [
+    "$65K",
+    "$95K"
+   ],
+   "badge": [
+    "W",
+    "#4B2E83",
+    "#E8D3A2"
+   ]
+  },
+  {
+   "rank": 13,
+   "logo": "uiowa.edu",
+   "name": "Iowa",
+   "cells": [
+    "$63K",
+    "$88K"
+   ]
+  },
+  {
+   "rank": 14,
+   "logo": "psu.edu",
+   "name": "Penn State",
+   "cells": [
+    "$61K",
+    "$89K"
+   ]
+  },
+  {
+   "rank": 15,
+   "logo": "unl.edu",
+   "name": "Nebraska",
+   "cells": [
+    "$58K",
+    "$80K"
+   ]
+  },
+  {
+   "rank": 16,
+   "logo": "uoregon.edu",
+   "name": "Oregon",
+   "cells": [
+    "$57K",
+    "$88K"
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/majorpay.py",
+ "sourceLine": "Northwestern and UCLA have no undergrad business school. Median pay of business majors who had federal aid. Data: U.S. Dept. of Education, 2026.",
+ "caption": "The Big Ten ranked by what business grads actually get paid, not by reputation. Is your school too low?\n\n#bigten #businessschool #college #finance"
+}

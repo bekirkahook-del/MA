@@ -1,0 +1,118 @@
+{
+ "key": "list-pathbig4",
+ "format": "list",
+ "layout": "table",
+ "hook": "BIG 4 CAREER PATH, RANKED BY PAY",
+ "hookSize": 88,
+ "title": "The <em>Big 4</em> Path",
+ "titleSize": 64,
+ "subtitle": "Base salary in audit and tax, first job to partner",
+ "noLogo": true,
+ "rankHead": "Step",
+ "cols": [
+  "Job",
+  "Deloitte",
+  "KPMG",
+  "PwC"
+ ],
+ "bigCol": 9,
+ "cellSize": 38,
+ "bigSize": 40,
+ "rowName": 32,
+ "rows": [
+  {
+   "rank": 1,
+   "name": "Accounting degree",
+   "sub": "",
+   "cells": [
+    "–",
+    "–",
+    "–"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Internship",
+   "sub": "busy season or summer",
+   "cells": [
+    "–",
+    "–",
+    "–"
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Staff",
+   "sub": "first job",
+   "cells": [
+    "$71K",
+    "$78K",
+    "$85K"
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "CPA license",
+   "sub": "4 exams, best done early",
+   "cells": [
+    "–",
+    "–",
+    "–"
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Senior",
+   "sub": "runs the job day to day",
+   "cells": [
+    "$92K",
+    "$100K",
+    "$116K"
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Manager",
+   "sub": "runs a few clients",
+   "cells": [
+    "$130K",
+    "$132K",
+    "$161K"
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Senior manager",
+   "sub": "next in line for partner",
+   "cells": [
+    "$150K",
+    "$148K",
+    "$191K"
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Director",
+   "sub": "",
+   "cells": [
+    "–",
+    "$176K",
+    "$230K"
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Principal",
+   "sub": "partner level, all services",
+   "cells": [
+    "–",
+    "$578K",
+    "$400K"
+   ],
+   "hot": true
+  }
+ ],
+ "source": "U.S. Department of Labor, LCA disclosure files FY2025 Q2-Q4 and FY2026 Q1 (full-time filings certified in 2025): https://www.dol.gov/agencies/eta/foreign-labor/performance Method: social/rankings/careerpay.py",
+ "sourceLine": "Median base salary filed with the U.S. Dept. of Labor in 2025. No bonus. EY leaves job titles out of its filings, so it's not here.",
+ "caption": "Big 4 audit and tax pay at every level. EY hides its job titles, so it had to sit this one out. Worth the busy seasons?\n\n#big4 #accounting #cpa #salary"
+}

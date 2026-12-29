@@ -1,5 +1,7 @@
 # READY: the eight lists from "Expand on all of these ideas" (Bekir, Dec 29, 2026)
 
+**Moved Dec 29 (career paths took their slots):** list-takehome Jan 14, list-biglbo Jan 15, list-superdayq Jan 16, list-lbopath Jan 17, list-superdayplan Jan 18, all 7:05 PM TikTok and 7:15 PM IG + FB. The dates below for those five are the old ones; their files moved to the new date folders.
+
 Built, looked at, every number checked twice (separate code). Media = raw.githubusercontent.com at the commit that added this file. All times America/New_York. Slots 4:55 and 7:05 PM on these days are TAKEN.
 
 TikTok data: `privacyOption PUBLIC_TO_EVERYONE, autoAddMusic true, photoCoverIndex 0, title` = the cover title. IG + FB in one post, `type POST`, first comment "Practicing for finance interviews? mnaprep.com/play".

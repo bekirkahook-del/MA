@@ -1,0 +1,118 @@
+{
+ "key": "list-pathconsult",
+ "format": "list",
+ "layout": "table",
+ "hook": "CONSULTING CAREER PATH, RANKED BY PAY",
+ "hookSize": 88,
+ "title": "The <em>Consulting</em> Path",
+ "titleSize": 64,
+ "subtitle": "Base salary at the big three. Bonus comes on top",
+ "noLogo": true,
+ "rankHead": "Step",
+ "cols": [
+  "Job",
+  "McKinsey",
+  "BCG",
+  "Bain"
+ ],
+ "bigCol": 9,
+ "cellSize": 38,
+ "bigSize": 40,
+ "rowName": 32,
+ "rows": [
+  {
+   "rank": 1,
+   "name": "Learn case interviews",
+   "sub": "you solve a business problem live",
+   "cells": [
+    "–",
+    "–",
+    "–"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Summer internship",
+   "sub": "junior summer",
+   "cells": [
+    "–",
+    "–",
+    "–"
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Analyst",
+   "sub": "first job after college",
+   "cells": [
+    "$112K",
+    "$110K",
+    "$112K"
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Senior analyst",
+   "sub": "before business school",
+   "cells": [
+    "$112K",
+    "$145K*",
+    "$135K"
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "MBA",
+   "sub": "2 years, optional",
+   "cells": [
+    "–",
+    "–",
+    "–"
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Consultant",
+   "sub": "first job after an MBA",
+   "cells": [
+    "$192K",
+    "$190K",
+    "$192K"
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Manager",
+   "sub": "runs the team",
+   "cells": [
+    "$220K",
+    "$225K",
+    "$212K"
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Associate partner",
+   "sub": "runs many teams, starts to sell",
+   "cells": [
+    "$243K",
+    "$253K",
+    "$260K*"
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Partner",
+   "sub": "brings in the clients",
+   "cells": [
+    "$275K",
+    "$268K",
+    "$290K*"
+   ],
+   "hot": true
+  }
+ ],
+ "source": "U.S. Department of Labor, LCA disclosure files FY2025 Q2-Q4 and FY2026 Q1 (full-time filings certified in 2025): https://www.dol.gov/agencies/eta/foreign-labor/performance Method: social/rankings/careerpay.py",
+ "sourceLine": "Median base salary firms filed with the U.S. Dept. of Labor in 2025. No bonus. Partners also share profits, so they make far more. * = under 5 filings.",
+ "caption": "McKinsey, BCG and Bain base pay at every level, side by side. Which one would you pick?\n\n#consulting #mckinsey #bcg #bain #salary"
+}

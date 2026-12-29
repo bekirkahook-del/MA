@@ -1,0 +1,117 @@
+{
+ "key": "list-pathwealth",
+ "format": "list",
+ "layout": "table",
+ "hook": "WEALTH MANAGEMENT CAREER PATH, RANKED BY PAY",
+ "hookSize": 88,
+ "title": "The <em>Wealth Management</em> Path",
+ "titleSize": 64,
+ "subtitle": "Typical total pay for financial planners in 2025",
+ "noLogo": true,
+ "rankHead": "Step",
+ "cols": [
+  "Job",
+  "What you do",
+  "Pay"
+ ],
+ "bigCol": 1,
+ "cellSize": 27,
+ "bigSize": 40,
+ "rowName": 31,
+ "rows": [
+  {
+   "rank": 1,
+   "name": "Internship",
+   "sub": "any summer",
+   "cells": [
+    "A bank wealth desk or a local firm",
+    "–"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "SIE exam",
+   "sub": "while in school",
+   "cells": [
+    "Take it at 18. You don't need a job first",
+    "–"
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Series 7 and 66",
+   "sub": "first months of work",
+   "cells": [
+    "Your firm signs you up. Now you can advise",
+    "–"
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "New planner",
+   "sub": "under 5 years in",
+   "cells": [
+    "Build plans, sit in on client meetings",
+    "$115K"
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "CFP license",
+   "sub": "exam + 6,000 hours",
+   "cells": [
+    "The one clients look for",
+    "–"
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Planner",
+   "sub": "5 to 10 years in",
+   "cells": [
+    "Lead your own client meetings",
+    "$160K"
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Senior planner",
+   "sub": "11 to 20 years in",
+   "cells": [
+    "Your own book of families",
+    "$255K"
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Veteran",
+   "sub": "over 20 years in",
+   "cells": [
+    "Clients send you their friends",
+    "$360K"
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Team leader",
+   "sub": "manages 5+ people",
+   "cells": [
+    "Your team serves the clients",
+    "$452K"
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "CEO: Mary Erdoes",
+   "sub": "JPMorgan wealth, 2025",
+   "cells": [
+    "Runs asset and wealth management",
+    "$29.5M"
+   ],
+   "hot": true
+  }
+ ],
+ "source": "CFP Board 2026 Compensation Study (1,624 planners, 2025 total pay, medians): https://www.cfp.net/news/2026/06/heres-how-much-financial-planners-earned-in-2025 JPMorgan 2026 proxy statement, summary compensation table (Mary Callahan Erdoes, CEO, Asset & Wealth Management).",
+ "sourceLine": "CFP Board 2026 Compensation Study: medians, 1,624 planners. Job names in steps 4 to 9 are ours. Step 10: JPMorgan 2026 proxy statement.",
+ "caption": "The finance job where pay grows with your client list. Every step of wealth management, exams included. Would you do it?\n\n#wealthmanagement #financialadvisor #finance #careers"
+}

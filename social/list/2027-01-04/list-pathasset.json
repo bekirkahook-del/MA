@@ -1,0 +1,99 @@
+{
+ "key": "list-pathasset",
+ "format": "list",
+ "layout": "table",
+ "hook": "ASSET MANAGEMENT PATH AT BLACKROCK, RANKED BY PAY",
+ "hookSize": 80,
+ "title": "The <em>Asset Management</em> Path",
+ "titleSize": 64,
+ "subtitle": "BlackRock, base salary at every title. Bonus comes on top",
+ "noLogo": true,
+ "rankHead": "Step",
+ "cols": [
+  "Job",
+  "What you do",
+  "Pay"
+ ],
+ "bigCol": 1,
+ "cellSize": 27,
+ "bigSize": 40,
+ "rowName": 31,
+ "rows": [
+  {
+   "rank": 1,
+   "name": "Summer internship",
+   "sub": "junior summer",
+   "cells": [
+    "Join one team: stocks, bonds, risk or clients",
+    "–"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Analyst",
+   "sub": "first job",
+   "cells": [
+    "Pull data, update models, prep meetings",
+    "$95K"
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "CFA charter",
+   "sub": "3 exams",
+   "cells": [
+    "Study at night. Also takes 4,000 hours of work",
+    "–"
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Associate",
+   "sub": "",
+   "cells": [
+    "Own a sector or a set of clients",
+    "$130K"
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Vice president",
+   "sub": "",
+   "cells": [
+    "Lead projects, pitch your own ideas",
+    "$173K"
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Director",
+   "sub": "",
+   "cells": [
+    "Run a team, answer for the results",
+    "$230K"
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Managing director",
+   "sub": "",
+   "cells": [
+    "Run a whole business line",
+    "$300K*"
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "CEO: Larry Fink",
+   "sub": "2025 total pay",
+   "cells": [
+    "Co-founded the firm in 1988",
+    "$37.7M"
+   ],
+   "hot": true
+  }
+ ],
+ "source": "U.S. Department of Labor, LCA disclosure files FY2025 Q2-Q4 and FY2026 Q1 (full-time filings certified in 2025): https://www.dol.gov/agencies/eta/foreign-labor/performance Method: social/rankings/careerpay.py CEO: BlackRock 2026 proxy statement, summary compensation table: https://s24.q4cdn.com/856567660/files/doc_financials/2026/ar/BlackRock-Proxy-Statement-2026.pdf",
+ "sourceLine": "Median base salary firms filed with the U.S. Dept. of Labor in 2025. No bonus. 534 BlackRock filings. * = only 2. CEO pay: 2026 proxy.",
+ "caption": "Every step at the biggest asset manager in the world, and the base salary at each one. Did you expect more or less?\n\n#blackrock #assetmanagement #finance #careers #salary"
+}

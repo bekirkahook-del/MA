@@ -56,7 +56,7 @@ That is 4-5 posts a day per network, not 6.
 
 ## TOPIC QUEUE (next first; mix schools and careers, never the same kind twice in a day)
 Made and waiting: `social/list/2027-01-01/` (public, SAT), `social/list/2027-01-02/` (private).
-**Taken (Bekir, Dec 29: "Expand on all of these ideas"):** Jan 2 7:05 PM to Jan 6 4:55 PM are filled by eight lists made from the four city ads (`social/list/2027-01-02/READY.md`): CEO pay vs workers, best paid school in every state, biggest LBOs, banker pay after NYC taxes, superday questions, high paying schools that accept over half, LBO step by step, superday in 3 days. Next free list slot: Jan 6 7:05 PM.
+**Taken (Bekir, Dec 29: "career walk throughs ... everything", "make more lists like these"):** every list slot from Jan 2 7:05 PM to Jan 18 7:05 PM is filled, except 4:55 PM on Jan 12 to Jan 18 (open for school lists). Career paths and pay lists: `social/list/2027-01-03/READY.md` (18 posts: private credit, asset, wealth, PE, consulting, Big 4, trading, corporate finance, commercial banking, starting pay, hedge funds, five conferences by pay, two majors lists). CEO pay, best paid school in every state and high paying schools that accept over half stay on Jan 2, 3 and 5 (`social/list/2027-01-02/READY.md`); take-home pay, biggest LBOs, superday questions, LBO step by step and superday in 3 days moved to Jan 14 to 18. Next free list slot: Jan 12 4:55 PM.
 **Ads become lists.** The ✅/❌ ad format loses (ORDERS 4). When an ad idea is good, make the list version.
 1. Best paying entry-level finance jobs (published salary surveys or BLS, named and linked)
 2. Biggest private equity firms (assets, from the firms' own latest reports or PEI 300)
@@ -87,7 +87,7 @@ Part 2 of anything that takes off jumps the queue.
 
 ## SCOREBOARD (written by viral.py, do not edit by hand)
 <!-- SCOREBOARD:START -->
-_Numbers pulled 2026-12-29T02:55Z. 726 posts since 20260804. Views only, straight from Metricool. "x" = against the typical post on that network._
+_Numbers pulled 2026-12-29T20:00Z. 737 posts since 20260804. Views only, straight from Metricool. "x" = against the typical post on that network._
 
 **Our 10 biggest posts ever: remix these first**
 
@@ -99,61 +99,62 @@ _Numbers pulled 2026-12-29T02:55Z. 726 posts since 20260804. Views only, straigh
 | 42,464 | TikTok | 2026-10-03 | LIST photo post | When it comes to finance, these are the best schools in the SEC: #TopS |
 | 31,748 | TikTok | 2026-09-30 | LIST photo post | Auditing internships are known to be challenging, but these seem to be |
 | 28,802 | TikTok | 2026-09-30 | LIST photo post | Who says you can't have it all? Juggling wealth management with coachi |
+| 22,241 | TikTok | 2026-12-28 | LIST photo post | The top 50 undergrad business schools in the U.S. Did yours make it? # |
 | 20,214 | TikTok | 2026-09-30 | LIST photo post | These are the hardest asset management internships to land in 2027. #A |
 | 9,410 | TikTok | 2026-11-14 | LIST photo post | New U.S. News list just dropped. Five schools tied at #6 😭 Did your sc |
 | 9,410 | TikTok | 2026-10-03 | LIST photo post | These are the best of the best when it comes to finance, excelling in  |
-| 8,496 | TikTok | 2026-09-28 | LIST photo post | Not everyone has to be an investment banker. The consulting path is an |
 
-**TikTok** (typical post: 148 views in the last 30 days, 172 all time)
+**TikTok** (typical post: 152 views in the last 30 days, 173 all time)
 
 | Format | Posts 30 d | Median 30 d | x | Best 30 d | All-time median (posts) | Call |
 |---|---|---|---|---|---|---|
-| money / company carousel | 12 | 193 | 1.3x | 400 | 268 (34) | keep testing |
-| study-tip carousel | 65 | 178 | 1.2x | 555 | 187 (81) | keep testing |
-| ranking carousel with a pitch | 4 | 174 | 1.2x | 270 | 96 (5) | keep testing |
+| LIST photo post | 2 | 15,103 | 99.4x | 22,241 | 7,719 (24) | too few posts to call |
+| money / company carousel | 12 | 194 | 1.3x | 400 | 270 (34) | keep testing |
+| study-tip carousel | 65 | 187 | 1.2x | 555 | 191 (81) | keep testing |
+| ranking carousel with a pitch | 4 | 174 | 1.1x | 270 | 96 (5) | keep testing |
 | market news video | 11 | 161 | 1.1x | 287 | 182 (29) | keep testing |
-| school RANKED video | 16 | 150 | 1.0x | 338 | 134 (30) | keep testing |
+| school RANKED video | 17 | 135 | 0.9x | 338 | 133 (31) | keep testing |
 | quiz (photo) | 5 | 132 | 0.9x | 148 | 260 (33) | keep testing |
-| pay video | 4 | 125 | 0.8x | 287 | 54 (12) | keep testing |
+| pay video | 4 | 126 | 0.8x | 287 | 54 (12) | keep testing |
 | jake story video | 11 | 116 | 0.8x | 308 | 116 (15) | SCRAPPED by Bekir, never again |
-| other video | 14 | 112 | 0.8x | 326 | 106 (24) | keep testing |
-| ad / site pitch | 7 | 103 | 0.7x | 261 | 158 (10) | STOP |
-| jake analyst series | 7 | 95 | 0.6x | 253 | 95 (7) | SCRAPPED by Bekir, never again |
+| other video | 14 | 112 | 0.7x | 326 | 106 (24) | STOP |
+| ad / site pitch | 8 | 109 | 0.7x | 261 | 155 (11) | STOP |
+| jake analyst series | 7 | 96 | 0.6x | 253 | 96 (7) | SCRAPPED by Bekir, never again |
 | quiz video | 5 | 87 | 0.6x | 231 | 28 (24) | STOP |
-| LIST photo post | 0 | - | - | - | 7,144 (22), best 112,258 | BRING BACK |
 | other photo | 0 | - | - | - | 881 (16), best 5,010 | BRING BACK |
 
-**IG reels** (typical post: 410 views in the last 30 days, 170 all time)
+**IG reels** (typical post: 408 views in the last 30 days, 168 all time)
 
 | Format | Posts 30 d | Median 30 d | x | Best 30 d | All-time median (posts) | Call |
 |---|---|---|---|---|---|---|
-| school RANKED video | 16 | 1,440 | 3.5x | 2,456 | 1,166 (31) | MAKE MORE |
-| pay video | 4 | 806 | 2.0x | 1,526 | 134 (12) | MAKE MORE |
+| school RANKED video | 17 | 1,398 | 3.4x | 2,456 | 982 (32) | MAKE MORE |
+| pay video | 4 | 809 | 2.0x | 1,526 | 134 (12) | MAKE MORE |
+| ad / site pitch | 6 | 636 | 1.6x | 1,335 | 636 (6) | MAKE MORE |
 | market news video | 12 | 390 | 1.0x | 1,370 | 235 (29) | keep testing |
 | quiz video | 4 | 384 | 0.9x | 429 | 132 (22) | keep testing |
-| jake story video | 14 | 310 | 0.8x | 1,314 | 329 (19) | SCRAPPED by Bekir, never again |
-| jake analyst series | 9 | 289 | 0.7x | 1,940 | 289 (9) | SCRAPPED by Bekir, never again |
-| ad / site pitch | 6 | 288 | 0.7x | 1,335 | 288 (6) | STOP |
+| jake analyst series | 9 | 361 | 0.9x | 1,940 | 361 (9) | SCRAPPED by Bekir, never again |
+| jake story video | 14 | 311 | 0.8x | 1,314 | 332 (19) | SCRAPPED by Bekir, never again |
 | other video | 16 | 176 | 0.4x | 1,239 | 153 (25) | STOP |
 
 **IG feed posts** (typical post: 13 views in the last 30 days, 14 all time)
 
 | Format | Posts 30 d | Median 30 d | x | Best 30 d | All-time median (posts) | Call |
 |---|---|---|---|---|---|---|
-| ad / site pitch | 1 | 35 | 2.7x | 35 | 27 (2) | too few posts to call |
-| ranking carousel with a pitch | 4 | 16 | 1.2x | 19 | 16 (7) | keep testing |
-| quiz (photo) | 6 | 14 | 1.1x | 24 | 18 (28) | keep testing |
+| LIST photo post | 2 | 56 | 4.3x | 87 | 26 (3) | too few posts to call |
+| ad / site pitch | 2 | 28 | 2.2x | 52 | 19 (3) | too few posts to call |
+| ranking carousel with a pitch | 4 | 16 | 1.2x | 20 | 16 (7) | keep testing |
+| quiz (photo) | 6 | 14 | 1.1x | 31 | 18 (28) | keep testing |
 | study-tip carousel | 68 | 13 | 1.0x | 45 | 13 (84) | keep testing |
-| money / company carousel | 13 | 13 | 1.0x | 66 | 16 (22) | keep testing |
+| money / company carousel | 14 | 12 | 1.0x | 66 | 16 (23) | keep testing |
 
 **FB reels** (typical post: 18 views in the last 30 days, 18 all time)
 
 | Format | Posts 30 d | Median 30 d | x | Best 30 d | All-time median (posts) | Call |
 |---|---|---|---|---|---|---|
-| jake analyst series | 18 | 70 | 3.9x | 201 | 70 (18) | SCRAPPED by Bekir, never again |
+| jake analyst series | 18 | 70 | 3.9x | 202 | 70 (18) | SCRAPPED by Bekir, never again |
 | other video | 9 | 48 | 2.7x | 185 | 48 (9) | MAKE MORE |
 | quiz video | 2 | 20 | 1.1x | 41 | 20 (2) | too few posts to call |
-| school RANKED video | 30 | 18 | 1.0x | 149 | 18 (30) | keep testing |
+| school RANKED video | 32 | 18 | 1.0x | 149 | 18 (32) | keep testing |
 | market news video | 2 | 12 | 0.7x | 20 | 12 (2) | too few posts to call |
 | ad / site pitch | 10 | 8 | 0.5x | 83 | 8 (10) | STOP |
 | jake story video | 10 | 6 | 0.4x | 89 | 6 (10) | SCRAPPED by Bekir, never again |
@@ -161,6 +162,6 @@ _Numbers pulled 2026-12-29T02:55Z. 726 posts since 20260804. Views only, straigh
 
 **Took off in the last 3 days (make a part 2 within 24 h)**
 
-- 1,807 views, 4x normal on IG reels: school RANKED video: No Midwest school in the top 10 for business? Jake was wrong 👇 U.S. News 2027 undergrad bu
-- 1,262 views, 3x normal on IG reels: school RANKED video: MIT is only for engineers? Jake told the group chat that. Jake was wrong 👇 U.S. News 2027 
+- 1,826 views, 4x normal on IG reels: school RANKED video: No Midwest school in the top 10 for business? Jake was wrong 👇 U.S. News 2027 undergrad bu
+- 1,299 views, 3x normal on IG reels: school RANKED video: MIT is only for engineers? Jake told the group chat that. Jake was wrong 👇 U.S. News 2027 
 <!-- SCOREBOARD:END -->

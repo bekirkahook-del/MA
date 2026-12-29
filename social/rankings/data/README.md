@@ -21,3 +21,11 @@ Dropped after run 1 because the data was bad (it moved Penn from #5 to #2 and Em
 Not the YASR top 50: that one has fixed weights and Penn first. Two formulas, two answers. Never call them the same list.
 Octagon deck: `list-octagon25` in `mklists.py`, layout "radar" in `listpost.js` (TikTok: `t01`-`t25`, IG/FB: `g1`-`g7`).
 Known limit: low-income pay is only published for bigger majors, so it can sit above the all-grads number (GW $89K vs $74K). It counts in the 22, is footnoted, and stays off the octagons.
+
+## careerpay.csv (Dec 29, 2026)
+Median BASE salary by job title and firm, from 545,121 full-time work-visa wage filings certified in calendar 2025 (U.S. Department of Labor). Made by `social/rankings/careerpay.py`. Say "base salary" and "no bonus" every time; never call it total pay.
+Checked: 35 job rows and 14 funds recomputed with other code from the raw files, 0 differences. EY hides job titles in its filings, so it never gets a row. Under 5 filings = star on the slide.
+Not used on purpose: Charles Schwab's RIA pay report (marked not to be forwarded), CFP Board's PDF (site refuses robots; its medians came from its press release and the news about it).
+
+## confpay.csv, majorpay.csv (Dec 29, 2026)
+Business grads' pay at every school in five conferences, and pay by major, from the same two College Scorecard files. Made by `social/rankings/majorpay.py` (hospitality and the other majors in ourtop50's SKIP list are left out of the school numbers). Every major recomputed with other code: 0 differences.

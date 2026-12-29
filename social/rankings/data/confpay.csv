@@ -1,0 +1,75 @@
+conference,rank,unitid,name,pay_1yr,pay_5yr,business_grads
+Big Ten,1,170976,University of Michigan-Ann Arbor,96806,168210,608
+Big Ten,2,145637,University of Illinois Urbana-Champaign,80418,116808,1309
+Big Ten,3,123961,University of Southern California,77114,119931,1346
+Big Ten,4,151351,Indiana University-Bloomington,76574,118983,2407
+Big Ten,5,163286,University of Maryland-College Park,73654,107036,1200
+Big Ten,6,240444,University of Wisconsin-Madison,71324,109214,1885
+Big Ten,7,171100,Michigan State University,69822,100666,1272
+Big Ten,8,186380,Rutgers University-New Brunswick,69709,95675,1420
+Big Ten,9,174066,University of Minnesota-Twin Cities,69602,100221,967
+Big Ten,10,204796,Ohio State University-Main Campus,66119,95471,2442
+Big Ten,11,243780,Purdue University-Main Campus,65805,90523,988
+Big Ten,12,236948,University of Washington-Seattle Campus,65353,94723,866
+Big Ten,13,153658,University of Iowa,62524,87907,1250
+Big Ten,14,214777,Pennsylvania State University-Main Campus,60840,88704,1371
+Big Ten,15,181464,University of Nebraska-Lincoln,57661,79929,946
+Big Ten,16,209551,University of Oregon,57053,88295,700
+SEC,1,228778,The University of Texas at Austin,78878,119568,1220
+SEC,2,139959,University of Georgia,70039,101123,2505
+SEC,3,228723,Texas A&M University-College Station,69678,101032,1686
+SEC,4,134130,University of Florida,65723,96408,1284
+SEC,5,207500,University of Oklahoma-Norman Campus,64120,93788,1046
+SEC,6,221759,The University of Tennessee-Knoxville,63778,85796,1674
+SEC,7,218663,University of South Carolina-Columbia,63631,89078,1857
+SEC,8,106397,University of Arkansas,61988,88670,1579
+SEC,9,100858,Auburn University,60979,86996,1484
+SEC,10,178396,University of Missouri-Columbia,60726,95232,1245
+SEC,11,100751,The University of Alabama,59632,87275,2047
+SEC,12,159391,Louisiana State University and Agricultural & Mechanical College,57473,80726,1126
+SEC,13,157085,University of Kentucky,55299,81691,1409
+SEC,14,176017,University of Mississippi,53932,76094,1023
+SEC,15,176080,Mississippi State University,50434,67859,889
+ACC,1,152080,University of Notre Dame,109431,142085,585
+ACC,2,199847,Wake Forest University,95848,165159,299
+ACC,3,234076,University of Virginia-Main Campus,95369,,389
+ACC,4,110635,University of California-Berkeley,94811,159620,425
+ACC,5,199120,University of North Carolina at Chapel Hill,88182,147870,418
+ACC,6,164924,Boston College,86575,141035,913
+ACC,7,139755,Georgia Institute of Technology-Main Campus,82156,104709,392
+ACC,8,228246,Southern Methodist University,80720,123135,537
+ACC,9,196413,Syracuse University,74108,108431,651
+ACC,10,233921,Virginia Polytechnic Institute and State University,72911,105845,1683
+ACC,11,135726,University of Miami,70125,113678,751
+ACC,12,199193,North Carolina State University at Raleigh,62065,89584,1157
+ACC,13,215293,University of Pittsburgh-Pittsburgh Campus,61051,83027,744
+ACC,14,217882,Clemson University,60697,84989,1451
+ACC,15,134097,Florida State University,59493,93005,2109
+ACC,16,157289,University of Louisville,53948,76795,456
+Big 12,1,230038,Brigham Young University,81081,121983,966
+Big 12,2,228875,Texas Christian University,72396,111989,781
+Big 12,3,223232,Baylor University,71466,100817,1414
+Big 12,4,230764,University of Utah,65193,92738,810
+Big 12,5,126614,University of Colorado Boulder,64841,93489,1147
+Big 12,6,229115,Texas Tech University,64043,87866,1488
+Big 12,7,104151,Arizona State University Campus Immersion,63559,88040,2038
+Big 12,8,104179,University of Arizona,62906,95241,1031
+Big 12,9,225511,University of Houston,61740,82985,2289
+Big 12,10,153603,Iowa State University,60545,79675,1024
+Big 12,11,155317,University of Kansas,59675,84865,879
+Big 12,12,201885,University of Cincinnati-Main Campus,59004,78958,1364
+Big 12,13,132903,University of Central Florida,56405,78592,1729
+Big 12,14,155399,Kansas State University,55952,78049,727
+Big 12,15,238032,West Virginia University,54782,77645,725
+Big 12,16,207388,Oklahoma State University-Main Campus,53343,73746,1297
+Big East,1,131496,Georgetown University,112867,153335,524
+Big East,2,216597,Villanova University,85423,136651,605
+Big East,3,217402,Providence College,70159,107502,458
+Big East,4,129020,University of Connecticut,68419,102786,770
+Big East,5,239105,Marquette University,68264,101616,427
+Big East,6,150163,Butler University,66564,85594,350
+Big East,7,181002,Creighton University,66298,96261,343
+Big East,8,144740,DePaul University,65203,94353,972
+Big East,9,186584,Seton Hall University,62074,96188,321
+Big East,10,206622,Xavier University,59125,87072,309
+Big East,11,195809,St. John's University-New York,54212,96120,477

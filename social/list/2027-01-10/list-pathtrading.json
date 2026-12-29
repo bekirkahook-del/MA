@@ -1,0 +1,108 @@
+{
+ "key": "list-pathtrading",
+ "format": "list",
+ "layout": "table",
+ "hook": "SALES AND TRADING PATH, RANKED BY PAY",
+ "hookSize": 88,
+ "title": "The <em>Sales & Trading</em> Path",
+ "titleSize": 64,
+ "subtitle": "Base salary on Wall Street trading floors. Bonus comes on top",
+ "noLogo": true,
+ "rankHead": "Step",
+ "cols": [
+  "Job",
+  "What you do",
+  "Pay"
+ ],
+ "bigCol": 1,
+ "cellSize": 27,
+ "bigSize": 40,
+ "rowName": 31,
+ "rows": [
+  {
+   "rank": 1,
+   "name": "Sophomore program",
+   "sub": "spring or summer",
+   "cells": [
+    "A short bank program that feeds the internship",
+    "–"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Summer analyst",
+   "sub": "junior summer",
+   "cells": [
+    "Try a few desks. Get one to want you back",
+    "–"
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Analyst",
+   "sub": "first job",
+   "cells": [
+    "Send prices, fix trades, learn the desk",
+    "$115K"
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "SIE, Series 7 and 63",
+   "sub": "first months",
+   "cells": [
+    "You need them to deal with clients",
+    "–"
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Associate",
+   "sub": "",
+   "cells": [
+    "Your own small clients or trades",
+    "$150K"
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Vice president",
+   "sub": "",
+   "cells": [
+    "Real risk or real accounts",
+    "$225K"
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Director",
+   "sub": "",
+   "cells": [
+    "Your book, your profit number",
+    "$275K"
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Managing director",
+   "sub": "Morgan Stanley, all jobs",
+   "cells": [
+    "Run the desk",
+    "$400K"
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Co-CEO: Troy Rohrbaugh",
+   "sub": "JPMorgan, 2025 total",
+   "cells": [
+    "Ran Global Markets first",
+    "$25.4M"
+   ],
+   "hot": true
+  }
+ ],
+ "source": "U.S. Department of Labor, LCA disclosure files FY2025 Q2-Q4 and FY2026 Q1 (full-time filings certified in 2025): https://www.dol.gov/agencies/eta/foreign-labor/performance Method: social/rankings/careerpay.py Step 9: JPMorgan 2026 proxy statement, summary compensation table (Troy Rohrbaugh, Co-CEO, Commercial & Investment Bank).",
+ "sourceLine": "Median base salary firms filed with the U.S. Dept. of Labor in 2025. No bonus. 131 trading and sales filings. Step 9: JPMorgan 2026 proxy.",
+ "caption": "From sophomore program to running the trading floor. Base pay only, and the bonus can be bigger. Would you last on a desk?\n\n#trading #wallstreet #finance #careers #salary"
+}

@@ -1,0 +1,115 @@
+{
+ "key": "list-startpay",
+ "format": "list",
+ "layout": "table",
+ "hook": "FINANCE CAREERS RANKED BY STARTING SALARY",
+ "hookSize": 88,
+ "title": "First Job Pay, <em>Every Path</em>",
+ "titleSize": 66,
+ "subtitle": "Typical base salary in 2025, first job and a few promotions later",
+ "noLogo": true,
+ "cols": [
+  "Career",
+  "First job",
+  "VP or manager"
+ ],
+ "bigCol": 0,
+ "cellSize": 38,
+ "bigSize": 46,
+ "rowName": 34,
+ "rows": [
+  {
+   "rank": 1,
+   "name": "Quant trading",
+   "sub": "big trading firms",
+   "cells": [
+    "$180K",
+    "–"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Private equity",
+   "sub": "after 2 years in banking",
+   "cells": [
+    "$175K",
+    "$205K"
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Sales & trading",
+   "sub": "",
+   "cells": [
+    "$115K",
+    "$225K"
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Consulting",
+   "sub": "McKinsey",
+   "cells": [
+    "$112K",
+    "$220K"
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Investment banking",
+   "sub": "",
+   "cells": [
+    "$110K",
+    "$275K"
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Asset management",
+   "sub": "BlackRock",
+   "cells": [
+    "$95K",
+    "$173K"
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Corporate finance",
+   "sub": "regular companies",
+   "cells": [
+    "$85K",
+    "$163K"
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Commercial banking",
+   "sub": "",
+   "cells": [
+    "$74K",
+    "$185K"
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Big 4 audit and tax",
+   "sub": "",
+   "cells": [
+    "$73K",
+    "$162K"
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "Financial advisor",
+   "sub": "",
+   "cells": [
+    "$66K",
+    "–"
+   ]
+  }
+ ],
+ "source": "U.S. Department of Labor, LCA disclosure files FY2025 Q2-Q4 and FY2026 Q1 (full-time filings certified in 2025): https://www.dol.gov/agencies/eta/foreign-labor/performance Method: social/rankings/careerpay.py",
+ "sourceLine": "Median base salary firms filed with the U.S. Dept. of Labor in 2025. No bonus. PE = Apollo, KKR, Blackstone, Carlyle. – = too few filings.",
+ "caption": "Ten finance careers, ranked by what the first job pays before bonus. Your major can lead to more than one. Which one are you going for?\n\n#finance #careers #salary #investmentbanking #consulting"
+}

@@ -244,6 +244,155 @@ opn=[r for r in CSV('openpay.csv') if r['name'] not in ('Rutgers University-Newa
 add(dict(key='list-openpay',format='list',layout='table',hook='HIGHEST PAYING SCHOOLS THAT ACCEPT OVER HALF',hookSize=78,title='Easy To Get In, <em>Paid Well</em>',titleSize=66,subtitle='Colleges that let in over half, ranked by business grad pay',cols=['School','Let in','Pay, year 1','Pay, year 5'],bigCol=1,cellSize=31,bigSize=34,rowName=31,rows=[dict(rank=i,logo=ST[int(r['unitid'])][1],name=ST[int(r['unitid'])][0],cells=[PC(r['admit_rate']),K(r['pay_1yr']),K(r['pay_5yr'])]) for i,r in enumerate(opn,1)],
  source=FED2,sourceLine='Let in = the whole college, so the business program can be harder. Pay: business majors with federal aid, 100+ grads a year. Data: U.S. Dept. of Education.',
  caption=f"You don't need a 5% acceptance rate to get paid. 15 schools that let in over half, ranked by what business grads make.\n\n#nontarget {TAGS}"))
+# ---- Career paths + more lists (Bekir, Dec 29, 2026: "career walk throughs ... private credit, banking, asset and wealth management, everything" and "make more lists like these") ----
+# Every federal number below is read from rankings/data/careerpay.csv (rankings/careerpay.py). Never type one by hand.
+CP={r['job']:r for r in CSV('careerpay.csv')}; CK=lambda k,star=5:'$'+str(int(float(CP[k]['median'])/1000+.5))+'K'+('*' if int(CP[k]['filings'])<star else '')
+DOL='U.S. Department of Labor, LCA disclosure files FY2025 Q2-Q4 and FY2026 Q1 (full-time filings certified in 2025): https://www.dol.gov/agencies/eta/foreign-labor/performance Method: social/rankings/careerpay.py'
+BASE='Median base salary firms filed with the U.S. Dept. of Labor in 2025. No bonus.'
+def walk(key,hook,title,sub,cols,rows,src,line,cap,hot=(),**k):
+    add(dict(dict(key='list-'+key,format='list',layout='table',hook=hook,hookSize=88,title=title,titleSize=64,subtitle=sub,noLogo=True,rankHead='Step',cols=cols,bigCol=len(cols)-2,cellSize=27,bigSize=40,rowName=31,rows=[dict(dict(rank=i,name=r[0],sub=r[1],cells=list(r[2:])),**({'hot':True} if i in hot else {})) for i,r in enumerate(rows,1)],source=src,sourceLine=line,caption=cap),**k))
+W3=['Job','What you do','Pay']
+HPC='https://www.heidrick.com/-/media/heidrickcom/publications-and-reports/2025-north-american-private-credit-investment-professional-compensation-survey.pdf'; HPE='https://www.heidrick.com/-/media/heidrickcom/publications-and-reports/north-america-pe-investment-professional-compensation-survey_2025.pdf'
+walk('pathcredit','PRIVATE CREDIT CAREER PATH, RANKED BY PAY','The <em>Private Credit</em> Path','Salary + bonus. Steps 4 to 8 are firms over $25 billion',W3,[
+ ('Banking internship','junior summer','Learn how a company pays its debt','–'),
+ ('Analyst','first job','Model the loan. Can they pay it back?','<span style="white-space:nowrap">$190–285K</span>'),
+ ('Associate','','Run the numbers, write the memo','<span style="white-space:nowrap">$275–425K</span>'),
+ ('Vice president','4 to 7 years in','Run the deal day to day','$545K'),
+ ('Principal','7 to 12 years in','Find borrowers, set the loan terms','$734K'),
+ ('Managing director','10 to 20 years in','Bring in deals and close them','$1.24M'),
+ ('Partner','20+ years in','Pick which loans the fund makes','$2.0M'),
+ ('Managing partner','often a founder','Raise the money, run the firm','$3.7M')],
+ 'Steps 4-8: Heidrick & Struggles 2025 North American private credit survey (297 people, 2024 pay, averages): '+HPC+' Steps 2-3: RCQ Associates US Compensation Report 2026, asset-based private credit ranges: https://cdn.prod.website-files.com/63c0271d914c3b66dff68815/69e7dbc239ffd1dbc0d6e690_RCQ-Associates-US-Compensation-Report-2026.pdf',
+ 'Steps 4 to 8: Heidrick & Struggles 2025 survey, average 2024 pay. Steps 2 and 3: RCQ Associates 2026 ranges, asset-based credit.',
+ 'How you get from intern to running a private credit firm, and what each step pays. Which step would you stop at?\n\n#privatecredit #finance #careers #salary',hot=(8,),bigSize=34)
+walk('pathasset','ASSET MANAGEMENT PATH AT BLACKROCK, RANKED BY PAY','The <em>Asset Management</em> Path','BlackRock, base salary at every title. Bonus comes on top',W3,[
+ ('Summer internship','junior summer','Join one team: stocks, bonds, risk or clients','–'),
+ ('Analyst','first job','Pull data, update models, prep meetings',CK('am.analyst')),
+ ('CFA charter','3 exams','Study at night. Also takes 4,000 hours of work','–'),
+ ('Associate','','Own a sector or a set of clients',CK('am.associate')),
+ ('Vice president','','Lead projects, pitch your own ideas',CK('am.vp')),
+ ('Director','','Run a team, answer for the results',CK('am.director')),
+ ('Managing director','','Run a whole business line',CK('am.md')),
+ ('CEO: Larry Fink','2025 total pay','Co-founded the firm in 1988','$37.7M')],
+ DOL+' CEO: BlackRock 2026 proxy statement, summary compensation table: https://s24.q4cdn.com/856567660/files/doc_financials/2026/ar/BlackRock-Proxy-Statement-2026.pdf',
+ BASE+' '+f"{sum(int(CP['am.'+k]['filings']) for k in 'analyst associate vp director md'.split())} BlackRock filings. * = only 2. CEO pay: 2026 proxy.",
+ 'Every step at the biggest asset manager in the world, and the base salary at each one. Did you expect more or less?\n\n#blackrock #assetmanagement #finance #careers #salary',hot=(8,),hookSize=80)
+walk('pathwealth','WEALTH MANAGEMENT CAREER PATH, RANKED BY PAY','The <em>Wealth Management</em> Path','Typical total pay for financial planners in 2025',W3,[
+ ('Internship','any summer','A bank wealth desk or a local firm','–'),
+ ('SIE exam','while in school','Take it at 18. You don\'t need a job first','–'),
+ ('Series 7 and 66','first months of work','Your firm signs you up. Now you can advise','–'),
+ ('New planner','under 5 years in','Build plans, sit in on client meetings','$115K'),
+ ('CFP license','exam + 6,000 hours','The one clients look for','–'),
+ ('Planner','5 to 10 years in','Lead your own client meetings','$160K'),
+ ('Senior planner','11 to 20 years in','Your own book of families','$255K'),
+ ('Veteran','over 20 years in','Clients send you their friends','$360K'),
+ ('Team leader','manages 5+ people','Your team serves the clients','$452K'),
+ ('CEO: Mary Erdoes','JPMorgan wealth, 2025','Runs asset and wealth management','$29.5M')],
+ 'CFP Board 2026 Compensation Study (1,624 planners, 2025 total pay, medians): https://www.cfp.net/news/2026/06/heres-how-much-financial-planners-earned-in-2025 JPMorgan 2026 proxy statement, summary compensation table (Mary Callahan Erdoes, CEO, Asset & Wealth Management).',
+ 'CFP Board 2026 Compensation Study: medians, 1,624 planners. Job names in steps 4 to 9 are ours. Step 10: JPMorgan 2026 proxy statement.',
+ 'The finance job where pay grows with your client list. Every step of wealth management, exams included. Would you do it?\n\n#wealthmanagement #financialadvisor #finance #careers',hot=(10,))
+walk('pathpe','PRIVATE EQUITY CAREER PATH, RANKED BY PAY','The <em>Private Equity</em> Path','Average salary + bonus. Small = under $500M, giant = $40B+',['Job','Small firm','Giant firm'],[
+ ('Banking internship','junior summer','–','–'),
+ ('Banking analyst','about 2 years','$160K*','$160K*'),
+ ('PE interviews','while you still work in banking','–','–'),
+ ('Associate','first PE job','$193K','$328K'),
+ ('Vice president','runs the deal team','$296K','$604K'),
+ ('Principal','finds and leads deals','$484K','$791K'),
+ ('Partner','decides what the fund buys','$710K','$1.75M'),
+ ('Partner\'s carry','their cut of the profits, on paper','$5.4M','$54.5M')],
+ 'Heidrick & Struggles 2025 North America private equity survey (2024 pay, averages; firms under $500M n = 21, $40B or more n = 48): '+HPE+' Banking analyst: Prospect Rock Partners 2025 IB Compensation Report.',
+ 'Heidrick & Struggles 2025 survey, 2024 pay: 21 people at small firms, 48 at giant ones. * = first year in banking, Prospect Rock 2025.',
+ 'Private equity pay from the banking years to partner. The last row is why people do it. Small firm or giant?\n\n#privateequity #finance #careers #salary',hot=(8,),bigCol=1,cellSize=38,rowName=33)
+walk('pathconsult','CONSULTING CAREER PATH, RANKED BY PAY','The <em>Consulting</em> Path','Base salary at the big three. Bonus comes on top',['Job','McKinsey','BCG','Bain'],[
+ ('Learn case interviews','you solve a business problem live','–','–','–'),
+ ('Summer internship','junior summer','–','–','–'),
+ ('Analyst','first job after college',CK('mck.1'),CK('bcg.1'),CK('bain.1')),
+ ('Senior analyst','before business school',CK('mck.2'),CK('bcg.2'),CK('bain.2')),
+ ('MBA','2 years, optional','–','–','–'),
+ ('Consultant','first job after an MBA',CK('mck.3'),CK('bcg.3'),CK('bain.3')),
+ ('Manager','runs the team',CK('mck.4'),CK('bcg.4'),CK('bain.4')),
+ ('Associate partner','runs many teams, starts to sell',CK('mck.5'),CK('bcg.5'),CK('bain.5')),
+ ('Partner','brings in the clients',CK('mck.6'),CK('bcg.6'),CK('bain.6'))],
+ DOL,BASE+' Partners also share profits, so they make far more. * = under 5 filings.',
+ 'McKinsey, BCG and Bain base pay at every level, side by side. Which one would you pick?\n\n#consulting #mckinsey #bcg #bain #salary',hot=(9,),bigCol=9,cellSize=38,rowName=32)
+walk('pathbig4','BIG 4 CAREER PATH, RANKED BY PAY','The <em>Big 4</em> Path','Base salary in audit and tax, first job to partner',['Job','Deloitte','KPMG','PwC'],[
+ ('Accounting degree','','–','–','–'),
+ ('Internship','busy season or summer','–','–','–'),
+ ('Staff','first job',CK('dt.1'),CK('kpmg.1'),CK('pwc.1')),
+ ('CPA license','4 exams, best done early','–','–','–'),
+ ('Senior','runs the job day to day',CK('dt.2'),CK('kpmg.2'),CK('pwc.2')),
+ ('Manager','runs a few clients',CK('dt.3'),CK('kpmg.3'),CK('pwc.3')),
+ ('Senior manager','next in line for partner',CK('dt.4'),CK('kpmg.4'),CK('pwc.4')),
+ ('Director','','–',CK('kpmg.5'),CK('pwc.5')),
+ ('Principal','partner level, all services','–',CK('kpmg.6'),CK('pwc.6'))],
+ DOL,'Median base salary filed with the U.S. Dept. of Labor in 2025. No bonus. EY leaves job titles out of its filings, so it\'s not here.',
+ 'Big 4 audit and tax pay at every level. EY hides its job titles, so it had to sit this one out. Worth the busy seasons?\n\n#big4 #accounting #cpa #salary',hot=(9,),bigCol=9,cellSize=38,rowName=32)
+walk('pathtrading','SALES AND TRADING PATH, RANKED BY PAY','The <em>Sales & Trading</em> Path','Base salary on Wall Street trading floors. Bonus comes on top',W3,[
+ ('Sophomore program','spring or summer','A short bank program that feeds the internship','–'),
+ ('Summer analyst','junior summer','Try a few desks. Get one to want you back','–'),
+ ('Analyst','first job','Send prices, fix trades, learn the desk',CK('st.analyst')),
+ ('SIE, Series 7 and 63','first months','You need them to deal with clients','–'),
+ ('Associate','','Your own small clients or trades',CK('st.associate')),
+ ('Vice president','','Real risk or real accounts',CK('st.vp')),
+ ('Director','','Your book, your profit number',CK('st.director')),
+ ('Managing director','Morgan Stanley, all jobs','Run the desk',CK('ms.md')),
+ ('Co-CEO: Troy Rohrbaugh','JPMorgan, 2025 total','Ran Global Markets first','$25.4M')],
+ DOL+' Step 9: JPMorgan 2026 proxy statement, summary compensation table (Troy Rohrbaugh, Co-CEO, Commercial & Investment Bank).',
+ BASE+f" {sum(int(CP['st.'+k]['filings']) for k in 'analyst associate vp director'.split())} trading and sales filings. Step 9: JPMorgan 2026 proxy.",
+ 'From sophomore program to running the trading floor. Base pay only, and the bonus can be bigger. Would you last on a desk?\n\n#trading #wallstreet #finance #careers #salary',hot=(9,))
+walk('pathcorpfin','CORPORATE FINANCE PATH TO CFO, RANKED BY PAY','The Path To <em>CFO</em>','Base salary inside regular companies, not banks',W3,[
+ ('Finance internship','junior summer','Budgets, reports and a lot of Excel','–'),
+ ('Financial analyst','first job','Plan vs. actual, every month',CK('cf.fa')),
+ ('Senior analyst','','Build the forecast yourself',CK('cf.sfa')),
+ ('Finance manager','','Own one team\'s budget',CK('cf.fm')),
+ ('Director of finance','','Own the whole plan',CK('cf.dir')),
+ ('VP of finance','','Talk to lenders, prep the board',CK('cf.vp')),
+ ('CFO','mostly small companies','Every dollar is your job',CK('cf.cfo')),
+ ('CFO: Jeremy Barnum','JPMorgan, 2025 total','CFO of the biggest U.S. bank','$18.2M')],
+ DOL+' Step 8: JPMorgan 2026 proxy statement, summary compensation table (Jeremy Barnum, CFO).',
+ BASE+f" {sum(int(CP['cf.'+k]['filings']) for k in 'fa sfa fm dir vp cfo'.split()):,} filings from all kinds of companies. Step 8: JPMorgan 2026 proxy.",
+ 'You don\'t need Wall Street to end up a CFO. Every step inside a regular company and the base pay. Better deal than banking?\n\n#corporatefinance #cfo #finance #careers #salary',hot=(8,),hookSize=78)
+walk('pathcommercial','COMMERCIAL BANKING PATH, RANKED BY PAY','The <em>Commercial Banking</em> Path','The bankers who lend to companies. Base salary, steps 4 to 6',W3,[
+ ('Accounting classes','','Loans get paid from cash flow, so learn it','–'),
+ ('Summer internship','junior summer','Sit with a loan team at a bank','–'),
+ ('Credit training','first months of work','The bank teaches you to write up a loan','–'),
+ ('Credit analyst','first job','Can this company pay us back?',CK('cb.analyst')),
+ ('Relationship manager','or associate','Look after company clients',CK('cb.associate')),
+ ('VP or director','','Bigger clients, bigger loans',CK('cb.senior')),
+ ('Head: Scott Kleinman','Huntington, 2025 total','Runs commercial banking','$3.7M'),
+ ('Co-CEO: Doug Petno','JPMorgan, 2025 total','Ran commercial banking for 12 years','$23.1M')],
+ DOL+' Step 7: Huntington Bancshares 2026 proxy statement. Step 8: JPMorgan 2026 proxy statement (Douglas Petno, Co-CEO, Commercial & Investment Bank).',
+ f"Median base salary filed with the U.S. Dept. of Labor in 2025, {sum(int(CP['cb.'+k]['filings']) for k in 'analyst associate senior'.split())} filings. No bonus. Steps 7 and 8: 2026 proxy statements.",
+ 'The bank job nobody posts about: lending to real companies. Every step and what it pays. Would you take it over IB?\n\n#commercialbanking #banking #finance #careers',hot=(8,))
+_fc=[('Quant trading','big trading firms','q.trader',None),('Private equity','after 2 years in banking','pe.associate','pe.principal'),('Sales & trading','','st.analyst','st.vp'),('Consulting','McKinsey','mck.1','mck.4'),('Investment banking','','ib.analyst','ib.vp'),('Asset management','BlackRock','am.analyst','am.vp'),('Corporate finance','regular companies','cf.fa','cf.dir'),('Commercial banking','','cb.analyst','cb.senior'),('Big 4 audit and tax','','b4.1','b4.4'),('Financial advisor','','fa.advisor',None)]
+_fc.sort(key=lambda r:-float(CP[r[2]]['median'])); assert [r[0] for r in _fc][:2]==['Quant trading','Private equity']
+add(dict(key='list-startpay',format='list',layout='table',hook='FINANCE CAREERS RANKED BY STARTING SALARY',hookSize=88,title='First Job Pay, <em>Every Path</em>',titleSize=66,subtitle='Typical base salary in 2025, first job and a few promotions later',noLogo=True,cols=['Career','First job','VP or manager'],bigCol=0,cellSize=38,bigSize=46,rowName=34,rows=[dict(rank=i,name=n,sub=s,cells=[CK(a),CK(b) if b else '–']) for i,(n,s,a,b) in enumerate(_fc,1)],source=DOL,
+ sourceLine='Median base salary firms filed with the U.S. Dept. of Labor in 2025. No bonus. PE = Apollo, KKR, Blackstone, Carlyle. – = too few filings.',
+ caption='Ten finance careers, ranked by what the first job pays before bonus. Your major can lead to more than one. Which one are you going for?\n\n#finance #careers #salary #investmentbanking #consulting'))
+_fd=sorted([(k[5:],float(r['median']),r) for k,r in CP.items() if k.startswith('fund.') and int(r['filings'])>=10 and float(r['median'])>=200000],key=lambda r:(-r[1],r[0]))
+_rk=lambda v:(lambda n,c:('T' if c>1 else '')+str(n))(1+sum(x[1]>v for x in _fd),sum(x[1]==v for x in _fd))
+FM=lambda v:'$'+(f'{float(v)/1000:.1f}'.rstrip('0').rstrip('.'))+'K'
+_h=lambda v:int(float(v)/1000+.5); MH=lambda r:f"${_h(r['p25'])}K" if _h(r['p25'])==_h(r['p75']) else f"${_h(r['p25'])}–{_h(r['p75'])}K"
+add(dict(key='list-quantpay',format='list',layout='table',hook='HIGHEST PAYING HEDGE FUNDS AND TRADING FIRMS',hookSize=82,title='Where The <em>Big Salaries</em> Are',titleSize=64,subtitle='Typical base salary, all jobs filed in 2025. Bonus comes on top',noLogo=True,cols=['Firm','Base salary','Middle half','Filings'],bigCol=0,cellSize=28,bigSize=38,rowName=32,rows=[dict(rank=_rk(v),name=n,cells=[FM(v),MH(r),r['filings']]) for n,v,r in _fd],source=DOL,
+ sourceLine='Median base salary firms filed with the U.S. Dept. of Labor in 2025. Firms with 10+ filings and a median of $200K or more. T = tied.',
+ caption='The hedge funds and trading firms with a typical base salary of $200K or more. That\'s before the bonus. Which one surprised you?\n\n#quant #hedgefund #trading #finance #salary'))
+ST.update({151351:('Indiana','indiana.edu'),153658:('Iowa','uiowa.edu'),181464:('Nebraska','unl.edu'),204796:('Ohio State','osu.edu'),209551:('Oregon','uoregon.edu'),214777:('Penn State','psu.edu'),243780:('Purdue','purdue.edu'),123961:('USC','usc.edu'),236948:('Washington','washington.edu'),100751:('Alabama','ua.edu'),134130:('Florida','ufl.edu'),139959:('Georgia','uga.edu'),157085:('Kentucky','uky.edu'),159391:('LSU','lsu.edu'),176080:('Mississippi State','msstate.edu'),178396:('Missouri','missouri.edu'),207500:('Oklahoma','ou.edu'),228778:('Texas','utexas.edu'),217882:('Clemson','clemson.edu'),134097:('Florida State','fsu.edu'),139755:('Georgia Tech','gatech.edu'),157289:('Louisville','louisville.edu'),199120:('North Carolina','unc.edu'),199193:('NC State','ncsu.edu'),215293:('Pitt','pitt.edu'),196413:('Syracuse','syracuse.edu'),104179:('Arizona','arizona.edu'),132903:('UCF','ucf.edu'),201885:('Cincinnati','uc.edu'),126614:('Colorado','colorado.edu'),225511:('Houston','uh.edu'),153603:('Iowa State','iastate.edu'),155399:('Kansas State','k-state.edu'),207388:('Oklahoma State','okstate.edu'),228875:('TCU','tcu.edu'),229115:('Texas Tech','ttu.edu'),230764:('Utah','utah.edu'),150163:('Butler','butler.edu'),129020:('UConn','uconn.edu'),144740:('DePaul','depaul.edu'),239105:('Marquette','marquette.edu'),195809:("St. John's",'stjohns.edu'),186584:('Seton Hall','shu.edu'),216597:('Villanova','villanova.edu'),206622:('Xavier','xavier.edu')})
+FED3='U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/majorpay.py'
+for c,k,tag,no,q in (('Big Ten','bigtenpay','#bigten','Northwestern and UCLA have no undergrad business school. ','Is your school too low?'),('SEC','secpay','#sec','Vanderbilt has no undergrad business school. ','Who is number one in your house?'),('ACC','accpay','#acc','Duke and Stanford have no undergrad business school. ','Who got robbed?'),('Big 12','big12pay','#big12','','Did your school beat its rival?'),('Big East','bigeastpay','#bigeast','','Is number one a surprise?')):
+    rs=[r for r in CSV('confpay.csv') if r['conference']==c]
+    add(dict(key='list-'+k,format='list',layout='table',hook=f'{c.upper()} BUSINESS SCHOOLS RANKED BY PAY',hookSize=88,title=f'{c}, <em>Ranked By Pay</em>',titleSize=66,subtitle='What business grads make 1 year and 5 years after college',cols=['School','Pay, year 1','Pay, year 5'],bigCol=0,cellSize=32,bigSize=40,rowName=32,rows=[dict(rank=int(r['rank']),logo=ST[int(r['unitid'])][1],name=ST[int(r['unitid'])][0],cells=[K(r['pay_1yr']),K(r['pay_5yr']) if r['pay_5yr'] else '–'],**({'badge':BADGE['Washington']} if r['unitid']=='236948' else {})) for r in rs],source=FED3,
+     sourceLine=no+'Median pay of business majors who had federal aid. '+('– = not reported. ' if any(not r['pay_5yr'] for r in rs) else '')+'Data: U.S. Dept. of Education, 2026.',
+     caption=f"{'The ' if c!='Big 12' else ''}{c} ranked by what business grads actually get paid, not by reputation. {q}\n\n{tag} {TAGS}"))
+MJ={r['cip']:r for r in CSV('majorpay.csv')}; MN={'1107':'Computer science','1409':'Computer engineering','1101':'Computer & info sciences','1410':'Electrical engineering','1435':'Industrial engineering','2705':'Statistics','1407':'Chemical engineering','1402':'Aerospace engineering','1510':'Construction engineering tech','1405':'Biomedical engineering','5220':'Construction management','1104':'Information science','1419':'Mechanical engineering','1401':'General engineering','1110':'IT administration','5208':'Finance','4901':'Aviation','4506':'Economics',
+ '5212':'Information systems (MIS)','5213':'Management & actuarial science','5206':'Business economics','5203':'Accounting','5211':'International business','5214':'Marketing','5210':'Human resources','5201':'General business','5202':'Business administration','5207':'Entrepreneurship','5209':'Hospitality'}
+def majors(ids,hot): return [dict(dict(rank=i,name=MN[c],cells=[K(MJ[c]['pay_5yr']),K(MJ[c]['pay_1yr'])]),**({'hot':True} if c in hot else {})) for i,c in enumerate(ids,1)]
+_all=[r['cip'] for r in CSV('majorpay.csv')][:18]
+MLINE='Average of every college\'s median, weighted by grads counted. Majors with 2,000+ counted. Grads who had federal aid. Data: U.S. Dept. of Education.'
+add(dict(key='list-majors',format='list',layout='table',hook='HIGHEST PAYING COLLEGE MAJORS, RANKED',hookSize=92,title='<em>Best Paid</em> College Majors',titleSize=66,subtitle='What grads make 5 years after a bachelor\'s degree',noLogo=True,cols=['Major','Pay, year 5','Pay, year 1'],bigCol=0,cellSize=30,bigSize=38,rowName=31,rows=majors(_all,('5208','4506')),source=FED3,sourceLine=MLINE,
+ caption='The 18 best paid college majors 5 years out. Finance and economics both made it, just not where you think. Is yours here?\n\n#collegemajors #college #salary #finance'))
+_bz=sorted('5208 4506 5212 5213 5206 5203 5211 5214 5210 5201 5202 5207 5209 5220'.split(),key=lambda c:-int(MJ[c]['pay_5yr']))
+add(dict(key='list-bizmajors',format='list',layout='table',hook='BUSINESS MAJORS RANKED BY PAY',hookSize=100,title='<em>Business Majors</em>, By Pay',titleSize=66,subtitle='What grads make 5 years after a bachelor\'s degree',noLogo=True,cols=['Major','Pay, year 5','Pay, year 1'],bigCol=0,cellSize=33,bigSize=42,rowName=33,rows=majors(_bz,('5208',)),source=FED3,sourceLine='Grads who had federal aid, every college averaged. The government counts construction management as business. Data: U.S. Dept. of Education.',
+ caption='Same business school, very different paychecks. 14 business majors ranked by pay 5 years out. Would you switch?\n\n#businessmajor #finance #accounting #marketing #college'))
 def used(): return {os.path.basename(f)[:-5]:f.replace(os.sep,'/').split('/')[-2] for f in sorted(glob.glob(B+'list/*/list-*.json'))}
 if __name__=='__main__':
     a=sys.argv[1:]

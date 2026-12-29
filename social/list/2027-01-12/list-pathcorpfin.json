@@ -1,0 +1,99 @@
+{
+ "key": "list-pathcorpfin",
+ "format": "list",
+ "layout": "table",
+ "hook": "CORPORATE FINANCE PATH TO CFO, RANKED BY PAY",
+ "hookSize": 78,
+ "title": "The Path To <em>CFO</em>",
+ "titleSize": 64,
+ "subtitle": "Base salary inside regular companies, not banks",
+ "noLogo": true,
+ "rankHead": "Step",
+ "cols": [
+  "Job",
+  "What you do",
+  "Pay"
+ ],
+ "bigCol": 1,
+ "cellSize": 27,
+ "bigSize": 40,
+ "rowName": 31,
+ "rows": [
+  {
+   "rank": 1,
+   "name": "Finance internship",
+   "sub": "junior summer",
+   "cells": [
+    "Budgets, reports and a lot of Excel",
+    "–"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Financial analyst",
+   "sub": "first job",
+   "cells": [
+    "Plan vs. actual, every month",
+    "$85K"
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Senior analyst",
+   "sub": "",
+   "cells": [
+    "Build the forecast yourself",
+    "$100K"
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Finance manager",
+   "sub": "",
+   "cells": [
+    "Own one team's budget",
+    "$125K"
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Director of finance",
+   "sub": "",
+   "cells": [
+    "Own the whole plan",
+    "$163K"
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "VP of finance",
+   "sub": "",
+   "cells": [
+    "Talk to lenders, prep the board",
+    "$210K"
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "CFO",
+   "sub": "mostly small companies",
+   "cells": [
+    "Every dollar is your job",
+    "$220K"
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "CFO: Jeremy Barnum",
+   "sub": "JPMorgan, 2025 total",
+   "cells": [
+    "CFO of the biggest U.S. bank",
+    "$18.2M"
+   ],
+   "hot": true
+  }
+ ],
+ "source": "U.S. Department of Labor, LCA disclosure files FY2025 Q2-Q4 and FY2026 Q1 (full-time filings certified in 2025): https://www.dol.gov/agencies/eta/foreign-labor/performance Method: social/rankings/careerpay.py Step 8: JPMorgan 2026 proxy statement, summary compensation table (Jeremy Barnum, CFO).",
+ "sourceLine": "Median base salary firms filed with the U.S. Dept. of Labor in 2025. No bonus. 1,292 filings from all kinds of companies. Step 8: JPMorgan 2026 proxy.",
+ "caption": "You don't need Wall Street to end up a CFO. Every step inside a regular company and the base pay. Better deal than banking?\n\n#corporatefinance #cfo #finance #careers #salary"
+}

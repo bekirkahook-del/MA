@@ -1,0 +1,99 @@
+{
+ "key": "list-pathcommercial",
+ "format": "list",
+ "layout": "table",
+ "hook": "COMMERCIAL BANKING PATH, RANKED BY PAY",
+ "hookSize": 88,
+ "title": "The <em>Commercial Banking</em> Path",
+ "titleSize": 64,
+ "subtitle": "The bankers who lend to companies. Base salary, steps 4 to 6",
+ "noLogo": true,
+ "rankHead": "Step",
+ "cols": [
+  "Job",
+  "What you do",
+  "Pay"
+ ],
+ "bigCol": 1,
+ "cellSize": 27,
+ "bigSize": 40,
+ "rowName": 31,
+ "rows": [
+  {
+   "rank": 1,
+   "name": "Accounting classes",
+   "sub": "",
+   "cells": [
+    "Loans get paid from cash flow, so learn it",
+    "–"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Summer internship",
+   "sub": "junior summer",
+   "cells": [
+    "Sit with a loan team at a bank",
+    "–"
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Credit training",
+   "sub": "first months of work",
+   "cells": [
+    "The bank teaches you to write up a loan",
+    "–"
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Credit analyst",
+   "sub": "first job",
+   "cells": [
+    "Can this company pay us back?",
+    "$74K"
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Relationship manager",
+   "sub": "or associate",
+   "cells": [
+    "Look after company clients",
+    "$123K"
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "VP or director",
+   "sub": "",
+   "cells": [
+    "Bigger clients, bigger loans",
+    "$185K"
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Head: Scott Kleinman",
+   "sub": "Huntington, 2025 total",
+   "cells": [
+    "Runs commercial banking",
+    "$3.7M"
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Co-CEO: Doug Petno",
+   "sub": "JPMorgan, 2025 total",
+   "cells": [
+    "Ran commercial banking for 12 years",
+    "$23.1M"
+   ],
+   "hot": true
+  }
+ ],
+ "source": "U.S. Department of Labor, LCA disclosure files FY2025 Q2-Q4 and FY2026 Q1 (full-time filings certified in 2025): https://www.dol.gov/agencies/eta/foreign-labor/performance Method: social/rankings/careerpay.py Step 7: Huntington Bancshares 2026 proxy statement. Step 8: JPMorgan 2026 proxy statement (Douglas Petno, Co-CEO, Commercial & Investment Bank).",
+ "sourceLine": "Median base salary filed with the U.S. Dept. of Labor in 2025, 55 filings. No bonus. Steps 7 and 8: 2026 proxy statements.",
+ "caption": "The bank job nobody posts about: lending to real companies. Every step and what it pays. Would you take it over IB?\n\n#commercialbanking #banking #finance #careers"
+}

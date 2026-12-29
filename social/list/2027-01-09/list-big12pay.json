@@ -1,0 +1,168 @@
+{
+ "key": "list-big12pay",
+ "format": "list",
+ "layout": "table",
+ "hook": "BIG 12 BUSINESS SCHOOLS RANKED BY PAY",
+ "hookSize": 88,
+ "title": "Big 12, <em>Ranked By Pay</em>",
+ "titleSize": 66,
+ "subtitle": "What business grads make 1 year and 5 years after college",
+ "cols": [
+  "School",
+  "Pay, year 1",
+  "Pay, year 5"
+ ],
+ "bigCol": 0,
+ "cellSize": 32,
+ "bigSize": 40,
+ "rowName": 32,
+ "rows": [
+  {
+   "rank": 1,
+   "logo": "byu.edu",
+   "name": "BYU",
+   "cells": [
+    "$81K",
+    "$122K"
+   ]
+  },
+  {
+   "rank": 2,
+   "logo": "tcu.edu",
+   "name": "TCU",
+   "cells": [
+    "$72K",
+    "$112K"
+   ]
+  },
+  {
+   "rank": 3,
+   "logo": "baylor.edu",
+   "name": "Baylor",
+   "cells": [
+    "$71K",
+    "$101K"
+   ]
+  },
+  {
+   "rank": 4,
+   "logo": "utah.edu",
+   "name": "Utah",
+   "cells": [
+    "$65K",
+    "$93K"
+   ]
+  },
+  {
+   "rank": 5,
+   "logo": "colorado.edu",
+   "name": "Colorado",
+   "cells": [
+    "$65K",
+    "$93K"
+   ]
+  },
+  {
+   "rank": 6,
+   "logo": "ttu.edu",
+   "name": "Texas Tech",
+   "cells": [
+    "$64K",
+    "$88K"
+   ]
+  },
+  {
+   "rank": 7,
+   "logo": "asu.edu",
+   "name": "Arizona State",
+   "cells": [
+    "$64K",
+    "$88K"
+   ]
+  },
+  {
+   "rank": 8,
+   "logo": "arizona.edu",
+   "name": "Arizona",
+   "cells": [
+    "$63K",
+    "$95K"
+   ]
+  },
+  {
+   "rank": 9,
+   "logo": "uh.edu",
+   "name": "Houston",
+   "cells": [
+    "$62K",
+    "$83K"
+   ]
+  },
+  {
+   "rank": 10,
+   "logo": "iastate.edu",
+   "name": "Iowa State",
+   "cells": [
+    "$61K",
+    "$80K"
+   ]
+  },
+  {
+   "rank": 11,
+   "logo": "ku.edu",
+   "name": "Kansas",
+   "cells": [
+    "$60K",
+    "$85K"
+   ]
+  },
+  {
+   "rank": 12,
+   "logo": "uc.edu",
+   "name": "Cincinnati",
+   "cells": [
+    "$59K",
+    "$79K"
+   ]
+  },
+  {
+   "rank": 13,
+   "logo": "ucf.edu",
+   "name": "UCF",
+   "cells": [
+    "$56K",
+    "$79K"
+   ]
+  },
+  {
+   "rank": 14,
+   "logo": "k-state.edu",
+   "name": "Kansas State",
+   "cells": [
+    "$56K",
+    "$78K"
+   ]
+  },
+  {
+   "rank": 15,
+   "logo": "wvu.edu",
+   "name": "West Virginia",
+   "cells": [
+    "$55K",
+    "$78K"
+   ]
+  },
+  {
+   "rank": 16,
+   "logo": "okstate.edu",
+   "name": "Oklahoma State",
+   "cells": [
+    "$53K",
+    "$74K"
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/majorpay.py",
+ "sourceLine": "Median pay of business majors who had federal aid. Data: U.S. Dept. of Education, 2026.",
+ "caption": "Big 12 ranked by what business grads actually get paid, not by reputation. Did your school beat its rival?\n\n#big12 #businessschool #college #finance"
+}

@@ -1,0 +1,171 @@
+{
+ "key": "list-majors",
+ "format": "list",
+ "layout": "table",
+ "hook": "HIGHEST PAYING COLLEGE MAJORS, RANKED",
+ "hookSize": 92,
+ "title": "<em>Best Paid</em> College Majors",
+ "titleSize": 66,
+ "subtitle": "What grads make 5 years after a bachelor's degree",
+ "noLogo": true,
+ "cols": [
+  "Major",
+  "Pay, year 5",
+  "Pay, year 1"
+ ],
+ "bigCol": 0,
+ "cellSize": 30,
+ "bigSize": 38,
+ "rowName": 31,
+ "rows": [
+  {
+   "rank": 1,
+   "name": "Computer science",
+   "cells": [
+    "$128K",
+    "$86K"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Computer engineering",
+   "cells": [
+    "$124K",
+    "$86K"
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Computer & info sciences",
+   "cells": [
+    "$109K",
+    "$77K"
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Electrical engineering",
+   "cells": [
+    "$109K",
+    "$84K"
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Industrial engineering",
+   "cells": [
+    "$107K",
+    "$78K"
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Statistics",
+   "cells": [
+    "$105K",
+    "$72K"
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Chemical engineering",
+   "cells": [
+    "$103K",
+    "$80K"
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Aerospace engineering",
+   "cells": [
+    "$103K",
+    "$79K"
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Construction engineering tech",
+   "cells": [
+    "$100K",
+    "$78K"
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "Biomedical engineering",
+   "cells": [
+    "$100K",
+    "$71K"
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "Construction management",
+   "cells": [
+    "$100K",
+    "$75K"
+   ]
+  },
+  {
+   "rank": 12,
+   "name": "Information science",
+   "cells": [
+    "$99K",
+    "$68K"
+   ]
+  },
+  {
+   "rank": 13,
+   "name": "Mechanical engineering",
+   "cells": [
+    "$98K",
+    "$76K"
+   ]
+  },
+  {
+   "rank": 14,
+   "name": "General engineering",
+   "cells": [
+    "$98K",
+    "$74K"
+   ]
+  },
+  {
+   "rank": 15,
+   "name": "IT administration",
+   "cells": [
+    "$97K",
+    "$72K"
+   ]
+  },
+  {
+   "rank": 16,
+   "name": "Finance",
+   "cells": [
+    "$96K",
+    "$65K"
+   ],
+   "hot": true
+  },
+  {
+   "rank": 17,
+   "name": "Aviation",
+   "cells": [
+    "$96K",
+    "$60K"
+   ]
+  },
+  {
+   "rank": 18,
+   "name": "Economics",
+   "cells": [
+    "$95K",
+    "$64K"
+   ],
+   "hot": true
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/majorpay.py",
+ "sourceLine": "Average of every college's median, weighted by grads counted. Majors with 2,000+ counted. Grads who had federal aid. Data: U.S. Dept. of Education.",
+ "caption": "The 18 best paid college majors 5 years out. Finance and economics both made it, just not where you think. Is yours here?\n\n#collegemajors #college #salary #finance"
+}

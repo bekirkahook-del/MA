@@ -6,42 +6,42 @@ The radar says what's hot, never what's true: every number in a video still need
 Samples: 25.
 
 ## ZEUS: ride now (core audience, before the peak)
-1. **500% in 5 Years: The Sector Hedge Funds Are Hunting 📈** (NEW, youtube, 1 sample) - "4.2x this channel's normal views/hour, 18 h old" https://youtube.com/watch?v=JUXwEzS1t7U
-2. **Gratitude in the Time of Private Equity** (NEW, hackernews, 1 sample) https://news.ycombinator.com/item?id=51098599
-3. **wall street today** (EARLY, autocomplete, 23 samples) https://www.google.com/search?q=wall%20street%20today
+1. **JPMorgan** (SPIKE, news-volume + news-name, 25 samples) - "JPMorgan Facilitates $747M Payment to Syria: A Milestone for Financial Reconnection" https://news.google.com/search?q=JPMorgan
+2. **Goldman Sachs** (SPIKE, news-volume + news-name, 25 samples) - "Goldman Sachs Identifies Potential Federal Reserve Policy Shift as Key Driver of Equity Gains in 2027" https://news.google.com/search?q=Goldman%20Sachs
+3. **Gratitude in the Time of Private Equity** (RISING, hackernews, 2 samples) https://news.ycombinator.com/item?id=51098599
 
 ## ZEUS: last call (peak is close)
-None.
+1. **private equity blue star donuts** (LAST CALL, autocomplete, 3 samples) https://www.google.com/search?q=private%20equity%20blue%20star%20donuts
 
 ## Board
 | Stage | Topic | Growth | Call | Fit | Sources | Based on | Source URL |
 |---|---|---|---|---|---|---|---|
 | EARLY | Economy of Cuba | +1058666%/day | ride now | near | wikipedia | daily history | https://en.wikipedia.org/wiki/Economy_of_Cuba |
+| SPIKE | JPMorgan | +312%/day | ride now | core | news-volume, news-name | 25 samples | https://news.google.com/search?q=JPMorgan |
+| SPIKE | Goldman Sachs | +95%/day | ride now | core | news-volume, news-name | 25 samples | https://news.google.com/search?q=Goldman%20Sachs |
 | EARLY | Student List | +32%/day | ride now | near | wikipedia | daily history | https://en.wikipedia.org/wiki/Student_List |
-| EARLY | $IONQ | +5772%/day | ride now | near | stocktwits, ticker | 12 samples | https://stocktwits.com/symbol/IONQ |
-| NEW | 500% in 5 Years: The Sector Hedge Funds Are Hunting 📈 | +0%/day | watch / ride | core | youtube | 1 sample | https://youtube.com/watch?v=JUXwEzS1t7U |
-| NEW | Daily Current Affairs / 26th–28th December 2026 / Banking, SSC & Other | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=5KtlJ84Jgok |
-| EARLY | $SOXX | +21064%/day | ride now | near | stocktwits | 5 samples | https://stocktwits.com/symbol/SOXX |
-| EARLY | $QQQ | +18745%/day | ride now | near | stocktwits | 8 samples | https://stocktwits.com/symbol/QQQ |
-| NEW | Gratitude in the Time of Private Equity | +0%/day | watch / ride | core | hackernews | 1 sample | https://news.ycombinator.com/item?id=51098599 |
-| EARLY | $IWM | +4986%/day | ride now | near | stocktwits | 8 samples | https://stocktwits.com/symbol/IWM |
-| EARLY | $USAR | +416%/day | ride now | near | stocktwits | 25 samples | https://stocktwits.com/symbol/USAR |
-| EARLY | wall street today | +60%/day | ride now | core | autocomplete | 23 samples | https://www.google.com/search?q=wall%20street%20today |
-| EARLY | $GPRO | +167%/day | ride now | near | ticker | 20 samples | https://finance.yahoo.com/quote/GPRO |
-| EARLY | superday express | +21%/day | ride now | core | autocomplete | 24 samples | https://www.google.com/search?q=superday%20express |
-| EARLY | finance major uf | +20%/day | ride now | core | autocomplete | 24 samples | https://www.google.com/search?q=finance%20major%20uf |
-| EARLY | superday pizza | +20%/day | ride now | core | autocomplete | 24 samples | https://www.google.com/search?q=superday%20pizza |
-| EARLY | $AVGO | +132%/day | ride now | near | ticker | 20 samples | https://finance.yahoo.com/quote/AVGO |
-| SPIKE | #stocks | +60%/day | ride now | near | mastodon | 25 samples | https://mastodon.social/tags/stocks |
-| EARLY | $XRX | +88%/day | ride now | near | ticker | 25 samples | https://finance.yahoo.com/quote/XRX |
+| EARLY | Invest in Movies? Know These 3 Risks Before You Start! Ep.114 Ft.Vivek | +217872%/day | ride now | near | youtube | 8 samples | https://youtube.com/watch?v=M_FPlynvuvQ |
+| RISING | Gratitude in the Time of Private Equity | +763%/day | ride now | core | hackernews | 2 samples | https://news.ycombinator.com/item?id=51098599 |
+| EARLY | Merger | +249%/day | ride now | core | news-name | 24 samples | https://news.google.com/search?q=Merger |
+| EARLY | JPMorgan Chase | +258%/day | ride now | core | news-name | 25 samples | https://news.google.com/search?q=JPMorgan%20Chase |
+| EARLY | $IONQ | +1710%/day | ride now | near | ticker, stocktwits | 13 samples | https://finance.yahoo.com/quote/IONQ |
+| EARLY | JPM | +184%/day | ride now | core | news-name | 24 samples | https://news.google.com/search?q=JPM |
+| EARLY | Private | +170%/day | ride now | core | news-name | 24 samples | https://news.google.com/search?q=Private |
+| NEW | 💰 Bankers Make MORE From THIS Than Salary?! | +0%/day | watch / ride | core | youtube | 1 sample | https://youtube.com/watch?v=i8IeIFFMkFI |
+| NEW | OICL AO Recruitment 2027 Notification OUT / Vacancy, Eligibility & Com | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=uw6KyxV6qiI |
+| NEW | Bank Exams 2027 English Foundation Batch🔥/ Complete English Roadmap / | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=fToHt4wQ7cs |
+| NEW | IDFC FIRST Bank vs Karur Vysya Bank: Can IDFC Repeat KVB's Turnaround? | +0%/day | watch / ride | near | youtube | 1 sample | https://youtube.com/watch?v=fZcIYy7-mf8 |
+| EARLY | $SPCX | +184%/day | ride now | near | ticker, stocktwits | 25 samples | https://finance.yahoo.com/quote/SPCX |
+| EARLY | $MU | +15955%/day | ride now | near | stocktwits | 6 samples | https://stocktwits.com/symbol/MU |
+| EARLY | Healthcare Conference | +333%/day | ride now | near | news-name | 21 samples | https://news.google.com/search?q=Healthcare%20Conference |
 
 ## Too late (peaked or fading: do not chase)
 - Breaking Down My $39,000 Salary In Tokyo, Japan | The Pay Check (PEAK, youtube)
-- How to Read Concalls & Spot the Next Ola or Laurus | ER December Batch Demo 2 | The Valuation School (PEAK, youtube)
-- Axis Bank Cyber Att@ck Exposed? | Banking Security Alert (PEAK, youtube)
+- The Economy Is Breaking Where Nobody Is Looking (PEAK, youtube)
+- Private Equity Careers: Pay, Hours, Carry, and the Real Trade-Offs #shorts (PEAK, youtube)
 - AI and the Future of Finance Careers | King's College London (PEAK, youtube)
 - Which Finance Jobs Will AI Replace First? Skills to Learn Now (PEAK, youtube)
-- OIL UP 13%, INFLATION AT 3-YEAR HIGH — So Why Did Gold Drop Again?! (PEAK, youtube)
+- Daily Stock Market News (28 December 2026): Gold Loan Stress, AMCA Fighter Jet, Xerox Doubles (PEAK, youtube)
 
-Sources that answered: autocomplete, stocktwits, bluesky, yahoo-trending, google-trends, hackernews, youtube, wikipedia, mastodon. Signals: autocomplete 73, stocktwits 20, bluesky 10, ticker 15, youtube 58, google-trends 10, hackernews 1, wikipedia 5, mastodon 12.
-Skipped: google-news: 429
+Sources that answered: autocomplete, yahoo-trending, google-trends, bluesky, stocktwits, hackernews, wikipedia, youtube, mastodon, google-news. Signals: autocomplete 73, ticker 15, google-trends 10, bluesky 10, stocktwits 20, youtube 62, news-volume 10, hackernews 1, wikipedia 5, mastodon 12, news-name 15.
+

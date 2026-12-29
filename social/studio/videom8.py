@@ -8172,7 +8172,7 @@ def list_gate(d):
     why = []; h = strip_html(d.get('hook') or ''); cap = (d.get('caption') or '').strip()
     if d.get('format') != 'list': why.append('spec needs "format":"list"')
     if not h or h != h.upper(): why.append('cover title must be ALL CAPS')
-    if len(h.split()) > 8: why.append(f'cover title is {len(h.split())} words (max 8)')
+    if len(h.split()) > 8 and not d.get('askedHook'): why.append(f'cover title is {len(h.split())} words (max 8)')  # askedHook = Bekir typed this exact title himself
     if not LISTY.search(h): why.append('cover title must say what is ranked (BEST, TOP 50, HARDEST, HIGHEST PAID, PATH...)')
     school = d.get('layout') == 'school'  # one post per school, 25 to 1 (Bekir, Dec 28, 2026): one row, but its rank, place on every stat and the full field must be in the spec
     if school and not (d.get('school') and len(d.get('axes') or []) >= 8 and d.get('of', 0) >= 20): why.append('a school post needs school, 8+ axes and "of" (how many schools it is placed against)')

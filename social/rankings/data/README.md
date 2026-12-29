@@ -13,3 +13,11 @@ Northwestern, UChicago, Harvard and Stanford are not on this list; say "not on t
 - Pay is an average of each business major's median, weighted by graduates counted, and only covers students who got federal aid: say "grad pay", never "median salary".
 - Small counts: MIT's pay is 20 graduates, Georgia Tech 17, Case Western 20. MIT and Virginia have no 5-year pay; Berkeley and Cal Poly have no SAT.
 - Checked four ways on Dec 28: file vs the live API (56 schools, 0 differences), score redone with separate code, SAT vs the published range, slide text vs the file.
+
+## millions25.csv (Dec 28, 2026)
+"4 million formulas" top 25, made by `social/rankings/millions.py` from the same two College Scorecard files. 22 numbers per school, every possible mix = 4,194,303 formulas, place = average finish among the 458 schools that publish all 22. No weights, nothing random.
+Checked: a second method (12,000 random mixes, other code) gives the same 25, biggest gap 0.10 places; 200 of 200 numbers match the live API.
+Dropped after run 1 because the data was bad (it moved Penn from #5 to #2 and Emory from #2 to #1): pay of women, pay of men (the file counts other grads there), full-time professors (164 schools say exactly 100%).
+Not the YASR top 50: that one has fixed weights and Penn first. Two formulas, two answers. Never call them the same list.
+Octagon deck: `list-octagon25` in `mklists.py`, layout "radar" in `listpost.js` (TikTok: `t01`-`t25`, IG/FB: `g1`-`g7`).
+Known limit: low-income pay is only published for bigger majors, so it can sit above the all-grads number (GW $89K vs $74K). It counts in the 22, is footnoted, and stays off the octagons.

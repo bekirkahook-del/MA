@@ -90,6 +90,27 @@ add(dict(key='list-ourtop50',format='list',layout='grid',hook='TOP 50 BUSINESS S
   why('Share who graduate','10%','A degree only pays if you finish it.',lead('grad_rate',lambda v:f'{v*100:.0f}%'))],
   sourceLine='Schools with a business school and 30+ business grads a year. Pay: business majors with federal aid. If a school skips a number, the rest count more.'),
  caption=f"Our top 50 business schools, ranked by what grads earn, SAT, who gets in and who finishes. Last slide shows the math. Is yours too low?\n\n#wharton {TAGS}"))
+# Bekir (Dec 28, 2026): "build a crazy algorithm and make a top 25", "millions of factors". 22 federal numbers, every mix of them = 4,194,303 formulas. Numbers: social/rankings/millions.py. Never print "millions of factors".
+mil=[r for r in csv.DictReader(open(B+'rankings/data/millions25.csv',encoding='utf-8')) if int(r['rank'])<=25]
+OWN.update({k:v for k,v in {228246:('SMU','smu.edu'),228875:('TCU','tcu.edu'),134130:('Florida','ufl.edu'),163286:('Maryland','umd.edu'),240444:('Wisconsin','wisc.edu'),131469:('George Washington','gwu.edu'),135726:('Miami (FL)','miami.edu')}.items() if k not in OWN})
+def who(r): o=OWN[int(r['unitid'])]; return o if isinstance(o,tuple) else (o,LOGO[o])
+K=lambda v:f'${float(v)/1000:.0f}K'; PC=lambda v:f'{float(v)*100:.0f}%'; N0=lambda v:f'{float(v):,.0f}'
+F22=[('p1','Pay after 1 year',K,1),('p4','Pay after 4 years',K,1),('p5','Pay after 5 years',K,1),('jump','Raise from year 1 to year 5',lambda v:f'+{(float(v)-1)*100:.0f}%',1),('low1','Pay of low-income grads, year 1',K,1),('low5','Pay of low-income grads, year 5',K,1),('hs','Grads who beat high school pay',PC,1),('debt','Student debt',K,-1),('grads','Business grads a year',N0,1),
+ ('sat','Average SAT',N0,1),('adm','Share let in',PC,-1),('grad','Share who graduate',PC,1),('stay','Freshmen who come back',PC,1),('lowgrad','Low-income students who graduate',PC,1),('ratio','Students per professor',N0,-1),('prof','Professor pay a month',K,1),('spend','Teaching money per student',K,1),('net','Price a year after aid',K,-1),('p10','Pay 10 years after starting college',K,1),('q1','Same, bottom quarter of students',K,1),('q3','Same, top quarter of students',K,1),('endow','School savings per undergrad',lambda v:f'${float(v)/1e6:.1f}M' if float(v)>=1e6 else K(v),1)]
+def top(k,f,s): v=[float(r[k]) for r in mil]; b=max(v) if s>0 else min(v); w=[who(r)[0] for r in mil if f(r[k])==f(b)]; return (w[0] if len(w)==1 else ', '.join(w) if len(w)<4 else f'{len(w)} schools tied')+f'  {f(b)}'
+FED='U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/millions.py'
+add(dict(key='list-millions25',format='list',layout='table',hook='TOP 25 BUSINESS SCHOOLS, BY 4 MILLION FORMULAS',title='4 Million Formulas, <em>One Top 25</em>',titleSize=62,headH=190,subtitle=f"Every mix of 22 numbers ranked {mil[0]['schools']} schools. This is the average.",cols=['School','Avg. finish','Ranked #1 in','Pay, yr 1','Pay, yr 5','Let in'],bigCol=0,cellSize=25,bigSize=27,rowName=27,rowLogo=34,
+ rows=[dict(rank=int(r['rank']),logo=who(r)[1],name=who(r)[0],cells=[f"{float(r['avg_finish']):.1f}",(f"{float(r['first_pct']):.0f}%" if float(r['first_pct'])>=1 else '<1%' if float(r['first_pct'])>0 else '0%'),K(r['p1']),K(r['p5']),PC(r['adm'])]) for r in mil],
+ source=FED,sourceLine=f"Undergrad. {int(mil[0]['formulas']):,} formulas, {mil[0]['schools']} schools. MIT, WashU, UC Berkeley, Virginia, Wake Forest and others are out: some of their 22 numbers aren't public.",
+ why=dict(layout='table',noLogo=True,rankHead='No.',title='The <em>22 Numbers</em>',headH=190,subtitle='We tried every mix. Nobody picked the weights.',cols=['What counts','Best of our 25'],cellSize=27,rowName=27,rows=[dict(rank=i,name=n,cells=[top(k,f,s)]) for i,(k,n,f,s) in enumerate(F22,1)],sourceLine='Pay and debt: business majors with federal aid, only in majors big enough to publish. The rest: whole college. Price: in-state if public. Data: U.S. Dept. of Education.'),
+ caption=f"4 million formulas ranked {mil[0]['schools']} business schools. This is where each one lands on average. Who got robbed?\n\n#wharton #businessschool #college #finance"))
+# Bekir (Dec 28, 2026): the octagon charts, one per school in that top 25. Each point is one real number; how far out = its place among the 25.
+AX=[('spend','Teaching money per student',K,1),('p5','Pay, year 5',K,1),('sat','Average SAT',N0,1),('grad','Graduate',PC,1),('ratio','Students per professor',N0,-1),('net','Price after aid',K,-1),('adm','Let in',PC,-1),('p1','Pay, year 1',K,1)]
+def place(k,s,r): v=float(r[k])*s; return 1+sum(float(q[k])*s>v for q in mil)
+add(dict(key='list-octagon25',format='list',layout='radar',hook='TOP 25 BUSINESS SCHOOLS, SCORED ON 8 STATS',axes=[a[1] for a in AX],
+ rows=[dict(rank=int(r['rank']),logo=who(r)[1],name=who(r)[0],cells=[f(r[k]) for k,_,f,_ in AX],place=[place(k,s,r) for k,_,_,s in AX]) for r in reversed(mil)],
+ source=FED,sourceLine='Closer to the edge = better place among our top 25. Undergrad. Pay: business majors with federal aid, year 1 and 5 after college. Price: in-state for public schools. Data: U.S. Dept. of Education.',
+ caption="Our top 25 business schools as shapes. Emory came out #1, but who has the best shape?\n\n#wharton #businessschool #college #finance"))
 def used(): return {os.path.basename(f)[:-5]:f.replace(os.sep,'/').split('/')[-2] for f in sorted(glob.glob(B+'list/*/list-*.json'))}
 if __name__=='__main__':
     a=sys.argv[1:]

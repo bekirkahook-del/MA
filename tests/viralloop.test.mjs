@@ -36,6 +36,19 @@ assert not any(w in json.dumps(d).lower() for w in ('u.s. news','poets','princet
   assert.equal(r.status, 0, r.stderr);
 });
 
+test('million-formula top 25 + octagons: right count, same order, every logo there, no broken numbers', () => {
+  const r = run(['-c', `import sys,os; sys.path.insert(0,'social/gen'); import mklists as m
+L,O=m.LISTS['list-millions25'],m.LISTS['list-octagon25']; q=m.mil
+assert len(m.F22)==22 and int(q[0]['formulas'])==2**22-1
+assert not {'women','men','ftprof'} & {f[0] for f in m.F22}
+assert [r['rank'] for r in L['rows']]==list(range(1,26)) and [float(r['avg_finish']) for r in q]==sorted(float(r['avg_finish']) for r in q)
+assert [r['name'] for r in O['rows']]==[r['name'] for r in L['rows']][::-1]
+assert all(os.path.exists('social/gen/logos/'+r['logo']+'.png') for r in L['rows'])
+assert all(len(r['cells'])==len(r['place'])==len(O['axes'])==8 and all(1<=p<=25 for p in r['place']) for r in O['rows'])
+assert all(any(r['place'][i]==1 for r in O['rows']) for i in range(8))`]);
+  assert.equal(r.status, 0, r.stderr);
+});
+
 test('every list already made still passes the gate', () => {
   for (const d of readdirSync('social/list')) for (const f of readdirSync(join('social/list', d)).filter(f => f.endsWith('.json')))
     assert.equal(run(['social/studio/copygate.py', '--list', join('social/list', d, f)]).status, 0, f);

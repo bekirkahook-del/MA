@@ -102,6 +102,7 @@ sys.exit(main(sys.argv[1:]))
   python3 social/studio/vstudio brief     <DATE/v1 folder>     the blind judge's prompt
   python3 social/studio/vstudio judge     <DATE/v1 folder> '<json>'          save a judge's answer, show the verdict
   python3 social/studio/vstudio schedule  <DATE/v1 folder> [--media <url>] [--at HH:MM] [--date D]  restart-proof posting: the next call to make
+  python3 social/studio/vstudio pending   [--hook]             judged or half-scheduled videos still missing a network: finish these FIRST
   python3 social/studio/vstudio posted    <DATE/v1 folder> tiktok=<id> ...   mark it scheduled
   python3 social/studio/vstudio faces     <still.jpg> [out.jpg]              draw a still's face box to check it by eye
   python3 social/studio/vstudio check     <video.mp4>          QA only
@@ -113,8 +114,8 @@ sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) 
 
 
 def main(argv):
-    cmds = ('next', 'pick', 'preflight', 'stills', 'build', 'plan', 'hear', 'brief', 'judge', 'posted', 'faces', 'check', 'ahead', 'schedule')
-    if not argv or argv[0] not in cmds or (len(argv) < 2 and argv[0] != 'stills'):
+    cmds = ('next', 'pick', 'preflight', 'stills', 'build', 'plan', 'hear', 'brief', 'judge', 'posted', 'faces', 'check', 'ahead', 'schedule', 'pending')
+    if not argv or argv[0] not in cmds or (len(argv) < 2 and argv[0] not in ('stills', 'pending')):
         print(__doc__); return 2
     cmd, args = argv[0], [a for a in argv[1:] if not a.startswith('--')]
     path = args[0] if args else None
@@ -126,6 +127,20 @@ def main(argv):
         for r in rows:
             print(*r)
         return 0
+    if cmd == 'pending':
+        import schedule
+        root = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'godsquad')
+        rows = schedule.scan(root)
+        if '--hook' in argv:
+            if rows:
+                print('UNFINISHED POSTS (finish these before anything else; Bekir: restarts must not lose a slot): '
+                      + '; '.join(os.path.relpath(f, os.path.dirname(os.path.dirname(root))) for f, _ in rows)
+                      + '. Run: python3 social/studio/vstudio pending')
+            return 0
+        for f, what in rows:
+            print(os.path.relpath(f), '\n  ' + what.replace('\n', '\n  '))
+        print(f'{len(rows)} unfinished' if rows else 'nothing pending')
+        return 1 if rows else 0
     if cmd == 'schedule':
         import schedule
         opt = lambda k: argv[argv.index(k) + 1] if k in argv else None
@@ -3530,7 +3545,69 @@ def write_plan(folder, media, **kw):
         raise SystemExit(f'schedule.json already uses {old["media"]}; delete it only if no network has an id yet')
     if not old:
         json.dump(build_plan(folder, media, **kw), open(p, 'w'), indent=1, ensure_ascii=False)
+    elif kw.get('day') or kw.get('at'):
+        replan(folder, day=kw.get('day'), at=kw.get('at'))
     return _load(p)
+
+
+def replan(folder, day=None, at=None):
+    """New time for the networks with no id yet; the file and the ids already made stay (Dec 29: a missed slot
+    used to mean deleting schedule.json by hand)."""
+    p = plan_path(folder)
+    old = _load(p)
+    fresh = build_plan(folder, old['media'], day=day or old['day'], at=at)
+    for net in pending(folder):
+        old['calls'][net] = fresh['calls'][net]
+    old['day'] = fresh['day']
+    json.dump(old, open(p, 'w'), indent=1, ensure_ascii=False)
+    return old
+
+
+def when_of(plan, net):
+    """The planned New York time of one network's post (aware datetime)."""
+    from zoneinfo import ZoneInfo
+    t = json.loads(plan['calls'][net]['info'])['publicationDate']['dateTime']
+    return datetime.datetime.fromisoformat(t).replace(tzinfo=ZoneInfo(TZ))
+
+
+def scan(root, today=None, days=3, now=None):
+    """Every video folder from (today - days) on that passed its judges or holds a plan but lacks an id on some
+    network. [(folder, what)] -- the list a restarted or fresh session finishes first (Dec 29)."""
+    from zoneinfo import ZoneInfo
+    now = now or datetime.datetime.now(ZoneInfo(TZ))
+    today = today or now.date()
+    out = []
+    for d in sorted(os.listdir(root)) if os.path.isdir(root) else []:
+        try:
+            day = datetime.date.fromisoformat(d)
+        except ValueError:
+            continue
+        if day < today - datetime.timedelta(days=days):
+            continue
+        for kind in sorted(os.listdir(os.path.join(root, d))):
+            f = os.path.join(root, d, kind)
+            if not (re.match(r'v\d', kind) and os.path.isdir(f)):
+                continue
+            ids = _load(os.path.join(f, 'posted.json'), {}) or {}
+            if ids.get('moved_to') or ids.get('held') or all(ids.get(n) for n in NETS):
+                continue
+            plan = _load(plan_path(f))
+            if not plan and not ids:
+                try:
+                    import pipeline
+                    if pipeline.status(f)[0] != 'POST':
+                        continue
+                except Exception:
+                    continue
+                out.append((f, 'judged, not hosted: host it, then vstudio schedule <folder> --media <url>'))
+                continue
+            left = pending(f)
+            if plan and when_of(plan, left[0]) <= now + datetime.timedelta(minutes=10):
+                out.append((f, f'{", ".join(left)} missing and the planned time has passed: pick the next free window '
+                               f'(getScheduledPosts, up to 9:20 PM ET, else tomorrow), then vstudio schedule <folder> --date D --at HH:MM'))
+            else:
+                out.append((f, next_step(f)[1]))
+    return out
 
 
 def pending(folder):
@@ -4084,6 +4161,51 @@ class CardPop(unittest.TestCase):
         a = np.asarray(gfx.card_notif(t, who='x', msg='y'))
         b = np.asarray(gfx.card_notif(t + 1.0, who='x', msg='y'))
         self.assertTrue((a == b).all())
+
+
+class Pending(unittest.TestCase):
+    """A restart must never leave a half-scheduled video unnoticed (Dec 29: two 6 PM slots lost)."""
+    def setUp(self):
+        import schedule, datetime
+        from zoneinfo import ZoneInfo
+        self.S, self.dt, self.tz = schedule, datetime, ZoneInfo('America/New_York')
+
+    def make(self, r, kind='v2'):
+        d = os.path.join(r, '2026-12-29', kind); os.makedirs(d)
+        open(os.path.join(d, 'caption.txt'), 'w').write('Pay? \nx\nmnaprep.com/play (link in bio)')
+        self.S.write_plan(d, 'https://x/v.mp4')
+        return d
+
+    def test_partial_shows_next_network(self):
+        with tempfile.TemporaryDirectory() as r:
+            d = self.make(r); pipeline.posted(d, ['tiktok=1'])
+            now = self.dt.datetime(2026, 12, 29, 12, 0, tzinfo=self.tz)
+            rows = self.S.scan(r, now=now)
+            self.assertEqual(len(rows), 1); self.assertIn('only instagram', rows[0][1])
+
+    def test_missed_slot_says_replan(self):
+        with tempfile.TemporaryDirectory() as r:
+            d = self.make(r)
+            now = self.dt.datetime(2026, 12, 29, 18, 30, tzinfo=self.tz)
+            self.assertIn('planned time has passed', self.S.scan(r, now=now)[0][1])
+
+    def test_replan_keeps_file_and_made_ids(self):
+        with tempfile.TemporaryDirectory() as r:
+            d = self.make(r); pipeline.posted(d, ['tiktok=1'])
+            tt = json.load(open(os.path.join(d, 'schedule.json')))['calls']['tiktok']
+            self.S.write_plan(d, 'https://x/v.mp4', day='2026-12-29', at='20:00')
+            p = json.load(open(os.path.join(d, 'schedule.json')))
+            self.assertEqual(p['calls']['tiktok'], tt)              # made already: untouched
+            self.assertIn('2026-12-29T20:10:00', p['calls']['instagram']['info'])
+            self.assertEqual(p['media'], 'https://x/v.mp4')
+
+    def test_done_moved_and_old_are_skipped(self):
+        with tempfile.TemporaryDirectory() as r:
+            d = self.make(r); pipeline.posted(d, ['tiktok=1', 'instagram=2', 'facebook=3'])
+            e = self.make(r, 'v1'); json.dump({'moved_to': '2026-12-30', 'tiktok': '9'}, open(os.path.join(e, 'posted.json'), 'w'))
+            now = self.dt.datetime(2026, 12, 29, 9, 0, tzinfo=self.tz)
+            self.assertEqual(self.S.scan(r, now=now), [])
+            self.assertEqual(self.S.scan(r, now=self.dt.datetime(2027, 1, 9, 9, 0, tzinfo=self.tz)), [])
 
 
 if __name__ == '__main__':

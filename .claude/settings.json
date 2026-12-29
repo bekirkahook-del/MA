@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" 2>/dev/null && timeout 20 python3 social/studio/vstudio pending --hook 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
+  }
+}

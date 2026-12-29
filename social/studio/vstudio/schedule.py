@@ -93,7 +93,69 @@ def write_plan(folder, media, **kw):
         raise SystemExit(f'schedule.json already uses {old["media"]}; delete it only if no network has an id yet')
     if not old:
         json.dump(build_plan(folder, media, **kw), open(p, 'w'), indent=1, ensure_ascii=False)
+    elif kw.get('day') or kw.get('at'):
+        replan(folder, day=kw.get('day'), at=kw.get('at'))
     return _load(p)
+
+
+def replan(folder, day=None, at=None):
+    """New time for the networks with no id yet; the file and the ids already made stay (Dec 29: a missed slot
+    used to mean deleting schedule.json by hand)."""
+    p = plan_path(folder)
+    old = _load(p)
+    fresh = build_plan(folder, old['media'], day=day or old['day'], at=at)
+    for net in pending(folder):
+        old['calls'][net] = fresh['calls'][net]
+    old['day'] = fresh['day']
+    json.dump(old, open(p, 'w'), indent=1, ensure_ascii=False)
+    return old
+
+
+def when_of(plan, net):
+    """The planned New York time of one network's post (aware datetime)."""
+    from zoneinfo import ZoneInfo
+    t = json.loads(plan['calls'][net]['info'])['publicationDate']['dateTime']
+    return datetime.datetime.fromisoformat(t).replace(tzinfo=ZoneInfo(TZ))
+
+
+def scan(root, today=None, days=3, now=None):
+    """Every video folder from (today - days) on that passed its judges or holds a plan but lacks an id on some
+    network. [(folder, what)] -- the list a restarted or fresh session finishes first (Dec 29)."""
+    from zoneinfo import ZoneInfo
+    now = now or datetime.datetime.now(ZoneInfo(TZ))
+    today = today or now.date()
+    out = []
+    for d in sorted(os.listdir(root)) if os.path.isdir(root) else []:
+        try:
+            day = datetime.date.fromisoformat(d)
+        except ValueError:
+            continue
+        if day < today - datetime.timedelta(days=days):
+            continue
+        for kind in sorted(os.listdir(os.path.join(root, d))):
+            f = os.path.join(root, d, kind)
+            if not (re.match(r'v\d', kind) and os.path.isdir(f)):
+                continue
+            ids = _load(os.path.join(f, 'posted.json'), {}) or {}
+            if ids.get('moved_to') or ids.get('held') or all(ids.get(n) for n in NETS):
+                continue
+            plan = _load(plan_path(f))
+            if not plan and not ids:
+                try:
+                    import pipeline
+                    if pipeline.status(f)[0] != 'POST':
+                        continue
+                except Exception:
+                    continue
+                out.append((f, 'judged, not hosted: host it, then vstudio schedule <folder> --media <url>'))
+                continue
+            left = pending(f)
+            if plan and when_of(plan, left[0]) <= now + datetime.timedelta(minutes=10):
+                out.append((f, f'{", ".join(left)} missing and the planned time has passed: pick the next free window '
+                               f'(getScheduledPosts, up to 9:20 PM ET, else tomorrow), then vstudio schedule <folder> --date D --at HH:MM'))
+            else:
+                out.append((f, next_step(f)[1]))
+    return out
 
 
 def pending(folder):

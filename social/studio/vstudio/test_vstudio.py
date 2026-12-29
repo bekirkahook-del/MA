@@ -527,5 +527,50 @@ class CardPop(unittest.TestCase):
         self.assertTrue((a == b).all())
 
 
+class Pending(unittest.TestCase):
+    """A restart must never leave a half-scheduled video unnoticed (Dec 29: two 6 PM slots lost)."""
+    def setUp(self):
+        import schedule, datetime
+        from zoneinfo import ZoneInfo
+        self.S, self.dt, self.tz = schedule, datetime, ZoneInfo('America/New_York')
+
+    def make(self, r, kind='v2'):
+        d = os.path.join(r, '2026-12-29', kind); os.makedirs(d)
+        open(os.path.join(d, 'caption.txt'), 'w').write('Pay? \nx\nmnaprep.com/play (link in bio)')
+        self.S.write_plan(d, 'https://x/v.mp4')
+        return d
+
+    def test_partial_shows_next_network(self):
+        with tempfile.TemporaryDirectory() as r:
+            d = self.make(r); pipeline.posted(d, ['tiktok=1'])
+            now = self.dt.datetime(2026, 12, 29, 12, 0, tzinfo=self.tz)
+            rows = self.S.scan(r, now=now)
+            self.assertEqual(len(rows), 1); self.assertIn('only instagram', rows[0][1])
+
+    def test_missed_slot_says_replan(self):
+        with tempfile.TemporaryDirectory() as r:
+            d = self.make(r)
+            now = self.dt.datetime(2026, 12, 29, 18, 30, tzinfo=self.tz)
+            self.assertIn('planned time has passed', self.S.scan(r, now=now)[0][1])
+
+    def test_replan_keeps_file_and_made_ids(self):
+        with tempfile.TemporaryDirectory() as r:
+            d = self.make(r); pipeline.posted(d, ['tiktok=1'])
+            tt = json.load(open(os.path.join(d, 'schedule.json')))['calls']['tiktok']
+            self.S.write_plan(d, 'https://x/v.mp4', day='2026-12-29', at='20:00')
+            p = json.load(open(os.path.join(d, 'schedule.json')))
+            self.assertEqual(p['calls']['tiktok'], tt)              # made already: untouched
+            self.assertIn('2026-12-29T20:10:00', p['calls']['instagram']['info'])
+            self.assertEqual(p['media'], 'https://x/v.mp4')
+
+    def test_done_moved_and_old_are_skipped(self):
+        with tempfile.TemporaryDirectory() as r:
+            d = self.make(r); pipeline.posted(d, ['tiktok=1', 'instagram=2', 'facebook=3'])
+            e = self.make(r, 'v1'); json.dump({'moved_to': '2026-12-30', 'tiktok': '9'}, open(os.path.join(e, 'posted.json'), 'w'))
+            now = self.dt.datetime(2026, 12, 29, 9, 0, tzinfo=self.tz)
+            self.assertEqual(self.S.scan(r, now=now), [])
+            self.assertEqual(self.S.scan(r, now=self.dt.datetime(2027, 1, 9, 9, 0, tzinfo=self.tz)), [])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1, warnings='ignore')

@@ -91,3 +91,13 @@ for r in B:
   assert.equal(gate(one).status, 0);
   assert.notEqual(gate({ ...one, of: 0 }).status, 0);
 });
+
+test('fmt: "retained earnings" and "M&A Prep" are not market news; tool videos are site pitches', () => {
+  const py = `import sys; sys.path.insert(0, 'social/godsquad'); import viral
+f = lambda c, k='VIDEO': viral.fmt({'net': 'tiktok', 't': '20261227160000', 'kind': k, 'cap': c})
+assert f("Your 3 statements don't tie. net income -> retained earnings", 'PHOTO') == 'study-tip carousel', f("x retained earnings", 'PHOTO')
+assert f("Class of 2029. M&A Prep's recruiting timeline calculator: type your grad year") == 'ad / site pitch'
+assert f('Nvidia earnings beat. Stock up') == 'market news video'
+assert f('Biggest M&A deal of the year') == 'market news video'`;
+  assert.equal(run(['-c', py]).status, 0);
+});

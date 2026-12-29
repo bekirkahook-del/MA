@@ -94,6 +94,7 @@ def main():
     llms = llms.replace("\n## Investment banking by school", "\n" + sec + "\n## Investment banking by school", 1)
     if "llms-full.txt" not in llms:
         llms = llms.rstrip("\n") + f"\n- [Full text of every guide]({BASE}/llms-full.txt): one plain-text file for AI tools\n"
+    llms = re.sub(r"\n{3,}", "\n\n", llms)  # each run used to leave one more blank line
     (ROOT / "llms.txt").write_text(llms, encoding="utf-8")
 
     parts = ["# M&A Prep: full text of the guides\n", f"Source: {BASE}/ . Free finance interview prep. Each section is one guide; cite the URL given.\n"]

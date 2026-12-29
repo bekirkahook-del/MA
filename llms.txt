@@ -132,6 +132,7 @@ Core training, guides and tools are free. Start at https://mnaprep.com/ ; about 
 - ["Why restructuring?" How to answer (with examples)](https://mnaprep.com/guides/why-restructuring-answer/): How to answer "Why restructuring?" in a banking interview: what interviewers look for, a 3-part answer, sample answers and the follow-up questions to expect.
 - ["Why sales and trading?" How to answer (with examples)](https://mnaprep.com/guides/why-sales-and-trading-answer/): How to answer "Why sales and trading?" in an interview: sales vs. trading answers, a 3-part structure, sample answers and the market follow-ups that come next.
 - [Finance glossary: interview terms in plain English](https://mnaprep.com/guides/finance-glossary/): Plain-English definitions of the finance terms that come up in investment banking, private equity and hedge fund interviews, each with a full guide.
+- [Finance major salary by school: 411 colleges ranked](https://mnaprep.com/guides/finance-major-salary-by-school/): What finance majors earn 1 and 5 years after graduating at 411 US colleges, from October 2026 federal data. Search your school, plus economics and business.
 
 ## Free tools
 - [M&A deal database](https://mnaprep.com/deals/): the most relevant M&A deals of the last 12 months, searchable, with why each happened.
@@ -147,11 +148,6 @@ Core training, guides and tools are free. Start at https://mnaprep.com/ ; about 
 - [Networking email generator](https://mnaprep.com/tools/networking-email-generator/): Free cold email generator for finance students. Fill in a few details and get a networking email, a LinkedIn note.
 - [Free networking tracker and cold email pack](https://mnaprep.com/tools/networking-templates/): Free Excel networking tracker and 8 fill-in-the-blank cold emails for finance recruiting. Track outreach.
 - [Case competition deck builder](https://mnaprep.com/tools/case-competition-deck-builder/): Six desks, one per career path: Bid Desk (investment banking client pitch), Deal Screen (private equity memo and LBO), Pitch Desk (stock pitch), Coverage Desk (equity research note), Recovery Desk (restructuring waterfall) and Case Desk (consulting case deck). Math is calculated from the case numbers; exports to PowerPoint, Word, Excel and PDF. Part of Pro.
-
-
-
-
-
 
 ## Free Excel templates
 All listed at https://mnaprep.com/tools/excel-templates/ . Free .xlsx files with live formulas, no sign-up.

@@ -1,0 +1,210 @@
+akron|University of Akron Main Campus
+alabama-culverhouse|The University of Alabama
+american-kogod|American University|DC
+amherst|Amherst College
+appalachian-state|Appalachian State University
+arizona-eller|University of Arizona
+arizona-state-wp-carey|Arizona State University Campus Immersion
+arkansas-walton|University of Arkansas
+auburn-harbert|Auburn University
+babson|Babson College
+baruch-zicklin|CUNY Bernard M Baruch College
+bates|Bates College
+baylor-hankamer|Baylor University
+belmont|Belmont University
+bentley|Bentley University
+berkeley-haas|University of California-Berkeley
+binghamton|Binghamton University
+boston-college|Boston College
+boston-university-questrom|Boston University
+bowdoin|Bowdoin College
+brandeis|Brandeis University
+brown|Brown University
+bryant|Bryant University
+bucknell|Bucknell University
+buffalo|University at Buffalo
+butler|Butler University
+byu|Brigham Young University
+cal-poly-slo-orfalea|California Polytechnic State University-San Luis Obispo
+case-western-weatherhead|Case Western Reserve University
+charlotte-belk|University of North Carolina at Charlotte
+cincinnati-lindner|University of Cincinnati-Main Campus
+claremont-mckenna|Claremont McKenna College
+clemson|Clemson University
+cmu-tepper|Carnegie Mellon University
+colby|Colby College
+colgate|Colgate University
+college-of-charleston|College of Charleston
+colorado-college|Colorado College
+colorado-leeds|University of Colorado Boulder
+columbia|Columbia University in the City of New York
+cornell|Cornell University
+creighton-heider|Creighton University
+dartmouth|Dartmouth College
+davidson|Davidson College
+dayton|University of Dayton
+denison|Denison University
+denver-daniels|University of Denver
+depaul-driehaus|DePaul University
+depauw|DePauw University
+dickinson|Dickinson College
+drexel-lebow|Drexel University
+duke|Duke University
+duquesne|Duquesne University
+elon-love|Elon University
+emory-goizueta|Emory University
+fairfield-dolan|Fairfield University
+fiu|Florida International University
+florida|University of Florida
+florida-state|Florida State University
+fordham-gabelli|Fordham University
+franklin-marshall|Franklin and Marshall College
+furman|Furman University
+george-mason|George Mason University
+george-washington|George Washington University
+georgetown|Georgetown University
+georgia-state|Georgia State University
+georgia-tech-scheller|Georgia Institute of Technology-Main Campus
+georgia-terry|University of Georgia
+gettysburg|Gettysburg College
+gonzaga|Gonzaga University
+grand-valley-state|Grand Valley State University
+grinnell|Grinnell College
+hamilton|Hamilton College
+hampden-sydney|Hampden-Sydney College
+harvard|Harvard University
+haverford|Haverford College
+hillsdale|Hillsdale College
+hofstra-zarb|Hofstra University
+holy-cross|College of the Holy Cross
+hope-college|Hope College
+houston-bauer|University of Houston
+howard|Howard University
+illinois-gies|University of Illinois Urbana-Champaign
+indiana-kelley|Indiana University-Bloomington
+iowa-state-ivy|Iowa State University
+iowa-tippie|University of Iowa
+james-madison|James Madison University
+john-carroll|John Carroll University
+johns-hopkins|Johns Hopkins University
+kansas|University of Kansas
+kent-state|Kent State University at Kent
+kentucky-gatton|University of Kentucky
+kenyon|Kenyon College
+lafayette|Lafayette College
+lehigh|Lehigh University
+loyola-chicago-quinlan|Loyola University Chicago
+loyola-maryland-sellinger|Loyola University Maryland
+loyola-marymount|Loyola Marymount University
+lsu-ourso|Louisiana State University and Agricultural & Mechanical College
+macalester|Macalester College
+manhattan-college|Manhattan University
+marist|Marist University
+marquette|Marquette University
+maryland-smith|University of Maryland-College Park
+miami-herbert|University of Miami
+miami-university|Miami University-Oxford
+michigan-ross|University of Michigan-Ann Arbor
+michigan-state-broad|Michigan State University
+middlebury|Middlebury College
+minnesota-carlson|University of Minnesota-Twin Cities
+missouri-trulaske|University of Missouri-Columbia
+mit|Massachusetts Institute of Technology
+morehouse|Morehouse College
+nc-state-poole|North Carolina State University at Raleigh
+nebraska|University of Nebraska-Lincoln
+northeastern-damore-mckim|Northeastern University
+northwestern|Northwestern University
+notre-dame|University of Notre Dame
+nyu-stern|New York University
+ohio-state|Ohio State University-Main Campus
+ohio-university|Ohio University-Main Campus
+oklahoma-price|University of Oklahoma-Norman Campus
+oklahoma-state-spears|Oklahoma State University-Main Campus
+ole-miss|University of Mississippi
+oregon-lundquist|University of Oregon
+pace-lubin|Pace University
+penn-state|Pennsylvania State University-Main Campus
+pepperdine|Pepperdine University
+pitt|University of Pittsburgh-Pittsburgh Campus
+pomona|Pomona College
+princeton|Princeton University
+providence-college|Providence College
+purdue|Purdue University-Main Campus
+quinnipiac|Quinnipiac University
+rhodes|Rhodes College
+rice|Rice University
+richmond-robins|University of Richmond
+rochester|University of Rochester
+rollins|Rollins College
+rpi-lally|Rensselaer Polytechnic Institute
+rutgers|Rutgers University-New Brunswick
+sacred-heart|Sacred Heart University
+saint-josephs-haub|Saint Joseph's University - Philadelphia
+saint-louis-chaifetz|Saint Louis University
+samford|Samford University
+san-diego-state-fowler|San Diego State University
+santa-clara-leavey|Santa Clara University
+seton-hall-stillman|Seton Hall University
+sewanee|The University of the South
+siena|Siena University
+skidmore|Skidmore College
+smu-cox|Southern Methodist University
+south-carolina-darla-moore|University of South Carolina-Columbia
+south-florida-muma|University of South Florida
+spelman|Spelman College
+st-johns-tobin|St. John's University-New York
+stanford|Stanford University
+stetson|Stetson University
+stevens|Stevens Institute of Technology
+suny-geneseo|SUNY College at Geneseo
+swarthmore|Swarthmore College
+syracuse-whitman|Syracuse University
+tcnj|The College of New Jersey
+tcu-neeley|Texas Christian University
+temple-fox|Temple University
+tennessee-haslam|The University of Tennessee-Knoxville
+texas-am|Texas A&M University-College Station
+texas-tech-rawls|Texas Tech University
+toledo|University of Toledo
+trinity-college|Trinity College|CT
+trinity-university|Trinity University
+tufts|Tufts University
+tulane-freeman|Tulane University of Louisiana
+uc-davis|University of California-Davis
+uc-irvine-merage|University of California-Irvine
+uc-san-diego|University of California-San Diego
+uc-santa-barbara|University of California-Santa Barbara
+ucf|University of Central Florida
+uchicago|University of Chicago
+ucla|University of California-Los Angeles
+uconn|University of Connecticut
+umass-isenberg|University of Massachusetts-Amherst
+unc-kenan-flagler|University of North Carolina at Chapel Hill
+unh-paul|University of New Hampshire-Main Campus
+union-college|Union College|NY
+uri|University of Rhode Island
+usc-marshall|University of Southern California
+ut-austin|The University of Texas at Austin
+utah-eccles|University of Utah
+uva-mcintire|University of Virginia-Main Campus
+uvm-grossman|University of Vermont
+vanderbilt|Vanderbilt University
+vassar|Vassar College
+villanova|Villanova University
+virginia-tech-pamplin|Virginia Polytechnic Institute and State University
+wabash|Wabash College
+wake-forest|Wake Forest University
+washington-and-lee|Washington and Lee University
+washington-foster|University of Washington-Seattle Campus
+washu-olin|Washington University in St Louis
+wesleyan|Wesleyan University|CT
+western-michigan-haworth|Western Michigan University
+wharton|University of Pennsylvania
+wheaton-illinois|Wheaton College|IL
+william-and-mary-mason|William & Mary
+williams-college|Williams College
+wisconsin|University of Wisconsin-Madison
+wofford|Wofford College
+xavier|Xavier University|OH
+yale|Yale University

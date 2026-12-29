@@ -9,10 +9,10 @@
    "keep": 0.18
   }
  },
- "tail": 0.6,
+ "tail": 0.3,
  "music": {
   "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
-  "gain": 0.24
+  "gain": 0.17
  },
  "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
  "whoosh_gain": 0.4,
@@ -38,28 +38,23 @@
   },
   {
    "type": "color",
-   "at": "w:11-0.05",
-   "todo": "scoreboard: BIG TEN 11 - SEC 4 (U.S. News 2027 top 24)"
+   "at": "w:11-0.05"
   },
   {
    "type": "color",
-   "at": "w:Texas-0.05",
-   "todo": "SEC column: Texas T-6"
+   "at": "w:Texas-0.05"
   },
   {
    "type": "color",
-   "at": "w:Florida-0.05",
-   "todo": "SEC: Florida, Georgia, Texas A&M all T-24 drop in on their words"
+   "at": "w:Florida-0.05"
   },
   {
    "type": "color",
-   "at": "w:Georgia-0.05",
-   "todo": "Georgia tile T-24"
+   "at": "w:Georgia-0.05"
   },
   {
    "type": "color",
-   "at": "w:All-0.05",
-   "todo": "Texas A&M tile T-24; SEC column stops at 4"
+   "at": "w:All-0.05"
   },
   {
    "type": "still",
@@ -70,33 +65,27 @@
   },
   {
    "type": "color",
-   "at": "w:Indiana-0.05",
-   "todo": "Big Ten column: Michigan T-4, Indiana T-6, USC #11"
+   "at": "w:Indiana-0.05"
   },
   {
    "type": "color",
-   "at": "w:USC-0.05",
-   "todo": "USC #11 tile"
+   "at": "w:USC-0.05"
   },
   {
    "type": "color",
-   "at": "w:Illinois-0.05",
-   "todo": "Big Ten: Illinois T-12, then Ohio State + Wisconsin T-15"
+   "at": "w:Illinois-0.05"
   },
   {
    "type": "color",
-   "at": "w:Ohio-0.05",
-   "todo": "Ohio State + Wisconsin T-15 tiles"
+   "at": "w:Ohio-0.05"
   },
   {
    "type": "color",
-   "at": "w:Minnesota-0.05",
-   "todo": "Big Ten: Minnesota + Washington T-20"
+   "at": "w:Minnesota-0.05"
   },
   {
    "type": "color",
-   "at": "w:Penn-0.05",
-   "todo": "Big Ten: Penn State, Purdue, Maryland T-24 (column fills to 11)"
+   "at": "w:Penn-0.05"
   },
   {
    "type": "still",
@@ -136,14 +125,14 @@
      "yel"
     ],
     [
-     "BIG TEN vs SEC \u00b7 U.S. NEWS TOP 24",
+     "BIG TEN vs SEC · U.S. NEWS TOP 24",
      44,
      "white"
     ]
    ],
    "zone": "center",
    "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business"
+   "source": "U.S. News 2027 undergrad business"
   },
   {
    "kind": "text",
@@ -151,7 +140,7 @@
    "to": "end",
    "lines": [
     [
-     "Jake is fictional \u00b7 AI-generated",
+     "Jake is fictional · AI-generated",
      40,
      "grey"
     ]
@@ -166,8 +155,298 @@
    "lines": [
     "Comment \"PREP\" for the course",
     "mnaprep.com/play",
-    "Level 1 \u00b7 5 min \u00b7 free to start"
+    "Level 1 · 5 min · free to start"
    ]
+  },
+  {
+   "kind": "text",
+   "from": "w:Texas-0.05",
+   "to": "w:Florida-0.05",
+   "lines": [
+    [
+     "SEC: 1",
+     64,
+     "yel"
+    ],
+    [
+     "#6 (T) Texas",
+     44,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 undergrad business"
+  },
+  {
+   "kind": "text",
+   "from": "w:Florida-0.05",
+   "to": "w:Georgia-0.05",
+   "lines": [
+    [
+     "SEC: 2",
+     64,
+     "yel"
+    ],
+    [
+     "#6 (T) Texas",
+     44,
+     "white"
+    ],
+    [
+     "#24 (T) Florida",
+     44,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 undergrad business"
+  },
+  {
+   "kind": "text",
+   "from": "w:Georgia-0.05",
+   "to": "w:All-0.05",
+   "lines": [
+    [
+     "SEC: 3",
+     64,
+     "yel"
+    ],
+    [
+     "#6 (T) Texas",
+     44,
+     "white"
+    ],
+    [
+     "#24 (T) Florida",
+     44,
+     "white"
+    ],
+    [
+     "#24 (T) Georgia",
+     44,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 undergrad business"
+  },
+  {
+   "kind": "text",
+   "from": "w:All-0.05",
+   "to": "w:Michigan-0.05",
+   "lines": [
+    [
+     "SEC: 4",
+     64,
+     "yel"
+    ],
+    [
+     "#6 (T) Texas",
+     44,
+     "white"
+    ],
+    [
+     "#24 (T) Florida",
+     44,
+     "white"
+    ],
+    [
+     "#24 (T) Georgia",
+     44,
+     "white"
+    ],
+    [
+     "#24 (T) Texas A&M",
+     44,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 undergrad business"
+  },
+  {
+   "kind": "text",
+   "from": "w:Indiana-0.05",
+   "to": "w:USC-0.05",
+   "lines": [
+    [
+     "BIG TEN: 2",
+     64,
+     "yel"
+    ],
+    [
+     "#4 Michigan · #6 Indiana",
+     40,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 undergrad business"
+  },
+  {
+   "kind": "text",
+   "from": "w:USC-0.05",
+   "to": "w:Illinois-0.05",
+   "lines": [
+    [
+     "BIG TEN: 3",
+     64,
+     "yel"
+    ],
+    [
+     "#4 Michigan · #6 Indiana",
+     40,
+     "white"
+    ],
+    [
+     "#11 USC",
+     40,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 undergrad business"
+  },
+  {
+   "kind": "text",
+   "from": "w:Illinois-0.05",
+   "to": "w:Ohio-0.05",
+   "lines": [
+    [
+     "BIG TEN: 4",
+     64,
+     "yel"
+    ],
+    [
+     "#4 Michigan · #6 Indiana",
+     40,
+     "white"
+    ],
+    [
+     "#11 USC · #12 Illinois",
+     40,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 undergrad business"
+  },
+  {
+   "kind": "text",
+   "from": "w:Ohio-0.05",
+   "to": "w:Minnesota-0.05",
+   "lines": [
+    [
+     "BIG TEN: 6",
+     64,
+     "yel"
+    ],
+    [
+     "#4 Michigan · #6 Indiana",
+     40,
+     "white"
+    ],
+    [
+     "#11 USC · #12 Illinois",
+     40,
+     "white"
+    ],
+    [
+     "#15 Ohio State · #15 Wisconsin",
+     40,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 undergrad business"
+  },
+  {
+   "kind": "text",
+   "from": "w:Minnesota-0.05",
+   "to": "w:Penn-0.05",
+   "lines": [
+    [
+     "BIG TEN: 8",
+     64,
+     "yel"
+    ],
+    [
+     "#4 Michigan · #6 Indiana",
+     40,
+     "white"
+    ],
+    [
+     "#11 USC · #12 Illinois",
+     40,
+     "white"
+    ],
+    [
+     "#15 Ohio State · #15 Wisconsin",
+     40,
+     "white"
+    ],
+    [
+     "#20 Minnesota · #20 Washington",
+     40,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 undergrad business"
+  },
+  {
+   "kind": "text",
+   "from": "w:Penn-0.05",
+   "to": "w:wins-0.05",
+   "lines": [
+    [
+     "BIG TEN: 11",
+     64,
+     "yel"
+    ],
+    [
+     "#4 Michigan · #6 Indiana",
+     36,
+     "white"
+    ],
+    [
+     "#11 USC · #12 Illinois",
+     36,
+     "white"
+    ],
+    [
+     "#15 Ohio State · #15 Wisconsin",
+     36,
+     "white"
+    ],
+    [
+     "#20 Minnesota · #20 Washington",
+     36,
+     "white"
+    ],
+    [
+     "#24 Penn State · #24 Purdue",
+     36,
+     "white"
+    ],
+    [
+     "#24 Maryland",
+     36,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 undergrad business"
   }
  ],
  "sfx": [
@@ -199,6 +478,22 @@
    [
     "Texas A and M",
     "Texas A&M"
+   ],
+   [
+    "Big 10",
+    "Big Ten"
+   ],
+   [
+    "A &M",
+    "A&M"
+   ],
+   [
+    "11 -4",
+    "11-4"
+   ],
+   [
+    "M &APrep .com",
+    "mnaprep.com/play"
    ]
   ],
   "highlight": [

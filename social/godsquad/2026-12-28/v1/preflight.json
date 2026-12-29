@@ -1,13 +1,7 @@
 {
  "draft": false,
- "score_max": 95,
- "fails": [
-  {
-   "item": "E1",
-   "msg": "1.7s of silence after the last word",
-   "fix": "\"tail\": 0.8"
-  }
- ],
+ "score_max": 100,
+ "fails": [],
  "warns": [
   {
    "item": "C1",
@@ -21,7 +15,7 @@
   },
   {
    "item": "C1",
-   "msg": "text card sits on Jake's hair in shot 14 for 5.1s (from 22.2s)",
+   "msg": "text card sits on Jake's hair in shot 14 for 4.8s (from 22.2s)",
    "fix": "move the card up/down or start the shot tighter (Ep 9 doc card, Dec 25)"
   },
   {
@@ -40,8 +34,8 @@
   "shot 0 (professor-bold-dorm.jpg) face kept clear: frame [1.06, 0.943], open zoom [1.53, 1.0, 0.521, 1.3]",
   "shot 14 (send-proud-dorm.jpg) face kept clear: frame [1.18, 0.976]"
  ],
- "length": 27.2,
+ "length": 26.9,
  "words": 67,
  "voice_credits_est": null,
- "secs": 0.5
+ "secs": 0.4
 }

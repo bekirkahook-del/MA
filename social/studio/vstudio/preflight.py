@@ -155,6 +155,8 @@ def analyze(path, auto=True, words=None):
     sec = [round(x * 30) / 30 for x in starts] + [round(total * 30) / 30]
     shots = order
     for k, s in enumerate(shots):
+        if s.get('type') == 'color' and s.get('todo'):   # APOLLO Dec 29: 10 'todo' color shots = 12 s of blank screen
+            F('E1', f'shot {k} is a color shot still marked todo ("{str(s["todo"])[:40]}"): nothing on screen', 'add the card it describes, then delete "todo"')
         if s.get('punch') is not None:
             s['punch_rel'] = clock(s['punch']) - sec[k]
     caps = engine.chunk_captions(words, spec.get('captions', {}), total, sec[1:-1])
@@ -285,7 +287,7 @@ def analyze(path, auto=True, words=None):
         if bb and bb[3] > layout.UI_BOTTOM + 4:
             F('C2', f'{kind} card "{text_of(p, kind).strip()[:30]}" ends at y={bb[3]}, under the app caption', 'shorter lines or fewer of them')
         if bb and bb[2] > 960 and bb[3] > 1100:
-            F('C2', f'{kind} card reaches x={bb[2]}, under the like/share buttons', 'zone "lower"')
+            F('C2', f'{kind} card "{text_of(p, kind).strip()[:30]}" reaches x={bb[2]}, under the like/share buttons', 'zone "lower"')
         small = [(t, z) for t, z in sizes if z < 34 and not str(t).lower().startswith('source') and t not in (p.get('source'), p.get('header'))]
         if small:
             F('C4', f'{kind} card text at {small[0][1]}px: "{small[0][0][:40]}"', 'shorter text or a bigger size (34px minimum)')

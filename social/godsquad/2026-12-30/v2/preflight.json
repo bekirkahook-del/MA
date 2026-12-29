@@ -1,7 +1,53 @@
 {
  "draft": false,
- "score_max": 100,
- "fails": [],
+ "score_max": 95,
+ "fails": [
+  {
+   "item": "E1",
+   "msg": "shot 2 is a color shot still marked todo (\"California map board: Cal Poly + San Fra\"): nothing on screen",
+   "fix": "add the card it describes, then delete \"todo\""
+  },
+  {
+   "item": "E1",
+   "msg": "shot 3 is a color shot still marked todo (\"Claremont McKenna T-101\"): nothing on screen",
+   "fix": "add the card it describes, then delete \"todo\""
+  },
+  {
+   "item": "E1",
+   "msg": "shot 4 is a color shot still marked todo (\"Claremont McKenna tile lands\"): nothing on screen",
+   "fix": "add the card it describes, then delete \"todo\""
+  },
+  {
+   "item": "E1",
+   "msg": "shot 5 is a color shot still marked todo (\"San Diego State + Pepperdine T-72\"): nothing on screen",
+   "fix": "add the card it describes, then delete \"todo\""
+  },
+  {
+   "item": "E1",
+   "msg": "shot 6 is a color shot still marked todo (\"Santa Clara T-58\"): nothing on screen",
+   "fix": "add the card it describes, then delete \"todo\""
+  },
+  {
+   "item": "E1",
+   "msg": "shot 7 is a color shot still marked todo (\"UC San Diego T-50\"): nothing on screen",
+   "fix": "add the card it describes, then delete \"todo\""
+  },
+  {
+   "item": "E1",
+   "msg": "shot 8 is a color shot still marked todo (\"UC Irvine T-31\"): nothing on screen",
+   "fix": "add the card it describes, then delete \"todo\""
+  },
+  {
+   "item": "E1",
+   "msg": "shot 9 is a color shot still marked todo (\"USC #11\"): nothing on screen",
+   "fix": "add the card it describes, then delete \"todo\""
+  },
+  {
+   "item": "E1",
+   "msg": "shot 10 is a color shot still marked todo (\"Berkeley #1 in CA, #3 in America (gold)\"): nothing on screen",
+   "fix": "add the card it describes, then delete \"todo\""
+  }
+ ],
  "warns": [
   {
    "item": "C1",
@@ -54,5 +100,5 @@
  "length": 26.1,
  "words": 57,
  "voice_credits_est": null,
- "secs": 0.3
+ "secs": 0.4
 }

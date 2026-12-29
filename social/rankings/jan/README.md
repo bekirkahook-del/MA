@@ -12,7 +12,7 @@ How to use one (ATHENA V2 or the RANKED guarantee task):
 Queue (best first; states are what our RANKED data says sells: regional "Jake was wrong" + state maps hit 1,400-2,100):
 | # | slug | hook | takes |
 |---|---|---|---|
-| 1 | gs-bigten-vs-sec (IN USE Dec 29 noon, take 2; Dec 28 never built) | Big Ten vs SEC: 11 to 4 | 39.5 / 39.2 s |
+| 1 | gs-bigten-vs-sec (USED Dec 29 8:45 PM TT (noon missed), take 2, TT 493160211) | Big Ten vs SEC: 11 to 4 | 39.5 / 39.2 s |
 | 2 | gs-best-value | top-25 school for $6,436 in-state | 36.0 / 36.6 s |
 | 3 | gs-priciest | priciest school isn't Wharton (USC) | 35.5 / 35.8 s |
 | 4 | gs-california (IN USE Dec 30 6 PM, take 1) | 13 CA schools, Stanford not on the list | 35.5 / 36.0 s |

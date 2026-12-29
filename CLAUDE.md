@@ -73,7 +73,11 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 - **"You need to be always looking at what's viral, what makes us viral ... based off of the performance of other videos ... you make all the decisions."** What to post is decided by the numbers: `social/godsquad/VIRAL.md` (what won, what lost, the current format, the weekly loop). Never ask Bekir to pick.
 
 ## Daily list post (Bekir, Dec 28, 2026)
-- **"Do one of these a day from now on" / "Similar ideas":** at least one 2-slide LIST photo post every day (skyscraper hook cover + ranked table, like the 57-school top-50 list), school/career ranking ideas, real sourced numbers. Rule lives in `social/godsquad/VIRAL.md` STANDING ORDER; ORDERS may go higher (2/day now), never lower.
+- **"Do one of these a day from now on" / "Similar ideas":** at least one 2-slide LIST photo post every day (our New York cover + ranked table, like the 57-school top-50 list), school/career ranking ideas, real sourced numbers. Rule lives in `social/godsquad/VIRAL.md` STANDING ORDER; ORDERS may go higher (2/day now), never lower.
+
+## The cover and the countdown (Bekir, Dec 28, 2026)
+- **"Same backdrop for every single video" / "Don't make it a real pic" / "Made by u":** every cover uses `social/gen/city/nyc.jpg`, our own 3D New York (code in `social/gen/city/`). No photos, no AI credits, no old `jpm.png`.
+- **"1 by 1, 25 to 1, post for each school":** 25 two-slide posts (cover + octagon chart), one a night at 10:35 PM ET, Jan 2 (#25) to Jan 26 (#1). Details in `social/godsquad/VIRAL.md`.
 
 ## Bekir's idea drops (Bekir, Dec 28, 2026)
 - **"I will frequently send u ideas like this"** (a screenshot of someone's post). It means: make OUR OWN version as its own separate post, in our look, with our own sourced numbers. Never copy their numbers, text or logo, and never restyle the post already in progress.

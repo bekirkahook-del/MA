@@ -1,0 +1,55 @@
+{
+ "key": "school-06",
+ "format": "list",
+ "layout": "school",
+ "hook": "TOP 25 BUSINESS SCHOOLS",
+ "school": {
+  "rank": 6,
+  "logo": "usc.edu",
+  "name": "USC"
+ },
+ "axes": [
+  "Teaching money per student",
+  "Pay, year 5",
+  "Average SAT",
+  "Graduation rate",
+  "Students per professor",
+  "Price after aid",
+  "Acceptance rate",
+  "Pay, year 1"
+ ],
+ "of": 25,
+ "formulas": "4 million",
+ "schools": 458,
+ "rows": [
+  {
+   "rank": 6,
+   "logo": "usc.edu",
+   "name": "USC",
+   "avg": "8.2",
+   "cells": [
+    "$50K",
+    "$120K",
+    "1,495",
+    "90%",
+    "9",
+    "$33K",
+    "10%",
+    "$77K"
+   ],
+   "place": [
+    3,
+    18,
+    9,
+    12,
+    5,
+    13,
+    5,
+    20
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/millions.py",
+ "sourceLine": "Closer to the edge = better place among our top 25. Undergrad. Pay: business majors with federal aid, year 1 and 5 after college. Price: in-state for public schools. Data: U.S. Dept. of Education.",
+ "caption": "No. 6: USC. Best stat: teaching money per student, 3rd of our 25. Weakest: first-year pay, 20th. Too low, too high, or right? No. 5 is next.\n\n#usc #businessschool #college #finance"
+}

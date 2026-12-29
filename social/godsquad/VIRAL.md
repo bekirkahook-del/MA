@@ -4,8 +4,17 @@
 **This file BEATS every older format, mix, slot, hook and post-count line** in README.md, DAILY.md, LESSONS.md, CLAUDE.md and the task prompts. Truth rules, the AI label, the 15,000 credit floor and the 80-point judge bar still stand.
 
 ## STANDING ORDER (Bekir, Dec 28, 2026: "Do one of these a day from now on" + "Similar ideas")
-- **Never a day without a LIST photo post.** At least 1 a day, every day, on TikTok + IG + FB, in the same look as the 57-school top-50 list: dark skyscraper cover with the green ALL CAPS label, then one dense ranked table with logos, 8+ rows. Same kind of idea: school or career rankings people search their own name in (conferences, states, tuition, SAT, pay ladders, firm rankings). Sound on (`autoAddMusic: true`).
+- **Never a day without a LIST photo post.** At least 1 a day, every day, on TikTok + IG + FB, in the same look as the 57-school top-50 list: our own New York cover (`social/gen/city/nyc.jpg`) with the green ALL CAPS label, then one dense ranked table with logos, 8+ rows. Same kind of idea: school or career rankings people search their own name in (conferences, states, tuition, SAT, pay ladders, firm rankings). Sound on (`autoAddMusic: true`).
 - The ORDERS block below can raise this (it is 2 a day now) but never drop it under 1. If APOLLO misses, ATHENA posts one; if both miss, any bot that sees an empty day posts the next ready list from `social/list/`.
+
+## THE COVER (Bekir, Dec 28, 2026: "same backdrop for every single video", "insanely cool, but realistic, like a real city like New York", "Don't make it a real pic", "Made by u")
+- One backdrop for everything: `social/gen/city/nyc.jpg`. A 3D New York we built in code (Blender, `city/nyc.py`, then `city/grade.py`). Not a photo, no AI credits. Every maker in `social/gen/` already points at it. Never go back to `jpm.png`, never swap in a stock photo.
+- Title sits in the open sky above the Empire State Building, `listpost.js` does it.
+
+## THE COUNTDOWN (Bekir, Dec 28, 2026: "1 by 1, 25 to 1, post for each school")
+- One school a night, 10:35 PM TikTok, 10:45 PM IG + FB: #25 on Jan 2 to #1 on Jan 26. Already queued, files in `social/list/top25/`. This slot is taken: other lists use 4:55 and 7:05 PM.
+- Jan 27 = the full top 25 list. Jan 28 = all 25 octagons in one deck. They wait so nobody sees #1 early. Never post the whole top 25 before Jan 27.
+- If one school does 3x normal: next day, 4:55 PM, a part 2 on that school.
 
 ## ORDERS (HERMES rewrites this block every night from the scoreboard; every other bot obeys it)
 <!-- ORDERS:START -->
@@ -28,7 +37,7 @@ _Set Dec 27 by hand from the first scoreboard. Next: HERMES, Dec 28._
 That is 4-5 posts a day per network, not 6. A slot stays empty rather than being filled with something the scoreboard says nobody watches.
 
 ## THE LIST RECIPE (what the 112K, 92K, 48K and 42K posts share)
-1. **Two slides.** Slide 1: the dark skyscraper photo, green label, ALL CAPS name of the list, 8 words max. Slide 2: one dense ranked table with logos.
+1. **Two slides.** Slide 1: our own New York skyline, green label, ALL CAPS name of the list, 8 words max. Slide 2: one dense ranked table with logos.
 2. **8 or more rows.** People stop to look for their own school or firm. The comments prove it: "where's Villanova", "Alabama? No shot".
 3. **Plain caption**, one or two lines, 3-5 hashtags. No link, no pitch, no "comment PREP", no emoji wall. The link goes in the IG/FB first comment only.
 4. **Sound on:** `autoAddMusic: true`. `commercialContentOwnBrand: false` (a list sells nothing; the ad label is only for posts that pitch).

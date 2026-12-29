@@ -1,0 +1,55 @@
+{
+ "key": "school-07",
+ "format": "list",
+ "layout": "school",
+ "hook": "TOP 25 BUSINESS SCHOOLS",
+ "school": {
+  "rank": 7,
+  "logo": "stern.nyu.edu",
+  "name": "NYU"
+ },
+ "axes": [
+  "Teaching money per student",
+  "Pay, year 5",
+  "Average SAT",
+  "Graduation rate",
+  "Students per professor",
+  "Price after aid",
+  "Acceptance rate",
+  "Pay, year 1"
+ ],
+ "of": 25,
+ "formulas": "4 million",
+ "schools": 458,
+ "rows": [
+  {
+   "rank": 7,
+   "logo": "stern.nyu.edu",
+   "name": "NYU",
+   "avg": "8.5",
+   "cells": [
+    "$37K",
+    "$143K",
+    "1,520",
+    "88%",
+    "8",
+    "$36K",
+    "9%",
+    "$92K"
+   ],
+   "place": [
+    6,
+    6,
+    4,
+    19,
+    2,
+    17,
+    4,
+    7
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/millions.py",
+ "sourceLine": "Closer to the edge = better place among our top 25. Undergrad. Pay: business majors with federal aid, year 1 and 5 after college. Price: in-state for public schools. Data: U.S. Dept. of Education.",
+ "caption": "No. 7: NYU. Best stat: students per professor, 2nd of our 25. Weakest: graduation rate, 19th. Who had them here? No. 6 is next.\n\n#nyu #businessschool #college #finance"
+}

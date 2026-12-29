@@ -1,0 +1,55 @@
+{
+ "key": "school-12",
+ "format": "list",
+ "layout": "school",
+ "hook": "TOP 25 BUSINESS SCHOOLS",
+ "school": {
+  "rank": 12,
+  "logo": "nd.edu",
+  "name": "Notre Dame"
+ },
+ "axes": [
+  "Teaching money per student",
+  "Pay, year 5",
+  "Average SAT",
+  "Graduation rate",
+  "Students per professor",
+  "Price after aid",
+  "Acceptance rate",
+  "Pay, year 1"
+ ],
+ "of": 25,
+ "formulas": "4 million",
+ "schools": 458,
+ "rows": [
+  {
+   "rank": 12,
+   "logo": "nd.edu",
+   "name": "Notre Dame",
+   "avg": "14.4",
+   "cells": [
+    "$39K",
+    "$142K",
+    "1,520",
+    "95%",
+    "8",
+    "$25K",
+    "11%",
+    "$109K"
+   ],
+   "place": [
+    5,
+    7,
+    4,
+    2,
+    2,
+    11,
+    8,
+    3
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/millions.py",
+ "sourceLine": "Closer to the edge = better place among our top 25. Undergrad. Pay: business majors with federal aid, year 1 and 5 after college. Price: in-state for public schools. Data: U.S. Dept. of Education.",
+ "caption": "No. 12: Notre Dame. Best stat: graduation rate, 2nd of our 25. Weakest: price after aid, 11th. Too low, too high, or right? No. 11 is next.\n\n#notredame #businessschool #college #finance"
+}

@@ -3,7 +3,7 @@
 // Default size 1000x1500 (Pinterest 2:3). --story renders 1080x1920 for Instagram stories.
 const { chromium } = require("playwright"); const fs = require("fs"), path = require("path");
 const F = p => "data:font/woff2;base64," + fs.readFileSync(path.join(__dirname, "node_modules/@fontsource", p)).toString("base64");
-const photo = "data:image/png;base64," + fs.readFileSync(path.join(__dirname, "jpm.png")).toString("base64");
+const photo = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, "city/nyc.jpg")).toString("base64");
 const [, , specPath, outDir, flag] = process.argv; const story = flag === "--story";
 const W = story ? 1080 : 1000, H = story ? 1920 : 1500;
 const css = `@font-face{font-family:PF;font-weight:400;src:url(${F("playfair-display/files/playfair-display-latin-400-normal.woff2")})}

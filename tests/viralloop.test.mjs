@@ -71,3 +71,23 @@ test('scoreboard: ranks formats, keeps missing numbers missing, never revives th
   assert.match(doc, /jake analyst series .*SCRAPPED by Bekir/); assert.doesNotMatch(doc, /jake analyst series .*MAKE MORE/);
   assert.equal(run(['social/godsquad/viral.py', 'check'], env).status, 0);
 });
+
+test('the 25 one-school posts and the bank post', () => {
+  const r = run(['-c', `
+import sys,os,re; sys.path.insert(0,'social/gen'); import mklists as m
+P=[m.LISTS['school-%02d'%i] for i in range(25,0,-1)]; L=m.LISTS['list-millions25']['rows']
+assert [p['school']['rank'] for p in P]==list(range(25,0,-1))
+assert [p['school']['logo'] for p in P]==[r['logo'] for r in L][::-1]
+for p in P:
+    c=p['caption']; assert p['rows'][0]['name'] in c and not re.search('#[0-9]',c), c
+    assert len(p['rows'])==1 and len(p['rows'][0]['place'])==8 and p['of']==25
+B=m.LISTS['list-bankhire']['rows']; assert len(B)>=8
+for r in B:
+    assert len(r['cells'])==3 and any('JPMorgan' in c['name'] for c in r['cells']), r['name']
+    assert all(os.path.exists('social/gen/logos/'+c['logo']+'.png') for c in r['cells']+[r]), r['name']
+    assert 'order only' not in r['sub'] or not any(c.get('n') for c in r['cells']), r['name']`]);
+  assert.equal(r.status, 0, r.stderr);
+  const one = JSON.parse(readFileSync('social/list/top25/school-25.json', 'utf8'));
+  assert.equal(gate(one).status, 0);
+  assert.notEqual(gate({ ...one, of: 0 }).status, 0);
+});

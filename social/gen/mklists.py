@@ -111,6 +111,36 @@ add(dict(key='list-octagon25',format='list',layout='radar',hook='TOP 25 BUSINESS
  rows=[dict(rank=int(r['rank']),logo=who(r)[1],name=who(r)[0],cells=[f(r[k]) for k,_,f,_ in AX],place=[place(k,s,r) for k,_,_,s in AX]) for r in reversed(mil)],
  source=FED,sourceLine='Closer to the edge = better place among our top 25. Undergrad. Pay: business majors with federal aid, year 1 and 5 after college. Price: in-state for public schools. Data: U.S. Dept. of Education.',
  caption="Our top 25 business schools as shapes. Emory came out #1, but who has the best shape?\n\n#wharton #businessschool #college #finance"))
+# Bekir (Dec 28, 2026): "we are going to be doing 1 by 1, 25 to 1 post for each school": 25 posts, slide 1 = cover with rank + school, slide 2 = that school's octagon. key = school-25 ... school-01.
+AXC=['teaching money per student','pay 5 years out','SAT scores','graduation rate','students per professor','price after aid','acceptance rate','first-year pay']; AXN={'Graduate':'Graduation rate','Let in':'Acceptance rate'}; LONG={'GW':'George Washington'}
+nth=lambda n:f"{n}{'th' if 10<n%100<14 else {1:'st',2:'nd',3:'rd'}.get(n%10,'th')}"   # never "#25" in a caption: the apps turn it into a hashtag
+def school(i):
+    r=mil[i-1]; name,logo=who(r); name=LONG.get(name,name); pl=[place(k,s,r) for k,_,_,s in AX]; hi=min(range(8),key=lambda j:pl[j]); lo=max(range(8),key=lambda j:(pl[j],j))
+    nxt=f"No. {i-1} is next." if i>1 else "That's the whole top 25."
+    ask={0:'Too low, too high, or right?',1:'Who had them here?',2:'Fair or robbed?'}[i%3]
+    return dict(key=f'school-{i:02d}',format='list',layout='school',hook='TOP 25 BUSINESS SCHOOLS',school=dict(rank=i,logo=logo,name=name),axes=[AXN.get(a[1],a[1]) for a in AX],of=len(mil),formulas='4 million',schools=int(r['schools']),
+     rows=[dict(rank=i,logo=logo,name=name,avg=f"{float(r['avg_finish']):.1f}",cells=[f(r[k]) for k,_,f,_ in AX],place=pl)],source=FED,sourceLine=LISTS['list-octagon25']['sourceLine'],
+     caption=f"No. {i}: {name}. Best stat: {AXC[hi]}, {nth(pl[hi])} of our 25. Weakest: {AXC[lo]}, {nth(pl[lo])}. {ask} {nxt}\n\n#{TAG[i]} #businessschool #college #finance")
+TAG=dict(zip(range(1,26),'emory upenn umich bostoncollege unc usc nyu carnegiemellon cornell lehigh bostonuniversity notredame northeastern georgetown santaclara babson utaustin villanova uwmadison williamandmary smu umd uiuc umiami gwu'.split()))
+for i in range(25,0,-1): add(school(i))
+# Bekir (Dec 28, 2026): "do the which banks hire from your school post". Our own numbers: each school's own career report or tool, read Dec 28-29, 2026. Never the post he sent, never LinkedIn.
+# Capital One counts as a bank (it is one). A school that prints ranges gets the range, a school that prints only an order gets no number.
+GS,MS,JP,BA,UB,CI,CO,WF,KY,HU=[dict(logo=l,name=n) for l,n in (('goldmansachs.com','Goldman'),('morganstanley.com','Morgan Stanley'),('jpmorganchase.com','JPMorgan'),('bankofamerica.com','BofA'),('ubs.com','UBS'),('citi.com','Citi'),('capitalone.com','Capital One'),('wellsfargo.com','Wells Fargo'),('key.com','KeyBank'),('huntington.com','Huntington'))]
+bk=lambda name,logo,sub,*c:dict(name=name,logo=logo,sub=sub,cells=[dict(b,**({'n':n} if n else {})) for b,n in c])
+BANKSRC={'Wharton + Penn College 2025':'https://careerservices.upenn.edu/post-graduate-outcomes/undergrad-reports-by-school/','Yale 2025':'https://ocs.yale.edu/outcomes/','Brown 2021-25':'https://career-center.brown.edu/pathways-outcomes/student-outcomes','NYU Stern 2021-25':'https://www.stern.nyu.edu/sites/default/files/2026-04/NYU%20Stern%20Undergraduate%20Class%20of%202025%20Outcomes%20Report.pdf','Vanderbilt 2024':'https://cdn.vanderbilt.edu/vu-wpfsx/wp-content/uploads/sites/37/2025/09/LIVE-DOC-Class-of-2024-Outcomes-One-Pager.pdf','BU Questrom 2025':'https://www.bu.edu/questrom/wp-content/uploads/sites/2/2026/03/26104-UGEmploymentReport-2026-004.pdf','Maryland Smith 2025':'https://rhsmith.umd.edu/offices/career-services/employment-reports/undergraduate-report','Ohio State Fisher 2023-24':'Fisher Office of Career Management annual report 2023-24, page 19','Fordham 2025':'https://www.fordham.edu/undergraduate-admission/why-fordham/outcomes/top-hiring-employers-statistics/'}
+add(dict(key='list-bankhire',format='list',layout='table',noRank=True,hook='TOP 3 BANKS HIRING FROM YOUR SCHOOL',title='Top 3 Banks <em>By School</em>',subtitle='Who hires the most grads, from each school\'s own numbers',headH=210,cols=['School','#1','#2','#3'],rowName=30,rowSub=19,rowLogo=66,rows=[
+ bk('Wharton','upenn.edu','Class of 2025',(GS,'26'),(MS,'23'),(JP,'17')),
+ bk('Penn (College)','upenn.edu','Class of 2025',(GS,'17'),(JP,'14'),(MS,'10')),
+ bk('Yale','yale.edu','2025, order only',(GS,''),(MS,''),(JP,'')),
+ bk('Brown','brown.edu','Classes 2021-25',(GS,'81'),(JP,'47'),(CO,'35')),
+ bk('NYU Stern','stern.nyu.edu','Classes 2021-25',(JP,'103'),(UB,'67'),(dict(CI,name='Citi, Goldman'),'66 each')),
+ bk('Vanderbilt','vanderbilt.edu','2024, order only',(CO,''),(BA,''),(JP,'')),
+ bk('BU Questrom','bu.edu','2025, 3-way tie',(BA,'5+'),(JP,'5+'),(WF,'5+')),
+ bk('Maryland Smith','umd.edu','2025, #2 tie',(CO,'20+'),(JP,'10-19'),(MS,'10-19')),
+ bk('Ohio State','osu.edu','2023-24 + interns',(JP,'79'),(KY,'16-30'),(HU,'16-30')),
+ bk('Fordham','fordham.edu','2025, #1 tie',(JP,'15'),(MS,'15'),(UB,'10'))],
+ source='; '.join(f'{k}: {v}' for k,v in BANKSRC.items()),sourceLine="Each school's own career report or tool. Years differ, so compare banks inside a row, not schools. Order only = the school prints no count.",
+ caption="JPMorgan is top 3 at all 10 of these schools. Which bank runs your school?\n\n#investmentbanking #jpmorgan #goldmansachs #college #finance"))
 def used(): return {os.path.basename(f)[:-5]:f.replace(os.sep,'/').split('/')[-2] for f in sorted(glob.glob(B+'list/*/list-*.json'))}
 if __name__=='__main__':
     a=sys.argv[1:]

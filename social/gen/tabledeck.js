@@ -12,7 +12,7 @@ const hookGate = spec => { const r = require("child_process").spawnSync("python3
   process.stdout.write(r.stdout || ""); process.stderr.write(r.stderr || ""); if (r.status !== 0) { console.error("Hook gate failed: rewrite slide 1 as a question/conflict aimed at the viewer (<= 10 words)."); process.exit(3); } };
 hookGate(specPath);
 const S = JSON.parse(fs.readFileSync(specPath, "utf8"));
-const photo = img(path.join(__dirname, "jpm.png"));
+const photo = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, "city/nyc.jpg")).toString("base64");
 const fonts = `@font-face{font-family:Arc;font-weight:900;src:url(${F("archivo/files/archivo-latin-900-normal.woff2")})}
 @font-face{font-family:Plex;font-weight:600;src:url(${F("ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2")})}
 @font-face{font-family:Mono;font-weight:500;src:url(${F("ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2")})}

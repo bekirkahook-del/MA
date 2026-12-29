@@ -1,0 +1,55 @@
+{
+ "key": "school-20",
+ "format": "list",
+ "layout": "school",
+ "hook": "TOP 25 BUSINESS SCHOOLS",
+ "school": {
+  "rank": 20,
+  "logo": "wm.edu",
+  "name": "William & Mary"
+ },
+ "axes": [
+  "Teaching money per student",
+  "Pay, year 5",
+  "Average SAT",
+  "Graduation rate",
+  "Students per professor",
+  "Price after aid",
+  "Acceptance rate",
+  "Pay, year 1"
+ ],
+ "of": 25,
+ "formulas": "4 million",
+ "schools": 458,
+ "rows": [
+  {
+   "rank": 20,
+   "logo": "wm.edu",
+   "name": "William & Mary",
+   "avg": "20.4",
+   "cells": [
+    "$18K",
+    "$126K",
+    "1,473",
+    "88%",
+    "12",
+    "$19K",
+    "34%",
+    "$85K"
+   ],
+   "place": [
+    23,
+    15,
+    12,
+    18,
+    17,
+    9,
+    19,
+    12
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/millions.py",
+ "sourceLine": "Closer to the edge = better place among our top 25. Undergrad. Pay: business majors with federal aid, year 1 and 5 after college. Price: in-state for public schools. Data: U.S. Dept. of Education.",
+ "caption": "No. 20: William & Mary. Best stat: price after aid, 9th of our 25. Weakest: teaching money per student, 23rd. Fair or robbed? No. 19 is next.\n\n#williamandmary #businessschool #college #finance"
+}

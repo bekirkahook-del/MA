@@ -91,7 +91,9 @@ def list_gate(d):
     if not h or h != h.upper(): why.append('cover title must be ALL CAPS')
     if len(h.split()) > 8: why.append(f'cover title is {len(h.split())} words (max 8)')
     if not LISTY.search(h): why.append('cover title must say what is ranked (BEST, TOP 50, HARDEST, HIGHEST PAID, PATH...)')
-    need = 5 if d.get('askedTop5') else 8  # askedTop5 = Bekir asked for a top 5 by name
+    school = d.get('layout') == 'school'  # one post per school, 25 to 1 (Bekir, Dec 28, 2026): one row, but its rank, place on every stat and the full field must be in the spec
+    if school and not (d.get('school') and len(d.get('axes') or []) >= 8 and d.get('of', 0) >= 20): why.append('a school post needs school, 8+ axes and "of" (how many schools it is placed against)')
+    need = 1 if school else 5 if d.get('askedTop5') else 8  # askedTop5 = Bekir asked for a top 5 by name
     if len(d.get('rows') or []) < need: why.append(f'a list needs {need}+ rows: people look for their own school or firm')
     ours = any(re.search(r'M&A Prep|mnaprep', str(r.get('name')), re.I) for r in d.get('rows') or [])
     if ours and not (d.get('ownBrand') and d.get('handle') == '@mnaprep'): why.append('M&A Prep is on the list: sign it "handle":"@mnaprep" and set ownBrand (TikTok promo label on), so viewers know who made it')

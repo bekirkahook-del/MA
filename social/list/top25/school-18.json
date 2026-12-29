@@ -1,0 +1,55 @@
+{
+ "key": "school-18",
+ "format": "list",
+ "layout": "school",
+ "hook": "TOP 25 BUSINESS SCHOOLS",
+ "school": {
+  "rank": 18,
+  "logo": "villanova.edu",
+  "name": "Villanova"
+ },
+ "axes": [
+  "Teaching money per student",
+  "Pay, year 5",
+  "Average SAT",
+  "Graduation rate",
+  "Students per professor",
+  "Price after aid",
+  "Acceptance rate",
+  "Pay, year 1"
+ ],
+ "of": 25,
+ "formulas": "4 million",
+ "schools": 458,
+ "rows": [
+  {
+   "rank": 18,
+   "logo": "villanova.edu",
+   "name": "Villanova",
+   "avg": "19.6",
+   "cells": [
+    "$21K",
+    "$137K",
+    "1,460",
+    "93%",
+    "10",
+    "$42K",
+    "27%",
+    "$85K"
+   ],
+   "place": [
+    19,
+    10,
+    15,
+    7,
+    7,
+    25,
+    18,
+    11
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/millions.py",
+ "sourceLine": "Closer to the edge = better place among our top 25. Undergrad. Pay: business majors with federal aid, year 1 and 5 after college. Price: in-state for public schools. Data: U.S. Dept. of Education.",
+ "caption": "No. 18: Villanova. Best stat: graduation rate, 7th of our 25. Weakest: price after aid, 25th. Too low, too high, or right? No. 17 is next.\n\n#villanova #businessschool #college #finance"
+}

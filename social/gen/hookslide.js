@@ -3,7 +3,7 @@
 const { chromium } = require("playwright"); const fs = require("fs"), path = require("path");
 const [, , out, text, W = 1000, H = 1500] = process.argv;
 const F = p => "data:font/woff2;base64," + fs.readFileSync(path.join(__dirname, "node_modules/@fontsource", p)).toString("base64");
-const photo = "data:image/png;base64," + fs.readFileSync(path.join(__dirname, "jpm.png")).toString("base64");
+const photo = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, "city/nyc.jpg")).toString("base64");
 const fs1 = Math.round(+W * 0.085);
 const html = `<html><head><style>@font-face{font-family:Plex;font-weight:600;src:url(${F("ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2")})}
 *{margin:0;box-sizing:border-box}body{width:${W}px;height:${H}px;overflow:hidden;position:relative}

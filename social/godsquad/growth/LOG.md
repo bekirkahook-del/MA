@@ -8,6 +8,16 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-29 (Tue, 1:20 AM ET) PROMETHEUS site run #21: NIKE (school guide share line)
+**Scoreboard:** 42 accounts total, 0 today, 1 in the last 7 d (prev 7 d: 2). Visits Dec 26-28: 13 / 35 / 38 (13 / 27 / 25 cities). 0 JS-error visits Dec 28.
+**Deploys:** none since Dec 26 04:01. A one-time "4am deploy" task (made by another session) fires Dec 29 09:00 UTC, which should ship Texas A&M `3f594dca`, the Level 1 button fix `ebe839f9` and this run's change.
+**Since Dec 26:** iab_l1_auto 9, vlesson_open 9, plays 0 (fix not live yet). guide_bar_shown 17, cta 11, gate_seen 5, all 0 clicks.
+**NIKE loops:** K-factor about 0. No share, invite or club events in 14 d. School guides had no way to be passed along.
+**NIKE change** (staging `1583bd08`): on school guides, one line before "Free tools" (or under the end card): "Know someone recruiting from <School>? Send them this guide →". It opens the native share sheet on phones and copies the link elsewhere. The link carries `utm_source=share`, so new visits from it are counted. Events: guide_share_shown, _click, _done, _copy. Phone check: shows on Texas A&M, the copy fallback works, no JS errors.
+**Re-checks after deploy:** vlesson plays and skips per open (baseline 0/8); guide_bar_click (0/154); guide_share_click and visits with src=share (baseline 0).
+**Gate decision:** due Dec 30.
+**Noted:** the static guide footer still says "M&A Prep is a free, game-style way to train". That breaks the free-to-start rule; queue a copy fix next run.
+
 ## 2026-12-28 (Mon) PROMETHEUS outreach run #13: 9/9 sent (4 new leads + 5 bumps)
 **Scoreboard** (Supabase): 42 accounts total, 0 today, 1 in the last 7 d. Email/gso/join visits: 13 all-time (was 12).
 **Replies:** none new since Dec 23. No opt-outs, no bounces.

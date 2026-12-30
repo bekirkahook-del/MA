@@ -1,5 +1,7 @@
 # God Squad Law, STORE DIVISION (Blue Chip Financial store)
 
+> Shared slots, email caps and account owners for BlueChip, MA and TikTok: `social/godsquad/SHARED.md`.
+
 Roster: POSEIDON `gs-poseidon` (commander), PLUTUS `gs-plutus` (money, veto), ARES `gs-ares` (paid ads), METIS `gs-metis` (offers, creative), HESTIA `gs-hestia` (store fixes), IRIS `gs-iris` (free traffic). Video division (ZEUS, APOLLO, ATHENA, ARGUS, HERMES, HEPHAESTUS): `../README.md`; its Never list binds this division too.
 
 Store: Shopify `bluechipfinancial.myshopify.com` (Basic plan, USD, ET). Channels: Online Store, Shop, TikTok, AfterShip for TikTok, POS, Inbox. TikTok Shop "Blue Chip Financial" (US). TikTok account @bluechipfinancial. TikTok ad account "BKSupplied". POD: Printful, Printify.

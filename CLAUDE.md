@@ -4,6 +4,8 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 
 **GROUND RULES (Bekir, Dec 22, 2026): read `social/godsquad/GROUNDRULES.md` first, every session, every business. Never idle: work the top of `social/godsquad/BACKLOG.md`.**
 
+**SHARED CALENDAR AND LIMITS: read `social/godsquad/SHARED.md` before you post, email or queue a site update for BlueChip, MA or TikTok.** Slots, email caps, update limits and which business owns which account. Lines marked PROPOSED are not approved.
+
 ## STANDING PERMISSION (Bekir, Nov 25, 2026, supersedes every older "ask first" line below)
 - **Never ask Bekir to approve anything, except sending email from Gmail.** Websites, crawling, actions on his computer, file changes, installs, scheduled tasks, staging, bots: all pre-approved. Just do it.
 - **Email:** the bots send their scheduled emails on their own, Mon-Fri at 12:00pm ET (inside the 9am-4pm window). When Bekir asks Claude to write an email himself, Claude comes back and asks one short question: "draft or send?". Nothing else about email changes.

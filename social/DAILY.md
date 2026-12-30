@@ -1,5 +1,7 @@
 # Daily TikTok run (@bluechipfinancial, via Metricool brand 7259200)
 
+> Shared slots, email caps and account owners for BlueChip, MA and TikTok: `social/godsquad/SHARED.md`.
+
 ## JAKE ANALYST SERIES SCRAPPED (Bekir, Dec 27, 2026; BEATS EVERYTHING BELOW)
 - "Completely scrap that whole series." No Jake-the-analyst episodes, skits or stories, on any network. Never un-draft Ep 10 or Ep 11, never build Ep 12+.
 - What we make instead, and how we pick it from our own numbers: `social/godsquad/VIRAL.md`. **It beats every count, mix, slot and format line in this file:** 2 LIST photo posts + 2 ranking videos a day (4-5 posts per network with the queued skyline ads), not 6, and no study-tip carousels or quizzes.

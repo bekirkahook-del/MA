@@ -2,6 +2,7 @@
 
 **Bekir, Dec 27, 2026:** "You need to be always looking at what's viral, what makes us viral, what we can do to be more viral, and do that based off of the performance of other videos that you've made. And you make all the decisions."
 **This file BEATS every older format, mix, slot, hook and post-count line** in README.md, DAILY.md, LESSONS.md, CLAUDE.md and the task prompts. Truth rules, the AI label, the 15,000 credit floor and the 80-point judge bar still stand.
+**Slots are shared:** BlueChip also posts on @bluechipfinancial. Who owns which slot and account: `social/godsquad/SHARED.md`.
 
 ## STANDING ORDER (Bekir, Dec 28, 2026: "Do one of these a day from now on" + "Similar ideas")
 - **Never a day without a LIST photo post.** At least 1 a day, every day, on TikTok + IG + FB, in the same look as the 57-school top-50 list: our own New York cover (`social/gen/city/nyc.jpg`) with the green ALL CAPS label, then one dense ranked table with logos, 8+ rows. Same kind of idea: school or career rankings people search their own name in (conferences, states, tuition, SAT, pay ladders, firm rankings). Sound on (`autoAddMusic: true`).

@@ -1,5 +1,7 @@
 # GROUND RULES (Bekir, Dec 22, 2026). Every bot and every Claude session, every business: M&A Prep, DueBack, Web Associates, Blue Chip. Read this first; it beats older docs.
 
+**Posting, emailing or updating the site? Read `social/godsquad/SHARED.md` too:** slots, caps and account owners for BlueChip, MA and TikTok.
+
 Bekir's words: "this is my livelihood", "take this very seriously", "you should never stop working", "find another task", "we can't settle for bullshit anymore", "apply this to all projects".
 
 1. **Never idle.** No task = pick the top item in `social/godsquad/BACKLOG.md` (the FOREMAN keeps it ranked). No item = plan, research, or improve a bot. Usage still matters: lean runs, no wasted calls, but always moving.

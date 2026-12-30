@@ -1,4 +1,6 @@
 # DEC 27 OVERRIDE (beats everything below): no lead, no email
+> Shared slots, email caps and account owners for BlueChip, MA and TikTok: `social/godsquad/SHARED.md`.
+
 Bekir called the outreach and the leads bad, and the numbers agree. From now on (rules and numbers: `social/godsquad/leads/README.md`):
 - First emails go only to people in the lead book with 70+ (`node social/godsquad/leads/score.mjs add mnaprep <file>`). `growth.mjs gate` refuses anyone else.
 - Lanes: `creator`, `listing`, `program` are open. `institution` (clubs, career centers, funds, high schools) is CLOSED: 80 people, 5 replies, 1 win. `program` is a test until Feb 5: ask them to add the Superday readiness test to their prep resources; never ask for a Zoom in a first email. No first emails, no bumps. The 34 bumps still due there were taking every send of the day.

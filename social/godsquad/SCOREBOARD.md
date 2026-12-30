@@ -275,3 +275,13 @@ Note 2026-12-27: midwest-top10 1,660 at 25 h (RANKED 11/11 >1,300). lbo-debt cal
 | 2026-12-28 | jake-ep9 (series scrapped) | all | 12-27 23:04 | 413 | 5 | 0 | 1 | 1 | - | - |
 
 Note 2026-12-28: midwest-top10 2,020 at 49 h; gs-mit-wrong 1,449 at 25 h (RANKED IG 3.5x, 16 posts). Dec 28 noon RANKED (bigten-vs-sec) and 6 PM pay-ladder never queued: APOLLO + ATHENA blocked on the Metricool createScheduledPost permission prompt again (see REEVALUATIONS). No avg-watch numbers this run (fields not pulled).
+
+| 2026-12-29 | **gs-mit-wrong (update ~49 h)** | all | 12-28 01:30 | 1519 | 13 | 2 | 4 | 1 | - | - |
+| 2026-12-29 | **gs-georgetown-osu (~25 h)** | TikTok | 12-29 01:31 | 46 | 2 | 0 | - | 0 | - | - |
+| 2026-12-29 | **gs-georgetown-osu (~25 h)** | Instagram | 12-29 01:41 | 91 | 3 | 0 | 2 | 1 | - | - |
+| 2026-12-29 | **gs-georgetown-osu (~25 h)** | Facebook (2 reels) | 12-29 01:40 | 47 | 0 | - | - | - | - | - |
+| 2026-12-29 | list-top50 (APOLLO list) | TikTok | 12-28 21:55 | 22241 | 631 | 76 | - | 20 | - | - |
+| 2026-12-29 | list-bigten (APOLLO list) | TikTok | 12-29 00:06 | 7965 | 129 | 6 | - | 4 | - | - |
+
+Note 2026-12-29: the two Dec 28 lists did 30,206 TikTok views in ~1 day, more than every God Squad video since Dec 15 together on TikTok. georgetown-osu 184 at 25 h = weakest RANKED video yet (8:30 PM slot, IG 91 vs RANKED median ~1,440).
+

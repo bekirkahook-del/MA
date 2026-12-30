@@ -24,12 +24,12 @@
 
 ## ORDERS (HERMES rewrites this block every night from the scoreboard; every other bot obeys it)
 <!-- ORDERS:START -->
-_Set 2026-12-28 by HERMES from the scoreboard (pulled 2026-12-29 03Z). Next: HERMES, Dec 29._
-1. **Make more:** school RANKED videos (IG reels 3.5x, 16 posts, median 1,440). Noon, from `social/rankings/jan/`. **Part 2 within 24 h:** "No Midwest school in the top 10?" did 1,807 on IG (4x) and "MIT is only for engineers?" 1,262 (3x): Dec 29 noon = `gs-bigten-vs-sec` (bank, voice paid; never built on Dec 28).
-2. **Make more:** pay videos (IG reels 1.7x, 6 posts). 6 PM. Dec 29 6 PM is empty: ship ATHENA's built ib-pay-ladder there.
-3. **Keep:** 2 LIST photo posts a day (all-time median 7,144 over 22 posts, best 112,258). New run starts Dec 29 (Harvard 4:55, SEC 7:05); judge them after 8 posts.
-4. **Stop:** tool-pitch videos ("M&A Prep's calculator / generator / templates", TikTok 0.7x over 7 posts), quiz videos (TikTok 0.6x), ❌/✅ ad carousels. FB pay/market 0.4x is noted, but FB does not decide.
-5. **This week's one test:** the Harvard list (Dec 29). If it beats the median school list on TikTok, the next career list (entry-level pay) jumps the queue.
+_Set 2026-12-29 by HERMES from the scoreboard (pulled 2026-12-30 03Z). Next: HERMES, Dec 30._
+1. **Make more, first:** LIST photo posts. Dec 28 "Top 50 business schools" did 22,241 on TikTok (150x a typical post, 631 likes, 76 shares) and "Every Big Ten business school" 7,965 (54x). 2 a day stays the floor; add a 3rd at 10:30-10:45 PM ET whenever a part 2 is ready.
+2. **Part 2 within 24 h:** "Business schools #51-100" (same `usnews2027.csv`, same look as the top 50) as an extra list Dec 31 10:35 PM TT / 10:45 IG+FB; then "Every Big East business school" (queue 8) next free extra slot.
+3. **Make more:** school RANKED videos (IG reels, 16 posts, median ~1,440, 3.5x) at noon, pay videos (IG 1.7x) at 6 PM. Dec 30 6 PM, Dec 31 noon and 6 PM are empty: fill them from READY.md or the bank.
+4. **Stop:** tool-pitch videos (TikTok 0.7x, 7 posts), quiz videos, ❌/✅ ad carousels (Dec 28 "deck due" ad 111 TT / 5 IG). Ad ideas become lists.
+5. **This week's one test:** the Harvard list (Dec 29, numbers land tomorrow). If it beats the median school list on TikTok, career lists get one of the 2 daily slots.
 <!-- ORDERS:END -->
 
 ## THE DAY (America/New_York)
@@ -63,6 +63,7 @@ That is 4-5 posts a day per network, not 6.
 Made and waiting: `social/list/2027-01-01/` (public = Jan 1 7:05 PM, SAT = Jan 13 4:55 PM; Jan 1 4:55 PM is TAKEN by the accounting pay map), `social/list/2027-01-02/` (private).
 **Taken (Bekir, Dec 29: "career walk throughs ... everything", "make more lists like these"):** every list slot from Jan 2 7:05 PM to Jan 18 7:05 PM is filled, except 4:55 PM on Jan 13 (SAT list) and Jan 14 to Jan 18 (open for school lists). Career paths and pay lists: `social/list/2027-01-03/READY.md` (18 posts: private credit, asset, wealth, PE, consulting, Big 4, trading, corporate finance, commercial banking, starting pay, hedge funds, five conferences by pay, two majors lists). CEO pay, best paid school in every state and high paying schools that accept over half stay on Jan 2, 3 and 5 (`social/list/2027-01-02/READY.md`); take-home pay, biggest LBOs, superday questions, LBO step by step and superday in 3 days moved to Jan 14 to 18. Next free list slot: Jan 12 4:55 PM.
 **Ads become lists.** The ✅/❌ ad format loses (ORDERS 4). When an ad idea is good, make the list version.
+0. **PART 2 (jumps the queue, Dec 29):** Business schools #51-100, U.S. News 2027 (`usnews2027.csv`), then every Big East school. The Dec 28 top 50 did 22,241 on TikTok.
 1. Best paying entry-level finance jobs (published salary surveys or BLS, named and linked)
 2. Biggest private equity firms (assets, from the firms' own latest reports or PEI 300)
 3. Biggest hedge funds (assets, one published ranking)
@@ -92,7 +93,7 @@ Part 2 of anything that takes off jumps the queue.
 
 ## SCOREBOARD (written by viral.py, do not edit by hand)
 <!-- SCOREBOARD:START -->
-_Numbers pulled 2026-12-29T20:00Z. 737 posts since 20260804. Views only, straight from Metricool. "x" = against the typical post on that network._
+_Numbers pulled 2026-12-30T02:55Z. 737 posts since 20260804. Views only, straight from Metricool. "x" = against the typical post on that network._
 
 **Our 10 biggest posts ever: remix these first**
 
@@ -109,39 +110,39 @@ _Numbers pulled 2026-12-29T20:00Z. 737 posts since 20260804. Views only, straigh
 | 9,410 | TikTok | 2026-11-14 | LIST photo post | New U.S. News list just dropped. Five schools tied at #6 😭 Did your sc |
 | 9,410 | TikTok | 2026-10-03 | LIST photo post | These are the best of the best when it comes to finance, excelling in  |
 
-**TikTok** (typical post: 152 views in the last 30 days, 173 all time)
+**TikTok** (typical post: 148 views in the last 30 days, 173 all time)
 
 | Format | Posts 30 d | Median 30 d | x | Best 30 d | All-time median (posts) | Call |
 |---|---|---|---|---|---|---|
-| LIST photo post | 2 | 15,103 | 99.4x | 22,241 | 7,719 (24) | too few posts to call |
+| LIST photo post | 2 | 15,103 | 102.0x | 22,241 | 7,719 (24) | too few posts to call |
 | money / company carousel | 12 | 194 | 1.3x | 400 | 270 (34) | keep testing |
-| study-tip carousel | 65 | 187 | 1.2x | 555 | 191 (81) | keep testing |
-| ranking carousel with a pitch | 4 | 174 | 1.1x | 270 | 96 (5) | keep testing |
-| market news video | 11 | 161 | 1.1x | 287 | 182 (29) | keep testing |
+| study-tip carousel | 65 | 187 | 1.3x | 555 | 191 (81) | keep testing |
+| ranking carousel with a pitch | 4 | 174 | 1.2x | 270 | 96 (5) | keep testing |
+| market news video | 7 | 152 | 1.0x | 183 | 182 (29) | keep testing |
 | school RANKED video | 17 | 135 | 0.9x | 338 | 133 (31) | keep testing |
 | quiz (photo) | 5 | 132 | 0.9x | 148 | 260 (33) | keep testing |
 | pay video | 4 | 126 | 0.8x | 287 | 54 (12) | keep testing |
-| jake story video | 11 | 116 | 0.8x | 308 | 116 (15) | SCRAPPED by Bekir, never again |
-| other video | 14 | 112 | 0.7x | 326 | 106 (24) | STOP |
+| other video | 13 | 111 | 0.8x | 277 | 106 (24) | STOP |
+| jake story video | 10 | 110 | 0.7x | 308 | 116 (15) | SCRAPPED by Bekir, never again |
 | ad / site pitch | 8 | 109 | 0.7x | 261 | 155 (11) | STOP |
 | jake analyst series | 7 | 96 | 0.6x | 253 | 96 (7) | SCRAPPED by Bekir, never again |
 | quiz video | 5 | 87 | 0.6x | 231 | 28 (24) | STOP |
 | other photo | 0 | - | - | - | 881 (16), best 5,010 | BRING BACK |
 
-**IG reels** (typical post: 408 views in the last 30 days, 168 all time)
+**IG reels** (typical post: 388 views in the last 30 days, 168 all time)
 
 | Format | Posts 30 d | Median 30 d | x | Best 30 d | All-time median (posts) | Call |
 |---|---|---|---|---|---|---|
-| school RANKED video | 17 | 1,398 | 3.4x | 2,456 | 982 (32) | MAKE MORE |
-| pay video | 4 | 809 | 2.0x | 1,526 | 134 (12) | MAKE MORE |
-| ad / site pitch | 6 | 636 | 1.6x | 1,335 | 636 (6) | MAKE MORE |
-| market news video | 12 | 390 | 1.0x | 1,370 | 235 (29) | keep testing |
-| quiz video | 4 | 384 | 0.9x | 429 | 132 (22) | keep testing |
+| school RANKED video | 17 | 1,404 | 3.6x | 2,456 | 982 (32) | MAKE MORE |
+| pay video | 4 | 809 | 2.1x | 1,526 | 134 (12) | MAKE MORE |
+| ad / site pitch | 6 | 636 | 1.6x | 1,338 | 636 (6) | MAKE MORE |
+| quiz video | 4 | 384 | 1.0x | 429 | 132 (22) | keep testing |
 | jake analyst series | 9 | 361 | 0.9x | 1,940 | 361 (9) | SCRAPPED by Bekir, never again |
-| jake story video | 14 | 311 | 0.8x | 1,314 | 332 (19) | SCRAPPED by Bekir, never again |
-| other video | 16 | 176 | 0.4x | 1,239 | 153 (25) | STOP |
+| market news video | 8 | 308 | 0.8x | 1,370 | 235 (29) | keep testing |
+| jake story video | 13 | 290 | 0.7x | 1,314 | 332 (19) | SCRAPPED by Bekir, never again |
+| other video | 15 | 182 | 0.5x | 1,239 | 153 (25) | STOP |
 
-**IG feed posts** (typical post: 13 views in the last 30 days, 14 all time)
+**IG feed posts** (typical post: 13 views in the last 30 days, 15 all time)
 
 | Format | Posts 30 d | Median 30 d | x | Best 30 d | All-time median (posts) | Call |
 |---|---|---|---|---|---|---|
@@ -167,6 +168,7 @@ _Numbers pulled 2026-12-29T20:00Z. 737 posts since 20260804. Views only, straigh
 
 **Took off in the last 3 days (make a part 2 within 24 h)**
 
-- 1,826 views, 4x normal on IG reels: school RANKED video: No Midwest school in the top 10 for business? Jake was wrong 👇 U.S. News 2027 undergrad bu
+- 22,241 views, 150x normal on TikTok: LIST photo post: The top 50 undergrad business schools in the U.S. Did yours make it? #businessschool #coll
+- 7,965 views, 54x normal on TikTok: LIST photo post: Every Big Ten business school, ranked. Northwestern and UCLA aren't on U.S. News' undergra
 - 1,299 views, 3x normal on IG reels: school RANKED video: MIT is only for engineers? Jake told the group chat that. Jake was wrong 👇 U.S. News 2027 
 <!-- SCOREBOARD:END -->

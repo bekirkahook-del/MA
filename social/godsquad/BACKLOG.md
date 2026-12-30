@@ -29,4 +29,6 @@
 - [ ] P2 all: outreach beyond email, 2+ channels per endeavor (creator partners, communities, directories) with a weekly results row
 - [x] P2 webassociates: reevaluate offer + outreach (done Dec 27: new buyer, new lanes, 21 scored leads, brief in dueback-app research/)
 - [ ] P2 webassociates: site leads with website repair ($249, up to five faults, first 20 free) and the trades lead page; drop review replies, menu, flyer, newsletter from the pitch (done when live on web-associates.vercel.app)
+- [x] P2 mnaprep: hide every Blue Chip store link (/shop/, /links/, 6 guides) while the store answers 402 - done Dec 29, staging 2f7be42, ships in the Dec 30 4 AM batch
+- [ ] P2 mnaprep: only once https://bluechipfinancial.myshopify.com/products.json loads again (skip while it answers 402): on staging run `python3 tools/shop_build.py` then `python3 tools/llms_build.py`, test, push; store links come back by themselves
 - [ ] P3 bluechip: store back online needs Bekir's physical card (blocked on him); prep everything else so it relaunches in 1 day

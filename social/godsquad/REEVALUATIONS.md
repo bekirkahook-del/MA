@@ -47,6 +47,12 @@ Newest on top. Every failure gets an entry the same run, before any other work c
 - **7-day test:** by Jan 5, from the first 30 emails to new-rule leads: 3+ human replies and 1+ win. Under 3 replies: stop email for that business and use its other channel (phone, form, Instagram, in person).
 - **Plan updated:** yes (LAW.md, MASTERPLAN, GODSQUAD.md).
 
+## 2026-12-30 PROMETHEUS: guide gate, 0 sign-up clicks in 24 views after the rewrite
+- **Facts:** the guide gate copy was rewritten Dec 21 ("Practice what you just read", Make my account / Keep reading). From Dec 21 to Dec 30: guide_gate_seen 24, guide_gate_click 0, guide_gate_keep 1. All-time gate clicks: 3, the last on Dec 5. The bar and end card on the same pages: 0 clicks from 57 and 31 views.
+- **Root cause (likely):** guide readers come for information, not an account. Every guide-to-app ask scores about 0, whatever the wording or placement. The only path that converts is the in-app-browser Level 1 auto-open (lesson_open about 26% of first visits).
+- **Change:** the Dec 17 rule said "remove the gate if still 0", but the Dec 29 CLAUDE.md rule keeps it for non-search visitors, so the gate stays. This division stops spending runs on guide-gate copy and moves HELIOS time to the app's first-visit path (Level 1 video card, plan card).
+- **7-day test:** by Jan 6, vlesson_play + vlesson_skip per vlesson_open > 0 (baseline 0/8, before the Dec 29 fix). If guide CTAs stay at 0 clicks through Jan 6, propose the gate question in this file with the numbers. Never message Bekir.
+
 ## 2026-12-25 PROMETHEUS: main tests red twice in 4 days (videom8 drift + feedbot time-bomb)
 - **Facts:** main failed 2 tests on Dec 22 (vstudio cv2 import, videom8 out of date) and again on Dec 25 (videom8 out of date again, plus feedbot test 141).
 - **Root cause:** (1) The video bots edit `social/studio/vstudio/*` without running `videom8.py pack`. No playbook line told them to. (2) feedbot test 141 used a fixed row date (Nov 24) that fell outside the bot's 30-day window on Dec 25.

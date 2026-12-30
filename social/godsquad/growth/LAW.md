@@ -66,7 +66,7 @@ North star = **new accounts per week** (auth.users, mailinator excluded). Second
 1. **Fix the leak** (HELIOS): 77% leave at the wall. Every visitor saved is a free user. One measured fix per run.
 2. **Multiplier outreach** (ARTEMIS finds, PEITHO sends): club officers, career centers, finance professors, high school business teachers / DECA / FBLA advisors, student-run funds, pipeline orgs. Biggest `reach` first.
 3. **Loops** (NIKE): invites (3 friends -> 7 days Pro, `refer.mjs`), clubs (`club-admin.mjs`), share cards (`sharecard.js`), school pages, quiz results. Measure invites sent -> joined -> cleared Level 1 (K-factor).
-4. **Search + AI answers** (DEMETER): deepen the 221 IB school pages with sourced facts, AI-citation (llms.txt), free directory listings that need no account from us, unlinked mentions.
+4. **Search + AI answers** (DEMETER): deepen the 210 IB school pages (the other 840 school pages were cut Dec 29, 2026: never rebuild them) with sourced facts, AI-citation (llms.txt), free directory listings that need no account from us, unlinked mentions.
 5. **Video** stays with the video division; PROMETHEUS hands them the best-converting topic from the UTM data.
 
 ## Outreach playbook (PEITHO)

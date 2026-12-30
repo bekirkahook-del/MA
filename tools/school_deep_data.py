@@ -4,7 +4,8 @@
   degrees.json      python3 -I tools/school_deep_data.py degrees C2024_a.csv HD2024.csv
                     (IPEDS "Completions" and campus city, https://nces.ed.gov/ipeds/datacenter/data/C2024_A.zip and HD2024.zip)
   bankoffices.json  python3 -I tools/school_deep_data.py banks banks.json 2025_Gaz_place_national.txt 2025_Gaz_cousubs_national.txt YYYY-MM-DD
-                    (offices read off each bank's own site + US Census place coordinates)
+                    (offices read off each bank's own site; head offices of Goldman Sachs, JPMorgan, Morgan Stanley, Citi, Houlihan Lokey,
+                    PJT, Perella Weinberg and Raymond James from their SEC record, data.sec.gov/submissions; US Census place coordinates)
   outcomes.json     python3 -I tools/school_deep_data.py outcomes YYYY-MM-DD g1.json g2.json ...
                     (facts read off each school's own career report; "quote" is the proof, never shown on the site)
 """

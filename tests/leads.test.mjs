@@ -139,3 +139,11 @@ test("an email on a creator's link page counts, a placeholder does not", () => {
   assert.equal(read('support@linktr.ee you@school.edu name@email.com'), '');
 });
 test('the pass mark is 70', () => assert.equal(MIN_SCORE, 70));
+
+test('find-creators: --fit points the same finder at shop owners, and finance stays the default', () => {
+  const c = { bio: 'Mobile dog groomer in Tulsa', email: 'megan@pups.com', followers: 3000, last_post: '2026-12-20', top_saved: [{ text: 'openings this week #doggroomer' }] };
+  const opts = { today: '2026-12-29', contacted: () => false };
+  assert.match(whyNot(c, opts), /not a finance/);
+  assert.equal(whyNot(c, { ...opts, fit: /groom/i }), '');
+  assert.match(whyNot(c, { ...opts, fit: /barber/i }), /not this trade/);
+});

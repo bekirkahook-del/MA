@@ -34,7 +34,7 @@ No affiliate video goes on any account until Bekir picks one.
 
 - **Before you schedule:** open the queue for that account and day. A taken slot is not yours, whichever business took it.
 - **Late MA video:** next free time up to 9:20 PM, else the next day [README.md].
-- **Posts a day:** LIVE is 4 to 5 per network, and ORDERS can add a list [VIRAL.md]. **PROPOSED:** 6 a day at most on @bluechipfinancial, all businesses counted together.
+- **Posts a day:** LIVE: 8 a day at most on TikTok @bluechipfinancial, all businesses counted together (Bekir, Dec 29, 2026: "MAKE THE CAP 8") [VIRAL.md]. 8 is a ceiling, not a target: the table above is the plan, and an empty slot stays empty.
 - **Shirt posts** need a shirt that can be bought. Check the product link first. While the store is closed, send nobody to it [store/LAW.md].
 
 ## Emails
@@ -58,7 +58,6 @@ No affiliate video goes on any account until Bekir picks one.
 ## Where the Dec 29 plan and the repo differ (repo kept)
 | Topic | Plan | Repo rule in force |
 |---|---|---|
-| Posts a day on @bluechipfinancial | 6 at most | 4 to 5, plus any list ORDERS adds |
 | 10:00 AM slot | daily shirt video | no such slot |
 | BlueChip email | gets its own Gmail | the store sends no email |
 | Jan 1 email | none | allowed, it is a Friday |

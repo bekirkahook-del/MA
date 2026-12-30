@@ -65,7 +65,7 @@ Everything learned while building the socials pipeline that a fresh session need
 Lessons: punch/countdown videos need `loudnorm=I=-14:TP=-2,alimiter=limit=0.8` (single-pass loudnorm alone can overshoot); every post needs the CTA in the text plus an IG/FB/YT first comment; recompute every number in post text.
 
 ## Slot and posting conventions
-- Voiced videos at 10 AM and 6 PM ET. Slides at least 2 h from any other post on the same platform. Exactly 6 posts/day per platform, min and max (Bekir, 2026-11-28; overrides the run prompt's "max 4 TikToks" and "3-4 posts").
+- Voiced videos at 10 AM and 6 PM ET. Slides at least 2 h from any other post on the same platform. Post cap: at most 8 a day on TikTok @bluechipfinancial, all businesses together, no minimum (Bekir, Dec 29, 2026: "MAKE THE CAP 8"); other platforms 6 at most (overrides the run prompt's "max 4 TikToks" and "3-4 posts").
 - Media = commit-pinned raw URLs (`raw.githubusercontent.com/bekirkahook-del/MA/<SHA>/social/...`), never `main` (stale CDN copy).
 - `updateScheduledPost` needs the FULL content and returns a new id (uuid stays).
 - AI labels: TikTok `isAigc`, IG `isAiGenerated`, YT `isAiGeneratedContent` on anything with an AI voice. Music-only videos (punch/countdowns) are not AI-voiced; label false.

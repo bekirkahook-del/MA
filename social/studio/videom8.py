@@ -12159,14 +12159,15 @@ if __name__ == '__main__':
 
 #@@ FILE slots.py
 #!/usr/bin/env python3
-"""Slot Bot: checks one day's plan BEFORE scheduling (F3 + the 6/day rule).
-  - exactly 6 posts per platform (min and max, Bekir Nov 28)
+"""Slot Bot: checks one day's plan BEFORE scheduling (F3 + the daily cap).
+  - at most 8 posts on TikTok, all businesses together (Bekir Dec 29: "MAKE THE CAP 8"); 6 elsewhere; no minimum
   - same platform: >= 2 h apart (F3); 12:00-23:00 ET only
   - videos get the best hours first (winners.md: 10 AM / 6 PM ET), so it suggests a fix
 Input: text file, one post per line: "<platform> <HH:MM> <video|slides> [name]"
 Usage: python3 social/studio/slots.py plan.txt   (exit 1 if anything fails)"""
 import sys, collections
 
+CAP = {'tiktok': 8, 'tt': 8}  # every other platform: 6
 def mins(t): h, m = t.split(':'); return int(h) * 60 + int(m)
 
 def main(a):
@@ -12178,7 +12179,8 @@ def main(a):
     bad = 0
     for plat, ps in sorted(by.items()):
         ps.sort(); err = []
-        if len(ps) != 6: err.append(f'{len(ps)} posts (need exactly 6)')
+        cap = CAP.get(plat, 6)
+        if len(ps) > cap: err.append(f'{len(ps)} posts (cap is {cap})')
         for p in ps:
             if not 12 * 60 <= p[0] <= 23 * 60: err.append(f'{p[1]} outside 12:00-23:00 ET')
         for p, q in zip(ps, ps[1:]):

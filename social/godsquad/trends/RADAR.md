@@ -6,42 +6,42 @@ The radar says what's hot, never what's true: every number in a video still need
 Samples: 25.
 
 ## ZEUS: ride now (core audience, before the peak)
-1. **Breaking Down My $39,000 Salary In Tokyo, Japan | The Pay Check** (EARLY, youtube, 7 samples) - "50.8x this channel's normal views/hour, 48 h old" https://youtube.com/watch?v=tJXxh_lzGvs
-2. **Goldman Sachs** (SPIKE, news-volume + news-name, 25 samples) - "Goldman Sachs: The Next Rerating Needs A New Catalyst (Rating Downgrade) (GS)" https://news.google.com/search?q=Goldman%20Sachs
-3. **DIXON CRASHES 14% | JIO GETS INSURANCE LICENCE | 3 IPO LISTINGS - DEC 30, MARKET NEWS** (NEW, youtube, 1 sample) - "4.3x this channel's normal views/hour, 4 h old" https://youtube.com/watch?v=5_IEpxV886U
+1. **DIXON CRASHES 14% | JIO GETS INSURANCE LICENCE | 3 IPO LISTINGS - DEC 30, MARKET NEWS** (RISING, youtube, 2 samples) - "7.6x this channel's normal views/hour, 12 h old" https://youtube.com/watch?v=5_IEpxV886U
+2. **Present** (EARLY, news-name, 8 samples) - "McKinley Acquisition Presents Space-Eyes Merger Plan, Citing $80M 2026E Combined Revenue" https://news.google.com/search?q=Present
+3. **Goldman Sachs** (SPIKE, news-volume + news-name, 25 samples) - "Goldman Sachs (NYSE:GS) Leads Global M&A Boom: What Could It Mean for Wall Street in 2027?" https://news.google.com/search?q=Goldman%20Sachs
 
 ## ZEUS: last call (peak is close)
-None.
+1. **Hong Kong** (LAST CALL, news-name, 4 samples) - "Hong Kong Tech Stocks Tumble as Year-Old IPO Lockups Expire" https://news.google.com/search?q=Hong%20Kong
 
 ## Board
 | Stage | Topic | Growth | Call | Fit | Sources | Based on | Source URL |
 |---|---|---|---|---|---|---|---|
-| EARLY | Breaking Down My $39,000 Salary In Tokyo, Japan / The Pay Check | +100554150185604140%/day | ride now | core | youtube | 7 samples | https://youtube.com/watch?v=tJXxh_lzGvs |
-| EARLY | 3 Cr in 10 yrs - How much should you Invest by age? | +803156169922553%/day | ride now | near | youtube | 3 samples | https://youtube.com/watch?v=wPzAbSM4lzc |
-| EARLY | IDFC FIRST Bank vs Karur Vysya Bank: Can IDFC Repeat KVB's Turnaround? | +10432778814500%/day | ride now | near | youtube | 4 samples | https://youtube.com/watch?v=fZcIYy7-mf8 |
-| EARLY | Daily Stock Market News (28 December 2026): Gold Loan Stress, AMCA Fig | +3691475581554%/day | ride now | near | youtube | 7 samples | https://youtube.com/watch?v=H4E_dM0WGTU |
-| EARLY | Top 1% Analyst Says BUY These 2 Industrial Stocks | +2398832918919%/day | ride now | near | youtube | 3 samples | https://youtube.com/watch?v=tEQGfw8JgYQ |
+| EARLY | Bank Exams 2027 / English Foundation Batch: Nouns – Complete Concept & | +20026266903309%/day | ride now | near | youtube | 5 samples | https://youtube.com/watch?v=D1x6KzGbC-s |
 | EARLY | 2022 Idaho student murders | +1076365%/day | ride now | near | wikipedia | daily history | https://en.wikipedia.org/wiki/2022_Idaho_student_murders |
-| SPIKE | Goldman Sachs | +230%/day | ride now | core | news-volume, news-name | 25 samples | https://news.google.com/search?q=Goldman%20Sachs |
-| EARLY | SpaceX | +832%/day | ride now | core | news-name | 18 samples | https://news.google.com/search?q=SpaceX |
-| SPIKE | Wall Street | +566%/day | ride now | core | news-name | 25 samples | https://news.google.com/search?q=Wall%20Street |
-| EARLY | NASDAQ | +686%/day | ride now | core | news-name | 23 samples | https://news.google.com/search?q=NASDAQ |
-| EARLY | JPMorgan Chase | +85%/day | ride now | core | news-name | 25 samples | https://news.google.com/search?q=JPMorgan%20Chase |
-| EARLY | $CRWD | +1280%/day | ride now | near | stocktwits, ticker | 17 samples | https://stocktwits.com/symbol/CRWD |
-| SPIKE | finance internship | +57%/day | ride now | core | news-volume | 25 samples | https://news.google.com/search?q=finance%20internship |
-| SPIKE | Wall Street bonus | +64%/day | ride now | core | news-volume | 25 samples | https://news.google.com/search?q=Wall%20Street%20bonus |
-| SPIKE | Wall Street layoffs | +130%/day | ride now | core | news-volume | 25 samples | https://news.google.com/search?q=Wall%20Street%20layoffs |
-| EARLY | JPM | +68%/day | ride now | core | news-name | 20 samples | https://news.google.com/search?q=JPM |
-| EARLY | $PLTR | +1109%/day | ride now | near | stocktwits, ticker | 12 samples | https://stocktwits.com/symbol/PLTR |
-| NEW | Truth Social previews court case | +0%/day | watch / ride | near | bluesky | 1 sample | https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/3b6bd11028f9 |
+| RISING | DIXON CRASHES 14% / JIO GETS INSURANCE LICENCE / 3 IPO LISTINGS - DEC  | +758%/day | ride now | core | youtube | 2 samples | https://youtube.com/watch?v=5_IEpxV886U |
+| EARLY | Present | +1576059%/day | ride now | core | news-name | 8 samples | https://news.google.com/search?q=Present |
+| SPIKE | Goldman Sachs | +281%/day | ride now | core | news-volume, news-name | 25 samples | https://news.google.com/search?q=Goldman%20Sachs |
+| RISING | 12-0 VOTE, 9-8-1 SPLIT: What Today's Fed Minutes Are Really Hiding! | +10507%/day | ride now | near | youtube | 2 samples | https://youtube.com/watch?v=0qYhlEKxx5A |
+| SPIKE | JPMorgan | +160%/day | ride now | core | news-volume, news-name | 25 samples | https://news.google.com/search?q=JPMorgan |
+| EARLY | Private | +313806%/day | ride now | core | news-name | 7 samples | https://news.google.com/search?q=Private |
+| RISING | Tom Lee’s 2027 Market Predictions + Top Stocks | +12842%/day | ride now | near | youtube | 2 samples | https://youtube.com/watch?v=UWAz1x5BALE |
+| SPIKE | IPO | +80%/day | ride now | core | news-volume, mastodon | 25 samples | https://news.google.com/search?q=IPO |
+| NEW | LEAKED AI HEDGE FUND Letter Predicts the Next NVIDIA 👀 | +0%/day | watch / ride | core | youtube | 1 sample | https://youtube.com/watch?v=am5bTi4iuAk |
+| EARLY | Billion | +452%/day | ride now | core | news-name | 23 samples | https://news.google.com/search?q=Billion |
+| SPIKE | Wall Street | +573%/day | ride now | core | news-name | 25 samples | https://news.google.com/search?q=Wall%20Street |
+| SPIKE | merger acquisition | +74%/day | ride now | core | news-volume | 25 samples | https://news.google.com/search?q=merger%20acquisition |
+| EARLY | Anthropic | +285%/day | ride now | core | news-name | 24 samples | https://news.google.com/search?q=Anthropic |
+| SPIKE | private equity | +64%/day | ride now | core | news-volume | 25 samples | https://news.google.com/search?q=private%20equity |
+| NEW | Kering CEO compares customers to cows | +0%/day | watch / ride | near | bluesky | 1 sample | https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/0f04999b62e3 |
+| RISING | Surging electricity investment is transforming life in the global sout | +19%/day | ride now | near | hackernews | 2 samples | https://news.ycombinator.com/item?id=51115743 |
 
 ## Too late (peaked or fading: do not chase)
+- Breaking Down My $39,000 Salary In Tokyo, Japan | The Pay Check (PEAK, youtube)
 - The Economy Is Breaking Where Nobody Is Looking (PEAK, youtube)
 - Economy of Cuba (PEAK, wikipedia)
-- I Asked a $300K Prop Trader Your Hardest Questions (PEAK, youtube)
-- Hong Kong (PEAK, news-name)
-- $PANW (PEAK, stocktwits, ticker)
-- wall street big board (FADING, autocomplete)
+- 3 Cr in 10 yrs - How much should you Invest by age? (PEAK, youtube)
+- Top 1% Analyst Says BUY These 2 Industrial Stocks (PEAK, youtube)
+- Top Analysts Say Buy 6 Stocks Ahead of 2027 (PEAK, youtube)
 
-Sources that answered: autocomplete, google-trends, bluesky, stocktwits, yahoo-trending, hackernews, youtube, wikipedia, mastodon, google-news. Signals: autocomplete 73, google-trends 10, bluesky 10, stocktwits 20, youtube 59, ticker 15, news-volume 10, hackernews 1, wikipedia 5, mastodon 12, news-name 15.
-
+Sources that answered: autocomplete, google-trends, bluesky, yahoo-trending, youtube, wikipedia, hackernews, google-news, mastodon. Signals: autocomplete 73, google-trends 10, bluesky 10, ticker 15, youtube 64, news-volume 10, wikipedia 5, hackernews 3, news-name 15, mastodon 12.
+Skipped: stocktwits: 403

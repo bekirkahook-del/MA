@@ -6,9 +6,9 @@ The radar says what's hot, never what's true: every number in a video still need
 Samples: 25.
 
 ## ZEUS: ride now (core audience, before the peak)
-1. **Goldman Sachs** (SPIKE, news-volume + news-name, 25 samples) - "Goldman Sachs CEO delivers a blunt warning behind closed doors" https://news.google.com/search?q=Goldman%20Sachs
-2. **JPMorgan** (SPIKE, news-volume + news-name, 25 samples) - "Goldman and JPMorgan Got China Stocks Wrong. Can 2027 Prove Them Right?" https://news.google.com/search?q=JPMorgan
-3. **Form** (EARLY, news-name, 25 samples) - "Form 8K Blackstone Private Equity Strategies Fund L.P. For: 29 December By Investing.com" https://news.google.com/search?q=Form
+1. **Breaking Down My $39,000 Salary In Tokyo, Japan | The Pay Check** (EARLY, youtube, 7 samples) - "50.8x this channel's normal views/hour, 48 h old" https://youtube.com/watch?v=tJXxh_lzGvs
+2. **Goldman Sachs** (SPIKE, news-volume + news-name, 25 samples) - "Goldman Sachs: The Next Rerating Needs A New Catalyst (Rating Downgrade) (GS)" https://news.google.com/search?q=Goldman%20Sachs
+3. **DIXON CRASHES 14% | JIO GETS INSURANCE LICENCE | 3 IPO LISTINGS - DEC 30, MARKET NEWS** (NEW, youtube, 1 sample) - "4.3x this channel's normal views/hour, 4 h old" https://youtube.com/watch?v=5_IEpxV886U
 
 ## ZEUS: last call (peak is close)
 None.
@@ -16,32 +16,32 @@ None.
 ## Board
 | Stage | Topic | Growth | Call | Fit | Sources | Based on | Source URL |
 |---|---|---|---|---|---|---|---|
+| EARLY | Breaking Down My $39,000 Salary In Tokyo, Japan / The Pay Check | +100554150185604140%/day | ride now | core | youtube | 7 samples | https://youtube.com/watch?v=tJXxh_lzGvs |
+| EARLY | 3 Cr in 10 yrs - How much should you Invest by age? | +803156169922553%/day | ride now | near | youtube | 3 samples | https://youtube.com/watch?v=wPzAbSM4lzc |
+| EARLY | IDFC FIRST Bank vs Karur Vysya Bank: Can IDFC Repeat KVB's Turnaround? | +10432778814500%/day | ride now | near | youtube | 4 samples | https://youtube.com/watch?v=fZcIYy7-mf8 |
+| EARLY | Daily Stock Market News (28 December 2026): Gold Loan Stress, AMCA Fig | +3691475581554%/day | ride now | near | youtube | 7 samples | https://youtube.com/watch?v=H4E_dM0WGTU |
+| EARLY | Top 1% Analyst Says BUY These 2 Industrial Stocks | +2398832918919%/day | ride now | near | youtube | 3 samples | https://youtube.com/watch?v=tEQGfw8JgYQ |
 | EARLY | 2022 Idaho student murders | +1076365%/day | ride now | near | wikipedia | daily history | https://en.wikipedia.org/wiki/2022_Idaho_student_murders |
-| SPIKE | Goldman Sachs | +217%/day | ride now | core | news-volume, news-name | 25 samples | https://news.google.com/search?q=Goldman%20Sachs |
-| SPIKE | JPMorgan | +57%/day | ride now | core | news-volume, news-name | 25 samples | https://news.google.com/search?q=JPMorgan |
-| EARLY | $QQQ | +75758%/day | ride now | near | ticker, stocktwits | 11 samples | https://finance.yahoo.com/quote/QQQ |
-| EARLY | $DIA | +55567%/day | ride now | near | ticker, stocktwits | 5 samples | https://finance.yahoo.com/quote/DIA |
-| EARLY | Form | +449%/day | ride now | core | news-name | 25 samples | https://news.google.com/search?q=Form |
-| EARLY | NYSE | +370%/day | ride now | core | news-name | 21 samples | https://news.google.com/search?q=NYSE |
-| EARLY | Merger | +375%/day | ride now | core | news-name | 23 samples | https://news.google.com/search?q=Merger |
-| SPIKE | Wall Street | +217%/day | ride now | core | news-name | 25 samples | https://news.google.com/search?q=Wall%20Street |
-| EARLY | Private | +281%/day | ride now | core | news-name | 24 samples | https://news.google.com/search?q=Private |
-| EARLY | $NLST | +61050%/day | ride now | near | stocktwits | 6 samples | https://stocktwits.com/symbol/NLST |
-| SPIKE | Wall Street bonus | +56%/day | ride now | core | news-volume | 25 samples | https://news.google.com/search?q=Wall%20Street%20bonus |
-| SPIKE | Wall Street layoffs | +129%/day | ride now | core | news-volume | 25 samples | https://news.google.com/search?q=Wall%20Street%20layoffs |
-| EARLY | $LMT | +562%/day | ride now | near | stocktwits | 13 samples | https://stocktwits.com/symbol/LMT |
-| EARLY | $ZEC.X | +118%/day | ride now | near | stocktwits | 18 samples | https://stocktwits.com/symbol/ZEC.X |
-| EARLY | $BHVN | +110%/day | ride now | near | stocktwits | 20 samples | https://stocktwits.com/symbol/BHVN |
-| EARLY | $OKTA | +296%/day | ride now | near | ticker | 17 samples | https://finance.yahoo.com/quote/OKTA |
-| EARLY | $SPY | +827%/day | ride now | near | ticker | 11 samples | https://finance.yahoo.com/quote/SPY |
+| SPIKE | Goldman Sachs | +230%/day | ride now | core | news-volume, news-name | 25 samples | https://news.google.com/search?q=Goldman%20Sachs |
+| EARLY | SpaceX | +832%/day | ride now | core | news-name | 18 samples | https://news.google.com/search?q=SpaceX |
+| SPIKE | Wall Street | +566%/day | ride now | core | news-name | 25 samples | https://news.google.com/search?q=Wall%20Street |
+| EARLY | NASDAQ | +686%/day | ride now | core | news-name | 23 samples | https://news.google.com/search?q=NASDAQ |
+| EARLY | JPMorgan Chase | +85%/day | ride now | core | news-name | 25 samples | https://news.google.com/search?q=JPMorgan%20Chase |
+| EARLY | $CRWD | +1280%/day | ride now | near | stocktwits, ticker | 17 samples | https://stocktwits.com/symbol/CRWD |
+| SPIKE | finance internship | +57%/day | ride now | core | news-volume | 25 samples | https://news.google.com/search?q=finance%20internship |
+| SPIKE | Wall Street bonus | +64%/day | ride now | core | news-volume | 25 samples | https://news.google.com/search?q=Wall%20Street%20bonus |
+| SPIKE | Wall Street layoffs | +130%/day | ride now | core | news-volume | 25 samples | https://news.google.com/search?q=Wall%20Street%20layoffs |
+| EARLY | JPM | +68%/day | ride now | core | news-name | 20 samples | https://news.google.com/search?q=JPM |
+| EARLY | $PLTR | +1109%/day | ride now | near | stocktwits, ticker | 12 samples | https://stocktwits.com/symbol/PLTR |
+| NEW | Truth Social previews court case | +0%/day | watch / ride | near | bluesky | 1 sample | https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/3b6bd11028f9 |
 
 ## Too late (peaked or fading: do not chase)
 - The Economy Is Breaking Where Nobody Is Looking (PEAK, youtube)
 - Economy of Cuba (PEAK, wikipedia)
 - I Asked a $300K Prop Trader Your Hardest Questions (PEAK, youtube)
+- Hong Kong (PEAK, news-name)
+- $PANW (PEAK, stocktwits, ticker)
 - wall street big board (FADING, autocomplete)
-- $PANW (FADING, ticker)
-- $CBRL (FADING, ticker)
 
-Sources that answered: autocomplete, google-trends, bluesky, yahoo-trending, stocktwits, hackernews, wikipedia, youtube, mastodon, google-news. Signals: autocomplete 73, google-trends 10, bluesky 10, ticker 15, stocktwits 20, youtube 13, news-volume 10, wikipedia 5, mastodon 12, news-name 15.
+Sources that answered: autocomplete, google-trends, bluesky, stocktwits, yahoo-trending, hackernews, youtube, wikipedia, mastodon, google-news. Signals: autocomplete 73, google-trends 10, bluesky 10, stocktwits 20, youtube 59, ticker 15, news-volume 10, hackernews 1, wikipedia 5, mastodon 12, news-name 15.
 

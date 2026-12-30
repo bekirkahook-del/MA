@@ -2534,10 +2534,15 @@ def paths(d):
 
 def build_id(d, spec):
     """Same spec + same voice = same build."""
-    h = hashlib.sha1(json.dumps({k: v for k, v in spec.items() if k not in ('credits', 'title')}, sort_keys=True).encode())
+    h = hashlib.sha1(json.dumps({k: v for k, v in spec.items() if k not in ('credits', 'title', 'own_brand')}, sort_keys=True).encode())   # posting-only keys stay out
     vo = os.path.normpath(os.path.join(d, (spec.get('voice') or {}).get('file') or 'vo.mp3'))
     if os.path.exists(vo):
         h.update(open(vo, 'rb').read())
+    for sh in spec.get('shots', []):   # Dec 30: redrawn boards kept the old id and inherited the old judge's score
+        for k in ('img', 'src'):
+            f = os.path.normpath(os.path.join(d, sh[k])) if sh.get(k) else None
+            if f and os.path.isfile(f):
+                h.update(hashlib.sha1(open(f, 'rb').read()).digest())
     return h.hexdigest()[:8]
 
 
@@ -3523,7 +3528,8 @@ def build_plan(folder, media, day=None, at=None, title=None, caption=None):
                 'publicationDate': {'dateTime': f'{day}T{hhmm}:00', 'timezone': TZ},
                 'firstCommentText': '' if net == 'tiktok' else link}
         if net == 'tiktok':
-            info['tiktokData'] = {'privacyOption': 'PUBLIC_TO_EVERYONE', 'commercialContentOwnBrand': True,
+            info['tiktokData'] = {'privacyOption': 'PUBLIC_TO_EVERYONE', 'commercialContentOwnBrand': spec.get('own_brand', True),   # a pure ranking sells nothing (VIRAL.md)
+                                 
                                   'title': title, 'isAigc': True}
         elif net == 'instagram':
             info['instagramData'] = {'type': 'REEL', 'showReelOnFeed': True, 'isAiGenerated': True}
@@ -4208,6 +4214,17 @@ class Pending(unittest.TestCase):
             now = self.dt.datetime(2026, 12, 29, 9, 0, tzinfo=self.tz)
             self.assertEqual(self.S.scan(r, now=now), [])
             self.assertEqual(self.S.scan(r, now=self.dt.datetime(2027, 1, 9, 9, 0, tzinfo=self.tz)), [])
+
+
+class BuildIdArt(unittest.TestCase):
+    def test_redrawn_image_is_a_new_build(self):
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'boards'))
+            open(os.path.join(d, 'boards', 'b.jpg'), 'wb').write(b'one')
+            spec = {'voice': {'file': 'vo.mp3'}, 'shots': [{'type': 'still', 'img': 'boards/b.jpg'}]}
+            a = pipeline.build_id(d, spec)
+            open(os.path.join(d, 'boards', 'b.jpg'), 'wb').write(b'two')
+            self.assertNotEqual(a, pipeline.build_id(d, spec))
 
 
 if __name__ == '__main__':

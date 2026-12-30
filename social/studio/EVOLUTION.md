@@ -122,3 +122,4 @@ over time". One row per change. Measure before and after on the same test line (
 | 2026-12-29 | vstudio schedule: v2b/v1-x folders get their kind's slot; FB REEL gets facebookData.isAiGenerated | pay ladder planned at noon; FB echoed isAiGenerated false | Schedule tests |
 | 2026-12-29 | vstudio pending (scan) + schedule --date/--at re-plan for missing networks only + SessionStart hook + hourly FINISHER task | 2 lost 6 PM slots after restarts | Pending tests (4) |
 | 2026-12-29 | APOLLO | ZEUS specs ship color shots with only a 'todo' note and no card: gs-bigten-vs-sec rendered 12 s of blank screen; Dec 30 gs-california has 9 more | preflight FAILs (E1) a color shot still marked todo; C2 'under the like/share buttons' now names the card | vstudio/preflight.py, videom8.py |
+| 2026-12-30 | build id hashes shot art; spec own_brand (TikTok brand label) kept out of the id | redrawn California boards inherited the 95 of the old build | BuildIdArt test |

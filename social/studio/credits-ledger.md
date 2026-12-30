@@ -64,3 +64,4 @@ Balance check = 242,266 limit minus account_get_usage character_count.
 | 2026-12-27 | HERMES (Bekir: spend leftover before the Dec 30 reset): Patriot + A-10 RANKED voice 324; January RANKED bank 16 scripts x 2 Liam takes ~6,100; series Ep 12-20 narration (Magellan) + 20 character lines, 2 takes each ~3,050 | ~9,470 | 47,311 left (measured 03:15Z Dec 28) |
 | 2026-12-28 | ATHENA v2b ib-pay-ladder: Liam voice 238; 0 new stills | 238 | ~47,000 |
 | 2026-12-29 | APOLLO | 0 | gs-bigten-vs-sec (Jan bank take) |
+| 2026-12-30 | ATHENA v2 gs-california: voice from HERMES bank (0); 0 stills | 0 | - |

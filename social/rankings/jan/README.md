@@ -16,7 +16,7 @@ Queue (best first; states are what our RANKED data says sells: regional "Jake wa
 | 2 | gs-best-value | top-25 school for $6,436 in-state | 36.0 / 36.6 s |
 | 3 | gs-priciest | priciest school isn't Wharton (USC) | 35.5 / 35.8 s |
 | 4 | gs-california (IN USE Dec 30 6 PM, take 1) | 13 CA schools, Stanford not on the list | 35.5 / 36.0 s |
-| 5 | gs-massachusetts | 8 MA schools, Harvard not on the list | 32.7 / 28.7 s |
+| 5 | gs-massachusetts (IN USE Dec 31 noon, take 1) | 8 MA schools, Harvard not on the list | 32.7 / 28.7 s |
 | 6 | gs-texas | 9 TX schools, UT Austin #1 | 30.7 / 30.7 s |
 | 7 | gs-new-york | 13 NY schools, is NYU the best? | 33.9 / 32.4 s |
 | 8 | gs-sat-vs-rank | W&L SATs vs a #129 rank | 35.2 / 39.1 s |

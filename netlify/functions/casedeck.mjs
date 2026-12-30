@@ -17,13 +17,15 @@ const GUIDE = {
   ib: "The reader is the client: a founder, CEO or board. Tell them what to do, what the company is worth and how to get the deal closed. Weigh headline value against certainty, name the terms you would push for, and lay out the process.",
   pe: "The reader is your fund's investment committee. Say bid or pass, at what price, and what has to be true to earn the target return. If the returns at this price miss the target, say so plainly and use the most the fund can pay. Every value creation lever must be something management could start in 100 days.",
   hf: "The reader is a portfolio manager with three minutes. Say long or short, the target and the edge: what the market believes, what you believe instead, and the dated event that closes the gap. Being honest about what would prove you wrong wins the room.",
-  er: "The readers are investors and a review committee. Give the rating and 12-month target up front, tie estimates to business drivers, show what is priced in today, and list the risks to the call in both directions.",
+  er: "The readers are investors and a review committee. Give the rating and 12-month target up front, tie estimates to business drivers, show what is priced in today, and list the risks that would make the call wrong: on a Buy only what pushes the stock down, on a Sell only what pushes it up. Good news for the call is never a risk to it.",
   rx: "The reader is the board (or a creditor group) of a company that cannot carry its debt. Be clear about how much debt the business can support, which claim is the fulcrum, how long the cash lasts, and which path (out-of-court exchange, amend and extend, prepackaged or full Chapter 11, sale) gets enough creditors to agree. Always give a fallback.",
   mc: "The reader is the client's CEO. Answer the question first, then prove it with three reasons that do not overlap. Compare real options on the same criteria, show the economics, and end with a plan that has owners and early results.",
 };
 // Rules of the trade the AI got wrong in real tests (Dec 25). Used when writing and again when checking.
 // Dec 27: a bull case said older gyms "reach" 31% margins when the case says they already earn that and the newer gyms are the ones behind
 const GROUPS = "When a case gives two groups different figures, the group that already has the better one can't be the one that reaches it: say the lagging group catches up.";
+// Dec 29: the same case gave a $66.60 bull one run and $59.20 the next, because the AI picked its own multiple from a 14x to 18x range
+const MULTS = "If the case gives a range of earnings multiples (what rivals trade at, say) and no multiple for a case, use the top of the range for Bull, the midpoint for Base and the bottom for Bear.";
 const KNOW = {
   ib: "An all-cash bid is not a certain bid: if it needs an antitrust review, that review is its weakness, never its strength. An earnout is only paid if its target is met. A deal is accretive when the buyer's earnings per share go up.",
   pe: "Paying a lower price raises the return and paying more lowers it. A higher exit multiple than the entry multiple is a bet, not a plan. EBITDA margin and EBITDA growth are different things.",
@@ -135,7 +137,7 @@ Return JSON {"scores":[{"s":number,"why":string}] (same order as the criteria),"
 };
 const EXTRA = {
   ib: "Put each valuation method the case gives in methods. A bid's value is its full headline value; cash is only what is paid at closing.",
-  hf: "Give three cases named Bull, Base and Bear whose odds add up to 100. " + GROUPS, er: "Give three cases named Bull, Base and Bear whose odds add up to 100. " + GROUPS,
+  hf: "Give three cases named Bull, Base and Bear whose odds add up to 100. " + MULTS + " " + GROUPS, er: "Give three cases named Bull, Base and Bear whose odds add up to 100. " + MULTS + " " + GROUPS,
   rx: "List debt from first paid to last paid. Claims that rank equally get the same rank number. Leave spare cash and bankruptcy costs blank unless the case states them.",
   mc: "Use pl only when the case compares profit in two periods, and list every revenue and cost line so they add up to profit. Use size only when the case asks how big a market is. Use opts for choices the case puts a cost or yearly gain on.",
 };

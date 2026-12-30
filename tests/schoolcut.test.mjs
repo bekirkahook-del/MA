@@ -11,7 +11,10 @@ const gone = cutGuides();
 
 test("every school's private equity, hedge fund, consulting and trading page is behind a forced redirect", () => {
   assert.equal(schools.length, 210);
-  assert.equal(rules.length, 840);
+  assert.equal(rules.length, 1680); // each page twice: /guides/x/ and /guides/x/index.html
+  const to = Object.fromEntries(rules.map(r => [r[0], r[1]]));
+  for (const g of gone) assert.equal(to[`/guides/${g}/index.html`], to[`/guides/${g}/`], g);
+  assert.ok(rules.every(r => r[2] === "301!"));
   assert.equal(gone.size, 840); // "301!" on every line: without the "!" Netlify would serve the old file
   for (const s of schools) {
     for (const k of CUT) assert.ok(gone.has(`${s}-${k}`), `${s}-${k} is live again`);

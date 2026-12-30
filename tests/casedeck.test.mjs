@@ -171,6 +171,13 @@ test("stock desks are told which group still has to catch up, when reading, writ
     for (const t of [prompts.facts(p), prompts.storyline(p), prompts.slides({ ...p, deck: DECK, idx: [1] }), prompts.proof({ ...p, lines: ["x"] })]) assert.match(t, /say the lagging group catches up/, track); }
 });
 
+test("stock desks take their multiples from the case's range the same way every time, and never call good news a risk", () => {
+  for (const track of ["hf", "er"]) { const p = parseInput({ action: "storyline", track, text: CASE, n: 8 });
+    assert.match(prompts.facts(p), /top of the range for Bull, the midpoint for Base and the bottom for Bear/, track); }
+  const p = parseInput({ action: "storyline", track: "er", text: CASE, n: 8 });
+  for (const t of [prompts.storyline(p), prompts.slides({ ...p, deck: DECK, idx: [1] })]) { assert.match(t, /Good news for the call is never a risk to it/); assert.doesNotMatch(t, /in both directions/); }
+});
+
 test("calculated results reach the prompts, and assumptions are called assumptions", () => {
   const p = parseInput({ action: "slides", track: "pe", text: CASE, idx: [1], deck: { ...DECK, slides: [{}, { h: "Returns", type: "returns" }] },
     model: { f: { ebitda: { v: 135, src: "x" }, growth: { v: 6, src: "x" }, entry: { v: 11, src: "x" }, leverage: { v: 5.5, src: "x" }, rate: { v: 8, src: "x" }, exit: { v: 10, src: "" }, capex: { v: 45, src: "x" } } } });

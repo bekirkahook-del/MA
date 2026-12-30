@@ -22,7 +22,7 @@ Log every send in `sent.csv`. Run the gate before every send: `node social/godsq
 - Dec 27: it also refuses a lead with no fresh proof. The morning of a send: `git pull` in both repos, then `node social/godsquad/leads/prove.mjs webassociates <email>` for each address, then the gate.
 
 ## Dec 28, 2026: who, what and how now
-- Who: trades and remodelers with a fault on their own site, plus partners. Not home bakers, vintage or gift shops (too small to pay). Brief: private repo `dueback-app/tools/godsquad/data/research/2026-12-28-webassociates.md`.
+- Who: trades and remodelers with a fault on their own site, plus partners. Finder (Dec 29): dueback-app `tools/godsquad/find-faults.ts`, then `phone-check.cjs`. Not home bakers, vintage or gift shops (too small to pay). Brief: private repo `dueback-app/tools/godsquad/data/research/2026-12-28-webassociates.md`.
 - Email shape: the fault in one line -> how to fix it themselves -> we do it free (first 20 projects) -> one question. Max 120 words with the footer (gate). Never claim lost calls or how long it has been broken.
 - Re-open the page on a phone the morning of the send. Fixed already = mark the lead lost, no email.
 - Max 3 a day: this inbox also sends DueBack's 10.

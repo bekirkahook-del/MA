@@ -69,7 +69,8 @@ def build_plan(folder, media, day=None, at=None, title=None, caption=None):
                 'publicationDate': {'dateTime': f'{day}T{hhmm}:00', 'timezone': TZ},
                 'firstCommentText': '' if net == 'tiktok' else link}
         if net == 'tiktok':
-            info['tiktokData'] = {'privacyOption': 'PUBLIC_TO_EVERYONE', 'commercialContentOwnBrand': True,
+            info['tiktokData'] = {'privacyOption': 'PUBLIC_TO_EVERYONE', 'commercialContentOwnBrand': spec.get('own_brand', True),   # a pure ranking sells nothing (VIRAL.md)
+                                 
                                   'title': title, 'isAigc': True}
         elif net == 'instagram':
             info['instagramData'] = {'type': 'REEL', 'showReelOnFeed': True, 'isAiGenerated': True}

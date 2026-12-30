@@ -1,0 +1,11 @@
+{
+ "fails": [
+  {
+   "item": "C1",
+   "t": 17.2,
+   "why": "caption sits on the bottom chart row (row 129) at 5, 7, 15, 17 s"
+  }
+ ],
+ "best": "19 s Berkeley #3 lights up on the full 13-school board",
+ "worst": "5-17 s captions cover the last row; #83 tier never read aloud"
+}

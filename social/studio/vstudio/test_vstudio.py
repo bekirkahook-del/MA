@@ -572,5 +572,16 @@ class Pending(unittest.TestCase):
             self.assertEqual(self.S.scan(r, now=self.dt.datetime(2027, 1, 9, 9, 0, tzinfo=self.tz)), [])
 
 
+class BuildIdArt(unittest.TestCase):
+    def test_redrawn_image_is_a_new_build(self):
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'boards'))
+            open(os.path.join(d, 'boards', 'b.jpg'), 'wb').write(b'one')
+            spec = {'voice': {'file': 'vo.mp3'}, 'shots': [{'type': 'still', 'img': 'boards/b.jpg'}]}
+            a = pipeline.build_id(d, spec)
+            open(os.path.join(d, 'boards', 'b.jpg'), 'wb').write(b'two')
+            self.assertNotEqual(a, pipeline.build_id(d, spec))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1, warnings='ignore')

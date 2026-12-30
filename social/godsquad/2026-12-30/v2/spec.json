@@ -44,49 +44,53 @@
    "punch": "w:them."
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c1.jpg",
    "at": "w:Cal-0.05",
-   "board": "California map board: Cal Poly + San Francisco T-129"
+   "move": "push"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c2.jpg",
    "at": "w:Claremont-0.05",
-   "board": "Claremont McKenna T-101"
+   "move": "push"
   },
   {
-   "type": "color",
-   "at": "w:McKenna-0.05",
-   "board": "Claremont McKenna tile lands"
-  },
-  {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c3.jpg",
    "at": "w:San#2-0.05",
-   "board": "San Diego State + Pepperdine T-72"
+   "move": "push"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c4.jpg",
    "at": "w:Santa-0.05",
-   "board": "Santa Clara T-58"
+   "move": "push"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c5.jpg",
    "at": "w:UC-0.05",
-   "board": "UC San Diego T-50"
+   "move": "push"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c6.jpg",
    "at": "w:UC#2-0.05",
-   "board": "UC Irvine T-31"
+   "move": "push"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c7.jpg",
    "at": "w:USC-0.05",
-   "board": "USC #11"
+   "move": "punch",
+   "punch": "w:one"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c8.jpg",
    "at": "w:Berkeley-0.05",
-   "board": "Berkeley #1 in CA, #3 in America (gold)"
+   "move": "push"
   },
   {
    "type": "still",
@@ -138,166 +142,6 @@
     "mnaprep.com/play",
     "Level 1 \u00b7 5 min \u00b7 free to start"
    ]
-  },
-  {
-   "kind": "text",
-   "from": "w:Cal-0.05",
-   "to": "w:Claremont-0.05",
-   "lines": [
-    [
-     "T-129",
-     120,
-     "yel"
-    ],
-    [
-     "CAL POLY \u00b7 SAN FRANCISCO",
-     52,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business \u00b7 ties share a rank"
-  },
-  {
-   "kind": "text",
-   "from": "w:Claremont-0.05",
-   "to": "w:McKenna-0.05",
-   "lines": [
-    [
-     "T-101",
-     120,
-     "yel"
-    ],
-    [
-     "CLAREMONT MCKENNA",
-     52,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business \u00b7 ties share a rank"
-  },
-  {
-   "kind": "text",
-   "from": "w:McKenna-0.05",
-   "to": "w:San#2-0.05",
-   "lines": [
-    [
-     "T-101",
-     120,
-     "yel"
-    ],
-    [
-     "CLAREMONT MCKENNA",
-     52,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business \u00b7 ties share a rank"
-  },
-  {
-   "kind": "text",
-   "from": "w:San#2-0.05",
-   "to": "w:Santa-0.05",
-   "lines": [
-    [
-     "T-72",
-     120,
-     "yel"
-    ],
-    [
-     "SAN DIEGO STATE \u00b7 PEPPERDINE",
-     52,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business \u00b7 ties share a rank"
-  },
-  {
-   "kind": "text",
-   "from": "w:Santa-0.05",
-   "to": "w:UC-0.05",
-   "lines": [
-    [
-     "T-58",
-     120,
-     "yel"
-    ],
-    [
-     "SANTA CLARA",
-     52,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business \u00b7 ties share a rank"
-  },
-  {
-   "kind": "text",
-   "from": "w:UC-0.05",
-   "to": "w:UC#2-0.05",
-   "lines": [
-    [
-     "T-50",
-     120,
-     "yel"
-    ],
-    [
-     "UC SAN DIEGO",
-     52,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business \u00b7 ties share a rank"
-  },
-  {
-   "kind": "text",
-   "from": "w:UC#2-0.05",
-   "to": "w:USC-0.05",
-   "lines": [
-    [
-     "T-31",
-     120,
-     "yel"
-    ],
-    [
-     "UC IRVINE",
-     52,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business \u00b7 ties share a rank"
-  },
-  {
-   "kind": "text",
-   "from": "w:USC-0.05",
-   "to": "w:Berkeley-0.05",
-   "lines": [
-    [
-     "#11",
-     120,
-     "yel"
-    ],
-    [
-     "USC",
-     52,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business \u00b7 ties share a rank"
   }
  ],
  "sfx": [
@@ -324,5 +168,6 @@
    "Berkeley.",
    "America."
   ]
- }
+ },
+ "own_brand": false
 }

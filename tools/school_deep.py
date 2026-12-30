@@ -132,7 +132,7 @@ def size(s):
         t.append(f"Its finance master’s program ({d['ms']:,} degrees that year) is a second way in if junior-year recruiting does not work out.")
     lead = "finance" if d["fin"] >= 10 else "economics" if d["eco"] >= 10 else "business"
     return wrap("size", f"<h2>How many {n} students compete for finance jobs?</h2><p>{' '.join(t)}</p>"
-                f'<p style="font-size:13px;color:#4A5672">Source: <a href="https://nces.ed.gov/collegenavigator/?id={S[s]["id"]}" rel="nofollow">College Navigator</a>, US Department of Education. Counts second majors.</p>')
+                f'<p style="font-size:13px;color:#4A5672">Source: US Department of Education, IPEDS completions, counting second majors. <a href="https://nces.ed.gov/collegenavigator/?id={S[s]["id"]}" rel="nofollow">College Navigator</a> shows the latest year and first majors only, so its numbers differ.</p>')
 
 
 def bold(t):

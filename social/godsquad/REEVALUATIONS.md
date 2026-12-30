@@ -322,3 +322,9 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Root cause: the plan (schedule.json) survived, but nothing resumes it between runs: only the 05:07 ATHENA trigger looks, and it re-plans instead of creating at once.
 - Change: create TikTok in the same turn as the judge save (no git push in between); ARGUS/HERMES should run `vstudio next` on any folder with a schedule.json and fewer than 3 ids and finish it (they have the same tools). Logged for HEPHAESTUS: a `vstudio pending` list for all dates.
 - 7-day test: zero judged videos older than 2 h without 3 ids (check runs.log + `vstudio ahead`).
+
+## 2026-12-30 ARGUS: AM judge run lost to a worker restart
+- Facts: the 8:41 AM ET run was cut off mid-judging by a worker restart. md-10x (with a banned Jake-at-MD text card) published at 11:50/12:00 without a verdict.
+- Root cause: the judge has one window per slot. A crash between the trigger and the 12 PM post leaves no second look. Directors can also schedule past the brief's flags ("ZEUS: HERMES/ARGUS decide") and nothing blocks them.
+- One change: the 3:41 PM run now re-checks the whole day. Anything still unpublished gets judged even if judge.md has no AM entry. Directors: a brief line that says "ARGUS decides" means the post is not scheduled until judge.md has a PASS for it.
+- 7-day test: Dec 31 to Jan 6. 0 videos published without a judge.md line.

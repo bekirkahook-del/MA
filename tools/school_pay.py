@@ -153,7 +153,8 @@ def section(s):
     if v["grad"]:
         f.append(f"{round(v['grad'] * 100)}% of full-time freshmen finish within six years.")
     if f:
-        out.append("<p><b>School facts:</b> " + " ".join(f) + "</p>")
+        # SAT, net price and graduation rate are college-admissions facts: only the pages with no pay data show them
+        out.append(f"<p>{f[0]}</p>" if m else "<p><b>School facts:</b> " + " ".join(f) + "</p>")
     note = f"Source: {link}, US Department of Education, {CO['release']}."
     if m:
         note += " All working grads with federal aid, not just bankers."

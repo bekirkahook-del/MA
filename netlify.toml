@@ -201,6 +201,18 @@
   force = true
 
 [[redirects]]
+  from = "/tools/school_deep.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/school_deep_data.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
   from = "/tools/school_pay.py"
   to = "/404.html"
   status = 404

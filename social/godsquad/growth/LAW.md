@@ -56,7 +56,7 @@ North star = **new accounts per week** (auth.users, mailinator excluded). Second
 - A step that needs his login or a new account goes under BLOCKERS in LOG.md, then work around it.
 
 ## Iron laws (other people and safety; autonomy never waives these, per CLAUDE.md)
-1. Email: Mon-Fri 9am-4pm ET only (`outreachWindow()` in `tools/bots/ops.mjs`), max **9 a day** (first emails + bumps together), **1 email per organization ever, 2 organizations per school ever**, 1 bump max, opt-out line + mailing address on every email, never anyone in `state/suppressed.json`, `tools/bots/state/outreach-suppressed.json` or the CLAUDE.md "Never email" list. `growth.mjs gate` must PASS before every send. Gmail `in:sent to:<email>` check before every first email.
+1. Email: sends start at 11:00 AM ET (Bekir, Dec 29, 2026: "every email goes out at 11 a.m."), Mon-Fri 9am-4pm ET only (`outreachWindow()` in `tools/bots/ops.mjs`), max **9 a day** (first emails + bumps together), **1 email per organization ever, 2 organizations per school ever**, 1 bump max, opt-out line + mailing address on every email, never anyone in `state/suppressed.json`, `tools/bots/state/outreach-suppressed.json` or the CLAUDE.md "Never email" list. `growth.mjs gate` must PASS before every send. Gmail `in:sent to:<email>` check before every first email.
 2. Only emails that the person or org **publishes** (club site, faculty page, career center page), with the source URL saved. Never guess, never scrape private emails, never buy lists. Never email students who aren't club officers, never minors (high school = teachers and advisors on the school's staff page only).
 3. Never invent numbers, quotes, user counts, testimonials or results. Say "free to start" (Pro exists), never "free", "no paywall" or "fully free". Never promise jobs, offers, interviews or grades.
 4. Never sign in as Bekir, type passwords or create accounts in his name. Never post from his personal accounts. No Quora, no YouTube posts, no Pinterest.
@@ -96,5 +96,5 @@ North star = **new accounts per week** (auth.users, mailinator excluded). Second
 Scheduled tasks made from a cloud session can't carry connectors, so each bot fires into its own persistent home session (holds the account's connectors: Gmail, Supabase, Exa).
 | Bot | Home session | Task | When (ET) |
 |---|---|---|---|
-| PROMETHEUS + ARTEMIS + PEITHO (outreach) | see `WIRING.md` | see `WIRING.md` | Mon-Fri 12:03 PM |
+| PROMETHEUS + ARTEMIS + PEITHO (outreach) | see `WIRING.md` | see `WIRING.md` | Mon-Fri 12:03 PM (to move to 11:00 AM, Bekir Dec 29) |
 | PROMETHEUS + HELIOS / NIKE / DEMETER (site) | see `WIRING.md` | see `WIRING.md` | daily 1:17 AM |

@@ -4,7 +4,7 @@
 
 ## JAKE ANALYST SERIES SCRAPPED (Bekir, Dec 27, 2026; BEATS EVERYTHING BELOW)
 - "Completely scrap that whole series." No Jake-the-analyst episodes, skits or stories, on any network. Never un-draft Ep 10 or Ep 11, never build Ep 12+.
-- What we make instead, and how we pick it from our own numbers: `social/godsquad/VIRAL.md`. **It beats every count, mix, slot and format line in this file:** 2 LIST photo posts + 2 ranking videos a day (4-5 posts per network with the queued skyline ads), not 6, and no study-tip carousels or quizzes.
+- What we make instead, and how we pick it from our own numbers: `social/godsquad/VIRAL.md`. **It beats every count, mix, slot and format line in this file:** 2 LIST photo posts + 2 ranking videos a day (plus what ORDERS adds; at most 8 a day on TikTok @bluechipfinancial, all businesses together, no minimum (Bekir, Dec 29, 2026: "MAKE THE CAP 8")), and no study-tip carousels or quizzes.
 - LIST photo posts are the one exception to "always link the website": no link or pitch in the caption, link in the IG/FB first comment.
 
 ## VOICE (Bekir, Dec 25, 2026: "appeal to people my age and take our humor and relatability up a notch"; BEATS older tone lines)
@@ -46,7 +46,7 @@ Goal: each day has **10 posts total, from 12:00pm to 11:00pm ET: 4 Blue Chip ran
 
 
 ## 2 VIDEOS A DAY, 5X QUALITY (Bekir, 2026-12-07: "lets do 2 vids from now on but double the video quality" / "or quintuple"; BEATS EVERY COUNT AND QUALITY RULE BELOW)
-- **Videos = exactly 2 a day, held to the 5x bar below.** (Bekir, 2026-12-07: "keep the slides and quizzes".) Slides and quizzes stay: they fill the other 4 slots so each platform still gets 6 posts a day (2:00, 4:00, 8:00, 10:00 PM ET), at the normal 80/100 RUBRIC bar. Route quizzes and tiered interview Qs mainly to TikTok, where they win; on IG/FB prefer RANKED/explainer carousels. Replaces the 3-4/day, 10/day and 5/day rules below; the 6/day count stays.
+- **Videos = exactly 2 a day, held to the 5x bar below.** (Bekir, 2026-12-07: "keep the slides and quizzes".) Slides and quizzes stay: they can fill open slots (no daily minimum), at the normal 80/100 RUBRIC bar. Route quizzes and tiered interview Qs mainly to TikTok, where they win; on IG/FB prefer RANKED/explainer carousels. Replaces the 3-4/day, 10/day and 5/day rules below; the count rule is POST COUNT below.
 - **Formats: winners only** (see `winners.md`): video 1 = Jake character story (a moment students live through), video 2 = RANKED schools or a big live market/deal story. Max 1 test format a week.
 - **Video slots: 12:00 PM and 6:00 PM ET.** Routing from the platform scoreboard: Jake + RANKED -> TikTok, IG Reel, FB Reel; market news -> also YouTube Short.
 - **The 5x bar** (on top of RUBRIC.md 80/100; every item pass/fail):
@@ -82,14 +82,14 @@ Goal: each day has **10 posts total, from 12:00pm to 11:00pm ET: 4 Blue Chip ran
 - **Pinterest is dropped completely.** Never post, schedule or un-draft anything on Pinterest. Ignore every Pinterest line in this file. TikTok stays.
 - **Every caption link carries tags** so sign-ups can be traced to posts: `mnaprep.com/?utm_source=tiktok|instagram|facebook&utm_campaign=<topic-slug>` (1-3 lowercase words joined by hyphens, e.g. `dcf`, `superday-mistakes`). The sign-up wall reads the topic and shows "From the video: <topic>". Full policy: Project doc `claude/policy-ps2-only-nov28.md`.
 
-## POST COUNT: EXACTLY 6 A DAY PER PLATFORM (Bekir, 2026-11-28: "Cap is 6 and minimum is 6")
-Every day, each platform (TikTok, Instagram and the rest) gets exactly 6 posts: 6 is both the minimum and the maximum. This overrides every other count in this file, the daily run prompts ("max 4 TikToks", "3-4 posts"), QUALITY-NOTES.md and the socials playbook. Fill any day under 6; never schedule more than 6. The 80/100 gate still applies: if a post fails and can't be fixed, replace it with another 80+ post rather than posting filler, and report any day that still ends under 6.
+## POST COUNT: 8 A DAY AT MOST ON TIKTOK (Bekir, Dec 29, 2026: "MAKE THE CAP 8")
+TikTok @bluechipfinancial gets 8 posts a day at most, BlueChip and MA counted together. Other platforms keep their cap of 6. There is no minimum: what to post is the day table in `social/godsquad/VIRAL.md`. This replaces the Nov 28 "exactly 6" rule and overrides every other count in this file, the daily run prompts ("max 4 TikToks", "3-4 posts"), QUALITY-NOTES.md and the socials playbook. Never go over the cap, and never fill a day just to reach it. The 80/100 gate still applies: if a post fails and can't be fixed, replace it with another 80+ post or leave the slot empty.
 
 ## PRE-FLIGHT BOTS: run BEFORE scheduling (Nov 28, fix the gate's top fails up front)
 Most Nov 27-28 gate fails were the same 5 things: no mnaprep.com/first comment (F2), posts < 2 h apart (F3), quiet audio (D2), dark first frame (B1), unsourced "most people" claims (A2). Run these on every post before it goes to Metricool:
 1. `python3 social/studio/fix.py <video.mp4> --kind punch|story`: auto-fixes loudness (-14 LUFS, -1.5 dBTP) and dark lead-ins, flags wrong size (rebuild, never upscale) and slow pacing, then runs qa.py. Post the `.fixed.mp4`.
 2. `python3 social/studio/copygate.py posts.json`: post text gate (CTA in last 3 lines, first comment on IG/FB/YT, pin link, crowd claims, AI label) + hook score. Hook must be 4/5+.
-3. `python3 social/studio/slots.py plan.txt`: exactly 6 per platform, 2 h apart, video near 6 PM. Default slots: 12, 14, 16, 18 (video), 20, 22.
+3. `python3 social/studio/slots.py plan.txt`: 8 at most on TikTok, 6 on the rest, 2 h apart, video near 6 PM. Default slots: 12, 14, 16, 18 (video), 20, 22.
 4. Mondays only: `social/SCOUT.md` (trends + outlier hooks, free web sources only, no vidIQ; log in `social/trends.md`).
 Then score the human items on RUBRIC.md as usual. Safe zone (C2) stays a contact-sheet check.
 

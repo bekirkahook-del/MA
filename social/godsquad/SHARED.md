@@ -11,19 +11,19 @@ Read this before you post, email or queue a site update for any of the three. La
 | | BlueChip | MA (mnaprep.com) | TikTok deals |
 |---|---|---|---|
 | Sells | its own shirts and templates | Pro and the Season Pass | other brands' products, for commission |
-| Social accounts | the TikTok Shop on @bluechipfinancial | @bluechipfinancial on TikTok (daily posts), @mnaprep on Instagram, the connected Facebook page | **PROPOSED:** @shopthedeal only. Bekir has not picked the account |
+| Social accounts | the TikTok Shop on @bluechipfinancial | @bluechipfinancial on TikTok (daily posts), @mnaprep on Instagram, the connected Facebook page | LIVE: every account we have (Bekir, Dec 29, 2026: "We're going to try to be an affiliate on every account that we have, and we'll accept any affiliate that we can get") |
 | People it may contact | store buyers only | site sign-ups and its own lead book | nobody |
 | State | asleep: the store returns 402, so nothing can be bought on it [store/LOG.md] | live | no affiliate posts queued |
 
-Never mix brands, accounts, contact lists, content or money. No business emails another one's list. Lessons and numbers are free to share.
-No affiliate video goes on any account until Bekir picks one.
+Never mix brands, contact lists or money. Accounts are shared only as the table says. No business emails another one's list. Lessons and numbers are free to share.
+Affiliate posts take a free slot, count toward that account's post cap, and are marked as paid promotion. Never on Bekir's personal YouTube [CLAUDE.md].
 
 ## Posting slots (America/New_York)
 @bluechipfinancial does two jobs, so MA and BlueChip share one queue there. Instagram and Facebook run 10 minutes after TikTok.
 
 | TikTok time | Owner | What | Status |
 |---|---|---|---|
-| 10:00 AM | BlueChip | one shirt video a day | **PROPOSED.** Only the Dec 31 one is queued |
+| 10:00 AM | BlueChip | one shirt video a day | **PROPOSED** as a daily slot. LIVE: the first one, Dec 30 (Bekir, Dec 29: "post our first shirt video tomorrow") |
 | 12:00 PM | MA | school RANKED video | LIVE [VIRAL.md] |
 | 2:10 PM | MA | skyline image ad, ends Dec 31 | LIVE [VIRAL.md] |
 | 4:55 PM | MA | list photo post | LIVE [VIRAL.md] |
@@ -34,10 +34,12 @@ No affiliate video goes on any account until Bekir picks one.
 
 - **Before you schedule:** open the queue for that account and day. A taken slot is not yours, whichever business took it.
 - **Late MA video:** next free time up to 9:20 PM, else the next day [README.md].
-- **Posts a day:** LIVE is 4 to 5 per network, and ORDERS can add a list [VIRAL.md]. **PROPOSED:** 6 a day at most on @bluechipfinancial, all businesses counted together.
+- **Posts a day:** LIVE: 8 a day at most on TikTok @bluechipfinancial, all businesses counted together (Bekir, Dec 29, 2026: "MAKE THE CAP 8") [VIRAL.md]. 8 is a ceiling, not a target: the table above is the plan, and an empty slot stays empty.
 - **Shirt posts** need a shirt that can be bought. Check the product link first. While the store is closed, send nobody to it [store/LAW.md].
 
 ## Emails
+**LIVE: emails go out at 11:00 AM ET** (Bekir, Dec 29, 2026: "every email goes out at 11 a.m."). The day's sends start then and stay 4+ minutes apart. **Not changed yet:** the scheduled runs still start at their old times (MA 12:03 PM, DueBack 9:13 AM). They are set outside this repo.
+
 | Business | Limit | Status |
 |---|---|---|
 | MA | 9 a day, first emails and bumps together, 4 of them kept for new leads. Mon-Fri 9 AM to 4 PM ET, 4+ minutes apart. `growth.mjs gate` must PASS | LIVE [growth/LAW.md] |
@@ -58,7 +60,6 @@ No affiliate video goes on any account until Bekir picks one.
 ## Where the Dec 29 plan and the repo differ (repo kept)
 | Topic | Plan | Repo rule in force |
 |---|---|---|
-| Posts a day on @bluechipfinancial | 6 at most | 4 to 5, plus any list ORDERS adds |
 | 10:00 AM slot | daily shirt video | no such slot |
 | BlueChip email | gets its own Gmail | the store sends no email |
 | Jan 1 email | none | allowed, it is a Friday |

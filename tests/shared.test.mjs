@@ -20,3 +20,7 @@ test("one post cap everywhere: 8 a day on TikTok (Bekir, Dec 29: MAKE THE CAP 8)
   assert.match(read("social/studio/slots.py"), /'tiktok': 8/);
   for (const f of ["social/DAILY.md", "social/QUALITY-NOTES.md", "social/winners.md", "social/godsquad/VIRAL.md", ".claude/agents/socials.md"]) assert.doesNotMatch(read(f), /exactly 6 (a day|posts|per)|4-5 posts|still gets 6 posts|Max 4\/day/i, f);
 });
+test("11 AM emails and affiliate posts on every account (Bekir, Dec 29)", () => {
+  assert.ok(page.includes("LIVE: emails go out at 11:00 AM ET")); assert.ok(page.includes("LIVE: every account we have")); assert.doesNotMatch(page, /@shopthedeal only/);
+  assert.ok(read("CLAUDE.md").includes("starting at 11:00am ET")); assert.ok(read("social/godsquad/growth/LAW.md").includes("sends start at 11:00 AM ET"));
+});

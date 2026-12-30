@@ -10,10 +10,16 @@ Every card text is the first sentence of the store's own listing, so the page ne
 listing does. Prices come from the store at build time: rerun after any price change.
 Clicks fire the funnel events shop_click + shop_<key> (owner stats page, via js/grow.js maEv).
 
-  python3 tools/shop_build.py            # fetch live list, rebuild everything
-  python3 tools/shop_build.py --offline  # reuse tools/bots/state/shop/products.json
+The store decides open or closed: if it answers 402 (Shopify bill unpaid), every store link comes off the
+site (closed notice on /shop/, empty /links/ block, empty guide boxes). Once the store loads again, the same
+command puts everything back with live prices. Any other store error changes nothing.
+After either one: python3 tools/llms_build.py, then stage.
+
+  python3 tools/shop_build.py            # check the store, then show or hide everything
+  python3 tools/shop_build.py --hide     # hide without checking
+  python3 tools/shop_build.py --offline  # rebuild from tools/bots/state/shop/products.json (refused while hidden)
 """
-import html, json, os, re, sys, urllib.request
+import html, json, os, re, sys, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE = "https://bluechipfinancial.myshopify.com"
@@ -54,11 +60,26 @@ GUIDE_BOX = {
 E = html.escape
 
 
+def hidden():
+    f = os.path.join(ROOT, "shop/index.html")
+    return os.path.exists(f) and "<!--shop-closed-->" in open(f, encoding="utf-8").read()
+
+
 def load():
+    """The store's product list, or None when the store is closed."""
+    if "--hide" in sys.argv:
+        return None
     if "--offline" in sys.argv:
+        if hidden():
+            sys.exit("shop: links are hidden because the store is closed; run without --offline to check it again")
         return json.load(open(CACHE))
     req = urllib.request.Request(STORE + "/products.json?limit=100", headers={"User-Agent": "mnaprep-shop-build"})
-    data = json.load(urllib.request.urlopen(req, timeout=30))
+    try:
+        data = json.load(urllib.request.urlopen(req, timeout=30))
+    except urllib.error.HTTPError as e:
+        if e.code == 402:
+            return None
+        raise
     os.makedirs(os.path.dirname(CACHE), exist_ok=True)
     json.dump(data, open(CACHE, "w"), indent=1)
     return data
@@ -134,6 +155,28 @@ a.c:hover{transform:translateY(-2px);border-color:var(--cobalt)}a.c img{width:10
 """.replace("{{CARDS}}", "\n".join(cards))
 
 
+def build_closed():
+    """/shop/ while the store is closed: same look, no store links, points to our own free templates."""
+    page = build_shop({})
+    page = re.sub(r'<p class="sub">.*?<p class="f">.*?</p>',
+                  '<!--shop-closed--><p class="sub">Our store is closed right now.</p>\n'
+                  '<p class="sub">Need a model today? Our <a href="/tools/excel-templates/">Excel templates</a> are free '
+                  'on this site.</p>', page, flags=re.S)
+    page = re.sub(r"<script>/\* pass the visitor.*?</script>\n", "", page, flags=re.S)
+    return re.sub(r'(<meta name="description" content=")[^"]*', r"\1The M&amp;A Prep store is closed right now.", page)
+
+
+def hide():
+    open(os.path.join(ROOT, "shop/index.html"), "w", encoding="utf-8").write(build_closed())
+    files = [os.path.join(ROOT, "links/index.html")]
+    files += [os.path.join(ROOT, "guides", slug, "index.html") for slug in GUIDE_BOX]
+    for f in files:
+        s = open(f, encoding="utf-8").read()
+        # markers stay, so the next open build knows where each block goes
+        s = re.sub(r"<!--(shop|shopbox)-->.*?<!--/\1-->", r"<!--\1--><!--/\1-->", s, flags=re.S)
+        open(f, "w", encoding="utf-8").write(s)
+
+
 LINKS_BLOCK = """<!--shop--><div class="k">Shop</div>
 <a class="b" href="%s" onclick="%s"><span class="i">📈</span><span>Free stock pitch sheet (Excel)<small>Type 3 numbers, get bear / base / bull targets</small></span></a>
 <a class="b" href="/shop/?utm_source=links"><span class="i">🛍️</span><span>Templates and merch<small>Internship tracker, starter bundle, tees</small></span></a>
@@ -186,6 +229,10 @@ def build_guides(by):
 
 def main():
     data = load()
+    if data is None:
+        hide()
+        print("shop: store closed, all store links hidden")
+        return
     by = {p["handle"]: p for p in data["products"]}
     missing = [h for _, items in GROUPS for h, _ in items if h not in by]
     os.makedirs(os.path.join(ROOT, "shop"), exist_ok=True)

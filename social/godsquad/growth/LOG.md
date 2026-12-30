@@ -8,6 +8,17 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-30 (Wed) PROMETHEUS outreach run #15: 8 sent (6 new leads + 2 bumps)
+**Scoreboard** (Supabase): 42 accounts total, 0 today, 1 in the last 7 d. Email/gso/join visits: 13 all-time (flat since Dec 28, after 12 bumps carrying the tracked link).
+**Replies:** none new since workafterclass (Dec 28, paid only). No opt-outs or bounces.
+**First emails (6, lead book, proof Dec 30, hook-first, gate PASS):** The Pulse (Pete, pulse50; book score 100), Chari Career Hub (chari50), Zawadi Pilipili (zawadi50), Summer Mehdi (summer50), Debby @debbydarez (debby50), Babette @itsbabette (babette50).
+**Held:** Cole Jones (cole@undercurrent.net). It's the same talent agency inbox domain as Angie, who got a bump yesterday, so I'm treating it as one org.
+**Bumps (2):** jack, emily. No creator bumps left due.
+**Watch:** 12 bumps with the gso link, 0 new email visits in 2 days. If still flat on Jan 4, write a reevaluation (test a different bump: one line + the Superday test link).
+**Blockers:** none.
+
+---
+
 ## 2026-12-30 (Wed, 1:20 AM ET) PROMETHEUS site run #22: gate verdict + DEMETER process change
 **Scoreboard:** 42 accounts total, 0 today, 1 in the last 7 d (prev 7 d: 2). Visits Dec 27-29: 35 / 38 / 62 (27 / 25 / 18 cities). 0 JS-error visits Dec 28-29.
 **Deploys:** Dec 29 13:30 ET (14 changes: Texas A&M, Level 1 buttons, share line, school bar), plus 19:00 and Dec 30 00:02 from other sessions. Everything staged before this run is live.

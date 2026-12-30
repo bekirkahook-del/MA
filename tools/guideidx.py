@@ -2,10 +2,11 @@
 Run after adding or regenerating guides:  python3 tools/guideidx.py   (safe to rerun)"""
 import os, re, html, json
 root = os.path.join(os.path.dirname(__file__), "..")
+cut = set(re.findall(r"^/guides/([a-z0-9-]+)/ \S+ 301!$", open(os.path.join(root, "_redirects"), encoding="utf-8").read(), re.M))  # pages taken off the site
 rows = []
 for slug in sorted(os.listdir(os.path.join(root, "guides"))):
     f = os.path.join(root, "guides", slug, "index.html")
-    if slug.startswith("_") or not os.path.isfile(f):
+    if slug.startswith("_") or slug in cut or not os.path.isfile(f):
         continue
     t = open(f, encoding="utf-8", errors="ignore").read(20000)
     m = re.search(r"<h1[^>]*>(.*?)</h1>", t, re.S) or re.search(r"<title>(.*?)</title>", t, re.S)

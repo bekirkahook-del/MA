@@ -196,13 +196,13 @@ export const PACK5 = [
   "id": "seoschoolgap",
   "name": "School Coverage Checker",
   "gear": "seo",
-  "does": "Schools that have some career pages but not all five."
+  "does": "Flags any school that has a private equity, hedge fund, consulting or trading page again (cut Dec 29, 2026)."
  },
  {
   "id": "seoschoollink",
   "name": "School Hub Link Checker",
   "gear": "seo",
-  "does": "Whether each school page links to the school's other career pages, which spreads ranking power across the set."
+  "does": "Whether each school page links to at least two other guides, which spreads ranking power across the set."
  },
  {
   "id": "seorobots",

@@ -9,7 +9,7 @@ status: built, not scheduled
 
 # School Hub Link Checker
 
-Whether each school page links to the school's other career pages, which spreads ranking power across the set.
+Whether each school page links to at least two other guides, which spreads ranking power across the set.
 
 **File:** `tools/bots/seoschoollink.mjs`
 

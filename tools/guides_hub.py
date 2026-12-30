@@ -17,8 +17,7 @@ import html, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 G = ROOT / "guides"
 e = lambda s: html.escape(s, quote=True)
-SUF = {"-investment-banking": "Investment banking", "-private-equity": "Private equity", "-hedge-funds": "Hedge funds",
-       "-consulting": "Consulting", "-sales-and-trading": "Sales and trading"}
+SUF = {"-investment-banking": "Investment banking"}  # the other four careers were cut Dec 29, 2026 (see _redirects)
 STAGES = [("job", "Understand the job"), ("tech", "Technical questions"), ("fit", "Fit questions"), ("hired", "Getting hired")]
 
 # key, name, color, what the job is, start-here slug, {stage: [slugs]}
@@ -84,9 +83,9 @@ def meta(f):
 
 
 def load():
-    pages = {d.name: meta(d / "index.html") for d in G.iterdir() if d.is_dir() and d.name != "_src" and (d / "index.html").exists()}
-    schools = {n[:-len("-consulting")] for n in pages if n.endswith("-consulting") and n + "" != "investment-banking-vs-consulting"}
-    schools.discard("investment-banking-vs")
+    cut = set(re.findall(r"^/guides/([a-z0-9-]+)/ \S+ 301!$", (ROOT / "_redirects").read_text(encoding="utf-8"), re.M))  # pages taken off the site
+    pages = {d.name: meta(d / "index.html") for d in G.iterdir() if d.is_dir() and d.name != "_src" and d.name not in cut and (d / "index.html").exists()}
+    schools = {l.split("|")[0].strip() for l in (G / "_src" / "scorecard_schools.txt").read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")}
     school_pages, banks, topical = {}, [], {}
     for n, m in pages.items():
         track = next((s for s in SUF if n.endswith(s) and n[:-len(s)] in schools), None)
@@ -139,17 +138,17 @@ h1{font-family:Archivo,"IBM Plex Sans",sans-serif;font-weight:800;font-size:clam
 .board .what{color:var(--ink-2);font-size:15px}
 .board .n{font-family:Archivo,sans-serif;font-weight:800;font-size:22px;text-align:right;line-height:1}.board .n small{display:block;font-family:"IBM Plex Sans",sans-serif;font-weight:400;font-size:12px;color:var(--ink-2);margin-top:3px}
 .board .go{font-size:15px}
-@media (max-width:760px){.intro{grid-template-columns:1fr}.board li{grid-template-columns:8px 1fr auto;gap:2px 14px}.board .bar{grid-row:1/4}.board .what,.board .go{grid-column:2/4}.board .n{grid-row:1;grid-column:3}}
+@media (max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}.board li{grid-template-columns:8px 1fr auto;gap:2px 14px}.board .bar{grid-row:1/4}.board .what,.board .go{grid-column:2/4}.board .n{grid-row:1;grid-column:3}}
 h2{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(24px,3.2vw,32px);letter-spacing:-.015em;line-height:1.1;margin:0 0 6px}
 .sec{margin:56px 0 0;padding-top:22px;border-top:6px solid var(--pc,var(--ink))}
 .sec>p{color:var(--ink-2);margin:0 0 18px;max-width:60ch}
 .stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 34px}
-@media (max-width:700px){.stages{grid-template-columns:1fr}}
+@media (max-width:700px){.stages{grid-template-columns:minmax(0,1fr)}}
 h3{font-size:14px;font-weight:600;color:var(--ink-2);margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
 ul.gl{list-style:none;margin:0;padding:0}ul.gl li{padding:8px 0;border-bottom:1px solid var(--rule)}
 ul.gl a{font-weight:600;text-decoration:none;color:var(--ink)}ul.gl a:hover{color:var(--cobalt);text-decoration:underline}
 ul.gl .d{display:block;font-size:13.5px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px}@media (max-width:760px){.hot{grid-template-columns:1fr}}
+.hot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px}@media (max-width:760px){.hot{grid-template-columns:minmax(0,1fr)}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .chips a{display:block;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:8px 12px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
 .chips a:hover{border-color:var(--cobalt);color:var(--cobalt)}
@@ -259,8 +258,8 @@ def build():
             rows.append(f'<li data-s><a href="/guides/{s}/">{e(nm)}</a></li>')
         return "".join(rows)
 
-    out.append('<section class="sec" id="schools" data-g><h2>Guides by school</h2><p>How students from each school get into each field: '
-               'clubs, recruiting and where graduates go.</p>')
+    out.append('<section class="sec" id="schools" data-g><h2>Guides by school</h2><p>How students from each school get into investment banking: '
+               'clubs, recruiting and what graduates earn.</p>')
     for sfx, label in SUF.items():
         items = school_pages.get(sfx, [])
         if not items:

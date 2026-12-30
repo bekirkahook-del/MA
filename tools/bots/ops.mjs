@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, git, readJson } from "./lib.mjs";
-import { read, guidePages, trackedFiles } from "./scan.mjs";
+import { read, guidePages, trackedFiles, cutGuides } from "./scan.mjs";
 
 export const etDay = d => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
 /* Bekir's outreach rule (Nov 25, 2026): outreach only Monday to Friday, 9am to 4pm Eastern. Everything that sends or drafts outreach asks this one function. */
@@ -60,7 +60,8 @@ export function loadOps(root = ROOT, now = new Date(), o = {}) {
     outreach: readJson(path.join(root, "tools/bots/state/outreach-log.json"), { groups: [] }), homeBaseline: readJson(path.join(root, "tools/bots/state/home-baseline.json"), null),
     goal: readJson(path.join(root, "tools/bots/state/flywheel-goal.json"), { weeklyGrowth: 0.25 }), digestDate: dig ? dig[1] : null, feedbotLast: fb.length ? fb[fb.length - 1] : null, qs: o.qs || null,
     pages: guidePages(root), index: rd("index.html"), toml: rd("netlify.toml"), robots: rd("robots.txt"), sitemap: rd("sitemap.xml"), sw: rd("sw.js"), attract: rd("js/attract.js"),
-    tracked: trackedFiles(root), exists: rel => fs.existsSync(path.join(root, rel)), stat: rel => { try { return fs.statSync(path.join(root, rel)); } catch (e) { return null; } },
+    tracked: (cut => trackedFiles(root).filter(f => !(f.startsWith("guides/") && cut.has(f.split("/")[1]))))(cutGuides(root)), // bots judge live pages only
+    exists: rel => fs.existsSync(path.join(root, rel)), stat: rel => { try { return fs.statSync(path.join(root, rel)); } catch (e) { return null; } },
     readRaw: rel => { try { return fs.readFileSync(path.join(root, rel)); } catch (e) { return null; } }, rd,
     commits: git(["log", "-n", "40", "--format=%s"], root).split("\n").filter(Boolean),
   };

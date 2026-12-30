@@ -41,7 +41,8 @@ node social/godsquad/leads/score.mjs check <leads.json>
 node social/godsquad/leads/score.mjs add  mnaprep|webassociates <leads.json>
 node social/godsquad/leads/score.mjs next mnaprep|webassociates [n]
 node social/godsquad/leads/prove.mjs mnaprep|webassociates [email]      # after every add, and the morning of a send
-node social/godsquad/leads/find-creators.mjs "superday interview" "finance major" ...   # TikTok creators, free
+node social/godsquad/leads/find-creators.mjs "superday interview" "finance major" ...   # TikTok creators, free. --wide=60 follows 60 related topics, --skip=file leaves out people already read
+node social/godsquad/leads/find-podcasts.mjs "investment banking careers" ...            # podcasts: owner email and last episodes from the show's own feed, free
 python3 social/studio/radar.py creator @handle [@handle ...]             # one creator: bio, email, saves, paid and rival deals
 ```
 DueBack: `npm run squad -- leads check|add|prove|next|lanes` in dueback-app.

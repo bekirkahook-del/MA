@@ -7,7 +7,7 @@ Free public data only (yt-dlp). Facts and patterns only: never copy anyone's scr
   python3 social/studio/radar.py score "Title A" "Title B"   # grade titles/hooks vs what's winning now
   python3 social/studio/radar.py ideas           # our winning idea types x hooks breaking out now
   python3 social/studio/radar.py keywords "investment banking" "superday"   # demand: autocomplete + median views
-  python3 social/studio/radar.py creator @handle [@handle ...]   # TikTok creators as leads (free, no vidIQ): followers, bio email,
+  python3 social/studio/radar.py creator @handle [@handle ...]   # TikTok creators as leads (free, no vidIQ): followers, email (bio or link page),
                                                  # last post, median views, most-saved clips of 60 days, paid deals, rival deals (--json for data)
 
 What `scan` does (what vidIQ shows, plus what it doesn't):
@@ -95,7 +95,22 @@ def creator_facts(handle, bio, followers, clips, today):
             'rivals': [r for r in rows if r['age'] <= 120 and RIVALS.search(r['text'])]}
 
 
-def creator(handles, n=40):
+NOT_THEIRS = re.compile(r"linktr\.?ee|beacons|stan\.store|sentry|example\.|wixpress|godaddy|squarespace|shopify|\.(png|jpe?g|webp|gif|svg|js|css)$|^(support|help|privacy|legal|abuse|noreply|no-reply|you|your|name|email|user|yourname|your\.?email)@|@(school|university|college|domain|email|yourschool)\.", re.I)
+
+
+def page_email(html):
+    """Pure: the address a creator shows on their own link page ('' when none). mailto: links first, then plain text."""
+    page = (html or '').replace('\\u0040', '@').replace('%40', '@').replace('&#64;', '@')
+    for found in (re.findall(r'mailto:([^"\'?&<>\\\s]+)', page, re.I), EMAIL.findall(re.sub(r'(?is)<(script|style).*?</\1>', ' ', page))):
+        for e in found:
+            m = EMAIL.fullmatch(e.strip())
+            if m and not NOT_THEIRS.search(e):
+                return e.strip()
+    return ''
+
+
+def creator(handles, n=40, need_email=False):
+    """need_email: do not read the clips of someone who shows no address (most of them), so a big search takes minutes, not an hour."""
     def one(h):
         h = h.strip().lstrip('@').split('?')[0].rstrip('/').split('@')[-1].split('/')[0]
         ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
@@ -115,6 +130,16 @@ def creator(handles, n=40):
         lp = get(link) if link else ''
         seen = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', re.sub(r'(?is)<(script|style).*?</\1>', ' ', lp)))
         hit = RIVALS.search(seen); page_says = seen[max(0, hit.start() - 40):hit.end() + 40].strip() if hit else ''
+        in_bio = EMAIL.search(bio or ''); on_page = '' if in_bio else page_email(lp)
+        def done(f):
+            f['email'] = f['email'] or on_page
+            f['email_url'] = '' if not f['email'] else f'https://www.tiktok.com/@{h}' if in_bio else link
+            f['link'], f['link_read'] = link, len(seen.strip()) > 200 and 'you have been blocked' not in seen.lower()
+            if page_says:
+                f['rivals'].insert(0, {'date': 'link page', 'text': page_says, 'url': link})
+            return f
+        if need_email and not in_bio and not on_page:
+            return done(creator_facts(h, bio, fol, [], dt.date.today()))
         clips = ytdlp(['--flat-playlist', '--playlist-end', str(n), f'https://www.tiktok.com/@{h}'], 90)
         f = creator_facts(h, bio, fol, clips, dt.date.today())
         # list titles are cut short: read the full caption of the clips that matter (newest 6 + most saved)
@@ -124,11 +149,7 @@ def creator(handles, n=40):
                 full = ytdlp([f"https://www.tiktok.com/@{h}/video/{c['id']}"], 60)
                 if full and full[0].get('description'):
                     c['title'] = full[0]['description']
-        f = creator_facts(h, bio, fol, clips, dt.date.today())
-        f['link'], f['link_read'] = link, len(seen.strip()) > 200 and 'you have been blocked' not in seen.lower()
-        if page_says:
-            f['rivals'].insert(0, {'date': 'link page', 'text': page_says, 'url': link})
-        return f
+        return done(creator_facts(h, bio, fol, clips, dt.date.today()))
     with cf.ThreadPoolExecutor(5) as ex:
         return list(ex.map(one, handles))
 
@@ -403,11 +424,11 @@ def keywords(seeds):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a and a[0] == 'creator':
-        out = creator([x for x in a[1:] if not x.startswith('--')])
+        out = creator([x for x in a[1:] if not x.startswith('--')], need_email='--need-email' in a)
         if '--json' in a:
             print(json.dumps(out, ensure_ascii=False, indent=1)); sys.exit()
         for f in out:
-            print(f"\n@{f['handle']}  {f['followers']:,} followers | median {f['median_views']:,} views | last post {f['last_post'] or 'none seen'} | {f['email'] or 'no email in bio'}")
+            print(f"\n@{f['handle']}  {f['followers']:,} followers | median {f['median_views']:,} views | last post {f['last_post'] or 'none seen'} | {f['email'] or 'no email shown'}")
             print('  bio:', ' / '.join(f['bio'].split('\n')), '| link:', f['link'] or 'none', '' if f['link_read'] or not f['link'] else '(would not open: read it by hand)')
             for r in f['top_saved']: print(f"  saved {r['saves']:,}  views {r['views']:,}  {r['date']}  {r['text'][:150]}  {r['url']}")
             for r in f['paid']: print(f"  PAID {r['date']}  {r['text'][:170]}")

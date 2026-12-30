@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { scoreLead, laneStats, mergeLeads, mnaContacts, proofBlock, MIN_SCORE } from '../social/godsquad/leads/score.mjs';
 import { judge, keep, readable, whatToCheck } from '../social/godsquad/leads/prove.mjs';
 import { whyNot } from '../social/godsquad/leads/find-creators.mjs';
+import { readFeed, whyNotShow } from '../social/godsquad/leads/find-podcasts.mjs';
+import { execFileSync } from 'node:child_process';
 import { nextTargets, bumpsDue, gate, RULES } from '../social/godsquad/growth/growth.mjs';
 import { gate as waGate } from '../social/godsquad/webassociates/gate.mjs';
 
@@ -115,5 +117,25 @@ test('creator finder drops rival partners, quiet pages, strangers to finance and
   assert.match(whyNot({ ...c, bio: 'baking' }, o), /not a finance/);
   assert.match(whyNot({ ...c, email: '' }, o), /no email/);
   assert.match(whyNot(c, { today, contacted: () => true }), /already/);
+  assert.match(whyNot({ ...c, bio: 'investment banking, London' }, o), /UK/);
+  assert.match(whyNot({ ...c, top_saved: [{ text: 'spring weeks at a bank' }] }, o), /UK/);
+});
+test('podcast finder reads the feed and drops old, rival, strange and hidden-email shows', () => {
+  const xml = (o = {}) => `<rss><channel><title>${o.title || 'Break Into Banking'}</title><language>${o.lang || 'en-us'}</language><description>Investment banking careers for college students</description><itunes:owner><itunes:name>Jo</itunes:name><itunes:email>${o.email ?? 'jo@show.com'}</itunes:email></itunes:owner><item><title>EP 2</title><pubDate>${o.date || 'Mon, 21 Dec 2026 10:00:00 GMT'}</pubDate><description>${o.text || 'An analyst talks'}</description></item></channel></rss>`;
+  const why = o => whyNotShow(readFeed(xml(o)), { today, known: 'old@show.com' });
+  assert.equal(readFeed(xml()).email, 'jo@show.com');
+  assert.equal(why(), '');
+  assert.match(why({ email: '' }), /no email/);
+  assert.match(why({ email: 'old@show.com' }), /already/);
+  assert.match(why({ email: 'x@anchor.fm' }), /host company/);
+  assert.match(why({ date: 'Mon, 01 Jun 2026 10:00:00 GMT' }), /last episode/);
+  assert.match(why({ text: 'sponsored by Wall Street Prep' }), /rival/);
+  assert.match(why({ lang: 'de' }), /language/);
+});
+test("an email on a creator's link page counts, a placeholder does not", () => {
+  const read = html => execFileSync('python3', ['-c', 'import sys; sys.path.insert(0, "social/studio"); import radar; print(radar.page_email(sys.argv[1]))', html], { encoding: 'utf8' }).trim();
+  assert.equal(read('<a href="mailto:jo@x.com">write</a>'), 'jo@x.com');
+  assert.equal(read('{"text":"Hi\\u0040gmail.com"}'), 'Hi@gmail.com');
+  assert.equal(read('support@linktr.ee you@school.edu name@email.com'), '');
 });
 test('the pass mark is 70', () => assert.equal(MIN_SCORE, 70));

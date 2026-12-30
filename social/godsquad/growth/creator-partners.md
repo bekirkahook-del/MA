@@ -130,3 +130,9 @@ DM only (no email seen): @centsbyanand, Mason Goodwyn @MasonGoodwyn (10.3K YouTu
 Left out: @groundfloorrealestate (sells a $10/month student prep tool), @ib.mason (coaching), @thepulseprep (paid prep), @deaz_nunoo (own major-picking site), @jack_boudreau_ and @chrxjohns (no finance interview content), @joannaleachen (now law school content), @alexisliketexas (no finance posts lately), @therealcalebkawano (sells his own quant prep app), @financefriendhq ($149 course), @juniormarkets, @chase_enloe, @elitecareersstrategy (coaching), @your_finance_brother (531K, talent agency).
 Podcast feeds and YouTube About pages gave 1 fit from hundreds of shows and channels: skip them, use `find-creators.mjs`.
 - 2026-12-28 workafterclass (Ashleigh & Kristine): no codes/commission; open to a PAID sponsored video (media kit workafterclass.com/media-kit). Held: no paid slot without a Plutus PASS.
+
+## Batch 7 candidates (lead desk Dec 29, proven, not emailed yet)
+In the book, ready: The Pulse, Babette @itsbabette, Paulina Ferrari @paulinarari, Gavin @btygavin, Bryan @bryansjtalk, Emeka @meeksdaily, Dana Grace @danagrace718. Wait until Jan 5: Rock The Street, Wall Street; Greenwood Project (nonprofits, holiday week).
+The Pulse was held twice (sells a case pack, coaching). Reversed: its Dec 27 issue tells readers to use AI for basic technicals and people for the last stretch, and it has run no rival ad since Aug 11. If they say no because we compete, coaching sellers stay out for good.
+Held, UK audience: @rafalatief_, @koreanliger, @michelleafua, @girlsgocorporate, @james.corporate (our recruiting content is US).
+Held, link page would not open: Kelly @kellycareermode (ex BCG and Goldman interviewer). Held, not finance enough: @shonathann (product management), @jamie.scottt (Big 4, Ottawa).

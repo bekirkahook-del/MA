@@ -41,3 +41,14 @@ test("Enter in a search box opens one thing (the same press must not also hit th
   assert.match(cut(app, "One Enter press must do one thing", "function openPanel(html)"), /e\.preventDefault\(\)/);
   assert.equal((app.match(/\nfunction editProfile\(/g) || []).length, 1, "only one profile editor");
 });
+
+test("standalone pages have one main landmark, opened and closed (Dec 31, 2026)", () => {
+  for (const f of ["partner/index.html", "shop/index.html", "cheat-sheet/index.html", "disclaimer/index.html", "about/index.html"]) {
+    const h = read(f); assert.equal((h.match(/<main\b/g) || []).length, 1, f); assert.equal((h.match(/<\/main>/g) || []).length, 1, f);
+    assert.equal((h.replace(/<script[\s\S]*?<\/script>/g, "").match(/<div\b/g) || []).length, (h.replace(/<script[\s\S]*?<\/script>/g, "").match(/<\/div>/g) || []).length, f + " divs");
+  }
+});
+test("small gold label in the email box is dark enough to read on white (4.5:1)", () => {
+  const hex = read("js/email.js").match(/\.em-k\{[^}]*color:#([0-9A-F]{6})/i)[1], L = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4);
+  assert.ok(1.05 / (.2126 * L[0] + .7152 * L[1] + .0722 * L[2] + .05) >= 4.5);
+});

@@ -89,9 +89,13 @@ export function bumpsDue(sent, today) {
   return firsts.filter(f => days(f.date, today) >= RULES.bumpAfterDays && sent.filter(s => s.type === 'bump' && s.to === f.to).length < RULES.maxBumps);
 }
 
+// No first emails or bumps on New Year's Day, any year. Answers to people who wrote to us are not gated.
+export const holiday = today => String(today).endsWith('-01-01');
+
 // Gate one email before it is sent. Every rule that protects other people.
 export function gate(d, state = { sent: [], suppressed: [], oldSent: {} }, now = new Date()) {
   const fails = [], to = String(d.to || '').toLowerCase(), body = String(d.body || ''), today = etDay(now);
+  if (holiday(today)) fails.push("no cold email on New Year's Day (replies still go)");
   const w = outreachWindow(now);
   if (!w.open) fails.push('outside Mon-Fri 9am-4pm ET (next ' + w.next + ')');
   if (capLeft(state.sent, today).left <= 0) fails.push('daily cap of ' + RULES.perDay + ' reached');
@@ -149,7 +153,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const cmd = argv[0] || 'status', now = new Date(), today = etDay(now), st = loadState();
   if (cmd === 'status') {
     const cap = capLeft(st.sent, today), due = bumpsDue(st.sent, today);
-    console.log(JSON.stringify({ today, window: outreachWindow(now), emailsToday: cap, bumpsDue: due.map(b => b.to), queue: st.targets.filter(t => !t.done).length, sendableNow: nextTargets(st, today).map(t => `${t.org} (${t.school})`), sentAllTime: st.sent.length, replies: st.sent.filter(s => s.replied).length }, null, 1));
+    console.log(JSON.stringify({ today, window: holiday(today) ? { open: false, next: null, label: "New Year's Day: no cold email" } : outreachWindow(now), emailsToday: cap, bumpsDue: due.map(b => b.to), queue: st.targets.filter(t => !t.done).length, sendableNow: nextTargets(st, today).map(t => `${t.org} (${t.school})`), sentAllTime: st.sent.length, replies: st.sent.filter(s => s.replied).length }, null, 1));
   } else if (cmd === 'gate') {
     const d = JSON.parse(readFileSync(argv[1], 'utf8'));
     const r = (Array.isArray(d) ? d : [d]).map(x => ({ to: x.to, ...gate(x, st, now) }));

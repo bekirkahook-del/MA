@@ -78,3 +78,11 @@ test('pace math: flat pace vs needed weekly growth', () => {
   assert.equal(p.weeksAtFlatPace, 161);
   assert.ok(p.needWeeklyGrowthPct > 40 && p.needWeeklyGrowthPct < 60);
 });
+
+test("no first email or bump on New Year's Day, normal on the next work day", () => {
+  const jan1 = new Date('2027-01-01T17:00:00Z'), jan4 = new Date('2027-01-04T17:00:00Z'); // Fri and Mon, noon ET
+  const why = "no cold email on New Year's Day (replies still go)";
+  assert.deepEqual(gate(good, empty(), jan1).fails, [why]);
+  assert.ok(gate({ ...good, type: 'bump' }, empty(), jan1).fails.includes(why));
+  assert.deepEqual(gate(good, empty(), jan4), { pass: true, fails: [] });
+});

@@ -46,7 +46,7 @@ Bekir on Instagram: "that's just M&A prep". On Facebook: "just literally post ev
 - **Shirt posts** need a shirt that can be bought. Check the product link first. While the store is closed, send nobody to it [store/LAW.md].
 
 ## Emails
-**LIVE: emails go out at 11:00 AM ET** (Bekir, Dec 29, 2026: "every email goes out at 11 a.m."). The day's sends start then and stay 4+ minutes apart. MA's run starts at 11:00 AM since Dec 31. **Not changed yet:** DueBack's run still starts at 9:13 AM. They are set outside this repo.
+**LIVE: emails go out at 11:00 AM ET** (Bekir, Dec 29, 2026: "every email goes out at 11 a.m."). The day's sends start then and stay 4+ minutes apart. MA's run starts at 11:00 AM since Dec 31. **DueBack:** its run still starts at 9:13 AM for checks; its gate holds sends until 11 once dueback-app "start at 11 AM ET" is merged. They are set outside this repo.
 
 | Business | Limit | Status |
 |---|---|---|
@@ -54,7 +54,7 @@ Bekir on Instagram: "that's just M&A prep". On Facebook: "just literally post ev
 | BlueChip | none | LIVE [store/LAW.md] |
 | TikTok deals | none. It has no contact list | no rule written yet, so send nothing |
 
-- **PROPOSED:** no emails on Jan 1. The code does not know holidays, so the gate would pass that day. Dec 25 was held by hand.
+- **LIVE:** no first emails or bumps on Jan 1. Replies still go. `growth.mjs gate` fails them that day.
 - **PROPOSED:** one Gmail per business. Until Bekir confirms it, MA keeps the inbox it uses now and the other two send nothing.
 - DueBack has its own inbox and its own rules. None of these three send from it.
 - The never-email list in CLAUDE.md covers every business.
@@ -70,6 +70,5 @@ Bekir on Instagram: "that's just M&A prep". On Facebook: "just literally post ev
 |---|---|---|
 | 10:00 AM slot | daily shirt video | no such slot |
 | BlueChip email | gets its own Gmail | the store sends no email |
-| Jan 1 email | none | allowed, it is a Friday |
 
 When Bekir says yes to a PROPOSED line: change it to LIVE with his words and the date, and update the source file in the same commit.

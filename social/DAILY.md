@@ -100,7 +100,7 @@ This overrides the 10/day target and the 50/50 picture/video split below. Every 
 - **A+ only:** every post must have strong visuals (no plain text cards) and one genuinely interesting financial idea: a surprising number, a deal or market story that just happened, a ranking with a twist, a "most people get this wrong" concept. Real current numbers, source on screen. No filler, no recycled topics.
 - **Proven winners to lean on:** RANKED conference series with original mascots (Big Ten 923 IG views; ACC next, then Big 12, Ivy, Pac/others), school rankings (US News list 6.8K TikTok), live market/deal stories (Anthropic IPO 1.2K IG), interview questions with a twist.
 - **Timing:** spread from 12pm to 10pm ET, never two within 2 hours. Check getScheduledPosts first; old queued posts marked draft stay drafts (they don't count).
-- **AI voice = label it:** TikTok isAigc, IG isAiGenerated, YouTube isAiGeneratedContent true.
+- **AI voice = label it (every video says AI yes or no: GROUNDRULES rule 8):** TikTok isAigc, IG isAiGenerated, YouTube isAiGeneratedContent true.
 - **Clicks:** every caption ends with a reason to visit mnaprep.com (link in bio); add a first comment with mnaprep.com where the network allows.
 - Log each post in punch-log.md / posted.md and score it 48h later.
 - **DOUBLE DOWN ON WINNERS (Bekir, 2026-11-21):** read `social/winners.md` before picking topics. At least 2 of the 3-4 daily posts come from the top 3 winning idea types; max 1 test slot. Log every post there 48h later; 3 flops in a row = the idea goes to LOSERS and stops.

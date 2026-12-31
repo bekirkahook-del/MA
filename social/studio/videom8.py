@@ -8336,7 +8336,8 @@ if __name__ == '__main__':
 """Copy Gate: scores post text BEFORE scheduling. Catches the text fails that hit the gate most (Nov 27-28):
   F2  no mnaprep.com in the post text, no first comment on IG/FB/YT, Pinterest link not mnaprep.com
   A2  unsourced crowd claims ("almost everyone says", "most people", "real interview question")
-  A4  AI voice/visuals but no AI label
+  A4  the AI label, no gray area (Bekir, Dec 31, 2026): every video post says "ai": true or false and "aiLabel" matches it.
+      AI voice, AI picture or AI clip = true, always. Silent code-drawn graphics or a screen recording = false.
   N1  a general finance or trading post on Instagram (@mnaprep = M&A Prep topics only; Facebook takes everything)
   B2  hook score 0-5 on the first line / slide-1 headline (number, conflict, curiosity, short, no slow opener)
   H1  CAROUSEL HOOK GATE (Bekir, Dec 22, 2026: "they don't have any hooks. They just say your resume is 2 pages long"):
@@ -8472,6 +8473,20 @@ def networks(topic, mna_prep=None):
     ig = mna_prep if isinstance(mna_prep, bool) else not (MARKET.search(topic or '') and not CAREER.search(topic or ''))
     return tuple(n for n in NETS if n != 'instagram' or ig)
 
+# ---- A4 AI label (Bekir, Dec 31, 2026: "make sure all videos are either tagged as AI generated or not") ------------
+PHOTO = ('carousel', 'slides', 'slide', 'list', 'photo', 'image', 'pin')
+
+def ai_label(p):
+    """Every video says yes or no. 8 TikToks from Nov 11 to Dec 3 had an AI voice and no label because nothing asked."""
+    ai, lab = p.get('ai'), p.get('aiLabel')
+    photo = (p.get('format') or '').lower() in PHOTO or bool(p.get('slide1')) or p.get('platform', '').lower() == 'pinterest'
+    if not isinstance(ai, bool):
+        return [] if photo and not ai else ['A4 say if AI made it: "ai": true (AI voice, picture or clip) or false (silent code-drawn graphics, screen recording)']
+    if not ai and p.get('aiVoice'): return ['A4 an AI voice is AI content: set "ai": true and turn the label on']
+    if ai and lab is not True: return ['A4 AI content but no AI label']
+    if not ai and lab: return ['A4 AI label is on but "ai" is false: make them match the truth']
+    return []
+
 def check(p):
     plat = p.get('platform', '').lower(); text = p.get('text', '') or ''; fails, warns = [], []
     if plat == 'pinterest':
@@ -8486,7 +8501,7 @@ def check(p):
     blob = ' '.join([text, p.get('hook', '') or ''])
     m = CROWD.search(blob)
     if m and not p.get('source'): fails.append(f'A2 unsourced crowd claim "{m.group(0)}": cut it or add a source')
-    if p.get('ai') and not p.get('aiLabel'): fails.append('A4 AI content but no AI label')
+    fails += ai_label(p)
     sc, why = hook_score(p.get('hook') or text)
     if sc < 3: fails.append(f'B2 hook {sc}/5 ({", ".join(why) or "nothing"}): add a number or conflict, cut to <=10 words')
     elif sc < 4: warns.append(f'B2 hook {sc}/5 ({", ".join(why)}): good, could be sharper')

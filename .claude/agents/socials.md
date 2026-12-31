@@ -52,7 +52,7 @@ Every post is scored on `social/RUBRIC.md` (100 points, every item pass/fail) BE
 3. Process: test frame per shot, contact sheet, fix everything, then full render, then check the final mp4 every 2 s (`ffmpeg -vf fps=0.5,tile`), plus a dense check (`fps=4`) on any count-up numbers.
 4. Voice: whisper-check every line; no stray syllables or "uh".
 5. Slides: alignment, contrast, no overflow (renderers print OVERFLOW), no orphan words, consistent style across the carousel.
-6. Post text: spelling perfect, mnaprep.com CTA + first comment, the right AI labels.
+6. Post text: spelling perfect, mnaprep.com CTA + first comment, the right AI labels (every video is tagged AI or not, no gray area: `social/godsquad/GROUNDRULES.md` rule 8).
 
 # Scheduling (Metricool)
 - Brand `7259200`, timezone America/New_York. Best hours: 10 AM and 6 PM ET. Post cap: at most 8 a day on TikTok @bluechipfinancial, all businesses together, no minimum (Bekir, Dec 29, 2026: "MAKE THE CAP 8"); other platforms 6 at most (overrides any "max 4 TikToks" or "3-4 posts" in a run prompt).

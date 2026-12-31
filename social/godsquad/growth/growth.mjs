@@ -1,6 +1,7 @@
 // Growth math + email gates for the God Squad GROWTH DIVISION (PROMETHEUS). Pure functions + a tiny CLI.
 //   node social/godsquad/growth/growth.mjs status                 -> window, emails left today, queue, pace
 //   node social/godsquad/growth/growth.mjs gate <draft.json>      -> PASS/FAIL for one email before it is sent
+//   node social/godsquad/growth/growth.mjs html <text file>       -> the htmlBody for a reply that has a link in it
 //   node social/godsquad/growth/growth.mjs next [n]               -> the next n targets that may be emailed today
 //   node social/godsquad/growth/growth.mjs pace users=36 week=6 goal=1000 by=2027-03-01
 // State lives next to this file in state/ (social/ never triggers a Netlify build). Nothing here sends, signs in or deploys.
@@ -130,6 +131,24 @@ export function gate(d, state = { sent: [], suppressed: [], oldSent: {} }, now =
   return { pass: fails.length === 0, fails };
 }
 
+// Dec 31: Gmail's connector swaps every link for a google.com/url one. In a plain text `body` the reader sees that
+// long address (12 creator bumps, Dec 28-30). In `htmlBody` only the click target is swapped, so people still read "mnaprep.com".
+const LINK = /(?<![\w@.\/-])(?:https?:\/\/)?(?:[a-z0-9-]+\.)+(?:com|org|net|io|app|co|edu)(?![\w@-]|\.\w)(?:[\/?#][^\s<>"]*)?/gi;
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export function emailHtml(text) {
+  const src = String(text || '').trim();
+  let out = '', at = 0;
+  for (const m of src.matchAll(LINK)) {
+    const url = m[0].replace(/[.,;:!?)\]'*]+$/, ''); // the full stop after a link is not part of it
+    const href = /^https?:/i.test(url) ? url : 'https://' + url;
+    const label = url.replace(/^https?:\/\//i, '').replace(/[?#].*$/, '').replace(/\/$/, ''); // no tracking tail in view
+    out += esc(src.slice(at, m.index)) + `<a href="${esc(href)}">${esc(label)}</a>`;
+    at = m.index + url.length;
+  }
+  out += esc(src.slice(at));
+  return out.split(/\r?\n\s*\r?\n/).map(p => '<p>' + p.replace(/\r?\n/g, '<br>') + '</p>').join('');
+}
+
 // Goal math: what weekly growth rate gets from today's users to the goal by the date.
 export function pace({ users, week, goal, by, today = etDay(new Date()) }) {
   const weeks = Math.max(1, days(today, by) / 7);
@@ -152,11 +171,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log(JSON.stringify({ today, window: outreachWindow(now), emailsToday: cap, bumpsDue: due.map(b => b.to), queue: st.targets.filter(t => !t.done).length, sendableNow: nextTargets(st, today).map(t => `${t.org} (${t.school})`), sentAllTime: st.sent.length, replies: st.sent.filter(s => s.replied).length }, null, 1));
   } else if (cmd === 'gate') {
     const d = JSON.parse(readFileSync(argv[1], 'utf8'));
-    const r = (Array.isArray(d) ? d : [d]).map(x => ({ to: x.to, ...gate(x, st, now) }));
+    const r = (Array.isArray(d) ? d : [d]).map(x => { const g = gate(x, st, now); return { to: x.to, ...g, ...(g.pass && { htmlBody: emailHtml(x.body) }) }; });
     console.log(JSON.stringify(r, null, 1)); if (r.some(x => !x.pass)) process.exit(1);
+  } else if (cmd === 'html') {
+    console.log(emailHtml(readFileSync(argv[1], 'utf8')));
   } else if (cmd === 'next') {
     console.log(JSON.stringify(nextTargets(st, today, +argv[1] || RULES.perDay), null, 1));
   } else if (cmd === 'pace') {
     console.log(JSON.stringify(pace({ users: kv.users, week: kv.week, goal: kv.goal, by: kv.by }), null, 1));
-  } else { console.error('commands: status | gate <file> | next [n] | pace users= week= goal= by='); process.exit(2); }
+  } else { console.error('commands: status | gate <file> | html <file> | next [n] | pace users= week= goal= by='); process.exit(2); }
 }

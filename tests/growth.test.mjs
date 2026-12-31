@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { gate, blockReason, nextTargets, bumpsDue, capLeft, pace, RULES } from '../social/godsquad/growth/growth.mjs';
+import { gate, blockReason, nextTargets, bumpsDue, capLeft, emailHtml, pace, RULES } from '../social/godsquad/growth/growth.mjs';
 
 // Wed Dec 9 2026, 12:10 PM ET = inside the outreach window.
 const open = new Date('2026-12-09T17:10:00Z');
@@ -77,4 +77,15 @@ test('pace math: flat pace vs needed weekly growth', () => {
   const p = pace({ users: 36, week: 6, goal: 1000, by: '2027-03-01', today: '2026-12-09' });
   assert.equal(p.weeksAtFlatPace, 161);
   assert.ok(p.needWeeklyGrowthPct > 40 && p.needWeeklyGrowthPct < 60);
+});
+test('emailHtml: readers see the plain site name, never the tracking tail', () => {
+  const h = emailHtml(`Hi Emily,\n\nTry it: ${link}.\nBekir\nM&A Prep`);
+  assert.equal(h, '<p>Hi Emily,</p><p>Try it: <a href="https://mnaprep.com/?utm_source=email&amp;utm_campaign=gso-osu-fin-club">mnaprep.com</a>.<br>Bekir<br>M&amp;A Prep</p>');
+});
+test('emailHtml: keeps the page path, leaves email addresses alone, escapes html', () => {
+  const h = emailHtml('Share https://mnaprep.com/join/anna50 (or mnaprep.com/partner/), write club.lead@mail.osu.edu <now>');
+  assert.ok(h.includes('<a href="https://mnaprep.com/join/anna50">mnaprep.com/join/anna50</a>'));
+  assert.ok(h.includes('(or <a href="https://mnaprep.com/partner/">mnaprep.com/partner</a>)'));
+  assert.ok(h.includes('write club.lead@mail.osu.edu &lt;now&gt;'));
+  assert.equal(h.match(/<a /g).length, 2);
 });

@@ -1,0 +1,204 @@
+{
+ "title": "This #129 school's SATs start higher than Michigan's",
+ "out": "out/v2-sat-vs-rank.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.55,
+   "keep": 0.3
+  }
+ },
+ "tail": 0.35,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "script": "This school's S A T range starts higher than Michigan's. It's ranked one twenty-nine. Guess which? Michigan, tied for fourth: thirteen seventy to fifteen thirty. Rice, tied for twentieth: fifteen hundred to fifteen seventy. Claremont McKenna, tied for one oh one: fourteen seventy to fifteen fifty. And the twist? Washington and Lee. Fourteen thirty to fifteen thirty. Tied for one twenty-nine. This ranking is a reputation survey, not test scores. Try Level 1 free: M and A Prep dot com slash play.",
+ "credits": {
+  "voice_est": 0,
+  "new_stills_est": 0,
+  "note": "voice paid (social/rankings/jan/gs-sat-vs-rank take 1)"
+ },
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/frozen-finger-raised.jpg",
+   "at": 0,
+   "move": "push",
+   "zoom": [
+    1.8,
+    1.0,
+    0.35,
+    1.3
+   ],
+   "act": "thinking"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/jaw-drop-phone-dorm.jpg",
+   "at": "w:It's-0.05",
+   "move": "punch",
+   "punch": "w:129."
+  },
+  {
+   "type": "still",
+   "img": "boards/c0.jpg",
+   "at": "w:Guess-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "boards/c1.jpg",
+   "at": "w:Michigan,-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "boards/c2.jpg",
+   "at": "w:1370-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "boards/c3.jpg",
+   "at": "w:Rice,-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "boards/c4.jpg",
+   "at": "w:1500-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "boards/c5.jpg",
+   "at": "w:Claremont-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "boards/c6.jpg",
+   "at": "w:1470-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "at": "w:And-0.05",
+   "move": "punch",
+   "punch": "w:twist?",
+   "zoom": [
+    1.2,
+    1.2,
+    1.0,
+    0.1
+   ]
+  },
+  {
+   "type": "still",
+   "img": "boards/c7.jpg",
+   "at": "w:Washington-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "boards/c8.jpg",
+   "at": "w:1430-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/lbo-vibes-shrug.jpg",
+   "at": "w:This#2-0.05",
+   "move": "punch",
+   "punch": "w:survey,"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/send-proud-dorm.jpg",
+   "at": "w:Try-0.05",
+   "move": "push"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:Guess-0.05",
+   "lines": [
+    "Ranked #129.",
+    "SAT floor beats Michigan."
+   ],
+   "y": 1300,
+   "lint_ok": true,
+   "hide_captions": true
+  },
+  {
+   "kind": "cta",
+   "from": "w:Try-0.05",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com/play",
+    "Level 1 · 5 min · free to start"
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:Guess-0.05",
+   "to": "w:And-0.05",
+   "lines": [
+    [
+     "Jake is fictional · AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  },
+  {
+   "kind": "text",
+   "from": "w:Washington-0.05",
+   "to": "w:This#2-0.05",
+   "lines": [
+    [
+     "Jake is fictional · AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:twist?.end+0.05",
+   "gain": 0.8
+  },
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:Lee,.end+0.05",
+   "gain": 0.7
+  }
+ ],
+ "captions": {
+  "phrases": [
+   [
+    "M &A prep .com slash play",
+    "mnaprep.com/play"
+   ]
+  ],
+  "highlight": [
+   "Lee,",
+   "reputation"
+  ]
+ },
+ "own_brand": false
+}

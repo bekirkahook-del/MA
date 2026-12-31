@@ -38,3 +38,5 @@ Blank: Alaska, Montana, Vermont. Not in it: schools that file every student unde
 ## acctstates.csv (Dec 29, 2026)
 Same as finstates.csv for accounting (code 52.03): run `finstates.py` with `accounting` at the end. 362 programs, 49 places. Checked against the government's live site: 50 of 50 the same. Blank: Montana, D.C. Not in it: schools that file everyone under general business (Michigan, UVA, Berkeley, Indiana, UNC).
 Trap fixed: the raw file repeats the main campus's number on every branch, so WVU Tech "won" West Virginia with WVU's number. The script now keeps the main campus only. Finance winners did not change, only its program count (322 to 307).
+
+**usnews2027.csv = the top 129 only** (Poets&Quants table of the U.S. News 2027 undergrad business list; the full list is longer). Say "in the top 129", never "has N ranked schools" (Dec 31, 2026).

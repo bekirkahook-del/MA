@@ -10,22 +10,27 @@ How to use one (ATHENA V2 or the RANKED guarantee task):
 3. Build as usual (rank boards from the script's rows, Jake opens the video, caption asks for the viewer's school, Source on screen). Mark the slug USED here with the post ids.
 
 Queue (best first; states are what our RANKED data says sells: regional "Jake was wrong" + state maps hit 1,400-2,100):
+**COUNT RULE (Dec 31, 2026).** `usnews2027.csv` is only the TOP 129 of the U.S. News 2027 undergrad business list (the Poets&Quants table says so; the full list is longer).
+So never say a state "has N ranked schools" or "N schools made the ranking". Say "N in the top 129". Before posting, re-voice or cut the first line of: gs-massachusetts, gs-ohio,
+gs-florida, gs-jesuit, gs-new-york, gs-pennsylvania, gs-virginia (check each script). "Not on the list" lines (Harvard, Northwestern, U Chicago) are fine only with "undergrad" on screen.
+Safe as voiced: gs-georgia, gs-tied-83, gs-sat-vs-rank. gs-california went out Dec 30 with "thirteen ... made the ranking".
+
 | # | slug | hook | takes |
 |---|---|---|---|
 | 1 | gs-bigten-vs-sec (USED Dec 29 8:45 PM TT (noon missed), take 2, TT 493160211) | Big Ten vs SEC: 11 to 4 | 39.5 / 39.2 s |
 | 2 | gs-best-value | top-25 school for $6,436 in-state | 36.0 / 36.6 s |
 | 3 | gs-priciest | priciest school isn't Wharton (USC) | 35.5 / 35.8 s |
 | 4 | gs-california (USED Dec 30 6 PM: TT 493840464, IG 493840808, FB 493841267) | 13 CA schools, Stanford not on the list | 35.5 / 36.0 s |
-| 5 | gs-massachusetts (IN USE Dec 31 noon, take 1) | 8 MA schools, Harvard not on the list | 32.7 / 28.7 s |
+| 5 | gs-massachusetts (HOLD Dec 31: first line not true, see COUNT RULE) | 8 MA schools, Harvard not on the list | 32.7 / 28.7 s |
 | 6 | gs-texas | 9 TX schools, UT Austin #1 | 30.7 / 30.7 s |
 | 7 | gs-new-york | 13 NY schools, is NYU the best? | 33.9 / 32.4 s |
-| 8 | gs-sat-vs-rank | W&L SATs vs a #129 rank | 35.2 / 39.1 s |
+| 8 | gs-sat-vs-rank (IN USE Dec 31 6 PM, take 1) | W&L SATs vs a #129 rank | 35.2 / 39.1 s |
 | 9 | gs-tied-83 | 96 of the top 100 share a rank | 31.6 / 32.0 s |
 | 10 | gs-jesuit | 13 Jesuit schools, Georgetown #1 | 36.9 / 35.1 s |
 | 11 | gs-pennsylvania | 9 PA schools, Wharton alone at #1 | 33.5 / 31.4 s |
 | 12 | gs-illinois | Northwestern not on the list | 25.1 / 23.2 s |
 | 13 | gs-florida | Miami or Florida? | 26.9 / 28.9 s |
-| 14 | gs-georgia | Georgia Tech or Georgia? Emory | 26.6 / 24.3 s |
+| 14 | gs-georgia (IN USE Dec 31 noon, take 1) | Georgia Tech or Georgia? Emory | 26.6 / 24.3 s |
 | 15 | gs-virginia | 8 VA schools, UVA #1 | 32.1 / 30.5 s |
 | 16 | gs-ohio | 4 Ohio schools, Ohio State #1 | 25.3 / 24.5 s |
 

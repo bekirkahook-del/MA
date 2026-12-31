@@ -1,0 +1,110 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-31/v1-georgia/out/v1-georgia.mp4",
+ "duration": 25.27,
+ "shots": 9,
+ "rendered": 9,
+ "cached": 0,
+ "segments_drawn": 9,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 40.8,
+  "composite": 24.6,
+  "audio+mux": 1.1,
+  "total": 72.9
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 25.27
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "25.27 vs 25.27"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.2
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.1
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "14.5 MB"
+  },
+  "_all_pass": true,
+  "every word is heard right": {
+   "pass": true,
+   "value": []
+  },
+  "right text on screen": {
+   "pass": true,
+   "value": []
+  }
+ },
+ "hearing": {
+  "lufs": -14.2,
+  "checked": true,
+  "voice_misses": [],
+  "mix_misses_first": [],
+  "mix_misses_left": [],
+  "dips": []
+ },
+ "credits": {
+  "voice_est": 0,
+  "new_stills_est": 0,
+  "note": "voice paid (social/rankings/jan/gs-georgia take 1)"
+ },
+ "captions": [
+  "Georgia Tech",
+  "or Georgia,",
+  "which business school",
+  "ranks higher?",
+  "Neither is number",
+  "one in the state.",
+  "Georgia State,",
+  "58.",
+  "Georgia,",
+  "tied for 24th.",
+  "Georgia Tech,",
+  "tied for 20th.",
+  "And number one",
+  "in Georgia?",
+  "Emory,",
+  "tied for 15th",
+  "in America.",
+  "Try level one free,",
+  "mnaprep.com/play"
+ ],
+ "sheet": "/home/user/MA/social/godsquad/2026-12-31/v1-georgia/out/v1-georgia.sheet.jpg",
+ "build": "04412c0a"
+}

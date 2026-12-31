@@ -1,6 +1,6 @@
 # READY: schools with the most finance majors (backlog item, built Dec 31, 2026)
 
-**Status: NOT SCHEDULED YET.** Images must be on a public branch first. Media = raw.githubusercontent.com/bekirkahook-del/MA/COMMIT/PATH, at a commit that has these files. All times America/New_York. Add the post ids here after scheduling.
+**Status: SCHEDULED Dec 31, 2026.** TikTok 495592232, IG + FB 495592250. All times America/New_York.
 
 Slot: Jan 14, 4:55 PM is the first free list slot (Jan 13 4:55 PM is held for the SAT list). Same day on TikTok: banker pay after taxes 7:05 PM, countdown No. 13 10:35 PM.
 

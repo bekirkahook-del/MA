@@ -104,7 +104,7 @@ Left out this batch: Chase Enloe (sells finance placement coaching), Wall Street
 ## Batch 4 sent Dec 22 (no-link, gate PASS, ~4 min apart)
 jack50 (Jack Bretthauer), anna50 (Anna @realtalkwithanna), jay50 (Jay Singh). Held: Yaw (UK audience), Jack Valor (accounting/fitness, sells coaching).
 - 2026-12-22 8:28 PM ET: partner_owner/jamari50 row ADDED (uids: Jamari's account). NEXT OUTREACH RUN (in window): reply ONCE in his thread that his account is now linked, so /partner/ should open his dashboard after he signs in with LinkedIn (jamarim03@gmail.com). Then mark "Jamari: link fixed + told <date>".
-- Jamari: link fixed + told 2026-12-22 8:30 PM ET (Bekir said send). No further reply needed from the next run.
+- Jamari: link fixed + told 2026-12-22 8:30 PM ET (Bekir said send). CORRECTED Dec 31: that reply skipped two of the questions asked (is Pro on the account, is every sign-up tracked), and posting is on hold until they are answered. Checked in the database Dec 31: one account, linked, Pro active to Jan 19, 0 sign-ups through any partner link so far. Reply drafted for Bekir to send; don't send a second one.
 - 2026-12-22 Jay Singh: "No thanks" -> suppressed.
 - 2026-12-23 Anna Burns (@realtalkwithanna): YES ("open to partnering"; "the code you sent before works"). Bekir is replying in the thread himself (sent her the site, said premium access comes on sign-up). `anna50` added on staging `ccd6dc03` (partner tests 6/6). Still to do: once it's deployed and she signs up (annas.inbusiness@gmail.com, no account yet as of Dec 23), add a partner_owner/anna50 row with her uid, grant comp Pro, then reply once with the code + dashboard.
 

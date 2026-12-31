@@ -1,6 +1,7 @@
 # Daily TikTok run (@bluechipfinancial, via Metricool brand 7259200)
 
 > Shared slots, email caps and account owners for BlueChip, MA and TikTok: `social/godsquad/SHARED.md`.
+> **Networks (Bekir, Dec 31, 2026, BEATS EVERYTHING BELOW):** Instagram (@mnaprep) only gets posts that tie to M&A Prep. General finance or trading posts go to TikTok and Facebook only. Facebook gets everything. Details: `social/godsquad/VIRAL.md` "WHICH NETWORK".
 
 ## JAKE ANALYST SERIES SCRAPPED (Bekir, Dec 27, 2026; BEATS EVERYTHING BELOW)
 - "Completely scrap that whole series." No Jake-the-analyst episodes, skits or stories, on any network. Never un-draft Ep 10 or Ep 11, never build Ep 12+.

@@ -6,14 +6,18 @@ Dec 27 the Dec 29 V1 sat half-scheduled for 12 h. And `next` used to call a vide
 How: `vstudio schedule <folder> --media <hosted url>` writes schedule.json once: the hosted file and the exact
 createScheduledPost arguments for every network (one per call, never in parallel). Every later call (or `next`)
 prints only the first network with no id yet, plus the duplicate check, so a fresh session after a restart just
-does the next printed step. `vstudio posted` fills the ids; the video is DONE only when all three have one.
+does the next printed step. `vstudio posted` fills the ids; the video is DONE only when all its networks have one.
+
+Networks (Bekir, Dec 31, 2026): TikTok and Facebook get every video. Instagram only gets videos that tie to M&A Prep:
+spec.json `"mna_prep": false` keeps a general finance or market video off it (copygate.networks also catches clear cases).
 
     python3 social/studio/vstudio schedule social/godsquad/2026-12-29/v1 --media https://... [--date 2026-12-29] [--at 12:00]
     python3 social/studio/vstudio schedule social/godsquad/2026-12-29/v1          # what is still pending
 """
-import datetime, json, os, re
+import datetime, json, os, re, sys
 
-NETS = ('tiktok', 'instagram', 'facebook')
+sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from copygate import networks  # noqa: E402
 SLOTS = {'v1': '12:00', 'v2': '18:00'}
 BRAND, TZ = '7259200', 'America/New_York'
 GAP_MIN = 10                     # IG + FB go 10 minutes after TikTok (README "Posting")
@@ -24,6 +28,12 @@ def _load(p, default=None):
         return json.load(open(p))
     except (OSError, ValueError):
         return default
+
+
+def nets_of(folder, title=None):
+    """The networks this video goes to, from spec.json."""
+    spec = _load(os.path.join(folder, 'spec.json'), {}) or {}
+    return networks(title or spec.get('title') or '', spec.get('mna_prep'))
 
 
 def _plus(hhmm, minutes):
@@ -61,7 +71,7 @@ def build_plan(folder, media, day=None, at=None, title=None, caption=None):
     title = (title or spec.get('title') or caption.split('\n')[0])[:90]
     link = first_link(caption)
     plan = {'media': media, 'day': day, 'brand': BRAND, 'calls': {}}
-    for net in NETS:
+    for net in networks(title, spec.get('mna_prep')):
         hhmm = at if net == 'tiktok' else _plus(at, GAP_MIN)
         info = {'autoPublish': True, 'draft': False, 'descendants': [], 'hasNotReadNotes': False,
                 'media': [media], 'mediaAltText': [], 'videoCoverMilliseconds': 1000, 'shortener': False,
@@ -138,7 +148,7 @@ def scan(root, today=None, days=3, now=None):
             if not (re.match(r'v\d', kind) and os.path.isdir(f)):
                 continue
             ids = _load(os.path.join(f, 'posted.json'), {}) or {}
-            if ids.get('moved_to') or ids.get('held') or all(ids.get(n) for n in NETS):
+            if ids.get('moved_to') or ids.get('held') or all(ids.get(n) for n in nets_of(f)):
                 continue
             plan = _load(plan_path(f))
             if not plan and not ids:
@@ -161,7 +171,11 @@ def scan(root, today=None, days=3, now=None):
 
 def pending(folder):
     ids = _load(os.path.join(folder, 'posted.json'), {}) or {}
-    return [n for n in NETS if not ids.get(n)]
+    plan = _load(plan_path(folder))
+    nets = nets_of(folder)
+    if plan:   # the plan may have been written with its own --title
+        nets = [n for n in nets if n in plan['calls']]
+    return [n for n in nets if not ids.get(n)]
 
 
 def next_step(folder):
@@ -169,7 +183,7 @@ def next_step(folder):
     plan = _load(plan_path(folder))
     left = pending(folder)
     if not left:
-        return None, 'all 3 networks have an id: DONE'
+        return None, 'every network has an id: DONE'
     if not plan:
         return 'host', (f'missing on {", ".join(left)}. Host the judged build (Higgsfield media_upload -> curl PUT with '
                         f'If-None-Match: * -> media_confirm), then run: vstudio schedule {folder} --media <url>')

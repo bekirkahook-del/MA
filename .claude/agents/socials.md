@@ -30,7 +30,7 @@ Run `sh social/studio/setup.sh` first in a fresh container (rebuilds everything 
 | ~~PS2 character stories~~ RETIRED Dec 9 (Bekir: horrible). Do not use. | `/home/user/jake2/eng/<story>.js` + `<story>/lines.json` | `cd /home/user/jake2 && /home/user/cb-env/bin/python build.py <story>` (`SKIP_RENDER=1` = timeline/audio only) |
 | RANKED series (Big Ten, ACC, Big 12, Ivy next) | `/home/user/ranked-big12` (tpl.html, build.py) (PS2 brawl format RETIRED Dec 9) | `python build.py` |
 | Slide carousels (quiz decks) | `social/gen/render.js` + `social/<date>/decks.spec.json` | `node render.js spec` (TikTok 9:16) and `H=1350 node render.js spec` (Instagram 4:5 into `<date>/ig/`) |
-| Blue Chip market posts | `social/gen/bluechip.js` + `social/bc/<date>/*.json` | `node bluechip.js spec outdir` (+ `H=1350` for IG) |
+| Blue Chip market posts | `social/gen/bluechip.js` + `social/bc/<date>/*.json` | `node bluechip.js spec outdir` (no Instagram: general finance) |
 | Brainteasers | `social/gen/oddq.js` | same `H=1350` rule |
 | Punch/countdown videos | `social/gen/punch/` | see file headers |
 | Voices (Bekir's picks, Nov 25) | **Kokoro "Echo" (`am_echo`) = default narrator; Kokoro "George" (`bm_george`) = RANKED/Brawl announcer.** Free, Apache-2.0. Voice a whole story: `/home/user/tts-env/bin/python /home/user/voicelab/voice.py <story_dir> am_echo` | then `/home/user/cb-env/bin/python /home/user/voicelab/voicecheck.py <story_dir>` (must say ALL PASS; numbers are said via speakable.py). Old Chatterbox clone (narrator.py) is retired: Bekir judged the new options better |
@@ -60,6 +60,7 @@ Every post is scored on `social/RUBRIC.md` (100 points, every item pass/fail) BE
 - Video covers: `videoCoverMilliseconds: 1000` (the hook frame).
 - `updateScheduledPost` needs the FULL post content and returns a new id (uuid stays the same). Drafts = `draft:true`.
 - Stats: Instagram IGRE23 views / IGRE30 skip rate; TikTok TKPO07; Facebook Reels FBRE10 / FBRE13 avg watch; YouTube YTVP06 / YTVP08.
+- **Networks (Bekir, Dec 31, 2026):** Instagram (@mnaprep) only gets posts that tie to M&A Prep (interviews, careers, pay, schools, Excel). General finance or trading posts, Blue Chip market posts included, go to TikTok and Facebook only. Facebook gets everything. Set `"mna_prep": false` on general posts. Not sure? Leave it off Instagram.
 - Platform routing (Nov 24 scoreboard): character stories win on Instagram and Facebook; rankings and interview questions win on TikTok; market news and recruiting timing win on YouTube.
 
 # Logging

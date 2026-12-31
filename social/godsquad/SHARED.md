@@ -1,7 +1,7 @@
 # SHARED: one calendar and one set of limits for BlueChip, MA and TikTok
 
 Bekir, Dec 29, 2026: "get them working together but keep them respectively separate."
-Read this before you post, email or queue a site update for any of the three. Last checked Dec 29, 2026.
+Read this before you post, email or queue a site update for any of the three. Last checked Dec 31, 2026.
 
 - **LIVE** = already a rule in this repo. Follow it. The file in brackets is the source: if the two differ, the source wins, and you fix this page.
 - **PROPOSED** = Bekir has not said yes. Do not act on it and do not build on it.
@@ -11,7 +11,7 @@ Read this before you post, email or queue a site update for any of the three. La
 | | BlueChip | MA (mnaprep.com) | TikTok deals |
 |---|---|---|---|
 | Sells | its own shirts and templates | Pro and the Season Pass | other brands' products, for commission |
-| Social accounts | the TikTok Shop on @bluechipfinancial | @bluechipfinancial on TikTok (daily posts), @mnaprep on Instagram, the connected Facebook page | LIVE: every account we have (Bekir, Dec 29, 2026: "We're going to try to be an affiliate on every account that we have, and we'll accept any affiliate that we can get") |
+| Social accounts | the TikTok Shop on @bluechipfinancial | @bluechipfinancial on TikTok (daily posts), @mnaprep on Instagram, the connected Facebook page | LIVE: every account we have (Bekir, Dec 29, 2026: "We're going to try to be an affiliate on every account that we have, and we'll accept any affiliate that we can get"). On Instagram only if it ties to M&A Prep, see below |
 | People it may contact | store buyers only | site sign-ups and its own lead book | nobody |
 | State | asleep: the store returns 402, so nothing can be bought on it [store/LOG.md] | live | no affiliate posts queued |
 
@@ -20,6 +20,14 @@ Affiliate posts take a free slot, count toward that account's post cap, and are 
 
 ## Posting slots (America/New_York)
 @bluechipfinancial does two jobs, so MA and BlueChip share one queue there. Instagram and Facebook run 10 minutes after TikTok.
+
+**Which network gets what: LIVE** (Bekir, Dec 31, 2026)
+| Post | TikTok | Instagram @mnaprep | Facebook |
+|---|---|---|---|
+| Ties to M&A Prep: interviews, finance careers, pay, schools, recruiting, deals, "5 Excel shortcuts" | yes | yes, tag M&A Prep | yes |
+| General finance or trading: "top 5 stock chart terms", market news, money tips | yes | **no** | yes |
+
+Bekir on Instagram: "that's just M&A prep". On Facebook: "just literally post everything." Not sure if a post ties in? Leave it off Instagram. Mark it `"mna_prep": false` in the spec; `copygate.py` and `vstudio schedule` then skip Instagram. This beats every "TikTok + IG + FB" line, for shirts and affiliate posts too.
 
 | TikTok time | Owner | What | Status |
 |---|---|---|---|

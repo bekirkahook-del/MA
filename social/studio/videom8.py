@@ -2512,7 +2512,6 @@ BAR = 80
 GRAY = (68, 90)          # one judge in here is not enough evidence either way
 MAX_BUILDS = 2           # first build + one fix round
 SLOTS = {'v1': '12:00', 'v2': '18:00'}
-NETS = ('tiktok', 'instagram', 'facebook')
 ITEMS = '|'.join(POINTS)
 
 
@@ -2534,7 +2533,7 @@ def paths(d):
 
 def build_id(d, spec):
     """Same spec + same voice = same build."""
-    h = hashlib.sha1(json.dumps({k: v for k, v in spec.items() if k not in ('credits', 'title', 'own_brand')}, sort_keys=True).encode())   # posting-only keys stay out
+    h = hashlib.sha1(json.dumps({k: v for k, v in spec.items() if k not in ('credits', 'title', 'own_brand', 'mna_prep')}, sort_keys=True).encode())   # posting-only keys stay out
     vo = os.path.normpath(os.path.join(d, (spec.get('voice') or {}).get('file') or 'vo.mp3'))
     if os.path.exists(vo):
         h.update(open(vo, 'rb').read())
@@ -2660,10 +2659,10 @@ def status(d, analyze=None):
     me = 'python3 social/studio/vstudio'
     rel = os.path.relpath(d, os.path.normpath(os.path.join(HERE, '..', '..', '..')))
     ids = _load(os.path.join(d, 'posted.json'), {}) or {}
-    if ids and all(ids.get(n) for n in NETS):
+    import schedule
+    if ids and all(ids.get(n) for n in schedule.nets_of(d)):
         return 'DONE', 'scheduled: ' + ', '.join(f'{k} {v}' for k, v in ids.items()), ''
     if ids:   # Dec 27: one id used to read as DONE, so a restart between creates left IG/FB unscheduled
-        import schedule
         net, what = schedule.next_step(d)
         return 'POST', 'PART-SCHEDULED, finish it now: ' + what, f'{me} schedule {rel}'
     rep = os.path.join(d, 'report.md')
@@ -2722,10 +2721,10 @@ def posted(d, pairs):
 
 
 def ahead(root, start, days=3):
-    """Which of the next `days` dates already have V1/V2 scheduled on all 3 networks (posted.json).
+    """Which of the next `days` dates already have V1/V2 scheduled on all their networks (posted.json).
     Returns [(date, kind, 'done'|'part'|'built'|'brief'|'none')]. APOLLO/ATHENA read it first:
     'done' = skip; anything else = the next D-1 buffer to build (Dec 26: Dec 26+27 V1 were done, no build)."""
-    import datetime as _dt
+    import datetime as _dt, schedule
     d0 = _dt.date.fromisoformat(start)
     out = []
     for i in range(days):
@@ -2733,11 +2732,12 @@ def ahead(root, start, days=3):
         for kind in ('v1', 'v2'):
             f = os.path.join(root, day, kind)
             ids = _load(os.path.join(f, 'posted.json'), {})
-            n = sum(1 for k in NETS if ids.get(k))
+            nets = schedule.nets_of(f)
+            n = sum(1 for k in nets if ids.get(k))
             sib = [_load(os.path.join(g, 'posted.json'), {}) for g in sorted(glob.glob(f + '-*'))]   # Dec 27: two bots, one slot
-            if any(all(x.get(k) for k in NETS) and not x.get('moved_to') for x in sib): st = 'done'
+            if any(all(x.get(k) for k in nets) and not x.get('moved_to') for x in sib): st = 'done'
             elif ids.get('moved_to'): st = 'moved->' + ids['moved_to']   # Dec 27: md-10x built for Dec 29, slot taken, posted Dec 30
-            elif n == 3: st = 'done'
+            elif n == len(nets): st = 'done'
             elif n: st = 'part'
             elif os.path.exists(os.path.join(f, 'builds.json')): st = 'built'
             elif os.path.exists(os.path.join(root, day, 'brief.md')): st = 'brief'
@@ -3465,14 +3465,18 @@ Dec 27 the Dec 29 V1 sat half-scheduled for 12 h. And `next` used to call a vide
 How: `vstudio schedule <folder> --media <hosted url>` writes schedule.json once: the hosted file and the exact
 createScheduledPost arguments for every network (one per call, never in parallel). Every later call (or `next`)
 prints only the first network with no id yet, plus the duplicate check, so a fresh session after a restart just
-does the next printed step. `vstudio posted` fills the ids; the video is DONE only when all three have one.
+does the next printed step. `vstudio posted` fills the ids; the video is DONE only when all its networks have one.
+
+Networks (Bekir, Dec 31, 2026): TikTok and Facebook get every video. Instagram only gets videos that tie to M&A Prep:
+spec.json `"mna_prep": false` keeps a general finance or market video off it (copygate.networks also catches clear cases).
 
     python3 social/studio/vstudio schedule social/godsquad/2026-12-29/v1 --media https://... [--date 2026-12-29] [--at 12:00]
     python3 social/studio/vstudio schedule social/godsquad/2026-12-29/v1          # what is still pending
 """
-import datetime, json, os, re
+import datetime, json, os, re, sys
 
-NETS = ('tiktok', 'instagram', 'facebook')
+sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from copygate import networks  # noqa: E402
 SLOTS = {'v1': '12:00', 'v2': '18:00'}
 BRAND, TZ = '7259200', 'America/New_York'
 GAP_MIN = 10                     # IG + FB go 10 minutes after TikTok (README "Posting")
@@ -3483,6 +3487,12 @@ def _load(p, default=None):
         return json.load(open(p))
     except (OSError, ValueError):
         return default
+
+
+def nets_of(folder, title=None):
+    """The networks this video goes to, from spec.json."""
+    spec = _load(os.path.join(folder, 'spec.json'), {}) or {}
+    return networks(title or spec.get('title') or '', spec.get('mna_prep'))
 
 
 def _plus(hhmm, minutes):
@@ -3520,7 +3530,7 @@ def build_plan(folder, media, day=None, at=None, title=None, caption=None):
     title = (title or spec.get('title') or caption.split('\n')[0])[:90]
     link = first_link(caption)
     plan = {'media': media, 'day': day, 'brand': BRAND, 'calls': {}}
-    for net in NETS:
+    for net in networks(title, spec.get('mna_prep')):
         hhmm = at if net == 'tiktok' else _plus(at, GAP_MIN)
         info = {'autoPublish': True, 'draft': False, 'descendants': [], 'hasNotReadNotes': False,
                 'media': [media], 'mediaAltText': [], 'videoCoverMilliseconds': 1000, 'shortener': False,
@@ -3597,7 +3607,7 @@ def scan(root, today=None, days=3, now=None):
             if not (re.match(r'v\d', kind) and os.path.isdir(f)):
                 continue
             ids = _load(os.path.join(f, 'posted.json'), {}) or {}
-            if ids.get('moved_to') or ids.get('held') or all(ids.get(n) for n in NETS):
+            if ids.get('moved_to') or ids.get('held') or all(ids.get(n) for n in nets_of(f)):
                 continue
             plan = _load(plan_path(f))
             if not plan and not ids:
@@ -3620,7 +3630,11 @@ def scan(root, today=None, days=3, now=None):
 
 def pending(folder):
     ids = _load(os.path.join(folder, 'posted.json'), {}) or {}
-    return [n for n in NETS if not ids.get(n)]
+    plan = _load(plan_path(folder))
+    nets = nets_of(folder)
+    if plan:   # the plan may have been written with its own --title
+        nets = [n for n in nets if n in plan['calls']]
+    return [n for n in nets if not ids.get(n)]
 
 
 def next_step(folder):
@@ -3628,7 +3642,7 @@ def next_step(folder):
     plan = _load(plan_path(folder))
     left = pending(folder)
     if not left:
-        return None, 'all 3 networks have an id: DONE'
+        return None, 'every network has an id: DONE'
     if not plan:
         return 'host', (f'missing on {", ".join(left)}. Host the judged build (Higgsfield media_upload -> curl PUT with '
                         f'If-None-Match: * -> media_confirm), then run: vstudio schedule {folder} --media <url>')
@@ -4092,6 +4106,19 @@ class Schedule(unittest.TestCase):
                 schedule.write_plan(d, 'https://y/other.mp4')
             pipeline.posted(d, ['instagram=2', 'facebook=3'])
             self.assertIsNone(schedule.next_step(d)[0])
+
+    def test_general_finance_skips_instagram(self):   # Bekir, Dec 31: IG = M&A Prep only, Facebook = everything
+        import schedule
+        with tempfile.TemporaryDirectory() as r:
+            d = self.folder(r)
+            json.dump({'title': 'Nvidia just had its worst day', 'mna_prep': False}, open(os.path.join(d, 'spec.json'), 'w'))
+            self.assertEqual(list(schedule.write_plan(d, 'https://x/v.mp4')['calls']), ['tiktok', 'facebook'])
+            pipeline.posted(d, ['tiktok=1'])
+            self.assertEqual(schedule.next_step(d)[0], 'facebook')
+            pipeline.posted(d, ['facebook=2'])
+            self.assertIsNone(schedule.next_step(d)[0])
+            self.assertEqual(pipeline.status(d)[0], 'DONE')
+            self.assertEqual({k: s for _, k, s in pipeline.ahead(r, '2026-12-29', 1)}['v1'], 'done')
 
     def test_v2_slot(self):
         import schedule
@@ -8228,6 +8255,7 @@ if __name__ == '__main__':
   F2  no mnaprep.com in the post text, no first comment on IG/FB/YT, Pinterest link not mnaprep.com
   A2  unsourced crowd claims ("almost everyone says", "most people", "real interview question")
   A4  AI voice/visuals but no AI label
+  N1  a general finance or trading post on Instagram (@mnaprep = M&A Prep topics only; Facebook takes everything)
   B2  hook score 0-5 on the first line / slide-1 headline (number, conflict, curiosity, short, no slow opener)
   H1  CAROUSEL HOOK GATE (Bekir, Dec 22, 2026: "they don't have any hooks. They just say your resume is 2 pages long"):
       for every carousel/slide post (format "carousel" or a "slide1" field), slide 1 text AND caption line 1 must be
@@ -8235,7 +8263,7 @@ if __name__ == '__main__':
       Fail: "Your resume is 2 pages long."  Pass: "Is your resume too long?", "Want your resume to look like this?"
 Input: JSON file, one post or a list:
   {"platform":"tiktok|instagram|facebook|youtube|pinterest","text":"...","hook":"slide 1 / cold-open text",
-   "firstComment":"...","link":"...","ai":true,"aiLabel":true,"source":"P&Q Sept 2026"}
+   "firstComment":"...","link":"...","ai":true,"aiLabel":true,"source":"P&Q Sept 2026","mna_prep":true}
 Usage: python3 social/studio/copygate.py posts.json   (exit 1 if any post fails)
        python3 social/studio/copygate.py --carousel spec.json   (render.js / tabledeck spec: slide 1 + caption of every deck)
        python3 social/studio/copygate.py --list spec.json       (listpost.js spec: ranked list photo post, the only carousel without an H1 hook)
@@ -8334,6 +8362,23 @@ def list_gate(d):
             why.append(f'"{r.get("name")}" has filler or an estimate in a cell: only real sourced numbers'); break
     return not why, why
 
+# ---- N1 networks (Bekir, Dec 31, 2026) ----------------------------------------------------------------------
+# Instagram (@mnaprep) = only posts that tie to M&A Prep. TikTok = both kinds. Facebook = "just literally post everything".
+NETS = ('tiktok', 'instagram', 'facebook')
+MARKET = re.compile(r"\b(stock charts?|chart (terms?|patterns?|reading)|candle(s|sticks?)?|support and resistance|day ?trad(e|er|ers|ing)|"
+                    r"swing trading|technical analysis|penny stocks?|options trading|crypto|bitcoin|forex|stock market|stock picks?|"
+                    r"stocks to (buy|watch)|dividend stocks?|index funds?|budgeting|credit cards?|credit score)\b", re.I)
+CAREER = re.compile(r"\b(interviews?|superday|analysts?|associates?|intern(s|ships?)?|bankers?|investment banking|private equity|careers?|jobs?|"
+                    r"salary|salaries|base pay|get paid|recruit(ing|ers?)|resumes?|majors?|schools?|colleges?|universit(y|ies)|excel|"
+                    r"valuation|dcf|lbo|m&a|mergers?|acquisitions?|buyouts?)\b", re.I)
+
+def networks(topic, mna_prep=None):
+    """Which networks a post goes to. mna_prep = the spec's own "mna_prep": true/false and always wins.
+    Without it, `topic` (title or hook, NOT the caption's site line) decides: general market talk with no career or
+    interview tie stays off Instagram."""
+    ig = mna_prep if isinstance(mna_prep, bool) else not (MARKET.search(topic or '') and not CAREER.search(topic or ''))
+    return tuple(n for n in NETS if n != 'instagram' or ig)
+
 def check(p):
     plat = p.get('platform', '').lower(); text = p.get('text', '') or ''; fails, warns = [], []
     if plat == 'pinterest':
@@ -8343,6 +8388,8 @@ def check(p):
         if 'mnaprep.com' not in tail.lower(): fails.append('F2 mnaprep.com missing from last 3 lines of post text')
         if plat in ('instagram', 'facebook', 'youtube') and 'mnaprep.com' not in (p.get('firstComment') or '').lower():
             fails.append('F2 first comment with mnaprep.com missing')
+    if plat == 'instagram' and 'instagram' not in networks(p.get('hook') or text.split('\n')[0], p.get('mna_prep')):
+        fails.append('N1 general finance post on Instagram: @mnaprep takes only posts that tie to M&A Prep. Post it on TikTok and Facebook')
     blob = ' '.join([text, p.get('hook', '') or ''])
     m = CROWD.search(blob)
     if m and not p.get('source'): fails.append(f'A2 unsourced crowd claim "{m.group(0)}": cut it or add a source')
@@ -8362,7 +8409,9 @@ def main(a):
     if a[0] == '--hook':
         ok, why = carousel_hook(' '.join(a[1:])); print(('PASS' if ok else 'FAIL') + '  ' + '; '.join(why)); return 0 if ok else 1
     if a[0] == '--list':
-        ok, why = list_gate(json.load(open(a[1], encoding='utf-8'))); print('LIST GATE: ' + ('PASS' if ok else 'FAIL -> ' + '; '.join(why))); return 0 if ok else 1
+        spec = json.load(open(a[1], encoding='utf-8')); ok, why = list_gate(spec)
+        topic = ' '.join(str(spec.get(k) or '') for k in ('hook', 'title', 'subtitle')).replace('<em>', '').replace('</em>', '')
+        print('NETWORKS: ' + ', '.join(networks(topic, spec.get('mna_prep')))); print('LIST GATE: ' + ('PASS' if ok else 'FAIL -> ' + '; '.join(why))); return 0 if ok else 1
     if a[0] == '--carousel':
         rows = gate_spec(json.load(open(a[1]))); bad = 0
         for where, t, ok, why in rows:

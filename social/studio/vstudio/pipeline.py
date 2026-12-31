@@ -23,7 +23,6 @@ BAR = 80
 GRAY = (68, 90)          # one judge in here is not enough evidence either way
 MAX_BUILDS = 2           # first build + one fix round
 SLOTS = {'v1': '12:00', 'v2': '18:00'}
-NETS = ('tiktok', 'instagram', 'facebook')
 ITEMS = '|'.join(POINTS)
 
 
@@ -45,7 +44,7 @@ def paths(d):
 
 def build_id(d, spec):
     """Same spec + same voice = same build."""
-    h = hashlib.sha1(json.dumps({k: v for k, v in spec.items() if k not in ('credits', 'title', 'own_brand')}, sort_keys=True).encode())   # posting-only keys stay out
+    h = hashlib.sha1(json.dumps({k: v for k, v in spec.items() if k not in ('credits', 'title', 'own_brand', 'mna_prep')}, sort_keys=True).encode())   # posting-only keys stay out
     vo = os.path.normpath(os.path.join(d, (spec.get('voice') or {}).get('file') or 'vo.mp3'))
     if os.path.exists(vo):
         h.update(open(vo, 'rb').read())
@@ -171,10 +170,10 @@ def status(d, analyze=None):
     me = 'python3 social/studio/vstudio'
     rel = os.path.relpath(d, os.path.normpath(os.path.join(HERE, '..', '..', '..')))
     ids = _load(os.path.join(d, 'posted.json'), {}) or {}
-    if ids and all(ids.get(n) for n in NETS):
+    import schedule
+    if ids and all(ids.get(n) for n in schedule.nets_of(d)):
         return 'DONE', 'scheduled: ' + ', '.join(f'{k} {v}' for k, v in ids.items()), ''
     if ids:   # Dec 27: one id used to read as DONE, so a restart between creates left IG/FB unscheduled
-        import schedule
         net, what = schedule.next_step(d)
         return 'POST', 'PART-SCHEDULED, finish it now: ' + what, f'{me} schedule {rel}'
     rep = os.path.join(d, 'report.md')
@@ -233,10 +232,10 @@ def posted(d, pairs):
 
 
 def ahead(root, start, days=3):
-    """Which of the next `days` dates already have V1/V2 scheduled on all 3 networks (posted.json).
+    """Which of the next `days` dates already have V1/V2 scheduled on all their networks (posted.json).
     Returns [(date, kind, 'done'|'part'|'built'|'brief'|'none')]. APOLLO/ATHENA read it first:
     'done' = skip; anything else = the next D-1 buffer to build (Dec 26: Dec 26+27 V1 were done, no build)."""
-    import datetime as _dt
+    import datetime as _dt, schedule
     d0 = _dt.date.fromisoformat(start)
     out = []
     for i in range(days):
@@ -244,11 +243,12 @@ def ahead(root, start, days=3):
         for kind in ('v1', 'v2'):
             f = os.path.join(root, day, kind)
             ids = _load(os.path.join(f, 'posted.json'), {})
-            n = sum(1 for k in NETS if ids.get(k))
+            nets = schedule.nets_of(f)
+            n = sum(1 for k in nets if ids.get(k))
             sib = [_load(os.path.join(g, 'posted.json'), {}) for g in sorted(glob.glob(f + '-*'))]   # Dec 27: two bots, one slot
-            if any(all(x.get(k) for k in NETS) and not x.get('moved_to') for x in sib): st = 'done'
+            if any(all(x.get(k) for k in nets) and not x.get('moved_to') for x in sib): st = 'done'
             elif ids.get('moved_to'): st = 'moved->' + ids['moved_to']   # Dec 27: md-10x built for Dec 29, slot taken, posted Dec 30
-            elif n == 3: st = 'done'
+            elif n == len(nets): st = 'done'
             elif n: st = 'part'
             elif os.path.exists(os.path.join(f, 'builds.json')): st = 'built'
             elif os.path.exists(os.path.join(root, day, 'brief.md')): st = 'brief'

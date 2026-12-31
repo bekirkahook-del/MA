@@ -4,6 +4,12 @@
 **This file BEATS every older format, mix, slot, hook and post-count line** in README.md, DAILY.md, LESSONS.md, CLAUDE.md and the task prompts. Truth rules, the AI label, the 15,000 credit floor and the 80-point judge bar still stand.
 **Slots are shared:** BlueChip also posts on @bluechipfinancial. Who owns which slot and account: `social/godsquad/SHARED.md`.
 
+## WHICH NETWORK (Bekir, Dec 31, 2026; BEATS every "TikTok + IG + FB" line here, in README.md, DAILY.md and the task prompts)
+- **Instagram (@mnaprep) = only posts that tie to M&A Prep:** interviews, finance careers, pay, schools, recruiting, deals, Excel for finance. Tag M&A Prep. Bekir: "these top 5 stock chart terms to know don't need to be added to Instagram because that's just M&A prep. But the 5 Excel shortcuts can, because then you can tag M&A prep."
+- **General finance or trading posts** (chart terms, market news, money tips) = TikTok + Facebook, never Instagram. Not sure? Leave it off Instagram.
+- **Facebook = everything.** Bekir: "just literally post everything."
+- **In the spec:** write `"mna_prep": false` on every general post, list or video. `vstudio schedule` then makes no Instagram call, and `copygate.py` fails an Instagram copy. For lists, `copygate.py --list` prints the networks: use only those as `providers`.
+
 ## STANDING ORDER (Bekir, Dec 28, 2026: "Do one of these a day from now on" + "Similar ideas")
 - **Never a day without a LIST photo post.** At least 1 a day, every day, on TikTok + IG + FB, in the same look as the 57-school top-50 list: our own New York cover (`social/gen/city/nyc.jpg`) with the green ALL CAPS label, then one dense ranked table with logos, 8+ rows. Same kind of idea: school or career rankings people search their own name in (conferences, states, tuition, SAT, pay ladders, firm rankings). Sound on (`autoAddMusic: true`).
 - The ORDERS block below can raise this (it is 2 a day now) but never drop it under 1. If APOLLO misses, ATHENA posts one; if both miss, any bot that sees an empty day posts the next ready list from `social/list/`.

@@ -81,6 +81,9 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 - **"Same backdrop for every single video" / "Don't make it a real pic" / "Made by u":** every cover uses `social/gen/city/nyc.jpg`, our own 3D New York (code in `social/gen/city/`). No photos, no AI credits, no old `jpm.png`.
 - **"1 by 1, 25 to 1, post for each school":** 25 two-slide posts (cover + octagon chart), one a night at 10:35 PM ET, Jan 2 (#25) to Jan 26 (#1). Details in `social/godsquad/VIRAL.md`.
 
+## Which network (Bekir, Dec 31, 2026)
+- **Instagram (@mnaprep) = only posts that tie to M&A Prep** ("5 Excel shortcuts" yes, "top 5 stock chart terms" no). General finance posts go to TikTok and Facebook. **Facebook: "just literally post everything."** Code: `networks()` in `social/studio/copygate.py`, spec flag `"mna_prep": false`. Full rule: `social/godsquad/VIRAL.md`.
+
 ## Hook slide first (Bekir, Dec 29, 2026)
 - **"Remember to keep that first slide the hook slide, as we have done for all of our carousels from now on ... for carousels that rank things like this."** Slide 1 of every ranking carousel = the New York cover with the green ALL CAPS title, on TikTok, IG and FB. Charts and maps start on slide 2. When showing Bekir a finished carousel, send slide 1 too. Test: `tests/hookslide.test.mjs`.
 - **State maps:** the hook slide says COLLEGE ("Mention college in the title slide"): THE COLLEGE WHERE X MAJORS MAKE THE MOST IN EACH STATE. Ohio is always Ohio State ("Make Ohio b osu"), starred, with the real top Ohio school named on the slide.

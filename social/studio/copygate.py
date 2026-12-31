@@ -3,6 +3,7 @@
   F2  no mnaprep.com in the post text, no first comment on IG/FB/YT, Pinterest link not mnaprep.com
   A2  unsourced crowd claims ("almost everyone says", "most people", "real interview question")
   A4  AI voice/visuals but no AI label
+  N1  a general finance or trading post on Instagram (@mnaprep = M&A Prep topics only; Facebook takes everything)
   B2  hook score 0-5 on the first line / slide-1 headline (number, conflict, curiosity, short, no slow opener)
   H1  CAROUSEL HOOK GATE (Bekir, Dec 22, 2026: "they don't have any hooks. They just say your resume is 2 pages long"):
       for every carousel/slide post (format "carousel" or a "slide1" field), slide 1 text AND caption line 1 must be
@@ -10,7 +11,7 @@
       Fail: "Your resume is 2 pages long."  Pass: "Is your resume too long?", "Want your resume to look like this?"
 Input: JSON file, one post or a list:
   {"platform":"tiktok|instagram|facebook|youtube|pinterest","text":"...","hook":"slide 1 / cold-open text",
-   "firstComment":"...","link":"...","ai":true,"aiLabel":true,"source":"P&Q Sept 2026"}
+   "firstComment":"...","link":"...","ai":true,"aiLabel":true,"source":"P&Q Sept 2026","mna_prep":true}
 Usage: python3 social/studio/copygate.py posts.json   (exit 1 if any post fails)
        python3 social/studio/copygate.py --carousel spec.json   (render.js / tabledeck spec: slide 1 + caption of every deck)
        python3 social/studio/copygate.py --list spec.json       (listpost.js spec: ranked list photo post, the only carousel without an H1 hook)
@@ -109,6 +110,23 @@ def list_gate(d):
             why.append(f'"{r.get("name")}" has filler or an estimate in a cell: only real sourced numbers'); break
     return not why, why
 
+# ---- N1 networks (Bekir, Dec 31, 2026) ----------------------------------------------------------------------
+# Instagram (@mnaprep) = only posts that tie to M&A Prep. TikTok = both kinds. Facebook = "just literally post everything".
+NETS = ('tiktok', 'instagram', 'facebook')
+MARKET = re.compile(r"\b(stock charts?|chart (terms?|patterns?|reading)|candle(s|sticks?)?|support and resistance|day ?trad(e|er|ers|ing)|"
+                    r"swing trading|technical analysis|penny stocks?|options trading|crypto|bitcoin|forex|stock market|stock picks?|"
+                    r"stocks to (buy|watch)|dividend stocks?|index funds?|budgeting|credit cards?|credit score)\b", re.I)
+CAREER = re.compile(r"\b(interviews?|superday|analysts?|associates?|intern(s|ships?)?|bankers?|investment banking|private equity|careers?|jobs?|"
+                    r"salary|salaries|base pay|get paid|recruit(ing|ers?)|resumes?|majors?|schools?|colleges?|universit(y|ies)|excel|"
+                    r"valuation|dcf|lbo|m&a|mergers?|acquisitions?|buyouts?)\b", re.I)
+
+def networks(topic, mna_prep=None):
+    """Which networks a post goes to. mna_prep = the spec's own "mna_prep": true/false and always wins.
+    Without it, `topic` (title or hook, NOT the caption's site line) decides: general market talk with no career or
+    interview tie stays off Instagram."""
+    ig = mna_prep if isinstance(mna_prep, bool) else not (MARKET.search(topic or '') and not CAREER.search(topic or ''))
+    return tuple(n for n in NETS if n != 'instagram' or ig)
+
 def check(p):
     plat = p.get('platform', '').lower(); text = p.get('text', '') or ''; fails, warns = [], []
     if plat == 'pinterest':
@@ -118,6 +136,8 @@ def check(p):
         if 'mnaprep.com' not in tail.lower(): fails.append('F2 mnaprep.com missing from last 3 lines of post text')
         if plat in ('instagram', 'facebook', 'youtube') and 'mnaprep.com' not in (p.get('firstComment') or '').lower():
             fails.append('F2 first comment with mnaprep.com missing')
+    if plat == 'instagram' and 'instagram' not in networks(p.get('hook') or text.split('\n')[0], p.get('mna_prep')):
+        fails.append('N1 general finance post on Instagram: @mnaprep takes only posts that tie to M&A Prep. Post it on TikTok and Facebook')
     blob = ' '.join([text, p.get('hook', '') or ''])
     m = CROWD.search(blob)
     if m and not p.get('source'): fails.append(f'A2 unsourced crowd claim "{m.group(0)}": cut it or add a source')
@@ -137,7 +157,9 @@ def main(a):
     if a[0] == '--hook':
         ok, why = carousel_hook(' '.join(a[1:])); print(('PASS' if ok else 'FAIL') + '  ' + '; '.join(why)); return 0 if ok else 1
     if a[0] == '--list':
-        ok, why = list_gate(json.load(open(a[1], encoding='utf-8'))); print('LIST GATE: ' + ('PASS' if ok else 'FAIL -> ' + '; '.join(why))); return 0 if ok else 1
+        spec = json.load(open(a[1], encoding='utf-8')); ok, why = list_gate(spec)
+        topic = ' '.join(str(spec.get(k) or '') for k in ('hook', 'title', 'subtitle')).replace('<em>', '').replace('</em>', '')
+        print('NETWORKS: ' + ', '.join(networks(topic, spec.get('mna_prep')))); print('LIST GATE: ' + ('PASS' if ok else 'FAIL -> ' + '; '.join(why))); return 0 if ok else 1
     if a[0] == '--carousel':
         rows = gate_spec(json.load(open(a[1]))); bad = 0
         for where, t, ok, why in rows:

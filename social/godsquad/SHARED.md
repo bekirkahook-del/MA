@@ -46,7 +46,7 @@ Bekir on Instagram: "that's just M&A prep". On Facebook: "just literally post ev
 - **Shirt posts** need a shirt that can be bought. Check the product link first. While the store is closed, send nobody to it [store/LAW.md].
 
 ## Emails
-**LIVE: emails go out at 11:00 AM ET** (Bekir, Dec 29, 2026: "every email goes out at 11 a.m."). The day's sends start then and stay 4+ minutes apart. **Not changed yet:** the scheduled runs still start at their old times (MA 12:03 PM, DueBack 9:13 AM). They are set outside this repo.
+**LIVE: emails go out at 11:00 AM ET** (Bekir, Dec 29, 2026: "every email goes out at 11 a.m."). The day's sends start then and stay 4+ minutes apart. MA's run starts at 11:00 AM since Dec 31. **Not changed yet:** DueBack's run still starts at 9:13 AM. They are set outside this repo.
 
 | Business | Limit | Status |
 |---|---|---|

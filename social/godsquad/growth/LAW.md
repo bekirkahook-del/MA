@@ -96,5 +96,5 @@ North star = **new accounts per week** (auth.users, mailinator excluded). Second
 Scheduled tasks made from a cloud session can't carry connectors, so each bot fires into its own persistent home session (holds the account's connectors: Gmail, Supabase, Exa).
 | Bot | Home session | Task | When (ET) |
 |---|---|---|---|
-| PROMETHEUS + ARTEMIS + PEITHO (outreach) | see `WIRING.md` | see `WIRING.md` | Mon-Fri 12:03 PM (to move to 11:00 AM, Bekir Dec 29) |
+| PROMETHEUS + ARTEMIS + PEITHO (outreach) | see `WIRING.md` | see `WIRING.md` | Mon-Fri 11:00 AM (moved Dec 31; Bekir Dec 29) |
 | PROMETHEUS + HELIOS / NIKE / DEMETER (site) | see `WIRING.md` | see `WIRING.md` | daily 1:17 AM |

@@ -1,4 +1,37 @@
 {
+"american-kogod": {
+"checked": "2026-12-31",
+"source_label": "American University Kogod: BS in Finance (classes of 2018 to 2020)",
+"facts": [
+{
+"kind": "employers",
+"text": "Kogod lists JPMorgan Chase, Goldman Sachs and Credit Suisse among the top employers of its BS in Finance graduates.",
+"quote": [
+"Top employers include:",
+"JPMorgan Chase",
+"Credit Suisse",
+"FRB Realty Capital",
+"Freddie Mac",
+"Goldman Sachs"
+],
+"url": "https://kogod.american.edu/programs-admissions/undergraduate/finance",
+"employers": [
+"JPMorgan Chase",
+"Goldman Sachs",
+"Credit Suisse"
+]
+},
+{
+"kind": "placement",
+"text": "97% of BS in Finance graduates from May 2018, 2019 and 2020 were working, in grad school or both within six months.",
+"quote": [
+"Within six months of graduation, 97% of our BS in Finance graduates are working, in grad school, or both.",
+"*Results are for May 2018, 2019, and 2020 graduates whose status was confirmed as of six months after graduation."
+],
+"url": "https://kogod.american.edu/programs-admissions/undergraduate/finance"
+}
+]
+},
 "appalachian-state": {
 "checked": "2026-12-29",
 "source_label": "Appalachian State Walker College of Business: Undergraduate Career Outcomes (2024-2025)",
@@ -641,6 +674,34 @@
 }
 ]
 },
+"claremont-mckenna": {
+"checked": "2026-12-31",
+"source_label": "Claremont McKenna: Robert Day Scholars employment (since 2009, no end year shown)",
+"facts": [
+{
+"kind": "employers",
+"text": "Robert Day Scholars have taken investment banking analyst jobs at Greenhill, Moelis, Lazard, JP Morgan, Citi and Wells Fargo since the undergraduate program began in 2009.",
+"quote": [
+"The students in the undergraduate Robert Day Scholars Program have placed exceptionally well since inception (2009)",
+"Citi (Los Angeles, CA & New York, NY) - Investment Banking Analyst & Quantitative Trader",
+"Greenhill & Co. (New York, NY) - Investment Banking Analyst",
+"JP Morgan (New York, NY) - Investment Banking Analyst",
+"Lazard & Freres (Century City, CA) - Investment Banking Analyst",
+"Moelis & Co. (Menlo Park, CA) - Investment Banking Analyst",
+"Wells Fargo (Los Angeles, CA & San Francisco, CA) - Investment Banking Analyst"
+],
+"url": "https://www.cmc.edu/robert-day-school/career/placement/rds-scholars-employment-statistics",
+"employers": [
+"Greenhill",
+"Moelis",
+"Lazard",
+"JP Morgan",
+"Citi",
+"Wells Fargo"
+]
+}
+]
+},
 "clemson": {
 "checked": "2026-12-29",
 "source_label": "Clemson News: Empowering young business alumni",
@@ -890,6 +951,30 @@
 "url": "https://www.dartmouth.edu/oir/2023_career_outcomes.pdf",
 "employers": [
 "Goldman Sachs"
+]
+}
+]
+},
+"davidson": {
+"checked": "2026-12-31",
+"source_label": "Davidson Economics: Careers (no year shown)",
+"facts": [
+{
+"kind": "employers",
+"text": "The economics department names Goldman Sachs, J.P. Morgan, Citigroup, UBS, Fidus Partners and BlackArch among recent finance placements.",
+"quote": [
+"Examples of recent graduate placements include:",
+"Finance:",
+"Bank of America, Merrill Lynch, BlackArch, BlackRock, Citigroup, Credit Suisse, Fidus Partners, Goldman Sachs, J.P. Morgan, PNC, Piper Jaffray, RBC, SunTrust, UBS and Wells Fargo"
+],
+"url": "https://www.davidson.edu/academics/economics/careers",
+"employers": [
+"Goldman Sachs",
+"J.P. Morgan",
+"Citigroup",
+"UBS",
+"Fidus Partners",
+"BlackArch"
 ]
 }
 ]
@@ -1212,6 +1297,44 @@
 }
 ]
 },
+"florida-state": {
+"checked": "2026-12-31",
+"source_label": "FSU College of Business: 2024 Dean’s Annual Report",
+"facts": [
+{
+"kind": "employers",
+"text": "The business school’s top 25 undergraduate employers over three years of surveys include Bank of America, Citigroup, JP Morgan, Raymond James and Wells Fargo, across all business majors.",
+"quote": [
+"Top 25 Undergraduate Employers",
+"Based on last 3 years of survey data",
+"Bank of America",
+"Citigroup",
+"JP Morgan",
+"Raymond James",
+"Wells Fargo"
+],
+"url": "https://report.wertheim.fsu.edu/reports/2024-deans-annual-report/",
+"employers": [
+"Bank of America",
+"Citigroup",
+"JP Morgan",
+"Raymond James",
+"Wells Fargo"
+]
+},
+{
+"kind": "salary",
+"text": "Business bachelor’s graduates employed within three months averaged $61,750, before signing bonuses.",
+"quote": [
+"Average salary of graduates employed within 3 months of graduation",
+"Does not include signing bonuses",
+"$ 61,750",
+"All bachelor's graduates reporting"
+],
+"url": "https://report.wertheim.fsu.edu/reports/2024-deans-annual-report/"
+}
+]
+},
 "fordham-gabelli": {
 "checked": "2026-12-29",
 "source_label": "Fordham University: Gabelli magazine, Fall 2024",
@@ -1303,6 +1426,57 @@
 "*2025 survey data from George Mason’s Office of Institutional and Effectiveness Planning"
 ],
 "url": "https://business.gmu.edu/prospective-students"
+}
+]
+},
+"george-washington": {
+"checked": "2026-12-31",
+"source_label": "GW: BS in Finance (no year shown) and Career Outcomes for ECON Majors (2019 to 2023)",
+"facts": [
+{
+"kind": "employers",
+"text": "The finance program names Barclays, Citigroup, Goldman Sachs, J.P. Morgan, Morgan Stanley and Perella Weinberg Partners among employers of recent graduates.",
+"quote": [
+"Recent graduates have gone on to careers with organizations including:",
+"Barclays",
+"Bloomberg",
+"Citigroup",
+"Deutsche Bank",
+"Goldman Sachs",
+"J.P. Morgan",
+"Morgan Stanley",
+"Perella Weinberg Partners"
+],
+"url": "https://business.gwu.edu/academics/undergraduate/finance",
+"employers": [
+"Barclays",
+"Citigroup",
+"Goldman Sachs",
+"J.P. Morgan",
+"Morgan Stanley",
+"Perella Weinberg Partners"
+]
+},
+{
+"kind": "industry",
+"text": "Investment banking ranked third among the job industries of 2019 to 2023 economics majors, behind management consulting and accounting.",
+"quote": [
+"Career Outcomes for ECON Majors 2019 - 2023",
+"Top 10 Employment Industries",
+"1. Management Consulting",
+"2. Accounting",
+"3. Investment Banking"
+],
+"url": "https://economics.columbian.gwu.edu/sites/g/files/zaxdzs5966/files/2025-06/career_outcomes-econ_2025.pdf"
+},
+{
+"kind": "salary",
+"text": "Those economics majors reported a median salary of $67,000.",
+"quote": [
+"Career Outcomes for ECON Majors 2019 - 2023",
+"Median Salary: $67,000"
+],
+"url": "https://economics.columbian.gwu.edu/sites/g/files/zaxdzs5966/files/2025-06/career_outcomes-econ_2025.pdf"
 }
 ]
 },
@@ -2969,6 +3143,27 @@
 }
 ]
 },
+"rochester": {
+"checked": "2026-12-31",
+"source_label": "University of Rochester: undergraduate business program (no year shown)",
+"facts": [
+{
+"kind": "employers",
+"text": "The business program names Goldman Sachs, J.P. Morgan, Bank of America, Deutsche Bank and M&T Bank among companies its graduates have joined.",
+"quote": [
+"Our graduates have gone on to work with companies such as Amazon, L3 Harris Technologies, EPIC Systems, Google Inc., EY LLP, ASML, Microsoft, Deloitte, Lockheed Martin, Goldman Sachs, Apple, FactSet Research Systems Inc., Bank of America, M&T Bank, Deutsche Bank, Jeffries LLC, Intel, IBM, Bloomberg, J.P. Morgan, amongst many more."
+],
+"url": "https://www.sas.rochester.edu/bsb/",
+"employers": [
+"Goldman Sachs",
+"J.P. Morgan",
+"Bank of America",
+"Deutsche Bank",
+"M&T Bank"
+]
+}
+]
+},
 "rollins": {
 "checked": "2026-12-29",
 "source_label": "Rollins College: First Destination Report (Class of 2025)",
@@ -3415,6 +3610,31 @@
 }
 ]
 },
+"spelman": {
+"checked": "2026-12-31",
+"source_label": "Spelman College Fact Book 2022-23",
+"facts": [
+{
+"kind": "employers",
+"text": "Goldman Sachs, J.P. Morgan, Wells Fargo and Edward Jones are on the college’s list of firms that hire its graduates, across all majors.",
+"quote": [
+"Graduate Employment Data",
+"FIRMS THAT HIRE OUR GRADUATES",
+"Edward Jones",
+"Goldman Sachs",
+"J.P.Morgan",
+"Wells Fargo"
+],
+"url": "https://www.spelman.edu/_1_Docs-and-Files/about/institutional-research/2022-23-fact-book-final.pdf",
+"employers": [
+"Goldman Sachs",
+"J.P. Morgan",
+"Wells Fargo",
+"Edward Jones"
+]
+}
+]
+},
 "st-johns-tobin": {
 "checked": "2026-12-29",
 "source_label": "St. John's Tobin College of Business: Placement and Performance (2024)",
@@ -3521,6 +3741,46 @@
 "for the Class of 2025."
 ],
 "url": "https://www.stevens.edu/academics/program/finance-major"
+}
+]
+},
+"suny-geneseo": {
+"checked": "2026-12-31",
+"source_label": "SUNY Geneseo: Economics (no year shown) and business Student Outcomes (Class of 2021)",
+"facts": [
+{
+"kind": "employers",
+"text": "Recent employers listed for economics majors include Bank of America, Barclays Capital, HSBC, Morgan Stanley and Oppenheimer Holdings.",
+"quote": [
+"Recent Employers",
+"Bank of America",
+"Barclays Capital",
+"Credit Suisse",
+"FTI Consulting",
+"HSBC",
+"Morgan Stanley",
+"Oppenheimer Holdings"
+],
+"url": "https://www.geneseo.edu/academic-program-finder/economics/",
+"employers": [
+"Bank of America",
+"Barclays Capital",
+"HSBC",
+"Morgan Stanley",
+"Oppenheimer Holdings"
+]
+},
+{
+"kind": "placement",
+"text": "74% of Class of 2021 economics graduates were employed full time and 15% were in graduate school seven months out.",
+"quote": [
+"Class of 2021",
+"Economics",
+"Employed Full Time 74%",
+"In Graduate School 15%",
+"7 months after graduation, knowledge rate range 90% – 98%"
+],
+"url": "https://www.geneseo.edu/business/student-outcomes/"
 }
 ]
 },
@@ -3807,6 +4067,31 @@
 }
 ]
 },
+"toledo": {
+"checked": "2026-12-31",
+"source_label": "University of Toledo Neff College of Business: Outcomes (fall 2025 to spring 2026)",
+"facts": [
+{
+"kind": "salary",
+"text": "Neff College reports a $65,000 average starting salary across all business majors.",
+"quote": [
+"$65,000",
+"Average starting salary"
+],
+"url": "https://www.utoledo.edu/business/about/outcomes/"
+},
+{
+"kind": "placement",
+"text": "Its career placement rate is 90%, from Handshake data for fall 2025 to spring 2026.",
+"quote": [
+"90%",
+"career placement rate*",
+"*Handshake, Fall '25-Spring '26"
+],
+"url": "https://www.utoledo.edu/business/careers/"
+}
+]
+},
 "trinity-university": {
 "checked": "2026-12-29",
 "source_label": "Trinity University: Michael Neidorff School of Business outcomes",
@@ -3894,6 +4179,76 @@
 "Knowledge Rate"
 ],
 "url": "https://tulane.box.com/shared/static/7x5f3304kwt1j49p1glfake0frv86xwv.pdf"
+}
+]
+},
+"uc-davis": {
+"checked": "2026-12-31",
+"source_label": "UC Davis: Managerial Economics major (no year shown)",
+"facts": [
+{
+"kind": "employers",
+"text": "Alumni employers listed for the managerial economics major include Citi, FTI Consulting and Amazon.",
+"quote": [
+"Alumni Employers",
+"Amazon",
+"Checkr, Inc.",
+"Citi",
+"The Clorox Company",
+"FTI Consulting"
+],
+"url": "https://www.ucdavis.edu/majors/managerial-economics",
+"employers": [
+"Citi",
+"FTI Consulting",
+"Amazon"
+]
+}
+]
+},
+"uc-san-diego": {
+"checked": "2026-12-31",
+"source_label": "UC San Diego: Business Economics major (alumni reports, no year shown)",
+"facts": [
+{
+"kind": "employers",
+"text": "Business economics alumni most often reported working for employers that include JPMorganChase, Axos Bank, Deloitte and KPMG, per the university’s top 10 list.",
+"quote": [
+"Recent Employers",
+"Top 10 employers alumni reported working for.",
+"Deloitte",
+"Axos Bank",
+"KPMG",
+"JPMorganChase"
+],
+"url": "https://majors.ucsd.edu/academic-schools/rady-school-of-management/business-economics/index.html",
+"employers": [
+"JPMorganChase",
+"Axos Bank",
+"Deloitte",
+"KPMG"
+]
+}
+]
+},
+"uc-santa-barbara": {
+"checked": "2026-12-31",
+"source_label": "UC Santa Barbara catalog: Economics and Accounting BA (no year shown)",
+"facts": [
+{
+"kind": "employers",
+"text": "Top employers listed for economics and accounting majors are the Big 4 accounting firms, JP Morgan and Moss Adams.",
+"quote": [
+"Top Employers",
+"Big 4 Accounting Firms (Deloitte, KPMG, EY, PWC)",
+"JP Morgan",
+"Moss Adams"
+],
+"url": "https://catalog.ucsb.edu/programs/BAECACC",
+"employers": [
+"JP Morgan",
+"Moss Adams"
+]
 }
 ]
 },
@@ -4049,6 +4404,53 @@
 }
 ]
 },
+"unh-paul": {
+"checked": "2026-12-31",
+"source_label": "UNH Paul College: career outcomes FAQ (2023 graduate survey)",
+"facts": [
+{
+"kind": "placement",
+"text": "96% of 2023 Paul College graduates had a job within 90 days, at an average starting salary of $60,000, across all business majors.",
+"quote": [
+"In 2023, 96% of graduates secured employment within 90 days post-graduation, with an average starting salary of $60,000."
+],
+"url": "https://admissions.unh.edu/admitted-students/virtual-paul"
+}
+]
+},
+"union-college": {
+"checked": "2026-12-31",
+"source_label": "Union College: First Destination Report (Class of 2019, the newest we found)",
+"facts": [
+{
+"kind": "industry",
+"text": "Finance and banking took 10.8% of employed Class of 2019 graduates (34 students), second only to engineering.",
+"quote": [
+"Class of 2019",
+"Top Employment Fields",
+"Engineering 52 16.5%",
+"Finance/Banking 34 10.8%"
+],
+"url": "https://www.union.edu/sites/default/files/institutional-research/202008/first-destination-data-class-2019-final_0.pdf"
+}
+]
+},
+"uri": {
+"checked": "2026-12-31",
+"source_label": "URI College of Business: Career Services (no year shown)",
+"facts": [
+{
+"kind": "salary",
+"text": "Finance and accounting graduates average $70k in their first job, against $58.7k across the whole business college.",
+"quote": [
+"$58.7k",
+"Average salary of URI COB graduates’ first job.",
+"$70k avg. for Finance and Accounting."
+],
+"url": "https://web.uri.edu/business/student-resources/careers/"
+}
+]
+},
 "utah-eccles": {
 "checked": "2026-12-29",
 "source_label": "University of Utah: Eccles Undergraduate Outcomes 2025",
@@ -4106,6 +4508,29 @@
 "Business (Grossman) 234 197 84.2% 145 0 41 8 95.9%"
 ],
 "url": "https://www.uvm.edu/d10-files/documents/2026-11/Career-Outcomes-2025_UG-Report_EXTERNAL.pdf"
+}
+]
+},
+"vassar": {
+"checked": "2026-12-31",
+"source_label": "Vassar College viewbook (no year shown)",
+"facts": [
+{
+"kind": "employers",
+"text": "In consulting and financial services, the college names Goldman Sachs, JPMorgan, Morgan Stanley, Bank of America and M&T Bank as employers of its graduates.",
+"quote": [
+"Consulting & Financial Services",
+"Analysis Group, Bank of America, Deloitte, Goldman Sachs, JPMorgan, McKinsey & Company, Morgan Stanley",
+"M&T Bank, NERA Economic Consulting"
+],
+"url": "https://digital.vassar.edu/viewbook/",
+"employers": [
+"Goldman Sachs",
+"JPMorgan",
+"Morgan Stanley",
+"Bank of America",
+"M&T Bank"
+]
 }
 ]
 },
@@ -4451,6 +4876,31 @@
 "Employed or attending"
 ],
 "url": "https://www.wm.edu/offices/career/about/outcomes/cc_bba-report_2024_final.pdf"
+}
+]
+},
+"wisconsin": {
+"checked": "2026-12-31",
+"source_label": "Wisconsin School of Business: Undergraduate Careers (Class of 2025)",
+"facts": [
+{
+"kind": "industry",
+"text": "42 Class of 2025 business graduates went into investment banking, at an average base salary of $105,407. Corporate finance took 55, at $71,601.",
+"quote": [
+"Source: Class of 2025",
+"Investment Banking | 42 | $105,407",
+"Corporate Finance | 55 | $71,601"
+],
+"url": "https://business.wisc.edu/undergraduate/careers/"
+},
+{
+"kind": "salary",
+"text": "The finance, investment and banking major averaged $80,903 across 314 hires, with a 94% employment rate.",
+"quote": [
+"Finance, Investment, and Banking | 94% | 314 | $80,903",
+"Source: Class of 2025"
+],
+"url": "https://business.wisc.edu/undergraduate/careers/"
 }
 ]
 },

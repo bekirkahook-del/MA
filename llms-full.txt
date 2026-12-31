@@ -3274,14 +3274,15 @@ If you want a summer 2028 investment banking internship, recruiting runs through
 
 M&A Prep › Guides
 Investment banking recruiting in sophomore year: the January 2027 plan for summer 2028
-Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 31, 2026 · Written and reviewed by the M&A Prep team
 Short answer: if you're a sophomore aiming for a summer 2028 investment banking internship, recruiting is happening now. Tufts' career center reports that a majority of large banks now recruit during the winter and spring of sophomore year, with some deadlines as early as December or January, about 18 months before the internship.
 Below: what career offices and news outlets have reported, the sophomore programs we could confirm, and a January plan. Bank dates change every year, so always check each bank's own careers page.
 ## How early recruiting runs now
 - Sophomore winter and spring. Tufts Career Center (Dec 7, 2026): firms are taking applications from current sophomores for summer 2028, with deadlines as early as December or January.
 - Boutiques can go first. Yale's career office (Sep 2026) says some boutique banks opened summer 2028 applications as early as September or October 2026.
 - Not every bank opens at once. In December 2025, eFinancialCareers reported that Goldman Sachs and JPMorgan had no 2027 internships open yet, while Perella Weinberg and Raine were open and Rothschild's deadline was January 1.
-- Goldman's last two openings were mid-August. Goldman opened summer 2026 applications on Aug 15, 2025 (eFinancialCareers), and opportunities starting in 2027 on Aug 15, 2026 (Northeastern Career Design).
+- Goldman opens January 1, 2027 for some businesses. Its 2028 Summer Analyst page says applications for "select businesses" open that day, so check there whether investment banking is one of them. Its last two openings came later in the year: Aug 15, 2025 for summer 2026 (eFinancialCareers) and Aug 15, 2026 for opportunities starting in 2027 (Northeastern Career Design).
+- Citi is open now in New York. Citi posted its summer 2028 investment banking analyst role on Dec 1, 2026 and expects to close it Feb 1, 2027. It is for students graduating between December 2028 and June 2029.
 ## Sophomore programs to know
 Program | What we could confirm |
 Citi Early Identification | For US sophomores. Three weeks, in December or March; applications open in November (December session) and February (March session). |
@@ -3289,7 +3290,7 @@ Morgan Stanley Early Insights | Two-week virtual series in January; the 2025 cyc
 Goldman Sachs Emerging Leaders Series | For sophomores; the 2026-27 cycle closed Oct 4, 2026 (reported by FE Training). Watch for next year's. |
 Early-insight programs are often a path into the summer analyst process. Many banks run them; these are the ones we could confirm from a public source.
 ## A January plan, week by week
-- Week 1: Lists. Pick 20-30 banks across bulge bracket, elite boutique and middle market. Check each careers page for summer 2028 or sophomore programs and note deadlines. Our recruiting timeline calculator helps.
+- Week 1: Lists. Pick 20-30 banks across bulge bracket, elite boutique and middle market. Check each careers page for summer 2028 or sophomore programs and note deadlines. Start with Goldman Sachs (January 1) and Citi New York (closes around February 1). Our recruiting timeline calculator helps.
 - Week 2: Resume and story. One page, finance-format resume. Draft your "why banking" answer.
 - Week 3: Networking. Email alumni at target banks (email generator, networking guide). Aim for a few calls a week.
 - Week 4: Technicals. Accounting first, then valuation. Accounting and DCF questions. Practice daily, out loud.
@@ -3307,6 +3308,8 @@ Short programs for sophomores, such as Citi Early Identification and Morgan Stan
 Is it too late if I'm starting in January?
 No. Many large banks recruit through sophomore spring. Use January to set your list, resume, networking and technicals.
 ## Sources
+- Goldman Sachs: 2028 Summer Analyst Program, Americas · checked Dec 31, 2026
+- Citi: Investment Banking Summer Analyst, New York, 2028 · posted Dec 1, 2026, checked Dec 31, 2026
 - Tufts Career Center: Early recruiting cycle for summer 2028 finance internships · Dec 7, 2026
 - Yale OCS: Investment banking summer internship overview for sophomores · Sep 28, 2026
 - eFinancialCareers: Which bank internships are open for 2027 · Dec 12, 2025

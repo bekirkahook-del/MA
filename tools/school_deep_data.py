@@ -8,6 +8,7 @@
                     PJT, Perella Weinberg and Raymond James from their SEC record, data.sec.gov/submissions; US Census place coordinates)
   outcomes.json     python3 -I tools/school_deep_data.py outcomes YYYY-MM-DD g1.json g2.json ...
                     (facts read off each school's own career report; "quote" is the proof, never shown on the site)
+                    python3 -I tools/school_deep_data.py add YYYY-MM-DD g1.json ...  adds schools and keeps the rest
 """
 import collections, csv, json, pathlib, re, sys
 
@@ -77,8 +78,13 @@ def banks(path, places, townships, checked):
     print(len(L), "banks;", len(use), "cities; no coordinates:", sorted(miss))
 
 
-def outcomes(checked, *files):
-    out = {}
+def add(checked, *files):
+    """Same input as outcomes, but keeps the schools already in the file."""
+    outcomes(checked, *files, keep=json.loads((SRC / "outcomes.json").read_text(encoding="utf-8")))
+
+
+def outcomes(checked, *files, keep=None):
+    out = dict(keep or {})
     for f in files:
         for r in json.load(open(f, encoding="utf-8")):
             assert r["slug"] in SCH and r["slug"] not in out, r["slug"]
@@ -89,4 +95,4 @@ def outcomes(checked, *files):
 
 
 if __name__ == "__main__":
-    {"degrees": degrees, "banks": banks, "outcomes": outcomes}[sys.argv[1]](*sys.argv[2:])
+    {"degrees": degrees, "banks": banks, "outcomes": outcomes, "add": add}[sys.argv[1]](*sys.argv[2:])

@@ -104,7 +104,7 @@ def near(s):
                 '<style>.near td:nth-child(3),.near th:nth-child(3){text-align:left}@media(max-width:520px){.near th,.near td{padding:9px 5px;font-size:13.5px}}</style>'
                 f'<div class="tbl"><table class="near"><thead><tr><th>City</th><th>From campus</th><th>Banks with an office</th></tr></thead><tbody>{rows}</tbody></table></div>'
                 f'<p>{use}<a href="/guides/cold-email-investment-banking/">Copy the cold email</a></p>'
-                f'<p style="font-size:13px;color:#4A5672">From {len(BANKS["banks"])} banks’ own websites or SEC records, checked {P.MON[int(mo) - 1]} {int(dd)}, {y}. Straight-line miles. Not every office hires interns.</p>')
+                f'<p style="font-size:13px;color:#4A5672">{len(BANKS["banks"])} banks checked {P.MON[int(mo) - 1]} {int(dd)}, {y} (own sites, SEC records). Straight-line miles. Not every office hires interns.</p>')
 
 
 def miles(d):
@@ -132,7 +132,7 @@ def size(s):
         t.append(f"Its finance master’s program ({d['ms']:,} degrees that year) is a second way in if junior-year recruiting does not work out.")
     lead = "finance" if d["fin"] >= 10 else "economics" if d["eco"] >= 10 else "business"
     return wrap("size", f"<h2>How many {n} students compete for finance jobs?</h2><p>{' '.join(t)}</p>"
-                f'<p style="font-size:13px;color:#4A5672">Source: US Department of Education, IPEDS completions, counting second majors. <a href="https://nces.ed.gov/collegenavigator/?id={S[s]["id"]}" rel="nofollow">College Navigator</a> shows the latest year and first majors only, so its numbers differ.</p>')
+                f'<p style="font-size:13px;color:#4A5672">Source: IPEDS, second majors included (<a href="https://nces.ed.gov/collegenavigator/?id={S[s]["id"]}" rel="nofollow">College Navigator</a> leaves them out).</p>')
 
 
 def bold(t):

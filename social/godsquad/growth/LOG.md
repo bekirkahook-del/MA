@@ -8,6 +8,17 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-31 (Thu) PROMETHEUS outreach run #16: 8 first emails (11:03 AM ET start)
+**Scoreboard** (Supabase): 42 accounts total, 0 today, 1 in the last 7 d. Email/gso/join visits: 13 all-time (flat since Dec 28).
+**Replies:** none from creators since Dec 28. No opt-outs, no bounces.
+**First emails (8, lead book, proof Dec 30, hook-first, gate PASS, 4+ min apart):** Paulina Ferrari (paulina50), Gavin @btygavin (gavin50), Bryan @bryansjtalk (bryan50), Emeka @meeksdaily (emeka50), Dana Grace (dana50, led with the case competition deck builder per the Dec 24 consulting rule), Online Finance Tutor (listing lane: asked to list the Superday readiness test + mental math test, tagged "both"), Glow Equity (Linktree prep section), CorpFit (take the Superday test on camera as a countdown day).
+**Held:** Cole Jones again (same agency domain as Angie).
+**Creator lane tally (all-time):** about 49 first emails, 2 wins (Jamari, Anna), 3 paid-only or declines (Pete, WAC, Jay). Lane stays open (rule: 1 win per 40).
+**Jan 1:** no sends (SHARED.md proposes no email on Jan 1; holiday).
+**Blockers:** none.
+
+---
+
 ## 2026-12-31 (Thu, 1:20 AM ET) PROMETHEUS site run #23: numbers + test fix; DEMETER blocked
 **Scoreboard:** 42 accounts total, 0 today, **0 in the last 7 d** (prev 7 d: 3). Visits Dec 28-30: 38 / 62 / 102 (25 / 18 / 18 cities, the last two likely partly bots). 0 JS-error visits.
 **Deploys:** none since Dec 30 00:02 ET. Nothing of this division's is staged.

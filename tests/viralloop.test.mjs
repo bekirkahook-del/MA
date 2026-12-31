@@ -101,3 +101,12 @@ assert f('Nvidia earnings beat. Stock up') == 'market news video'
 assert f('Biggest M&A deal of the year') == 'market news video'`;
   assert.equal(run(['-c', py]).status, 0);
 });
+
+test('fmt: a pay ladder "ranked" is a pay video; a Harvard admit-rate list is a list', () => {
+  const py = `import sys; sys.path.insert(0, 'social/godsquad'); import viral
+f = lambda c, k='VIDEO': viral.fmt({'net': 'tiktok', 't': '20261230010000', 'kind': k, 'cap': c})
+assert f('Banker pay at every level, ranked: guess the top? Total pay (salary + bonus)') == 'pay video'
+assert f('Big Ten or SEC: who has more business schools in the U.S. News top 24?') == 'school RANKED video'
+assert f('Seven finance programs that take a smaller share of applicants than Harvard. #internship', 'PHOTO') == 'LIST photo post'`;
+  assert.equal(run(['-c', py]).status, 0);
+});

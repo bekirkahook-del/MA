@@ -1,6 +1,13 @@
 # Reevaluations (Bekir, Dec 14, 2026: "every time u fail u reevaluate")
 Newest on top. Every failure gets an entry the same run, before any other work continues.
 
+## 2026-12-30 HERMES: 99,765 ElevenLabs credits gone in the first hours of the new cycle; part 2 list not queued
+- Facts: Dec 29 03Z 19,655 were left of 242,266 (old cycle, reset Dec 30 19:27Z). Dec 31 02:53Z: limit 125,989, used 99,765, left 26,224, next reset Jan 30 2027. credits-ledger.md has one Dec 30 row (ATHENA, 0 credits). Separately, the "#51-100" part 2 list ordered for Dec 31 10:35 PM is not in getScheduledPosts; Dec 31 noon + 6 PM and Jan 1 noon + 6 PM videos are not queued either.
+- Root cause: [Guessing] either the plan's monthly limit changed at renewal (242,266 -> 125,989) with usage counted from an earlier point, or an unlogged job spent ~100k. HERMES cannot see the ElevenLabs usage history from here, so this is not settled. [Certain] the part 2 has no owner: APOLLO fills the 4:55/7:05 slots, nobody owns an extra 10:35 PM slot.
+- One change: ORDERS now cap voice to the January bank (~366/day allowance), and order the #51-100 list with a fallback date (Jan 1 9:30 PM) so the next APOLLO/ATHENA run has a concrete slot.
+- 7-day test: by Jan 6, ElevenLabs used grows only by what credits-ledger.md logs (+/- 1,000); #51-100 is posted by Jan 2.
+- Plan updated: VIRAL.md ORDERS 2 and 4 (Dec 30).
+
 ## 2026-12-29 (evening) Search Console opened: no penalty; the drop is a ranking cut the day after a core update, not mainly the gate (corrects both entries below)
 - **Facts (Search Console, sc-domain:mnaprep.com, read Dec 29):** Manual actions: "No issues detected". Security issues: "No issues detected". Page indexing (as of Dec 24): 502 indexed, 250 not (160 noindex, 53 discovered, 34 crawled not indexed, 3 redirect). Performance Nov 2 to Dec 27: 88 clicks, 15.7K impressions, average position 41.2. Impressions per day: Nov 16-24 average 1,070; Nov 25 222; Nov 26 to Dec 27 average 96 (down 91%). Clicks per day 6.0 -> 0.6. CTR did not fall (0.56% -> 0.59%).
 - **Google's dashboard:** November 2026 core update ran Nov 10 to Nov 24. December core update released Dec 2, done Dec 18. December spam update Dec 8-9. The impressions did not move at either December update. January 2027 core update is announced, no date yet.

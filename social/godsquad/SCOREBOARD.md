@@ -285,3 +285,14 @@ Note 2026-12-28: midwest-top10 2,020 at 49 h; gs-mit-wrong 1,449 at 25 h (RANKED
 
 Note 2026-12-29: the two Dec 28 lists did 30,206 TikTok views in ~1 day, more than every God Squad video since Dec 15 together on TikTok. georgetown-osu 184 at 25 h = weakest RANKED video yet (8:30 PM slot, IG 91 vs RANKED median ~1,440).
 
+| 2026-12-30 | **gs-bigten-vs-sec (~25 h)** | all | 12-30 01:45 | 910 | 7 | 0 | 0 | 1 | - | - |
+| 2026-12-30 | **gs-ib-pay-ladder (~31 h)** | all | 12-30 01:03 | 296 | 2 | 0 | 0 | 1 | - | - |
+| 2026-12-30 | **gs-georgetown-osu (update ~49 h)** | all | 12-29 01:31 | 343 | 7 | 0 | 2 | 1 | - | - |
+| 2026-12-30 | list-top50 (update ~2 d) | TikTok | 12-28 21:55 | 44816 | 1499 | 165 | - | 34 | - | - |
+| 2026-12-30 | list-bigten (update) | TikTok | 12-29 00:06 | 16359 | 323 | 11 | - | 9 | - | - |
+| 2026-12-30 | list-sec | TikTok | 12-30 00:06 | 4625 | 82 | 2 | - | 0 | - | - |
+| 2026-12-30 | list-harvard (career test) | TikTok | 12-29 21:55 | 1074 | 24 | 0 | - | 0 | - | - |
+| 2026-12-30 | list-ourtop50 (YASR, 10:35 PM) | TikTok | 12-30 03:35 | 255 | 8 | 0 | - | 2 | - | - |
+
+Note 2026-12-30: 3 U.S. News school lists = 65,800 TikTok views; every God Squad video this week together < 4,000. md-10x (Dec 30 noon) and gs-california (Dec 30 6 PM) not in Metricool yet.
+

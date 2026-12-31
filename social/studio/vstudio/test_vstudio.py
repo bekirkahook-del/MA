@@ -436,7 +436,7 @@ class Schedule(unittest.TestCase):
             self.assertEqual(ig['publicationDate']['dateTime'], '2026-12-29T12:10:00')
             self.assertEqual(plan['calls']['tiktok']['date'], '2026-12-29T12:00:00-05:00')
             self.assertTrue(tt['tiktokData']['isAigc'] and ig['instagramData']['isAiGenerated'])
-            self.assertTrue(json.loads(plan['calls']['facebook']['info'])['facebookData']['isAiGenerated'])
+            self.assertNotIn('isAiGenerated', json.loads(plan['calls']['facebook']['info'])['facebookData'])   # FB label is in the file
             self.assertEqual(ig['firstCommentText'], 'mnaprep.com/math')
             self.assertEqual(tt['firstCommentText'], '')
             self.assertEqual(schedule.next_step(d)[0], 'tiktok')
@@ -613,6 +613,21 @@ class BuildIdArt(unittest.TestCase):
             open(os.path.join(d, 'boards', 'b.jpg'), 'wb').write(b'two')
             self.assertNotEqual(a, pipeline.build_id(d, spec))
 
+
+
+
+class TestAiTag(unittest.TestCase):
+    """Bekir, Dec 31: "fix the facebook AI label". The marker rides inside the mp4."""
+    def test_tag_written(self):
+        import shutil as _sh, subprocess as _sp, tempfile
+        if not _sh.which('exiftool') or not _sh.which('ffmpeg'):
+            self.skipTest('exiftool/ffmpeg missing')
+        import engine
+        d = tempfile.mkdtemp(); f = os.path.join(d, 'x.mp4')
+        _sp.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=black:s=64x64:d=0.5', f], check=True)
+        self.assertFalse(engine.ai_tagged(f))
+        self.assertTrue(engine.ai_tag(f, log=lambda *a: None))
+        self.assertTrue(engine.ai_tagged(f))
 
 if __name__ == '__main__':
     unittest.main(verbosity=1, warnings='ignore')

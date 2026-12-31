@@ -13,7 +13,7 @@ Run the pre-flight bots first (`fix.py`, `copygate.py`, `slots.py`, see DAILY.md
 | A1 | Every number is real, matches its source, and the source is on screen (or in the caption for slides) | 5 |
 | A2 | No invented claims: no "real interview question", quotes or experiences unless sourced | 5 |
 | A3 | Math is correct everywhere (recompute every calculation shown) | 5 |
-| A4 | AI labels set: TikTok `isAigc`, Instagram `isAiGenerated`, YouTube `isAiGeneratedContent` (whenever there's an AI voice or AI visuals) | 5 |
+| A4 | AI labels set: TikTok `isAigc`, Instagram `isAiGenerated`, YouTube `isAiGeneratedContent` (whenever there's an AI voice or AI visuals; Facebook = the marker inside the mp4, `engine.ai_tag`). Every video says AI yes or no, no gray area: GROUNDRULES rule 8 | 5 |
 | A5 | Fictional characters say "X is fictional"; real-people events say "illustration of reported events"; school characters say "not official mascots" | 5 |
 
 ## B. Hook (15)

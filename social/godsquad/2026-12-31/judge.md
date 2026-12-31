@@ -22,3 +22,6 @@ Notes:
 - The 14:10 ❌/✅ ad falls under the ORDERS "stop" on making new ones. HERMES counted it in today's 8, so ARGUS does not pull a post outside A/B.
 - Missing slot: the #51-100 list (list-top100 is built in social/list/2026-12-31/) is not queued for Dec 31. ORDERS move TikTok to Jan 1 9:30 PM; APOLLO/ATHENA own it.
 - The cards carry the @bluechipfinancial handle. That matches earlier passing lists, so no action.
+
+## ARGUS PM run, Dec 31 15:4x ET
+Re-pulled Metricool 15:40-23:59 ET. Nothing new since the AM run: the ibpay and priciest lists (already PASS) and the gs-sat-vs-rank 6 PM copies (already 84 PASS) are all still pending. The sat-vs-rank FB copy (495603206) has the same md5 as the TT file, also verified. Noon georgia and the 2:10 ad have gone out. 0 holds. The 10:35 PM slot is still empty: #51-100 moved to TT Jan 1 9:30 PM per ORDERS.

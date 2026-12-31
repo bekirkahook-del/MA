@@ -33,23 +33,32 @@ SAY = {"wharton": "Penn", "nyu-stern": "NYU", "indiana-kelley": "Indiana"}  # th
 PAYCSS = "<style>@media(max-width:520px){.pay th,.pay td{padding:9px 5px;font-size:13.5px}}</style>"
 e = lambda s: html.escape(str(s), quote=False)
 usd = lambda n: f"${n:,}"
-GENERIC_TL = re.compile(r'<div class="tbl"><table><thead><tr><th>When</th><th>What to do</th></tr></thead><tbody><tr><td>Freshman fall</td>.*?</table></div>'
-                        r'<p>Recruiting runs about 1\.5–2 years ahead of the internship.*?</p>', re.S)
+TIMELINE = re.compile(r'<h2[^>]*>Your timeline at .*?(?=<h2)', re.S)  # said the same on every page: now two links in BASICS
+TOOLS = re.compile(r'<h2[^>]*>Free tools</h2><ul class="more">.*?</ul>(?=<h2>More free guides)', re.S)  # merged into "More free guides"
+STAND = re.compile(r"<h2[^>]*>How to stand out</h2>")
 GENERIC_LI = [re.compile(r"<li>Nail the technicals: the three statements, enterprise value, DCF and a paper LBO\. Practice them out loud\.</li>"),
               re.compile(r"<li>Network early with alumni from your school at banks\. A warm intro often decides who gets the first interview\.</li>"),
               re.compile(r'<li>Have a tight 60-second story for "walk me through your resume" and "why investment banking\."</li>')]
-BASICS = ('<!--basics--><p>Then cover the basics: <a href="/guides/investment-banking-interview-questions/">technical questions</a>, '
-          '<a href="/guides/how-to-network-for-investment-banking/">networking</a> and <a href="/guides/walk-me-through-your-resume/">your story</a>.</p><!--/basics-->')
+NEEDLE = re.compile(r"<h3[^>]*>What actually moves the needle</h3>")  # said the same thing as the h2 right above it
+BASICS = ('<!--basics--><p>Everyone needs: <a href="/guides/investment-banking-recruiting-timeline/">the timeline</a> '
+          '(<a href="/tools/recruiting-timeline-calculator/">your dates</a>), <a href="/guides/investment-banking-interview-questions/">technicals</a>, '
+          '<a href="/guides/how-to-network-for-investment-banking/">networking</a>, <a href="/guides/walk-me-through-your-resume/">your story</a>.</p><!--/basics-->')
+BASICS_RE = re.compile(r"<!--basics-->.*?<!--/basics-->", re.S)
 TAIL = re.compile(r",? ?(?:(?:the |a )?(?:recruiting )?timeline)?,? (?:and|plus) (?:how to stand out|tips to stand out|tips|the recruiting timeline)\.$")
 PAYTAIL = re.compile(r", plus (?:real )?grad pay(?::| of) \$[\d,]+(?: (?:one year|five years) out)?\.$")
 # "More free guides" used to be the same 8 links on all 210 pages. Rotate through the banking guides instead,
 # so each page is different and every deep guide gets about 35 links.
-POOL = ["accounting-interview-questions", "dcf-interview-questions", "lbo-interview-questions", "behavioral-interview-questions-finance",
-        "enterprise-value-vs-equity-value", "valuation-methods-explained", "valuation-multiples", "terminal-value-dcf", "wacc-explained",
-        "free-cash-flow-explained", "what-is-ebitda", "net-working-capital-explained", "merger-model-accretion-dilution",
-        "paper-lbo-practice-problems", "why-investment-banking-answer", "superday-guide", "investment-banking-resume",
-        "investment-banking-cover-letter", "cold-email-investment-banking", "coffee-chat-questions", "investment-banking-hours",
-        "investment-banking-exit-opportunities", "investment-banking-internship-salary", "bulge-bracket-vs-elite-boutique"]
+# Short link text on purpose: the full guide titles were ~40 repeated words on every page.
+POOL = {"accounting-interview-questions": "Accounting questions", "dcf-interview-questions": "DCF questions", "lbo-interview-questions": "LBO questions",
+        "behavioral-interview-questions-finance": "Behavioral questions", "enterprise-value-vs-equity-value": "Enterprise vs equity value",
+        "valuation-methods-explained": "Valuation methods", "valuation-multiples": "Valuation multiples", "terminal-value-dcf": "Terminal value",
+        "wacc-explained": "WACC", "free-cash-flow-explained": "Free cash flow", "what-is-ebitda": "EBITDA",
+        "net-working-capital-explained": "Net working capital", "merger-model-accretion-dilution": "Accretion and dilution",
+        "paper-lbo-practice-problems": "Paper LBO practice", "why-investment-banking-answer": "“Why banking?”", "superday-guide": "Superday guide",
+        "investment-banking-resume": "Banking resume", "investment-banking-cover-letter": "Cover letter", "cold-email-investment-banking": "Cold emails",
+        "coffee-chat-questions": "Coffee chat questions", "investment-banking-hours": "Banker hours",
+        "investment-banking-exit-opportunities": "Exit opportunities", "investment-banking-internship-salary": "Intern pay",
+        "bulge-bracket-vs-elite-boutique": "Bulge bracket vs boutique"}
 MORE = re.compile(r'<h2>More free guides</h2><ul class="more">.*?</ul>', re.S)
 
 
@@ -115,8 +124,6 @@ def section(s):
         out.append(f"<h2>How much do {n} {low(m)} grads make?</h2>")
         t = f"<b>{usd(p[k])}</b> is the median {w} after graduating. That is {vs} the US median for {low(m)} majors ({usd(nat)})"
         t += f" and ranks {ordinal(p['rk'])} of {p['of']:,} schools with data." if k == "y5" else "."
-        if k == "y5" and p["y1"]:
-            t += f" One year out, the median is {usd(p['y1'])}."
         out.append(f"<p>{t}</p>")
         rows = [m] + [x for x in ORDER if x != m and x in v["prog"]]
         cell = lambda x: usd(x) if x else "not published"
@@ -155,24 +162,22 @@ def section(s):
     if f:
         # SAT, net price and graduation rate are college-admissions facts: only the pages with no pay data show them
         out.append(f"<p>{f[0]}</p>" if m else "<p><b>School facts:</b> " + " ".join(f) + "</p>")
-    note = f"Source: {link}, US Department of Education, {CO['release']}."
+    note = f"Source: {link}, {CO['release']}."
     if m:
-        note += " All working grads with federal aid, not just bankers."
+        note += " Covers grads with federal aid, in any job."
         if v["shared"]:
             note += f" The pay data combines {own(n)} campuses."
-    note += f' <a href="/guides/{HUB}/">Full ranking and method</a>.'
+    note += f' <a href="/guides/{HUB}/">Full ranking</a>.'
     out.append(f'<p style="font-size:13px;color:#4A5672">{note}</p>')
     return "<!--pay-->" + "".join(out) + "<!--/pay-->"
 
 
-def h1(slug):
-    return re.search(r"<h1[^>]*>(.*?)</h1>", (G / slug / "index.html").read_text(encoding="utf-8"), re.S).group(1)
-
-
 def more(s):
     i = sorted(S).index(s)
-    pick = [POOL[(i + k * 5) % len(POOL)] for k in range(4)]
-    return '<h2>More free guides</h2><ul class="more">' + "".join(f'<li><a href="/guides/{g}/">{h1(g)}</a></li>' for g in pick) + "</ul>"
+    P = list(POOL)
+    pick = [P[(i + k * 5) % len(P)] for k in range(4)]
+    return ('<h2>More free guides</h2><ul class="more">' + "".join(f'<li><a href="/guides/{g}/">{POOL[g]}</a></li>' for g in pick)
+            + '<li><a href="/tools/superday-readiness-test/">Superday test</a></li><li><a href="/tools/investment-banking-pay/">Pay by level</a></li></ul>')
 
 
 def stamp(t, date):
@@ -187,16 +192,16 @@ def school_page(s, date):
     n = NAME[s]
     t = re.sub(r"<!--pay-->.*?<!--/pay-->", "", t, flags=re.S)
     # keep the anchors stable across reruns: toc.py adds id="..." to the h2s afterwards
-    anchor = re.search(r'<h2[^>]*>Your timeline at ', t)
+    t = TOOLS.sub("", TIMELINE.sub("", t))
+    anchor = STAND.search(t)
     t = t[:anchor.start()] + section(s) + t[anchor.start():]
-    t = GENERIC_TL.sub(lambda _: f'<p>Sophomore year is the main window at {n}: banks fill junior-summer internships about 1.5–2 years ahead. '
-                       'Follow the <a href="/guides/investment-banking-recruiting-timeline/">month-by-month timeline</a> or '
-                       '<a href="/tools/recruiting-timeline-calculator/">get your own dates</a>.</p>', t)
+    t = NEEDLE.sub("", t)
     if "<!--basics-->" not in t:
         for r in GENERIC_LI:
             t = r.sub("", t)
-        i = t.index("</ul>", t.index("What actually moves the needle")) + 5
+        i = t.index("</ul>", STAND.search(t).end()) + 5
         t = t[:i] + BASICS + t[i:]
+    t = BASICS_RE.sub(lambda _: BASICS, t, count=1)
     if LEAD[s]:
         line, short = headline(s)
         t = re.sub(r"<!--hl-->.*?<!--/hl-->|Recruiting for junior-summer internships starts about 1\.5–2 years ahead\.",

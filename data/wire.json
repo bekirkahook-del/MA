@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T16:55:32Z",
+  "updated": "2026-12-31T16:59:23Z",
   "TICKER_DATE": "Nov 20",
   "TICKER": [
     [
@@ -109,19 +109,10 @@
     ]
   ],
   "RECAP": {
-    "d": "Dec 28",
-    "t": "Dec 28 close: S&P 500 7,418.97, down 0.2%; Dow 50,481.92, down 0.1%; Nasdaq Composite 25,090.63, down 0.4%; Russell 2000 2,692.19, down 0.3%. Chip stocks fell after Trump said the chip export bill would become law without his signature, and the US struck Cuba; the 10-year yield was 5.04%. Volume and the VIX were not reported in the sources read (Yahoo Finance, Vista Partners)."
+    "d": "Dec 29",
+    "t": "Dec 29 close: S&P 500 7,393.40, down 0.3%; Dow 50,455.94, down 0.1%; Nasdaq Composite 24,936.33, down 0.6%; Russell 2000 2,686.33, down 0.2%. Volume, the VIX and yields were not reported in the source read (AP index table via La Nacion). The Dec 30 close was not found this run."
   },
   "CAL": [
-    [
-      "Wed Dec 30",
-      "FOMC minutes",
-      "The Fed releases minutes of its latest policy meeting at 2:00pm ET. No consensus applies to minutes; read them for how many officials favored more hikes.",
-      [
-        "Newsquawk weekly calendar, Dec 28-Jan 1",
-        "https://www.newsquawk.com/headlines/weekly-economic-calendar-28th---1st-january-2027"
-      ]
-    ],
     [
       "Thu Dec 31",
       "Jobless claims",
@@ -138,6 +129,24 @@
       [
         "Newsquawk weekly calendar, Dec 28-Jan 1",
         "https://www.newsquawk.com/headlines/weekly-economic-calendar-28th---1st-january-2027"
+      ]
+    ],
+    [
+      "Tue Jan 5",
+      "ISM Manufacturing and JOLTS",
+      "December ISM Manufacturing and November JOLTS job openings (prior 7.74M) are both due at 10:00am ET. No consensus was published on the source page.",
+      [
+        "Earnings Whispers economic calendar, week of Jan 4",
+        "https://www.earningswhispers.com/economic-calendar/20270104"
+      ]
+    ],
+    [
+      "Thu Jan 7",
+      "ISM Services and jobless claims",
+      "December ISM Services (10:00am ET) and weekly jobless claims (prior initial 188K) are due. No consensus was published.",
+      [
+        "Earnings Whispers economic calendar, week of Jan 4",
+        "https://www.earningswhispers.com/economic-calendar/20270104"
       ]
     ],
     [
@@ -186,8 +195,36 @@
       "https://www.atlas-stocks.com/calendar/earnings/next-week"
     ]
   ],
-  "NEWS_DATE": "Dec 30, 2026",
+  "NEWS_DATE": "Dec 31, 2026",
   "NEWS": [
+    {
+      "k": "Economy",
+      "d": "Dec 30",
+      "h": "Fed's December hike to 4.00-4.25% was unanimous; dot plot implies two more 25bp hikes in 2027 and markets priced about 85% odds of a January hike",
+      "w": "Newsquawk's primer for the Dec 30 FOMC minutes says the Fed raised rates 25bp to 4.00-4.25% in a unanimous vote. The median 2027 dot is 4.625%, implying two more 25bp hikes; of 18 participants, 9 see 50bp of hikes in 2027, 8 see 75bp and one sees 50bp of cuts. Markets priced about an 85% chance of a January hike, and Governor Waller had argued for 50bp (Newsquawk primer, a single source; the minutes' contents were not read this run).",
+      "m": "Higher policy rates lift borrowing costs for LBOs and slow leveraged deal math, while a hawkish dot plot pushes up discount rates used in valuations.",
+      "a": "Interview point: the median dot implies two more hikes in 2027. How would that change the debt financing assumptions in an LBO model?",
+      "s": [
+        [
+          "Primer: FOMC Minutes due Wednesday December 30th (Newsquawk)",
+          "https://www.newsquawk.com/headlines/primer-fomc-minutes-due-wednesday-december-30th-at-1900gmt1400est"
+        ]
+      ]
+    },
+    {
+      "k": "Markets",
+      "d": "Dec 29",
+      "h": "S&P 500 falls 0.3% to 7,393.40 and Nasdaq drops 0.6% on the second-to-last trading day of 2026",
+      "w": "The S&P 500 fell 25.57 points to 7,393.40, the Dow fell 25.98 to 50,455.94, the Nasdaq Composite fell 154.30 (0.6%) to 24,936.33 and the Russell 2000 fell 5.86 to 2,686.33 (AP index table via La Nacion, a single source; no cause was stated on the page).",
+      "m": "The Nasdaq falling about six times as much as the Dow in percent shows growth and tech names leading the pullback, which matters when rates are elevated and long-duration valuations are sensitive.",
+      "a": "Interview point: the Nasdaq fell 0.6% and the Dow 0.1% on the same day. What does that gap say about which sectors drove the move?",
+      "s": [
+        [
+          "How major US stock indexes fared Tuesday 12/29/2026 (AP via La Nacion)",
+          "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-tuesday-12292026-nid29122026/"
+        ]
+      ]
+    },
     {
       "k": "M&A",
       "d": "Dec 30",
@@ -417,45 +454,20 @@
           "https://www.newsquawk.com/headlines/week-in-focus--21st-24th-december-2026-highlights-include-us-pce-chinese-lpr-tokyo-cpi-minutes-from-rba-and-boc"
         ]
       ]
-    },
-    {
-      "k": "Markets",
-      "d": "Dec 18",
-      "h": "S&P 500 rises 1.5% to 7,301 on quad-witching day; VIX drops to 17.39",
-      "w": "The S&P 500 gained 104.73 points (1.46%) to 7,301.33, the Dow added 600.84 points (1.23%) to 49,574.63, the Nasdaq Composite rose 468.00 points (1.92%) to 24,888.18 and the Russell 2000 gained 0.72% to 2,687.17. The VIX fell 14.67% to 17.39. All 11 sectors finished higher and 404 S&P 500 stocks advanced versus 97 decliners. Micron fell 6.22% after its record quarter and Nike fell 6.65% after fiscal Q2 revenue fell 11% to $11.0 billion; Nvidia rose 2.50%. The 10-year yield ended down about 1 bp at 4.98%.",
-      "m": "A third straight daily gain on broad buying and record quarterly options expiry pulls the S&P 500 closer to its Oct 6 record, while the 10-year near 5% keeps rates in focus.",
-      "a": "Interview point: explain quadruple witching and why volume and volatility spike on those days.",
-      "s": [
-        [
-          "Closing Look, Dec 18, 2026",
-          "https://closinglook.substack.com/p/friday-december-18-2026"
-        ],
-        [
-          "The Fed Up Report closing recap, Dec 18, 2026",
-          "https://daveweisberger.substack.com/p/the-fed-up-report-closing-recap-friday-faa"
-        ],
-        [
-          "Stock Market Today, Dec 18, 2026 (StockTitan)",
-          "https://www.stocktitan.net/articles/stock-market-today-live-december-18-2026"
-        ]
-      ]
-    },
-    {
-      "k": "Economy",
-      "d": "Dec 18",
-      "h": "Bank of Japan raises rate to 1.5%, a 31-year high",
-      "w": "The Bank of Japan raised its policy rate to 1.5%, a 31-year high, and Governor Kazuo Ueda signaled more tightening if wage and inflation trends hold (Closing Look). The same page put prediction-market odds of a 25 bp Fed hike at the Jan 27 FOMC meeting at about 82-84%.",
-      "m": "Japan tightening while the Fed leans toward more hikes means global rates are rising together, which pressures valuations and LBO financing costs.",
-      "a": "Interview point: say how higher rates raise the cost of debt in a leveraged buyout.",
-      "s": [
-        [
-          "Closing Look, Dec 18, 2026",
-          "https://closinglook.substack.com/p/friday-december-18-2026"
-        ]
-      ]
     }
   ],
   "NEWS_QUIZ": [
+    [
+      "The Fed raised rates 25bp to 4.00-4.25% with a median 2027 dot implying two more hikes. What does a higher policy rate generally do to LBO returns, all else equal?",
+      [
+        "Lowers them by raising debt costs",
+        "Raises them",
+        "No effect",
+        "Doubles equity value"
+      ],
+      0,
+      "Higher rates raise interest expense on acquisition debt, cutting cash flow and returns."
+    ],
     [
       "The 10-year Treasury yield was 5.04% on Dec 28. In a DCF, what does a higher discount rate do to enterprise value, all else equal?",
       [
@@ -477,17 +489,6 @@
       ],
       0,
       "A take-private buys out public shareholders so the company is no longer listed."
-    ],
-    [
-      "Intellizence counts 51 deals of $10B or more in 2026, with five making up 41% of their value. What does that say about deal value?",
-      [
-        "It is concentrated in a few very large deals",
-        "It is spread evenly",
-        "Most deals are under $1B",
-        "Value fell"
-      ],
-      0,
-      "Five deals account for 41% of megadeal value, so a handful of mandates drive the total."
     ]
   ],
   "DEALS_DATE": "Dec 29, 2026",

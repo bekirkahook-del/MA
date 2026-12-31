@@ -33,4 +33,4 @@
 - [ ] P2 webassociates: site leads with website repair ($249, up to five faults, first 20 free) and the trades lead page; drop review replies, menu, flyer, newsletter from the pitch (done when live on web-associates.vercel.app)
 - [x] P2 mnaprep: hide every Blue Chip store link (/shop/, /links/, 6 guides) while the store answers 402 - done Dec 29, staging 2f7be42, LIVE Dec 30 12:02 AM ET
 - [ ] P2 mnaprep: only once https://bluechipfinancial.myshopify.com/products.json loads again (skip while it answers 402): on staging run `python3 tools/shop_build.py` then `python3 tools/llms_build.py`, test, push; store links come back by themselves
-- [ ] P3 bluechip: store back online needs Bekir's physical card (blocked on him); prep everything else so it relaunches in 1 day
+- [ ] P3 bluechip: store back online needs Bekir's physical card (blocked on him); prep done Dec 31, follow `social/godsquad/store/RELAUNCH.md` once it is paid

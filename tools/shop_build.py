@@ -141,13 +141,13 @@ h2{font:700 20px Archivo,sans-serif;margin:30px 0 12px}
 a.c{display:flex;flex-direction:column;background:var(--sheet);border:1px solid var(--rule);border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .12s,border-color .12s}
 a.c:hover{transform:translateY(-2px);border-color:var(--cobalt)}a.c img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:var(--paper)}
 .t{font-weight:700;padding:12px 12px 4px;line-height:1.3;font-size:15px}.d{font-size:13px;color:var(--ink-2);padding:0 12px;flex:1}.p{font-weight:700;color:var(--cobalt);padding:10px 14px 14px}
-.f{margin-top:34px;color:var(--ink-2);font-size:13px;max-width:640px}</style></head><body><div class="w">
+.f{margin-top:34px;color:var(--ink-2);font-size:13px;max-width:640px}</style></head><body><main class="w">
 <p class="crumb"><a href="/">M&amp;A Prep</a> › Shop</p>
 <h1>Templates and merch</h1>
 <p class="sub">Excel tools for recruiting and your own money, plus a few tees. Sold on our store, Blue Chip Financial. Checkout runs on Shopify.</p>
 {{CARDS}}
 <p class="f">Prices as listed on the store when this page was built; the store shows the current price at checkout. Educational only, not financial advice.</p>
-</div>
+</main>
 <script>/* pass the visitor's own source (ig, fb, tiktok) through to the store */
 (function(){try{var s=(new URLSearchParams(location.search).get("utm_source")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,30);if(!s)return;document.querySelectorAll("a.c").forEach(function(a){a.href=a.getAttribute("data-u")+"&utm_content="+s})}catch(e){}})();</script>
 <script src="/js/hit.js" defer></script><script src="/js/grow.js" defer></script>

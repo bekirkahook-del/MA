@@ -38,7 +38,7 @@ export default async (req) => {
     } catch (e) { console.error("partner claim", String(e)); return json(502, { error: "Couldn't claim the code. Try again in a minute." }); }
   }
   // The owner can open any partner's dashboard read-only: /partner/?as=<code>
-  const viewAs = owner && body.as ? await findPartner(body.as) : null;
+  const viewAs = owner && body.as ? await findPartner(body.as, true) : null;
   if (owner && body.as && !viewAs) return json(404, { error: "No partner with that code." });
   const p = viewAs || (await partnerForUser(user));
   if (viewAs && action !== "status") return json(403, { error: "Read-only view." });
@@ -67,7 +67,7 @@ export default async (req) => {
       const dash = await loadDashboard(p);
       return json(200, {
         ok: true, viewAs: !!viewAs,
-        partner: { code: p.code, name: p.name, percent: p.percent, payCents: p.payCents, holdDays: holdDays(p) },
+        partner: { code: p.code, name: p.name, percent: p.percent, payCents: p.payCents, holdDays: holdDays(p), paused: !!p.paused },
         connect: { state: st.state, ready: st.ready, needs: st.needs.length },
         signups: dash.totals.pro, paidCents: dash.totals.paidCents, holdCents: dash.totals.holdCents, readyCents: dash.totals.readyCents, sales: dash.sales,
         ...dash,

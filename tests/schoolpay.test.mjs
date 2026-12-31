@@ -42,7 +42,7 @@ test("the copy-paste blocks that were on all 210 school pages stay gone", () => 
   }
 });
 
-test("school pages are mostly their own words (was 51% shared text on Dec 28)", () => {
+test("school pages are mostly their own words (was 51% shared text on Dec 28, 36% on Dec 30)", () => {
   const sh = slugs.map(s => {
     const h = page(s), m = h.slice(h.indexOf("<main"), h.indexOf("</main>")).replace(/<nav class="toc"[\s\S]*?<\/nav>/, "");
     const w = m.replace(/<[^>]+>/g, " ").toLowerCase().split(/\s+/).filter(Boolean);
@@ -51,7 +51,7 @@ test("school pages are mostly their own words (was 51% shared text on Dec 28)", 
   const c = new Map();
   for (const v of sh) for (const x of v) c.set(x, (c.get(x) || 0) + 1);
   const rep = sh.map(v => [...v].filter(x => c.get(x) >= 20).length / v.size).sort((a, b) => a - b);
-  assert.ok(rep[105] <= 0.4, `median shared text ${rep[105].toFixed(2)}`);
+  assert.ok(rep[105] <= 0.3, `median shared text ${rep[105].toFixed(2)}`);
 });
 
 test("ranking page: every ranked school is in the table and the CSV, and the page is findable", () => {

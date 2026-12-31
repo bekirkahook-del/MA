@@ -153,6 +153,11 @@
   force = true
 
 [[redirects]]
+  from = "/tools/usage/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
   from = "/tools/deploy.sh"
   to = "/404.html"
   status = 404

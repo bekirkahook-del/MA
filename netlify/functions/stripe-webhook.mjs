@@ -83,7 +83,7 @@ export default async (req) => {
         await setBilling(uid, { ...prev, plan: p, status: "active", customer: o.customer || prev.customer, until: Date.now() + 122 * 864e5, start: Date.now() });
       }
       // Partner code (e.g. arjun50): one ledger row per paid signup. Nothing is paid out here; a throw makes Stripe retry, and the row is write-once.
-      const pc = await findPartner(o.metadata && o.metadata.partner);
+      const pc = await findPartner(o.metadata && o.metadata.partner, true);
       if (pc && o.payment_status === "paid") {
         const sale = await recordSale(pc, uid, o);
         // Dashboard attribution (Dec 22, 2026): a buyer who paid with the code is that partner's sign-up even if the link step was missed.

@@ -35,15 +35,17 @@ export const holdDays = (p) => {
 // A code is linked to its owner with a one-time claim link (/partner/?claim=<code>.<token>); only the token's sha256 is stored.
 // "partner_uid" (id = site account id) points an account at its database code.
 export const partnerCodeOk = (c) => /^[a-z][a-z0-9]{2,23}$/.test(String(c || ""));
-const dbPartner = (code, d) => ({ code, name: String(d.name || "").slice(0, 40), plans: ["monthly"], percent: 50, coupon: `MNA_${code.toUpperCase()}`, payCents: 250, holdDays: 7, ownerEnv: "", db: true });
+const dbPartner = (code, d) => ({ code, name: String(d.name || "").slice(0, 40), plans: ["monthly"], percent: 50, coupon: `MNA_${code.toUpperCase()}`, payCents: 250, holdDays: 7, ownerEnv: "", db: true, ...(d.paused ? { paused: true } : {}) });
 // Built-in code or an active database code. Use this anywhere a code comes from a buyer or a Stripe event.
-export async function findPartner(c) {
+// "paused" (switched off on /partner/admin/) stops new checkouts and sign-ups; any=true still finds it, so a sale that was already
+// under way is recorded, money already owed still pays out and the partner keeps their dashboard. "off" is the hard stop: nothing pays.
+export async function findPartner(c, any = false) {
   const s = partnerOf(c);
   if (s) return s;
   const k = String(c || "").trim().toLowerCase();
   if (!partnerCodeOk(k)) return null;
   const d = await getDoc("partner_def", k).catch(() => null);
-  return d && !d.off ? dbPartner(k, d) : null;
+  return d && !d.off && (any || !d.paused) ? dbPartner(k, d) : null;
 }
 // Database codes that have an owner (only those can ever be paid).
 export async function claimedDbPartners() {
@@ -64,11 +66,13 @@ async function insertDoc(col, id, data) {
   return (await r.json().catch(() => [])).length === 1; // false = id already taken
 }
 // Makes one new database code for {name, handle}. Returns {code, token} (the token is shown once, never stored in plain text).
-export async function mintPartner({ name, handle }, now = Date.now()) {
+// {code} asks for that exact code (null if it is taken); {kind:"ambassador"} marks campus ambassadors.
+export async function mintPartner({ name, handle, code: want, kind }, now = Date.now()) {
   const base = codeBase(name), h = String(handle || "").trim().replace(/^@/, "").toLowerCase().slice(0, 40);
   const { randomBytes } = await import("node:crypto");
   const token = randomBytes(18).toString("base64url");
-  const data = { name: String(name || "").trim().slice(0, 40) || base, handle: h, claimHash: await sha(token), claimedAt: null, createdAt: new Date(now).toISOString() };
+  const data = { name: String(name || "").trim().slice(0, 40) || base, handle: h, claimHash: await sha(token), claimedAt: null, createdAt: new Date(now).toISOString(), ...(kind ? { kind } : {}) };
+  if (want) return partnerCodeOk(want) && !partnerOf(want) && (await insertDoc("partner_def", want, data)) ? { code: want, token } : null;
   const tries = [base + "50", ..."bcdefghjkmnpqrstuvwxyz".split("").map((x) => base + "50" + x)];
   for (const code of tries) {
     if (partnerOf(code)) continue;
@@ -82,7 +86,7 @@ export async function claimPartner(user, code, token) {
   if (!user || !user.id) return { error: "Sign in first", why: "signin" };
   if (!partnerCodeOk(k) || partnerOf(k) || !token) return { error: "That claim link isn't valid.", why: "bad" };
   const d = await getDoc("partner_def", k);
-  if (!d || d.off) return { error: "That claim link isn't valid.", why: "bad" };
+  if (!d || d.off || d.paused) return { error: "That claim link isn't valid.", why: "bad" };
   const mine = await getDoc("partner_uid", user.id).catch(() => null);
   if (d.claimedAt) return mine && mine.code === k ? { ok: true, code: k } : { error: "This code was already claimed. If that wasn't you, DM @mnaprep on Instagram.", why: "taken" };
   const { timingSafeEqual } = await import("node:crypto");
@@ -104,7 +108,7 @@ export async function claimPartner(user, code, token) {
 export async function partnerForUser(user) {
   if (!user || !user.id) return null;
   const link = await getDoc("partner_uid", user.id).catch(() => null);
-  if (link && link.code) { const p = await findPartner(link.code); if (p) return p; }
+  if (link && link.code) { const p = await findPartner(link.code, true); if (p) return p; }
   for (const code of Object.keys(PARTNERS)) {
     const rec = await getPartnerRec(code);
     if (rec && Array.isArray(rec.uids) && rec.uids.includes(user.id)) return partnerOf(code);
@@ -400,7 +404,7 @@ export async function loadDashboard(p, now = Date.now()) {
 
 // Owner overview: every partner code with its sign-ups, Pro conversions and money. Pure part first, then the loader.
 export function partnerOverview({ partners = [], refs = [], sales = [], visits = [], now = Date.now() }) {
-  const rows = new Map(partners.map((p) => [p.code, { code: p.code, name: p.name || "", claimed: p.claimed !== false, visitors30: 0, signups: 0, signups30: 0, pro: 0, earnedCents: 0, paidCents: 0, holdCents: 0, readyCents: 0 }]));
+  const rows = new Map(partners.map((p) => [p.code, { code: p.code, name: p.name || "", claimed: p.claimed !== false, ...(p.db ? { db: true, paused: !!p.paused, kind: p.kind } : {}), visitors30: 0, signups: 0, signups30: 0, pro: 0, earnedCents: 0, paidCents: 0, holdCents: 0, readyCents: 0 }]));
   const get = (c) => { if (!rows.has(c)) rows.set(c, { code: c, name: "", claimed: false, visitors30: 0, signups: 0, signups30: 0, pro: 0, earnedCents: 0, paidCents: 0, holdCents: 0, readyCents: 0 }); return rows.get(c); };
   const since = etDay(now - 29 * 864e5), seen = new Set();
   for (const { id, data: d } of refs) { if (!d || !d.partner) continue; const r = get(d.partner); r.signups++; if (d.at && etDay(d.at) >= since) r.signups30++; seen.add(d.partner + ":" + id); }
@@ -418,7 +422,7 @@ export function partnerOverview({ partners = [], refs = [], sales = [], visits =
 export async function loadOverview(now = Date.now()) {
   const defs = await readAll(`${SB_URL}/rest/v1/docs?col=eq.partner_def&select=id,data&limit=5000`).catch(() => []);
   const partners = [...Object.entries(PARTNERS).map(([code, p]) => ({ code, name: p.name, claimed: true })),
-    ...defs.filter((x) => x.data && !x.data.off).map((x) => ({ code: x.id, name: String(x.data.name || ""), claimed: !!x.data.claimedAt }))];
+    ...defs.filter((x) => x.data && !x.data.off).map((x) => ({ code: x.id, name: String(x.data.name || ""), claimed: !!x.data.claimedAt, db: true, paused: !!x.data.paused, kind: x.data.kind || "creator" }))];
   const [refs, sales, vis] = await Promise.all([
     readAll(`${SB_URL}/rest/v1/docs?col=eq.partner_refs&select=id,data&limit=10000`),
     readAll(`${SB_URL}/rest/v1/docs?col=eq.partner_sales&select=id,data&limit=10000`),

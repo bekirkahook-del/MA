@@ -136,3 +136,10 @@ In the book, ready: The Pulse, Chari Career Hub @charicareerhub, Zawadi @iiamzaw
 The Pulse was held twice (sells a case pack, coaching). Reversed: its Dec 27 issue tells readers to use AI for basic technicals and people for the last stretch, and it has run no rival ad since Aug 11. If they say no because we compete, coaching sellers stay out for good.
 Held, UK audience: @rafalatief_, @koreanliger, @michelleafua, @girlsgocorporate, @james.corporate (our recruiting content is US).
 Held, link page would not open: Kelly @kellycareermode (ex BCG and Goldman interviewer), Sab @thesabway (banking to Columbia MBA). Left out: @allthingshammy (Wharton MBA, leaving tech), @baileystokk (personal finance). Held, not finance enough: @shonathann (product management), @jamie.scottt (Big 4, Ottawa).
+
+## Campus ambassadors (self-serve)
+- Students apply at mnaprep.com/ambassadors/ (linked from the School league card). Same terms as creator codes.
+- Applications land in Supabase `docs` with `col='ambassador_apps'` (status "new"). Nothing is created and nothing is emailed until the owner clicks.
+- To approve: mnaprep.com/partner/admin/ (owner sign-in). The code is a normal database code (`partner_def`), live at checkout at once, and the applicant is emailed a one-time claim link. The link is also shown on the page once, in case the email fails.
+- The same page adds a code for a creator who said yes, and turns database codes off and on. "Off" there = `paused:true`: no new checkouts, money already owed still pays out. (`off:true` is the hard stop: nothing pays.)
+- Events: amb_view, amb_apply.

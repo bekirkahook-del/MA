@@ -1604,7 +1604,7 @@ Where freshmen and sophomores can find finance internships and early programs, w
 
 M&A Prep › Guides
 Finance internships for freshmen and sophomores
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 31, 2026 · Written and reviewed by the M&A Prep team
 ### Short answer
 Big banks mostly hire juniors for summer internships, but what you do as a freshman and sophomore is what gets you there.
 Any experience with numbers, research or clients counts. It doesn't have to have a famous name on it.
@@ -1617,6 +1617,18 @@ Wealth management offices, small M&A advisors, accounting firms and family offic
 Finance roles at startups, or running research in your school's student investment fund.
 ### Your school
 Career fairs, Handshake and alumni from finance clubs.
+## Programs open to freshmen and sophomores
+Most of these are short programs, not summer jobs. They put a real firm on your resume before junior-year recruiting starts. Each row comes from the organization's own page, checked Dec 31, 2026.
+Program | Who can apply | When to apply |
+Citi Freshman DiscoveryThree days, virtual | First-years at a US four-year school | Late March or early April, for a May start |
+Citi Early IdentificationThree weeks, virtual, 2 to 3 hours a day | Sophomores | February (March start) or November (December start) |
+Citi D1 Athlete Development ProgramJune to August, virtual mentorship | First-year or sophomore Division I athletes, managers and team assistants | March to April |
+Jane Street FTTPIn person. Travel, meals and housing are covered | First-years only | Dates are announced by email sign-up. Apply only to the location nearest you |
+SEO CareerTraining plus summer internships with partner firms | First-years, sophomores and juniors, any major. 3.2 GPA, though 3.0 may be considered | Rolling. Summer internship candidates are reviewed October to April |
+Windows move from year to year, so check the page before you plan around a date.
+## What internships pay, and when unpaid is allowed
+Paid interns working toward a bachelor's degree average $23.35 an hour across all industries, per NACE's 2026 report. That average covers every class year, so a freshman at a small local firm may see less.
+For-profit employers have to pay their employees, and courts decide whether an intern counts as one by asking who benefits most, the intern or the company. Signs that an unpaid internship is fair: it works like training, it ties to your coursework or credit, it fits your school calendar, and it doesn't replace the work of paid staff. If you'd be doing a regular employee's job for free, ask about pay.
 ## What counts as good freshman experience
 ### Options that help later
 - Early-insight or diversity programs at banks.
@@ -1654,7 +1666,7 @@ These are illustrative. Use your own real numbers: what you did, how much, and t
 Do freshmen get finance internships?
 Yes, though usually at smaller firms or through special early programs instead of the standard junior internship.
 Is an unpaid or small-firm internship worth it?
-Usually yes, if you do real work. It gives you stories for interviews and something solid on your resume.
+A small firm, usually yes, if you do real work. It gives you stories for interviews. Be careful with unpaid: it should work like training, not replace a paid employee.
 When should freshmen apply?
 Many early programs open in the fall and winter, so start looking soon after school starts.
 What is an early insight program?
@@ -1663,6 +1675,12 @@ Should a freshman take a non-finance job?
 Yes, if there's nothing in finance. Any job where you work with numbers, customers or responsibility gives you stories and resume lines.
 How many firms should I email?
 Enough that a low reply rate still gets you conversations. Many students email a few dozen small firms to land one or two roles.
+## Sources
+- Citi, early career pre-internship programs · checked Dec 31, 2026
+- Jane Street, FTTP · checked Dec 31, 2026
+- SEO Career, application FAQ · checked Dec 31, 2026
+- NACE, internship pay (2026 Internship and Co-op Report) · checked Dec 31, 2026
+- US Department of Labor, Fact Sheet 71: internships · checked Dec 31, 2026
 Learn it in 5-minute levels and practice real interview questions, free.
 Start training free →
 
@@ -3085,9 +3103,9 @@ What 2026 investment banking summer analysts are paid: about $110,000 annualized
 
 M&A Prep › Guides
 Investment banking internship salary (2026 summer analyst pay)
-Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 31, 2026 · Written and reviewed by the M&A Prep team
 Short answer: at large US investment banks, a 2026 summer analyst is paid at an annualized rate of about $110,000 (roughly $52.89 an hour). That is the same base as a first-year full-time analyst. Some middle-market and regional banks post lower rates, around $30-45 an hour.
-Every number below comes from a bank's own 2026 job posting (US pay-transparency laws make banks list pay). Bonuses are not part of intern pay.
+Bank pay below comes from the banks' own job postings (US pay-transparency laws make banks list pay). Bonuses are not part of intern pay.
 ## 2026 summer analyst pay by bank
 Bank (New York) | Posted 2026 pay | About per year |
 Morgan Stanley | $52.89 / hour | ~$110,000* |
@@ -3097,6 +3115,15 @@ Santander CIB | $52.88 / hour | ~$110,000* |
 TD Securities | $30-45 / hour | ~$62,000-94,000* |
 Intrepid (MUFG middle market) | $33 / hour (typical) | ~$69,000* |
 *Our math: hourly rate × 40 hours × 52 weeks. Interns are paid only for the weeks of the program, and paid hours and overtime rules vary by bank.
+## Summer 2027 and 2028 postings
+Banks post the next class more than a year ahead, so the newest pay numbers are already out. The base has barely moved at the large banks we checked, and one elite boutique lists more.
+Bank | Class | Posted pay | Per week* |
+Evercore, New York (equity capital markets) | Summer 2028 | $120,000 annualized | $2,308 |
+Citi, New York | Summer 2028 | $110,000 annualized | $2,115 |
+Wells Fargo, New York and Charlotte | Summer 2028 | $2,115 a week | $2,115 |
+Morgan Stanley, US | Summer 2027 | $52.89 / hour | $2,116 (40 hours) |
+*Our math: annual rate ÷ 52, or hourly rate × 40. Before tax.
+Citi and Wells Fargo both list a 10-week program. Ten weeks at $2,115 is $21,150 before tax. For comparison, NACE puts the average for paid bachelor's-level interns in all industries at $23.35 an hour, less than half the big-bank rate.
 ## Intern pay vs. full-time analyst pay
 The intern rate matches the first-year base. J.P. Morgan's 2026 full-time IB analyst posting lists $110,000 in New York, Boston, Chicago, San Francisco and Los Angeles, and Citi's lists $110,000 inside a $110,000-135,000 range. Full-time analysts also earn a year-end bonus, which interns don't. BBVA's 2026 full-time analyst range in New York is $90,000-100,000, so smaller and non-US banks can sit below the big-bank number.
 See every level after analyst on our investment banking pay chart.
@@ -3127,6 +3154,11 @@ The base rate is the same at large banks ($110,000 in 2026 postings from J.P. Mo
 - J.P. Morgan 2026 IB Full-Time Analyst posting, via Tech:NYC jobs · checked Dec 18, 2026
 - Citi 2026 IB Full-Time Analyst posting, via Tech:NYC jobs · checked Dec 18, 2026
 - BBVA 2026 CIB USA Analyst posting, via Built In · checked Dec 18, 2026
+- Evercore 2028 Equity Capital Markets Summer Analyst posting · checked Dec 31, 2026
+- Citi 2028 IB Summer Analyst posting · checked Dec 31, 2026
+- Wells Fargo 2028 IB Summer Internship posting · checked Dec 31, 2026
+- Morgan Stanley 2027 IB Summer Analyst posting, via AnitaB · checked Dec 31, 2026
+- NACE, 2026 Internship and Co-op Report · checked Dec 31, 2026
 
 ---
 

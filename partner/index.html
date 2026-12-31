@@ -232,6 +232,7 @@ function draw(j){J=j;
   $("setup").textContent=j.connect.state==="none"?"Set up payouts":"Continue payout setup";$("setup").classList.toggle("hide",j.connect.ready||!!j.viewAs);
   $("stripeDash").classList.toggle("hide",!!j.viewAs||j.connect.state==="none"||j.connect.state==="incomplete");
   if(j.viewAs){var bn=$("banner");bn.textContent="Owner view of "+p.code.toUpperCase()+" (read-only). Payout buttons are hidden and no payout sweep runs from this view.";bn.classList.add("warn","owner");bn.classList.remove("hide")}
+  else if(p.paused){var bp=$("banner");bp.textContent=p.code.toUpperCase()+" is switched off for new members. Money you already earned still pays out on the dates below.";bp.classList.add("warn");bp.classList.remove("hide")}
   $("app").classList.remove("hide");kpis();chart();links();table();sources();tips();ideas();
 }
 document.querySelectorAll(".range button").forEach(function(b){b.onclick=function(){RANGE=+b.dataset.r;document.querySelectorAll(".range button").forEach(function(x){x.classList.toggle("on",x===b)});if(J){kpis();chart()}}});

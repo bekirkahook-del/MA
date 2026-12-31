@@ -20,7 +20,7 @@
 - [ ] P2 mnaprep: once a year (College Scorecard refresh, usually October): rerun `tools/scorecard_extract.py` with the new files, update COHORT from the data dictionary at `/files/`, then `tools/school_pay.py` (done when the pages show the new release)
 - [ ] P1 mnaprep: carousel hooks rewrite: every queued carousel gets a question/curiosity hook + a concrete example slide (mock resume etc.); generator enforces copygate 5/5 on slide 1
 - [ ] P1 dueback: appointment setter over Twilio SMS (lead texts in -> qualify -> book a slot -> confirm/remind), with a shop dashboard showing every text, booking and who set it
-- [ ] P1 mnaprep: creator/partner dashboard (sign-ups attributed to their code, money earned, payout status, who to target next) - live data, staging first
+- [x] P1 mnaprep: creator/partner dashboard (sign-ups attributed to their code, money earned, payout status, who to target next): built Dec 22 (`08c779d6`, mnaprep.com/partner/). Dec 31: owner admin page /partner/admin/ added (applications, new codes, off/on)
 - [ ] P1 mnaprep: DEMETER, sophomore guide: Goldman's own page now says applications for select businesses open Jan 1, 2027 (page still says its last openings were mid-August); add Citi NY Summer 2028 role, posted Dec 1, closes Feb 1, graduating Dec 2028-Jun 2029. Sources in dueback-app research/2026-12-28-mnaprep.md (done when staged with both links)
 - [ ] P1 mnaprep: HELIOS, lead with the $29 Season Pass on Pro prompts through Mar 31 (done when staged)
 - [ ] P1 mnaprep: ORION, reopen the 6 program lead pages and refresh `seen_on` on Jan 8 (UT Austin, Wake Forest) and Jan 15 (Kelley, Iowa, George Mason, Kentucky); they go stale after 7 days (done when `score.mjs next mnaprep 20` shows them as SEND on Jan 11 and Jan 19)

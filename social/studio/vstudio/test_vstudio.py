@@ -449,6 +449,19 @@ class Schedule(unittest.TestCase):
             pipeline.posted(d, ['instagram=2', 'facebook=3'])
             self.assertIsNone(schedule.next_step(d)[0])
 
+    def test_general_finance_skips_instagram(self):   # Bekir, Dec 31: IG = M&A Prep only, Facebook = everything
+        import schedule
+        with tempfile.TemporaryDirectory() as r:
+            d = self.folder(r)
+            json.dump({'title': 'Nvidia just had its worst day', 'mna_prep': False}, open(os.path.join(d, 'spec.json'), 'w'))
+            self.assertEqual(list(schedule.write_plan(d, 'https://x/v.mp4')['calls']), ['tiktok', 'facebook'])
+            pipeline.posted(d, ['tiktok=1'])
+            self.assertEqual(schedule.next_step(d)[0], 'facebook')
+            pipeline.posted(d, ['facebook=2'])
+            self.assertIsNone(schedule.next_step(d)[0])
+            self.assertEqual(pipeline.status(d)[0], 'DONE')
+            self.assertEqual({k: s for _, k, s in pipeline.ahead(r, '2026-12-29', 1)}['v1'], 'done')
+
     def test_v2_slot(self):
         import schedule
         with tempfile.TemporaryDirectory() as r:
@@ -570,6 +583,17 @@ class Pending(unittest.TestCase):
             now = self.dt.datetime(2026, 12, 29, 9, 0, tzinfo=self.tz)
             self.assertEqual(self.S.scan(r, now=now), [])
             self.assertEqual(self.S.scan(r, now=self.dt.datetime(2027, 1, 9, 9, 0, tzinfo=self.tz)), [])
+
+
+class BuildIdArt(unittest.TestCase):
+    def test_redrawn_image_is_a_new_build(self):
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'boards'))
+            open(os.path.join(d, 'boards', 'b.jpg'), 'wb').write(b'one')
+            spec = {'voice': {'file': 'vo.mp3'}, 'shots': [{'type': 'still', 'img': 'boards/b.jpg'}]}
+            a = pipeline.build_id(d, spec)
+            open(os.path.join(d, 'boards', 'b.jpg'), 'wb').write(b'two')
+            self.assertNotEqual(a, pipeline.build_id(d, spec))
 
 
 if __name__ == '__main__':

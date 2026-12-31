@@ -1,3 +1,5 @@
+> **ZEUS Dec 30 03:5x ET:** Metricool shows noon md-10x live and 6 PM still empty, so the V2 below stands. Preflight now FAILS color shots still marked `todo`; this spec now has one rank card per school (`board` = the art to draw behind it). Re-checked: **100**.
+
 # ZEUS brief 2026-12-30 (Wed), written Dec 29 03:5x ET as a D-1 buffer
 
 Metricool (live): 11:50/12:00 gs-md-10x pay video (placed by another run Dec 29 00:54) · 2:10 LBO image · 4:55 cheapest-in-state LIST · 7:05 ACC LIST · 10:35 prep-sites LIST. **6 PM is empty.**

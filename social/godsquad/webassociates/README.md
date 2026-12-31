@@ -22,7 +22,7 @@ Log every send in `sent.csv`. Run the gate before every send: `node social/godsq
 - Dec 27: it also refuses a lead with no fresh proof. The morning of a send: `git pull` in both repos, then `node social/godsquad/leads/prove.mjs webassociates <email>` for each address, then the gate.
 
 ## Dec 28, 2026: who, what and how now
-- Who: trades and remodelers with a fault on their own site, plus partners. Not home bakers, vintage or gift shops (too small to pay). Brief: private repo `dueback-app/tools/godsquad/data/research/2026-12-28-webassociates.md`.
+- Who: trades and remodelers with a fault on their own site, plus partners. Finder (Dec 29): dueback-app `tools/godsquad/find-faults.ts`, then `phone-check.cjs`. Not home bakers, vintage or gift shops (too small to pay). Brief: private repo `dueback-app/tools/godsquad/data/research/2026-12-28-webassociates.md`.
 - Email shape: the fault in one line -> how to fix it themselves -> we do it free (first 20 projects) -> one question. Max 120 words with the footer (gate). Never claim lost calls or how long it has been broken.
 - Re-open the page on a phone the morning of the send. Fixed already = mark the lead lost, no email.
 - Max 3 a day: this inbox also sends DueBack's 10.
@@ -31,3 +31,4 @@ Log every send in `sent.csv`. Run the gate before every send: `node social/godsq
 - **Dec 27, Bekir said send** for the first 6: two one-time tasks, Mon Jan 4 and Tue Jan 5 at 11:07 AM ET, 3 each (after DueBack's 9:13 run in the same inbox). Page, Gmail and gate are checked again right before each send.
 - **Second sender on the same inbox:** a task on Bekir's laptop ("Web Associates: new service every day") writes about 4 homepage-rewrite style drafts a day in Gmail and sent 10 follow-ups on Dec 25. It does not use this gate or `sent.csv`. On Dec 27 it had 22 unsent drafts to outside addresses. So before every send also run `list_drafts` for that address, and never delete its drafts without Bekir's OK.
 - **HOLD (Bekir, Dec 27: "Hold the old drafts"):** those 22 drafts are not to be sent or deleted by any bot or session. The laptop session was told the same night, with the lead rules and the 6 names already taken.
+- **Dec 30, Bekir said send** for 28 more ("Send 3 a day"): private repo `tools/godsquad/data/webassociates-drafts-2.json`, 3 each weekday from Wed Jan 6, 2027 at 11:07 AM ET, skipping Jan 18. Same checks as the first 6. The approval covers only those 28 addresses.

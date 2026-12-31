@@ -2512,7 +2512,6 @@ BAR = 80
 GRAY = (68, 90)          # one judge in here is not enough evidence either way
 MAX_BUILDS = 2           # first build + one fix round
 SLOTS = {'v1': '12:00', 'v2': '18:00'}
-NETS = ('tiktok', 'instagram', 'facebook')
 ITEMS = '|'.join(POINTS)
 
 
@@ -2534,10 +2533,15 @@ def paths(d):
 
 def build_id(d, spec):
     """Same spec + same voice = same build."""
-    h = hashlib.sha1(json.dumps({k: v for k, v in spec.items() if k not in ('credits', 'title')}, sort_keys=True).encode())
+    h = hashlib.sha1(json.dumps({k: v for k, v in spec.items() if k not in ('credits', 'title', 'own_brand', 'mna_prep')}, sort_keys=True).encode())   # posting-only keys stay out
     vo = os.path.normpath(os.path.join(d, (spec.get('voice') or {}).get('file') or 'vo.mp3'))
     if os.path.exists(vo):
         h.update(open(vo, 'rb').read())
+    for sh in spec.get('shots', []):   # Dec 30: redrawn boards kept the old id and inherited the old judge's score
+        for k in ('img', 'src'):
+            f = os.path.normpath(os.path.join(d, sh[k])) if sh.get(k) else None
+            if f and os.path.isfile(f):
+                h.update(hashlib.sha1(open(f, 'rb').read()).digest())
     return h.hexdigest()[:8]
 
 
@@ -2655,10 +2659,10 @@ def status(d, analyze=None):
     me = 'python3 social/studio/vstudio'
     rel = os.path.relpath(d, os.path.normpath(os.path.join(HERE, '..', '..', '..')))
     ids = _load(os.path.join(d, 'posted.json'), {}) or {}
-    if ids and all(ids.get(n) for n in NETS):
+    import schedule
+    if ids and all(ids.get(n) for n in schedule.nets_of(d)):
         return 'DONE', 'scheduled: ' + ', '.join(f'{k} {v}' for k, v in ids.items()), ''
     if ids:   # Dec 27: one id used to read as DONE, so a restart between creates left IG/FB unscheduled
-        import schedule
         net, what = schedule.next_step(d)
         return 'POST', 'PART-SCHEDULED, finish it now: ' + what, f'{me} schedule {rel}'
     rep = os.path.join(d, 'report.md')
@@ -2717,10 +2721,10 @@ def posted(d, pairs):
 
 
 def ahead(root, start, days=3):
-    """Which of the next `days` dates already have V1/V2 scheduled on all 3 networks (posted.json).
+    """Which of the next `days` dates already have V1/V2 scheduled on all their networks (posted.json).
     Returns [(date, kind, 'done'|'part'|'built'|'brief'|'none')]. APOLLO/ATHENA read it first:
     'done' = skip; anything else = the next D-1 buffer to build (Dec 26: Dec 26+27 V1 were done, no build)."""
-    import datetime as _dt
+    import datetime as _dt, schedule
     d0 = _dt.date.fromisoformat(start)
     out = []
     for i in range(days):
@@ -2728,11 +2732,12 @@ def ahead(root, start, days=3):
         for kind in ('v1', 'v2'):
             f = os.path.join(root, day, kind)
             ids = _load(os.path.join(f, 'posted.json'), {})
-            n = sum(1 for k in NETS if ids.get(k))
+            nets = schedule.nets_of(f)
+            n = sum(1 for k in nets if ids.get(k))
             sib = [_load(os.path.join(g, 'posted.json'), {}) for g in sorted(glob.glob(f + '-*'))]   # Dec 27: two bots, one slot
-            if any(all(x.get(k) for k in NETS) and not x.get('moved_to') for x in sib): st = 'done'
+            if any(all(x.get(k) for k in nets) and not x.get('moved_to') for x in sib): st = 'done'
             elif ids.get('moved_to'): st = 'moved->' + ids['moved_to']   # Dec 27: md-10x built for Dec 29, slot taken, posted Dec 30
-            elif n == 3: st = 'done'
+            elif n == len(nets): st = 'done'
             elif n: st = 'part'
             elif os.path.exists(os.path.join(f, 'builds.json')): st = 'built'
             elif os.path.exists(os.path.join(root, day, 'brief.md')): st = 'brief'
@@ -3460,14 +3465,18 @@ Dec 27 the Dec 29 V1 sat half-scheduled for 12 h. And `next` used to call a vide
 How: `vstudio schedule <folder> --media <hosted url>` writes schedule.json once: the hosted file and the exact
 createScheduledPost arguments for every network (one per call, never in parallel). Every later call (or `next`)
 prints only the first network with no id yet, plus the duplicate check, so a fresh session after a restart just
-does the next printed step. `vstudio posted` fills the ids; the video is DONE only when all three have one.
+does the next printed step. `vstudio posted` fills the ids; the video is DONE only when all its networks have one.
+
+Networks (Bekir, Dec 31, 2026): TikTok and Facebook get every video. Instagram only gets videos that tie to M&A Prep:
+spec.json `"mna_prep": false` keeps a general finance or market video off it (copygate.networks also catches clear cases).
 
     python3 social/studio/vstudio schedule social/godsquad/2026-12-29/v1 --media https://... [--date 2026-12-29] [--at 12:00]
     python3 social/studio/vstudio schedule social/godsquad/2026-12-29/v1          # what is still pending
 """
-import datetime, json, os, re
+import datetime, json, os, re, sys
 
-NETS = ('tiktok', 'instagram', 'facebook')
+sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from copygate import networks  # noqa: E402
 SLOTS = {'v1': '12:00', 'v2': '18:00'}
 BRAND, TZ = '7259200', 'America/New_York'
 GAP_MIN = 10                     # IG + FB go 10 minutes after TikTok (README "Posting")
@@ -3478,6 +3487,12 @@ def _load(p, default=None):
         return json.load(open(p))
     except (OSError, ValueError):
         return default
+
+
+def nets_of(folder, title=None):
+    """The networks this video goes to, from spec.json."""
+    spec = _load(os.path.join(folder, 'spec.json'), {}) or {}
+    return networks(title or spec.get('title') or '', spec.get('mna_prep'))
 
 
 def _plus(hhmm, minutes):
@@ -3515,7 +3530,7 @@ def build_plan(folder, media, day=None, at=None, title=None, caption=None):
     title = (title or spec.get('title') or caption.split('\n')[0])[:90]
     link = first_link(caption)
     plan = {'media': media, 'day': day, 'brand': BRAND, 'calls': {}}
-    for net in NETS:
+    for net in networks(title, spec.get('mna_prep')):
         hhmm = at if net == 'tiktok' else _plus(at, GAP_MIN)
         info = {'autoPublish': True, 'draft': False, 'descendants': [], 'hasNotReadNotes': False,
                 'media': [media], 'mediaAltText': [], 'videoCoverMilliseconds': 1000, 'shortener': False,
@@ -3523,7 +3538,8 @@ def build_plan(folder, media, day=None, at=None, title=None, caption=None):
                 'publicationDate': {'dateTime': f'{day}T{hhmm}:00', 'timezone': TZ},
                 'firstCommentText': '' if net == 'tiktok' else link}
         if net == 'tiktok':
-            info['tiktokData'] = {'privacyOption': 'PUBLIC_TO_EVERYONE', 'commercialContentOwnBrand': True,
+            info['tiktokData'] = {'privacyOption': 'PUBLIC_TO_EVERYONE', 'commercialContentOwnBrand': spec.get('own_brand', True),   # a pure ranking sells nothing (VIRAL.md)
+                                 
                                   'title': title, 'isAigc': True}
         elif net == 'instagram':
             info['instagramData'] = {'type': 'REEL', 'showReelOnFeed': True, 'isAiGenerated': True}
@@ -3591,7 +3607,7 @@ def scan(root, today=None, days=3, now=None):
             if not (re.match(r'v\d', kind) and os.path.isdir(f)):
                 continue
             ids = _load(os.path.join(f, 'posted.json'), {}) or {}
-            if ids.get('moved_to') or ids.get('held') or all(ids.get(n) for n in NETS):
+            if ids.get('moved_to') or ids.get('held') or all(ids.get(n) for n in nets_of(f)):
                 continue
             plan = _load(plan_path(f))
             if not plan and not ids:
@@ -3614,7 +3630,11 @@ def scan(root, today=None, days=3, now=None):
 
 def pending(folder):
     ids = _load(os.path.join(folder, 'posted.json'), {}) or {}
-    return [n for n in NETS if not ids.get(n)]
+    plan = _load(plan_path(folder))
+    nets = nets_of(folder)
+    if plan:   # the plan may have been written with its own --title
+        nets = [n for n in nets if n in plan['calls']]
+    return [n for n in nets if not ids.get(n)]
 
 
 def next_step(folder):
@@ -3622,7 +3642,7 @@ def next_step(folder):
     plan = _load(plan_path(folder))
     left = pending(folder)
     if not left:
-        return None, 'all 3 networks have an id: DONE'
+        return None, 'every network has an id: DONE'
     if not plan:
         return 'host', (f'missing on {", ".join(left)}. Host the judged build (Higgsfield media_upload -> curl PUT with '
                         f'If-None-Match: * -> media_confirm), then run: vstudio schedule {folder} --media <url>')
@@ -4087,6 +4107,19 @@ class Schedule(unittest.TestCase):
             pipeline.posted(d, ['instagram=2', 'facebook=3'])
             self.assertIsNone(schedule.next_step(d)[0])
 
+    def test_general_finance_skips_instagram(self):   # Bekir, Dec 31: IG = M&A Prep only, Facebook = everything
+        import schedule
+        with tempfile.TemporaryDirectory() as r:
+            d = self.folder(r)
+            json.dump({'title': 'Nvidia just had its worst day', 'mna_prep': False}, open(os.path.join(d, 'spec.json'), 'w'))
+            self.assertEqual(list(schedule.write_plan(d, 'https://x/v.mp4')['calls']), ['tiktok', 'facebook'])
+            pipeline.posted(d, ['tiktok=1'])
+            self.assertEqual(schedule.next_step(d)[0], 'facebook')
+            pipeline.posted(d, ['facebook=2'])
+            self.assertIsNone(schedule.next_step(d)[0])
+            self.assertEqual(pipeline.status(d)[0], 'DONE')
+            self.assertEqual({k: s for _, k, s in pipeline.ahead(r, '2026-12-29', 1)}['v1'], 'done')
+
     def test_v2_slot(self):
         import schedule
         with tempfile.TemporaryDirectory() as r:
@@ -4208,6 +4241,17 @@ class Pending(unittest.TestCase):
             now = self.dt.datetime(2026, 12, 29, 9, 0, tzinfo=self.tz)
             self.assertEqual(self.S.scan(r, now=now), [])
             self.assertEqual(self.S.scan(r, now=self.dt.datetime(2027, 1, 9, 9, 0, tzinfo=self.tz)), [])
+
+
+class BuildIdArt(unittest.TestCase):
+    def test_redrawn_image_is_a_new_build(self):
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'boards'))
+            open(os.path.join(d, 'boards', 'b.jpg'), 'wb').write(b'one')
+            spec = {'voice': {'file': 'vo.mp3'}, 'shots': [{'type': 'still', 'img': 'boards/b.jpg'}]}
+            a = pipeline.build_id(d, spec)
+            open(os.path.join(d, 'boards', 'b.jpg'), 'wb').write(b'two')
+            self.assertNotEqual(a, pipeline.build_id(d, spec))
 
 
 if __name__ == '__main__':
@@ -8211,14 +8255,16 @@ if __name__ == '__main__':
   F2  no mnaprep.com in the post text, no first comment on IG/FB/YT, Pinterest link not mnaprep.com
   A2  unsourced crowd claims ("almost everyone says", "most people", "real interview question")
   A4  AI voice/visuals but no AI label
+  N1  a general finance or trading post on Instagram (@mnaprep = M&A Prep topics only; Facebook takes everything)
   B2  hook score 0-5 on the first line / slide-1 headline (number, conflict, curiosity, short, no slow opener)
   H1  CAROUSEL HOOK GATE (Bekir, Dec 22, 2026: "they don't have any hooks. They just say your resume is 2 pages long"):
       for every carousel/slide post (format "carousel" or a "slide1" field), slide 1 text AND caption line 1 must be
       a question, conflict or curiosity aimed at the viewer, <= 10 words, never a flat statement.
+      Scored 5/5 or nothing renders (slide1_score); ranked lists have their own 5 points, see there.
       Fail: "Your resume is 2 pages long."  Pass: "Is your resume too long?", "Want your resume to look like this?"
 Input: JSON file, one post or a list:
   {"platform":"tiktok|instagram|facebook|youtube|pinterest","text":"...","hook":"slide 1 / cold-open text",
-   "firstComment":"...","link":"...","ai":true,"aiLabel":true,"source":"P&Q Sept 2026"}
+   "firstComment":"...","link":"...","ai":true,"aiLabel":true,"source":"P&Q Sept 2026","mna_prep":true}
 Usage: python3 social/studio/copygate.py posts.json   (exit 1 if any post fails)
        python3 social/studio/copygate.py --carousel spec.json   (render.js / tabledeck spec: slide 1 + caption of every deck)
        python3 social/studio/copygate.py --list spec.json       (listpost.js spec: ranked list photo post, the only carousel without an H1 hook)
@@ -8257,24 +8303,35 @@ def strip_html(h):
     h = re.sub(r'<[^>]+>', ' ', h).replace('&amp;', '&').replace('&nbsp;', ' ')
     return re.sub(r'\s+', ' ', h).strip()
 
+def slide1_score(h, spec=None):
+    """Slide 1 of any carousel, scored out of 5. Under 5/5 nothing renders. -> (points, what is missing)
+    Not the B2 score above: B2 wants a number AND a conflict, so Bekir's own "Is your resume too long?" gets 3/5 there.
+      normal carousel (H1 rules):  has text, <= 10 words, no slow opener, question or conflict, aimed at the viewer
+      ranked list (spec format "list"):  ALL CAPS, <= 8 words, no slow opener, says what is ranked, no site name or pitch
+        Bekir's approved covers and our 112K / 92K / 22K posts are plain ALL CAPS titles, so a list never needs a question."""
+    h = strip_html(h) if '<' in (h or '') else (h or '').strip().split('\n')[0].strip()
+    if spec and spec.get('format') == 'list':
+        n = len(h.split())
+        t = [(bool(h) and h == h.upper(), 'cover title must be ALL CAPS'),
+             (0 < n <= 8 or bool(n and spec.get('askedHook')), f'cover title is {n} words (max 8)'),          # askedHook = Bekir typed this exact title himself
+             (bool(h) and not SLOW.match(h), 'slow opener'),
+             (bool(LISTY.search(h)), 'cover title must say what is ranked (BEST, TOP 50, HARDEST, HIGHEST PAID, PATH...)'),
+             (bool(h) and not PITCH.search(h), 'cover title has a site name or a pitch')]
+    else:
+        core = re.sub(r'[^\w\s?\'’“”"$%&/-]', ' ', h)          # emoji off
+        n = len([w for w in core.split() if re.search(r'\w', w)])
+        bare = re.sub(r'["“][^"”]*["”]', ' ', h)                 # a quoted question ("Why IB?") is not the hook's question
+        q = '?' in bare or ('?' in h and bool(QSTART.match(h)))
+        aimed = bool(VIEWER.search(bare) or IMPERATIVE.match(bare))
+        t = [(n > 0, 'empty hook'), (n <= 10, f'{n} words (max 10)'), (n > 0 and not SLOW.match(h), 'slow opener'),
+             (q or (aimed and bool(TRIGGER.search(bare))), 'flat statement: ask the viewer a question ("Is your resume too long?") or add conflict/curiosity aimed at them'),
+             (q or aimed, 'not aimed at the viewer (use you/your or a question)')]
+    return sum(ok for ok, _ in t), [m for ok, m in t if not ok]
+
 def carousel_hook(h):
     """True/False + reasons. Slide 1 or caption line 1 of a carousel: question / conflict / curiosity aimed at the viewer."""
-    h = strip_html(h) if '<' in (h or '') else (h or '').strip().split('\n')[0].strip()
-    core = re.sub(r'[^\w\s?\'’“”"$%&/-]', ' ', h)          # emoji off
-    words = [w for w in core.split() if re.search(r'\w', w)]
-    why = []
-    if not words: return False, ['empty hook']
-    if len(words) > 10: why.append(f'{len(words)} words (max 10)')
-    if SLOW.match(h): why.append('slow opener')
-    bare = re.sub(r'["“][^"”]*["”]', ' ', h)                 # a quoted question ("Why IB?") is not the hook's question
-    q = '?' in bare or ('?' in h and bool(QSTART.match(h)))
-    aimed = bool(VIEWER.search(bare) or IMPERATIVE.match(bare))
-    trig = bool(TRIGGER.search(bare))
-    if not (q or (aimed and trig)):
-        why.append('flat statement: ask the viewer a question ("Is your resume too long?") or add conflict/curiosity aimed at them')
-    elif not aimed and not q:
-        why.append('not aimed at the viewer (use you/your or a question)')
-    return not why, why
+    pts, why = slide1_score(h)
+    return pts == 5, why
 
 def gate_spec(spec):
     """render.js / tabledeck / list-of-posts spec -> list of (where, text, ok, why)."""
@@ -8291,14 +8348,13 @@ def gate_spec(spec):
 # ---- LIST gate (Dec 27, 2026, social/godsquad/VIRAL.md) ---------------------------------------------------
 # Our biggest TikToks (112K, 92K, 48K, 42K, 32K views) opened on a plain ALL-CAPS list title, not a question. Only real ranked
 # lists get this lane: 8+ rows, a source link, no pitch in the caption. Every other carousel still needs an H1 hook.
+PITCH = re.compile(r"mnaprep|m&a prep|https?://|link in bio|comment prep|free to start|\.com\b", re.I)
 LISTY = re.compile(r"\b(best|top|hardest|harder|easiest|biggest|highest|lowest|cheapest|richest|most|least|ranked|path|paid)\b", re.I)
 
 def list_gate(d):
     why = []; h = strip_html(d.get('hook') or ''); cap = (d.get('caption') or '').strip()
     if d.get('format') != 'list': why.append('spec needs "format":"list"')
-    if not h or h != h.upper(): why.append('cover title must be ALL CAPS')
-    if len(h.split()) > 8 and not d.get('askedHook'): why.append(f'cover title is {len(h.split())} words (max 8)')  # askedHook = Bekir typed this exact title himself
-    if not LISTY.search(h): why.append('cover title must say what is ranked (BEST, TOP 50, HARDEST, HIGHEST PAID, PATH...)')
+    why += slide1_score(h, d)[1]
     school = d.get('layout') == 'school'  # one post per school, 25 to 1 (Bekir, Dec 28, 2026): one row, but its rank, place on every stat and the full field must be in the spec
     if school and not (d.get('school') and len(d.get('axes') or []) >= 8 and d.get('of', 0) >= 20): why.append('a school post needs school, 8+ axes and "of" (how many schools it is placed against)')
     need = 1 if school else 5 if d.get('askedTop5') else 8  # askedTop5 = Bekir asked for a top 5 by name
@@ -8317,6 +8373,23 @@ def list_gate(d):
             why.append(f'"{r.get("name")}" has filler or an estimate in a cell: only real sourced numbers'); break
     return not why, why
 
+# ---- N1 networks (Bekir, Dec 31, 2026) ----------------------------------------------------------------------
+# Instagram (@mnaprep) = only posts that tie to M&A Prep. TikTok = both kinds. Facebook = "just literally post everything".
+NETS = ('tiktok', 'instagram', 'facebook')
+MARKET = re.compile(r"\b(stock charts?|chart (terms?|patterns?|reading)|candle(s|sticks?)?|support and resistance|day ?trad(e|er|ers|ing)|"
+                    r"swing trading|technical analysis|penny stocks?|options trading|crypto|bitcoin|forex|stock market|stock picks?|"
+                    r"stocks to (buy|watch)|dividend stocks?|index funds?|budgeting|credit cards?|credit score)\b", re.I)
+CAREER = re.compile(r"\b(interviews?|superday|analysts?|associates?|intern(s|ships?)?|bankers?|investment banking|private equity|careers?|jobs?|"
+                    r"salary|salaries|base pay|get paid|recruit(ing|ers?)|resumes?|majors?|schools?|colleges?|universit(y|ies)|excel|"
+                    r"valuation|dcf|lbo|m&a|mergers?|acquisitions?|buyouts?)\b", re.I)
+
+def networks(topic, mna_prep=None):
+    """Which networks a post goes to. mna_prep = the spec's own "mna_prep": true/false and always wins.
+    Without it, `topic` (title or hook, NOT the caption's site line) decides: general market talk with no career or
+    interview tie stays off Instagram."""
+    ig = mna_prep if isinstance(mna_prep, bool) else not (MARKET.search(topic or '') and not CAREER.search(topic or ''))
+    return tuple(n for n in NETS if n != 'instagram' or ig)
+
 def check(p):
     plat = p.get('platform', '').lower(); text = p.get('text', '') or ''; fails, warns = [], []
     if plat == 'pinterest':
@@ -8326,6 +8399,8 @@ def check(p):
         if 'mnaprep.com' not in tail.lower(): fails.append('F2 mnaprep.com missing from last 3 lines of post text')
         if plat in ('instagram', 'facebook', 'youtube') and 'mnaprep.com' not in (p.get('firstComment') or '').lower():
             fails.append('F2 first comment with mnaprep.com missing')
+    if plat == 'instagram' and 'instagram' not in networks(p.get('hook') or text.split('\n')[0], p.get('mna_prep')):
+        fails.append('N1 general finance post on Instagram: @mnaprep takes only posts that tie to M&A Prep. Post it on TikTok and Facebook')
     blob = ' '.join([text, p.get('hook', '') or ''])
     m = CROWD.search(blob)
     if m and not p.get('source'): fails.append(f'A2 unsourced crowd claim "{m.group(0)}": cut it or add a source')
@@ -8345,11 +8420,14 @@ def main(a):
     if a[0] == '--hook':
         ok, why = carousel_hook(' '.join(a[1:])); print(('PASS' if ok else 'FAIL') + '  ' + '; '.join(why)); return 0 if ok else 1
     if a[0] == '--list':
-        ok, why = list_gate(json.load(open(a[1], encoding='utf-8'))); print('LIST GATE: ' + ('PASS' if ok else 'FAIL -> ' + '; '.join(why))); return 0 if ok else 1
+        spec = json.load(open(a[1], encoding='utf-8')); ok, why = list_gate(spec)
+        topic = ' '.join(str(spec.get(k) or '') for k in ('hook', 'title', 'subtitle')).replace('<em>', '').replace('</em>', '')
+        print(f"SLIDE 1 HOOK: {slide1_score(spec.get('hook'), spec)[0]}/5")
+        print('NETWORKS: ' + ', '.join(networks(topic, spec.get('mna_prep')))); print('LIST GATE: ' + ('PASS' if ok else 'FAIL -> ' + '; '.join(why))); return 0 if ok else 1
     if a[0] == '--carousel':
         rows = gate_spec(json.load(open(a[1]))); bad = 0
         for where, t, ok, why in rows:
-            bad += not ok; print(f"{'PASS' if ok else 'FAIL'}  {where:28} {(t or '')[:60]!r}" + ('' if ok else '  -> ' + '; '.join(why)))
+            bad += not ok; print(f"{'PASS' if ok else 'FAIL'}  {where:28} {slide1_score(t)[0]}/5 {(t or '')[:60]!r}" + ('' if ok else '  -> ' + '; '.join(why)))
         print('CAROUSEL HOOK GATE: ' + ('ALL PASS' if not bad else f'{bad} FAIL -> rewrite slide 1 / caption line 1 as a hook'))
         return 1 if bad else 0
     d = json.load(open(a[0])); posts = d if isinstance(d, list) else [d]; bad = 0

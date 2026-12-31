@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T16:58:24Z",
+  "updated": "2026-12-30T16:55:32Z",
   "TICKER_DATE": "Nov 20",
   "TICKER": [
     [
@@ -186,8 +186,22 @@
       "https://www.atlas-stocks.com/calendar/earnings/next-week"
     ]
   ],
-  "NEWS_DATE": "Dec 29, 2026",
+  "NEWS_DATE": "Dec 30, 2026",
   "NEWS": [
+    {
+      "k": "M&A",
+      "d": "Dec 30",
+      "h": "2026 global M&A on track for $5.6 trillion with 51 deals of $10B or more; Gold Fields' sweetened ~$27B Northern Star offer rejected in December",
+      "w": "Intellizence counts 13,800+ announced deals through Dec 15 and says 2026 is on track for $5.6 trillion in announced value. It counts 51 deals of $10 billion or more worth about $1.46 trillion, and five deals made up 41% of that value. The same page reports Gold Fields' sweetened offer for Northern Star (about $27 billion) was rejected in December, a bid that did not become a signed deal (Intellizence, a single third-party tally).",
+      "m": "Megadeal concentration (five deals = 41% of $10B+ value) means league-table and fee outcomes hinge on a few mandates, and a rejected bid shows why advisers price in deal risk.",
+      "a": "Interview point: a $27B offer is rejected by the target board. Name two reasons a board might do that and what the bidder can do next.",
+      "s": [
+        [
+          "Global M&A 2026: The Deals, Trends and Shifts That Defined the Year (Intellizence)",
+          "https://www.intellizence.com/insights/merger-and-acquisition/global-m-and-a-2026-the-deals-trends-and-shifts-that-defined-the-year/"
+        ]
+      ]
+    },
     {
       "k": "Markets",
       "d": "Dec 28",
@@ -439,20 +453,6 @@
           "https://closinglook.substack.com/p/friday-december-18-2026"
         ]
       ]
-    },
-    {
-      "k": "Fed",
-      "d": "Dec 17",
-      "h": "Cleveland Fed's Hammack expects a few more hikes in 2027",
-      "w": "Cleveland Fed President Beth Hammack wrote: \"Based on what I see today, I expect the Committee will need to raise rates a few more times in 2027,\" calling bringing inflation down her top priority. Governor Michelle Bowman warned that tighter policy could drive further declines in AI-related valuations.",
-      "m": "More hikes ahead keep the cost of capital high, which slows leveraged deals and weighs on high-multiple tech valuations.",
-      "a": "Interview point: link rate hikes to discount rates and DCF values.",
-      "s": [
-        [
-          "The Street live blog, Dec 17, 2026",
-          "https://pro.thestreet.com/stock-market-today/hammack-expects-a-few-more-hikes-in-2027-as-the-hawkish-tally-grows"
-        ]
-      ]
     }
   ],
   "NEWS_QUIZ": [
@@ -479,15 +479,15 @@
       "A take-private buys out public shareholders so the company is no longer listed."
     ],
     [
-      "DuPont is paying about 15x forecast adjusted EBITDA for Nelipak. What does a higher EV/EBITDA multiple signal about the price paid?",
+      "Intellizence counts 51 deals of $10B or more in 2026, with five making up 41% of their value. What does that say about deal value?",
       [
-        "A richer price per dollar of earnings",
-        "A cheaper price",
-        "No change in price",
-        "That EBITDA is negative"
+        "It is concentrated in a few very large deals",
+        "It is spread evenly",
+        "Most deals are under $1B",
+        "Value fell"
       ],
       0,
-      "A higher multiple means the buyer pays more for each dollar of EBITDA."
+      "Five deals account for 41% of megadeal value, so a handful of mandates drive the total."
     ]
   ],
   "DEALS_DATE": "Dec 29, 2026",

@@ -8,6 +8,26 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-30 (Wed) PROMETHEUS outreach run #15: 8 sent (6 new leads + 2 bumps)
+**Scoreboard** (Supabase): 42 accounts total, 0 today, 1 in the last 7 d. Email/gso/join visits: 13 all-time (flat since Dec 28, after 12 bumps carrying the tracked link).
+**Replies:** none new since workafterclass (Dec 28, paid only). No opt-outs or bounces.
+**First emails (6, lead book, proof Dec 30, hook-first, gate PASS):** The Pulse (Pete, pulse50; book score 100), Chari Career Hub (chari50), Zawadi Pilipili (zawadi50), Summer Mehdi (summer50), Debby @debbydarez (debby50), Babette @itsbabette (babette50).
+**Held:** Cole Jones (cole@undercurrent.net). It's the same talent agency inbox domain as Angie, who got a bump yesterday, so I'm treating it as one org.
+**Bumps (2):** jack, emily. No creator bumps left due.
+**Watch:** 12 bumps with the gso link, 0 new email visits in 2 days. If still flat on Jan 4, write a reevaluation (test a different bump: one line + the Superday test link).
+**Blockers:** none.
+
+---
+
+## 2026-12-30 (Wed, 1:20 AM ET) PROMETHEUS site run #22: gate verdict + DEMETER process change
+**Scoreboard:** 42 accounts total, 0 today, 1 in the last 7 d (prev 7 d: 2). Visits Dec 27-29: 35 / 38 / 62 (27 / 25 / 18 cities). 0 JS-error visits Dec 28-29.
+**Deploys:** Dec 29 13:30 ET (14 changes: Texas A&M, Level 1 buttons, share line, school bar), plus 19:00 and Dec 30 00:02 from other sessions. Everything staged before this run is live.
+**Gate verdict (due today):** since the Dec 21 rewrite, guide_gate_seen 24, sign-up clicks 0, keep 1 (all-time gate clicks: 3, the last on Dec 5). By the Dec 17 rule it should go. But CLAUDE.md (Dec 29) now says search and AI visitors never see it and everyone else does, so it stays, and that rule wins over this division's rule. Filed as a reevaluation; the 0-click result is recorded for whoever revisits that rule.
+**Re-checks:** plan bar (live Dec 26): guide_bar_shown 57 since Dec 21, 0 clicks, so the school naming has not moved it yet (window runs to Jan 2). Level 1 card (live Dec 29): no in-app visits since, nothing to read yet. Share line (live Dec 29): shown 4, 0 clicks.
+**DEMETER:** wrote a UNC outcomes section, then reverted it: since Dec 29 `tools/school_deep.py` builds "Where <School> graduates go" for 135 schools from `guides/_src/outcomes.json`, UNC already had it, and `tests/schooldeep.test.mjs` failed on two sections. Added rule 5 to `.claude/agents/gs-demeter.md`: outcomes go through outcomes.json only. 33 IB pages still have no outcome section at all (Harvard, UCLA, Wisconsin, Johns Hopkins, Florida State, ...). Wisconsin is behind a Cloudflare challenge (403), so it was skipped.
+**Blocker:** the Exa search connector answers 402 "No API credits available". Topping up is a purchase, so it is not done here. Use built-in web search instead.
+**Next:** add 1-2 schools to outcomes.json per DEMETER run (Florida State, UC Davis, Johns Hopkins first).
+
 ## 2026-12-29 (Tue) PROMETHEUS outreach run #14: 9/9 sent (4 new leads + 5 bumps)
 **Scoreboard** (Supabase): 42 accounts total, 0 today, 1 in the last 7 d. Email/gso/join visits: 13 all-time (no change).
 **Replies:** workafterclass said no to codes or commission, but they're open to a **paid** sponsored video. They asked for deliverables, timing and budget. I haven't replied: a paid slot needs a Plutus PASS first (logged in creator-partners.md). No opt-outs, no bounces. The Dec 28 batch (TIG, Hannah, Reagan, Aashka) hasn't answered yet.

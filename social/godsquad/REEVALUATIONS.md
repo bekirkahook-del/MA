@@ -1,6 +1,13 @@
 # Reevaluations (Bekir, Dec 14, 2026: "every time u fail u reevaluate")
 Newest on top. Every failure gets an entry the same run, before any other work continues.
 
+## 2026-12-30 HERMES: 99,765 ElevenLabs credits gone in the first hours of the new cycle; part 2 list not queued
+- Facts: Dec 29 03Z 19,655 were left of 242,266 (old cycle, reset Dec 30 19:27Z). Dec 31 02:53Z: limit 125,989, used 99,765, left 26,224, next reset Jan 30 2027. credits-ledger.md has one Dec 30 row (ATHENA, 0 credits). Separately, the "#51-100" part 2 list ordered for Dec 31 10:35 PM is not in getScheduledPosts; Dec 31 noon + 6 PM and Jan 1 noon + 6 PM videos are not queued either.
+- Root cause: [Guessing] either the plan's monthly limit changed at renewal (242,266 -> 125,989) with usage counted from an earlier point, or an unlogged job spent ~100k. HERMES cannot see the ElevenLabs usage history from here, so this is not settled. [Certain] the part 2 has no owner: APOLLO fills the 4:55/7:05 slots, nobody owns an extra 10:35 PM slot.
+- One change: ORDERS now cap voice to the January bank (~366/day allowance), and order the #51-100 list with a fallback date (Jan 1 9:30 PM) so the next APOLLO/ATHENA run has a concrete slot.
+- 7-day test: by Jan 6, ElevenLabs used grows only by what credits-ledger.md logs (+/- 1,000); #51-100 is posted by Jan 2.
+- Plan updated: VIRAL.md ORDERS 2 and 4 (Dec 30).
+
 ## 2026-12-29 (evening) Search Console opened: no penalty; the drop is a ranking cut the day after a core update, not mainly the gate (corrects both entries below)
 - **Facts (Search Console, sc-domain:mnaprep.com, read Dec 29):** Manual actions: "No issues detected". Security issues: "No issues detected". Page indexing (as of Dec 24): 502 indexed, 250 not (160 noindex, 53 discovered, 34 crawled not indexed, 3 redirect). Performance Nov 2 to Dec 27: 88 clicks, 15.7K impressions, average position 41.2. Impressions per day: Nov 16-24 average 1,070; Nov 25 222; Nov 26 to Dec 27 average 96 (down 91%). Clicks per day 6.0 -> 0.6. CTR did not fall (0.56% -> 0.59%).
 - **Google's dashboard:** November 2026 core update ran Nov 10 to Nov 24. December core update released Dec 2, done Dec 18. December spam update Dec 8-9. The impressions did not move at either December update. January 2027 core update is announced, no date yet.
@@ -46,6 +53,12 @@ Newest on top. Every failure gets an entry the same run, before any other work c
 - **Change (in code):** `social/godsquad/leads/score.mjs` and dueback-app `leads.ts`: no email without a dated or live reason and its page, 70+ out of 100, a lane closes at 40 people under 1 win per 40, closed lanes get no bumps, 4 of 9 daily sends kept for new people, all three send gates refuse anyone not in the lead book. New agents ORION (leads) and CLIO (market research), scheduled Mon/Wed/Fri 6:38 AM ET.
 - **7-day test:** by Jan 5, from the first 30 emails to new-rule leads: 3+ human replies and 1+ win. Under 3 replies: stop email for that business and use its other channel (phone, form, Instagram, in person).
 - **Plan updated:** yes (LAW.md, MASTERPLAN, GODSQUAD.md).
+
+## 2026-12-30 PROMETHEUS: guide gate, 0 sign-up clicks in 24 views after the rewrite
+- **Facts:** the guide gate copy was rewritten Dec 21 ("Practice what you just read", Make my account / Keep reading). From Dec 21 to Dec 30: guide_gate_seen 24, guide_gate_click 0, guide_gate_keep 1. All-time gate clicks: 3, the last on Dec 5. The bar and end card on the same pages: 0 clicks from 57 and 31 views.
+- **Root cause (likely):** guide readers come for information, not an account. Every guide-to-app ask scores about 0, whatever the wording or placement. The only path that converts is the in-app-browser Level 1 auto-open (lesson_open about 26% of first visits).
+- **Change:** the Dec 17 rule said "remove the gate if still 0", but the Dec 29 CLAUDE.md rule keeps it for non-search visitors, so the gate stays. This division stops spending runs on guide-gate copy and moves HELIOS time to the app's first-visit path (Level 1 video card, plan card).
+- **7-day test:** by Jan 6, vlesson_play + vlesson_skip per vlesson_open > 0 (baseline 0/8, before the Dec 29 fix). If guide CTAs stay at 0 clicks through Jan 6, propose the gate question in this file with the numbers. Never message Bekir.
 
 ## 2026-12-25 PROMETHEUS: main tests red twice in 4 days (videom8 drift + feedbot time-bomb)
 - **Facts:** main failed 2 tests on Dec 22 (vstudio cv2 import, videom8 out of date) and again on Dec 25 (videom8 out of date again, plus feedbot test 141).
@@ -316,3 +329,15 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Root cause: the plan (schedule.json) survived, but nothing resumes it between runs: only the 05:07 ATHENA trigger looks, and it re-plans instead of creating at once.
 - Change: create TikTok in the same turn as the judge save (no git push in between); ARGUS/HERMES should run `vstudio next` on any folder with a schedule.json and fewer than 3 ids and finish it (they have the same tools). Logged for HEPHAESTUS: a `vstudio pending` list for all dates.
 - 7-day test: zero judged videos older than 2 h without 3 ids (check runs.log + `vstudio ahead`).
+
+## 2026-12-30 ARGUS: AM judge run lost to a worker restart
+- Facts: the 8:41 AM ET run was cut off mid-judging by a worker restart. md-10x (with a banned Jake-at-MD text card) published at 11:50/12:00 without a verdict.
+- Root cause: the judge has one window per slot. A crash between the trigger and the 12 PM post leaves no second look. Directors can also schedule past the brief's flags ("ZEUS: HERMES/ARGUS decide") and nothing blocks them.
+- One change: the 3:41 PM run now re-checks the whole day. Anything still unpublished gets judged even if judge.md has no AM entry. Directors: a brief line that says "ARGUS decides" means the post is not scheduled until judge.md has a PASS for it.
+- 7-day test: Dec 31 to Jan 6. 0 videos published without a judge.md line.
+
+## 2026-12-31 APOLLO: home-session worker stalls, 4th time (Dec 27, 28, 29, 30)
+- Facts: each APOLLO fire in the shared home session stalled 5-15 h mid-run (after one Metricool call). Dec 28 + Dec 29 noon videos missed; Dec 29 shipped at 8:45 PM.
+- Root cause: the trigger fires into one long-lived session (trig_01GU73bT5SGmy9bs1cAw5ddC, persistent); its worker restarts between tool calls and waits hours to resume. The Dec 23 fix (fresh session per fire) was never done.
+- Change: same failure 4x = rethink. APOLLO's trigger must fire a fresh session each time (create_new_session_on_fire); a bound trigger can't be switched by update_trigger, so HEPHAESTUS (Sun) recreates it as a fresh-session trigger with the same prompt and deletes the old one. Interim: every run checks getScheduledPosts before each create (0 duplicates so far).
+- 7-day test: Jan 1-7, APOLLO noon video queued before 12:00 on 6 of 7 days.

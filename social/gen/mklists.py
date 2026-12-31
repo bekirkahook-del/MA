@@ -415,10 +415,23 @@ _ab={r['state']:int(r['pay_1yr']) for r in CSV('acctstates.csv')}; _fb={r['state
 statemap('list-acctmap','Accounting','acctstates.csv',79.5,f'The best paying accounting program in every state, 1 year out (Ohio is our home pick). In {ACCWINS} states it beats the best finance program. Is yours one of them?\n\n#accounting #accountingmajor #cpa #college #salary','Not here: schools with no separate accounting number, like Michigan, UVA and Indiana.',f'In {ACCWINS} states, the top accounting school out-earns the top finance school',
  breaks=[59.5,64.5,69.5,79.5],colors=['#06402C','#0B7A50','#1FB878','#93EFC0','#F2A516'],blank='#39434A',ink=['#fff','#fff','#04251A','#04251A','#04251A'],floor='#05150F',theme=dict(tag='#05251A',card='16,66,46',card2='5,28,20',ft='3,17,12',bg='#05150F',dim='#A9CDBB'),key=[['#0E5239','Under $60K'],['#1A8C5E','$60–64K'],['#4CC68D','$65–69K'],['#BFDFCE','$70–79K'],['#F7A92B','$80K+']],
  full=200,sy=622,side={'VT':[770,318],'NH':[888,290],'MA':[1032,441,'v'],'RI':[966,530,8],'CT':[966,580,15],'NJ':[966,630,21],'DE':[966,680,21],'MD':[966,730,21],'HI':[250,884]},notes=[[318,395,'no number']])
+# ---- Schools with the most finance majors (backlog, Dec 31, 2026). Counts: guides/_src/degrees.json, never typed. It holds only our 210 schools, but fin_rk is the place among ALL 697 U.S. colleges in the federal file,
+# so the assert below is what lets the slide say "in the country": every national place from 1 to 20 must be one of ours. ----
+DG=json.load(open(os.path.dirname(B.rstrip('/'))+'/guides/_src/degrees.json',encoding='utf-8')); _sid=json.load(open(os.path.dirname(B.rstrip('/'))+'/guides/_src/scorecard.json',encoding='utf-8'))['schools']
+ST.update({190512:('Baruch','athletics.baruch.cuny.edu'),133951:('FIU','fiusports.com'),137351:('South Florida','gousfbulls.com'),240444:('Wisconsin','wisc.edu')})
+_fm=sorted(((v['fin_rk'],k,v) for k,v in DG['schools'].items() if v.get('fin_rk',999)<=20),key=lambda x:x[0]); assert [x[0] for x in _fm]==list(range(1,21)),'a school we do not track is in the national top 20'
+add(dict(key='list-finmajors',format='list',layout='table',hook='SCHOOLS WITH THE MOST FINANCE MAJORS',hookSize=96,title='Most <em>Finance Majors</em>',titleSize=74,headH=212,subtitle=f"Finance bachelor's degrees in one year, {DG['year']}. Top 20 in the U.S.",cols=['School','Finance degrees','Share of grads','All grads'],bigCol=0,cellSize=28,bigSize=34,rowName=29,rowLogo=40,
+ rows=[dict(rank=n,logo=ST[int(_sid[k]['id'])][1],name=ST[int(_sid[k]['id'])][0],cells=[N0(v['fin']),PC(v['fin']/v['all']),N0(v['all'])],**({'hot':True} if n==1 else {})) for n,k,v in _fm],
+ source='U.S. Department of Education, IPEDS Completions 2023-24 (C2024_A), bachelor\'s degrees, CIP 52.08, first and second majors: https://nces.ed.gov/ipeds/datacenter/data/C2024_A.zip',
+ sourceLine=f"Bachelor's degrees filed as finance, double majors included, {_fm[0][2]['fin_of']} colleges. Schools that file finance under general business aren't counted. Data: U.S. Dept. of Education.",
+ caption="Ohio State gives out the most finance degrees in the country. At Baruch it's almost 1 in 4 grads. Where's your school?\n\n#financemajor #businessschool #college #finance"))
 def used(): return {os.path.basename(f)[:-5]:f.replace(os.sep,'/').split('/')[-2] for f in sorted(glob.glob(B+'list/*/list-*.json'))}
 if __name__=='__main__':
     a=sys.argv[1:]
     if len(a)!=2 or a[0] not in LISTS:
         u=used(); [print(f"{k:16} {len(d['rows']):3} rows  {'used '+u[k] if k in u else 'READY':16} {d['hook']}") for k,d in LISTS.items()]; sys.exit(0 if not a else 2)
+    sys.path.insert(0,B+'studio'); from copygate import list_gate,slide1_score  # slide 1 must be 5/5 and the list gate clean, or no spec is written
+    pts,miss=slide1_score(LISTS[a[0]]['hook'],LISTS[a[0]]); ok,why=list_gate(LISTS[a[0]]); print(f'SLIDE 1 HOOK: {pts}/5',file=sys.stderr)
+    if not ok: print('LIST GATE: FAIL -> '+'; '.join(why),file=sys.stderr); sys.exit(3)
     p=B+f'list/{a[1]}/{a[0]}.json'; os.makedirs(os.path.dirname(p),exist_ok=True)
     json.dump(LISTS[a[0]],open(p,'w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=1); print(p)

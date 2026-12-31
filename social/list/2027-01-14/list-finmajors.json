@@ -1,0 +1,228 @@
+{
+ "key": "list-finmajors",
+ "format": "list",
+ "layout": "table",
+ "hook": "SCHOOLS WITH THE MOST FINANCE MAJORS",
+ "hookSize": 96,
+ "title": "Most <em>Finance Majors</em>",
+ "titleSize": 74,
+ "headH": 212,
+ "subtitle": "Finance bachelor's degrees in one year, 2023-24. Top 20 in the U.S.",
+ "cols": [
+  "School",
+  "Finance degrees",
+  "Share of grads",
+  "All grads"
+ ],
+ "bigCol": 0,
+ "cellSize": 28,
+ "bigSize": 34,
+ "rowName": 29,
+ "rowLogo": 40,
+ "rows": [
+  {
+   "rank": 1,
+   "logo": "osu.edu",
+   "name": "Ohio State",
+   "cells": [
+    "922",
+    "8%",
+    "11,620"
+   ],
+   "hot": true
+  },
+  {
+   "rank": 2,
+   "logo": "athletics.baruch.cuny.edu",
+   "name": "Baruch",
+   "cells": [
+    "827",
+    "24%",
+    "3,462"
+   ]
+  },
+  {
+   "rank": 3,
+   "logo": "fsu.edu",
+   "name": "Florida State",
+   "cells": [
+    "657",
+    "7%",
+    "9,090"
+   ]
+  },
+  {
+   "rank": 4,
+   "logo": "wisc.edu",
+   "name": "Wisconsin",
+   "cells": [
+    "580",
+    "7%",
+    "8,269"
+   ]
+  },
+  {
+   "rank": 5,
+   "logo": "ua.edu",
+   "name": "Alabama",
+   "cells": [
+    "549",
+    "8%",
+    "6,605"
+   ]
+  },
+  {
+   "rank": 6,
+   "logo": "psu.edu",
+   "name": "Penn State",
+   "cells": [
+    "533",
+    "5%",
+    "10,914"
+   ]
+  },
+  {
+   "rank": 7,
+   "logo": "fiusports.com",
+   "name": "FIU",
+   "cells": [
+    "528",
+    "5%",
+    "11,504"
+   ]
+  },
+  {
+   "rank": 8,
+   "logo": "uga.edu",
+   "name": "Georgia",
+   "cells": [
+    "520",
+    "6%",
+    "8,288"
+   ]
+  },
+  {
+   "rank": 9,
+   "logo": "sc.edu",
+   "name": "South Carolina",
+   "cells": [
+    "493",
+    "8%",
+    "5,954"
+   ]
+  },
+  {
+   "rank": 10,
+   "logo": "rutgers.edu",
+   "name": "Rutgers",
+   "cells": [
+    "490",
+    "6%",
+    "8,438"
+   ]
+  },
+  {
+   "rank": 11,
+   "logo": "gousfbulls.com",
+   "name": "South Florida",
+   "cells": [
+    "446",
+    "5%",
+    "9,882"
+   ]
+  },
+  {
+   "rank": 12,
+   "logo": "asu.edu",
+   "name": "Arizona State",
+   "cells": [
+    "427",
+    "3%",
+    "14,745"
+   ]
+  },
+  {
+   "rank": 13,
+   "logo": "bc.edu",
+   "name": "Boston College",
+   "cells": [
+    "426",
+    "18%",
+    "2,391"
+   ]
+  },
+  {
+   "rank": 14,
+   "logo": "uh.edu",
+   "name": "Houston",
+   "cells": [
+    "420",
+    "5%",
+    "8,124"
+   ]
+  },
+  {
+   "rank": 15,
+   "logo": "utexas.edu",
+   "name": "Texas",
+   "cells": [
+    "417",
+    "4%",
+    "10,478"
+   ]
+  },
+  {
+   "rank": 16,
+   "logo": "uark.edu",
+   "name": "Arkansas",
+   "cells": [
+    "406",
+    "8%",
+    "4,985"
+   ]
+  },
+  {
+   "rank": 17,
+   "logo": "msu.edu",
+   "name": "Michigan State",
+   "cells": [
+    "398",
+    "5%",
+    "8,757"
+   ]
+  },
+  {
+   "rank": 18,
+   "logo": "uiowa.edu",
+   "name": "Iowa",
+   "cells": [
+    "395",
+    "8%",
+    "5,006"
+   ]
+  },
+  {
+   "rank": 19,
+   "logo": "umd.edu",
+   "name": "Maryland",
+   "cells": [
+    "389",
+    "5%",
+    "8,036"
+   ]
+  },
+  {
+   "rank": 20,
+   "logo": "clemson.edu",
+   "name": "Clemson",
+   "cells": [
+    "380",
+    "7%",
+    "5,666"
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, IPEDS Completions 2023-24 (C2024_A), bachelor's degrees, CIP 52.08, first and second majors: https://nces.ed.gov/ipeds/datacenter/data/C2024_A.zip",
+ "sourceLine": "Bachelor's degrees filed as finance, double majors included, 697 colleges. Schools that file finance under general business aren't counted. Data: U.S. Dept. of Education.",
+ "caption": "Ohio State gives out the most finance degrees in the country. At Baruch it's almost 1 in 4 grads. Where's your school?\n\n#financemajor #businessschool #college #finance"
+}

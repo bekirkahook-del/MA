@@ -190,3 +190,4 @@
 - 2026-12-30 4:55 PM: WHERE FINANCE MAJORS MAKE THE MOST IN EACH STATE, 3D pay map [Bekir's idea drop, Dec 29], 3 slides. TikTok 492886631, IG+FB 5:05 PM 492886665. It took the "cheapest top 50" slot; that post is now Jan 12 4:55 PM, TikTok 492886554, IG+FB 5:05 PM 492886577 (the ids 491398124 and 491399430 above are dead).
 - 2027-01-01 4:55 PM: THE COLLEGE WHERE ACCOUNTING MAJORS MAKE THE MOST IN EACH STATE, 3D pay map in green [Bekir's ask, Dec 29], 3 slides. TikTok 492908159, IG+FB 5:05 PM 492908192. The SAT list planned near that slot waits for Jan 13 4:55 PM.
 - 2026-12-29 NEW HOOK on the finance map (Bekir: "Mention college in the title slide"): THE COLLEGE WHERE FINANCE MAJORS MAKE THE MOST IN EACH STATE. Same time, slides 2 and 3 untouched. New ids: TikTok 492908230, IG+FB 492908275 (492886631 and 492886665 are dead).
+- 2027-01-14 4:55 PM: SCHOOLS WITH THE MOST FINANCE MAJORS, 2 slides. TikTok 495592232, IG+FB 5:05 PM 495592250.

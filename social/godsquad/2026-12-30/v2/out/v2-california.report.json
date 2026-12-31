@@ -1,0 +1,158 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-30/v2/out/v2-california.mp4",
+ "duration": 26.05,
+ "shots": 12,
+ "rendered": 8,
+ "cached": 4,
+ "segments_drawn": 8,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 8.1,
+  "composite": 18.3,
+  "audio+mux": 1.4,
+  "total": 37.9
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 26.05
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "26.05 vs 26.05"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.3
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.3
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "12.6 MB"
+  },
+  "_all_pass": false,
+  "every word is heard right": {
+   "pass": false,
+   "value": [
+    "california business schools made the ranking stanford isnt -> 21 @0.82s",
+    "of them cal poly and san francisco 129 claremont mckenna 101 san diego state and pepperdine 72 santa clara 58 uc san diego 50 uc irvine 31 usc 11 and number 1 berkeley number 3 in america try level 1 free m and a prep dot com slash play -> 2 6 7 9 @3.08s"
+   ]
+  },
+  "right text on screen": {
+   "pass": true,
+   "value": []
+  }
+ },
+ "hearing": {
+  "lufs": -14.2,
+  "checked": true,
+  "voice_misses": [
+   [
+    "california business schools made the ranking stanford isnt",
+    "21",
+    0.82,
+    2.94
+   ],
+   [
+    "of them cal poly and san francisco 129 claremont mckenna 101 san diego state and pepperdine 72 santa clara 58 uc san diego 50 uc irvine 31 usc 11 and number 1 berkeley number 3 in america try level 1 free m and a prep dot com slash play",
+    "2 6 7 9",
+    3.08,
+    25.0
+   ]
+  ],
+  "mix_misses_first": [
+   [
+    "california",
+    "hornia",
+    0.82,
+    0.82
+   ],
+   [
+    "cal poly and",
+    "caledon alley in",
+    3.86,
+    4.44
+   ]
+  ],
+  "mix_misses_left": [],
+  "dips": [
+   [
+    3.51,
+    4.56,
+    0.3
+   ],
+   [
+    0.47,
+    0.94,
+    0
+   ]
+  ]
+ },
+ "credits": {
+  "voice_est": 0,
+  "new_stills_est": 0,
+  "note": "voice paid (social/rankings/jan/gs-california take 1)"
+ },
+ "captions": [
+  "13.",
+  "California Business Schools",
+  "made the ranking.",
+  "Stanford isn't one",
+  "of them.",
+  "Cal Poly and San",
+  "Francisco,",
+  "129.",
+  "Claremont McKenna,",
+  "101.",
+  "San Diego State",
+  "and Pepperdine,",
+  "72.",
+  "Santa Clara,",
+  "58.",
+  "UC San Diego,",
+  "50.",
+  "UC Irvine,",
+  "31.",
+  "USC,",
+  "11th.",
+  "And number one,",
+  "Berkeley.",
+  "Number three",
+  "in America.",
+  "Try level one free.",
+  "mnaprep.com/play"
+ ],
+ "sheet": "/home/user/MA/social/godsquad/2026-12-30/v2/out/v2-california.sheet.jpg",
+ "build": "1ab2d0d6"
+}

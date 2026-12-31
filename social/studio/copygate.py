@@ -8,6 +8,7 @@
   H1  CAROUSEL HOOK GATE (Bekir, Dec 22, 2026: "they don't have any hooks. They just say your resume is 2 pages long"):
       for every carousel/slide post (format "carousel" or a "slide1" field), slide 1 text AND caption line 1 must be
       a question, conflict or curiosity aimed at the viewer, <= 10 words, never a flat statement.
+      Scored 5/5 or nothing renders (slide1_score); ranked lists have their own 5 points, see there.
       Fail: "Your resume is 2 pages long."  Pass: "Is your resume too long?", "Want your resume to look like this?"
 Input: JSON file, one post or a list:
   {"platform":"tiktok|instagram|facebook|youtube|pinterest","text":"...","hook":"slide 1 / cold-open text",
@@ -50,24 +51,35 @@ def strip_html(h):
     h = re.sub(r'<[^>]+>', ' ', h).replace('&amp;', '&').replace('&nbsp;', ' ')
     return re.sub(r'\s+', ' ', h).strip()
 
+def slide1_score(h, spec=None):
+    """Slide 1 of any carousel, scored out of 5. Under 5/5 nothing renders. -> (points, what is missing)
+    Not the B2 score above: B2 wants a number AND a conflict, so Bekir's own "Is your resume too long?" gets 3/5 there.
+      normal carousel (H1 rules):  has text, <= 10 words, no slow opener, question or conflict, aimed at the viewer
+      ranked list (spec format "list"):  ALL CAPS, <= 8 words, no slow opener, says what is ranked, no site name or pitch
+        Bekir's approved covers and our 112K / 92K / 22K posts are plain ALL CAPS titles, so a list never needs a question."""
+    h = strip_html(h) if '<' in (h or '') else (h or '').strip().split('\n')[0].strip()
+    if spec and spec.get('format') == 'list':
+        n = len(h.split())
+        t = [(bool(h) and h == h.upper(), 'cover title must be ALL CAPS'),
+             (0 < n <= 8 or bool(n and spec.get('askedHook')), f'cover title is {n} words (max 8)'),          # askedHook = Bekir typed this exact title himself
+             (bool(h) and not SLOW.match(h), 'slow opener'),
+             (bool(LISTY.search(h)), 'cover title must say what is ranked (BEST, TOP 50, HARDEST, HIGHEST PAID, PATH...)'),
+             (bool(h) and not PITCH.search(h), 'cover title has a site name or a pitch')]
+    else:
+        core = re.sub(r'[^\w\s?\'’“”"$%&/-]', ' ', h)          # emoji off
+        n = len([w for w in core.split() if re.search(r'\w', w)])
+        bare = re.sub(r'["“][^"”]*["”]', ' ', h)                 # a quoted question ("Why IB?") is not the hook's question
+        q = '?' in bare or ('?' in h and bool(QSTART.match(h)))
+        aimed = bool(VIEWER.search(bare) or IMPERATIVE.match(bare))
+        t = [(n > 0, 'empty hook'), (n <= 10, f'{n} words (max 10)'), (n > 0 and not SLOW.match(h), 'slow opener'),
+             (q or (aimed and bool(TRIGGER.search(bare))), 'flat statement: ask the viewer a question ("Is your resume too long?") or add conflict/curiosity aimed at them'),
+             (q or aimed, 'not aimed at the viewer (use you/your or a question)')]
+    return sum(ok for ok, _ in t), [m for ok, m in t if not ok]
+
 def carousel_hook(h):
     """True/False + reasons. Slide 1 or caption line 1 of a carousel: question / conflict / curiosity aimed at the viewer."""
-    h = strip_html(h) if '<' in (h or '') else (h or '').strip().split('\n')[0].strip()
-    core = re.sub(r'[^\w\s?\'’“”"$%&/-]', ' ', h)          # emoji off
-    words = [w for w in core.split() if re.search(r'\w', w)]
-    why = []
-    if not words: return False, ['empty hook']
-    if len(words) > 10: why.append(f'{len(words)} words (max 10)')
-    if SLOW.match(h): why.append('slow opener')
-    bare = re.sub(r'["“][^"”]*["”]', ' ', h)                 # a quoted question ("Why IB?") is not the hook's question
-    q = '?' in bare or ('?' in h and bool(QSTART.match(h)))
-    aimed = bool(VIEWER.search(bare) or IMPERATIVE.match(bare))
-    trig = bool(TRIGGER.search(bare))
-    if not (q or (aimed and trig)):
-        why.append('flat statement: ask the viewer a question ("Is your resume too long?") or add conflict/curiosity aimed at them')
-    elif not aimed and not q:
-        why.append('not aimed at the viewer (use you/your or a question)')
-    return not why, why
+    pts, why = slide1_score(h)
+    return pts == 5, why
 
 def gate_spec(spec):
     """render.js / tabledeck / list-of-posts spec -> list of (where, text, ok, why)."""
@@ -84,14 +96,13 @@ def gate_spec(spec):
 # ---- LIST gate (Dec 27, 2026, social/godsquad/VIRAL.md) ---------------------------------------------------
 # Our biggest TikToks (112K, 92K, 48K, 42K, 32K views) opened on a plain ALL-CAPS list title, not a question. Only real ranked
 # lists get this lane: 8+ rows, a source link, no pitch in the caption. Every other carousel still needs an H1 hook.
+PITCH = re.compile(r"mnaprep|m&a prep|https?://|link in bio|comment prep|free to start|\.com\b", re.I)
 LISTY = re.compile(r"\b(best|top|hardest|harder|easiest|biggest|highest|lowest|cheapest|richest|most|least|ranked|path|paid)\b", re.I)
 
 def list_gate(d):
     why = []; h = strip_html(d.get('hook') or ''); cap = (d.get('caption') or '').strip()
     if d.get('format') != 'list': why.append('spec needs "format":"list"')
-    if not h or h != h.upper(): why.append('cover title must be ALL CAPS')
-    if len(h.split()) > 8 and not d.get('askedHook'): why.append(f'cover title is {len(h.split())} words (max 8)')  # askedHook = Bekir typed this exact title himself
-    if not LISTY.search(h): why.append('cover title must say what is ranked (BEST, TOP 50, HARDEST, HIGHEST PAID, PATH...)')
+    why += slide1_score(h, d)[1]
     school = d.get('layout') == 'school'  # one post per school, 25 to 1 (Bekir, Dec 28, 2026): one row, but its rank, place on every stat and the full field must be in the spec
     if school and not (d.get('school') and len(d.get('axes') or []) >= 8 and d.get('of', 0) >= 20): why.append('a school post needs school, 8+ axes and "of" (how many schools it is placed against)')
     need = 1 if school else 5 if d.get('askedTop5') else 8  # askedTop5 = Bekir asked for a top 5 by name
@@ -159,11 +170,12 @@ def main(a):
     if a[0] == '--list':
         spec = json.load(open(a[1], encoding='utf-8')); ok, why = list_gate(spec)
         topic = ' '.join(str(spec.get(k) or '') for k in ('hook', 'title', 'subtitle')).replace('<em>', '').replace('</em>', '')
+        print(f"SLIDE 1 HOOK: {slide1_score(spec.get('hook'), spec)[0]}/5")
         print('NETWORKS: ' + ', '.join(networks(topic, spec.get('mna_prep')))); print('LIST GATE: ' + ('PASS' if ok else 'FAIL -> ' + '; '.join(why))); return 0 if ok else 1
     if a[0] == '--carousel':
         rows = gate_spec(json.load(open(a[1]))); bad = 0
         for where, t, ok, why in rows:
-            bad += not ok; print(f"{'PASS' if ok else 'FAIL'}  {where:28} {(t or '')[:60]!r}" + ('' if ok else '  -> ' + '; '.join(why)))
+            bad += not ok; print(f"{'PASS' if ok else 'FAIL'}  {where:28} {slide1_score(t)[0]}/5 {(t or '')[:60]!r}" + ('' if ok else '  -> ' + '; '.join(why)))
         print('CAROUSEL HOOK GATE: ' + ('ALL PASS' if not bad else f'{bad} FAIL -> rewrite slide 1 / caption line 1 as a hook'))
         return 1 if bad else 0
     d = json.load(open(a[0])); posts = d if isinstance(d, list) else [d]; bad = 0

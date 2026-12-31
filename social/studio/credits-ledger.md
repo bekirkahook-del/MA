@@ -65,3 +65,4 @@ Balance check = 242,266 limit minus account_get_usage character_count.
 | 2026-12-28 | ATHENA v2b ib-pay-ladder: Liam voice 238; 0 new stills | 238 | ~47,000 |
 | 2026-12-29 | APOLLO | 0 | gs-bigten-vs-sec (Jan bank take) |
 | 2026-12-30 | ATHENA v2 gs-california: voice from HERMES bank (0); 0 stills | 0 | - |
+| 2026-12-31 | ATHENA v2: slot held by v2-sat, finance-pay parked to BANK; no voice | 0 | - |

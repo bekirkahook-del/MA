@@ -2653,6 +2653,24 @@ def _clock_left(d, now=None):
     return f'{left:.1f} h to the {SLOTS[v]} ET slot'
 
 
+def _slot_taker(d):
+    """Another folder of the same day + kind (v2 vs v2-sat) already holds the slot on every network
+    (Dec 31: ZEUS's v2 brief still read VOICE ~300 cr after v2-sat took 6 PM). Returns its name or ''."""
+    import schedule
+    base = os.path.basename(os.path.normpath(d))
+    kind = (re.match(r'v\d', base) or [''])[0]
+    if not kind:
+        return ''
+    par = os.path.dirname(os.path.normpath(d))
+    for g in sorted(glob.glob(os.path.join(par, kind)) + glob.glob(os.path.join(par, kind + '-*'))):
+        if os.path.normpath(g) == os.path.normpath(d):
+            continue
+        x = _load(os.path.join(g, 'posted.json'), {}) or {}
+        if not x.get('moved_to') and all(x.get(k) for k in schedule.nets_of(g)):
+            return os.path.basename(g)
+    return ''
+
+
 def status(d, analyze=None):
     """(stage, what to do, command)"""
     d, spec_p, spec, out = paths(d)
@@ -2673,6 +2691,9 @@ def status(d, analyze=None):
     vo = os.path.normpath(os.path.join(d, spec['voice']['file']))
     words = os.path.normpath(os.path.join(d, spec['voice'].get('words') or 'words.json'))
     b = build_id(d, spec)
+    taker = '' if os.path.exists(os.path.join(d, 'builds.json')) else _slot_taker(d)
+    if taker:   # spend nothing on a slot that is already filled
+        return 'SLOT TAKEN', f'{taker} already holds this slot on every network. Buy no voice: park this spec for the next open slot (write BANK.md), or move it with schedule --date/--at once built', ''
     built = os.path.exists(out) and _load(os.path.splitext(out)[0] + '.report.json', {}).get('build') == b
     if not built:
         if analyze is None:
@@ -4141,6 +4162,24 @@ class AheadSibling(unittest.TestCase):
             st = {(d, k): s for d, k, s in pipeline.ahead(r, '2026-01-01', 1)}
             self.assertEqual(st[('2026-01-01', 'v1')], 'done')
 
+
+
+class SlotTaken(unittest.TestCase):
+    """Dec 31: v2 brief read VOICE (~300 cr) though v2-sat already held 6 PM on all networks."""
+    def test_sibling_holds_slot(self):
+        with tempfile.TemporaryDirectory() as r:
+            a = os.path.join(r, '2026-01-01', 'v2'); b = a + '-sat'
+            os.makedirs(a); os.makedirs(b)
+            json.dump({'tiktok': '4', 'instagram': '5', 'facebook': '6'}, open(os.path.join(b, 'posted.json'), 'w'))
+            self.assertEqual(pipeline._slot_taker(a), 'v2-sat')
+            self.assertEqual(pipeline._slot_taker(b), '')
+
+    def test_moved_or_partial_does_not_hold(self):
+        with tempfile.TemporaryDirectory() as r:
+            a = os.path.join(r, '2026-01-01', 'v2'); b = a + '-x'
+            os.makedirs(a); os.makedirs(b)
+            json.dump({'tiktok': '4'}, open(os.path.join(b, 'posted.json'), 'w'))
+            self.assertEqual(pipeline._slot_taker(a), '')
 
 
 class RankboardFit(unittest.TestCase):

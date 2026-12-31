@@ -485,6 +485,24 @@ class AheadSibling(unittest.TestCase):
 
 
 
+class SlotTaken(unittest.TestCase):
+    """Dec 31: v2 brief read VOICE (~300 cr) though v2-sat already held 6 PM on all networks."""
+    def test_sibling_holds_slot(self):
+        with tempfile.TemporaryDirectory() as r:
+            a = os.path.join(r, '2026-01-01', 'v2'); b = a + '-sat'
+            os.makedirs(a); os.makedirs(b)
+            json.dump({'tiktok': '4', 'instagram': '5', 'facebook': '6'}, open(os.path.join(b, 'posted.json'), 'w'))
+            self.assertEqual(pipeline._slot_taker(a), 'v2-sat')
+            self.assertEqual(pipeline._slot_taker(b), '')
+
+    def test_moved_or_partial_does_not_hold(self):
+        with tempfile.TemporaryDirectory() as r:
+            a = os.path.join(r, '2026-01-01', 'v2'); b = a + '-x'
+            os.makedirs(a); os.makedirs(b)
+            json.dump({'tiktok': '4'}, open(os.path.join(b, 'posted.json'), 'w'))
+            self.assertEqual(pipeline._slot_taker(a), '')
+
+
 class RankboardFit(unittest.TestCase):
     """Dec 24 judge C1: a 6-row board slid under the fictional chip. Every board fits the safe band."""
     def test_fits_safe_band(self):

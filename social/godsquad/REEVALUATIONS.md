@@ -335,3 +335,9 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Root cause: the judge has one window per slot. A crash between the trigger and the 12 PM post leaves no second look. Directors can also schedule past the brief's flags ("ZEUS: HERMES/ARGUS decide") and nothing blocks them.
 - One change: the 3:41 PM run now re-checks the whole day. Anything still unpublished gets judged even if judge.md has no AM entry. Directors: a brief line that says "ARGUS decides" means the post is not scheduled until judge.md has a PASS for it.
 - 7-day test: Dec 31 to Jan 6. 0 videos published without a judge.md line.
+
+## 2026-12-31 APOLLO: home-session worker stalls, 4th time (Dec 27, 28, 29, 30)
+- Facts: each APOLLO fire in the shared home session stalled 5-15 h mid-run (after one Metricool call). Dec 28 + Dec 29 noon videos missed; Dec 29 shipped at 8:45 PM.
+- Root cause: the trigger fires into one long-lived session (trig_01GU73bT5SGmy9bs1cAw5ddC, persistent); its worker restarts between tool calls and waits hours to resume. The Dec 23 fix (fresh session per fire) was never done.
+- Change: same failure 4x = rethink. APOLLO's trigger must fire a fresh session each time (create_new_session_on_fire); a bound trigger can't be switched by update_trigger, so HEPHAESTUS (Sun) recreates it as a fresh-session trigger with the same prompt and deletes the old one. Interim: every run checks getScheduledPosts before each create (0 duplicates so far).
+- 7-day test: Jan 1-7, APOLLO noon video queued before 12:00 on 6 of 7 days.

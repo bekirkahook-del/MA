@@ -24,13 +24,13 @@ Safe as voiced: gs-georgia, gs-tied-83, gs-sat-vs-rank. gs-california went out D
 | 5 | gs-massachusetts (HOLD Dec 31: first line not true, see COUNT RULE) | 8 MA schools, Harvard not on the list | 32.7 / 28.7 s |
 | 6 | gs-texas | 9 TX schools, UT Austin #1 | 30.7 / 30.7 s |
 | 7 | gs-new-york | 13 NY schools, is NYU the best? | 33.9 / 32.4 s |
-| 8 | gs-sat-vs-rank (IN USE Dec 31 6 PM, take 1) | W&L SATs vs a #129 rank | 35.2 / 39.1 s |
+| 8 | gs-sat-vs-rank (USED Dec 31 6 PM, take 1: TT 495602742, IG 495603184, FB 495603206) | W&L SATs vs a #129 rank | 35.2 / 39.1 s |
 | 9 | gs-tied-83 | 96 of the top 100 share a rank | 31.6 / 32.0 s |
 | 10 | gs-jesuit | 13 Jesuit schools, Georgetown #1 | 36.9 / 35.1 s |
 | 11 | gs-pennsylvania | 9 PA schools, Wharton alone at #1 | 33.5 / 31.4 s |
 | 12 | gs-illinois | Northwestern not on the list | 25.1 / 23.2 s |
 | 13 | gs-florida | Miami or Florida? | 26.9 / 28.9 s |
-| 14 | gs-georgia (IN USE Dec 31 noon, take 1) | Georgia Tech or Georgia? Emory | 26.6 / 24.3 s |
+| 14 | gs-georgia (USED Dec 31 noon, take 1: TT 495602725, IG 495603152, FB 495603171) | Georgia Tech or Georgia? Emory | 26.6 / 24.3 s |
 | 15 | gs-virginia | 8 VA schools, UVA #1 | 32.1 / 30.5 s |
 | 16 | gs-ohio | 4 Ohio schools, Ohio State #1 | 25.3 / 24.5 s |
 

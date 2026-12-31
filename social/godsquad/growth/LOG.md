@@ -8,6 +8,14 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2026-12-31 (Thu, 1:20 AM ET) PROMETHEUS site run #23: numbers + test fix; DEMETER blocked
+**Scoreboard:** 42 accounts total, 0 today, **0 in the last 7 d** (prev 7 d: 3). Visits Dec 28-30: 38 / 62 / 102 (25 / 18 / 18 cities, the last two likely partly bots). 0 JS-error visits.
+**Deploys:** none since Dec 30 00:02 ET. Nothing of this division's is staged.
+**Since Dec 29:** vlesson_open 3, plays/skips 0 (the Level 1 button fix went live Dec 29 13:30, too few opens to judge; re-check Jan 2-5). Share line shown 8, 0 clicks. Bar shown 8, 0 clicks.
+**Main tests:** 1 red (slide1gate, "makers stop with exit 3"). Cause: social/gen's node_modules were never installed in this container, so render.js could not load `qrcode`. Ran `npm ci` in social/gen (nothing committed). Main 461/0.
+**DEMETER:** no outcomes added. Wisconsin (Cloudflare) and Brandeis (403) block automated fetches, and the FSU PDF is only a course sheet. Also found that `school_deep_data.py outcomes` rebuilds outcomes.json only from the input files passed in, and the original inputs were not kept, so adding one school with it would wipe the other 135. Next DEMETER run: let rows carry their own `checked` date, export the current file as input rows, then add the new school. Candidates with open reports: UC Davis, Oregon Lundquist, Rochester.
+**Reevaluation filed:** 0 sign-ups in 7 days, third flat week, so rethink (see REEVALUATIONS.md). Site runs go to the minimum; the lever is distribution.
+
 ## 2026-12-30 (Wed) PROMETHEUS outreach run #15: 8 sent (6 new leads + 2 bumps)
 **Scoreboard** (Supabase): 42 accounts total, 0 today, 1 in the last 7 d. Email/gso/join visits: 13 all-time (flat since Dec 28, after 12 bumps carrying the tracked link).
 **Replies:** none new since workafterclass (Dec 28, paid only). No opt-outs or bounces.

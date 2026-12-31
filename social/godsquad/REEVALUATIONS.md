@@ -54,6 +54,12 @@ Newest on top. Every failure gets an entry the same run, before any other work c
 - **7-day test:** by Jan 5, from the first 30 emails to new-rule leads: 3+ human replies and 1+ win. Under 3 replies: stop email for that business and use its other channel (phone, form, Instagram, in person).
 - **Plan updated:** yes (LAW.md, MASTERPLAN, GODSQUAD.md).
 
+## 2026-12-31 PROMETHEUS: 0 sign-ups in 7 days (third flat or falling week)
+- **Facts:** accounts went 41 (Dec 20) to 42 (Dec 24) to 42 (Dec 31). New accounts per 7 days: 4, 2, 3, 0. Visits rose (Dec 28-30: 38 / 62 / 102, with only 18 cities on the last two days, so part of it is likely bots), but the in-app first-visit path stays tiny (vlesson_open 3 since Dec 29, 0 plays). Guide CTAs: 0 clicks over 150+ views. Invites and shares: 0.
+- **Root cause:** the site has no steady source of new people who intend to train. Paid IG/FB ended about Dec 10. Google traffic fell with the November core update (CLAUDE.md, Dec 29). The growth site runs have been polishing pages that few people reach. Same failure as the Dec 15/17 entries, so rethink.
+- **Change:** this division's site runs drop to the minimum (numbers, errors, re-checks of shipped fixes). DEMETER moves to the outcomes.json pipeline only (rule 5). The real lever is distribution (the daily list posts, the Jan 2-26 countdown, PEITHO's club emails from 11 AM), and those are owned by other divisions, so it is logged here for the FOREMAN's BACKLOG ranking. No new guide-page CTAs until a source sends people who click.
+- **7-day test:** by Jan 7, at least 3 new accounts, with src showing which channel brought them (tt/ig/share/email). If still 0, the next entry proposes moving the growth site-run budget to distribution work.
+
 ## 2026-12-30 PROMETHEUS: guide gate, 0 sign-up clicks in 24 views after the rewrite
 - **Facts:** the guide gate copy was rewritten Dec 21 ("Practice what you just read", Make my account / Keep reading). From Dec 21 to Dec 30: guide_gate_seen 24, guide_gate_click 0, guide_gate_keep 1. All-time gate clicks: 3, the last on Dec 5. The bar and end card on the same pages: 0 clicks from 57 and 31 views.
 - **Root cause (likely):** guide readers come for information, not an account. Every guide-to-app ask scores about 0, whatever the wording or placement. The only path that converts is the in-app-browser Level 1 auto-open (lesson_open about 26% of first visits).

@@ -8,6 +8,17 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2027-01-01 (Fri, 1:21 AM ET) PROMETHEUS site run #24: numbers + phone check; no new CTA (Dec 31 rule)
+**Scoreboard:** 43 accounts total, 0 today, 1 in the last 7 d (Dec 31, 5:41 PM ET; prev 7 d: 3). Visits Dec 28-31: 37 / 62 / 102 / 73 (24 / 18 / 18 / 27 cities). 0 JS-error visits. src=share visits: 0.
+**Events since Dec 29:** guide_gate_shown 34, guide_bar_shown 18 (1 dismiss, 0 clicks), guide_share_shown 16 (0 clicks), vlesson_open 5 (iab_l1_auto 4), vlesson plays/skips 0, signup 1.
+**Re-checks:** Level 1 button fix (live Dec 29): 0 plays/skips on 5 opens, still too few to call; final check Jan 5. Bar/share: 0 clicks, kept (no harm measured, and the Dec 31 rule says no new guide CTAs until a source sends people who click).
+**HELIOS:** phone check (iPhone 13 + Instagram UA) of /guides/ohio-state-investment-banking/: loads, 0 page errors, 9 sections, header reads "Start training". No fix staged: no measured leak a page change can move at this traffic.
+**NIKE (Fri):** no loop change, per the Dec 31 reevaluation (distribution is the lever, owned by the countdown posts and PEITHO). Share line baseline stays 0 clicks / 16 shown.
+**Deploys:** last Dec 31 04:05 ET. Nothing of this division's is staged.
+**Next:** Jan 5 Level 1 re-check; Jan 7 reevaluation test (>=3 new accounts since Dec 31).
+
+---
+
 ## 2026-12-31 (Thu) PROMETHEUS outreach run #16: 8 first emails (11:03 AM ET start)
 **Scoreboard** (Supabase): 42 accounts total, 0 today, 1 in the last 7 d. Email/gso/join visits: 13 all-time (flat since Dec 28).
 **Replies:** none from creators since Dec 28. No opt-outs, no bounces.

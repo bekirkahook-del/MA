@@ -8,7 +8,6 @@
 - [50 IB interview questions (free PDF)](https://mnaprep.com/cheat-sheet/)
 - [All links and socials](https://mnaprep.com/links/)
 
-Built by Bekir Kahook, finance student at Ohio State.
 
 ## Code map (how the parts connect)
 

@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://mnaprep.com/">
 <meta property="og:site_name" content="M&amp;A Prep">
 <link rel="canonical" href="https://mnaprep.com/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"M&A Prep","alternateName":"mnaprep","url":"https://mnaprep.com/","logo":"https://mnaprep.com/favicon-512.png","description":"Free, game-style training for investment banking, private equity, hedge fund, restructuring and consulting careers.","founder":{"@type":"Person","name":"Bekir Kahook"},"sameAs":["https://www.tiktok.com/@bluechipfinancial","https://www.instagram.com/mnaprep/","https://www.youtube.com/channel/UCecz_zgUGiksG2HpJEt0cTg","https://www.pinterest.com/tiktokshopbk29/","https://www.producthunt.com/products/m-a-prep","https://discord.gg/aEF6fN8b8C"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"M&A Prep","alternateName":"mnaprep","url":"https://mnaprep.com/","description":"Free, game-style training for investment banking, private equity, hedge fund, restructuring and consulting careers."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"M&A Prep","alternateName":"mnaprep","url":"https://mnaprep.com/","logo":"https://mnaprep.com/favicon-512.png","description":"Free, game-style training for investment banking, private equity, hedge fund, restructuring and consulting careers.","sameAs":["https://www.tiktok.com/@bluechipfinancial","https://www.instagram.com/mnaprep/","https://www.youtube.com/channel/UCecz_zgUGiksG2HpJEt0cTg","https://www.pinterest.com/tiktokshopbk29/","https://www.producthunt.com/products/m-a-prep","https://discord.gg/aEF6fN8b8C"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"M&A Prep","alternateName":"mnaprep","url":"https://mnaprep.com/","description":"Free, game-style training for investment banking, private equity, hedge fund, restructuring and consulting careers."}</script>
 <meta name="theme-color" content="#13203B">
 
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
@@ -32,7 +32,8 @@
 </style>
 <script src="vendor/supabase.js"></script>
 <script src="js/backend.js"></script>
-<style>html.gate-pre body>*{visibility:hidden}</style><script>try{if(!localStorage.getItem("sb-nbakxpnhcfzdosbzbupd-auth-token")&&localStorage.getItem("ma-guest")!=="1"){document.documentElement.classList.add("gate-pre");setTimeout(function(){document.documentElement.classList.remove("gate-pre")},8000)}}catch(e){}</script>
+<style>html.gate-pre body>*{visibility:hidden}</style><script>/* First visit wall (js/gate.js). Home page only; a link that asks for something else (?signup, ?auth, ?mock, ?ch, ?invite, a sign-in return, any #view) goes straight there. */
+try{if(!localStorage.getItem("sb-nbakxpnhcfzdosbzbupd-auth-token")&&localStorage.getItem("ma-wall")!=="1"&&/^\/(index\.html)?$/.test(location.pathname)&&/^(#|#home|#plan)?$/.test(location.hash)&&!/[?&](signup|auth|mock|ch|invite|code|token|token_hash|error)=/.test(location.search)){window.MA_WALL=1;document.documentElement.classList.add("gate-pre");setTimeout(function(){document.documentElement.classList.remove("gate-pre")},8000)}}catch(e){}</script>
 <style id="color-pop">
 /* Color accents (Nov 2026), kept light: brand palette beyond navy + cobalt. */
 :root{--c-blue:var(--cobalt);--c-green:#16A06A;--c-amber:#E39B0B;--c-violet:#7357F6}
@@ -1910,11 +1911,6 @@ body.dr-lock{overflow:hidden}
 [data-pane="rapid"] .arcade{grid-template-columns:1fr!important}
 html[data-view="home"] #xpChip{display:none!important}
 .story-deal{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.founder-b{display:inline-flex;align-items:center;gap:0;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1;padding:4px 9px 4px 8px;border-radius:999px;background:linear-gradient(135deg,#101a33,#1d2c55);color:#fff;vertical-align:middle;white-space:nowrap;position:relative;overflow:hidden;box-shadow:0 0 0 1px color-mix(in srgb,var(--cobalt) 55%,transparent)}
-.founder-b i{font-style:normal;color:#8fa8ff}
-.founder-b::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:fShine 3.6s ease-in-out infinite}
-@keyframes fShine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-.li-name .founder-b{font-size:11.5px;padding:5px 11px 5px 10px;margin-left:4px}
 .qctx{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:8px}
 .retest{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--cobalt) 35%,var(--rule));border-radius:4px;text-align:left}
 .retest b{display:block;font-size:14.5px}.retest span{display:block;font-size:13px;color:var(--ink-2);margin-top:2px}
@@ -2036,7 +2032,6 @@ html body .hl-land h1 em,html body .hl-land h1 em *{background:none;-webkit-back
 html body #xpBar{background:var(--cobalt)!important}
 html body .page-head h1::after,html body .page-head h2::after{display:none}
 html body .set-hero{background:var(--cobalt)}
-html body .founder-b::after{display:none}
 html body .cb-th,html body .fr-note{font-style:normal}
 /* simpler home: no plan card, no daily question / curveball block */
 html body .view[data-view="home"] #planCard,html body .view[data-view="home"] section.side-daily,html body .view[data-view="home"] #cbHome,html body .view[data-view="home"] .lw,html body .view[data-view="home"] .fold-lw,html body .view[data-view="home"] details.pn-fold:has(.lw){display:none!important}
@@ -2485,6 +2480,5 @@ html body .view[data-view="home"] #planCard,html body .view[data-view="home"] se
 <script src="js/friends2.js"></script>
 <script src="js/mocklink.js" defer></script>
 <script src="js/licert.js" defer></script>
-<script src="js/iabstart.js"></script>
 <script src="js/promo.js"></script>
 </body></html>

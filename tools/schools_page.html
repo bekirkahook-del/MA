@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find your school: what business grads make | M&amp;A Prep</title>
+<meta name="description" content="Look up your school and see what its business grads make one year and five years out, from U.S. Department of Education data.">
+<meta name="robots" content="noindex,follow"><link rel="canonical" href="https://mnaprep.com/schools/">
+<meta property="og:title" content="Find your school: what business grads make"><meta property="og:url" content="https://mnaprep.com/schools/"><meta property="og:image" content="https://mnaprep.com/img/og/home.jpg">
+<meta name="theme-color" content="#13203B"><link rel="icon" href="/favicon-512.png"><link rel="stylesheet" href="/fonts/fonts.css">
+<style>:root{--paper:#EEF1F5;--sheet:#fff;--ink:#13203B;--ink-2:#4A5672;--rule:#D3D9E4;--cobalt:#2448D8}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 'IBM Plex Sans',system-ui,sans-serif}
+.w{max-width:560px;margin:0 auto;padding:18px 16px 60px}
+.brand{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}.brand img{width:26px;height:26px;border-radius:7px}
+h1{font:800 30px/1.08 Archivo,sans-serif;margin:16px 0 6px}.sub{color:var(--ink-2);margin:0 0 14px}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+#q{width:100%;font:inherit;font-size:18px;padding:14px;border:2px solid var(--ink);border-radius:12px;background:var(--sheet);color:var(--ink)}#q:focus{outline:3px solid #2448D855;border-color:var(--cobalt)}
+#hits{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;margin-top:6px;overflow:hidden}
+#hits button{display:block;width:100%;text-align:left;font:inherit;padding:13px 14px;min-height:46px;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer}#hits button:last-child{border:0}
+#card{background:var(--sheet);border:1px solid var(--rule);border-radius:16px;padding:18px;margin-top:14px;scroll-margin-top:10px}
+#card h2{font:800 23px/1.15 Archivo,sans-serif;margin:0}.who{color:var(--ink-2);font-size:14px;margin:4px 0 12px}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pay div{background:var(--paper);border-radius:12px;padding:12px}.pay b{display:block;font:800 25px/1.1 Archivo,sans-serif}.pay span,.pl{font-size:13px;color:var(--ink-2)}
+.pl{margin:12px 0 0;padding:0;list-style:none;font-size:14px}.pl li{padding:3px 0}
+.cta{display:block;text-align:center;background:var(--cobalt);color:#fff;text-decoration:none;font-weight:700;font-size:17px;border-radius:12px;padding:15px;margin-top:14px}.fine{font-size:13px;color:var(--ink-2);text-align:center;margin:8px 0 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:26px -16px 10px;padding:0 16px 4px}.tabs button{flex:none;font:inherit;font-size:14px;font-weight:600;padding:10px 14px;min-height:44px;border-radius:99px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);cursor:pointer}.tabs [aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse;background:var(--sheet);border-radius:12px;overflow:hidden;font-size:15px}th{font-size:12px;color:var(--ink-2);text-align:left;font-weight:600}th,td{padding:10px 8px;border-bottom:1px solid var(--rule)}th:nth-child(n+3),td:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
+td button{font:inherit;font-weight:600;color:var(--cobalt);background:none;border:0;padding:6px 0;min-height:32px;text-align:left;cursor:pointer}
+.src{font-size:13px;color:var(--ink-2);margin-top:18px}a{color:var(--cobalt)}.cta{color:#fff}</style>
+<script>/* visits from TikTok and Instagram arrive with no referrer: name the source from the app's browser before hit.js counts it */
+(function(){try{var q=new URLSearchParams(location.search);if(q.get("utm_source"))return;var u=navigator.userAgent||"",r=document.referrer||"";
+var s=/musical_ly|BytedanceWebview|TikTok/i.test(u)?"tiktok":/Instagram/i.test(u)?"instagram":/FBAN|FBAV|FB_IAB|FBIOS/i.test(u)?"facebook":"";
+if(!s&&r)return;q.set("utm_source",s||"typed");q.set("utm_campaign",q.get("utm_campaign")||"schools");history.replaceState(null,"",location.pathname+"?"+q+location.hash)}catch(e){}})()</script>
+</head><body><main class="w">
+<a class="brand" href="/"><img src="/favicon-512.png" alt="">M&amp;A Prep</a>
+<h1>Is your school on the list?</h1><p class="sub">See what its business grads really make.</p>
+<label for="q">Type your school</label><input id="q" type="search" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Ohio State, Texas, NYU...">
+<div id="hits" hidden></div><section id="card" aria-live="polite" hidden></section>
+<div class="tabs" id="tabs"></div><div id="list"></div>
+<p class="src">Pay is the median for grads who got federal student aid, measured one and five years after finishing. Business pay is the average across a school's business majors, weighted by grads. Source: <a href="https://collegescorecard.ed.gov/data/" rel="noopener">U.S. Department of Education, College Scorecard</a>. Our Top 50 uses pay, SAT, admission rate and graduation rate. __COUNT__ schools here.</p>
+</main><script id="d" type="application/json">__DATA__</script>
+<script>
+(function(){
+  const D=JSON.parse(document.getElementById("d").textContent),$=i=>document.getElementById(i);
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),usd=v=>v?"$"+v.toLocaleString("en-US"):"Not published";
+  const ev=n=>{(function f(k){if(window.maEv){try{maEv(n)}catch(e){}return}if(k<40)setTimeout(()=>f(k+1),250)})(0)};
+  const norm=s=>String(s||"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9 ]/g," ").replace(/\b(the|university|univ|of|college|at)\b/g," ").replace(/\s+/g," ").trim();
+  const AL={osu:"ohio state",penn:"pennsylvania",upenn:"pennsylvania",psu:"penn state",umich:"michigan",bama:"alabama",mit:"massachusetts institute",byu:"brigham young",lsu:"louisiana state",asu:"arizona state",fsu:"florida state",uf:"florida",uga:"georgia",uiuc:"illinois",unc:"north carolina",uva:"virginia",ucla:"los angeles",usc:"southern california",smu:"southern methodist",tcu:"texas christian",nyu:"new york",bc:"=Boston College",bu:"=Boston University",iu:"indiana",msu:"michigan state",ut:"texas",cal:"berkeley",vt:"virginia polytechnic"};
+  const K=D.map(s=>[norm(s.n),norm(s.f)]);
+  function find(t){const a=norm(t);if(!a)return[];if(/^=/.test(AL[a]||"")){const x=D.find(s=>s.n===AL[a].slice(1));if(x)return[x]}const qs=[a];if(AL[a])qs.push(norm(AL[a]));
+    return D.map((s,i)=>{let b=0;for(const q of qs)for(const k of K[i])b=Math.max(b,k===q?4:k.startsWith(q)?3:(" "+k).includes(" "+q)?2:0);return[b,s]}).filter(x=>x[0]).sort((x,y)=>y[0]-x[0]||x[1].n.length-y[1].n.length).slice(0,6).map(x=>x[1])}
+  const plan=n=>"/?plan="+encodeURIComponent(n)+"&utm_source="+encodeURIComponent(new URLSearchParams(location.search).get("utm_source")||"schools")+"&utm_campaign=schools";
+  const cta=(n,k)=>`<a class="cta" href="${esc(plan(k||n))}">Get my free ${esc(n)} plan</a><p class="fine">A step-by-step plan to a finance job from your school.</p>`;
+  function show(s,why){$("hits").hidden=true;const p=[];
+    if(s.top)p.push(`#${s.top} in our Top 50 for business`);if(s.c)p.push(`#${s.cr} in the ${esc(s.c)} for business grad pay`);
+    if(s.sat)p.push(`Average SAT: ${s.sat}`);if(s.adm!=null)p.push(`Lets in ${s.adm}% of people who apply`);
+    $("card").innerHTML=`<h2>${esc(s.n)}</h2><p class="who">${esc(s.b)}</p><div class="pay"><div><b>${usd(s.p1)}</b><span>1 year out</span></div><div><b>${usd(s.p5)}</b><span>5 years out</span></div></div><ul class="pl">${p.map(x=>`<li>${x}</li>`).join("")}</ul>${cta(s.n,s.k)}`;
+    $("card").hidden=false;ev("schools_"+why);if(why==="list")$("card").scrollIntoView({block:"start"})}
+  function miss(t){$("hits").hidden=true;$("card").innerHTML=`<h2>${esc(t)}</h2><p class="who">We have no pay numbers for it yet. Your plan still works.</p>${cta(t)}`;$("card").hidden=false;ev("schools_miss")}
+  $("q").addEventListener("input",()=>{const t=$("q").value.trim(),h=find(t);if(t.length<2){$("hits").hidden=true;return}
+    $("hits").innerHTML=h.map((s,i)=>`<button data-i="${D.indexOf(s)}">${esc(s.n)}</button>`).join("")+(h.length?"":`<button data-miss="1">${esc(t)}: get a plan</button>`);$("hits").hidden=false});
+  $("q").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const t=$("q").value.trim(),h=find(t);if(t.length<2)return;h.length?show(h[0],"search"):miss(t);$("q").blur()});
+  $("hits").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;b.dataset.miss?miss($("q").value.trim()):show(D[+b.dataset.i],"search")});
+  $("card").addEventListener("click",e=>{if(e.target.closest(".cta"))ev("schools_cta")});
+  const T=[["Top 50",s=>s.top],["Big Ten"],["SEC"],["ACC"],["Big 12"],["Big East"]].map(t=>[t[0],t[1]||(s=>s.c===t[0]&&s.cr)]);
+  function tab(i){$("tabs").innerHTML=T.map((t,j)=>`<button aria-pressed="${i===j}" data-t="${j}">${t[0]}</button>`).join("");
+    const r=D.filter(T[i][1]).sort((a,b)=>T[i][1](a)-T[i][1](b));
+    $("list").innerHTML=`<table><thead><tr><th>#</th><th>School</th><th>1 yr pay</th><th>5 yr pay</th></tr></thead><tbody>${r.map(s=>`<tr><td>${T[i][1](s)}</td><td><button data-i="${D.indexOf(s)}">${esc(s.n)}</button></td><td>${s.p1?usd(s.p1):"n/a"}</td><td>${s.p5?usd(s.p5):"n/a"}</td></tr>`).join("")}</tbody></table>`}
+  $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){tab(+b.dataset.t);ev("schools_tab")}});
+  $("list").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(D[+b.dataset.i],"list")});
+  tab(0);ev("schools_open");
+})();
+</script><script src="/js/hit.js" defer></script><script src="/js/grow.js" defer></script></body></html>

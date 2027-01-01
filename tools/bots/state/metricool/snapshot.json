@@ -1,33 +1,31 @@
 {
-  "pulled": "2026-12-30",
-  "note": "Metricool brand 7259200. Both platforms: now = Dec 23-29 (7 days, sum of daily views; Dec 29 may be partial), prev = Dec 16-22. Followers: now = Dec 29, prev = Dec 22. TikTok daily views came back for Dec 25-29 (Dec 28 = 45086, Dec 29 = 17654, a spike). Aggregates only.",
+  "pulled": "2027-01-01",
+  "note": "Metricool brand 7259200. Both platforms: now = Dec 25-31 (7 days, sum of daily views), prev = Dec 18-24. Followers: now = Dec 31, prev = Dec 24. TikTok daily views: Dec 28 = 59859, Dec 29 = 18977, Dec 30 = 16983, Dec 31 = 4742 (spike, fading). Aggregates only.",
   "platforms": {
     "instagram": {
       "views": {
-        "now": 15630,
-        "prev": 16223
+        "now": 15848,
+        "prev": 18180
       },
       "followers": {
-        "now": 411,
-        "prev": 410
+        "now": 409,
+        "prev": 411
       }
     },
     "tiktok": {
       "views": {
-        "now": 67145,
-        "prev": 5506
+        "now": 103317,
+        "prev": 5329
       },
       "followers": {
-        "now": 1706,
-        "prev": 1705
+        "now": 1710,
+        "prev": 1704
       }
     }
   },
   "daily": {
     "instagram": {
       "views": {
-        "12-16": 1095,
-        "12-17": 2214,
         "12-18": 3303,
         "12-19": 1906,
         "12-20": 2746,
@@ -39,25 +37,27 @@
         "12-26": 2168,
         "12-27": 2739,
         "12-28": 1069,
-        "12-29": 1358
+        "12-29": 1734,
+        "12-30": 1705,
+        "12-31": 3403
       }
     },
     "tiktok": {
       "views": {
-        "12-16": 1253,
-        "12-17": 679,
-        "12-18": 855,
-        "12-19": 508,
-        "12-20": 786,
-        "12-21": 898,
-        "12-22": 527,
-        "12-23": 833,
-        "12-24": 881,
-        "12-25": 1036,
-        "12-26": 618,
-        "12-27": 1037,
-        "12-28": 45086,
-        "12-29": 17654
+        "12-18": 861,
+        "12-19": 513,
+        "12-20": 792,
+        "12-21": 904,
+        "12-22": 533,
+        "12-23": 839,
+        "12-24": 887,
+        "12-25": 1044,
+        "12-26": 624,
+        "12-27": 1088,
+        "12-28": 59859,
+        "12-29": 18977,
+        "12-30": 16983,
+        "12-31": 4742
       }
     }
   }

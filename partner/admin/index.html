@@ -34,7 +34,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
     <select id="aKind" aria-label="Type"><option value="creator">Creator</option><option value="ambassador">Ambassador</option></select></div>
     <div class="row" style="margin-top:10px"><label class="note"><input type="checkbox" id="aSend" checked> Email them their code and claim link</label><button class="btn" id="aGo">Create code</button></div>
     <p class="err" id="aErr"></p></div>
-  <div class="card"><h2>All codes</h2>
+  <div class="card"><h2>All codes</h2><p class="note" id="pay" role="status"></p>
     <div style="overflow-x:auto"><table style="min-width:640px"><thead><tr><th>Code</th><th>Who</th><th>Claimed</th><th>Sign-ups</th><th>Went Pro</th><th>Earned</th><th>Sent</th><th></th></tr></thead><tbody id="codes"></tbody></table></div></div>
 </div></div>
 <script src="/vendor/supabase.js"></script>
@@ -68,6 +68,8 @@ function drawCodes(ps){var tb=$("codes");tb.innerHTML="";
     var td=el("td"),row=el("div",null,"row"),v=el("a","View");v.href="/partner/?as="+encodeURIComponent(p.code);row.appendChild(v);
     if(p.db){var b=el("button",p.paused?"Turn on":"Turn off","btn alt");b.style.padding="5px 10px";b.onclick=async function(){if(!p.paused&&!confirm("Turn off "+p.code+"? New checkouts stop accepting it; money already owed still pays out."))return;b.disabled=true;var r=await api({action:p.paused?"reactivate":"deactivate",code:p.code});b.disabled=false;if(r.j.ok)load();else alert(r.j.error||"Failed")};row.appendChild(b)}
     td.appendChild(row);tr.appendChild(td);tb.appendChild(tr)})}
+function drawPay(s){var p=$("pay");p.textContent=s==="on"?"Payouts: on. Stripe accepts partner accounts.":s==="off"?"Payouts: BLOCKED. Stripe refused the last partner who tried. Switch on Connect and finish the platform profile, then ask them to try again: ":"Payouts: not proven yet. No partner has set up a payout account. Check that Connect is on in Stripe: ";
+  if(s!=="on"){var a=el("a","dashboard.stripe.com/connect");a.href="https://dashboard.stripe.com/connect";p.appendChild(a)}}
 /* the claim link is shown once: only its hash is stored */
 function made(j){var m=$("made");m.innerHTML="";m.appendChild(el("h2",j.code+" is live"));
   m.appendChild(el("p",(j.mailed?"The claim link was emailed.":j.mailError?"The email didn't send, so send them this link yourself.":"No email was sent. Send them this link yourself.")+" It works once and isn't shown again.","note"));
@@ -78,7 +80,7 @@ async function load(){var r=await api({action:"list"});
   if(r.status===401){msg("Sign in to M&A Prep with the owner account first.",["Sign in","/"]);return}
   if(r.status===403){msg("This page is for the site owner only.",["Back to M&A Prep","/"]);return}
   if(!r.j.ok){msg(r.j.error||"Couldn't load. Try again.");return}
-  $("msg").classList.add("hide");drawApps(r.j.apps||[]);drawCodes(r.j.partners||[]);$("app").classList.remove("hide")}
+  $("msg").classList.add("hide");drawApps(r.j.apps||[]);drawCodes(r.j.partners||[]);drawPay(r.j.payouts);$("app").classList.remove("hide")}
 $("aName").oninput=function(){if(!$("aCode").dataset.touched)$("aCode").value=suggest(this.value)};$("aCode").oninput=function(){this.dataset.touched=1};
 $("aGo").onclick=async function(){var b=this;$("aErr").textContent="";b.disabled=true;
   var r=await api({action:"add",name:$("aName").value,email:$("aEmail").value,code:$("aCode").value,kind:$("aKind").value,send:$("aSend").checked});b.disabled=false;

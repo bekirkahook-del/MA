@@ -7,7 +7,17 @@
 //  overview  -> (owner only) every partner code with sign-ups, Pro conversions and earnings
 //  status + as:<code> -> (owner only) view any partner's dashboard, read-only (no payout sweep)
 import { json, getUser, stripe, SITE, hitLimit, tooMany, isOwnerUser } from "./_lib/common.mjs";
-import { partnerForUser, findPartner, getPartnerRec, ensureAccount, connectState, payoutPartner, holdDays, claimPartner, attributeSignup, loadDashboard, loadOverview } from "./_lib/partner.mjs";
+import { sendOne } from "./_lib/mail.mjs";
+import { partnerForUser, findPartner, getPartnerRec, ensureAccount, connectState, payoutPartner, holdDays, claimPartner, attributeSignup, loadDashboard, loadOverview, connectIsOff, connectHealth, noteConnect } from "./_lib/partner.mjs";
+
+// Tells the site inbox once when Stripe starts refusing partner payouts, so a partner never waits on a switch nobody knows about.
+async function payoutsOff(p, e) {
+  try {
+    if (!(await noteConnect("off", e.message))) return;
+    await sendOne({ to: "hello@mnaprep.com", subject: "Partner payouts are blocked: switch on Stripe Connect", html:
+      `<p>${p.code} just tried to set up payouts and Stripe refused.</p><p>Fix: open <a href="https://dashboard.stripe.com/connect">dashboard.stripe.com/connect</a>, switch on Connect and finish the platform profile. Partners can then press Set up payouts again.</p>` });
+  } catch (x) { console.error("partner payouts-off note", String(x)); }
+}
 
 export default async (req) => {
   if (req.method !== "POST") return json(405, { error: "POST only" });
@@ -46,6 +56,7 @@ export default async (req) => {
   try {
     if (action === "onboard") {
       const acct = await ensureAccount(p, user);
+      await noteConnect("on").catch((e) => console.error("partner connect note", String(e)));
       const st = await connectState(acct);
       if (st.detailsSubmitted && st.ready) return json(200, { ok: true, ready: true });
       const link = await stripe("POST", "account_links", { account: acct, type: "account_onboarding", refresh_url: `${SITE}/partner/?connect=refresh`, return_url: `${SITE}/partner/?connect=done` });
@@ -68,7 +79,7 @@ export default async (req) => {
       return json(200, {
         ok: true, viewAs: !!viewAs,
         partner: { code: p.code, name: p.name, percent: p.percent, payCents: p.payCents, holdDays: holdDays(p), paused: !!p.paused },
-        connect: { state: st.state, ready: st.ready, needs: st.needs.length },
+        connect: { off: !(rec && rec.acct) && (await connectHealth()).state === "off", state: st.state, ready: st.ready, needs: st.needs.length },
         signups: dash.totals.pro, paidCents: dash.totals.paidCents, holdCents: dash.totals.holdCents, readyCents: dash.totals.readyCents, sales: dash.sales,
         ...dash,
       });
@@ -76,6 +87,10 @@ export default async (req) => {
     return json(400, { error: "Unknown action" });
   } catch (e) {
     console.error("partner api", String(e));
+    if (action === "onboard" && connectIsOff(e)) {
+      await payoutsOff(p, e);
+      return json(503, { error: "Payout setup isn't open on our side yet. Your code still works and everything you earn is saved. Please try again in a day or two.", code: "payouts_off" });
+    }
     return json(502, { error: "Couldn't reach Stripe. Try again in a minute." });
   }
 };

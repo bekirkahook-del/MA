@@ -26,7 +26,7 @@
     if(land&&land.dataset.on&&!land.querySelector(".hl-trust")){
       const o=others().length+1,T=window.MA_TESTIMONIALS||[];
       const quotes=T.slice(0,2).map(t=>`<blockquote>“${esc(t.q)}”<cite>${esc(t.n||"")}</cite></blockquote>`).join("");
-      const html=`<div class="hl-trust"><b>Built by a finance student, for finance students.</b><span>Made by Bekir Kahook, Ohio State finance (Class of 2030), while preparing for recruiting himself.${o>=3?` ${o} students are training here.`:""}</span>${quotes}</div>`;
+      const html=`<div class="hl-trust"><b>Built for finance students.</b>${o>=3?`<span>${o} students are training here.</span>`:""}${quotes}</div>`;
       const anchor=land.querySelector(".hl-how");if(anchor)anchor.insertAdjacentHTML("beforebegin",html);else land.insertAdjacentHTML("beforeend",html);
     }
   }catch(e){console.error(e)}};

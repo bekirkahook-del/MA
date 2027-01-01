@@ -503,6 +503,14 @@ class SlotTaken(unittest.TestCase):
             self.assertEqual(pipeline._slot_taker(a), '')
 
 
+class Homophones(unittest.TestCase):
+    """Jan 1: 'Champaign' voiced right, Whisper wrote 'champagne'; same sound is not a miss."""
+    def test_same_sound_passes(self):
+        import voice
+        self.assertEqual(voice.misheard([['Urbana', 0, .5], ['Champaign,', .5, 1]], [['Urbana', 0, .5], ['champagne', .5, 1]]), [])
+        self.assertTrue(voice.misheard([['Champaign', 0, 1]], [['chicago', 0, 1]]))
+
+
 class RankboardFit(unittest.TestCase):
     """Dec 24 judge C1: a 6-row board slid under the fictional chip. Every board fits the safe band."""
     def test_fits_safe_band(self):

@@ -1,0 +1,282 @@
+{
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 3.0,
+   "keep": 3.0
+  }
+ },
+ "script": "Guess the best? Texas Tech, one oh one. Houston and T C U, eighty-three. Baylor, seventy-two. S M U and U T Dallas, thirty-nine. Texas A and M, twenty-four. Rice, twenty. And number one? U T Austin. Tied for sixth in America. Try Level 1 free: M and A Prep dot com slash play.",
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/jaw-drop-phone-dorm.jpg",
+   "at": 0,
+   "move": "push",
+   "zoom": [
+    1.8,
+    1.0,
+    0.35,
+    1.3
+   ],
+   "act": "proud"
+  },
+  {
+   "type": "color",
+   "at": "w:Texas-0.05",
+   "board": "TEXAS TECH"
+  },
+  {
+   "type": "color",
+   "at": "w:Houston-0.05",
+   "board": "HOUSTON \u00b7 TCU"
+  },
+  {
+   "type": "color",
+   "at": "w:Baylor-0.05",
+   "board": "BAYLOR"
+  },
+  {
+   "type": "color",
+   "at": "w:SMU-0.05",
+   "board": "SMU \u00b7 UT DALLAS"
+  },
+  {
+   "type": "color",
+   "at": "w:Texas#2-0.05",
+   "board": "TEXAS A&M"
+  },
+  {
+   "type": "color",
+   "at": "w:Rice-0.05",
+   "board": "RICE"
+  },
+  {
+   "type": "color",
+   "at": "w:UT#2-0.05",
+   "board": "UT AUSTIN \u00b7 #1 IN TEXAS"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
+   "at": "w:Tied-0.05",
+   "move": "punch",
+   "punch": "w:America."
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/send-proud-dorm.jpg",
+   "at": "w:Try-0.05",
+   "move": "push"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:Texas-0.05",
+   "lines": [
+    "9 Texas schools in the top 129.",
+    "Guess the best?"
+   ],
+   "y": 1300,
+   "lint_ok": true,
+   "hide_captions": true
+  },
+  {
+   "kind": "text",
+   "from": "w:Texas-0.05",
+   "to": "w:Houston-0.05",
+   "lines": [
+    [
+     "T-101",
+     120,
+     "yel"
+    ],
+    [
+     "TEXAS TECH",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Houston-0.05",
+   "to": "w:Baylor-0.05",
+   "lines": [
+    [
+     "T-83",
+     120,
+     "yel"
+    ],
+    [
+     "HOUSTON \u00b7 TCU",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Baylor-0.05",
+   "to": "w:SMU-0.05",
+   "lines": [
+    [
+     "T-72",
+     120,
+     "yel"
+    ],
+    [
+     "BAYLOR",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:SMU-0.05",
+   "to": "w:Texas#2-0.05",
+   "lines": [
+    [
+     "T-39",
+     120,
+     "yel"
+    ],
+    [
+     "SMU \u00b7 UT DALLAS",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Texas#2-0.05",
+   "to": "w:Rice-0.05",
+   "lines": [
+    [
+     "T-24",
+     120,
+     "yel"
+    ],
+    [
+     "TEXAS A&M",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Rice-0.05",
+   "to": "w:UT#2-0.05",
+   "lines": [
+    [
+     "T-20",
+     120,
+     "yel"
+    ],
+    [
+     "RICE",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:UT#2-0.05",
+   "to": "w:Tied-0.05",
+   "lines": [
+    [
+     "T-6",
+     120,
+     "yel"
+    ],
+    [
+     "UT AUSTIN \u00b7 #1 IN TEXAS",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Texas-0.05",
+   "to": "end",
+   "lines": [
+    [
+     "Jake is fictional \u00b7 AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  },
+  {
+   "kind": "cta",
+   "from": "w:Try-0.05",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com/play",
+    "Level 1 \u00b7 5 min \u00b7 free to start"
+   ]
+  }
+ ],
+ "title": "Jake said Texas A&M is #1 in Texas. UT Austin is #6.",
+ "out": "out/v1-texas.mp4",
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "credits": {
+  "voice_est": 0,
+  "new_stills_est": 0,
+  "note": "voice paid (social/rankings/jan take 1, count-rule first line cut locally with ffmpeg: vo.mp3 = trimmed vo-take1.mp3)"
+ },
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:Austin..end+0.05",
+   "gain": 0.7
+  }
+ ],
+ "captions": {
+  "phrases": [
+   [
+    "M &A prep .com slash play",
+    "mnaprep.com/play"
+   ]
+  ],
+  "highlight": []
+ }
+}

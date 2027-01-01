@@ -26,3 +26,6 @@ Metricool Jan 1 08:00-23:59 ET, brand 7259200. Metricool media md5 = local files
 The Fordham page returned nothing (blocked); Yale, Brown, Maryland and OSU were not re-checked. "JPMorgan top 3 at all 10" holds on the card. Only 10 rows, under the ORDERS 15-row rule for NEW lists, but this one was made on Dec 28.
 
 Missing: the **noon video slot is empty** (ZEUS's gs-tied-83 spec was never queued). The 10:35 PM countdown starts Jan 2.
+
+## ARGUS PM run, Jan 1 15:4x ET
+Re-pulled Metricool 15:40-23:59 ET. Same ids and media as the AM run: acctmap, public and bankhire lists PASS; gs-illinois 84 PASS. Nothing new, 0 holds. The noon video slot stayed empty.

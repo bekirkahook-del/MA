@@ -27,7 +27,7 @@ Safe as voiced: gs-georgia, gs-tied-83, gs-sat-vs-rank. gs-california went out D
 | 6 | gs-texas (IN USE Jan 2 noon, take 1 minus first line) | 9 TX schools, UT Austin #1 | 30.7 / 30.7 s |
 | 7 | gs-new-york | 13 NY schools, is NYU the best? | 33.9 / 32.4 s |
 | 8 | gs-sat-vs-rank (USED Dec 31 6 PM, take 1: TT 495602742, IG 495603184, FB 495603206) | W&L SATs vs a #129 rank | 35.2 / 39.1 s |
-| 9 | gs-tied-83 (IN USE Jan 1 noon, take 2) | 96 of the top 100 share a rank | 31.6 / 32.0 s |
+| 9 | gs-tied-83 (USED Jan 1 8:30 PM, TT 498554252) | 96 of the top 100 share a rank | 31.6 / 32.0 s |
 | 10 | gs-jesuit | 13 Jesuit schools, Georgetown #1 | 36.9 / 35.1 s |
 | 11 | gs-pennsylvania (IN USE Jan 2 6 PM, take 1 from "Bucknell") | 9 PA schools, Wharton alone at #1 | 33.5 / 31.4 s |
 | 12 | gs-illinois (USED Jan 1 6 PM: TT 497512078, IG 497512249, FB 497512399) | Northwestern not on the list | 25.1 / 23.2 s |

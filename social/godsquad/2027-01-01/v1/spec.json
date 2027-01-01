@@ -49,12 +49,12 @@
   {
    "type": "color",
    "at": "w:Air-0.05",
-   "board": "AIR FORCE \u00b7 HOWARD \u00b7 TCU \u00b7 TEMPLE \u00b7 MIAMI (OH)"
+   "board": "AIR FORCE · HOWARD · TCU · TEMPLE · MIAMI (OH)"
   },
   {
    "type": "color",
    "at": "w:Temple-0.05",
-   "board": "TEMPLE \u00b7 MIAMI (OH)"
+   "board": "TEMPLE · MIAMI (OH)"
   },
   {
    "type": "color",
@@ -64,22 +64,22 @@
   {
    "type": "color",
    "at": "w:USC-0.05",
-   "board": "USC \u00b7 ALONE"
+   "board": "USC · ALONE"
   },
   {
    "type": "color",
    "at": "w:Berkeley-0.05",
-   "board": "BERKELEY \u00b7 ALONE"
+   "board": "BERKELEY · ALONE"
   },
   {
    "type": "color",
    "at": "w:MIT-0.05",
-   "board": "MIT \u00b7 ALONE"
+   "board": "MIT · ALONE"
   },
   {
    "type": "color",
    "at": "w:Wharton.-0.05",
-   "board": "WHARTON \u00b7 ALONE"
+   "board": "WHARTON · ALONE"
   },
   {
    "type": "still",
@@ -126,7 +126,7 @@
    ],
    "zone": "center",
    "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) · ties share a rank"
   },
   {
    "kind": "text",
@@ -146,7 +146,7 @@
    ],
    "zone": "center",
    "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) · ties share a rank"
   },
   {
    "kind": "text",
@@ -159,14 +159,14 @@
      "yel"
     ],
     [
-     "AIR FORCE \u00b7 HOWARD \u00b7 TCU",
+     "AIR FORCE · HOWARD · TCU",
      50,
      "white"
     ]
    ],
    "zone": "center",
    "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) · ties share a rank"
   },
   {
    "kind": "text",
@@ -179,14 +179,14 @@
      "yel"
     ],
     [
-     "TEMPLE \u00b7 MIAMI (OH)",
+     "TEMPLE · MIAMI (OH)",
      50,
      "white"
     ]
    ],
    "zone": "center",
    "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) · ties share a rank"
   },
   {
    "kind": "text",
@@ -206,7 +206,7 @@
    ],
    "zone": "center",
    "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) · ties share a rank"
   },
   {
    "kind": "text",
@@ -219,14 +219,14 @@
      "yel"
     ],
     [
-     "USC \u00b7 ALONE",
+     "USC · ALONE",
      50,
      "white"
     ]
    ],
    "zone": "center",
    "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) · ties share a rank"
   },
   {
    "kind": "text",
@@ -239,14 +239,14 @@
      "yel"
     ],
     [
-     "BERKELEY \u00b7 ALONE",
+     "BERKELEY · ALONE",
      50,
      "white"
     ]
    ],
    "zone": "center",
    "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) · ties share a rank"
   },
   {
    "kind": "text",
@@ -259,19 +259,19 @@
      "yel"
     ],
     [
-     "MIT \u00b7 ALONE",
+     "MIT · ALONE",
      50,
      "white"
     ]
    ],
    "zone": "center",
    "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) · ties share a rank"
   },
   {
    "kind": "text",
    "from": "w:Wharton.-0.05",
-   "to": "w:Number-0.05",
+   "to": "w:Try-0.05",
    "lines": [
     [
      "#1",
@@ -279,14 +279,14 @@
      "yel"
     ],
     [
-     "WHARTON \u00b7 ALONE",
+     "WHARTON · ALONE",
      50,
      "white"
     ]
    ],
-   "zone": "center",
+   "zone": "lower",
    "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) · ties share a rank"
   },
   {
    "kind": "text",
@@ -294,7 +294,7 @@
    "to": "end",
    "lines": [
     [
-     "Jake is fictional \u00b7 AI-generated",
+     "Jake is fictional · AI-generated",
      40,
      "grey"
     ]
@@ -309,7 +309,7 @@
    "lines": [
     "Comment \"PREP\" for the course",
     "mnaprep.com/play",
-    "Level 1 \u00b7 5 min \u00b7 free to start"
+    "Level 1 · 5 min · free to start"
    ]
   }
  ],

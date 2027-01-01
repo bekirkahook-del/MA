@@ -67,3 +67,4 @@ Balance check = 242,266 limit minus account_get_usage character_count.
 | 2026-12-30 | ATHENA v2 gs-california: voice from HERMES bank (0); 0 stills | 0 | - |
 | 2026-12-31 | ATHENA v2: slot held by v2-sat, finance-pay parked to BANK; no voice | 0 | - |
 | 2027-01-01 | ATHENA v2 gs-illinois: jan bank voice (0); 4 typed boards, 0 stills | 0 | - |
+| 2027-01-01 | APOLLO | 0 | gs-tied-83 (Jan bank take 2) |

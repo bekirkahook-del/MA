@@ -14,7 +14,7 @@ spec.json `"mna_prep": false` keeps a general finance or market video off it (co
     python3 social/studio/vstudio schedule social/godsquad/2026-12-29/v1 --media https://... [--date 2026-12-29] [--at 12:00]
     python3 social/studio/vstudio schedule social/godsquad/2026-12-29/v1          # what is still pending
 """
-import datetime, json, os, re, sys
+import datetime, glob, json, os, re, subprocess, sys
 
 sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from copygate import networks  # noqa: E402
@@ -195,3 +195,102 @@ def next_step(folder):
     return net, (f'{len(left)} left ({", ".join(left)}). {check}\nTHEN createScheduledPost (only {net}, alone):\n'
                  + json.dumps(c, ensure_ascii=False, indent=1)
                  + f'\nTHEN at once: vstudio posted {folder} {net}=<id>')
+
+
+# ---------------------------------------------------------------- saved before posted (Jan 1, 2027)
+# Jan 1 the noon video passed at 95 and was hosted at 4:46 AM, then createScheduledPost stopped on a permission
+# prompt nobody answered. Nothing had been pushed, so the hourly FINISHER (another session, reads main) saw
+# "nothing pending" until the slot was gone. So the plan goes to main BEFORE the first create call is printed.
+
+def save(folder, msg, run=subprocess.run):
+    """Commit this video's folder and push it to main. (ok, text). Only main is pushed: other branches are left alone."""
+    folder = os.path.abspath(folder)
+    def git(*a):
+        return run(['git', '-C', folder, *a], capture_output=True, text=True, timeout=120)
+    b = git('rev-parse', '--abbrev-ref', 'HEAD')
+    if b.returncode:
+        return False, 'not a git folder'
+    if b.stdout.strip() != 'main':
+        return False, f'on branch {b.stdout.strip()}, not main'
+    r = git('add', '--', '.')
+    if r.returncode:
+        return False, r.stderr.strip()[-300:]
+    if git('diff', '--cached', '--quiet', '--', '.').returncode:
+        r = git('commit', '-qm', msg, '--', '.')
+        if r.returncode:
+            return False, (r.stderr or r.stdout).strip()[-300:]
+    for _ in range(4):
+        r = git('pull', '-q', '--rebase', '--autostash', 'origin', 'main')
+        if r.returncode:
+            git('rebase', '--abort')
+            continue
+        r = git('push', '-q', 'origin', 'HEAD:main')
+        if not r.returncode:
+            return True, 'on main'
+    return False, r.stderr.strip()[-300:]
+
+
+# ---------------------------------------------------------------- was every slot filled? (Jan 1, 2027)
+# A scheduled task says "succeeded" as soon as it wakes its session, even if the video never posts.
+# This reads the folders instead and calls an empty slot what it is: FAILED.
+
+def _why(folder):
+    for name, text in (('schedule.json', 'passed and hosted, but the posts were never made'),
+                       ('builds.json', 'built, never booked'), ('spec.json', 'written, never built (or the build was never pushed)')):
+        if os.path.exists(os.path.join(folder, name)):
+            return text
+    return 'no script'
+
+
+def slots(root, day, now=None, grace=30):
+    """[(kind, 'ok'|'held'|'FAILED'|'later', text)] for the noon and 6 PM video of one New York day."""
+    from zoneinfo import ZoneInfo
+    now = now or datetime.datetime.now(ZoneInfo(TZ))
+    d0 = datetime.date.fromisoformat(day)
+    out = []
+    for kind, at in SLOTS.items():
+        slot = datetime.datetime.fromisoformat(f'{day}T{at}:00').replace(tzinfo=ZoneInfo(TZ))
+        if now < slot + datetime.timedelta(minutes=grace):
+            out.append((kind, 'later', f'{at} not due yet')); continue
+        best, text = 'FAILED', ''
+        for back in range(-7, 8):   # a video moved from another day can fill this slot
+            d = (d0 + datetime.timedelta(days=back)).isoformat()
+            for f in sorted(glob.glob(os.path.join(root, d, kind + '*'))):
+                if not os.path.isdir(f):
+                    continue
+                ids = _load(os.path.join(f, 'posted.json'), {}) or {}
+                plan = _load(plan_path(f)) or {}
+                if (ids.get('moved_to') or plan.get('day') or d) != day:
+                    continue
+                if d != day and not ids.get('moved_to') and abs((when_of(plan, next(iter(plan['calls']))) - slot).total_seconds()) > 3600:
+                    continue   # yesterday's late video at 3 PM does not fill today's noon
+                left = [n for n in nets_of(f) if not ids.get(n)]
+                rel = f'{d}/{os.path.basename(f)}'
+                if not left:
+                    best, text = 'ok', f'{rel} booked on every network'
+                elif best == 'FAILED' and (ids.get('held') or _held(f)):
+                    best, text = 'held', f'{rel} held on purpose'
+                elif best == 'FAILED':
+                    some = len(left) < len(nets_of(f))
+                    text = f'{rel}: ' + (f'missing on {", ".join(left)}' if some else _why(f))
+        out.append((kind, best, text or 'no video folder for this slot'))
+    return out
+
+
+def _held(folder):
+    p = os.path.join(folder, 'report.md')
+    return os.path.exists(p) and bool(re.search(r'\bHELD\b', open(p).read()[:900]))
+
+
+def log_failed(log, day, rows):
+    """One FAILED line per empty slot in runs.log, once. Returns the new lines."""
+    old = open(log).read() if os.path.exists(log) else ''
+    new = []
+    for kind, st, text in rows:
+        key = f'SLOT FAILED {day} {SLOTS[kind]}'
+        if st == 'FAILED' and key not in old:
+            new.append(f'{key} ET ({kind}): {text}')
+    if new:
+        with open(log, 'a') as f:
+            f.write(('' if not old or old.endswith('\n') else '\n') + '\n'.join(new) + '\n')
+    return new

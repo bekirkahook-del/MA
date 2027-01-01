@@ -11,6 +11,7 @@
   python3 social/studio/vstudio judge     <DATE/v1 folder> '<json>'          save a judge's answer, show the verdict
   python3 social/studio/vstudio schedule  <DATE/v1 folder> [--media <url>] [--at HH:MM] [--date D]  restart-proof posting: the next call to make
   python3 social/studio/vstudio pending   [--hook]             judged or half-scheduled videos still missing a network: finish these FIRST
+  python3 social/studio/vstudio slots     [YYYY-MM-DD] [--log] did the noon and 6 PM videos get booked? empty slot = FAILED, exit 1
   python3 social/studio/vstudio posted    <DATE/v1 folder> tiktok=<id> ...   mark it scheduled
   python3 social/studio/vstudio faces     <still.jpg> [out.jpg]              draw a still's face box to check it by eye
   python3 social/studio/vstudio check     <video.mp4>          QA only
@@ -22,8 +23,8 @@ sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) 
 
 
 def main(argv):
-    cmds = ('next', 'pick', 'preflight', 'stills', 'build', 'plan', 'hear', 'brief', 'judge', 'posted', 'faces', 'check', 'ahead', 'schedule', 'pending')
-    if not argv or argv[0] not in cmds or (len(argv) < 2 and argv[0] not in ('stills', 'pending')):
+    cmds = ('next', 'pick', 'preflight', 'stills', 'build', 'plan', 'hear', 'brief', 'judge', 'posted', 'faces', 'check', 'ahead', 'schedule', 'pending', 'slots')
+    if not argv or argv[0] not in cmds or (len(argv) < 2 and argv[0] not in ('stills', 'pending', 'slots')):
         print(__doc__); return 2
     cmd, args = argv[0], [a for a in argv[1:] if not a.startswith('--')]
     path = args[0] if args else None
@@ -56,8 +57,25 @@ def main(argv):
         if opt('--media'):
             schedule.write_plan(folder, opt('--media'), day=opt('--date'), at=opt('--at'))
         net, text = schedule.next_step(folder)
+        if net and net != 'host' and '--no-save' not in argv:   # Jan 1: on main first, so another session can finish it
+            ok, why = schedule.save(folder, f'{os.path.relpath(folder)}: judged, hosted, plan saved before posting')
+            if not ok:
+                print(f'NOT SAVED TO MAIN ({why}). Fix that and run this again: the create call is printed only once the plan '
+                      f'is on main, because a create can stop on a permission prompt for hours. (--no-save skips this.)')
+                return 4
         print(text)
         return 0
+    if cmd == 'slots':
+        import datetime, schedule
+        from zoneinfo import ZoneInfo
+        root = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'godsquad')
+        day = path or datetime.datetime.now(ZoneInfo(schedule.TZ)).date().isoformat()
+        rows = schedule.slots(root, day)
+        for kind, st, what in rows:
+            print(f'{day} {schedule.SLOTS[kind]} ET {kind}: {st}   {what}')
+        if '--log' in argv:   # already logged = already reported
+            return 1 if schedule.log_failed(os.path.join(root, 'runs.log'), day, rows) else 0
+        return 1 if any(st == 'FAILED' for _, st, _ in rows) else 0
     if cmd == 'check':
         import vqa
         r = vqa.check(path)
@@ -74,7 +92,12 @@ def main(argv):
         if cmd == 'brief':
             print(pipeline.brief(path)); return 0
         if cmd == 'posted':
-            print('scheduled:', pipeline.posted(path, args[1:])); return 0
+            print('scheduled:', pipeline.posted(path, args[1:]))
+            if '--no-save' not in argv:
+                import schedule
+                ok, why = schedule.save(path, f'{os.path.relpath(path)}: posted {" ".join(args[1:])}')
+                print('saved to main' if ok else f'NOT SAVED TO MAIN ({why}): commit and push this folder now')
+            return 0
         text = args[1] if len(args) > 1 else sys.stdin.read()
         b, n, pts = pipeline.save_judge(path, open(text).read() if os.path.exists(text) else text)
         print(f'judge {n} on build {b}: {pts}/100')

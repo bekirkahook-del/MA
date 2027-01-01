@@ -1,6 +1,14 @@
 # Reevaluations (Bekir, Dec 14, 2026: "every time u fail u reevaluate")
 Newest on top. Every failure gets an entry the same run, before any other work continues.
 
+## 2027-01-01 Noon video lost to the permission prompt again, and no run said "failed"
+- Facts: gs-tied-83 passed at 95 at 4:46 AM ET, was hosted, and the first createScheduledPost stopped on a permission prompt (rule source: the Metricool connector's tool setting). APOLLO's session still shows "Waiting on permission" at 5:45 PM. ATHENA made the same call at 5:18 AM and it went through with no prompt, so the prompt is not there every time. FINISHER said "nothing pending" from 8:25 AM on, because APOLLO had pushed nothing. APOLLO's task still says SUCCEEDED.
+- Root cause: [Certain] the prompt froze the run; [Certain] nothing was on main, so the rescue run could not see it; [Certain] the task status only reports the wake. [Guessing] why the prompt comes and goes. This corrects the Dec 31 entry below for this day: it was the prompt, not a worker restart.
+- Why the Dec 28 fix missed: READY.md before the call was a written rule, and APOLLO skipped it.
+- One change, in code: `vstudio schedule` pushes the plan to main before it prints a create call and refuses if the push fails. `vstudio slots` + the slot-watch workflow mark an empty slot FAILED. A fresh session per fire is not the cure for the prompt: the tool setting applies there too.
+- Still open: the Metricool "create scheduled post" tool setting at claude.ai/customize/connectors. Only the account owner can change it.
+- 7-day test, Jan 2-8: 0 passed videos lost (a freeze costs at most the wait for FINISHER), and every empty slot has a SLOT FAILED line.
+
 ## 2026-12-30 HERMES: 99,765 ElevenLabs credits gone in the first hours of the new cycle; part 2 list not queued
 - Facts: Dec 29 03Z 19,655 were left of 242,266 (old cycle, reset Dec 30 19:27Z). Dec 31 02:53Z: limit 125,989, used 99,765, left 26,224, next reset Jan 30 2027. credits-ledger.md has one Dec 30 row (ATHENA, 0 credits). Separately, the "#51-100" part 2 list ordered for Dec 31 10:35 PM is not in getScheduledPosts; Dec 31 noon + 6 PM and Jan 1 noon + 6 PM videos are not queued either.
 - Root cause: [Guessing] either the plan's monthly limit changed at renewal (242,266 -> 125,989) with usage counted from an earlier point, or an unlogged job spent ~100k. HERMES cannot see the ElevenLabs usage history from here, so this is not settled. [Certain] the part 2 has no owner: APOLLO fills the 4:55/7:05 slots, nobody owns an extra 10:35 PM slot.

@@ -145,3 +145,6 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 
 ## First visit = wall, skip, home, Learn (Bekir, Jan 1, 2027)
 - **"I want them to see the sign up wall ... be able to click skip as a guest, then go to the homepage ... push them towards the learn section."** Code: `js/gate.js` (wall + "what's next" pop-up + "Start here" tag on Learn), head script "First visit wall" in `index.html`. Shows once per device, home page only. Never auto-open a lesson on a new visitor (`js/iabstart.js` is gone for good). Beats the Dec 6 "no wall" rule. Test: `tests/firstvisit.test.mjs`. Numbers: owner stats funnel (`gate_shown`, `gate_guest`, `next_open`, `next_learn`).
+
+## Bekir stays off the site (Bekir, Jan 1, 2027)
+- **"Don't advertise me at all on the site."** No name, photo, school story ("built by a finance student"), founder badge, personal profile link or `founder` in page data on any public page. Say "M&A Prep" or "the M&A Prep team". Only `/privacy/` and `/terms/` name him, as who runs the site, inside `data-nosnippet`. Test: `tests/noowner.test.mjs`.

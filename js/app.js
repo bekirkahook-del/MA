@@ -3190,7 +3190,7 @@ const normSchool=s=>(s||"").toLowerCase().replace(/\b(the|university|of|college|
 
 /* --- profile views (who viewed you) --- */
 let VIEWS=[];
-function initViews(){if(!DB)return;DB.collection("views").limit(500).onSnapshot(snap=>{VIEWS=snap.docs.map(d=>({id:d.id,...d.data()}));{const f=VIEWS.find(v=>v.id==="_founder");FOUNDER_ID=(f&&f.founder)||null;VIEWS=VIEWS.filter(v=>v.id[0]!=="_");setTimeout(()=>{try{decorateFounder()}catch(e){}},0)}loadNames(VIEWS.map(v=>v.id));if($("#cmpMe"))renderCompete()},()=>{})}
+function initViews(){if(!DB)return;DB.collection("views").limit(500).onSnapshot(snap=>{VIEWS=snap.docs.map(d=>({id:d.id,...d.data()}));VIEWS=VIEWS.filter(v=>v.id[0]!=="_");loadNames(VIEWS.map(v=>v.id));if($("#cmpMe"))renderCompete()},()=>{})}
 async function recordView(target){if(!DB||!myId||!target||target===myId||target==="me")return;try{const ref=DB.doc("views/"+myId);const cur=(VIEWS.find(v=>v.id===myId)||{}).seen||{};const seen={...cur,[target]:Date.now()};const keys=Object.keys(seen).sort((a,b)=>seen[b]-seen[a]).slice(0,60);const trimmed={};keys.forEach(k=>trimmed[k]=seen[k]);await ref.set({seen:trimmed})}catch(e){}}
 function viewersOf(id){const cut=Date.now()-30*864e5;return VIEWS.filter(v=>v.id!==id&&v.seen&&v.seen[id]&&v.seen[id]>cut).sort((a,b)=>b.seen[id]-a.seen[id])}
 function openViewers(){const vs=viewersOf(myId);
@@ -3804,18 +3804,6 @@ function closeDrawer(){const dr=$("#drawer");if(!dr||!dr.classList.contains("ope
 $("#avBtn").onclick=()=>showSub("compete","me");
 initGroups();
 
-/* ================= FOUNDER BADGE ================= */
-let FOUNDER_ID=null,amFounder=false;
-const founderBadge=()=>`<span class="founder-b" title="Founder of M&amp;A">M<i>&amp;</i>A founder</span>`;
-function isFounderId(id){return !!id&&((!!FOUNDER_ID&&id===FOUNDER_ID)||((id===myId||id==="me")&&amFounder))}
-async function initFounder(){try{if(USER&&(USER.isFounder?USER.isFounder():USER.isOwner&&await USER.isOwner())){amFounder=true;if(DB&&myId&&FOUNDER_ID!==myId)DB.doc("views/_founder").set({founder:myId}).catch(()=>{});decorateFounder()}}catch(e){}}
-function decorateFounder(){
-  if(amFounder){const n=document.querySelector("#cmpMe .me-name");if(n&&!n.querySelector(".founder-b")){const sm=n.querySelector("small");sm?sm.insertAdjacentHTML("beforebegin"," "+founderBadge()):n.insertAdjacentHTML("beforeend"," "+founderBadge())}}
-  document.querySelectorAll(".brow[data-p]").forEach(b=>{if(isFounderId(b.dataset.p)&&!b.querySelector(".founder-b")){const nm=b.querySelector(".nm");if(nm)nm.insertAdjacentHTML("afterend"," "+founderBadge())}});
-  const li=panel&&panel.querySelector(".li-name");if(li&&panel.dataset.pid&&isFounderId(panel.dataset.pid)&&!li.querySelector(".founder-b"))li.insertAdjacentHTML("beforeend"," "+founderBadge())}
-{const _iv=initViews;initViews=function(){_iv();initFounder()}}
-{const _rc=renderCompete;renderCompete=function(){_rc();try{decorateFounder()}catch(e){}}}
-{const _sp=showPlayer;showPlayer=function(p){panel.dataset.pid=p&&p.id||"";_sp(p);try{decorateFounder()}catch(e){}}}
 
 /* ================= FINAL ROUNDS v58 ================= */
 const FINALS={

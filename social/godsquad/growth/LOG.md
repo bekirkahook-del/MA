@@ -8,6 +8,12 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2027-01-01 (Fri, New Year's Day) PROMETHEUS outreach run #17: holiday hold, 0 sent
+**Replies:** none since Dec 28. I sent nothing on Jan 1 (SHARED.md proposes no email on Jan 1; Dec 25 got the same hold). The Dec 30 and Dec 31 first emails get their bumps from Jan 6-7.
+**Blockers:** none.
+
+---
+
 ## 2027-01-01 (Fri, 1:21 AM ET) PROMETHEUS site run #24: numbers + phone check; no new CTA (Dec 31 rule)
 **Scoreboard:** 43 accounts total, 0 today, 1 in the last 7 d (Dec 31, 5:41 PM ET; prev 7 d: 3). Visits Dec 28-31: 37 / 62 / 102 / 73 (24 / 18 / 18 / 27 cities). 0 JS-error visits. src=share visits: 0.
 **Events since Dec 29:** guide_gate_shown 34, guide_bar_shown 18 (1 dismiss, 0 clicks), guide_share_shown 16 (0 clicks), vlesson_open 5 (iab_l1_auto 4), vlesson plays/skips 0, signup 1.

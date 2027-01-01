@@ -436,7 +436,7 @@ class Schedule(unittest.TestCase):
             self.assertEqual(ig['publicationDate']['dateTime'], '2026-12-29T12:10:00')
             self.assertEqual(plan['calls']['tiktok']['date'], '2026-12-29T12:00:00-05:00')
             self.assertTrue(tt['tiktokData']['isAigc'] and ig['instagramData']['isAiGenerated'])
-            self.assertTrue(json.loads(plan['calls']['facebook']['info'])['facebookData']['isAiGenerated'])
+            self.assertNotIn('isAiGenerated', json.loads(plan['calls']['facebook']['info'])['facebookData'])   # FB label is in the file
             self.assertEqual(ig['firstCommentText'], 'mnaprep.com/math')
             self.assertEqual(tt['firstCommentText'], '')
             self.assertEqual(schedule.next_step(d)[0], 'tiktok')
@@ -483,6 +483,32 @@ class AheadSibling(unittest.TestCase):
             st = {(d, k): s for d, k, s in pipeline.ahead(r, '2026-01-01', 1)}
             self.assertEqual(st[('2026-01-01', 'v1')], 'done')
 
+
+
+class SlotTaken(unittest.TestCase):
+    """Dec 31: v2 brief read VOICE (~300 cr) though v2-sat already held 6 PM on all networks."""
+    def test_sibling_holds_slot(self):
+        with tempfile.TemporaryDirectory() as r:
+            a = os.path.join(r, '2026-01-01', 'v2'); b = a + '-sat'
+            os.makedirs(a); os.makedirs(b)
+            json.dump({'tiktok': '4', 'instagram': '5', 'facebook': '6'}, open(os.path.join(b, 'posted.json'), 'w'))
+            self.assertEqual(pipeline._slot_taker(a), 'v2-sat')
+            self.assertEqual(pipeline._slot_taker(b), '')
+
+    def test_moved_or_partial_does_not_hold(self):
+        with tempfile.TemporaryDirectory() as r:
+            a = os.path.join(r, '2026-01-01', 'v2'); b = a + '-x'
+            os.makedirs(a); os.makedirs(b)
+            json.dump({'tiktok': '4'}, open(os.path.join(b, 'posted.json'), 'w'))
+            self.assertEqual(pipeline._slot_taker(a), '')
+
+
+class Homophones(unittest.TestCase):
+    """Jan 1: 'Champaign' voiced right, Whisper wrote 'champagne'; same sound is not a miss."""
+    def test_same_sound_passes(self):
+        import voice
+        self.assertEqual(voice.misheard([['Urbana', 0, .5], ['Champaign,', .5, 1]], [['Urbana', 0, .5], ['champagne', .5, 1]]), [])
+        self.assertTrue(voice.misheard([['Champaign', 0, 1]], [['chicago', 0, 1]]))
 
 
 class RankboardFit(unittest.TestCase):
@@ -595,6 +621,21 @@ class BuildIdArt(unittest.TestCase):
             open(os.path.join(d, 'boards', 'b.jpg'), 'wb').write(b'two')
             self.assertNotEqual(a, pipeline.build_id(d, spec))
 
+
+
+
+class TestAiTag(unittest.TestCase):
+    """Bekir, Dec 31: "fix the facebook AI label". The marker rides inside the mp4."""
+    def test_tag_written(self):
+        import shutil as _sh, subprocess as _sp, tempfile
+        if not _sh.which('exiftool') or not _sh.which('ffmpeg'):
+            self.skipTest('exiftool/ffmpeg missing')
+        import engine
+        d = tempfile.mkdtemp(); f = os.path.join(d, 'x.mp4')
+        _sp.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=black:s=64x64:d=0.5', f], check=True)
+        self.assertFalse(engine.ai_tagged(f))
+        self.assertTrue(engine.ai_tag(f, log=lambda *a: None))
+        self.assertTrue(engine.ai_tagged(f))
 
 if __name__ == '__main__':
     unittest.main(verbosity=1, warnings='ignore')

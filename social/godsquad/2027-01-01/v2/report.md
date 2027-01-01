@@ -1,0 +1,15 @@
+# ATHENA report, Jan 1, 2027: SCHEDULED
+- **Made:** gs-illinois ("Jake said Northwestern beats Illinois. Illinois is #12."), 25.6 s, build 5db0588b. Voice from the jan bank (take 1), 0 credits.
+- **Fixes before judging:**
+  - ZEUS's flat color cards failed "picture band moves" at 11.3 s and 16.1 s. I swapped them for 4 typed reveal boards (`../boards.py`, every rank read from `usnews2027.csv`: T-101 DePaul and UIC, T-83 Loyola Chicago, T-12 Illinois Urbana-Champaign), each with a push move.
+  - The captions said "Urbana Champagne". A caption phrase now writes Urbana-Champaign.
+  - The hook card covered the first board, so it now ends on "So".
+- **QA:** all pass, -14.2 LUFS, peak -1.9.
+- **Blind judge:** 95. One fail, E1: the end card holds about 5.6 s, the same as every recent video.
+- **Posts:** TikTok 497512078 (6:00 PM, own_brand false, AIGC on), IG Reel 497512249 (6:10 PM, AI label on), FB Reel 497512399 (6:10 PM). First comment mnaprep.com/play. Checked with getScheduledPosts before creating; no duplicate.
+- **List backup:** the 4:55 PM accounting map (492908159 / 492908192) and the 7:05 PM public-schools list (493144715 / 493145964) are already queued. Nothing to add.
+- **Credits:** 0 ElevenLabs, 0 stills.
+- **Improve:**
+  - ZEUS should write board stills, not flat color shots, for rank reveals.
+  - The end card could end about 2 s sooner (judge E1).
+  - exiftool will not install here (apt failed), so the FB AI tag inside the file was skipped.

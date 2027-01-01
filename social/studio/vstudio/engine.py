@@ -526,6 +526,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
     heard = heard.result(); side.shutdown()
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', silent, '-i', mix, '-c:v', 'copy', '-c:a', 'aac',
                     '-b:a', '256k', '-shortest', '-movflags', '+faststart', out], check=True)
+    ai_tag(out, log)
     T['audio+mux'] = round(time.time() - t3, 1)
 
     # QA
@@ -926,6 +927,31 @@ def mix_audio(spec, vo, D, cut_times, clock, out, dips=()):
     os.remove(raw)
     return got
 
+
+
+AI_SOURCE = 'http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia'
+
+
+def ai_tag(path, log=print):
+    """Write the IPTC "made by AI" marker (XMP DigitalSourceType = trainedAlgorithmicMedia) into the mp4.
+
+    Why (Bekir, Dec 31: "fix the facebook AI label"): Metricool has no AI field for Facebook. facebookData.isAiGenerated
+    is dropped (Dec 29 and Dec 31 FB reels came back isAiGenerated false), so the only way to carry the label to
+    Facebook is inside the file. Meta reads the IPTC/C2PA markers to show "AI info". Needs exiftool
+    (apt-get install libimage-exiftool-perl); without it the build warns and still passes."""
+    if not shutil.which('exiftool'):
+        log('  AI tag skipped: apt-get install -y libimage-exiftool-perl')
+        return False
+    r = subprocess.run(['exiftool', '-q', '-overwrite_original', f'-XMP-iptcExt:DigitalSourceType={AI_SOURCE}',
+                        '-XMP-dc:Description=AI-generated content (M&A Prep)', path], capture_output=True, text=True)
+    return r.returncode == 0 and ai_tagged(path)
+
+
+def ai_tagged(path):
+    if not shutil.which('exiftool'):
+        return None
+    r = subprocess.run(['exiftool', '-s3', '-XMP-iptcExt:DigitalSourceType', path], capture_output=True, text=True)
+    return r.stdout.strip() == AI_SOURCE
 
 def lufs(path):
     r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'ebur128', '-f', 'null', '-'],

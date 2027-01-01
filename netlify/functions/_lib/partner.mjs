@@ -177,16 +177,32 @@ export async function connectState(acct) {
   const state = ready ? "ready" : !a.details_submitted ? "incomplete" : "review";
   return { state, ready, needs, payoutsEnabled: !!a.payouts_enabled, detailsSubmitted: !!a.details_submitted };
 }
+// Stripe refuses to make partner accounts until the M&A Prep Stripe account itself has Connect switched on and its platform
+// profile filled in (owner-only steps in the Stripe Dashboard). Only those two refusals count as "off"; an outage never does.
+export const connectIsOff = (e) => /signed up for connect|dashboard\.stripe\.com\/(settings\/)?connect|platform.?profile/i.test(String((e && e.message) || e || ""));
+// Last thing Stripe told us about Connect: docs "partner_meta/connect" {state:"on"|"off", at, error}. No row = no partner has tried yet.
+export const connectHealth = async () => (await getDoc("partner_meta", "connect").catch(() => null)) || { state: "unproven" };
+// Returns true only when the state changed, so the owner is told once, not on every try.
+export async function noteConnect(state, error = "", now = Date.now()) {
+  const was = await connectHealth();
+  if (was.state === state) return false;
+  await putDoc("partner_meta", "connect", { state, at: new Date(now).toISOString(), ...(error ? { error: String(error).slice(0, 200) } : {}) });
+  return true;
+}
 // Creates the partner's Express account once (idempotent) and remembers its id.
 export async function ensureAccount(p, user) {
   const rec = (await getPartnerRec(p.code)) || { uids: [user.id] };
   if (rec.acct) return rec.acct;
-  const a = await stripe("POST", "accounts", {
+  // Stripe replays a failed answer for the same idempotency key for a day, so each Connect refusal moves on to a fresh key.
+  const tries = Number(rec.acctTries) || 0;
+  let a;
+  try { a = await stripe("POST", "accounts", {
     type: "express", country: "US", email: user.email, business_type: "individual",
     capabilities: { transfers: { requested: "true" } },
     business_profile: { product_description: "Referral partner for M&A Prep", url: "https://mnaprep.com" },
     metadata: { partner: p.code, uid: user.id },
-  }, { "Idempotency-Key": `ma-partner-acct-${p.code}` });
+  }, { "Idempotency-Key": `ma-partner-acct-${p.code}${tries ? "-" + tries : ""}` }); }
+  catch (e) { if (connectIsOff(e)) await savePartnerRec(p.code, { ...rec, acctTries: tries + 1 }); throw e; }
   await savePartnerRec(p.code, { ...rec, acct: a.id });
   return a.id;
 }
@@ -244,7 +260,10 @@ async function payRow(p, rec, row) {
 export async function payoutPartner(p, now = Date.now()) {
   const out = { paid: 0, voided: 0, waiting: 0, retry: 0, state: "none" };
   const rec = await getPartnerRec(p.code);
-  if (!rec || !rec.acct) return out;
+  if (!rec || !rec.acct) { // no payout account yet: nothing can be sent, but the sweep log still shows who is owed
+    out.waiting = (await listSales(p.code)).filter(({ data: d }) => d && d.status === "owed" && d.cents > 0).length;
+    return out;
+  }
   const st = await connectState(rec.acct);
   out.state = st.state;
   const rows = await listSales(p.code);

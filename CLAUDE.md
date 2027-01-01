@@ -141,4 +141,4 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 
 ## /schools/ page (Jan 1, 2027)
 - `/schools/` = where TikTok, IG and FB school-list viewers land: search box, grad pay card, "Get my free <school> plan" (`/?plan=`). Built by `python3 tools/schools_build.py` from `social/rankings/data/*.csv` + the scorecard (template `tools/schools_page.html`); never edit `schools/index.html` by hand. noindex on purpose. Never add `millions25.csv` to it before Jan 27 (countdown answer). Test: `tests/schoolspage.test.mjs`.
-- New visitors in TikTok's own browser on the plain home page are sent there once (small script at the top of `index.html`). Measure with events `schools_open`, `schools_search`, `schools_cta` and source `tiktok`.
+- The plain home page keeps Bekir's own first-visit flow (wall, skip as guest, home); never auto-send people from `/` to `/schools/`. Measure with events `schools_open`, `schools_search`, `schools_cta` and source `tiktok`.

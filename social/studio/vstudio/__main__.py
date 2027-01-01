@@ -73,8 +73,8 @@ def main(argv):
         rows = schedule.slots(root, day)
         for kind, st, what in rows:
             print(f'{day} {schedule.SLOTS[kind]} ET {kind}: {st}   {what}')
-        if '--log' in argv:   # already logged = already reported
-            return 1 if schedule.log_failed(os.path.join(root, 'runs.log'), day, rows) else 0
+        if '--log' in argv:   # logs each empty slot once, but stays red while it is empty
+            schedule.log_failed(os.path.join(root, 'runs.log'), day, rows)
         return 1 if any(st == 'FAILED' for _, st, _ in rows) else 0
     if cmd == 'check':
         import vqa

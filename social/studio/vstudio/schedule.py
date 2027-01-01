@@ -204,6 +204,17 @@ def next_step(folder):
 
 def save(folder, msg, run=subprocess.run):
     """Commit this video's folder and push it to main. (ok, text). Only main is pushed: other branches are left alone."""
+    try:
+        return _save(folder, msg, run)
+    except (OSError, subprocess.TimeoutExpired) as e:   # no git, or a pull/push that hangs: say so, never crash the posting step
+        try:
+            run(['git', '-C', os.path.abspath(folder), 'rebase', '--abort'], capture_output=True, text=True, timeout=30)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+        return False, f'git did not finish: {e}'[:300]
+
+
+def _save(folder, msg, run):
     folder = os.path.abspath(folder)
     def git(*a):
         return run(['git', '-C', folder, *a], capture_output=True, text=True, timeout=120)
@@ -279,12 +290,18 @@ def slots(root, day, now=None, grace=30):
 
 def _held(folder):
     p = os.path.join(folder, 'report.md')
-    return os.path.exists(p) and bool(re.search(r'\bHELD\b', open(p).read()[:900]))
+    if not os.path.exists(p):
+        return False
+    with open(p) as f:
+        return bool(re.search(r'\bHELD\b', f.read(900)))
 
 
 def log_failed(log, day, rows):
     """One FAILED line per empty slot in runs.log, once. Returns the new lines."""
-    old = open(log).read() if os.path.exists(log) else ''
+    old = ''
+    if os.path.exists(log):
+        with open(log) as f:
+            old = f.read()
     new = []
     for kind, st, text in rows:
         key = f'SLOT FAILED {day} {SLOTS[kind]}'

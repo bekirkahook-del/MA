@@ -568,6 +568,10 @@ class CardPop(unittest.TestCase):
 
 class SavedBeforePosted(unittest.TestCase):
     """Jan 1, 2027: a create call froze on a prompt and nothing was on main, so nobody could finish the noon video."""
+    def write(self, p, text):
+        with open(p, 'w') as f:
+            f.write(text)
+
     def repo(self, r):
         import subprocess
         g = lambda *a: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *a], check=True, capture_output=True, text=True).stdout
@@ -575,9 +579,9 @@ class SavedBeforePosted(unittest.TestCase):
         g('init', '-q', '--bare', '-b', 'main', o); g('clone', '-q', o, w)
         g('-C', w, 'config', 'user.name', 't'); g('-C', w, 'config', 'user.email', 't@t')
         g('-C', w, 'checkout', '-q', '-B', 'main')
-        open(os.path.join(w, 'other.txt'), 'w').write('a'); g('-C', w, 'add', '.'); g('-C', w, 'commit', '-qm', 'x'); g('-C', w, 'push', '-q', 'origin', 'main')
+        self.write(os.path.join(w, 'other.txt'), 'a'); g('-C', w, 'add', '.'); g('-C', w, 'commit', '-qm', 'x'); g('-C', w, 'push', '-q', 'origin', 'main')
         d = os.path.join(w, '2026-12-29', 'v1'); os.makedirs(d)
-        open(os.path.join(d, 'caption.txt'), 'w').write('a\nmnaprep.com/play')
+        self.write(os.path.join(d, 'caption.txt'), 'a\nmnaprep.com/play')
         return g, o, w, d
 
     def test_plan_reaches_main(self):
@@ -585,7 +589,7 @@ class SavedBeforePosted(unittest.TestCase):
         with tempfile.TemporaryDirectory() as r:
             g, o, w, d = self.repo(r)
             schedule.write_plan(d, 'https://x/v.mp4')
-            open(os.path.join(w, 'other.txt'), 'w').write('mid-edit')       # someone else's unsaved work stays unsaved
+            self.write(os.path.join(w, 'other.txt'), 'mid-edit')       # someone else's unsaved work stays unsaved
             self.assertEqual(schedule.save(d, 'plan'), (True, 'on main'))
             files = g('-C', o, 'ls-tree', '-r', '--name-only', 'main')
             self.assertIn('2026-12-29/v1/schedule.json', files)
@@ -603,6 +607,16 @@ class SavedBeforePosted(unittest.TestCase):
             self.assertFalse(schedule.save(d, 'plan')[0])
             self.assertNotIn('claude/x', g('-C', o, 'branch'))
 
+    def test_missing_or_hung_git_is_reported_not_raised(self):
+        import schedule, subprocess
+        def gone(*a, **k): raise FileNotFoundError('git')
+        def hung(cmd, **k):
+            if 'pull' in cmd: raise subprocess.TimeoutExpired(cmd, 120)
+            return subprocess.CompletedProcess(cmd, 0, 'main\n', '')
+        for run in (gone, hung):
+            ok, why = schedule.save('/tmp', 'plan', run=run)
+            self.assertFalse(ok); self.assertIn('git did not finish', why)
+
     def test_create_call_is_printed_only_after_saving(self):
         import contextlib, importlib.util, io, schedule
         from unittest import mock
@@ -610,7 +624,7 @@ class SavedBeforePosted(unittest.TestCase):
         m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
         with tempfile.TemporaryDirectory() as r:
             d = os.path.join(r, '2026-12-29', 'v1'); os.makedirs(d)
-            open(os.path.join(d, 'caption.txt'), 'w').write('a\nmnaprep.com/play')
+            self.write(os.path.join(d, 'caption.txt'), 'a\nmnaprep.com/play')
             for ok, code in ((False, 4), (True, 0)):
                 out = io.StringIO()
                 with mock.patch.object(schedule, 'save', return_value=(ok, 'x')), contextlib.redirect_stdout(out):
@@ -665,6 +679,16 @@ class Slots(unittest.TestCase):
             for at, want in (('15:00', 'FAILED'), ('12:00', 'ok')):
                 json.dump(schedule.build_plan(d, 'u', day='2027-01-01', at=at, caption='a'), open(os.path.join(d, 'schedule.json'), 'w'))
                 self.assertEqual(self.st(r, self.at(13))['v1'][0], want)
+
+    def test_log_stays_red_while_the_slot_is_empty(self):
+        import contextlib, importlib.util, io, schedule
+        from unittest import mock
+        sp = importlib.util.spec_from_file_location('vs_main', os.path.join(os.path.dirname(os.path.abspath(__file__)), '__main__.py'))
+        m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+        for rows, code in (([('v1', 'FAILED', 'x')], 1), ([('v1', 'ok', 'x')], 0)):
+            with mock.patch.object(schedule, 'slots', return_value=rows), mock.patch.object(schedule, 'log_failed', return_value=[]), \
+                 contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(m.main(['slots', '2027-01-01', '--log']), code)
 
     def test_logged_once(self):
         import schedule

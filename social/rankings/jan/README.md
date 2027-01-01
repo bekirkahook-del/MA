@@ -30,7 +30,7 @@ Safe as voiced: gs-georgia, gs-tied-83, gs-sat-vs-rank. gs-california went out D
 | 9 | gs-tied-83 (IN USE Jan 1 noon, take 2) | 96 of the top 100 share a rank | 31.6 / 32.0 s |
 | 10 | gs-jesuit | 13 Jesuit schools, Georgetown #1 | 36.9 / 35.1 s |
 | 11 | gs-pennsylvania (IN USE Jan 2 6 PM, take 1 from "Bucknell") | 9 PA schools, Wharton alone at #1 | 33.5 / 31.4 s |
-| 12 | gs-illinois (IN USE Jan 1 6 PM, take 1) | Northwestern not on the list | 25.1 / 23.2 s |
+| 12 | gs-illinois (USED Jan 1 6 PM: TT 497512078, IG 497512249, FB 497512399) | Northwestern not on the list | 25.1 / 23.2 s |
 | 13 | gs-florida | Miami or Florida? | 26.9 / 28.9 s |
 | 14 | gs-georgia (USED Dec 31 noon, take 1: TT 495602725, IG 495603152, FB 495603171) | Georgia Tech or Georgia? Emory | 26.6 / 24.3 s |
 | 15 | gs-virginia | 8 VA schools, UVA #1 | 32.1 / 30.5 s |

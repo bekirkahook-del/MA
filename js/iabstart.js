@@ -13,6 +13,7 @@
     /* mnaprep.com/play (said in every video) opens Level 1 in any browser */
     if(!play&&!/FBAN|FBAV|FB_IAB|FBIOS|Instagram|musical_ly|BytedanceWebview|TikTok|Snapchat/i.test(ua))return;
     if(location.pathname!=="/"||(location.hash.length>1&&location.hash!=="#home")||/[?&](plan|ref|signup|invite|ch|mock)=/.test(location.search))return;
+    if(window.MA_PLAN_PARAM)return; /* Jan 1, 2027: schoolplan.js strips ?plan= from the URL before this runs, so Level 1 was opening on top of the plan they asked for */
     if(localStorage.getItem("ma-iab-l1"))return;
     localStorage.setItem("ma-iab-l1","1");
   }catch(e){return}

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T16:59:23Z",
+  "updated": "2027-01-01T16:53:34Z",
   "TICKER_DATE": "Nov 20",
   "TICKER": [
     [
@@ -109,19 +109,10 @@
     ]
   ],
   "RECAP": {
-    "d": "Dec 29",
-    "t": "Dec 29 close: S&P 500 7,393.40, down 0.3%; Dow 50,455.94, down 0.1%; Nasdaq Composite 24,936.33, down 0.6%; Russell 2000 2,686.33, down 0.2%. Volume, the VIX and yields were not reported in the source read (AP index table via La Nacion). The Dec 30 close was not found this run."
+    "d": "Dec 30",
+    "t": "Dec 30 close: S&P 500 7,331.44, down 0.8%; Dow 49,962.51, down 1%; Nasdaq Composite 24,729.82, down 0.8%; Russell 2000 2,645.17, down 1.5%. Volume, the VIX and yields were not reported in the source read (AP index table via ABC News). The Dec 31 close was not found this run."
   },
   "CAL": [
-    [
-      "Thu Dec 31",
-      "Jobless claims",
-      "Weekly initial jobless claims are due; no consensus forecast was published on the source page.",
-      [
-        "Newsquawk weekly calendar, Dec 28-Jan 1",
-        "https://www.newsquawk.com/headlines/weekly-economic-calendar-28th---1st-january-2027"
-      ]
-    ],
     [
       "Fri Jan 1",
       "New Year's Day: markets closed",
@@ -195,19 +186,37 @@
       "https://www.atlas-stocks.com/calendar/earnings/next-week"
     ]
   ],
-  "NEWS_DATE": "Dec 31, 2026",
+  "NEWS_DATE": "Jan 1, 2027",
   "NEWS": [
+    {
+      "k": "Markets",
+      "d": "Dec 30",
+      "h": "S&P 500 falls 0.8% to 7,331.44 and Dow drops 1% as small caps slide 1.5% on the second-to-last session of 2026",
+      "w": "The S&P 500 fell 61.96 points to 7,331.44, the Dow fell 493.43 (1%) to 49,962.51, the Nasdaq Composite fell 206.51 (0.8%) to 24,729.82 and the Russell 2000 fell 41.16 (1.5%) to 2,645.17 (AP index table via ABC News, a single source; no cause was stated on the page).",
+      "m": "Small caps falling harder than large caps shows risk appetite thinning, which matters when policy rates are rising because smaller firms rely more on floating-rate debt.",
+      "a": "Interview point: the Russell 2000 fell 1.5% while the S&P 500 fell 0.8%. What does that gap say about how rate expectations hit smaller companies?",
+      "s": [
+        [
+          "How major US stock indexes fared Wednesday 12/30/2026 (AP via ABC News)",
+          "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-wednesday-12302026-139269383"
+        ]
+      ]
+    },
     {
       "k": "Economy",
       "d": "Dec 30",
       "h": "Fed's December hike to 4.00-4.25% was unanimous; dot plot implies two more 25bp hikes in 2027 and markets priced about 85% odds of a January hike",
-      "w": "Newsquawk's primer for the Dec 30 FOMC minutes says the Fed raised rates 25bp to 4.00-4.25% in a unanimous vote. The median 2027 dot is 4.625%, implying two more 25bp hikes; of 18 participants, 9 see 50bp of hikes in 2027, 8 see 75bp and one sees 50bp of cuts. Markets priced about an 85% chance of a January hike, and Governor Waller had argued for 50bp (Newsquawk primer, a single source; the minutes' contents were not read this run).",
+      "w": "Newsquawk's primer for the Dec 30 FOMC minutes says the Fed raised rates 25bp to 4.00-4.25% in a unanimous vote. The median 2027 dot is 4.625%, implying two more 25bp hikes; of 18 participants, 9 see 50bp of hikes in 2027, 8 see 75bp and one sees 50bp of cuts. Markets priced about an 85% chance of a January hike, and Governor Waller had argued for 50bp (Newsquawk primer, a single source; the minutes' contents were not read this run). ABC affiliate (AP) on the minutes: all 12 voting members backed the December hike, almost all participants saw further increases as likely appropriate in 2027, and prices were up about 3.8% from a year earlier.",
       "m": "Higher policy rates lift borrowing costs for LBOs and slow leveraged deal math, while a hawkish dot plot pushes up discount rates used in valuations.",
       "a": "Interview point: the median dot implies two more hikes in 2027. How would that change the debt financing assumptions in an LBO model?",
       "s": [
         [
           "Primer: FOMC Minutes due Wednesday December 30th (Newsquawk)",
           "https://www.newsquawk.com/headlines/primer-fomc-minutes-due-wednesday-december-30th-at-1900gmt1400est"
+        ],
+        [
+          "Fed minutes: more rate increases likely ahead in 2027 (AP via abc3340)",
+          "https://abc3340.com/news/nation-world/fed-minutes-more-rate-increases-likely-ahead-in-2027-to-tackle-stubborn-inflation"
         ]
       ]
     },
@@ -436,37 +445,19 @@
           "https://www.thedailyupside.com/finance/banking/goldman-sachs-poised-to-close-out-2026s-ma-boom-on-top/"
         ]
       ]
-    },
-    {
-      "k": "Markets",
-      "d": "Dec 21",
-      "h": "Holiday-shortened week: PCE inflation Wednesday, early close Dec 24, markets shut Dec 25",
-      "w": "The Fed's preferred inflation gauge, PCE, is due Wednesday Dec 23 with the final Q3 GDP; a Reuters poll expects core PCE up 3.3% over 12 months through November, and Oxford Economics expects +0.2% on the month (Kitco/Reuters, Newsquawk). US markets close early Thursday Dec 24 and are shut Friday Dec 25. The Fed raised rates a quarter point this month, its second hike of 2026, and LSEG data shows markets pricing about two more hikes in 2027 (Kitco/Reuters).",
-      "m": "A hot PCE print would push rate-hike bets higher, which lifts bond yields and raises the discount rate used to value companies.",
-      "a": "Interview point: explain why the Fed watches core PCE (it strips out food and energy) and how a hike changes a DCF.",
-      "s": [
-        [
-          "Wall St Week Ahead (Kitco/Reuters, Dec 18)",
-          "https://www.kitco.com/news/off-the-wire/2026-12-18/wall-st-week-ahead-inflation-data-headlines-holiday-shortened-week"
-        ],
-        [
-          "Week in Focus, Dec 21-24 (Newsquawk)",
-          "https://www.newsquawk.com/headlines/week-in-focus--21st-24th-december-2026-highlights-include-us-pce-chinese-lpr-tokyo-cpi-minutes-from-rba-and-boc"
-        ]
-      ]
     }
   ],
   "NEWS_QUIZ": [
     [
-      "The Fed raised rates 25bp to 4.00-4.25% with a median 2027 dot implying two more hikes. What does a higher policy rate generally do to LBO returns, all else equal?",
+      "The Russell 2000 fell 1.5% on Dec 30 while the S&P 500 fell 0.8%. Why might rising policy rates hit small caps harder?",
       [
-        "Lowers them by raising debt costs",
-        "Raises them",
-        "No effect",
-        "Doubles equity value"
+        "They rely more on floating-rate debt",
+        "They pay no interest",
+        "They hold more cash than large caps",
+        "Rates only affect banks"
       ],
       0,
-      "Higher rates raise interest expense on acquisition debt, cutting cash flow and returns."
+      "Smaller firms often borrow at floating rates, so higher policy rates raise their interest costs faster."
     ],
     [
       "The 10-year Treasury yield was 5.04% on Dec 28. In a DCF, what does a higher discount rate do to enterprise value, all else equal?",

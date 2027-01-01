@@ -19,3 +19,5 @@ In progress: Patriot League (script + data in social/vid/2026-12-22/patriot-rank
 Prepped next: Atlantic 10 (social/vid/2026-12-28/a10-ranked/: GW T-50, Fordham T-58, Mason + Loyola Chicago T-83, Richmond + SLU T-101, VCU T-116; 7 of 14 unranked; UMass left in 2025; due Dec 28)
 January bank (Dec 27): 16 scripts written + voiced (2 takes each) in social/rankings/jan/ (README has the order); build those first, 0 voice credits each. Data table: social/rankings/data/usnews2027.csv.
 Queue (next first): Patriot League, Atlantic 10, Mountain West (post-realignment: only Air Force T-83 + 3 at T-129, consider merging with new Pac-12), Big Ten 2.0 (DROPPED: Dec 17 movers + Dec 20 every-school video cover it), Atlantic 10, American, Big Ten vs SEC head-to-head, Top 5 private, Best value (in-state tuition vs rank)
+
+> Dec 31, 2026: the every-3-days guarantee task is OFF. School RANKED videos post daily at 12 PM via social/godsquad/VIRAL.md (ZEUS/APOLLO), which covers this promise. Patriot League / A10 prepped scripts stay available to that queue.

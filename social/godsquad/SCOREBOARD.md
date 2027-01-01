@@ -296,3 +296,13 @@ Note 2026-12-29: the two Dec 28 lists did 30,206 TikTok views in ~1 day, more th
 
 Note 2026-12-30: 3 U.S. News school lists = 65,800 TikTok views; every God Squad video this week together < 4,000. md-10x (Dec 30 noon) and gs-california (Dec 30 6 PM) not in Metricool yet.
 
+| 2026-12-31 | **gs-md-10x (~34 h)** | all | 12-30 16:50 | 226 | 9 | 0 | 2 | 1 | - | - |
+| 2026-12-31 | **gs-california (~28 h)** | all | 12-30 23:05 | 830 | 7 | 0 | 6 | 1 | - | - |
+| 2026-12-31 | **gs-bigten-vs-sec (update ~49 h)** | all | 12-30 01:45 | 1363 | 10 | 0 | 1 | 1 | - | - |
+| 2026-12-31 | list-top50 (update ~3 d) | TikTok | 12-28 21:55 | 53887 | 1867 | 191 | - | 43 | - | - |
+| 2026-12-31 | list-finmap (state pay map) | TikTok | 12-30 21:55 | 3339 | 47 | 5 | - | 0 | - | - |
+| 2026-12-31 | list-acc | TikTok | 12-31 00:06 | 1244 | 24 | 1 | - | 2 | - | - |
+| 2026-12-31 | list-prepsites (5 rows, ad label) | TikTok | 12-31 03:35 | 26 | 3 | 0 | - | 0 | - | - |
+
+Note 2026-12-31: BlueChip store videos (#tiktokshopfinds) now post on this TikTok account; viral.py files them as "store post (BlueChip, not ours)" so they do not move our typical-post number.
+

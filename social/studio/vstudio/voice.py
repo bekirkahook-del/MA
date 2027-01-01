@@ -171,6 +171,9 @@ def _clock(out):
 
 _ORD = {'first': 1, 'second': 2, 'third': 3, 'fourth': 4, 'fifth': 5, 'sixth': 6, 'seventh': 7, 'eighth': 8, 'ninth': 9}
 SYMBOL_WORDS = {'dollar', 'dollars', 'percent', 'slash', 'dot', 'point'}
+# Same sound, different spelling: no listener can hear a difference (Jan 1: Illinois 'Urbana-Champaign' voiced right,
+# Whisper wrote 'champagne', and the QA gate failed a clean take).
+HOMOPHONES = [{'champaign', 'champagne'}, {'wharton', 'warton'}]
 
 
 def real_ends(words, wav, floor=-40.0):
@@ -205,6 +208,8 @@ def misheard(words, heard):
             continue
         xs = ''.join(t for t in ta[i0:i1] if t not in SYMBOL_WORDS)   # APOLLO Dec 22: Whisper writes "$10", "40%",
         if xs == y:                                                     # "/play", so a unit word has no token of its own
+            continue
+        if any({x, y} <= h for h in HOMOPHONES):
             continue
         if xs == 'mnaprep' and y.endswith('prep') and len(y) <= 10:    # "miniprep" / "eminiprep": the brand, heard fine
             continue

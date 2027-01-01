@@ -1,0 +1,11 @@
+{
+ "fails": [
+  {
+   "item": "E1",
+   "t": 20.0,
+   "why": "CTA end card held ~5.6 s"
+  }
+ ],
+ "best": "board reveal T-12 gold",
+ "worst": "long end card"
+}

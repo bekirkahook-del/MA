@@ -8,7 +8,7 @@ B=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; rows=list(csv
 SRC='U.S. News 2027 Best Undergraduate Business Programs, table via Poets&Quants, Sept 23, 2026: https://poetsandquants.com/2026/09/23/u-s-news-2027-best-undergrad-business-schools-ranking-wharton-reclaims-the-solo-crown/3/'
 from collections import Counter
 C=Counter(r['rank'] for r in rows); rk=lambda r:('T' if C[r['rank']]>1 else '')+r['rank']
-BADGE={'Washington':['W','#4B2E83','#E8D3A2']}
+BADGE={'Washington':['W','#4B2E83','#E8D3A2'],'Air Force':['AF','#003087','#FFFFFF'],'San Diego':['USD','#002D62','#FFFFFF'],'UC Riverside':['UCR','#003DA5','#FFB81C'],'Temple':['T','#9D2235','#FFFFFF'],'Washington State':['WSU','#981E32','#FFFFFF']}   # no clean public favicon (Dec 31)
 m=lambda v:'$'+format(int(v),',') if v else '–'
 def row(r,cells):
     s=S[r['school']]; o={'rank':rk(r),'logo':s['logo'],'name':s['short'],'sub':s['biz'],'cells':cells}
@@ -24,6 +24,8 @@ TAGS='#businessschool #college #finance'
 LISTS={}
 def add(d): LISTS[d['key']]=d
 add(dict(key='list-top50',format='list',layout='grid',hook='TOP 50 BUSINESS SCHOOLS',title='The <em>Top 50</em> Business Schools',subtitle='Undergrad, U.S. News 2027. Ties included, so 57 schools made it.',rows=[row(r,[]) for r in top],source=SRC,sourceLine='Source: U.S. News 2027 undergrad business, via Poets&Quants. T = tied.',caption=f"The top 50 undergrad business schools in the U.S. Did yours make it?\n\n{TAGS} #collegedecision"))
+mid=[r for r in rows if 51<=int(r['rank'])<=100]   # part 2 of the Dec 28 top 50 (22,241 TikTok views), HERMES ORDERS Dec 29
+add(dict(key='list-top100',format='list',layout='grid',hook='TOP 100 BUSINESS SCHOOLS: 51 TO 100',title='Business Schools <em>#51 to #100</em>',subtitle=f'Undergrad, U.S. News 2027. Ties included, so {len(mid)} schools made it.',rows=[row(r,[]) for r in mid],source=SRC,sourceLine='Source: U.S. News 2027 undergrad business, via Poets&Quants. T = tied.',caption=f"Part 2: the business schools ranked 51 to 100 in the U.S. Did yours make it?\n\n{TAGS} #collegedecision"))
 CONF=[('bigten','Big Ten','BIG TEN','#bigten',"Every Big Ten business school, ranked. Northwestern and UCLA aren't on U.S. News' undergrad business list."),
  ('sec','SEC','SEC','#sec',"The best business schools in the SEC, ranked. Vanderbilt isn't on U.S. News' undergrad business list."),
  ('acc','ACC','ACC','#acc',"The best business schools in the ACC, ranked. Duke and Stanford aren't on U.S. News' undergrad business list. Who's too low?")]

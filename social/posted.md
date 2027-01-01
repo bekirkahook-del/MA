@@ -191,3 +191,4 @@
 - 2027-01-01 4:55 PM: THE COLLEGE WHERE ACCOUNTING MAJORS MAKE THE MOST IN EACH STATE, 3D pay map in green [Bekir's ask, Dec 29], 3 slides. TikTok 492908159, IG+FB 5:05 PM 492908192. The SAT list planned near that slot waits for Jan 13 4:55 PM.
 - 2026-12-29 NEW HOOK on the finance map (Bekir: "Mention college in the title slide"): THE COLLEGE WHERE FINANCE MAJORS MAKE THE MOST IN EACH STATE. Same time, slides 2 and 3 untouched. New ids: TikTok 492908230, IG+FB 492908275 (492886631 and 492886665 are dead).
 - 2027-01-14 4:55 PM: SCHOOLS WITH THE MOST FINANCE MAJORS, 2 slides. TikTok 495592232, IG+FB 5:05 PM 495592250.
+- 2026-12-31 RANKED guarantee SKIPPED: school RANKED videos now go out daily via VIRAL.md (12 PM slot; Dec 29 Big Ten vs SEC, Dec 30 California, Dec 31 Georgia). Guarantee task turned off: the daily slot covers Bekir's every-3-days promise.

@@ -44,34 +44,28 @@
    "punch": "w:UChicago."
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c0.jpg",
    "at": "w:So-0.05",
-   "board": "#1 IN ILLINOIS?"
+   "move": "push"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c1.jpg",
    "at": "w:DePaul-0.05",
-   "board": "DEPAUL \u00b7 UIC"
+   "move": "push"
   },
   {
-   "type": "color",
-   "at": "w:UIC-0.05",
-   "board": "UIC tile"
-  },
-  {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c2.jpg",
    "at": "w:Loyola-0.05",
-   "board": "LOYOLA CHICAGO"
+   "move": "push"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c3.jpg",
    "at": "w:Illinois.#2-0.05",
-   "board": "ILLINOIS URBANA-CHAMPAIGN \u00b7 #1 IN ILLINOIS"
-  },
-  {
-   "type": "color",
-   "at": "w:Urbana-0.05",
-   "board": "Urbana-Champaign T-12 gold"
+   "move": "push"
   },
   {
    "type": "still",
@@ -91,7 +85,7 @@
   {
    "kind": "hook",
    "from": 0,
-   "to": "w:DePaul-0.05",
+   "to": "w:So-0.05",
    "lines": [
     "Northwestern isn't on the",
     "undergrad business ranking?"
@@ -99,85 +93,6 @@
    "y": 1300,
    "lint_ok": true,
    "hide_captions": true
-  },
-  {
-   "kind": "text",
-   "from": "w:So-0.05",
-   "to": "w:DePaul-0.05",
-   "lines": [
-    [
-     "#1 IN",
-     110,
-     "yel"
-    ],
-    [
-     "ILLINOIS?",
-     80,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true
-  },
-  {
-   "kind": "text",
-   "from": "w:DePaul-0.05",
-   "to": "w:Loyola-0.05",
-   "lines": [
-    [
-     "T-101",
-     120,
-     "yel"
-    ],
-    [
-     "DEPAUL \u00b7 UIC",
-     50,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
-  },
-  {
-   "kind": "text",
-   "from": "w:Loyola-0.05",
-   "to": "w:Illinois.#2-0.05",
-   "lines": [
-    [
-     "T-83",
-     120,
-     "yel"
-    ],
-    [
-     "LOYOLA CHICAGO",
-     50,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
-  },
-  {
-   "kind": "text",
-   "from": "w:Illinois.#2-0.05",
-   "to": "w:America.-0.05",
-   "lines": [
-    [
-     "T-12",
-     120,
-     "yel"
-    ],
-    [
-     "ILLINOIS URBANA-CHAMPAIGN \u00b7 #1 IN ILLINOIS",
-     50,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
   },
   {
    "kind": "text",
@@ -216,8 +131,13 @@
    [
     "M and A, prep .com slash play",
     "mnaprep.com/play"
+   ],
+   [
+    "Urbana Champagne",
+    "Urbana-Champaign"
    ]
   ],
   "highlight": []
- }
+ },
+ "own_brand": false
 }

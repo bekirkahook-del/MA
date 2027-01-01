@@ -1,7 +1,18 @@
 {
  "draft": false,
- "score_max": 100,
- "fails": [],
+ "score_max": 95,
+ "fails": [
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 7.1s to 11.1s (4.0s, \"DePaul and UIC tied at 101.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 14.6s to 18.6s (4.0s, \"Illinois. Urbana Champagne, tied for 12th in\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  }
+ ],
  "warns": [
   {
    "item": "B2",
@@ -10,18 +21,13 @@
   },
   {
    "item": "C1",
-   "msg": "text card sits on Jake's hair in shot 8 for 1.5s (from 18.6s)",
+   "msg": "text card sits on Jake's hair in shot 6 for 1.5s (from 18.6s)",
    "fix": "move the card up/down or start the shot tighter (Ep 9 doc card, Dec 25)"
   },
   {
    "item": "C1",
-   "msg": "text card sits on Jake's hair in shot 9 for 5.5s (from 20.2s)",
+   "msg": "text card sits on Jake's hair in shot 7 for 5.5s (from 20.2s)",
    "fix": "move the card up/down or start the shot tighter (Ep 9 doc card, Dec 25)"
-  },
-  {
-   "item": "E1",
-   "msg": "nothing new on screen from 7.6s to 11.1s (3.5s, \"UIC tied at 101.\")",
-   "fix": "add a cut or a \"punch\" on the key word in there"
   },
   {
    "item": "E1",
@@ -43,10 +49,10 @@
   "hook card at 0.00s moved to y=1030-1311 (ended at y=1581)",
   "shot 0 (professor-bold-dorm.jpg) face kept clear: frame [1.06, 0.943], open zoom [1.53, 1.0, 0.521, 1.3]",
   "shot 1 (jaw-drop-phone-dorm.jpg) face kept clear: frame [1.16, 0.964]",
-  "shot 9 (send-proud-dorm.jpg) face kept clear: frame [1.18, 0.976]"
+  "shot 7 (send-proud-dorm.jpg) face kept clear: frame [1.18, 0.976]"
  ],
  "length": 25.6,
  "words": 46,
  "voice_credits_est": null,
- "secs": 0.3
+ "secs": 0.2
 }

@@ -110,3 +110,12 @@ assert f('Big Ten or SEC: who has more business schools in the U.S. News top 24?
 assert f('Seven finance programs that take a smaller share of applicants than Harvard. #internship', 'PHOTO') == 'LIST photo post'`;
   assert.equal(run(['-c', py]).status, 0);
 });
+
+test('fmt: state pay map and "top 5 sites" are lists; BlueChip store posts are kept apart', () => {
+  const py = `import sys; sys.path.insert(0, 'social/godsquad'); import viral
+f = lambda c, k='PHOTO': viral.fmt({'net': 'tiktok', 't': '20261231010000', 'kind': k, 'cap': c})
+assert f('The best paying finance program in every state, 1 year out. Only 5 break $100K. #financemajor #businessschool') == 'LIST photo post', f('x every state')
+assert f('Top 5 high finance prep sites, cheapest first. Which one did you actually use?') == 'LIST photo post'
+assert f('He bought the dip. The dip kept going #financetok #tiktokshopfinds', 'VIDEO') == 'store post (BlueChip, not ours)'`;
+  assert.equal(run(['-c', py]).status, 0);
+});

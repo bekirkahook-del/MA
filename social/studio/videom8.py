@@ -1047,6 +1047,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
     heard = heard.result(); side.shutdown()
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', silent, '-i', mix, '-c:v', 'copy', '-c:a', 'aac',
                     '-b:a', '256k', '-shortest', '-movflags', '+faststart', out], check=True)
+    ai_tag(out, log)
     T['audio+mux'] = round(time.time() - t3, 1)
 
     # QA
@@ -1447,6 +1448,31 @@ def mix_audio(spec, vo, D, cut_times, clock, out, dips=()):
     os.remove(raw)
     return got
 
+
+
+AI_SOURCE = 'http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia'
+
+
+def ai_tag(path, log=print):
+    """Write the IPTC "made by AI" marker (XMP DigitalSourceType = trainedAlgorithmicMedia) into the mp4.
+
+    Why (Bekir, Dec 31: "fix the facebook AI label"): Metricool has no AI field for Facebook. facebookData.isAiGenerated
+    is dropped (Dec 29 and Dec 31 FB reels came back isAiGenerated false), so the only way to carry the label to
+    Facebook is inside the file. Meta reads the IPTC/C2PA markers to show "AI info". Needs exiftool
+    (apt-get install libimage-exiftool-perl); without it the build warns and still passes."""
+    if not shutil.which('exiftool'):
+        log('  AI tag skipped: apt-get install -y libimage-exiftool-perl')
+        return False
+    r = subprocess.run(['exiftool', '-q', '-overwrite_original', f'-XMP-iptcExt:DigitalSourceType={AI_SOURCE}',
+                        '-XMP-dc:Description=AI-generated content (M&A Prep)', path], capture_output=True, text=True)
+    return r.returncode == 0 and ai_tagged(path)
+
+
+def ai_tagged(path):
+    if not shutil.which('exiftool'):
+        return None
+    r = subprocess.run(['exiftool', '-s3', '-XMP-iptcExt:DigitalSourceType', path], capture_output=True, text=True)
+    return r.stdout.strip() == AI_SOURCE
 
 def lufs(path):
     r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'ebur128', '-f', 'null', '-'],
@@ -2653,6 +2679,24 @@ def _clock_left(d, now=None):
     return f'{left:.1f} h to the {SLOTS[v]} ET slot'
 
 
+def _slot_taker(d):
+    """Another folder of the same day + kind (v2 vs v2-sat) already holds the slot on every network
+    (Dec 31: ZEUS's v2 brief still read VOICE ~300 cr after v2-sat took 6 PM). Returns its name or ''."""
+    import schedule
+    base = os.path.basename(os.path.normpath(d))
+    kind = (re.match(r'v\d', base) or [''])[0]
+    if not kind:
+        return ''
+    par = os.path.dirname(os.path.normpath(d))
+    for g in sorted(glob.glob(os.path.join(par, kind)) + glob.glob(os.path.join(par, kind + '-*'))):
+        if os.path.normpath(g) == os.path.normpath(d):
+            continue
+        x = _load(os.path.join(g, 'posted.json'), {}) or {}
+        if not x.get('moved_to') and all(x.get(k) for k in schedule.nets_of(g)):
+            return os.path.basename(g)
+    return ''
+
+
 def status(d, analyze=None):
     """(stage, what to do, command)"""
     d, spec_p, spec, out = paths(d)
@@ -2673,6 +2717,9 @@ def status(d, analyze=None):
     vo = os.path.normpath(os.path.join(d, spec['voice']['file']))
     words = os.path.normpath(os.path.join(d, spec['voice'].get('words') or 'words.json'))
     b = build_id(d, spec)
+    taker = '' if os.path.exists(os.path.join(d, 'builds.json')) else _slot_taker(d)
+    if taker:   # spend nothing on a slot that is already filled
+        return 'SLOT TAKEN', f'{taker} already holds this slot on every network. Buy no voice: park this spec for the next open slot (write BANK.md), or move it with schedule --date/--at once built', ''
     built = os.path.exists(out) and _load(os.path.splitext(out)[0] + '.report.json', {}).get('build') == b
     if not built:
         if analyze is None:
@@ -3544,7 +3591,7 @@ def build_plan(folder, media, day=None, at=None, title=None, caption=None):
         elif net == 'instagram':
             info['instagramData'] = {'type': 'REEL', 'showReelOnFeed': True, 'isAiGenerated': True}
         else:
-            info['facebookData'] = {'type': 'REEL', 'title': title, 'isAiGenerated': True}   # Dec 29: FB has its own AI flag
+            info['facebookData'] = {'type': 'REEL', 'title': title}   # Metricool has no FB AI field (sent true Dec 29-31, came back false): the label rides in the mp4 (engine.ai_tag)
         plan['calls'][net] = {'blogId': BRAND, 'date': f'{day}T{hhmm}:00{_offset(day, hhmm)}',
                               'info': json.dumps(info, ensure_ascii=False)}
     return plan
@@ -4094,7 +4141,7 @@ class Schedule(unittest.TestCase):
             self.assertEqual(ig['publicationDate']['dateTime'], '2026-12-29T12:10:00')
             self.assertEqual(plan['calls']['tiktok']['date'], '2026-12-29T12:00:00-05:00')
             self.assertTrue(tt['tiktokData']['isAigc'] and ig['instagramData']['isAiGenerated'])
-            self.assertTrue(json.loads(plan['calls']['facebook']['info'])['facebookData']['isAiGenerated'])
+            self.assertNotIn('isAiGenerated', json.loads(plan['calls']['facebook']['info'])['facebookData'])   # FB label is in the file
             self.assertEqual(ig['firstCommentText'], 'mnaprep.com/math')
             self.assertEqual(tt['firstCommentText'], '')
             self.assertEqual(schedule.next_step(d)[0], 'tiktok')
@@ -4141,6 +4188,32 @@ class AheadSibling(unittest.TestCase):
             st = {(d, k): s for d, k, s in pipeline.ahead(r, '2026-01-01', 1)}
             self.assertEqual(st[('2026-01-01', 'v1')], 'done')
 
+
+
+class SlotTaken(unittest.TestCase):
+    """Dec 31: v2 brief read VOICE (~300 cr) though v2-sat already held 6 PM on all networks."""
+    def test_sibling_holds_slot(self):
+        with tempfile.TemporaryDirectory() as r:
+            a = os.path.join(r, '2026-01-01', 'v2'); b = a + '-sat'
+            os.makedirs(a); os.makedirs(b)
+            json.dump({'tiktok': '4', 'instagram': '5', 'facebook': '6'}, open(os.path.join(b, 'posted.json'), 'w'))
+            self.assertEqual(pipeline._slot_taker(a), 'v2-sat')
+            self.assertEqual(pipeline._slot_taker(b), '')
+
+    def test_moved_or_partial_does_not_hold(self):
+        with tempfile.TemporaryDirectory() as r:
+            a = os.path.join(r, '2026-01-01', 'v2'); b = a + '-x'
+            os.makedirs(a); os.makedirs(b)
+            json.dump({'tiktok': '4'}, open(os.path.join(b, 'posted.json'), 'w'))
+            self.assertEqual(pipeline._slot_taker(a), '')
+
+
+class Homophones(unittest.TestCase):
+    """Jan 1: 'Champaign' voiced right, Whisper wrote 'champagne'; same sound is not a miss."""
+    def test_same_sound_passes(self):
+        import voice
+        self.assertEqual(voice.misheard([['Urbana', 0, .5], ['Champaign,', .5, 1]], [['Urbana', 0, .5], ['champagne', .5, 1]]), [])
+        self.assertTrue(voice.misheard([['Champaign', 0, 1]], [['chicago', 0, 1]]))
 
 
 class RankboardFit(unittest.TestCase):
@@ -4253,6 +4326,21 @@ class BuildIdArt(unittest.TestCase):
             open(os.path.join(d, 'boards', 'b.jpg'), 'wb').write(b'two')
             self.assertNotEqual(a, pipeline.build_id(d, spec))
 
+
+
+
+class TestAiTag(unittest.TestCase):
+    """Bekir, Dec 31: "fix the facebook AI label". The marker rides inside the mp4."""
+    def test_tag_written(self):
+        import shutil as _sh, subprocess as _sp, tempfile
+        if not _sh.which('exiftool') or not _sh.which('ffmpeg'):
+            self.skipTest('exiftool/ffmpeg missing')
+        import engine
+        d = tempfile.mkdtemp(); f = os.path.join(d, 'x.mp4')
+        _sp.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=black:s=64x64:d=0.5', f], check=True)
+        self.assertFalse(engine.ai_tagged(f))
+        self.assertTrue(engine.ai_tag(f, log=lambda *a: None))
+        self.assertTrue(engine.ai_tagged(f))
 
 if __name__ == '__main__':
     unittest.main(verbosity=1, warnings='ignore')
@@ -4510,6 +4598,9 @@ def _clock(out):
 
 _ORD = {'first': 1, 'second': 2, 'third': 3, 'fourth': 4, 'fifth': 5, 'sixth': 6, 'seventh': 7, 'eighth': 8, 'ninth': 9}
 SYMBOL_WORDS = {'dollar', 'dollars', 'percent', 'slash', 'dot', 'point'}
+# Same sound, different spelling: no listener can hear a difference (Jan 1: Illinois 'Urbana-Champaign' voiced right,
+# Whisper wrote 'champagne', and the QA gate failed a clean take).
+HOMOPHONES = [{'champaign', 'champagne'}, {'wharton', 'warton'}]
 
 
 def real_ends(words, wav, floor=-40.0):
@@ -4544,6 +4635,8 @@ def misheard(words, heard):
             continue
         xs = ''.join(t for t in ta[i0:i1] if t not in SYMBOL_WORDS)   # APOLLO Dec 22: Whisper writes "$10", "40%",
         if xs == y:                                                     # "/play", so a unit word has no token of its own
+            continue
+        if any({x, y} <= h for h in HOMOPHONES):
             continue
         if xs == 'mnaprep' and y.endswith('prep') and len(y) <= 10:    # "miniprep" / "eminiprep": the brand, heard fine
             continue
@@ -4651,6 +4744,8 @@ if __name__ == '__main__':
 #   python3 -m pip install -q $need 2>/dev/null || python3 -m pip install -q --break-system-packages $need
 # fi
 # command -v ffmpeg >/dev/null || { echo "ffmpeg is missing"; exit 1; }
+# # exiftool writes the "made by AI" marker into every mp4 (Facebook's AI label; Metricool has no FB AI field, Dec 31)
+# command -v exiftool >/dev/null || apt-get install -y -q libimage-exiftool-perl >/dev/null 2>&1 || (apt-get update -q >/dev/null 2>&1 && apt-get install -y -q libimage-exiftool-perl >/dev/null 2>&1) || echo "exiftool missing: AI tag will be skipped"
 # python3 - <<'P'
 # from faster_whisper import WhisperModel
 # WhisperModel('small.en', device='cpu', compute_type='int8')
@@ -8254,7 +8349,8 @@ if __name__ == '__main__':
 """Copy Gate: scores post text BEFORE scheduling. Catches the text fails that hit the gate most (Nov 27-28):
   F2  no mnaprep.com in the post text, no first comment on IG/FB/YT, Pinterest link not mnaprep.com
   A2  unsourced crowd claims ("almost everyone says", "most people", "real interview question")
-  A4  AI voice/visuals but no AI label
+  A4  the AI label, no gray area (Bekir, Dec 31, 2026): every video post says "ai": true or false and "aiLabel" matches it.
+      AI voice, AI picture or AI clip = true, always. Silent code-drawn graphics or a screen recording = false.
   N1  a general finance or trading post on Instagram (@mnaprep = M&A Prep topics only; Facebook takes everything)
   B2  hook score 0-5 on the first line / slide-1 headline (number, conflict, curiosity, short, no slow opener)
   H1  CAROUSEL HOOK GATE (Bekir, Dec 22, 2026: "they don't have any hooks. They just say your resume is 2 pages long"):
@@ -8390,6 +8486,20 @@ def networks(topic, mna_prep=None):
     ig = mna_prep if isinstance(mna_prep, bool) else not (MARKET.search(topic or '') and not CAREER.search(topic or ''))
     return tuple(n for n in NETS if n != 'instagram' or ig)
 
+# ---- A4 AI label (Bekir, Dec 31, 2026: "make sure all videos are either tagged as AI generated or not") ------------
+PHOTO = ('carousel', 'slides', 'slide', 'list', 'photo', 'image', 'pin')
+
+def ai_label(p):
+    """Every video says yes or no. 8 TikToks from Nov 11 to Dec 3 had an AI voice and no label because nothing asked."""
+    ai, lab = p.get('ai'), p.get('aiLabel')
+    photo = (p.get('format') or '').lower() in PHOTO or bool(p.get('slide1')) or p.get('platform', '').lower() == 'pinterest'
+    if not isinstance(ai, bool):
+        return [] if photo and not ai else ['A4 say if AI made it: "ai": true (AI voice, picture or clip) or false (silent code-drawn graphics, screen recording)']
+    if not ai and p.get('aiVoice'): return ['A4 an AI voice is AI content: set "ai": true and turn the label on']
+    if ai and lab is not True: return ['A4 AI content but no AI label']
+    if not ai and lab: return ['A4 AI label is on but "ai" is false: make them match the truth']
+    return []
+
 def check(p):
     plat = p.get('platform', '').lower(); text = p.get('text', '') or ''; fails, warns = [], []
     if plat == 'pinterest':
@@ -8404,7 +8514,7 @@ def check(p):
     blob = ' '.join([text, p.get('hook', '') or ''])
     m = CROWD.search(blob)
     if m and not p.get('source'): fails.append(f'A2 unsourced crowd claim "{m.group(0)}": cut it or add a source')
-    if p.get('ai') and not p.get('aiLabel'): fails.append('A4 AI content but no AI label')
+    fails += ai_label(p)
     sc, why = hook_score(p.get('hook') or text)
     if sc < 3: fails.append(f'B2 hook {sc}/5 ({", ".join(why) or "nothing"}): add a number or conflict, cut to <=10 words')
     elif sc < 4: warns.append(f'B2 hook {sc}/5 ({", ".join(why)}): good, could be sharper')

@@ -29,7 +29,8 @@ Store: DORMANT since Dec 22 (storefront offline, HTTP 402 since Dec 15; store sc
 | Late Mar on | Freshmen, Class of 2030 | Insight programs, first technicals | Learn-the-basics path, freshman pages |
 - People we write to: creators first, then resource pages that already list outside prep. Program leads are a test, not a proven lane (4 tried, 1 reply, 0 wins): 6 emails Jan 11-22 with the resource ask, no Zoom ask; decide Feb 5. Clubs and career offices stay closed.
 - Price is not the problem: $9.99 is the lowest monthly price among the paid rivals checked. Reach and proof are.
-- Checkpoint Jan 11: 25 scored emails out, 2+ creators live with a code, 10+ sign-ups a week. Miss = stop creator email and put the hours into search pages and videos.
+- Checkpoint Jan 11 (changed Jan 1, CLIO): 1+ partner has our link up, in a clip or on their link page, and its sign-ups show in `partner_refs`. So far 0 partner links seen live and 0 partner sign-ups, so the lane is untested, not failed. No link up = fix the handover, do not add names. Link up, 500+ views, 0 sign-ups after 7 days = stop creator email and put the hours into search pages and videos.
+- A creator's yes is not the finish. Same day: code live, Pro on, dashboard checked, every question answered. Partners' open questions come before new first emails.
 
 **DueBack: stop selling to shops whose app already does it.**
 - Booksy, Vagaro, Fresha, Schedulicity, StyleSeat, MoeGo, Mangomint and Squire already send win-back messages. We used to score most of those shops higher.

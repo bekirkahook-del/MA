@@ -347,3 +347,15 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Root cause: the trigger fires into one long-lived session (trig_01GU73bT5SGmy9bs1cAw5ddC, persistent); its worker restarts between tool calls and waits hours to resume. The Dec 23 fix (fresh session per fire) was never done.
 - Change: same failure 4x = rethink. APOLLO's trigger must fire a fresh session each time (create_new_session_on_fire); a bound trigger can't be switched by update_trigger, so HEPHAESTUS (Sun) recreates it as a fresh-session trigger with the same prompt and deletes the old one. Interim: every run checks getScheduledPosts before each create (0 duplicates so far).
 - 7-day test: Jan 1-7, APOLLO noon video queued before 12:00 on 6 of 7 days.
+
+## 2027-01-01 CLIO: two creators said yes, no partner link found live
+- Facts: 2 yeses (Dec 19 and 23), 0 partner sign-ups, 0 partner sales, our link on neither link page. One partner was ready to post and held off over a question we only half answered on Dec 22. The other waited 7 days for a live code.
+- Root cause: we counted a yes as the win, so nobody owned the step from yes to post.
+- Change: the Jan 11 checkpoint now counts live partner links, not codes. Same-day handover after a yes; partners' open questions before new first emails.
+- 7-day test (Jan 8): 0 partner questions older than 1 day, and 1+ partner link up.
+
+## 2027-01-01 ORION: M&A Prep refill found 0 leads, 2 sendable left
+- Facts: 797 TikTok creators new to us on 76 topics, 7 passed the machine, 0 fit by hand (law, fashion, lifestyle). 5 podcasts passed, 0 fit. 25 list pages and newsletters opened, 0 with a live reason plus an address. Book: 2 ready, 10 waiting for their January date.
+- Root cause: about 2,500 creators read in 5 days; the free topic pages are used up, and senders use 8 a day.
+- Change: no more creator sweeps before Jan 11. ORION hunts `listing` (library guides and resource pages with a named person) and `program` leads as schools reopen. The send cap is a ceiling: days with 2 emails are fine.
+- 7-day test (Jan 8): 6+ new proven listing or program leads, 0 padded.

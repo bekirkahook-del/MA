@@ -32,7 +32,8 @@
 </style>
 <script src="vendor/supabase.js"></script>
 <script src="js/backend.js"></script>
-<style>html.gate-pre body>*{visibility:hidden}</style><script>try{if(!localStorage.getItem("sb-nbakxpnhcfzdosbzbupd-auth-token")&&localStorage.getItem("ma-guest")!=="1"){document.documentElement.classList.add("gate-pre");setTimeout(function(){document.documentElement.classList.remove("gate-pre")},8000)}}catch(e){}</script>
+<style>html.gate-pre body>*{visibility:hidden}</style><script>/* First visit wall (js/gate.js). Home page only; a link that asks for something else (?signup, ?auth, ?mock, ?ch, ?invite, a sign-in return, any #view) goes straight there. */
+try{if(!localStorage.getItem("sb-nbakxpnhcfzdosbzbupd-auth-token")&&localStorage.getItem("ma-wall")!=="1"&&/^\/(index\.html)?$/.test(location.pathname)&&/^(#|#home|#plan)?$/.test(location.hash)&&!/[?&](signup|auth|mock|ch|invite|code|token|token_hash|error)=/.test(location.search)){window.MA_WALL=1;document.documentElement.classList.add("gate-pre");setTimeout(function(){document.documentElement.classList.remove("gate-pre")},8000)}}catch(e){}</script>
 <style id="color-pop">
 /* Color accents (Nov 2026), kept light: brand palette beyond navy + cobalt. */
 :root{--c-blue:var(--cobalt);--c-green:#16A06A;--c-amber:#E39B0B;--c-violet:#7357F6}
@@ -2485,6 +2486,5 @@ html body .view[data-view="home"] #planCard,html body .view[data-view="home"] se
 <script src="js/friends2.js"></script>
 <script src="js/mocklink.js" defer></script>
 <script src="js/licert.js" defer></script>
-<script src="js/iabstart.js"></script>
 <script src="js/promo.js"></script>
 </body></html>

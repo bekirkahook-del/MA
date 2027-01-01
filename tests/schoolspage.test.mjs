@@ -17,7 +17,7 @@ test("kept out of Google and clear of the countdown list", () => {
   assert.match(page, /noindex,follow/); assert.ok(!rd("sitemap.xml").includes("/schools/"));
   const code = rd("tools/schools_build.py").replace(/""".*?"""/s, ""); assert.ok(!code.includes("millions"));
 });
-test("Level 1 never opens on top of the plan they asked for", () => {
-  const src = rd("js/iabstart.js"); assert.ok(src.indexOf("MA_PLAN_PARAM") > 0 && src.indexOf("MA_PLAN_PARAM") < src.indexOf('setItem("ma-iab-l1"'));
+test("nothing auto-opens Level 1, so the plan they asked for is never covered", () => {
+  assert.ok(!fs.existsSync(new URL("../js/iabstart.js", import.meta.url))); assert.ok(!rd("index.html").includes("iabstart"));
   assert.match(rd("js/schoolplan.js"), /window\.MA_PLAN_PARAM=/);
 });

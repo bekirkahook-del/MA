@@ -1,15 +1,14 @@
-/* Account + onboarding gate (Bekir, Nov 22, 2026: "Nobody can use any feature until they have an account and have
-   finished onboarding").
-   - No session          -> full-screen "Make my plan" (school, year / high school grade, what to pursue).
-                            "Save my plan" keeps the answers in localStorage (ma-pending-plan) and opens sign-up (openAuth "up").
-   - Session, pending plan -> after sign-up the page reloads; the answers are saved to the profile (save + syncSoon) and
-                            the student lands on Home with a welcome and "what's next".
-   - Session, no plan    -> "Make my plan" again, but Save finishes right away (no sign-up step).
-   - Session + plan      -> straight to Home.
-   While the gate is up, every tab / deep link / feature is blocked (showTab is wrapped, the page behind is inert). */
+/* First visit (Bekir, Jan 1, 2027): "see the wall, be able to click skip as a guest, then go to the homepage ... push them
+   towards the learn section." Beats the Dec 6 "no wall" rule and the Dec 17 auto-opened Level 1 (js/iabstart.js, deleted).
+   1) Signed out, never chose before, on the home page -> sign-up wall: Google / email / "Skip, continue as a guest".
+      index.html decides this before first paint (window.MA_WALL); links that ask for something else never see it.
+   2) Skip (or sign up) -> Home. The choice is remembered on this device (ma-wall).
+   3) On Home, one pop-up says what comes next: Learn first, then Practice or Career, or stay. The Learn tab keeps a
+      "Start here" tag until they open it.
+   The "Make my plan" form below is now only for signed-in students who edit their plan. */
 (function(){
   if(!window.maInApp)window.maInApp=()=>/FBAN|FBAV|FB_IAB|FBIOS|Instagram|musical_ly|BytedanceWebview|TikTok|Snapchat|\bLine\/|Twitter|LinkedInApp/i.test(navigator.userAgent||"");
-  const PEND="ma-pending-plan",WEL="ma-welcome",GUEST="ma-guest",TOK="sb-nbakxpnhcfzdosbzbupd-auth-token";
+  const PEND="ma-pending-plan",WEL="ma-welcome",GUEST="ma-guest",WALL="ma-wall",NEXT="ma-next",TOK="sb-nbakxpnhcfzdosbzbupd-auth-token";
   const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
   /* gate.js runs before grow.js defines maEv, so early events (gate_shown!) are queued and sent the moment it exists */
   const evQ=[];let evT=0;
@@ -43,12 +42,25 @@ body.gate-on{overflow:hidden}
 .mp-g:disabled{opacity:.5;cursor:wait}
 .mp-msg{min-height:18px;text-align:center;font-size:13.5px;color:#b3261e;margin:-6px 0 -8px}
 .mp-foot{text-align:center;font-size:13px;color:var(--ink-2,#4A5672);margin:16px 0 0}
-.mp-skip.top{display:block;margin:10px auto 0;font-size:13.5px}
-.mp-skip{font:inherit;font-size:14px;font-weight:600;background:none;border:0;color:var(--ink-2,#4A5672);text-decoration:underline;cursor:pointer;padding:6px;align-self:center}
+.mw-perks{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15px}.mw-perks li{display:flex;gap:10px;align-items:center}
+.mw-perks li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#1b9a68;color:#fff;font-size:12px;font-weight:800}
+.mw-b{display:grid;gap:10px}.mw-guest{font:inherit;font-size:16px;font-weight:700;min-height:50px;padding:13px;border:1px solid var(--rule,#D3D9E4);border-radius:6px;background:transparent;color:var(--ink,#13203B);cursor:pointer;width:100%}
+.mw-guest:hover{border-color:var(--ink,#13203B)}.mw-fine{margin:0;font-size:12px;line-height:1.5;text-align:center;color:var(--ink-2,#4A5672)}.mw-fine a{color:inherit}
+@media(max-width:560px){.mw .mp-wrap{justify-content:flex-start;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}.mw .mp-top,.mw .mp-head{margin-bottom:14px}.mw .mp-card{gap:14px;padding:18px 16px}}
+@media(max-width:560px) and (max-height:700px){.mw-perks{display:none}}
+.nx{position:fixed;inset:0;z-index:9990;display:grid;place-items:center;overflow:auto;padding:16px 16px 84px;background:rgba(19,32,59,.5);animation:nxF .2s ease-out}
+.nx .c{position:relative;max-width:430px;width:100%;box-sizing:border-box;background:var(--sheet,#fff);color:var(--ink,#13203B);border-radius:10px;padding:22px 20px 14px;box-shadow:0 20px 50px rgba(19,32,59,.3);animation:nxU .28s cubic-bezier(.2,.8,.2,1)}
+.nx h2{font-size:25px;line-height:1.15;letter-spacing:-.02em;text-transform:none;margin:0 0 4px}.nx p{margin:0 0 14px;font-size:15px;color:var(--ink-2,#4A5672)}
+.nx-o{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;width:100%;text-align:left;font:inherit;padding:13px 14px;margin:0 0 8px;border:1px solid var(--rule,#D3D9E4);border-radius:8px;background:transparent;color:inherit;cursor:pointer}
+.nx-o b{display:block;font-size:16px}.nx-o small{display:block;font-size:13.5px;color:var(--ink-2,#4A5672);margin-top:2px}.nx-o i{font-style:normal;font-weight:800}
+.nx-o:hover{border-color:var(--cobalt,#2448D8)}.nx-o.main{background:var(--cobalt,#2448D8);border-color:var(--cobalt,#2448D8);color:#fff;padding:16px 14px}.nx-o.main b{font-size:18px}.nx-o.main small{color:#fff}
+.nx-stay{display:block;width:100%;min-height:44px;font:inherit;font-size:14.5px;font-weight:600;background:none;border:0;color:var(--ink-2,#4A5672);cursor:pointer}
+.tabs.nx-room{padding-top:14px}.tab.nx-here{position:relative}.tab.nx-here::after{content:"Start here";position:absolute;left:50%;top:-9px;transform:translateX(-50%);white-space:nowrap;font-size:11px;line-height:1;font-weight:700;padding:4px 7px;border-radius:99px;background:var(--cobalt,#2448D8);color:#fff;pointer-events:none}
+@keyframes nxF{from{opacity:0}}@keyframes nxU{from{transform:translateY(18px);opacity:0}}
 .mp-load{text-align:center;color:var(--ink-2,#4A5672);font-size:15px}
 @media(max-width:560px){.mp-head h1{font-size:28px}.mp-g5{grid-template-columns:repeat(2,1fr)}.mp-g5 button:last-child{grid-column:1/-1}}
 /* nudges and prompts never sit on top of the plan page */
-body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,body.gate-on .em-sl,body.gate-on .rk-bar,body.gate-on .ra-card,body.gate-on .ux-hint,body.gate-on #overlay{display:none!important}
+body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,body.gate-on .em-sl,body.gate-on .rk-bar,body.gate-on .ra-card,body.gate-on .ux-hint,body.gate-on #overlay,body.gate-on .nx{display:none!important}
 .mp-wel{border:1px solid var(--rule);background:var(--sheet);border-radius:8px;padding:18px 18px 16px;margin:14px 0;text-align:left}
 .mp-wel h2{font-size:21px;margin:0 0 4px;letter-spacing:-.01em;text-transform:none}.mp-wel .sub{font-size:14px;color:var(--ink-2);margin:0 0 12px}
 .mp-next{list-style:none;padding:0;margin:0;display:grid;gap:10px}
@@ -85,9 +97,9 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
   const UP={dcf:"DCF",lbo:"LBO",ib:"IB",pe:"PE",ev:"EV",eps:"EPS",irr:"IRR",moic:"MOIC",ebitda:"EBITDA",wacc:"WACC",ma:"M&A",gpa:"GPA",ai:"AI",ipo:"IPO",jpm:"JPMorgan",gs:"Goldman Sachs"};
   function wallHead(){try{const w=JSON.parse(LS.get(WT)||"null");if(!w||Date.now()-w.at>36e5*6)return null;
       const social=/tiktok|instagram|ig|facebook|fb|youtube|yt/.test(w.s||"");
-      if(w.c){const topic=w.c.split("-").filter(Boolean).map(x=>UP[x]||x).join(" ");
-        return {k:`From the video: ${esc(topic)}`,h:"Unlock the full breakdown",p:"Make your free plan in 30 seconds to get the full lessons, plus real interview questions."}}
-      if(social)return {k:"From the video",h:"Pick up where the video left off",p:"Make your free plan in 30 seconds. The full lessons and real interview questions are inside."};
+      if(w.c&&!/^(bio|play|link|profile|schools)$/.test(w.c)){const topic=w.c.split("-").filter(Boolean).map(x=>UP[x]||x).join(" ");
+        return {k:`From the video: ${esc(topic)}`,h:"Get the full breakdown",p:"Full lessons and real interview questions, free to start."}}
+      if(social||w.s==="video")return {k:"From the video",h:"Pick up where the video left off",p:"Full lessons and real interview questions, free to start."};
     }catch(e){}return null}
 
   /* ---------- the Make my plan page ---------- */
@@ -100,46 +112,25 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
       role=p.role||(ROLES.some(r=>r[0]===pl.target)?pl.target:"");
     const names=window.maSchoolNames||[];
     root.innerHTML=`<div class="mp-wrap">
-      <div class="mp-top"><div class="mp-brand">M<span>&amp;</span>A Prep</div>${signed?(editing?`<button type="button" class="mp-in" id="mpBack">Back</button>`:""):`<button type="button" class="mp-in" id="mpIn">Sign in</button>`}</div>
-      ${(()=>{const w=!signed&&!editing&&wallHead();if(w&&!shownOnce.mh){shownOnce.mh=1;ev("gate_matched_head")}return w?`<div class="mp-head"><span class="k">${w.k} · free</span><h1 id="mpTitle">${w.h}</h1><p>${w.p}</p></div>`:`<div class="mp-head"><span class="k">Free · 30 seconds</span><h1 id="mpTitle">${editing?"Edit my plan":"Make my plan"}</h1><p>Your step-by-step path to an offer, built around your school and your year.</p></div>`})()}
-      ${signed||editing?"":'<button type="button" class="mp-skip top" id="mpSkip2">Or just look around first</button>'}
+      <div class="mp-top"><div class="mp-brand">M<span>&amp;</span>A Prep</div>${editing?`<button type="button" class="mp-in" id="mpBack">Back</button>`:""}</div>
+      <div class="mp-head"><span class="k">Free · 30 seconds</span><h1 id="mpTitle">${editing?"Edit my plan":"Make my plan"}</h1><p>Your step-by-step path to an offer, built around your school and your year.</p></div>
       <form class="mp-card" id="mpForm" novalidate>
-        <label class="mp-f"><span>Your name${signed||(window.maInApp&&maInApp())?"":" <small style=\"font-weight:500\">(or use Google)</small>"}</span><input id="mpNm" maxlength="40" placeholder="First and last name" autocomplete="name" value="${esc(name)}"></label>
+        <label class="mp-f"><span>Your name</span><input id="mpNm" maxlength="40" placeholder="First and last name" autocomplete="name" value="${esc(name)}"></label>
         <label class="mp-f"><span>School <small style="font-weight:500">(optional)</small></span><input id="mpSch" list="mpSchL" maxlength="80" placeholder="e.g. Ohio State" autocomplete="organization" value="${esc(school)}"></label>
         <datalist id="mpSchL">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
         <div class="mp-f"><span id="mpYl">Year <small style="font-weight:500">(optional)</small></span><div class="mp-grid mp-g5" role="group" aria-labelledby="mpYl">${YEARS.map(y=>`<button type="button" data-y="${y}" aria-pressed="${y===year}">${y}</button>`).join("")}</div></div>
         <div class="mp-f" id="mpGr" ${year==="High school"?"":"hidden"}><span id="mpGl">Grade</span><div class="mp-grid mp-g4" role="group" aria-labelledby="mpGl">${GRADES.map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===grade}">${g}</button>`).join("")}</div></div>
         <div class="mp-f"><span id="mpRl">What do you want to pursue?</span><div class="mp-grid mp-g2" role="group" aria-labelledby="mpRl">${ROLES.map(r=>`<button type="button" data-r="${esc(r[0])}" aria-pressed="${r[0]===role}">${esc(r[1])}</button>`).join("")}</div></div>
         <p class="mp-msg" id="mpMsg" role="alert"></p>
-        <button type="submit" class="mp-go" id="mpGo">${signed?"Save my plan →":"Save my plan →"}</button>
-        ${signed||(window.maInApp&&maInApp())?"":'<button type="button" class="mp-g" id="mpGg"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.8 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> Continue with Google</button>'}
+        <button type="submit" class="mp-go" id="mpGo">Save my plan →</button>
       </form>
-      ${signed||editing?"":'<button type="button" class="mp-skip" id="mpSkip">Skip for now, just look around</button>'}
-      <p class="mp-foot">${signed?"Saved to your account. You can change it any time.":"Free account. No card. Your plan is saved when you sign up."}</p></div>`;
+      <p class="mp-foot">Saved to your account. You can change it any time.</p></div>`;
     const $=s=>root.querySelector(s),msg=$("#mpMsg");
     const pick=(sel,attr,val)=>root.querySelectorAll(sel).forEach(b=>b.setAttribute("aria-pressed",b.dataset[attr]===val));
     root.querySelectorAll("[data-y]").forEach(b=>b.onclick=()=>{year=b.dataset.y;pick("[data-y]","y",year);$("#mpGr").hidden=year!=="High school";if(year!=="High school")grade="";msg.textContent=""});
     root.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{grade=b.dataset.g;pick("[data-g]","g",grade);msg.textContent=""});
     root.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{role=b.dataset.r;pick("[data-r]","r",role);msg.textContent=""});
-    /* Dec 1, 2026: where people quit the wall. Each step counts once per visit; gate_leave = closed/left with the wall still up */
-    if(!signed&&!editing){const once={};const step=k=>{if(!once[k]){once[k]=1;ev("gate_step_"+k)}};
-      $("#mpNm").addEventListener("input",()=>step("name"));$("#mpSch").addEventListener("input",()=>step("school"));
-      root.querySelectorAll("[data-y]").forEach(b=>b.addEventListener("click",()=>step("year")));root.querySelectorAll("[data-r]").forEach(b=>b.addEventListener("click",()=>step("role")))}
-    const ib=$("#mpIn");if(ib)ib.onclick=()=>{ev("gate_signin");(window.maOpenAuth||(()=>{}))("in")};
     const bk=$("#mpBack");if(bk)bk.onclick=()=>{editing=false;hide()};
-    /* Dec 1, 2026: guest door. Browse first; grow.js asks them to sign in to save their data after level 1 */
-    const skGo=()=>{LS.set(GUEST,"1");ev("gate_guest");open_();try{origShowTab("home")}catch(e){}try{scrollTo(0,0)}catch(e){}};["#mpSkip","#mpSkip2"].forEach(q=>{const b=$(q);if(b)b.onclick=skGo});
-    /* one tap: same checks as "Save my plan", then straight to Google (the plan waits in localStorage and is saved after sign-in) */
-    const gg=$("#mpGg");if(gg)gg.onclick=async()=>{
-      const sc=$("#mpSch").value.trim().replace(/[<>]/g,"").slice(0,80),nm=okName($("#mpNm").value);
-      if(year==="High school"&&!grade){msg.textContent="Pick your grade.";return}
-      if(!role){msg.textContent="Pick what you want to pursue.";return}
-      const m=sc&&window.maSchoolFind&&maSchoolFind(sc);
-      LS.set(PEND,JSON.stringify({name:nm,school:(m&&m[0])||sc,year,grade:year==="High school"?grade:"",role,at:Date.now()}));
-      ev("gate_plan_saved");ev("gate_google_click");ev("auth_oauth_google");LS.set("ma-gw-from","plan");
-      const sbc=window.MA_AUTH&&MA_AUTH.sb;if(!sbc){msg.textContent="Sign-up is still loading. Try again in a second.";return}
-      gg.disabled=true;const r=await sbc.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/"}});
-      if(r&&r.error){gg.disabled=false;msg.textContent=r.error.message||"Google sign-in failed. Try again."}};
     $("#mpForm").onsubmit=e=>{e.preventDefault();
       const sc=$("#mpSch").value.trim().replace(/[<>]/g,"").slice(0,80);
       const nm=okName($("#mpNm").value);
@@ -148,10 +139,48 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
       if(!role){msg.textContent="Pick what you want to pursue.";return}
       const m=sc&&window.maSchoolFind&&maSchoolFind(sc);
       const plan={name:nm,school:(m&&m[0])||sc,year,grade:year==="High school"?grade:"",role,at:Date.now()};
-      LS.set(PEND,JSON.stringify(plan));ev("gate_plan_saved");
-      if(signed){finish(plan);return}
-      ev("gate_signup_open");LS.set("ma-gw-from","plan");
-      if(window.maOpenAuth)maOpenAuth("up");else msg.textContent="Sign-up is still loading. Try again in a second."}}
+      ev("gate_plan_saved");finish(plan)}}
+
+  /* ---------- the sign-up wall (signed-out first visit) ---------- */
+  function drawWall(){build();root.classList.add("mw");const app=maInApp(),w=wallHead()||{k:"Free to start",h:"Sign up free to save your progress",p:"Interview prep for banking, private equity, hedge funds and consulting."};
+    /* Google blocks its sign-in inside Instagram / TikTok / Facebook browsers, so only email shows there */
+    root.innerHTML=`<div class="mp-wrap">
+      <div class="mp-top"><div class="mp-brand">M<span>&amp;</span>A Prep</div><button type="button" class="mp-in" id="mwIn">Sign in</button></div>
+      <div class="mp-head"><span class="k">${w.k}</span><h1 id="mpTitle">${w.h}</h1><p>${w.p}</p></div>
+      <div class="mp-card"><ul class="mw-perks"><li>AI grading on mock interviews</li><li>Leaderboards, friends and school boards</li><li>Progress saved on every device</li></ul>
+        <div class="mw-b">${app?"":`<button type="button" class="mp-g" id="mwGg"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.8 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> Continue with Google</button>`}
+          <button type="button" class="mp-go" id="mwUp">Sign up with email</button>
+          <button type="button" class="mw-guest" id="mwSkip">Skip, continue as a guest →</button></div>
+        <p class="mp-msg" id="mwMsg" role="alert" hidden></p>
+        <p class="mw-fine">No card needed. By signing up you confirm you're 13 or older and agree to the <a href="/terms/" target="_blank" rel="noopener">Terms</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</p></div></div>`;
+    const $=q=>root.querySelector(q),say=t=>{const m=$("#mwMsg");m.hidden=!t;m.textContent=t||""};
+    const auth=m=>{LS.set("ma-gw-from","wall");if(window.maOpenAuth)maOpenAuth(m);else say("Sign-up is still loading. Try again in a second.")};
+    $("#mwIn").onclick=()=>{ev("gate_signin");auth("in")};
+    $("#mwUp").onclick=()=>{ev("gate_signup_open");auth("up")};
+    $("#mwSkip").onclick=()=>{LS.set(WALL,"1");LS.set(GUEST,"1");ev("gate_guest");open_();try{origShowTab("home")}catch(e){}
+      const card=window.MA_PLAN_PARAM&&document.querySelector(".sp-card");/* school link: their school is already filled in on this card */
+      if(card)card.scrollIntoView({block:"start"});else{scrollTo(0,0);setTimeout(nextUp,900)}here()};
+    const gg=$("#mwGg");if(gg)gg.onclick=async()=>{const sbc=window.MA_AUTH&&MA_AUTH.sb;if(!sbc){say("Sign-up is still loading. Try again in a second.");return}
+      ev("gate_google_click");ev("auth_oauth_google");LS.set("ma-gw-from","wall");gg.disabled=true;let r;try{r=await sbc.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/"}})}catch(e){r={error:e}}
+      if(r&&r.error){gg.disabled=false;say(r.error.message||"Google sign-in failed. Try again.")}}}
+
+  /* ---------- what comes next: one pop-up on Home, then a tag on the Learn tab until they open it ---------- */
+  const fresh=()=>{try{return !Object.keys(S.best||{}).length}catch(e){return false}};
+  const onHome=()=>{const v=document.querySelector('[data-view="home"]');return !!(v&&!v.hidden)};
+  const learnTab=()=>document.querySelector('.tab[data-tab="learn"]');
+  function here(){const t=learnTab();if(!t)return;const on=!!LS.get(NEXT)&&fresh();t.classList.toggle("nx-here",on);t.parentNode.classList.toggle("nx-room",on)}
+  function learned(){if(LS.get(NEXT)){LS.del(NEXT);here()}}
+  function nextUp(){if(LS.get(NEXT)!=="due"||state!=="ok"||!fresh()||!onHome()||document.querySelector(".nx,.auth-ov,.mp-tl,#overlay:not([hidden])"))return;
+    LS.set(NEXT,"shown");ev("next_open");const back=document.activeElement,o=document.createElement("div");o.className="nx";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","nxT");
+    o.innerHTML=`<div class="c"><h2 id="nxT">You're in. Start with Learn.</h2><p>Short levels teach you the basics. Or pick anything you like.</p>
+      <button type="button" class="nx-o main" data-n="learn"><span><b>Learn the basics</b><small>Short levels, about 5 minutes each</small></span><i aria-hidden="true">→</i></button>
+      <button type="button" class="nx-o" data-n="practice"><span><b>Practice questions</b><small>Rapid Fire and mock interviews</small></span><i aria-hidden="true">→</i></button>
+      <button type="button" class="nx-o" data-n="career"><span><b>Plan my recruiting</b><small>Deadlines, openings and networking</small></span><i aria-hidden="true">→</i></button>
+      <button type="button" class="nx-stay" data-n="stay">Stay on the homepage</button></div>`;
+    const close=n=>{document.removeEventListener("keydown",key,true);o.remove();ev("next_"+n);if(n!=="stay")showTab(n);else try{back&&back.focus({preventScroll:true})}catch(e){}};
+    const key=e=>{if(e.key==="Escape"){e.stopPropagation();close("stay");return}if(e.key!=="Tab")return;const b=[...o.querySelectorAll("button")],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?b.length-1:1)+(i<0&&e.shiftKey?1:0))%b.length].focus()};
+    o.onclick=e=>{const b=e.target.closest("[data-n]");if(b)close(b.dataset.n);else if(e.target===o)close("stay")};
+    document.addEventListener("keydown",key,true);document.body.appendChild(o);o.querySelector(".main").focus({preventScroll:true})}
 
   /* ---------- save the plan to the profile ---------- */
   function apply(p){S.profile=S.profile||{};if(okName(p.name)){S.profile.name=okName(p.name);try{myName=S.profile.name}catch(e){}
@@ -181,29 +210,28 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
   /* ---------- show / hide + guard ---------- */
   function inert(on){[...document.body.children].forEach(el=>{if(el.id==="mkPlan"||el.classList.contains("auth-ov")||el.classList.contains("ma-cn")||el.tagName==="SCRIPT"||el.tagName==="STYLE")return;
     if(on){if(!el.hasAttribute("inert")){el.setAttribute("inert","");el.dataset.gateInert="1"}}else if(el.dataset.gateInert){el.removeAttribute("inert");delete el.dataset.gateInert}})}
-  function show(mode){build();draw(mode);root.hidden=false;document.body.classList.add("gate-on");document.documentElement.classList.remove("gate-pre");inert(true);
-    if(mode!=="loading"){state=editing?"ok":"gate";if(!editing){try{const h=location.hash;if(h&&h!=="#plan")history.replaceState(null,"","/"+location.search+"#plan");else if(!h)history.replaceState(null,"","/"+location.search+"#plan")}catch(e){}}{const k=editing?"gate_edit_open":"gate_shown";if(!shownOnce[k]){shownOnce[k]=1;ev(k)}}}}
+  function show(mode){build();if(mode==="wall")drawWall();else{root.classList.remove("mw");draw(mode)}root.hidden=false;document.body.classList.add("gate-on");document.documentElement.classList.remove("gate-pre");inert(true);
+    if(mode!=="loading"){state=editing?"ok":"gate";const k=editing?"gate_edit_open":"gate_shown";if(!shownOnce[k]){shownOnce[k]=1;ev(k)}}}
   document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="hidden"&&root&&!root.hidden&&!signed&&!editing&&state==="gate")ev("gate_leave")}catch(e){}});
   function hide(){if(root)root.hidden=true;document.body.classList.remove("gate-on");document.documentElement.classList.remove("gate-pre");inert(false)}
   function open_(){state="ok";hide();try{if(/^#plan$/.test(location.hash))history.replaceState(null,"","/"+location.search+"#home")}catch(e){}}
   window.maEditPlan=()=>{editing=true;signed=true;show("form")};
 
   const origShowTab=window.showTab;
-  if(typeof origShowTab==="function"){window.showTab=function(){if(state!=="ok"){if(state==="gate")show("form");return}return origShowTab.apply(this,arguments)};showTab=window.showTab}
+  if(typeof origShowTab==="function"){window.showTab=function(){if(state!=="ok")return;const r=origShowTab.apply(this,arguments);try{if(location.hash==="#learn"||arguments[0]==="track")learned()}catch(e){}return r};showTab=window.showTab}
   /* the old one-question-at-a-time onboarding popup is replaced by this page (forced calls like "change year" still work) */
   if(typeof window.onboarding==="function"){const o=window.onboarding;window.onboarding=function(force){if(!force)return;return o.apply(this,arguments)};onboarding=window.onboarding}
-  window.addEventListener("hashchange",()=>{if(state==="gate")show("form")});
 
   /* ---------- decide ---------- */
-  /* Dec 6, 2026 (Bekir): the wall was pushing people away. Signed-out visitors now go straight into the site as guests;
-     grow.js asks them to sign in to save their progress after level 1 and at other save moments. */
-  if(!hasTok()){signed=false;state="ok";if(LS.get(GUEST)!=="1"){LS.set(GUEST,"1");ev("gate_auto_guest")}document.documentElement.classList.remove("gate-pre")}
+  if(!hasTok()){signed=false;
+    if(window.MA_WALL){LS.set(NEXT,"due");show("wall")}
+    else{state="ok";if(LS.get(GUEST)!=="1"){LS.set(GUEST,"1");ev("gate_auto_guest")}document.documentElement.classList.remove("gate-pre");here()}}
   else show("loading");
   setTimeout(()=>document.documentElement.classList.remove("gate-pre"),6000);
   const A=window.MA_AUTH;
   (A&&A.ready?A.ready:Promise.resolve(null)).then(s=>{signed=!!s;
-    if(!s){LS.set(GUEST,"1");state="ok";hide();return}
-    LS.del(GUEST);
+    if(!s){if(state==="gate")return;LS.set(GUEST,"1");state="ok";hide();return}
+    LS.del(GUEST);LS.set(WALL,"1");
     /* signed in: wait for the account's progress to come down from the cloud before judging onboarding (new device) */
     const t0=Date.now();(function wait(){let done=true;try{done=typeof cloudState==="undefined"||cloudOn||cloudState==="error"||cloudState==="toobig"}catch(e){}
       if(!done&&Date.now()-t0<7000){setTimeout(wait,150);return}
@@ -211,7 +239,7 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
       /* Dec 6, 2026 (Bekir): anyone signed in (Google, LinkedIn, Microsoft, Apple, email) goes straight into the site, never stuck on the plan page */
       if(p&&p.role){const nm=okName(p.name)||okName((S.profile||{}).name)||metaName();if(nm)p.name=nm;else delete p.name;finish(p);return}
       if(!okName((S.profile||{}).name)){const nm=metaName();if(nm){S.profile=S.profile||{};S.profile.name=nm;try{myName=nm}catch(e){}try{save()}catch(e){}}}
-      ev("gate_signed_in_straight");open_()})()}).catch(()=>{LS.set(GUEST,"1");open_()});
+      ev("gate_signed_in_straight");open_();here();setTimeout(nextUp,900)})()}).catch(()=>{if(state==="gate")return;LS.set(GUEST,"1");open_()});
   /* failsafe: a signed-in visitor never waits on the loading screen or the plan page */
   setTimeout(()=>{try{if(hasTok()&&state!=="ok"&&!editing)open_()}catch(e){}},9000);
 

@@ -142,3 +142,6 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 ## /schools/ page (Jan 1, 2027)
 - `/schools/` = where TikTok, IG and FB school-list viewers land: search box, grad pay card, "Get my free <school> plan" (`/?plan=`). Built by `python3 tools/schools_build.py` from `social/rankings/data/*.csv` + the scorecard (template `tools/schools_page.html`); never edit `schools/index.html` by hand. noindex on purpose. Never add `millions25.csv` to it before Jan 27 (countdown answer). Test: `tests/schoolspage.test.mjs`.
 - The plain home page keeps Bekir's own first-visit flow (wall, skip as guest, home); never auto-send people from `/` to `/schools/`. Measure with events `schools_open`, `schools_search`, `schools_cta` and source `tiktok`.
+
+## First visit = wall, skip, home, Learn (Bekir, Jan 1, 2027)
+- **"I want them to see the sign up wall ... be able to click skip as a guest, then go to the homepage ... push them towards the learn section."** Code: `js/gate.js` (wall + "what's next" pop-up + "Start here" tag on Learn), head script "First visit wall" in `index.html`. Shows once per device, home page only. Never auto-open a lesson on a new visitor (`js/iabstart.js` is gone for good). Beats the Dec 6 "no wall" rule. Test: `tests/firstvisit.test.mjs`. Numbers: owner stats funnel (`gate_shown`, `gate_guest`, `next_open`, `next_learn`).

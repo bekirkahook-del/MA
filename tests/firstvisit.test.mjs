@@ -25,11 +25,12 @@ test("the real flow in a browser", { skip: !pw && "playwright not installed" }, 
   try {
     await Promise.all([["desktop", "/", null, { width: 1280, height: 800 }], ["phone", "/?utm_source=video&utm_campaign=play", phone + "Safari", P], ["Instagram", "/?utm_source=instagram&utm_campaign=bio", phone + "Instagram 350", P], ["TikTok", "/", phone + "musical_ly BytedanceWebview", P]].map(async ([n, url, ua, size]) => {
       const p = await open(url, ua, size), skip = p.locator("#mwSkip"); await skip.waitFor();
-      await p.waitForTimeout(3500); // longer than any auto-open used to take, and the privacy bar is up
+      await p.waitForTimeout(3500); // longer than any auto-open used to take
       assert.ok(await p.evaluate(() => { const r = document.querySelector("#mwSkip").getBoundingClientRect(), e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return e && e.id === "mwSkip"; }), n + ": skip is on screen and not covered");
+      assert.equal(await p.locator(".ma-cn").count(), 0, n + ": no privacy bar on top of the wall"); assert.ok(await p.locator("#mwNote").isVisible(), n + ": the wall carries the privacy notice");
       assert.equal(await p.locator("#mwGg").count(), /Instagram|TikTok/.test(n) ? 0 : 1, n);
       await skip.click(); await p.locator(".nx").waitFor(); assert.equal(await view(p), "home", n);
-      assert.ok(await p.locator("#overlay").isHidden(), n + ": no lesson opened");
+      assert.ok(await p.locator("#overlay").isHidden(), n + ": no lesson opened"); assert.equal(await p.locator(".ma-cn").count(), 0, n + ": still no bar");
       await p.locator('.nx [data-n="learn"]').click(); await p.waitForTimeout(600); assert.equal(await view(p), "learn", n);
       await p.goto(base + "/"); await p.waitForTimeout(2500); assert.equal(await p.locator("#mkPlan:not([hidden]),.nx").count(), 0, n + ": neither comes back"); assert.equal(await view(p), "home");
       assert.deepEqual(p.errs, [], n); await p.context().close(); }));

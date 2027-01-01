@@ -46,8 +46,10 @@ body.gate-on{overflow:hidden}
 .mw-perks li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#1b9a68;color:#fff;font-size:12px;font-weight:800}
 .mw-b{display:grid;gap:10px}.mw-guest{font:inherit;font-size:16px;font-weight:700;min-height:50px;padding:13px;border:1px solid var(--rule,#D3D9E4);border-radius:6px;background:transparent;color:var(--ink,#13203B);cursor:pointer;width:100%}
 .mw-guest:hover{border-color:var(--ink,#13203B)}.mw-fine{margin:0;font-size:12px;line-height:1.5;text-align:center;color:var(--ink-2,#4A5672)}.mw-fine a{color:inherit}
-@media(max-width:560px){.mw .mp-wrap{justify-content:flex-start;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}.mw .mp-top,.mw .mp-head{margin-bottom:14px}.mw .mp-card{gap:14px;padding:18px 16px}}
+@media(max-width:560px){.mw .mp-wrap{justify-content:flex-start;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}.mw .mp-top,.mw .mp-head{margin-bottom:14px}.mw .mp-card{gap:14px;padding:18px 16px}}
 @media(max-width:560px) and (max-height:700px){.mw-perks{display:none}}
+/* Bekir, Jan 1, 2027: "complete symphony and clear": one thing on screen, nothing showing through */
+#mkPlan.mw{background:var(--paper,#EEF1F5);-webkit-backdrop-filter:none;backdrop-filter:none}.mw-fine button{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .nx{position:fixed;inset:0;z-index:9990;display:grid;place-items:center;overflow:auto;padding:16px 16px 84px;background:rgba(19,32,59,.5);animation:nxF .2s ease-out}
 .nx .c{position:relative;max-width:430px;width:100%;box-sizing:border-box;background:var(--sheet,#fff);color:var(--ink,#13203B);border-radius:10px;padding:22px 20px 14px;box-shadow:0 20px 50px rgba(19,32,59,.3);animation:nxU .28s cubic-bezier(.2,.8,.2,1)}
 .nx h2{font-size:25px;line-height:1.15;letter-spacing:-.02em;text-transform:none;margin:0 0 4px}.nx p{margin:0 0 14px;font-size:15px;color:var(--ink-2,#4A5672)}
@@ -142,7 +144,7 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
       ev("gate_plan_saved");finish(plan)}}
 
   /* ---------- the sign-up wall (signed-out first visit) ---------- */
-  function drawWall(){build();root.classList.add("mw");const app=maInApp(),w=wallHead()||{k:"Free to start",h:"Sign up free to save your progress",p:"Interview prep for banking, private equity, hedge funds and consulting."};
+  function drawWall(){build();root.classList.add("mw");const app=maInApp(),w=wallHead()||{k:"Free to start",h:"Sign up free to save your progress",p:"Interview prep for banking, private equity, hedge funds and consulting."},gpc=navigator.globalPrivacyControl||navigator.doNotTrack==="1";
     /* Google blocks its sign-in inside Instagram / TikTok / Facebook browsers, so only email shows there */
     root.innerHTML=`<div class="mp-wrap">
       <div class="mp-top"><div class="mp-brand">M<span>&amp;</span>A Prep</div><button type="button" class="mp-in" id="mwIn">Sign in</button></div>
@@ -152,12 +154,15 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
           <button type="button" class="mp-go" id="mwUp">Sign up with email</button>
           <button type="button" class="mw-guest" id="mwSkip">Skip, continue as a guest →</button></div>
         <p class="mp-msg" id="mwMsg" role="alert" hidden></p>
-        <p class="mw-fine">No card needed. By signing up you confirm you're 13 or older and agree to the <a href="/terms/" target="_blank" rel="noopener">Terms</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</p></div></div>`;
+        <p class="mw-fine">No card needed. By signing up you confirm you're 13 or older and agree to the <a href="/terms/" target="_blank" rel="noopener">Terms</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+        ${LS.get("ma-notice")?"":`<p class="mw-fine" id="mwNote">No ad cookies. We save progress in your browser and count anonymous visits. ${gpc?"Your browser's privacy signal is on, so counting is off. ":""}<a href="/cookies/" target="_blank" rel="noopener">Cookie policy</a>${gpc?"":` · <button type="button" id="mwNo">Don't count me</button>`}</p>`}</div></div>`;
+    document.querySelectorAll(".ma-cn").forEach(e=>e.remove());
     const $=q=>root.querySelector(q),say=t=>{const m=$("#mwMsg");m.hidden=!t;m.textContent=t||""};
     const auth=m=>{LS.set("ma-gw-from","wall");if(window.maOpenAuth)maOpenAuth(m);else say("Sign-up is still loading. Try again in a second.")};
+    if($("#mwNo"))$("#mwNo").onclick=e=>{LS.set("ma-notrack","1");e.target.replaceWith("Not counting you")};
     $("#mwIn").onclick=()=>{ev("gate_signin");auth("in")};
     $("#mwUp").onclick=()=>{ev("gate_signup_open");auth("up")};
-    $("#mwSkip").onclick=()=>{LS.set(WALL,"1");LS.set(GUEST,"1");ev("gate_guest");open_();try{origShowTab("home")}catch(e){}
+    $("#mwSkip").onclick=()=>{LS.set(WALL,"1");LS.set("ma-notice","1");LS.set(GUEST,"1");ev("gate_guest");open_();try{origShowTab("home")}catch(e){}
       const card=window.MA_PLAN_PARAM&&document.querySelector(".sp-card");/* school link: their school is already filled in on this card */
       if(card)card.scrollIntoView({block:"start"});else{scrollTo(0,0);setTimeout(nextUp,900)}here()};
     const gg=$("#mwGg");if(gg)gg.onclick=async()=>{const sbc=window.MA_AUTH&&MA_AUTH.sb;if(!sbc){say("Sign-up is still loading. Try again in a second.");return}
@@ -231,7 +236,7 @@ body.gate-on .gw-tc,body.gate-on .gw-ov,body.gate-on .gw-bar,body.gate-on .ej-g,
   const A=window.MA_AUTH;
   (A&&A.ready?A.ready:Promise.resolve(null)).then(s=>{signed=!!s;
     if(!s){if(state==="gate")return;LS.set(GUEST,"1");state="ok";hide();return}
-    LS.del(GUEST);LS.set(WALL,"1");
+    LS.del(GUEST);if(window.MA_WALL)LS.set("ma-notice","1");LS.set(WALL,"1");
     /* signed in: wait for the account's progress to come down from the cloud before judging onboarding (new device) */
     const t0=Date.now();(function wait(){let done=true;try{done=typeof cloudState==="undefined"||cloudOn||cloudState==="error"||cloudState==="toobig"}catch(e){}
       if(!done&&Date.now()-t0<7000){setTimeout(wait,150);return}

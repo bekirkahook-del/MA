@@ -1,0 +1,11 @@
+# ATHENA report, Jan 2, 2027: SCHEDULED
+- **Made:** gs-pennsylvania ("Jake said Penn State beats Wharton. Wharton is #1 in America."), 30.6 s, build 34c301f2. Bank take with ZEUS's local cut, 0 credits.
+- **Fixes:**
+  - Replaced ZEUS's 8 flat color cards with 8 typed reveal boards (`../boards.py`, ranks read from `usnews2027.csv`: Bucknell T-129 up to Wharton #1). The board is set lower so the "Jake is fictional" label no longer covers its title.
+  - own_brand set to false.
+- **QA:** all pass.
+- **Blind judge:** 100 (no fails).
+- **Posts:** TikTok 499199845 (6:00 PM), IG Reel 499200147 and FB Reel 499200402 (6:10 PM). First comment mnaprep.com/play. Checked with getScheduledPosts first; no duplicate.
+- **List backup:** 4:55 PM private schools (495274766 / 495573308) and 7:05 PM bank CEO pay (492668654 / 492668691) are present.
+- **Credits:** 0.
+- **Code:** preflight now warns when a flat color "board" shot is held over 1.8 s, the same pattern that failed QA on Jan 1 and Jan 2.

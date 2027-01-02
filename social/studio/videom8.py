@@ -2952,6 +2952,10 @@ def analyze(path, auto=True, words=None):
     for k, s in enumerate(shots):
         if s.get('type') == 'color' and s.get('todo'):   # APOLLO Dec 29: 10 'todo' color shots = 12 s of blank screen
             F('E1', f'shot {k} is a color shot still marked todo ("{str(s["todo"])[:40]}"): nothing on screen', 'add the card it describes, then delete "todo"')
+        if s.get('type') == 'color' and s.get('board') and sec[k + 1] - sec[k] > 1.8:
+            # ATHENA Jan 1 + Jan 2: ZEUS rank reveals as flat color shots failed "picture band moves" at render time
+            Wn('E1', f'shot {k} is a flat color board ("{str(s["board"])[:30]}") held {sec[k + 1] - sec[k]:.1f}s: the QA band gate will fail it',
+               'draw it as a rankboard still with move push (see social/godsquad/2027-01-02/boards.py)')
         if s.get('punch') is not None:
             s['punch_rel'] = clock(s['punch']) - sec[k]
     caps = engine.chunk_captions(words, spec.get('captions', {}), total, sec[1:-1])

@@ -29,7 +29,7 @@
 | Owner stats | `js/admin.js` (`#stats`) + `js/statspro.js` (alerts, pace, Core Web Vitals, retention, source quality) | `netlify/functions/stats.mjs`, `owner-accounts.mjs` |
 | Search | `js/search.js`, `js/guideidx.js` | built by `tools/guideidx.py` |
 | Guides (SEO) | `guides/`, `guides/_src/*.py` | `tools/toc.py`, `tools/seo_boost.py`, `tools/llms_build.py`, `tools/calcs_inject.py` + `js/calc.js` |
-| Internship + search fund guides | `guides/_src/career_build.py` (runs `searchfunds.py`, `int_front.py`, `int_corp.py`, `int_age.py`, `int_offer.py`, `firms_banks.py`, `firms_buyside.py`, `firms_consulting.py`), helpers `guides/_src/careerkit.py`, links from older guides `guides/_src/career_links.py` | live openings tables `js/openings.js` read `data/wire.json` |
+| Internship + search fund guides | `guides/_src/career_build.py` (runs every `searchfunds*.py`, `int_*.py` and `firms_*.py` in that folder), closed-job checker `tools/career_linkcheck.py`, helpers `guides/_src/careerkit.py`, links from older guides `guides/_src/career_links.py` | live openings tables `js/openings.js` read `data/wire.json` |
 | School pay data | `guides/_src/scorecard.json`, `guides/_src/scorecard_schools.txt` | `tools/scorecard_extract.py` -> `tools/school_pay.py` (210 school pages, `/guides/finance-major-salary-by-school/`), test `tests/schoolpay.test.mjs` |
 | School hiring, nearby banks, class size | `guides/_src/outcomes.json`, `guides/_src/bankoffices.json`, `guides/_src/degrees.json` | `tools/school_deep_data.py` -> `tools/school_deep.py` (210 `*-investment-banking` pages), test `tests/schooldeep.test.mjs` |
 | Excel templates | `tools/templates_build.py`, `tools/excel_hub_build.py` | `templates/*.xlsx` |

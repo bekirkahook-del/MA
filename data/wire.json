@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T16:53:34Z",
+  "updated": "2027-01-02T16:58:00Z",
   "TICKER_DATE": "Nov 20",
   "TICKER": [
     [
@@ -109,17 +109,17 @@
     ]
   ],
   "RECAP": {
-    "d": "Dec 30",
-    "t": "Dec 30 close: S&P 500 7,331.44, down 0.8%; Dow 49,962.51, down 1%; Nasdaq Composite 24,729.82, down 0.8%; Russell 2000 2,645.17, down 1.5%. Volume, the VIX and yields were not reported in the source read (AP index table via ABC News). The Dec 31 close was not found this run."
+    "d": "Dec 31",
+    "t": "Dec 31 close: S&P 500 7,265.61, down 0.9% (fourth straight loss); Dow 49,520.78, down 0.9%; Nasdaq Composite 24,493.17, down 1%; Russell 2000 2,621.44, down 0.9%. Full-year 2026: S&P 500 up 6.1%, Dow up 3%, Nasdaq up 5.4%, Russell 2000 up 5.6%. The 10-year Treasury yield rose to 5.21% from 5.06%; US crude settled up 5.9% at $80.87. The VIX was not reported in the sources read. Jan 1 markets were closed."
   },
   "CAL": [
     [
-      "Fri Jan 1",
-      "New Year's Day: markets closed",
-      "Friday, January 1 is a global market holiday for New Year's Day.",
+      "Wed Jan 6",
+      "Earnings: Cal-Maine; Constellation Brands",
+      "Cal-Maine Foods (CALM) reports before the open on Wed Jan 6. Constellation Brands (STZ) reports after the close Jan 6 per one headline, with its call Jan 7 at 8:00am ET; the source lists conflicting dates. Penguin Solutions (PENG) reports after the close Tue Jan 5. All dates tentative.",
       [
-        "Newsquawk weekly calendar, Dec 28-Jan 1",
-        "https://www.newsquawk.com/headlines/weekly-economic-calendar-28th---1st-january-2027"
+        "Finviz, the week ahead: December jobs report kicks off 2027",
+        "https://finviz.com/news/437086/the-week-ahead-december-jobs-report-kicks-off-2027"
       ]
     ],
     [
@@ -186,8 +186,40 @@
       "https://www.atlas-stocks.com/calendar/earnings/next-week"
     ]
   ],
-  "NEWS_DATE": "Jan 1, 2027",
+  "NEWS_DATE": "Jan 2, 2027",
   "NEWS": [
+    {
+      "k": "Markets",
+      "d": "Dec 31",
+      "h": "S&P 500 ends 2026 up 6.1% after a fourth straight loss, closing at 7,265.61 as oil and yields rise",
+      "w": "The S&P 500 fell 65.83 points (0.9%) to 7,265.61, the Dow fell 441.73 (0.9%) to 49,520.78, the Nasdaq Composite fell 236.65 (1%) to 24,493.17 and the Russell 2000 fell 23.73 (0.9%) to 2,621.44 on Dec 31. For 2026 the S&P 500 gained 6.1%, its weakest year since 2022, the Dow 3%, the Nasdaq 5.4% and the Russell 2000 5.6% (AP index table via ABC News; StockAnalysis attributes the drop to higher oil and rising Treasury yields).",
+      "m": "A year of single-digit gains after a rate-hike cycle shows how much discount rates, not just earnings, set equity valuations, the same logic that drives DCF and LBO models.",
+      "a": "Interview point: the S&P 500 rose 6.1% in 2026 while the 10-year yield climbed from 4.18% to 5.21%. How would that rate move change valuation multiples?",
+      "s": [
+        [
+          "How major US stock indexes fared Thursday 12/31/2026 (AP via ABC News)",
+          "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-thursday-12312026-139288967"
+        ],
+        [
+          "S&P 500 ends 2026 up 6.1% in weakest year since 2022 (StockAnalysis)",
+          "https://stockanalysis.com/news/sp-500-ends-2026-weakest-year-since-2022/"
+        ]
+      ]
+    },
+    {
+      "k": "Economy",
+      "d": "Dec 31",
+      "h": "10-year Treasury yield jumps to 5.21%, highest since mid-October, as oil surges 5.9% to $80.87",
+      "w": "The 10-year yield rose from 5.06% to 5.21% on Dec 31, its highest since mid-October, versus 4.18% at the end of 2025. US crude settled up 5.9% at $80.87 after a New York Times report that President Trump was weighing new strikes on Iran (StockAnalysis, a single source).",
+      "m": "Higher long-term yields raise the discount rate and the cost of debt, which lowers what buyers can pay in LBOs and what a DCF says a company is worth.",
+      "a": "Interview point: the 10-year yield is above 5%. What happens to an LBO's debt capacity and the price a sponsor can pay?",
+      "s": [
+        [
+          "S&P 500 ends 2026 up 6.1% in weakest year since 2022 (StockAnalysis)",
+          "https://stockanalysis.com/news/sp-500-ends-2026-weakest-year-since-2022/"
+        ]
+      ]
+    },
     {
       "k": "Markets",
       "d": "Dec 30",
@@ -413,73 +445,41 @@
           "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/"
         ]
       ]
-    },
-    {
-      "k": "M&A",
-      "d": "Dec 21",
-      "h": "Capital One agrees to buy Cars.com for $17 a share in cash, about $993M",
-      "w": "Capital One agreed to acquire Cars.com for $17.00 per share in cash, about $993 million in equity value, and Cars.com shares jumped about 32% (StockTitan). The deal is expected to close in Q1 2027 (Motley Fool).",
-      "m": "A cash bid at a large premium shows how a strategic buyer pays for a data-rich marketplace, and the target's stock jumps toward the offer price.",
-      "a": "Interview point: explain why a target trades just under the offer price until closing (deal risk and time value).",
-      "s": [
-        [
-          "Stock Market Today, Dec 21, 2026 (StockTitan)",
-          "https://www.stocktitan.net/articles/stock-market-today-live-december-21-2026"
-        ],
-        [
-          "Stock Market Midday, Dec. 21 (Motley Fool)",
-          "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/"
-        ]
-      ]
-    },
-    {
-      "k": "Banks",
-      "d": "Dec 18",
-      "h": "Goldman Sachs set to finish 2026 atop the M&A league table as global deal value hits $5.61T",
-      "w": "Global M&A value is $5.61 trillion year to date, up 9% from the same period of 2025 per Mergermarket, and Goldman Sachs leads the M&A league table after the fastest climb to $1 trillion on record in June. JPMorgan leads overall by investment banking fees, and 77 deals of $10B or more made up 34% of deal value per WSJ (The Daily Upside, Dec 18).",
-      "m": "League tables rank banks by advised deal value, which drives where analysts want to work and how banks pitch themselves to clients.",
-      "a": "Interview point: know who leads M&A advisory (Goldman) versus total fees (JPMorgan).",
-      "s": [
-        [
-          "Goldman Sachs poised to close out 2026's M&A boom on top (The Daily Upside)",
-          "https://www.thedailyupside.com/finance/banking/goldman-sachs-poised-to-close-out-2026s-ma-boom-on-top/"
-        ]
-      ]
     }
   ],
   "NEWS_QUIZ": [
     [
-      "The Russell 2000 fell 1.5% on Dec 30 while the S&P 500 fell 0.8%. Why might rising policy rates hit small caps harder?",
+      "The 10-year Treasury yield rose to 5.21% on Dec 31, up from 4.18% at the end of 2025. In a DCF, what does a higher discount rate do to enterprise value, all else equal?",
       [
-        "They rely more on floating-rate debt",
-        "They pay no interest",
-        "They hold more cash than large caps",
-        "Rates only affect banks"
-      ],
-      0,
-      "Smaller firms often borrow at floating rates, so higher policy rates raise their interest costs faster."
-    ],
-    [
-      "The 10-year Treasury yield was 5.04% on Dec 28. In a DCF, what does a higher discount rate do to enterprise value, all else equal?",
-      [
-        "Lowers it",
-        "Raises it",
-        "Has no effect",
-        "Doubles terminal growth"
+        "It lowers it",
+        "It raises it",
+        "No change",
+        "It doubles it"
       ],
       0,
       "Future cash flows are discounted more heavily, so present value falls."
     ],
     [
-      "Ares is taking XPLR Infrastructure private at $11 a unit, about double its last close. What is a take-private?",
+      "The S&P 500 rose 6.1% in 2026 and the Russell 2000 rose 5.6%. What does an index's 'year-to-date return' measure?",
       [
-        "A buyer acquires all public shares and delists the company",
-        "A company issues new shares",
-        "A company spins off a unit",
-        "A bank lends against stock"
+        "Price change from the prior year-end close",
+        "Dividends only",
+        "Trading volume",
+        "Earnings growth"
       ],
       0,
-      "A take-private buys out public shareholders so the company is no longer listed."
+      "It compares the latest level with the prior year's closing level."
+    ],
+    [
+      "US crude settled up 5.9% at $80.87 on Dec 31. Which kind of company's costs rise most when oil jumps?",
+      [
+        "Airlines",
+        "Banks",
+        "Software firms",
+        "Asset managers"
+      ],
+      0,
+      "Fuel is a major cost for airlines, so higher oil squeezes margins."
     ]
   ],
   "DEALS_DATE": "Dec 29, 2026",

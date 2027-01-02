@@ -113,9 +113,9 @@ test("the fact check fixes false sentences, and nothing else gets through", asyn
   assert.equal(sent.length, 3); assert.equal(j.result.slides[1].h, "A lower price lifts returns"); assert.equal(j.left, 99 - uses);
 });
 
-test("what the market believes and what could go wrong are not 'corrected'", () => {
+test("what the market believes and what we'd ask are not 'corrected'", () => {
   const T = { table: { head: ["The market thinks", "We think"], rows: [["The churn spike is permanent", "Churn is back to 3.2%"]] }, b: [], notes: "" };
-  for (const type of ["variant", "wrong", "risks", "diligence"]) assert.deepEqual(textRefs(T, type).map(([o, k]) => o[k]), ["Churn is back to 3.2%"], type);
+  for (const type of ["variant", "diligence"]) assert.deepEqual(textRefs(T, type).map(([o, k]) => o[k]), ["Churn is back to 3.2%"], type);
   assert.equal(textRefs(T, "options").length, 2); assert.equal(textRefs(T, "options")[1][3], "We think");
   const p = { text: IB, q: "", track: "ib", model: null }, refs = textRefs(T, "options"); assert.equal(useFixes(p, refs, { fixes: [{ line: 2, why: "", text: "(We think) Churn has eased" }] }), 1); assert.equal(T.table.rows[0][1], "Churn has eased", "the column name isn't copied into the cell");
 });
@@ -176,6 +176,20 @@ test("stock desks take their multiples from the case's range the same way every 
     assert.match(prompts.facts(p), /top of the range for Bull, the midpoint for Base and the bottom for Bear/, track); }
   const p = parseInput({ action: "storyline", track: "er", text: CASE, n: 8 });
   for (const t of [prompts.storyline(p), prompts.slides({ ...p, deck: DECK, idx: [1] })]) { assert.match(t, /Good news for the call is never a risk to it/); assert.doesNotMatch(t, /in both directions/); }
+});
+
+test("a risk that gives one group's figure to the other is read and fixed, but is marked as something that only might happen", () => {
+  const text = "Larkspur Fitness (made up) runs 210 gyms. The 64 gyms under three years old earn an 18% margin and older gyms earn 31%. ".repeat(3);
+  const bad = "Newer gyms keep trailing older gyms' 18% margin", good = "Newer gyms keep trailing older gyms' 31% margin";
+  for (const type of ["wrong", "risks"]) {
+    const T = { table: { head: ["What would prove us wrong", "How we'd see it"], rows: [[bad, "Quarterly margin update"]] }, b: [], notes: "" }, refs = textRefs(T, type);
+    assert.equal(refs.length, 2); assert.equal(refs[0][3], "Could go wrong"); assert.equal(refs[1][3], "How we'd see it");
+    assert.equal(useFixes({ text, q: "", track: "hf", model: null }, refs, { fixes: [{ line: 1, why: "", text: `(Could go wrong) ${good}` }] }), 1);
+    assert.equal(T.table.rows[0][0], good, "the marker isn't copied into the cell");
+  }
+  for (const track of ["hf", "er"]) { const p = parseInput({ action: "storyline", track, text: CASE, n: 8 });
+    assert.match(prompts.slides({ ...p, deck: DECK, idx: [1] }), /never put one group's figure on the other/, track);
+    assert.match(prompts.proof({ ...p, lines: ["x"] }), /never change one because it hasn't happened/, track); }
 });
 
 test("calculated results reach the prompts, and assumptions are called assumptions", () => {

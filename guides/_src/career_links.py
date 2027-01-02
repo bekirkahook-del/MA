@@ -35,6 +35,37 @@ LINKS |= {
     "corporate-finance-vs-investment-banking": f"Many corporate finance seats hire later than banks. See {A('corporate-finance-internship', 'corporate finance internships')} and {A('finance-rotational-programs', 'finance rotational programs')}.",
     "corporate-banking-vs-investment-banking": f"See {A('corporate-banking-internship', 'corporate banking internships')} for pay, dates and how to get one.",
 }
+# every firm guide gets links from the type pages its readers come from (only pages that exist)
+N = {"jpmorgan": "JPMorgan", "pjt-partners": "PJT Partners", "perella-weinberg": "Perella Weinberg", "rbc": "RBC", "ubs": "UBS", "de-shaw": "D. E. Shaw", "imc": "IMC", "kkr": "KKR",
+     "pimco": "PIMCO", "t-rowe-price": "T. Rowe Price", "pwc": "PwC", "ey": "EY", "kpmg": "KPMG", "rsm": "RSM", "bdo": "BDO", "lek": "L.E.K.", "pnc": "PNC", "us-bank": "U.S. Bank",
+     "alvarez-and-marsal": "Alvarez and Marsal", "houlihan-lokey": "Houlihan Lokey", "blackrock": "BlackRock", "bank-of-america": "Bank of America", "mckinsey": "McKinsey", "bcg": "BCG", "federal-reserve": "Federal Reserve"}
+FIRMS = {
+    "investment-banking-internship": "houlihan-lokey moelis pjt-partners centerview perella-weinberg guggenheim william-blair rbc ubs barclays deutsche-bank baird raymond-james piper-sandler",
+    "restructuring-internship": "houlihan-lokey pjt-partners moelis perella-weinberg guggenheim lazard evercore alvarez-and-marsal",
+    "sophomore-finance-internships": "goldman-sachs jpmorgan centerview moelis guggenheim bridgewater bain-capital ares blue-owl",
+    "private-equity-internship": "blackstone kkr apollo bain-capital carlyle ares blue-owl",
+    "hedge-fund-internship": "citadel point72 bridgewater de-shaw two-sigma",
+    "quant-internship": "jane-street de-shaw two-sigma hudson-river-trading optiver susquehanna imc",
+    "sales-and-trading-internship": "goldman-sachs jpmorgan jane-street optiver susquehanna imc rbc barclays",
+    "asset-management-internship": "blackrock fidelity vanguard t-rowe-price pimco state-street northern-trust",
+    "wealth-management-internship": "fidelity vanguard charles-schwab northern-trust raymond-james baird",
+    "private-credit-internship": "ares blue-owl apollo blackstone carlyle bain-capital",
+    "finance-internship-after-graduation": "accenture t-rowe-price pimco vanguard fidelity pnc",
+    "corporate-finance-internship": "capital-one american-express bloomberg state-street",
+    "corporate-banking-internship": "pnc truist us-bank wells-fargo bank-of-america citi",
+    "risk-management-internship": "capital-one state-street federal-reserve truist american-express",
+    "consulting-internship": "accenture oliver-wyman lek kearney alvarez-and-marsal grant-thornton rsm bdo",
+    "accounting-internship": "deloitte pwc ey kpmg grant-thornton rsm bdo",
+    "finance-internships": "blackrock vanguard capital-one bridgewater pimco guggenheim hudson-river-trading",
+}
+for page, firms in FIRMS.items():
+    have = [x for x in firms.split() if (G / f"{x}-internship" / "index.html").exists()]
+    if have and (G / page / "index.html").exists() and page not in LINKS:
+        LINKS[page] = "Guides by firm: " + ", ".join(A(x + "-internship", N.get(x, x.replace("-", " ").title())) for x in have) + "."
+if (G / "search-fund-europe" / "index.html").exists():
+    LINKS["how-to-start-a-search-fund"] = f"Outside the US? See {A('search-fund-europe', 'search funds in Europe')}."
+    LINKS["search-fund-returns"] = f"European funds have their own numbers: {A('search-fund-europe', 'search funds in Europe')}."
+LINKS = {k: v for k, v in LINKS.items() if (G / k / "index.html").exists()}
 BLOCK = re.compile(r'<p class="careerlink"[^>]*>.*?</p>\n?', re.S)
 
 n = 0

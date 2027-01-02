@@ -8,6 +8,11 @@ Built by career_build.py together with the other internship pages.
 """
 from careerkit import a, card, mail, ol, openings, p, problem, qa, script_block, sources, tbl, ul
 
+
+def ext(src, text):
+    """Link to a firm's own job posting from a source tuple."""
+    return f'<a href="{src[1]}" rel="noopener">{text}</a>'
+
 SIFT = ("Sifter, list of open finance roles (December 21, 2026)", "https://github.com/sifterfinance/finance-internships")
 
 # ---- Bain Capital
@@ -64,9 +69,13 @@ VG_IN = ("Internships.com, Vanguard listings", "https://www.internships.com/c/va
 VG_FI = ("Extern, summer 2027 finance internship guide", "https://www.extern.com/post/finance-internships-summer-2027-guide")
 VG_BL = ("UNC Charlotte, Vanguard Business Leadership internship copy", "https://hireaniner.charlotte.edu/jobs/9bb6689a70fb2ebf086841bec8cc9721")
 VG_CR = ("Vanguard, Client Relationship Associate", VGW + "vanguard_external/job/Client-Relationship-Associate_182668")
-VG_TL = ("Vanguard, Technology Leadership Program", "https://www.vanguardjobs.com/job/23726843/technology-leadership-program-application-development-pa-malvern-pa/")
+VG_RA = ("Vanguard, College to Corporate Risk and Security Analyst, Charlotte", VGW + "vanguard_external/job/Charlotte-NC/College-to-Corporate-IT-Internship---Risk---Security---Analyst---NC-_181764")
+VG_RE = ("Vanguard, College to Corporate Risk and Security Engineer, Dallas", VGW + "vanguard_external/job/DallasFt-Worth-TX/College-to-Corporate-IT-Internship---Risk---Security---Engineer_181851")
+VG_AP = ("Vanguard, College to Corporate Application Development, Charlotte", VGW + "vanguard_external/job/Charlotte-NC/College-to-Corporate-IT-Internship-Application-Development--NC-_182781")
+VG_TO = ("Vanguard, College to Corporate Technology Operations, Malvern", VGW + "vanguard_external/job/Malvern-PA/College-to-Corporate-IT-Internship---Technology-Operations--PA-_181788")
+VG_TR = ("Vanguard, Technology Leadership Program, Risk and Security Analyst, Charlotte", VGW + "vanguard_external/job/Charlotte-NC/Technology-Leadership-Program---Risk---Security-Analyst--NC-_181760")
+VG_TD = ("Vanguard, Technology Leadership Program, Data Analyst, Malvern", VGW + "vanguard_external/job/Malvern-PA/Technology-Leadership-Program---Data---Analytics--Analyst----PA_180088-1")
 VG_CO = ("Vanguard, 2027 spring and summer co-op, Malvern", VGW + "vanguard_external/job/XMLNAME-2027-Spring-Summer-Co-op-Opportunities---Malvern-Philly_182371-1")
-VG_RD = ("Inroad, Vanguard open and closed roles", "https://www.the-inroad.com/companies/vanguard")
 VG_EX = ("Extern, Vanguard internship guide", "https://www.extern.com/post/vanguard-internship-guide")
 
 # ---- T. Rowe Price
@@ -110,6 +119,7 @@ SS_AL = ("State Street, Alpha Summer Internship 2027", SSW + "State-Street-Alpha
 SS_DI = ("State Street, Data Intelligence Summer Internship 2027", "https://careers.statestreet.com/global/en/job/STSTGLOBALR802496EXTERNALENGLOBAL/State-Street-Product-Team-Data-Intelligence-Summer-Internship-2027")
 SS_AI = ("Sifter, State Street AI Risk Governance internship", "https://sifter.finance/jobs/role/state-street-state-street-enterprise-risk-management-ai-risk-governance-summer-inte-cc5ff68c")
 SS_CR = ("State Street, Sales Enablement internship, Charles River", SSW + "Sales-Enablement--Summer-internship---CRD_R-802510")
+SS_PJ = ("State Street, Project Manager internship, Charles River", SSW + "Burlington-Massachusetts/Project-Manager---Summer-Internship-CRD_R-802513")
 SS_IX = ("State Street, Index Strategy Analyst internship", SSW + "State-Street-Investment-Management---Index-Strategy-Analyst---2027-Summer-Internship_R-800658")
 SS_DE = ("State Street, Data Engineering and Product intern, January to June 2027", SSW + "Data-Engineering---Product--Technology-Intern---Full-time-Internship--Jan---June-2027-_R-801276")
 SS_FS = ("State Street, Full Stack Development intern, January to June 2027", "https://statestreet.wd1.myworkdayjobs.com/global/job/full-stack-development-intern--full-time-internship--jan---june-2027-_r-801232")
@@ -140,7 +150,7 @@ GUIDES = [
                  ["Real Estate", "Strong academic record. The posting names no class year", "Real estate investing work with the Boston team", "Nov 20, 2026"],
              ])
              + p("All four are 10 weeks, start in June 2028, sit in Boston, and list an expected weekly base salary of $2,100. That is $21,000 for the summer before tax. Multiply by 52 and it equals about $109,200 a year. The private equity posting says a full-time offer would begin in July 2029.",
-                 "All four were live on the firm's own board on December 22, 2026.")),
+                 "All four were live on the firm's own board on January 2, 2027.")),
             ("The window moved up by six weeks",
              p("The summer 2027 programs went live on January 2, 2026. A third-party guide says they were closed by early February. The summer 2028 programs went live in November instead.",
                "None of the four postings prints a deadline. If last cycle is a guide, these stay open for weeks, not months.",
@@ -156,10 +166,10 @@ GUIDES = [
              card("Junior, age 20: this class is full, so go around", [
                  "Summer 2027 is closed and summer 2028 is built for people graduating a year after you.",
                  "The normal second route is a summer in banking, credit or restructuring, then private equity a year or two after college.",
-                 f"Spend this week on seats that still exist: {a('junior-year-finance-internships', 'what is open to juniors now')} and {a('private-credit-internship', 'private credit internships')}.",
+                 f"Spend your time on seats that still exist: {a('junior-year-finance-internships', 'what is open to juniors now')} and {a('private-credit-internship', 'private credit internships')}.",
                  "The Real Estate posting names no class year. Its summer is 2028, though, after you graduate. Ask before you spend an evening on it."], tag="Class of 2028")
              + card("Senior, age 21: skip the internships and read the main board", [
-                 "In mid December the board listed an Analyst job in asset-based finance in Boston, opened December 15, 2026. Read the experience line before you apply.",
+                 "On January 2 the board still listed an Analyst job in asset-based finance in Boston, opened December 15, 2026. Read the experience line before you apply.",
                  f"For the usual path into deals, use {a('full-time-investment-banking-recruiting', 'full-time banking recruiting')}."], tag="Class of 2027")
              + card("Sophomore, age 19: this is your page, and it is this month", [
                  "Apply to the track you can defend in one minute. A 3.6 is the printed line for Credit and Special Situations.",
@@ -183,7 +193,7 @@ GUIDES = [
              + p("Swap in your own story: what the jobs share, how they differ, proof you felt it.")),
             ("Open and upcoming right now",
              openings(firm=r"bain cap|kkr|blackstone|general atlantic", limit=8)
-             + p("If a Bain Capital line above still says \"expected\", go by the firm's own board. All four summer 2028 jobs were up on December 22, 2026.")),
+             + p("If a Bain Capital line above still says \"expected\", go by the firm's own board. All four summer 2028 jobs were up on January 2, 2027.")),
             ("Sources", sources(
                 (*BC_PE, "pay, dates, class year, training week and assessment"), (*BC_CR, "GPA line, any major, Credit Committee"),
                 (*BC_SS, "GPA line and tasks"), (*BC_RE, "no class year named"), (*BC_BD, "roles listed"),
@@ -208,7 +218,7 @@ GUIDES = [
         h1="Carlyle internship: there is no single program, so here is how to catch one",
         title="Carlyle Internship: Dates, Pay and How to Apply | M&A Prep",
         desc="Carlyle has no single summer class. Each team posts its own internship, sometimes for under three weeks. Past dates, posted pay, and what to do now.",
-        short="The Carlyle internship is not one program. Each team posts its own job on its own date. The summer 2027 Client Solutions job in New York opened October 20, 2026, paid $7,000 to $7,500 a month, and was gone by November 6. We found no US internship open in late December 2026.",
+        short="The Carlyle internship is not one program. Each team posts its own job on its own date. The summer 2027 Client Solutions job in New York opened October 20, 2026, paid $7,000 to $7,500 a month, and was gone by November 6. We found no US internship on its board on January 2, 2027.",
         lede=["People search for the Carlyle internship as if there were one front door. There is not. Other big private equity firms open one summer class on one day. At Carlyle, a single team decides it wants an intern, posts the job, fills it and takes it down.",
               "So you cannot plan around one date. You have to be set up to see a posting in its first few days. This page shows what has been posted before and how to set that up."],
         sections=[
@@ -235,7 +245,7 @@ GUIDES = [
                 "Keep one resume ready for investing teams and one for client teams. Change the top third only.",
                 "Found the job on another site? Look it up on Carlyle's own board before you give any details. The firm warns that its people do not contact candidates from personal email addresses or start interviews by text message.")),
             ("Which year are you?",
-             tbl(["You are", "What Carlyle offers you today", "Best move this week"], [
+             tbl(["You are", "What Carlyle offers you now", "Best move this week"], [
                  ["<b>Junior, 20</b><br>graduating 2028", "Nothing listed for summer 2027 in the US. The one we saw for your class closed in November", f"Apply to credit, valuation and client teams elsewhere. Start at {a('junior-year-finance-internships', 'junior internships still open')}, and keep checking Carlyle through March"],
                  ["<b>Senior, 21</b><br>graduating 2027", "A two-year Direct Lending associate job for summer 2027 is posted at $150,000, but it needs two to three years of experience. It is not for new graduates", f"Aim for a credit analyst or banking seat now and treat that posting as your 2029 plan. See {a('finance-jobs-without-internship', 'full-time jobs without an internship')}"],
                  ["<b>Sophomore, 19</b><br>graduating 2029", "Nothing listed for summer 2028 yet. Past jobs opened anywhere from 8 to 18 months early", "Start the alert now, then check twice a week from September 2027"],
@@ -257,13 +267,13 @@ GUIDES = [
              p("If Carlyle has a dated job, it shows here. If not, these are the closest private equity and credit names that do.")
              + openings(firm=r"carlyle|kkr|blackstone|bain cap|general atlantic", limit=8)),
             ("Sources", sources(
-                (*CG_BD, "no US internships in the copy read December 22, 2026"), (*CG_CS, "summer 2027 job, pay and requirements"),
+                (*CG_BD, "no US internships when read on January 2, 2027"), (*CG_CS, "summer 2027 job, pay and requirements"),
                 (*CG_JB, "opening date, removal date, London six-month internship, fraud notice"), (*CG_IR, "summer 2025 investor relations job"),
                 (*CG_GC, "summer 2024 credit job and pay"), (*CG_DL, "pay and experience for the associate job"),
                 (*CG_FI, "three segments"), (*CG_UI, "2024 posting dates, Collegiate Series numbers, candidate reports"))),
         ],
         faqs=[
-            ("Does Carlyle have a summer 2027 internship?", "It had at least one. The Client Solutions Group job in New York opened October 20, 2026 and was no longer listed by November 6. We found no US internship on the board in late December."),
+            ("Does Carlyle have a summer 2027 internship?", "It had at least one. The Client Solutions Group job in New York opened October 20, 2026 and was no longer listed by November 6. We found no US internship on the board on January 2, 2027."),
             ("When do Carlyle summer 2028 internships open?", "Carlyle gives no date. Past postings came 8 to 18 months before the summer, and the last two were gone by early November. Check often now and twice a week in September and October 2027."),
             ("How much do Carlyle interns make?", "The summer 2027 Client Solutions posting listed $7,000 to $7,500 a month. An older summer 2024 credit posting used a $100,000 yearly rate, about $1,923 a week."),
             ("What GPA do you need for Carlyle?", "Both the 2024 credit posting and the 2027 client posting preferred 3.5 or higher. Preferred is not the same as required, but expect many applicants above it."),
@@ -279,7 +289,7 @@ GUIDES = [
         h1="Ares internship: several windows a year, and you get one group",
         title="Ares Management Internship: 2027 and 2028 Dates | M&A Prep",
         desc="Ares hires interns in rounds. The summer 2028 investing round closed December 16, 2026. See every past window, the six groups, and what is still open for 2027.",
-        short="The Ares internship opens in rounds, not once a year. The summer 2028 round for investing groups ran only November 30 to December 16, 2026 and is closed. More groups usually post around March and August. One summer 2027 job, in marketing in New York, was still open on December 22, 2026.",
+        short="The Ares internship opens in rounds, not once a year. The summer 2028 round for investing groups ran only November 30 to December 16, 2026 and is closed. More groups usually post around March and August. One summer 2027 job, in marketing in New York, is open until January 31, 2027.",
         lede=["The Ares internship works differently from most summer programs in one useful way: missing the first round does not end your year. Ares says US applications usually come at three points, starting as early as January, then around March and August.",
               "The catch is that each round is for different teams, and you can interview with only one group. So choose the group before you worry about the date."],
         sections=[
@@ -293,10 +303,10 @@ GUIDES = [
              + p("Two things to notice. The main round moved about a month earlier this year. And it was open for 17 days. If the pattern holds, client, strategy and wealth teams for summer 2028 should post around March 2027. That is our reading of past rounds, not a date Ares has announced.")),
             ("Still open for summer 2027",
              card("2027 Marketing Summer Intern, Global Client Solutions, New York", [
-                 "Posted December 21, 2026. No closing date. Ares says it takes applications until the search ends.",
+                 "Posted December 21, 2026. Ares's job record gives January 31, 2027 as the end date, but the firm can fill it sooner.",
                  "In the form, pick \"Wealth Management Solutions\" from the Business Group menu. A wrong pick can send you to a team that is not hiring.",
                  "It shows no pay rate and no class year. Juniors are the natural fit for a summer 2027 job.",
-                 "It is marketing, not lending. You would help explain credit funds to financial advisors. For a junior with no summer job, that is a real line at a real credit firm."], tag="Juniors, this week")),
+                 "It is marketing, not lending. You would help explain credit funds to financial advisors. For a junior with no summer job, that is a real line at a real credit firm."], tag="Juniors, by January 31")),
             ("One group only. Choose with this table",
              tbl(["Group", "City", "In plain words", "Pick it if"], [
                  ["Direct Lending", "Chicago, Los Angeles, New York", "Lends straight to mid-size companies, often ones owned by private equity. $446 billion managed as of September 2026", "You like cash flow and want the biggest team"],
@@ -315,7 +325,7 @@ GUIDES = [
                 "<b>Coffee chats:</b> Ares says it cannot offer one-on-one informational interviews and points students to its events. Go to those. Do not flood analysts' inboxes.")),
             ("If you graduate in...",
              ul(f"<b>2028 (junior, 20).</b> Apply to the marketing job above, then look at smaller lenders, bank credit teams and {a('corporate-banking-internship', 'corporate banking')}. A summer spent reading loan agreements is the best ticket into a firm like Ares after college.",
-                "<b>2027 (senior, 21).</b> The internship needs you to still be in school after the summer, so it is not for you. In December the board had an Exchange Services analyst or associate job in Denver, opened December 14, 2026, and an operations job in New York. Read the years-of-experience line first. "
+                "<b>2027 (senior, 21).</b> The internship needs you to still be in school after the summer, so it is not for you. On January 2 the board still had an Exchange Services analyst or associate job in Denver, opened December 14, 2026. Read the years-of-experience line first. "
                 + f"If neither fits, a bank {a('finance-rotational-programs', 'rotational program')} with a credit track gets you there in two years.",
                 "<b>2029 (sophomore, 19).</b> If you applied by December 16, watch your email, including spam. If you missed it, you are not done. Get ready for a March round with the client and strategy teams, and read the tracker weekly from mid February.",
                 "<b>2030 (freshman, 18).</b> You are one cycle early. Late November 2027 is your likely start. Use this year to learn Excel to the level the posting asks for.",
@@ -335,13 +345,13 @@ GUIDES = [
             ("Sources", sources(
                 (*AR_28, "groups, cities, dates, one-group rule, Excel level (now closed)"), (*AR_EC, "three application points, cover letter, no unpaid roles, informational interviews"),
                 (*AR_A, "January 2026 closing"), (*AR_B, "March 2026 closing and teams"), (*AR_C, "September 2025 closing"),
-                (*AR_M, "marketing job, live December 22"), (*AR_BD, "full-time roles"), (*SIFT, "Exchange Services opening date"))),
+                (*AR_M, "marketing job, end date January 31, 2027"), (*AR_BD, "full-time roles"), (*SIFT, "Exchange Services opening date"))),
         ],
         faqs=[
             ("Is the Ares summer 2028 internship still open?", "Not for the investing groups. That round closed December 16, 2026. Ares usually posts more teams around March and August."),
             ("Can I apply to more than one group at Ares?", "The summer 2028 posting asked for group and location preferences, but said you can interview and intern with only one business group."),
             ("How much does Ares pay interns?", "Ares says the program is paid, but the summer 2028 posting did not print a rate. We will not guess."),
-            ("Does Ares have a summer 2027 internship left?", "A marketing internship in New York was posted December 21, 2026 and has no closing date. The investing seats for 2027 closed in January 2026."),
+            ("Does Ares have a summer 2027 internship left?", "Yes, one. A marketing internship in New York was posted December 21, 2026 and runs until January 31, 2027. The investing seats for 2027 closed in January 2026."),
             ("What is the Ares internship acceptance rate?", "Ares does not publish it."),
         ],
         related=["private-credit-internship", "blue-owl-internship", "apollo-internship", "blackstone-internship", "corporate-banking-internship", "finance-internships-los-angeles", "restructuring-internship", "bankruptcy-recovery-waterfall"],
@@ -389,13 +399,13 @@ GUIDES = [
                  ["Cities", "Institutional Capital listed New York, Chicago, Millburn NJ and Greenwich CT"],
                  ["Next step", "Interviews begin January 2027. Offers by mid February"],
              ])
-             + p("If you applied, January is your month. If you did not, expect the next team-by-team set in the fall of 2027.")),
+             + p("If you applied, January is your interview month. If you did not, expect the next team-by-team set in the fall of 2027.")),
             ("The side door in New Jersey",
              p("Blue Owl runs a recurring internship with Seton Hall University in Short Hills, New Jersey. The Fall 2026 posting was open to freshmen, sophomores and juniors, paid $33.46 an hour and closed July 2, 2026.",
-               "We rarely see an investment firm put \"open to freshman\" in writing. If you go to Seton Hall, ask your career center for the next date this week. If you do not, take the lesson: look for term-time jobs at the offices near your campus, not only summer jobs in New York.")),
+               "We rarely see an investment firm put \"open to freshman\" in writing. If you go to Seton Hall, ask your career center for the next date. If you do not, take the lesson: look for term-time jobs at the offices near your campus, not only summer jobs in New York.")),
             ("Tap your year",
              qa([
-                 ("I'm a junior (20). Is there anything left?", f"Not for summer 2027 on the board we read. The open job is for summer 2028, after you graduate, so ask the recruiter before applying. Better use of tonight: other lenders and {a('off-cycle-finance-internships', 'term-time internships')} near you. If you applied by November 2, prepare the pool problem above, because interviews start in January."),
+                 ("I'm a junior (20). Is there anything left?", f"Not for summer 2027 on the board we read. The open job is for summer 2028, after you graduate, so ask the recruiter before applying. A better use of your time: other lenders and {a('off-cycle-finance-internships', 'term-time internships')} near you. If you applied by November 2, prepare the pool problem above, because interviews start in January."),
                  ("I'm a senior (21). Can I start full time?", f"The Value Creation Group has a two-year rotating analyst program at $95,000 to $105,000, but it asks for one to two years of work first. So your move is a credit or accounting job now, then this. Look at {a('finance-jobs-without-internship', 'full-time routes without an internship')}."),
                  ("I'm a sophomore (19). Is the summer 2028 job for me?", "Most likely. A summer 2028 intern who comes back full time usually graduates in 2029. The posting does not say so, which means it does not rule you out either. Apply now. A posting with no deadline can close any day."),
                  ("I'm a freshman (18). Is it too early?", "For New York, yes. For Short Hills, no, if you attend Seton Hall. Everyone else: take the first accounting course early. The one freshman-friendly job we found leaned on accounting."),
@@ -429,10 +439,10 @@ GUIDES = [
         slug="vanguard-internship", parent="asset-management-internship",
         h1="Vanguard internship: a named program for every year of college",
         title="Vanguard Internship 2027: What Is Still Open | M&A Prep",
-        desc="Vanguard has a program for each college year. Its investing internship closed in June, but technology seats for summer 2027 were still being posted in December.",
-        short="The Vanguard internship is called College to Corporate, a paid 10-week summer program for sophomores and juniors. The investing seat for summer 2027 closed in June 2026. Advice and technology seats came much later: one was posted December 17, 2026. Vanguard also has set programs for freshmen, sophomores and seniors.",
+        desc="Vanguard has a program for each college year. Its investing internship closed in June 2026, but technology and advice seats for summer 2027 were open January 2.",
+        short="The Vanguard internship is called College to Corporate, a paid 10-week summer program for sophomores and juniors. The investing seat for summer 2027 closed in June 2026. Technology seats in Malvern, Charlotte and Dallas and an advice seat were still open on January 2, 2027. Vanguard also has set programs for freshmen, sophomores and seniors.",
         lede=["Most firms give students one answer: apply junior year. The Vanguard internship is one step on a ladder. There is a named program for first year, second year, third year and fourth year, and each one feeds the next.",
-              "The other thing to know is the split. The seat everyone wants, investment management, opens and closes before junior year even starts. The seats people forget, in financial advice and technology, are still turning up at Christmas."],
+              "The other thing to know is the split. The seat everyone wants, investment management, opens and closes before junior year even starts. The seats people forget, in financial advice and technology, were still open in the first days of January."],
         sections=[
             ("The ladder",
              tbl(["College year", "Program", "What it is", "When"], [
@@ -443,29 +453,34 @@ GUIDES = [
              ])
              + p("Offices for C2C are Malvern PA, Charlotte NC, Dallas TX and Scottsdale AZ. None of them is in New York, so check that you would live there for a summer.")),
             ("Summer 2027 seats, from gone to open",
-             tbl(["Seat", "Where", "What it asks for", "Status in December 2026"], [
+             tbl(["Seat", "Where", "What it asks for", "Status on January 2, 2027"], [
                  ["Investment Management", "Malvern", "GPA 3.5 or higher required, any major, age 18 at start", "Closed. Taken down June 16, 2026"],
-                 ["Business Leadership", "Charlotte", "Any major", "Treat as closed. One guide said October 19, a university copy said December 22, 2026"],
+                 ["Business Leadership", "Charlotte", "Any major", "Closed. A university copy gave December 22, 2026 as the last day"],
                  ["Finance", "Malvern", "See next year's posting", "Closed October 19, 2026. The page is gone"],
-                 ["Investment Systems (technology)", "Malvern", "Computer science, IT, engineering or related major. GPA 3.2 or higher preferred", "Posted October 2. One listing says it closes December 30, 2026"],
-                 ["Advice", "Malvern, Charlotte, Dallas, Scottsdale", "A current junior in a CFP Board registered program. GPA 3.2 or higher preferred", "Posted November 12, 2026"],
-                 ["Technical Product Manager", "Malvern, Charlotte, Dallas", "Technology, data or related major. GPA 3.2 or higher preferred", "Posted December 17, 2026"],
+                 ["Technical Product Manager", "Malvern, Charlotte, Dallas", "Technology, data or related major", "Closed. Posted December 17, 2026 and gone by January 2"],
+                 ["Advice", "Malvern, Charlotte, Dallas, Scottsdale", "A current junior in a CFP Board registered program. GPA 3.2 or higher preferred", "<b>Open.</b> Posted November 12, 2026"],
+                 [f"{ext(VG_RA, 'Risk and Security Analyst')}", "Charlotte", "Computer science, cybersecurity, IT, risk or related major", "<b>Open.</b> Posted September 11, 2026"],
+                 [f"{ext(VG_RE, 'Risk and Security Engineer')}", "Dallas", "Computer science, cybersecurity, IT or related major", "<b>Open.</b> Posted August 31, 2026"],
+                 [f"{ext(VG_AP, 'Application Development')}", "Charlotte", "Computer science, IT or related major, plus some coding in a language such as Java or Python", "<b>Open.</b> Posted October 2, 2026"],
+                 [f"{ext(VG_TO, 'Technology Operations')}", "Malvern", "Computer science, IT or related major", "<b>Open.</b> Posted August 27, 2026"],
+                 [f"{ext(VG_IS, 'Investment Systems (technology)')}", "Malvern", "Computer science, IT, engineering or related major", "<b>Open.</b> Posted October 2. One listing gave December 30 as the end, but Vanguard still takes applications"],
              ])
-             + p("The Advice seat is the overlooked one. Because you must be in a registered financial planning program, most finance majors cannot apply. That shrinks the field for those who can. It also leads to the Financial Advisor Development Program after graduation.",
+             + p("The five open technology seats all prefer a GPA of 3.2 or higher, and none prints a closing date. The one posted in mid December lasted about two weeks, so do not wait for a deadline to appear.",
+                 "The Advice seat is the overlooked one. Because you must be in a registered financial planning program, most finance majors cannot apply. That shrinks the field for those who can. It also leads to the Financial Advisor Development Program after graduation.",
                  f"No Vanguard posting we read offers visa sponsorship. If that matters for you, see {a('finance-internships-for-international-students', 'the international student guide')}.")),
             ("The investing seat is a June job",
              p("The Investment Management intern in Malvern works across bonds, stocks, strategy or risk for 10 weeks. For summer 2027 the posting was gone by mid June 2026, a full year ahead. Vanguard's student page says internships usually open in August. For this one seat, that was already too late.",
                "The full-time version is even tighter. Vanguard says its Investment Management Development Program takes applications for two weeks at the start of June and lists a minimum GPA of 3.5. Put June 1, 2027 in your phone now if you are a sophomore or a junior.")),
             ("What to do now, by age",
              card("20, junior", [
-                 "Look at the technology and advice seats first. They were the newest in December.",
+                 "Look at the technology and advice seats first. They are what is left for summer 2027. The risk and security analyst seat in Charlotte is the closest to finance.",
                  "Want to invest? Your shot is the two-week full-time window in early June 2027. Spend the summer somewhere you can talk about funds or bonds.",
                  f"Philadelphia area students: Vanguard also posted a six-month 2027 co-op for software roles. More nearby names are in {a('finance-internships-philadelphia', 'the Philadelphia guide')}."])
              + card("21, senior", [
                  "Client Relationship Associate is hiring in Malvern, Charlotte and Scottsdale. Base pay is $52,000 to $55,000, and the posting puts first-year pay at $74,500 to $77,500 with bonuses.",
                  "You must pass the SIE exam at least 14 days before you start. Vanguard gives you study material and pays for the exam.",
                  "It is a phone job. Go in knowing that. A client representative job is also the first rotation in Vanguard's own Accelerated Career Development Program, so it is a normal starting point there.",
-                 "Technology majors: the two-year Technology Leadership Program takes December 2026 and spring 2027 graduates, but one tracker marks graduate programs closed on December 14, so check first. The two-year finance rotation takes applications from late August to early September, so that one is done."])
+                 "Technology majors: the two-year Technology Leadership Program takes December 2026 and spring 2027 graduates. Two of its jobs were open on January 2: " + f"{ext(VG_TR, 'Risk and Security Analyst in Charlotte')} and {ext(VG_TD, 'Data Analyst in Malvern')}." + " The two-year finance rotation takes applications from late August to early September, so that one is done."])
              + card("19, sophomore", [
                  "C2C takes sophomores as well as juniors, so summer 2027 is not off limits.",
                  "Sign up for North Star when it posts. For summer 2028 investing seats, start checking in May 2027."])
@@ -483,13 +498,14 @@ GUIDES = [
              + openings(firm=r"vanguard|blackrock|rowe|pimco|fidelity inv|state street", text=r"2027|vanguard", limit=8)),
             ("Sources", sources(
                 (*VG_ST, "program for each year, C2C fields, offices, August opening"), (*VG_EC, "full-time programs, June window, finance rotation dates, minimum GPA"),
-                (*VG_IM, "investing seat and removal date"), (*VG_PM, "posted December 17"), (*VG_AD, "posted November 12, CFP rule"),
+                (*VG_IM, "investing seat and removal date"), (*VG_PM, "posted December 17, now closed"), (*VG_AD, "posted November 12, CFP rule"),
+                (*VG_RA, "majors, GPA, posting date"), (*VG_RE, "majors, GPA, posting date"), (*VG_AP, "majors, GPA, posting date"), (*VG_TO, "majors, GPA, posting date"),
                 (*VG_IS, "posted October 2"), (*VG_IN, "December 30 closing date"), (*VG_FI, "October 19 closing date for finance and business leadership"), (*VG_BL, "December 22 closing date"),
-                (*VG_CR, "pay and SIE rule"), (*VG_TL, "graduation dates"), (*VG_CO, "six-month co-op"), (*VG_RD, "graduate programs marked closed December 14"), (*VG_EX, "third-party pay estimate"))),
+                (*VG_CR, "pay and SIE rule"), (*VG_TR, "graduation dates, majors"), (*VG_TD, "graduation dates, majors"), (*VG_CO, "six-month co-op"), (*VG_EX, "third-party pay estimate"))),
         ],
         faqs=[
             ("When does the Vanguard internship open for summer 2028?", "Vanguard says internships usually open in August for the next summer. The investing seat for summer 2027 was already closed by June 16, 2026, so start checking in May 2027."),
-            ("Is Vanguard still hiring interns for summer 2027?", "Yes, in some areas. A Technical Product Manager internship was posted December 17, 2026 and an Advice internship on November 12. The investing internship is closed."),
+            ("Is Vanguard still hiring interns for summer 2027?", "Yes, in some areas. On January 2, 2027 the Advice internship and technology seats in Malvern, Charlotte and Dallas were open. The investing and business leadership internships are closed."),
             ("What GPA do you need for Vanguard?", "The investing internship required 3.5. The technology and advice postings preferred 3.2 or higher."),
             ("Does Vanguard hire freshmen?", "Not as interns that we found. It runs a virtual event for first-year students called EXPLORE Days."),
             ("What is Vanguard's internship acceptance rate?", "Vanguard does not publish it."),
@@ -521,12 +537,12 @@ GUIDES = [
              ])
              + p("At 40 hours, $25 is about $1,000 a week, and Client Services can earn overtime. Look at the tax row again. It is a summer 2027 job that takes current sophomores and turns juniors away. That is rare.")),
             ("Are these still open? The honest answer",
-             p("We went through the firm's own US job list on December 22, 2026 and all eight were on it. Outside trackers disagree: one dated December 21 showed only Quantitative Equity, and another showed none of them.",
-               "So treat the table as a list to check today, not a promise. It takes two minutes. If the apply button works, apply tonight. The firm's own page says most openings come in the fall, yet the 2027 jobs above that show a date went up on July 20. Check for the button, not the season.")),
+             p("Yes, as of January 2, 2027. We read the firm's own US job list that day and all eight were on it. Outside trackers disagree: one dated December 21 showed only Quantitative Equity, and another showed none of them.",
+               "No closing date is printed, so check the list yourself before you plan around one seat. It takes two minutes. If the apply button works, apply the same day. The firm's own page says most openings come in the fall, yet the 2027 jobs above that show a date went up on July 20. Check for the button, not the season.")),
             ("The two investing seats run on their own clock",
              tbl(["", "Equity Research", "Quantitative Equity"], [
                  ["Opened", "March 16, 2026", "July 20, 2026"],
-                 ["Closed", "May 25, 2026", "No date printed. Listed on December 22"],
+                 ["Closed", "May 25, 2026", "No date printed. Listed on January 2, 2027"],
                  ["Length", "10 weeks, Baltimore", "10 weeks, Baltimore"],
                  ["GPA", "3.5 required", "3.5 preferred"],
                  ["Yearly rate", "$90,000, about $1,731 a week", "$75,000, about $1,442 a week"],
@@ -544,7 +560,7 @@ GUIDES = [
              + p("Short, specific, and it ends with a habit. That is what an operations or accounting manager wants to hear.")),
             ("Find your graduation date",
              ul("<b>December 2027 to mid 2028 (junior, 20).</b> Everything in the first table except tax. Apply to two seats, not eight, since each one sends its own assessment. If you want markets and can code, lead with Quantitative Equity.",
-                "<b>December 2026 to mid 2027 (senior, 21).</b> The job written for your exact class was Associate Sales Consultant, in Owings Mills and Colorado Springs, at $67,000 to $93,000 with paid study time for the Series 7 and 66. It went up November 2, 2026. One tracker now marks it closed, and it was not on the firm's job list on December 22. Search \"sales\" and \"client\" there once a week.",
+                "<b>December 2026 to mid 2027 (senior, 21).</b> The job written for your exact class was Associate Sales Consultant, in Owings Mills and Colorado Springs, at $67,000 to $93,000 with paid study time for the Series 7 and 66. It went up November 2, 2026. One tracker now marks it closed, and it was not on the firm's job list on December 22, 2026. Search \"sales\" and \"client\" there once a week.",
                 "<b>December 2028 to mid 2029 (sophomore, 19).</b> You have the best hand on this page. Tax takes only you, and most of the other seats take you too. Use 2027 to get in the building and March 2027 to try for research in 2028.",
                 f"<b>2030 (freshman, 18).</b> Not yet. But if next year's jobs keep the two-class rule, you could apply for summer 2028 as soon as next spring. Until then, try {a('finance-internships-for-freshmen', 'freshman options')}.",
                 "<b>2031 (high school senior, 17).</b> No program here. If you like accounting, take it early in college. It is the skill most of these teams share.")),
@@ -580,7 +596,7 @@ GUIDES = [
         h1="PIMCO internship: the hourly rate is on every posting, and it tells you a lot",
         title="PIMCO Internship 2027: Pay by Desk and What's Open | M&A Prep",
         desc="PIMCO prints one exact hourly rate per summer 2027 intern desk, from $37.50 to $52.88. See pay, GPA, city, the process and which seats were still open.",
-        short="The PIMCO internship is a 10-week summer program for students in their second-to-last year. Summer 2027 pay is printed by desk: $52.88 an hour for trading and software, $43.26 for client and trade support, $37.50 for business development. Three postings were still live on December 22, 2026.",
+        short="The PIMCO internship is a 10-week summer program for students in their second-to-last year. Summer 2027 pay is printed by desk: $52.88 an hour for trading and software, $43.26 for client and trade support, $37.50 for business development. Three US postings were still live on January 2, 2027.",
         lede=["Most firms hide behind a pay range. The PIMCO internship postings each print one number. Line them up and you get a map of the firm.",
               "PIMCO is a bond house, started in 1971 in Newport Beach, California. Most intern seats are still there, with some in Austin and New York. If your whole plan is stocks, this is the wrong firm. If you can explain why a bond falls when rates rise, keep reading."],
         sections=[
@@ -596,12 +612,12 @@ GUIDES = [
                  ["Business Development Support", "$37.50", "$1,500", "See posting", "Newport Beach"],
              ])
              + p("The top group either touches risk or writes code. The middle group keeps clients and trades running. The gap is $9.62 an hour, about $3,850 over ten 40-hour weeks. PIMCO also adds a bonus to help you move for the summer.")),
-            ("What was still up on December 22",
+            ("What is still up in January",
              p("PIMCO posted most of these in mid August 2026 and prints no deadline. It warns that applications are read in phases and that later ones may not all be reviewed. So \"open\" and \"still reading\" are not the same thing.")
-             + ul("<b>Still live on PIMCO's site:</b> Client Management Account Analyst, Trade Support Analyst and Software Engineering.",
+             + ul("<b>Live on PIMCO's site on January 2, 2027:</b> Client Management Account Analyst, Trade Support Analyst and Software Engineering.",
                   "<b>Taken down:</b> Trading Analyst, Private Strategies, Business Development Support and Wealth Strategic Accounts. One tracker still showed Trading as open in December. PIMCO's own page did not.",
-                  "<b>Not confirmed:</b> Product Strategy. Check the board.")
-             + p("Last season's roles were gone by April 21, 2026, according to one tracker. A junior applying in the first week of January is late, not too late. Pick one desk and do it before classes start.")),
+                  "<b>Not on the board when we read it January 2:</b> Product Strategy.")
+             + p("Last season's roles were gone by April 21, 2026, according to one tracker. A junior applying in January is late, not too late. Pick one desk and apply before classes start.")),
             ("From resume to offer",
              ol("<b>Resume review.</b> No cover letter is needed, according to one tracker.",
                 "<b>Online stage.</b> Selected people take a cognitive assessment and record a one-way video interview on HireVue. Software applicants also get a coding test.",
@@ -619,7 +635,7 @@ GUIDES = [
             ("Who should do what, from 21 down to 17",
              tbl(["Age and year", "The rule that affects you", "Do this in January"], [
                  ["21, senior", "PIMCO says the internship is its main source for the full-time Analyst Program. Full-time applications are still read as they come", f"Look past the Analyst Program at operations, client analytics and security jobs on the board, and read the experience line. Also run {a('sales-and-trading-internship', 'bank bond desks')} and their full-time versions"],
-                 ["20, junior", "You must be enrolled in fall 2027 and able to start full time between January and August 2028. Graduating early, in summer 2027, rules you out", "Apply to one open desk in week one. Learn the bond problem, then the yield curve, then one PIMCO fund"],
+                 ["20, junior", "You must be enrolled in fall 2027 and able to start full time between January and August 2028. Graduating early, in summer 2027, rules you out", "Apply to one open desk first. Learn the bond problem, then the yield curve, then one PIMCO fund"],
                  ["19, sophomore", "PIMCO Prep is a live webinar for second-year students of any major. The next one is planned for April 2027. It is not an application", "Watch for sign-up. The real summer 2028 jobs should open around July or August 2027"],
                  ["18, freshman", "Nothing for first-years", "Take the class that covers present value. Everything on this page rests on it"],
                  ["17, high school", "Nothing", f"Try the same math with a savings account. Then see {a('high-school-finance-internships', 'honest options at 17')}"],
@@ -631,7 +647,7 @@ GUIDES = [
             ("Open and upcoming right now",
              openings(firm=r"pimco|blackrock|rowe", text="2027", limit=6)),
             ("Sources", sources(
-                (*PM_TA, "rate, GPA, start dates (now closed)"), (*PM_CM, "rate, cities, phases, live December 22"), (*PM_SE, "rate and GPA, live December 22"), (*PM_TS, "rate and GPA, live December 22"), (*PM_PS, "rate and closing"),
+                (*PM_TA, "rate, GPA, start dates (now closed)"), (*PM_CM, "rate, cities, phases"), (*PM_SE, "rate and GPA"), (*PM_TS, "rate and GPA"), (*PM_PS, "rate and closing"),
                 (*PM_BN, "founding year, training week, relocation bonus"), (*PM_ST, "rate and GPA"), (*PM_GW, "rate and GPA"), (*PM_BD, "rate"), (*PM_IN, "second-to-last year rule"), (*PM_PP, "April 2027 webinar"),
                 (*PM_FT, "internship as main pipeline, no introductions"), (*PM_JB, "season dates and stages"), (*PM_RD, "open roles, cover letter"), (*SIFT, "open December 21"))),
         ],
@@ -649,23 +665,21 @@ GUIDES = [
     # ------------------------------------------------------------------ 8. State Street
     dict(
         slug="state-street-internship", parent="asset-management-internship",
-        h1="State Street internship: still hiring for summer 2027, two weeks at a time",
+        h1="State Street internship: seats open about two weeks at a time",
         title="State Street Internship 2027: Open Seats, Deadlines | M&A Prep",
-        desc="State Street was still posting summer 2027 internships in late December 2026, each open about two weeks. Deadlines, pay and the January to June option.",
-        short="The State Street internship for summer 2027 was still open in late December 2026. Two Boston seats close December 30 and one near Boston closes January 4, 2027. Postings list $41,600 to $65,000 a year, about $800 to $1,250 a week. Many stay up for less than three weeks.",
-        lede=["If you are a junior and it is late December with no summer job, start here. The State Street internship does not open once and close. Small teams post one seat each, leave it up for about two weeks and take it down. New ones were appearing the week before Christmas.",
+        desc="State Street posts internships one seat at a time, open about two weeks each. What was open in January 2027, the January 4 deadlines, pay and who can apply.",
+        short="The State Street internship is posted one seat at a time, and many stay up for less than three weeks. On January 2, 2027 two summer 2027 seats near Boston were open until January 4, and a January to June seat until January 5. Postings list $41,600 to $65,000 a year, about $800 to $1,250 a week.",
+        lede=["If you are a junior with no summer job in January, put this one on your list. The State Street internship does not open once and close. Small teams post one seat each, leave it up for about two weeks and take it down. New ones were still appearing in the third week of December.",
               "That is good news if you check often and bad news if you check once. The dates below will go stale quickly. The pattern should hold longer."],
         sections=[
             ("Deadlines, nearest first",
-             tbl(["Seat", "Where", "Posted", "Apply by"], [
-                 ["AI Risk Governance, summer 2027", "Boston", "Dec 14", "Dec 28, 2026"],
-                 ["State Street Alpha, summer 2027", "Boston", "Dec 16", "Dec 30, 2026"],
-                 ["Data Intelligence (daily inflation data), summer 2027", "Boston", "Dec 17", "Dec 30, 2026"],
-                 ["Data Engineering and Product, January to June 2027", "Quincy and Boston", "See posting", "Dec 31, 2026"],
-                 ["Full Stack Development, January to June 2027", "Quincy", "See posting", "Dec 31, 2026"],
-                 ["Sales Enablement at Charles River, June 7 to August 14, 2027", "Burlington MA", "Dec 17", "Jan 4, 2027"],
+             tbl(["Seat", "Where", "Who it asks for", "Apply by"], [
+                 [f"{ext(SS_PJ, 'Project Manager at Charles River')}, June 7 to August 14, 2027", "Burlington MA", "A student in business, IT, project management or a related field", "<b>January 4, 2027</b>"],
+                 [f"{ext(SS_CR, 'Sales Enablement at Charles River')}, June 7 to August 14, 2027", "Burlington MA", "A bachelor's or master's student", "<b>January 4, 2027</b>"],
+                 [f"{ext(SS_DE, 'Data Engineering and Product')}, January to June 2027", "Quincy MA", "Python and SQL skills. Underclassmen may apply", "<b>January 5, 2027</b>, moved from December 31"],
              ])
-             + p("An Index Strategy seat ended December 22. The Alpha, Data Intelligence and AI Risk seats ask for a student working on a bachelor's degree, and AI Risk takes master's students too. The Alpha posting names no class year. None of the postings we opened asked for a finance major only.",
+             + p("These were the only three student seats on the firm's board on January 2. Five others from December are gone: Alpha, Data Intelligence, AI Risk, Index Strategy and Full Stack Development. None of the postings we opened asked for a finance major only.",
+                 "Reading this after January 5? Go to the board and search \"2027\" and \"internship\". The pattern further down says what to expect.",
                  "Pay is the same line on nearly every posting: $41,600 to $65,000 a year for the Boston area. As an hourly rate that is $20.00 to $31.25.")),
             ("Two businesses, one name",
              p("State Street does two very different jobs. Know which one you applied to before you talk to anyone.")
@@ -681,21 +695,23 @@ GUIDES = [
                  ["Quantitative Risk (Clifton NJ)", "Nov 25", "Nov 28", "3"],
                  ["Investment Solutions Group", "Nov 25", "Nov 29", "4"],
                  ["Strategic Risk", "Dec 9", "Dec 18", "9"],
+                 ["Data Intelligence (Boston)", "Dec 17", "Dec 30", "13"],
                  ["Liquidity Product", "Dec 2", "Dec 16", "14"],
+                 ["Alpha (Boston)", "Dec 16", "Dec 30", "14"],
                  ["Market Risk", "Dec 1", "Dec 18", "17"],
                  ["US Wealth", "Nov 3", "Nov 28", "25"],
              ])
              + p("Now the useful part. Closed seats come back. A Data Intelligence internship closed December 1, and a new one for the same team went up December 17. The full-time Alpha program had a September 18 deadline, then returned in December for about three days. If you miss a team, keep it on your list.")),
             ("The January to June door",
-             p("State Street also posts full-time internships that run January to June 2027. They need at least 30 hours a week, four days in the office, and no future visa sponsorship. The data and AI ones want real Python and SQL work, not just a class.",
-               "One line in the data posting is rare: \"Underclassmen may apply.\" A freshman or sophomore who lives near Boston and can take a light semester could get six months of experience before most classmates have a first internship. Talk to your adviser about credits and aid before you say yes. "
+             p("State Street also posts full-time internships that run January to June 2027. One was left on January 2, the data seat in the first table. It needs at least 30 hours a week, four days in the office, and no future visa sponsorship. It wants real Python and SQL work, not just a class.",
+               "One line in that posting is rare: \"Underclassmen may apply.\" A freshman or sophomore who lives near Boston and can take a light semester could get six months of experience before most classmates have a first internship. Talk to your adviser about credits and aid before you say yes. "
                + f"More on this route: {a('off-cycle-finance-internships', 'off-cycle internships')}.")),
             ("Your next seven days, by class",
              tbl(["Year", "Plan"], [
-                 ["<b>Junior (20)</b>", "Day 1: apply to Alpha and Data Intelligence. Day 2: Charles River. Then check the board every Monday and Thursday through March. The US Wealth seat, now closed, asked for students graduating December 2027 or May 2028, which is you"],
-                 ["<b>Senior (21)</b>", "Internships want current students, so go to Professional Development Programs: two years, rotating jobs, for new graduates. The Alpha one starts July 2027, lists $52,000 to $84,760, and took December 2026 and May 2027 graduates. It closed December 21, for the second time. Watch for others and for plain entry-level jobs in the same category"],
-                 ["<b>Sophomore (19)</b>", "Read each posting for class year. Alpha names none, so you can apply. The Markets team opened its rising senior program October 26, 2026. If that repeats, late October 2027 is your start for summer 2028"],
-                 ["<b>Freshman (18)</b>", "The January to June data and technology seats are the only ones we found that invite you in writing. Without coding projects, build two this spring and try the next round"],
+                 ["<b>Junior (20)</b>", "Day 1: the two Charles River seats, if it is still January 4 or earlier. Then check the board every Monday and Thursday through March. The US Wealth seat, now closed, asked for students graduating December 2027 or May 2028, which is you"],
+                 ["<b>Senior (21)</b>", "Internships want current students, so go to Professional Development Programs: two years, rotating jobs, for new graduates. The Alpha one starts July 2027, lists $52,000 to $84,760, and took December 2026 and May 2027 graduates. It closed December 21, 2026, for the second time. Watch for others and for plain entry-level jobs in the same category"],
+                 ["<b>Sophomore (19)</b>", "Read each posting for class year. Some name none, and then you can apply. The Markets team opened its rising senior program October 26, 2026. If that repeats, late October 2027 is your start for summer 2028"],
+                 ["<b>Freshman (18)</b>", "The January to June data seat is the only one we found that invites you in writing. Without coding projects, build two this spring and try the next round"],
                  ["<b>High school senior (17)</b>", f"No program found. If you are headed to a Boston school, State Street is a strong first internship to aim at. Other local names: {a('finance-internships-boston', 'Boston finance internships')}"],
              ])),
             ("A one-evening kit for two-week windows",
@@ -710,16 +726,16 @@ GUIDES = [
              p("State Street seats turn over too fast for a monthly check, so use the firm's board for those. These are other asset managers in our tracker.")
              + openings(firm=r"state street|blackrock|pimco|rowe", text=r"2027|state street", limit=6)),
             ("Sources", sources(
-                (*SS_AL, "deadline, pay, who can apply"), (*SS_DI, "team, requirements, pay"), (*SS_AI, "dates and degree level"), (*SS_CR, "summer dates and place"),
-                (*SS_IX, "end date and fund size"), (*SS_DE, "hours, underclassmen line, sponsorship"), (*SS_FS, "end date"), (*SIFT, "posting dates and apply-by dates"),
+                (*SS_PJ, "dates, pay, who can apply"), (*SS_CR, "dates, pay, place"), (*SS_AL, "dates and pay (now closed)"), (*SS_DI, "team and dates (now closed)"), (*SS_AI, "dates (now closed)"),
+                (*SS_IX, "fund size (now closed)"), (*SS_DE, "end date, hours, underclassmen line, sponsorship"), (*SS_FS, "now closed"), (*SIFT, "posting dates and apply-by dates"),
                 (*SS_LS, "opening and closing dates of past seats"), (*SS_WE, "graduation dates asked (now closed)"), (*SS_EC, "two-year programs"), (*SS_PD, "program pay, classes and December end date (now closed)"),
                 (*SS_PL, "September deadline"), (*SS_JB, "October 26 opening"), (*SS_RD, "stages"))),
         ],
         faqs=[
-            ("Is State Street still hiring interns for summer 2027?", "Yes, as of late December 2026. Alpha and Data Intelligence close December 30 and a Charles River seat closes January 4, 2027. New seats went up in the weeks of December 1, 8 and 14."),
+            ("Is State Street still hiring interns for summer 2027?", "Yes, as of January 2, 2027, but only just. Two Charles River seats in Burlington, Massachusetts close January 4. New seats went up in the weeks of December 1, 8 and 14, so check the board twice a week."),
             ("How much does State Street pay interns?", "Summer 2027 postings in the Boston area list $41,600 to $65,000 a year, which is $20.00 to $31.25 an hour."),
-            ("Can freshmen or sophomores intern at State Street?", "Some can. The January to June 2027 data posting says underclassmen may apply, and the Alpha summer posting names no class year."),
-            ("When does the State Street summer 2028 internship open?", "No date is posted. The summer 2027 season opened October 26, 2026 with a Markets program and kept adding seats through December."),
+            ("Can freshmen or sophomores intern at State Street?", "Some can. The January to June 2027 data posting, open until January 5, says underclassmen may apply. Other postings name no class year."),
+            ("When does the State Street summer 2028 internship open?", "No date is posted. The summer 2027 season opened October 26, 2026 with a Markets program and kept adding seats through mid December."),
             ("What is the State Street internship acceptance rate?", "State Street does not publish one."),
         ],
         related=["asset-management-internship", "risk-management-internship", "finance-internships-boston", "fidelity-internship", "northern-trust-internship", "off-cycle-finance-internships", "no-internship-junior-year-finance", "finance-rotational-programs"],

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finance internship guides: the pillar page and eight "corporate side" types (Dec 22, 2026).
+"""Finance internship guides: the pillar page and eight "corporate side" types (Dec 22, 2026; refreshed January 2, 2027).
 
 finance-internships (pillar), asset management, wealth management, corporate finance,
 corporate banking, accounting, real estate private equity, family office, risk management.
@@ -39,20 +39,39 @@ WEBBANK = "https://builtin.com/job/credit-intern/13667937"
 BOH = "https://fa-enlf-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/3003558"
 TNT = "https://treasury.tn.gov/Internship-Program"
 PSERS = "https://www.governmentjobs.com/careers/pabureau/jobs/newprint/5564428"
-BAIRD = "https://baird.wd1.myworkdayjobs.com/en-US/Hidden/job/Internship---Private-Wealth-Management--Boulder--CO-Summer-2027-_R20261409"
-ATHOS = "https://careers.centre.edu/jobs/athos-private-wealth-summer-2027-wealth-management-intern/"
-CORIENT = "https://ci.wd3.myworkdayjobs.com/en-US/CORIENT_EXTERNAL_CAREER-SITE/job/Wealth-Management-Intern--Summer-2027--Newport-Beach-_JR6161"
-CORIENT_PI = "https://builtin.com/job/portfolio-implementation-intern-summer-2027/10109708"
+BAIRD = "https://baird.wd1.myworkdayjobs.com/en-US/Hidden/job/CA-Roseville/Internship---Private-Wealth-Management--Roseville--CA-Summer-2027-_R20261212"
+BAIRD_CHI = "https://baird.wd1.myworkdayjobs.com/en-US/Hidden/job/IL-Chicago/Internship---Private-Wealth-Management--Chicago--IL-Summer-2027-_R20261121"
+BAIRD_AM = "https://baird.wd1.myworkdayjobs.com/en-US/Hidden/job/WI-Milwaukee/Internship---Private-Asset-Management--Research-Team--Summer-2027-_R20261424"
+BAIRD_RISK = "https://baird.wd1.myworkdayjobs.com/en-US/Hidden/job/WI-Milwaukee/Internship---Risk-Management--Milwaukee--WI-Summer-2027-_R20261403"
+CORIENT = "https://ci.wd3.myworkdayjobs.com/en-US/CORIENT_EXTERNAL_CAREER-SITE/job/US-IL-Chicago-10-SWacker-3100/Wealth-Management-Intern--Summer-2027--Chicago-_JR6144"
+CORIENT_EQ = "https://ci.wd3.myworkdayjobs.com/en-US/CORIENT_EXTERNAL_CAREER-SITE/job/US-MA-Boston-1-Post-Office-2400/Individual-Equity-Strategy-Intern--Summer-2027-_JR5861"
+CORIENT_PI = "https://ci.wd3.myworkdayjobs.com/en-US/CORIENT_EXTERNAL_CAREER-SITE/job/US-TX-Dallas-5950-Sherry-0600/Portfolio-Implementation-Intern--Summer-2027-_JR5863"
+CERITY = "https://ceritypartners.wd12.myworkdayjobs.com/en-US/202506/job/Baltimore-MD/Summer-2027-Wealth-Management-Internship_R1106"
+BRIGHTON = "https://jobs.lever.co/brightonjones/5a660a48-2073-4b92-9413-4e4406792da9"
+BRIGHTON_AZ = "https://jobs.lever.co/brightonjones/a495c660-4505-44dc-bea9-c788a83548e1"
+PIMCO = "https://pimco.wd1.myworkdayjobs.com/en-US/pimco-careers/job/XMLNAME-2027-Summer-Intern---Client-Management-Account-Analyst--US_R106624"
+CONNING = "https://conning.wd503.myworkdayjobs.com/en-US/conningcareers/job/Credit-Research-Intern--Summer-2027-_JR1133"
+CIBC_ER = "https://cibc.wd3.myworkdayjobs.com/search/job/Chicago-IL/XMLNAME-2027-Summer-Intern---Private-Equity-Chicago_2620147"
+VOYA = "https://godirect.wd5.myworkdayjobs.com/en-US/voya_jobs/job/IM-Entry-Level-Analyst-Program---Equity-Research-Associate_JR0033435"
+WF_IB = "https://wf.wd1.myworkdayjobs.com/en-US/WellsFargoJobs/job/WASHINGTON-DC/XMLNAME-2028-Investment-Banking-Summer-Internship---Early-Careers--Chicago-DC-_R-588594-1"
+GS28 = "https://www.goldmansachs.com/careers/students/programs-and-internships/americas/2028-summer-analyst-program"
+PJT_RX = "https://pjtpartners.wd1.myworkdayjobs.com/en-US/Students/job/XMLNAME-2028-Summer-Analyst---Restructuring---Special-Situations_R0003624-2"
+EMERSON = "https://jobs.lever.co/emersoncollective/36b6fde7-959c-42d4-8040-255923060a39"
+BIOMED = "https://job-boards.greenhouse.io/biomedrealty/jobs/4734146006"
+PLANET = "https://job-boards.greenhouse.io/planetlabs/jobs/8460730"
+PLANET_ACC = "https://job-boards.greenhouse.io/planetlabs/jobs/8458747"
+OPENSESAME = "https://job-boards.greenhouse.io/opensesame/jobs/8418223"
+PM_TAX = "https://plantemoran.wd1.myworkdayjobs.com/en-US/pmexternalcareers/job/Chicago-Riverside-Plaza/XMLNAME-2027-Tax-Solutions-Group-Intern_JR-00438"
+PM_28 = "https://plantemoran.wd1.myworkdayjobs.com/en-US/pmexternalcareers/job/Southfield/XMLNAME-2028-Audit-or-Tax-Intern_JR-01033-1"
+ASSOC = "https://associatedbank.wd1.myworkdayjobs.com/external_careers/job/Green-Bay-433-Main/XMLNAME-2027-Corporate-Intern---Risk--Business-Resumption-_JR106559"
 ACNB = "https://careers.rhsmith.umd.edu/jobs/acnb-bank-2027-summer-internship-program/"
-AEP = "https://www.internships.com/posting/finance-structuring-intern-summer-2027-aep-service-corporation-1169809315"
 CORSAIR_FPA = "https://careercentral.pitt.edu/jobs/corsair-financial-planning-and-analysis-fpa-ai-and-analytics-intern/"
 CORSAIR_IA = "https://careercentral.pitt.edu/jobs/corsair-internal-audit-intern/"
 TACTILE = "https://job-boards.greenhouse.io/tactilemedical/jobs/4528752009"
 SCULPTOR = "https://sculptor.wd12.myworkdayjobs.com/en-US/Sculptor_External_Career_Site/job/Real-Estate-Intern--Acquisitions--Summer-2028_JR1104"
 AMH = "https://amh.wd12.myworkdayjobs.com/en-US/External_Careers/job/Acquisitions-and-Dispositions-Intern_JR102445-1"
-STEPSTONE = "https://builtin.com/job/2027-real-estate-private-equity-advisory-summer-analyst/12684219"
-BMO_NY = "https://bmo.wd3.myworkdayjobs.com/en-US/Privileged/job/Risk-Analyst--Summer-2027--Co-op-Internship----10-Weeks_R260032866"
-BMO_CHI = "https://bmo.wd3.myworkdayjobs.com/en-US/Privileged/job/Enterprise-Risk-Management--Summer-2027--Co-op-Internship----10-Weeks_R260032865"
+BMO_NY = "https://bmo.wd3.myworkdayjobs.com/en-US/External/job/New-York-NY-USA/Risk-Analyst--Summer-2027--Co-op-Internship----10-Weeks_R260032866-1"
+BMO_CHI = "https://bmo.wd3.myworkdayjobs.com/en-US/External/job/Chicago-IL-USA/Risk-Analyst--Summer-2027--Co-op-Internship----10-Weeks_R260032864-1"
 SSMR = "https://statestreet.wd1.myworkdayjobs.com/en-US/Global/job/State-Street-Enterprise-Risk-Management---Market-Risk-Internship---Summer-2027_R-801739"
 BLK = "https://blackrock.tal.net/candidate/so/pm/1/pl/1/opp/11986-2027-Summer-Internship-Program-AMERS/"
 BLKFAQ = "https://careers.blackrock.com/candidate-faqs-americas"
@@ -62,7 +81,6 @@ DCF = "https://apply.deloitte.com/en_US/careers/JobDetail/Consultative-Offerings
 EYDATES = "https://www.ey.com/en_us/careers/early-careers-application-timelines-and-guidance"
 SIE = "https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam"
 VITA = "https://www.irs.gov/individuals/irs-tax-volunteers"
-MS_IB = "https://jobs.anitab.org/companies/morgan-stanley/jobs/64372993-2027-investment-banking-summer-analyst-program-united-states"
 CHI = "https://chicagobusinessinstitute.org/how-to-apply/"
 SEO = "https://career.seo-usa.org/apply-faq/"
 BLS_FA = "https://www.bls.gov/ooh/business-and-financial/financial-analysts.htm"
@@ -76,8 +94,7 @@ SIFT_WM = "https://sifter.finance/jobs/summer/2027/wealth-management"
 # pay
 assert round(23.35 * 40 * 10) == 9340
 assert round(110_000 / 52) == 2115 and round(110_000 / 52 * 10, -2) == 21_200
-assert round(120_000 / 52) == 2308 and round(65_000 / 52) == 1250
-assert 41_600 / 2080 == 20 and 65_000 / 2080 == 31.25
+assert round(120_000 / 52) == 2308
 # budget variance (corporate finance)
 assert 10_000 * 50 == 500_000 and 11_000 * 47 == 517_000
 assert 10_000 * (50 - 30) == 200_000 and 11_000 * (47 - 31) == 176_000
@@ -130,7 +147,7 @@ GUIDES = [
         title="Finance Internships: Every Type, Pay and Dates | M&A Prep",
         desc="19 kinds of finance internships compared: what you do, real 2027 and 2028 pay, when each one hires, how hard it is, and what to do at age 17 to 21.",
         short="Finance internships run from $16 an hour at a small bank or advisory firm to more than $2,000 a week at a large investment bank. Most big-bank seats for summer 2027 are gone. Company finance, regional bank, accounting and wealth seats are still open, some into March and April 2027.",
-        lede=["People say \"finance internship\" as if it were one job. It is at least 19, and their deadlines can fall more than a year apart. That is why a junior can feel finished in December while an airline, a homebuilder and a bank in Denver are all still reading resumes.",
+        lede=["People say \"finance internship\" as if it were one job. It is at least 19, and their deadlines can fall more than a year apart. That is why a junior can feel finished in January while an airline, a homebuilder and a bank in Denver are all still reading resumes.",
               "Use the big table to pick a type, then the age table to see what is realistic for you right now. Each row links to a full guide with pay, dates, practice questions and open seats."],
         sections=[
             ("Three facts before you pick",
@@ -142,24 +159,24 @@ GUIDES = [
             ("Every type of finance internship compared",
              p("Pay is from one real posting per row, with the summer it belongs to. The difficulty column is our own read of how many seats exist and how early they go. Firms rarely publish acceptance rates, so treat it as an opinion.")
              + tbl(["Type", "What you do", "Posted pay", "When it hires", "How hard", "Best first step"], [
-                 [a("investment-banking-internship", "Investment banking"), "Models and slides for company sales and stock or bond deals", x(MS_IB, "$52.89 an hour") + " (Morgan Stanley, 2027)", "First. Summer 2028 is open now.", "Very hard", "Accounting and valuation basics, then alumni calls"],
+                 [a("investment-banking-internship", "Investment banking"), "Models and slides for company sales and stock or bond deals", x(WF_IB, "$2,115 a week") + " (Wells Fargo, 2028)", "First. Summer 2028 is open now.", "Very hard", "Accounting and valuation basics, then alumni calls"],
                  [a("private-equity-internship", "Private equity"), "Help decide which companies to buy", x("https://baincapital.wd1.myworkdayjobs.com/en-US/External_Public/job/XMLNAME-2028-Summer-Analyst--Path-into-Private-Equity_REQ_108451-1", "$2,100 a week") + " (Bain Capital, 2028)", "Large firms early, small firms by email", "Very hard", "Learn a paper LBO"],
                  [a("hedge-fund-internship", "Hedge fund"), "Research stocks and other bets", x("https://careers.point72.com/CSJobDetail?jobCode=CPA-0014081&amp;jobName=2027-point72-academy-investment-analyst-summer-internship-program-us&amp;locale=English&amp;location=New+York+%7C+San+Francisco+%7C+Chicago+%7C+West+Palm+Beach+%2F+Miami&amp;retURL=%2FCSCareerSearch", "$120,000 to $140,000 a year, prorated") + " (Point72, 2027)", "Early. Point72 sets no deadline.", "Very hard", "Write one full stock pitch"],
                  [a("quant-internship", "Quant"), "Math, code and trading research", x("https://careers.twosigma.com/careers/JobDetail/New-York-New-York-United-States-Quantitative-Researcher-Intern-2027-Summer/13945", "$5,800 a week") + " (Two Sigma, 2027)", "Early and rolling", "Very hard", "Probability problems and Python"],
                  [a("venture-capital-internship", "Venture capital"), "Meet startups, write investment memos", x("https://job-boards.greenhouse.io/galaxydigitalservices/jobs/6266798004", "$55 an hour") + " (Galaxy, 2027)", "Late and scattered", "Hard", "Write up five startups you would back"],
                  [a("private-credit-internship", "Private credit"), "Decide who gets a loan outside the banks", x("https://blueowl.wd1.myworkdayjobs.com/en-US/blue_owl_private/job/Alternative-Credit-Intern---Summer-2028_R-102509", "$2,115 a week") + " minimum (Blue Owl, 2028)", "Early. Ares opens as soon as January.", "Hard", "Learn coverage and leverage ratios"],
-                 [a("restructuring-internship", "Restructuring"), "Advise companies that cannot pay their debt", x("https://hl.wd1.myworkdayjobs.com/en-US/Campus/job/XMLNAME-2028-Summer-Financial-Analyst---Financial-Restructuring--Class-of-2029----New-York_R3678", "$120,000 a year, prorated") + " (Houlihan Lokey, 2028)", "Now for summer 2028", "Very hard", "Learn who gets paid first"],
+                 [a("restructuring-internship", "Restructuring"), "Advise companies that cannot pay their debt", x(PJT_RX, "$120,000 a year, prorated") + " (PJT Partners, 2028)", "Now for summer 2028", "Very hard", "Learn who gets paid first"],
                  [a("sales-and-trading-internship", "Sales and trading"), "Sit with a trading desk and its clients", x("https://higher.gs.com/roles/155539", "$110,000 a year, prorated") + " (Goldman, 2027)", "Early. Citi closed 2027 on November 6.", "Hard", "Follow one market daily"],
-                 [a("equity-research-internship", "Equity research"), "Build models and write about public stocks", x("https://builtin.com/job/equity-research-intern-summer-2027/11109469", "$110,000 a year, prorated") + " (Leerink, 2027)", "Mixed. Fidelity takes 2028 applications this winter.", "Hard", "Write a two-page stock note"],
+                 [a("equity-research-internship", "Equity research"), "Build models and write about public stocks", x(CIBC_ER, "$25 to $27 an hour") + " (CIBC Chicago, 2027)", "Mixed. Fidelity takes 2028 applications this winter.", "Hard", "Write a two-page stock note"],
                  [a("consulting-internship", "Consulting"), "Solve one business problem for a client", x("https://eyglobal.yello.co/jobs/O_x9q8HQoGeaeGgbXszQvQ?job_board_id=c1riT--B2O-KySgYWsZO1Q", "$45 an hour") + " (EY-Parthenon, 2027)", "Set windows. EY lists February 8 to 17.", "Hard", "Practice cases out loud"],
-                 [a("asset-management-internship", "Asset management"), "Help run or sell funds", x(BLK, "$45.67 to $59.13 an hour") + " (BlackRock investments, 2027)", "Big firms from January to October the year before, pensions and insurers through January", "Medium to hard", "Know one fund and what it owns"],
+                 [a("asset-management-internship", "Asset management"), "Help run or sell funds", x(PIMCO, "$43.26 an hour") + " (PIMCO client team, 2027)", "Big firms from January to October the year before, pensions and insurers through January", "Medium to hard", "Know one fund and what it owns"],
                  [a("wealth-management-internship", "Wealth management"), "Help advisers look after families' money", x(BAIRD, "$20 an hour") + " (Baird, 2027)", "All winter and spring, office by office", "Easier", "Walk in or email a local office"],
                  [a("corporate-finance-internship", "Corporate finance"), "Budgets, forecasts and cash inside a company", x(FRONTIER, "$20.00 to $24.50 an hour") + " (Frontier Airlines, 2027)", "September to April", "Easier", "Get good at Excel"],
                  [a("corporate-banking-internship", "Corporate and commercial banking"), "Judge whether a business can repay a loan", x(KEYDEN, "$27 an hour plus $2,000") + " (KeyBank Denver, 2027)", "Large banks early, regional banks into January", "Medium", "Learn to read a cash flow statement"],
-                 [a("accounting-internship", "Accounting"), "Audit, tax or deal checks", x("https://plantemoran.wd1.myworkdayjobs.com/en-US/pmexternalcareers/job/XMLNAME-2027-Audit-or-Tax-Intern_JR-00430", "$33 to $36 an hour") + " (Plante Moran, 2027)", "Big 4 a year ahead, others rolling", "Medium", "Two accounting classes and a 3.0"],
+                 [a("accounting-internship", "Accounting"), "Audit, tax or deal checks", x(PM_28, "$36 an hour") + " (Plante Moran, 2028)", "Big 4 a year ahead, others rolling", "Medium", "Two accounting classes and a 3.0"],
                  [a("real-estate-private-equity-internship", "Real estate private equity"), "Price buildings and plan the sale", x(AMH, "$22 an hour") + " (AMH acquisitions, 2027)", "Small firms in winter, large firms early", "Medium to hard", "Build one property model"],
-                 [a("family-office-internship", "Family office"), "Invest and organize one rich family's money", x("https://applyall.com/jobs/us/2027-summer-intern-investment-global-macro-at-dforeferrals-jc_8e00042d8307ecc1f07959e3", "$2,800 to $3,461 a week") + " (Dalio, 2027, the top end)", "No season", "Hard to find", "Ask alumni, then email"],
-                 [a("risk-management-internship", "Risk management"), "Measure what could go wrong and say so", x(SSMR, "$41,600 to $65,000 a year") + " (State Street, 2027)", "Fall to January", "Medium", "Statistics and Excel"],
+                 [a("family-office-internship", "Family office"), "Invest and organize one rich family's money", "$2,800 to $3,461 a week (Dalio, 2027, the top end, now closed)", "No season", "Hard to find", "Ask alumni, then email"],
+                 [a("risk-management-internship", "Risk management"), "Measure what could go wrong and say so", x(ASSOC, "$16.02 to $27.46 an hour") + " (Associated Bank, 2027)", "Fall to January", "Medium", "Statistics and Excel"],
                  [a("search-fund-internship", "Search fund"), "Help one buyer find a small company", "Unpaid with credit up to about $25 an hour. See the guide.", "All year", "Easiest deal seat", "One good cold email"],
              ])),
             ("Which finance internship fits me?",
@@ -177,20 +194,26 @@ GUIDES = [
              tbl(["Age", "You are probably", "What is real right now", "Go to"], [
                  ["17", "High school senior", "Almost no finance internships take high school students. One that does: the paid " + x(CHI, "Chicago Summer Business Institute") + " for city students, applications February 1 to March 31. Otherwise a paid summer job beats a fake title.", a("high-school-finance-internships", "High school guide")],
                  ["18", "College freshman (class of 2030)", "Small banks, accounting teams and local wealth offices. Some 2027 postings only ask for one finished year of college.", a("finance-internships-for-freshmen", "Freshman guide")],
-                 ["19", "Sophomore (class of 2029)", "Two jobs at once: apply for summer 2028 at banks now, and find any finance seat for summer 2027.", a("sophomore-finance-internships", "Sophomore guide")],
+                 ["19", "Sophomore (class of 2029)", "Two jobs at once: apply for summer 2028 at banks now, and find any finance seat for summer 2027. " + x(GS28, "Goldman Sachs") + " opened its 2028 summer form on January 1 for some businesses.", a("sophomore-finance-internships", "Sophomore guide")],
                  ["20", "Junior (class of 2028)", "The most open seats are for you. If you have a seat, plan the return offer. If you do not, apply this week.", a("junior-year-finance-internships", "Junior guide") + ", " + a("no-internship-junior-year-finance", "no internship yet") + ", " + a("how-to-get-a-return-offer", "return offers")],
                  ["21", "Senior (class of 2027)", "Full-time roles starting summer 2027, rotational programs, and firms that take recent graduates as interns.", a("full-time-investment-banking-recruiting", "Full-time banking") + ", " + a("finance-rotational-programs", "rotational programs") + ", " + a("finance-jobs-without-internship", "jobs without an internship") + ", " + a("finance-internship-after-graduation", "after graduation")],
              ])),
             ("Seats with a deadline still ahead",
              tbl(["Employer", "Role", "Pay", "Apply by"], [
                  [x(CAPRI, "Capri Holdings"), "Finance, treasury, planning, internal audit (New York area)", "$20 an hour", "January 4, 2027"],
+                 [x(EMERSON, "Emerson Collective"), "Finance, eight weeks (San Francisco)", "$25 an hour", "January 5, 2027, 3 PM Eastern"],
+                 [x(CIBC_ER, "CIBC"), "Stock research for private clients' money (Chicago)", "$25 to $27 an hour", "Listing ends January 8, 2027"],
+                 [x(BIOMED, "BioMed Realty"), "Finance and asset planning (San Diego)", "$21 to $25 an hour", "January 8, 2027"],
+                 [x(BMO_NY, "BMO"), "Risk, ten weeks (New York, Chicago)", "$45,000 to $110,000 a year, by city", "January 14, 2027"],
                  [x(KEYDEN, "KeyBank"), "Commercial bank credit (Denver)", "$27 an hour plus $2,000", "January 15, 2027"],
                  [x(BOH, "Bank of Hawaii"), "Summer intern program (Honolulu)", "$19 an hour", "January 18, 2027"],
                  [x(TNT, "Tennessee Treasury"), "Mostly virtual, ten weeks", "Paid, rate not listed", "January 29, 2027"],
                  [x(WEBBANK, "WebBank"), "Credit and counterparty risk (New Jersey)", "Paid, see posting", "January 31, 2027"],
+                 [x(PLANET, "Planet Labs"), "Budgets and forecasts, or accounting (San Francisco)", "$35 or $40 an hour", "January 31, 2027, 11:45 PM Pacific"],
+                 [x(OPENSESAME, "OpenSesame"), "Accounting and finance, fully remote", "$20 an hour", "February 14, 2027"],
                  [x(PULTE, "PulteGroup"), "Finance, several cities", "$21 to $27 an hour", "March 12, 2027"],
                  [x(FRONTIER, "Frontier Airlines"), "Treasury (Denver)", "$20.00 to $24.50 an hour", "April 16, 2027"],
-             ]) + p("A deadline is the last day, not the plan. Pulte says it closes each role as it fills.")),
+             ]) + p("All 13 were open when we checked on January 2, 2027, so skip any row whose date has gone by. A deadline is the last day, not the plan. Pulte says it closes each role as it fills.")),
             ("Finance internships by firm",
              p("Dates, pay, rules and rounds for the names people search most.")
              + ul("<b>Large banks:</b> " + ", ".join(a(s + "-internship", n) for s, n in [("goldman-sachs", "Goldman Sachs"), ("jpmorgan", "JPMorgan"), ("morgan-stanley", "Morgan Stanley"), ("bank-of-america", "Bank of America"), ("citi", "Citi"), ("wells-fargo", "Wells Fargo")]),
@@ -219,17 +242,26 @@ GUIDES = [
                 ("Bank of Hawaii posting", BOH, "pay and deadline"),
                 ("Tennessee Treasury internship page", TNT, "dates and deadline"),
                 ("WebBank posting on Built In", WEBBANK, "deadline"),
-                ("Morgan Stanley posting copy on the AnitaB.org job board", MS_IB, "investment banking pay for 2027"),
+                ("CIBC posting", CIBC_ER, "pay and end date"),
+                ("BMO posting, New York", BMO_NY, "pay range and deadline"),
+                ("BMO posting, Chicago", BMO_CHI, "pay range and deadline"),
+                ("Emerson Collective posting", EMERSON, "pay and deadline"),
+                ("BioMed Realty posting", BIOMED, "pay and deadline"),
+                ("Planet Labs planning posting", PLANET, "pay and deadline"),
+                ("Planet Labs accounting posting", PLANET_ACC, "pay and deadline"),
+                ("OpenSesame posting", OPENSESAME, "pay and deadline"),
+                ("Goldman Sachs 2028 summer analyst program", GS28, "opened January 1"),
+                ("Dalio Family Office copy on ApplyAll", "https://applyall.com/jobs/us/2027-summer-intern-investment-global-macro-at-dforeferrals-jc_8e00042d8307ecc1f07959e3", "the family office pay figure"),
                 ("Ares early careers", "https://www.ares.com/us/careers/early-careers", "application windows"),
                 ("Fidelity asset management students", "https://jobs.fidelity.com/en/students/asset-management/", "equity research timing"),
                 ("EY application timelines", EYDATES, "February window, no year printed"),
                 ("Citi markets posting", "https://citi.wd5.myworkdayjobs.com/en-US/2/job/Markets---Sales-and-Trading--Summer-Analyst--New-York-City---US--2027_25928736", "closing date"),
                 ("Greenberg Advisors posting", "https://greenberg-advisors.com/wp-content/uploads/2026/10/GA-Investment-Banking-Internship_10-19-26.pdf", "the $16 an hour low end, after an unpaid training period"),
                 ("Chicago Summer Business Institute", CHI, "high school eligibility and dates"),
-                note="All other pay figures link straight to the posting in the table. Checked in December 2026. Most rows are from one posting, so your office may pay more or less.")),
+                note="All other pay figures link straight to the posting in the table. Checked January 2, 2027. Most rows are from one posting, so your office may pay more or less.")),
         ],
         faqs=[
-            ("Is it too late to get a finance internship for summer 2027?", "No, unless you only want a large investment bank. As of December 2026 there are open seats at companies, regional banks, accounting firms and wealth offices, with deadlines from January 4 to April 16, 2027."),
+            ("Is it too late to get a finance internship for summer 2027?", "No, unless you only want a large investment bank. As of January 2, 2027 there are open seats at companies, regional banks, accounting firms and wealth offices, with deadlines from January 4 to April 16, 2027."),
             ("What finance internship pays the most?", "Quant trading and research. Two Sigma posts $5,800 a week for bachelor's students in summer 2027. Large banks post around $110,000 a year, prorated, which is about $2,115 a week."),
             ("Can a freshman get a finance internship?", f"Yes, mostly at smaller employers. Some 2027 postings ask only that you finish your first year and are 18. {a('finance-internships-for-freshmen', 'The freshman guide')} lists where to look."),
             ("Are unpaid finance internships legal?", "Sometimes. For companies run for profit, the US Department of Labor asks who benefits most. If it is the company, you are an employee and must get at least minimum wage. Real work for no pay is a warning sign."),
@@ -246,20 +278,19 @@ GUIDES = [
         h1="Asset management internship: pay, seats still open and what you really do",
         title="Asset Management Internship 2027: Pay and Dates | M&A Prep",
         desc="Asset management internship pay for summer 2027, from $17.88 at a state pension to $59.13 at BlackRock, who is still hiring, and how performance is measured.",
-        short="An asset management internship puts you at a firm that invests other people's money through funds. Posted summer 2027 pay runs from $17.88 an hour at a state pension to $59.13 at BlackRock. Big fund companies filled early. Insurers, pensions and consultants still have deadlines from December 24 to January 29.",
+        short="An asset management internship puts you at a firm that invests other people's money through funds. Posted summer 2027 pay ran from $17.88 an hour at a state pension to $59.13 at BlackRock. Most big fund companies filled early, but PIMCO, New York Life, Conning and Baird still listed seats on January 2, 2027.",
         lede=["Most asset management interns never pick a stock. They explain funds to clients, check numbers, or compare one manager with another. The stock-picking seats are few, and they often want a stock pitch you have already written.",
-              "The other seats are still a good way in, and in late December they are the ones with deadlines left."],
+              "The other seats are still a good way in, and in January they are most of what is left."],
         sections=[
             ("Pay and deadlines, summer 2027",
              tbl(["Employer", "Work", "Pay", "Who can apply", "Status"], [
-                 [x(PSERS, "Pennsylvania school pension (PSERS)"), "Risk reports and market charts for a pension fund", "$17.88 an hour", "Sophomores and juniors, 3.0 GPA, 18+, living in Pennsylvania that summer. Remote work allowed after training.", "Closes December 24, 2026"],
-                 [x("https://career.mercy.edu/jobs/new-york-life-insurance-company-summer-2027-new-york-life-investment-internship-institutional-client-group-icg/", "New York Life Investments"), "Large-client team, New York", "$27 an hour plus $3,000", "Graduating December 2027 to June 2029", "University listing ends December 28"],
-                 [x("https://jobs.smartrecruiters.com/WilshireAdvisorsLLC/744000162833240-internship-investment-solutions-summer-2027-", "Wilshire"), "Picking outside fund managers, Santa Monica", "$25 an hour", "Graduating December 2027 to June 2028", "Closes December 31"],
-                 [x("https://mmc.wd1.myworkdayjobs.com/en-US/MMC/job/Marsh-People-and-Investments--Investment-Analyst-Internship--Boston--College-Program-2027_R_368735", "Marsh"), "Investment consulting, Boston", "$27 an hour plus a housing bonus", "Graduating fall 2027 or spring 2028", "Video interview due December 31"],
+                 [x(CIBC_ER, "CIBC"), "Stock research for private clients' money, Chicago, about ten weeks", "$25 to $27 an hour", "Graduating December 2027 or June 2028, 3.2 GPA", "Listing ends January 8, 2027"],
+                 [x("https://career.mercy.edu/jobs/new-york-life-insurance-company-summer-2027-new-york-life-investment-internship-institutional-client-group-icg/", "New York Life Investments"), "Large-client team, New York", "$27 an hour plus $3,000", "Graduating December 2027 to June 2029", "University listing ends January 27, 2027"],
                  [x(TNT, "Tennessee Treasury"), "The state office that includes the pension system, mostly virtual", "Paid, rate not listed", "Undergraduates, graduate students, recent graduates", "Final deadline January 29, 2027"],
-                 [x("https://sifter.finance/jobs/role/pimco-2027-summer-intern-client-management-account-analyst-us-ec396d6c", "PIMCO"), "Client account analyst", "$43.26 an hour", "Any major, 3.2 GPA, graduating December 2027 to June 2028", "Rolling. A job board had it open December 14."],
-                 [x(BLK, "BlackRock"), "Nine-week program", "$45.67 to $59.13 an hour for investments seats", "Graduating September 2027 to July 2028", "Last seen open in our tracker on October 9. Check the firm's page."],
-             ]) + p(f"Already closed for 2027: {x(WELL, 'Wellington')}, on October 2, 2026. More on the biggest name in the {a('blackrock-internship', 'BlackRock internship guide')}.")),
+                 [x(PIMCO, "PIMCO"), "Client account analyst, Newport Beach, Austin or New York, ten weeks", "$43.26 an hour", "Any major, 3.2 GPA, graduating December 2027 to June 2028", "No date listed. Open January 2."],
+                 [x(CONNING, "Conning"), "Credit research for insurers' money, Hartford, June 7 to August 13", "$25 an hour", "Graduating December 2027 to June 2028", "No date listed. Open January 2."],
+                 [x(BAIRD_AM, "Baird"), "Research team data and analysis, Milwaukee", "Rate not listed", "Graduating December 2027 or later", "No date listed. Posted December 18."],
+             ]) + p(f"Already closed for 2027: {x(WELL, 'Wellington')} on October 2, BlackRock ($45.67 to $59.13 an hour for investments seats), Pennsylvania's school pension on December 24 ($17.88), and Wilshire and Marsh at the end of December. More on the biggest name in the {a('blackrock-internship', 'BlackRock internship guide')}.")),
             ("Four desks, four different summers",
              tbl(["Desk", "A normal week", "You need"], [
                  ["Research", "Read company filings, update a model, sit in on calls with management", f"A finished pitch. Start with {a('how-to-pitch-a-stock-interview', 'how to pitch a stock')}."],
@@ -278,10 +309,10 @@ GUIDES = [
                       ("After a 0.65% fee", "1.3 - 0.65", "0.65 points")],
                      "A little over half the win came from owning more tech, not from choosing better stocks. And the picks outside tech lost. Half of the total win then went to fees. Say that in an interview and you sound like someone who has done the job.")),
             ("Dates by class year",
-             ol("<b>Juniors, age 20 (class of 2028).</b> Send PSERS, New York Life, Wilshire and Marsh this week if you fit the rules above. Then do Tennessee before January 29. Your fallback is a client or operations seat, which can still turn into a full-time offer.",
-                "<b>Seniors, age 21 (class of 2027).</b> Most summer programs want people who go back to school. Ask about full-time client associate and performance analyst jobs instead. Tennessee says recent graduates can apply.",
-                f"<b>Sophomores, age 19 (class of 2029).</b> You have two targets. For this summer, PSERS and New York Life both accept you. For summer 2028, Wellington says its program is built for sophomores and juniors, and Fidelity takes research applications in {x('https://jobs.fidelity.com/en/students/asset-management/', 'winter 2027')}. BlackRock says its investing applications {x(BLKFAQ, 'open in January')} and are read in February and March. That could be next month. See {a('sophomore-finance-internships', 'sophomore programs')}.",
-                "<b>Freshmen, age 18 (class of 2030).</b> Big firms will not look yet. Join the student investment fund and ask for the boring job, such as tracking the portfolio each week. That is the portfolio desk in small form.",
+             ol("<b>Juniors, age 20 (class of 2028).</b> Send CIBC first, because its listing ends January 8. Then PIMCO, Conning and New York Life, and Tennessee before January 29. Your fallback is a client or operations seat, which can still turn into a full-time offer.",
+                f"<b>Seniors, age 21 (class of 2027).</b> Most summer programs want people who go back to school. Look at full-time seats instead. {x(VOYA, 'Voya')} posted an entry-level equity research job in New York on December 28 for December 2026 to summer 2027 graduates, at $75,000 to $90,000. Tennessee says recent graduates can apply to its internship.",
+                f"<b>Sophomores, age 19 (class of 2029).</b> You have two targets. For this summer, New York Life takes graduates through June 2029 and Baird sets no latest date. For summer 2028, Wellington says its program is built for sophomores and juniors, and Fidelity takes research applications in {x('https://jobs.fidelity.com/en/students/asset-management/', 'winter 2027')}. BlackRock says its investing applications {x(BLKFAQ, 'open in January')} and are read in February and March. That is this month, so check its site every week. See {a('sophomore-finance-internships', 'sophomore programs')}.",
+                "<b>Freshmen, age 18 (class of 2030).</b> Big firms will not look yet, though nothing in Baird's Milwaukee graduation rule shuts you out. Join the student investment fund and ask for the boring job, such as tracking the portfolio each week. That is the portfolio desk in small form.",
                 "<b>High school seniors, age 17.</b> No fund company internship to point you to. Pick one public fund, read its yearly report, and write one page on why it beat or lost to its index.")),
             ("Three questions you will get",
              qa([("Active or passive?", "Passive funds copy an index for a very low fee. Active funds try to beat it and charge more. A fair answer says when active can earn its fee, for example in small companies that few people study, and admits that the fee is a certain cost and the win is not."),
@@ -295,10 +326,14 @@ GUIDES = [
             ("Sources", sources(
                 ("Pennsylvania job bulletin, PSERS investment intern", PSERS, "pay, rules, closing date"),
                 ("New York Life listing at Mercy University", "https://career.mercy.edu/jobs/new-york-life-insurance-company-summer-2027-new-york-life-investment-internship-institutional-client-group-icg/", "pay, class years, end date"),
-                ("Wilshire posting", "https://jobs.smartrecruiters.com/WilshireAdvisorsLLC/744000162833240-internship-investment-solutions-summer-2027-", "pay and deadline"),
-                ("Marsh posting", "https://mmc.wd1.myworkdayjobs.com/en-US/MMC/job/Marsh-People-and-Investments--Investment-Analyst-Internship--Boston--College-Program-2027_R_368735", "pay, housing bonus, video deadline"),
+                ("CIBC", CIBC_ER, "pay, GPA, class years, end date"),
+                ("Conning", CONNING, "pay, dates, class years"),
+                ("Baird asset management research", BAIRD_AM, "graduation rule and posting date"),
+                ("Voya equity research associate", VOYA, "pay and graduation window"),
+                ("Wilshire posting", "https://jobs.smartrecruiters.com/WilshireAdvisorsLLC/744000162833240-internship-investment-solutions-summer-2027-", "closed"),
+                ("Marsh posting", "https://mmc.wd1.myworkdayjobs.com/en-US/MMC/job/Marsh-People-and-Investments--Investment-Analyst-Internship--Boston--College-Program-2027_R_368735", "closed"),
                 ("Tennessee Treasury", TNT, "dates, eligibility, virtual format"),
-                ("PIMCO posting copy on Sifter", "https://sifter.finance/jobs/role/pimco-2027-summer-intern-client-management-account-analyst-us-ec396d6c", "pay and eligibility"),
+                ("PIMCO", PIMCO, "pay, cities and eligibility"),
                 ("BlackRock careers", BLK, "length, pay, graduation window"),
                 ("BlackRock candidate FAQ, Americas", BLKFAQ, "when each area opens"),
                 ("Wellington campus programs", WELL, "class years and closing date"),
@@ -306,9 +341,9 @@ GUIDES = [
                 ("US Bureau of Labor Statistics, financial analysts", BLS_FA, "median pay"))),
         ],
         faqs=[
-            ("How much do asset management interns make?", "Postings for summer 2027 range from $17.88 an hour at Pennsylvania's school pension to $45.67 to $59.13 for BlackRock investments interns. Mid-size firms and insurers cluster around $25 to $27."),
+            ("How much do asset management interns make?", "Postings for summer 2027 ranged from $17.88 an hour at Pennsylvania's school pension to $45.67 to $59.13 for BlackRock investments interns. Mid-size firms and insurers cluster around $25 to $27."),
             ("When do asset management internships open?", "It depends on the firm. BlackRock opens investing seats in January, about 17 months before the summer, and client and corporate seats in March. Wellington closed its 2027 round on October 2, 2026. Pensions, insurers and consultants post later, through January."),
-            ("Are there remote asset management internships?", "A few. Tennessee's state Treasury internship is mostly virtual, with at least three visits to the Nashville office all summer. Pennsylvania's school pension allows remote work inside the state after training. Investment teams at large managers usually want you in the office."),
+            ("Are there remote asset management internships?", "A few. Tennessee's state Treasury internship is mostly virtual, with at least three visits to the Nashville office all summer. Pennsylvania's school pension, now closed for 2027, allowed remote work inside the state after training. Investment teams at large managers usually want you in the office."),
             ("What is the difference between asset management and wealth management?", f"Asset managers run the funds. Wealth managers look after the people who buy them. {a('wealth-management-internship', 'Wealth management internships')} are easier to get and involve more client contact."),
         ],
         related=["blackrock-internship", "fidelity-internship", "equity-research-internship", "wealth-management-internship", "hedge-fund-internship", "how-to-pitch-a-stock-interview", PILLAR],
@@ -320,21 +355,22 @@ GUIDES = [
         slug="wealth-management-internship", parent=PILLAR,
         h1="Wealth management internship: what it pays, who takes freshmen, and who is still hiring",
         title="Wealth Management Internship 2027: Pay and Openings | M&A Prep",
-        desc="Wealth management internships for summer 2027 pay about $17 to $38 an hour and many are still open. See who takes freshmen, a client case, and real downsides.",
-        short="A wealth management internship means helping financial advisers serve families: plans, account reviews and meeting prep. Summer 2027 postings pay from $17 to $38.45 an hour, and many are still open in late December. Baird alone hires branch by branch at $20 an hour, and its rules let current freshmen apply.",
+        desc="Wealth management internships for summer 2027 pay about $17 to $40 an hour and many are still open. See who takes freshmen, a client case, and real downsides.",
+        short="A wealth management internship means helping financial advisers serve families: plans, account reviews and meeting prep. Summer 2027 postings pay from $17 to $40 an hour, and many are still open in January. Baird alone hires branch by branch at $20 an hour, and its rules let current freshmen apply.",
         lede=["This may be the easiest finance internship to get. It is also the easiest one to waste. In a good office you build financial plans and sit in client meetings. In a bad one you make cold calls from a list and learn nothing.",
-              "The seats are local and fill one office at a time, so most of your competition lives near you. Late December is a fine time to start."],
+              "The seats are local and fill one office at a time, so most of your competition lives near you. Early January is a fine time to start."],
         sections=[
             ("Who is hiring for summer 2027",
              tbl(["Firm", "Where", "Pay", "Rules on class year"], [
-                 [x(BAIRD, "Baird"), "Many branches. Boulder was posted December 14.", "$20 an hour", "Graduating December 2027 or later, so freshmen to juniors"],
-                 [x(CORIENT, "Corient"), "Newport Beach, New York and other cities", "$38.45 an hour in those two", "Rising juniors or seniors"],
-                 [x("https://ceritypartners.wd12.myworkdayjobs.com/en-US/202506/job/Summer-2027-Wealth-Management-Internship_R1091", "Cerity Partners"), "New York. Open on December 22.", "Paid, rate not listed", "Undergraduates with a 3.2 GPA"],
+                 [x(BAIRD, "Baird"), "Many branches. Roseville, California was posted December 30, and " + x(BAIRD_CHI, "Chicago") + " is open too.", "$20 an hour", "Graduating December 2027 or later, so freshmen to juniors"],
+                 [x(CORIENT, "Corient"), "Chicago, June to August, in the office five days", "$35.50 an hour", "Rising juniors or seniors. Rising sophomores are welcome."],
+                 [x(CORIENT_EQ, "Corient, stock strategy team"), "Boston, Chicago or New York", "$37.50 to $40 an hour", "Rising seniors"],
+                 [x(CERITY, "Cerity Partners"), "Baltimore, posted December 29. Other cities too.", "Paid, rate not listed", "Undergraduates with a 3.2 GPA"],
                  [x("https://app.joinrunway.io/job/cmx6okf30000j8k4dnhb4y4x7", "UBS advice center"), "Weehawken, New Jersey", "$33.65 an hour", "Graduating December 2027 to June 2028, 3.2 GPA"],
-                 [x("https://builtin.com/job/financial-planning-intern-albuquerque-nm-summer-2027/13691036", "Allworth Financial"), "Albuquerque. Posting runs to December 30.", "$20 an hour, part-time", "Students working toward the CFP, a planning license"],
+                 [x(BRIGHTON, "Brighton Jones"), "Seattle or " + x(BRIGHTON_AZ, "Scottsdale") + ", June 14 to August 5", "$23 in Seattle, $17 in Scottsdale", "On track for a bachelor's. People who applied by December 1 went first."],
+                 [x("https://builtin.com/job/financial-planning-intern-albuquerque-nm-summer-2027/13691036", "Allworth Financial"), "Albuquerque. Job board listing runs to January 16, 2027.", "$20 an hour, part-time", "Students working toward the CFP, a planning license"],
                  [x("https://willisjohnsonwealth.applytojob.com/apply/8BO1PK3daa/Wealth-Management-Internship-Summer-2027", "Willis Johnson"), "Houston, three to five interns", "$18 an hour for undergraduates", "Juniors, seniors and recent graduates, 3.2 GPA"],
                  [x(SIFT_WM, "Empower"), "Wealth team, Boston", "$22 to $24 an hour", "Class of 2028. Job board says apply by January 5, 2027."],
-                 [x(ATHOS, "Athos"), "Multi-family office with founder clients", "Not listed", "College listing ends January 9, 2027"],
                  [x(ACNB, "ACNB Bank"), "Gettysburg, Pennsylvania, wealth team", "Paid hourly, rate not listed", "Rising sophomores and up. Listing ends January 14, 2027."],
              ]) + p("For scale, Morgan Stanley's national wealth program for 2027 posted $52.89 an hour. Its deadline was March 13, 2026, more than a year before the summer began. One local Morgan Stanley office in Denver paid $20. Same logo, different job.")),
             ("What the week looks like",
@@ -356,8 +392,8 @@ GUIDES = [
              tbl(["You", "Where you stand", "This month"], [
                  ["Junior, 20", "Fits nearly every row above", "Send five applications, then email two advisers in the same office. Ask what share of interns came back full time."],
                  ["Senior, 21", "Willis Johnson takes recent graduates. Most others want you back in school.", "Look for full-time client service or associate adviser jobs. Pass the SIE first and put it at the top of your resume."],
-                 ["Sophomore, 19", "Baird fits you. So does Cerity on paper.", f"Take this summer here, and use fall to aim at {a('investment-banking-recruiting-sophomore-year', 'banking for summer 2028')} if that is the real goal."],
-                 ["Freshman, 18", "Baird's graduation rule includes you. ACNB takes rising sophomores.", "You can sit the SIE at 18 without a firm. It costs $100 and shows you mean it."],
+                 ["Sophomore, 19", "Baird and Corient's Chicago office fit you. So does Cerity on paper.", f"Take this summer here, and use fall to aim at {a('investment-banking-recruiting-sophomore-year', 'banking for summer 2028')} if that is the real goal."],
+                 ["Freshman, 18", "Baird's graduation rule includes you. Corient in Chicago and ACNB take rising sophomores.", "You can sit the SIE at 18 without a firm. It costs $100 and shows you mean it."],
                  ["High school senior, 17", "No posting here takes you", "Ask one local adviser for a 20-minute visit. If you are under 18, have a parent or teacher read your email and come along or stay on the call."],
              ]) + p(f"SIE rules come straight from {x(SIE, 'FINRA')}: open to anyone 18 or older, 75 questions, results good for four years. Passing it does not let you sell anything.")),
             ("Questions that sort good interns from bad ones",
@@ -371,24 +407,26 @@ GUIDES = [
                 "<b>Walk away if they want money from you</b> for training, or ask for a list of your family and friends to call.")),
             ("Open and upcoming right now", openings(text="wealth|financial planning|fisher investments", limit=10)),
             ("Sources", sources(
-                ("Baird, Boulder", BAIRD, "pay and graduation rule"),
-                ("Corient, Newport Beach", CORIENT, "pay and class years"),
-                ("Cerity Partners", "https://ceritypartners.wd12.myworkdayjobs.com/en-US/202506/job/Summer-2027-Wealth-Management-Internship_R1091", "tasks, GPA, still open December 22"),
+                ("Baird, Roseville", BAIRD, "pay and graduation rule"),
+                ("Baird, Chicago", BAIRD_CHI, "same rule, still open January 2"),
+                ("Corient, Chicago", CORIENT, "pay and class years"),
+                ("Corient, stock strategy", CORIENT_EQ, "pay, cities, class year"),
+                ("Cerity Partners, Baltimore", CERITY, "tasks, GPA, still open January 2"),
                 ("UBS posting copy on Runway", "https://app.joinrunway.io/job/cmx6okf30000j8k4dnhb4y4x7", "pay, SIE study, eligibility"),
                 ("Allworth posting on Built In", "https://builtin.com/job/financial-planning-intern-albuquerque-nm-summer-2027/13691036", "pay and end date"),
                 ("Willis Johnson", "https://willisjohnsonwealth.applytojob.com/apply/8BO1PK3daa/Wealth-Management-Internship-Summer-2027", "pay and class size"),
-                ("Sifter wealth management list", SIFT_WM, "Empower row, as of December 21, 2026"),
-                ("Athos listing at Centre College", ATHOS, "end date"),
+                ("Sifter wealth management list", SIFT_WM, "Empower row, as of January 1, 2027"),
                 ("ACNB listing at the University of Maryland", ACNB, "class years and end date"),
                 ("Morgan Stanley wealth posting copy on Zing", "https://www.zing.com/jobdetails?jobIdHash=08a53b2fddb41b263572bf2b6b1a1b8e", "national program pay and deadline"),
                 ("Morgan Stanley Denver office posting", "https://morganstanley.eightfold.ai/careers/job/549801919001", "$20 an hour"),
-                ("Brighton Jones posting", "https://jobs.lever.co/brightonjones/a495c660-4505-44dc-bea9-c788a83548e1", "the $17 low end, priority date passed"),
+                ("Brighton Jones, Seattle", BRIGHTON, "pay, dates, priority date"),
+                ("Brighton Jones, Scottsdale", BRIGHTON_AZ, "the $17 low end"),
                 ("FINRA, SIE exam", SIE, "age, cost and format"),
                 ("US Bureau of Labor Statistics, financial advisers", BLS_PFA, "median pay and outlook"))),
         ],
         faqs=[
-            ("How much does a wealth management internship pay?", "Local offices post $17 to $20 an hour for summer 2027. Larger firms pay more: UBS lists $33.65 and Corient $38.45. Morgan Stanley's national program listed $52.89 and closed in March 2026."),
-            ("Can freshmen get a wealth management internship?", "Yes. Baird's 2027 postings ask only for graduation in December 2027 or later, which includes current freshmen. Community banks such as ACNB take rising sophomores."),
+            ("How much does a wealth management internship pay?", "Local offices post $17 to $20 an hour for summer 2027. Larger firms pay more: UBS lists $33.65 and Corient $35.50 to $40. Morgan Stanley's national program listed $52.89 and closed in March 2026."),
+            ("Can freshmen get a wealth management internship?", "Yes. Baird's 2027 postings ask only for graduation in December 2027 or later, which includes current freshmen. Corient's Chicago office says rising sophomores are welcome, and ACNB Bank takes them too."),
             ("Is a wealth management internship good for investment banking?", "It is a fair first line on a resume for a freshman or sophomore. For a junior it is a weaker bridge, because it does not involve deals or modeling. Get the finance basics somewhere else at the same time."),
             ("Do I need a license to be an intern?", "No. Interns support licensed advisers. UBS prefers interns who pass the SIE before they start, but does not require it. The exam costs $100 and is open to anyone 18 or older."),
             ("How do I find one near me?", "Use the office finder on the websites of large brokerages, then search for independent advisers in your city. Email the branch manager directly. Many small offices never post a job at all."),

@@ -805,7 +805,7 @@ GUIDES = [
              p("Extern describes three steps: a behavioral assessment from a company called Plum, a video interview, then a final round. An older page on Bloomberg's site, from 2019, mentions an online assessment of about 25 minutes, so ask the recruiter what to expect this year.",
                f"Prepare one market story, one story about teaching someone something hard, and a real answer to \"why not banking?\" Our {a('sales-and-trading-internship', 'sales and trading guide')} has market questions to practice.")
              + script_block("Example answer: \"Why Analytics and Sales?\"", "\"I tutor accounting, and the part I like is the moment someone stops being lost. I also follow rates every morning. This job is both. I would learn what bond traders and portfolio managers really do by solving their problems, and I would hear forty different questions a day instead of working on one deck for a month.\"")),
-            ("The senior's plan",
+            ("The senior's plan, if you are 21 and graduating",
              card("Enterprise Services Technical Program Analyst", [
                  "$84,000 a year plus benefits, about " + wk(84_000) + " a week before tax.",
                  "You must be able to start full-time by March 2027. That fits December grads. May grads, it does not fit you.",
@@ -816,9 +816,9 @@ GUIDES = [
                  f"Not sure what else fits? See {a('finance-jobs-without-internship', 'finance jobs without an internship')}.")),
             ("If you have more time than a senior",
              tbl(["Year", "What is real for you", "Date to save"], [
-                 ["<b>Junior</b>", f"Summer 2027 looks done here. Use the same skills at brokers, data firms and banks: {a('junior-year-finance-internships', 'what is open for juniors')}. Then apply for full-time in the fall", "September 2027"],
-                 ["<b>Sophomore</b>", "The externship. Three days at the New York office, and Bloomberg aims to move at least 8 externs into the summer internship. Listed October 23 last time", "October 1, 2027"],
-                 ["<b>Freshman</b>", "First Year Insights and Bloomberg Launch, short programs for early students. Joining one can get you early access to applications", "Check in September 2027"],
+                 ["<b>Junior, 20</b>", f"Summer 2027 looks done here. Use the same skills at brokers, data firms and banks: {a('junior-year-finance-internships', 'what is open for juniors')}. Then apply for full-time in the fall", "September 2027"],
+                 ["<b>Sophomore, 19</b>", "The externship. Three days at the New York office, and Bloomberg aims to move at least 8 externs into the summer internship. Listed October 23 last time", "October 1, 2027"],
+                 ["<b>Freshman, 18</b>", "First Year Insights and Bloomberg Launch, short programs for early students. Joining one can get you early access to applications", "Check in September 2027"],
                  ["<b>High school senior, 17</b>", "No internship. But the Global Trading Challenge is open to high school teams with a teacher if you are 16 or older, says one guide to student contests", "Registration ran August 31 to October 5, 2026"]])
              + p("Any year: do Bloomberg Market Concepts. It takes about 8 hours, has four required modules, and is free on a school Terminal. It will not get you hired alone. It will stop you from sounding lost when someone says \"yield curve\".")),
             ("Sales roles on our tracker",

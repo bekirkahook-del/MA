@@ -48,14 +48,6 @@
 "charles-schwab-internship"
 ]
 ],
-"https://allstate.wd5.myworkdayjobs.com/en-US/sourcing_event/job/XMLNAME-2027-Finance-Internship_R36961": [
-"closed",
-"403",
-"",
-[
-"remote-finance-internships"
-]
-],
 "https://alpineinvestors.com/wp-content/uploads/2026/06/FFG26_Report_FINAL.pdf": [
 "ok",
 "200",
@@ -86,16 +78,6 @@
 "",
 [
 "alvarez-and-marsal-internship"
-]
-],
-"https://amgen.wd1.myworkdayjobs.com/en-US/Careers/job/Undergrad-Co-op---Finance-Accounting_R-258006": [
-"closed",
-"403",
-"",
-[
-"no-internship-junior-year-finance",
-"off-cycle-finance-internships",
-"remote-finance-internships"
 ]
 ],
 "https://amh.wd12.myworkdayjobs.com/en-US/External_Careers/job/Acquisitions-and-Dispositions-Intern_JR102445-1": [
@@ -326,8 +308,7 @@
 "403",
 "",
 [
-"apollo-internship",
-"sophomore-finance-internships"
+"apollo-internship"
 ]
 ],
 "https://athene.wd5.myworkdayjobs.com/en-US/nonpubapollocareersite/job/XMLNAME-2027-Summer-Analyst--Engineering_R255266": [
@@ -359,7 +340,8 @@
 "200",
 "2028 Credit Summer Analyst",
 [
-"bain-capital-internship"
+"bain-capital-internship",
+"private-credit-internship"
 ]
 ],
 "https://baincapital.wd1.myworkdayjobs.com/en-US/External_Public/job/XMLNAME-2028-Real-Estate-Summer-Analyst_REQ_108454": [
@@ -367,7 +349,8 @@
 "200",
 "2028 Real Estate Summer Analyst",
 [
-"bain-capital-internship"
+"bain-capital-internship",
+"real-estate-private-equity-internship"
 ]
 ],
 "https://baincapital.wd1.myworkdayjobs.com/en-US/External_Public/job/XMLNAME-2028-Special-Situations-Summer-Analyst_REQ_108440": [
@@ -375,7 +358,8 @@
 "200",
 "2028 Special Situations Summer Analyst",
 [
-"bain-capital-internship"
+"bain-capital-internship",
+"private-credit-internship"
 ]
 ],
 "https://baincapital.wd1.myworkdayjobs.com/en-US/External_Public/job/XMLNAME-2028-Summer-Analyst--Path-into-Private-Equity_REQ_108451-1": [
@@ -386,6 +370,7 @@
 "bain-capital-internship",
 "finance-internships",
 "private-equity-internship",
+"search-fund-jobs",
 "sophomore-finance-internships"
 ]
 ],
@@ -558,15 +543,6 @@
 "wealth-management-internship"
 ]
 ],
-"https://baird.wd1.myworkdayjobs.com/en-US/Hidden/job/Internship---Private-Wealth-Management--Boulder--CO-Summer-2027-_R20261409": [
-"closed",
-"403",
-"",
-[
-"finance-internships",
-"wealth-management-internship"
-]
-],
 "https://baird.wd1.myworkdayjobs.com/en-US/Hidden/job/WI-Milwaukee/Internship---Private-Asset-Management--Research-Team--Summer-2027-_R20261424": [
 "live",
 "200",
@@ -688,14 +664,6 @@
 ]
 ],
 "https://bankcampuscareers.tal.net/vx/lang-en-GB/mobile-0/brand-4/candidate/so/pm/1/pl/1/opp/15390-Global-Corporate-Banking-Summer-Analyst-Program-2028/en-GB": [
-"ok",
-"200",
-"",
-[
-"bank-of-america-internship"
-]
-],
-"https://bankcampuscareers.tal.net/vx/mobile-0/brand-4/candidate/so/pm/1/pl/1/opp/14420-Quantitative-Data-Analytics-Summer-Analyst-Program-2027/en-GB": [
 "ok",
 "200",
 "",
@@ -855,8 +823,7 @@
 [
 "asset-management-internship",
 "finance-internship-after-graduation",
-"finance-internship-interview-questions",
-"finance-internships"
+"finance-internship-interview-questions"
 ]
 ],
 "https://blackstone.wd1.myworkdayjobs.com/en-US/BX_External_Site/job/New-York/XMLNAME-2027-Corporate-Affairs-Summer-Analyst_46534-1": [
@@ -1083,7 +1050,8 @@
 "200",
 "Global Markets Summer Analyst 2028 Internship - New York | ends 2027-01-04",
 [
-"sales-and-trading-internship"
+"sales-and-trading-internship",
+"sophomore-finance-internships"
 ]
 ],
 "https://bmo.wd3.myworkdayjobs.com/en-US/External/job/New-York-NY-USA/Risk-Analyst--Summer-2027--Co-op-Internship----10-Weeks_R260032866-1": [
@@ -1092,22 +1060,6 @@
 "Risk Analyst, Summer 2027 (Co-op/Internship) - 10 Weeks | ends 2027-01-15",
 [
 "finance-internships",
-"risk-management-internship"
-]
-],
-"https://bmo.wd3.myworkdayjobs.com/en-US/Privileged/job/Enterprise-Risk-Management--Summer-2027--Co-op-Internship----10-Weeks_R260032865": [
-"closed",
-"403",
-"",
-[
-"risk-management-internship"
-]
-],
-"https://bmo.wd3.myworkdayjobs.com/en-US/Privileged/job/Risk-Analyst--Summer-2027--Co-op-Internship----10-Weeks_R260032866": [
-"closed",
-"403",
-"",
-[
 "risk-management-internship"
 ]
 ],
@@ -1156,7 +1108,8 @@
 "200",
 "Corporate Finance Intern (Summer 2027)",
 [
-"corporate-finance-internship"
+"corporate-finance-internship",
+"junior-year-finance-internships"
 ]
 ],
 "https://bravermanlawfirm.com/m-a/letter-of-intent-business-sale/": [
@@ -1207,22 +1160,6 @@
 "",
 [
 "rsm-internship"
-]
-],
-"https://builtin.com/job/2027-guggenheim-securities-investment-banking-analyst-new-york-financial-sponsors-advisory-fsa/13364609": [
-"ok",
-"200",
-"",
-[
-"investment-banking-internship"
-]
-],
-"https://builtin.com/job/2027-real-estate-private-equity-advisory-summer-analyst/12684219": [
-"ok",
-"200",
-"",
-[
-"real-estate-private-equity-internship"
 ]
 ],
 "https://builtin.com/job/2027-summer-intern-corporate-credit-funds-chicago/13008373": [
@@ -1328,8 +1265,7 @@
 "200",
 "",
 [
-"equity-research-internship",
-"finance-internships"
+"equity-research-internship"
 ]
 ],
 "https://builtin.com/job/finance-rotation-program-associate-2027/10085116": [
@@ -1397,28 +1333,12 @@
 "oliver-wyman-internship"
 ]
 ],
-"https://builtin.com/job/portfolio-implementation-intern-summer-2027/10109708": [
-"ok",
-"200",
-"",
-[
-"family-office-internship"
-]
-],
 "https://builtin.com/job/summer-2027-financial-analyst-class-2028-transaction-advisory-services-financial-due-diligence-new-york/13827716": [
 "ok",
 "200",
 "",
 [
 "houlihan-lokey-internship"
-]
-],
-"https://builtin.com/job/summer-2027-intern-wealth-solutions-boston-ma/13700738": [
-"ok",
-"200",
-"",
-[
-"junior-year-finance-internships"
 ]
 ],
 "https://builtin.com/job/summer-analyst-investment-banking-bdo-capital-advisors-summer-2028-richmond/13000257": [
@@ -1521,6 +1441,7 @@
 "200",
 "Finance Internship (Summer 2027)",
 [
+"corporate-finance-internship",
 "junior-year-finance-internships"
 ]
 ],
@@ -1618,7 +1539,6 @@
 "",
 [
 "centerview-internship",
-"jpmorgan-internship",
 "wells-fargo-internship"
 ]
 ],
@@ -1644,14 +1564,6 @@
 "",
 [
 "exploding-offer-finance"
-]
-],
-"https://careercenter.lsua.edu/jobs/kintarra-technologies-buyside-deal-acquisitions-internship-investment-sourcing-paid-remote/": [
-"dead",
-"404",
-"",
-[
-"search-fund-jobs"
 ]
 ],
 "https://careercenter.ramapo.edu/jobs/ubs-2028-summer-internship-global-markets-new-york/": [
@@ -1748,7 +1660,6 @@
 "200",
 "",
 [
-"jpmorgan-internship",
 "junior-year-finance-internships"
 ]
 ],
@@ -1959,29 +1870,12 @@
 "finance-rotational-programs"
 ]
 ],
-"https://careers.centre.edu/jobs/athos-private-wealth-summer-2027-wealth-management-intern/": [
-"dead",
-"404",
-"",
-[
-"family-office-internship",
-"wealth-management-internship"
-]
-],
 "https://careers.cib.bnpparibas/jobs/2028-summer-analyst-internship-global-markets-sales-trading/": [
 "blocked",
 "000",
 "",
 [
 "sales-and-trading-internship"
-]
-],
-"https://careers.crocs.com/jobs/global-finance-business-planning-intern-broomfield-co-us-80021-18947-jobs--broomfield--": [
-"dead",
-"404",
-"",
-[
-"corporate-finance-internship"
 ]
 ],
 "https://careers.fedex.com/co-op-tax-fall-2027-memphis-tn/job/P25-402823-1": [
@@ -2006,14 +1900,6 @@
 "",
 [
 "finance-rotational-programs"
-]
-],
-"https://careers.hilti.group/en-us/jobs/20762-en/finance-intern-summer-2027/": [
-"dead",
-"404",
-"",
-[
-"junior-year-finance-internships"
 ]
 ],
 "https://careers.kelley.iu.edu/jobs/deutsche-bank-deutsche-bank-internship-program-private-bank-wealth-management-new-york-2027/": [
@@ -2057,22 +1943,6 @@
 ]
 ],
 "https://careers.outforundergrad.org/companies/blackstone-2/jobs/57281216-2025-blackstone-us-future-leaders-program": [
-"closed",
-"200",
-"job is no longer accepting",
-[
-"blackstone-internship"
-]
-],
-"https://careers.outforundergrad.org/companies/blackstone-2/jobs/64426854-2027-blackstone-credit-and-insurance-private-credit-strategies-summer-analyst": [
-"closed",
-"200",
-"job is no longer accepting",
-[
-"blackstone-internship"
-]
-],
-"https://careers.outforundergrad.org/companies/blackstone-2/jobs/64426868-2027-blackstone-real-estate-asset-management-summer-analyst": [
 "closed",
 "200",
 "job is no longer accepting",
@@ -2228,8 +2098,8 @@
 ]
 ],
 "https://careers.twosigma.com/careers/JobDetail/New-York-New-York-United-States-AI-Research-Scientist-Intern-2027-Summer/14096": [
-"ok",
-"200",
+"blocked",
+"406",
 "",
 [
 "two-sigma-internship"
@@ -2428,14 +2298,6 @@
 "remote-finance-internships"
 ]
 ],
-"https://caresource.wd1.myworkdayjobs.com/en-US/CareSource/job/Remote/XMLNAME-2027-Summer-Internship-Program---Finance-and-Business-Analytics-Intern_R14479": [
-"closed",
-"403",
-"",
-[
-"remote-finance-internships"
-]
-],
 "https://carlyle.wd1.myworkdayjobs.com/Carlyle": [
 "ok",
 "200",
@@ -2517,14 +2379,6 @@
 "wealth-management-internship"
 ]
 ],
-"https://ceritypartners.wd12.myworkdayjobs.com/en-US/202506/job/Summer-2027-Wealth-Management-Internship_R1091": [
-"closed",
-"403",
-"",
-[
-"wealth-management-internship"
-]
-],
 "https://ceritypartners.wd12.myworkdayjobs.com/en-US/ceritypartnerscareers/job/Cincinnati-OH/Spring-2027-Tax-Intern_R833": [
 "live",
 "200",
@@ -2547,6 +2401,8 @@
 "200",
 "Wealth Management Intern (Summer 2027, Chicago)",
 [
+"junior-year-finance-internships",
+"sophomore-finance-internships",
 "wealth-management-internship"
 ]
 ],
@@ -2564,14 +2420,6 @@
 "Portfolio Implementation Intern (Summer 2027)",
 [
 "family-office-internship"
-]
-],
-"https://ci.wd3.myworkdayjobs.com/en-US/CORIENT_EXTERNAL_CAREER-SITE/job/Wealth-Management-Intern--Summer-2027--Newport-Beach-_JR6161": [
-"closed",
-"403",
-"",
-[
-"wealth-management-internship"
 ]
 ],
 "https://cibc.wd3.myworkdayjobs.com/en-US/campus/job/New-York-NY/XMLNAME-2028-Global-Markets-Summer-Analyst_2625302": [
@@ -2603,7 +2451,9 @@
 "200",
 "2027 Summer Intern  Equity Research (Buy Side)  Chicago | ends 2027-01-08",
 [
-"equity-research-internship"
+"asset-management-internship",
+"equity-research-internship",
+"finance-internships"
 ]
 ],
 "https://citi.wd5.myworkdayjobs.com/en-US/2/job/Boston-Massachusetts-United-States/Banking---Investment-Banking--Summer-Analyst--Boston-Technology-Software---US--2028_261012368": [
@@ -2619,7 +2469,8 @@
 "200",
 "Banking - Investment Banking, Summer Analyst, Chicago - US, 2028 | ends 2027-02-01",
 [
-"citi-internship"
+"citi-internship",
+"sophomore-finance-internships"
 ]
 ],
 "https://citi.wd5.myworkdayjobs.com/en-US/2/job/Houston-Texas-United-States/Banking---Investment-Banking--Full-Time-Analyst--Houston---US-2027_26978694": [
@@ -2629,6 +2480,7 @@
 [
 "citi-internship",
 "full-time-investment-banking-recruiting",
+"investment-banking-internship",
 "no-return-offer-finance"
 ]
 ],
@@ -2637,7 +2489,8 @@
 "200",
 "Banking - Investment Banking, Summer Analyst, Houston - US, 2028 | ends 2027-02-01",
 [
-"citi-internship"
+"citi-internship",
+"sophomore-finance-internships"
 ]
 ],
 "https://citi.wd5.myworkdayjobs.com/en-US/2/job/Irving-Texas-United-States/Functions---Internal-Audit--Summer-Analyst--Dallas---USA--2027_26951372": [
@@ -2645,6 +2498,7 @@
 "200",
 "Functions - Internal Audit, Summer Analyst, Dallas - USA, 2027",
 [
+"accounting-internship",
 "citi-internship"
 ]
 ],
@@ -2723,22 +2577,6 @@
 "citi-internship"
 ]
 ],
-"https://cmegroup.wd1.myworkdayjobs.com/en-US/cme_careers/job/Rates-and-OTC-Products-Internship---Summer-2027_35089": [
-"closed",
-"403",
-"",
-[
-"junior-year-finance-internships"
-]
-],
-"https://conagra.phenompro.com/us/en/job/Req-039797/Internal-Audit-Internship-Summer-2027": [
-"dead",
-"410",
-"",
-[
-"accounting-internship"
-]
-],
 "https://connections.villanova.edu/blog/2026/06/16/kpmg-is-shifting-their-recruiting-timeline/": [
 "ok",
 "200",
@@ -2768,16 +2606,8 @@
 "200",
 "Credit Research Intern (Summer 2027)",
 [
+"asset-management-internship",
 "private-credit-internship"
-]
-],
-"https://consumer.ftc.gov/articles/job-scams": [
-"dead",
-"404",
-"",
-[
-"high-school-finance-internships",
-"remote-finance-internships"
 ]
 ],
 "https://corporatefinance.kpmg.com/": [
@@ -3138,14 +2968,6 @@
 "blackstone-internship"
 ]
 ],
-"https://fiserv.wd5.myworkdayjobs.com/en-US/EXT/job/XMLNAME-2027-Finance---Accounting-Analyst-Program--Milwaukee--WI-_R-10403816": [
-"closed",
-"403",
-"",
-[
-"no-internship-junior-year-finance"
-]
-],
 "https://fmr.wd1.myworkdayjobs.com/en-US/targeted/job/900-North-Orlando-Ave-Winter-Park-FL/Intern--Investor-Center---Winter-Park--FL_2135952-1": [
 "live",
 "200",
@@ -3183,6 +3005,7 @@
 "200",
 "2027 Undergraduate - Investment Sales Development Program",
 [
+"fidelity-internship",
 "finance-jobs-without-internship"
 ]
 ],
@@ -3191,6 +3014,8 @@
 "200",
 "2027 Undergraduate Full-Time - Corporate Finance",
 [
+"corporate-finance-internship",
+"fidelity-internship",
 "no-return-offer-finance"
 ]
 ],
@@ -3199,6 +3024,7 @@
 "200",
 "2027 Undergraduate Full-Time (Analyst)  - FidYOU Program",
 [
+"fidelity-internship",
 "finance-jobs-without-internship"
 ]
 ],
@@ -3259,22 +3085,6 @@
 "moelis-internship"
 ]
 ],
-"https://geaerospace.wd5.myworkdayjobs.com/en-US/GE_ExternalSite/job/Finance-Co-op---US---Fall-2027_R5030148-1": [
-"closed",
-"404",
-"",
-[
-"off-cycle-finance-internships"
-]
-],
-"https://gfj.marykay.com/hiring/2027-summer-internships-finance-dallas-tx-6aa20c0ded63c30a4168409d": [
-"dead",
-"410",
-"",
-[
-"junior-year-finance-internships"
-]
-],
 "https://github.com/sifterfinance/finance-internships": [
 "blocked",
 "403",
@@ -3303,14 +3113,6 @@
 "high-school-finance-internships"
 ]
 ],
-"https://globelife.wd5.myworkdayjobs.com/en-US/Globe-Life-Careers/job/Investment-Intern---2027-Spring-Internship_JR101678": [
-"closed",
-"403",
-"",
-[
-"remote-finance-internships"
-]
-],
 "https://globelife.wd5.myworkdayjobs.com/en-US/Globe-Life-Careers/job/McKinney-TX/Investments-Intern---2027-Summer-Internship_JR101665-1": [
 "live",
 "200",
@@ -3324,6 +3126,7 @@
 "200",
 "IM Entry Level Analyst Program - Equity Research Associate",
 [
+"asset-management-internship",
 "equity-research-internship"
 ]
 ],
@@ -3382,14 +3185,6 @@
 "search-fund-internship"
 ]
 ],
-"https://gsfarmcredit.hire.trakstar.com/jobs/fk0znuq?fjb_hash=ezLpq610": [
-"dead",
-"404",
-"",
-[
-"junior-year-finance-internships"
-]
-],
 "https://guggenheim.wd1.myworkdayjobs.com/Guggenheim_Careers_Campus": [
 "ok",
 "200",
@@ -3403,7 +3198,10 @@
 "200",
 "2027 Guggenheim Securities Investment Banking Analyst \u2013 New York Financial Spons",
 [
-"guggenheim-internship"
+"full-time-investment-banking-recruiting",
+"guggenheim-internship",
+"investment-banking-internship",
+"no-return-offer-finance"
 ]
 ],
 "https://guggenheim.wd1.myworkdayjobs.com/en-US/Guggenheim_Careers_Campus/job/XMLNAME-2028-Guggenheim-Securities-Investment-Banking-Summer-Analyst---New-York-Capital-Structure-Advisory-Group--Restructuring-_14976-1": [
@@ -3411,7 +3209,8 @@
 "200",
 "2028 Guggenheim Securities Investment Banking Summer Analyst \u2013 New York Capital ",
 [
-"guggenheim-internship"
+"guggenheim-internship",
+"restructuring-internship"
 ]
 ],
 "https://guggenheim.wd1.myworkdayjobs.com/en-US/Guggenheim_Careers_Campus/job/XMLNAME-2028-Guggenheim-Securities-Investment-Banking-Summer-Analyst---New-York-Generalist-Program_14974": [
@@ -3419,7 +3218,9 @@
 "200",
 "2028 Guggenheim Securities Investment Banking Summer Analyst \u2013 New York Generali",
 [
-"guggenheim-internship"
+"guggenheim-internship",
+"investment-banking-internship",
+"sophomore-finance-internships"
 ]
 ],
 "https://guggenheim.wd1.myworkdayjobs.com/en-US/Guggenheim_Careers_Campus/job/XMLNAME-2028-Guggenheim-Securities-Investment-Banking-Summer-Analyst---New-York-Private-Capital-Solutions_14975": [
@@ -3591,7 +3392,8 @@
 "200",
 "",
 [
-"goldman-sachs-internship"
+"goldman-sachs-internship",
+"investment-banking-internship"
 ]
 ],
 "https://higher.gs.com/roles/189905": [
@@ -3680,7 +3482,8 @@
 "200",
 "2027 Financial Analyst (Class of 2027), Transaction Advisory Services \u2013 Financia",
 [
-"accounting-internship"
+"accounting-internship",
+"restructuring-internship"
 ]
 ],
 "https://hl.wd1.myworkdayjobs.com/en-US/Campus/job/London-UK/Off-Cycle-Intern--Financial-and-Valuation-Advisory---London_R3577": [
@@ -3705,7 +3508,8 @@
 "200",
 "Summer 2027 Financial Analyst (Class of 2028), Transaction Advisory Services \u2013 F",
 [
-"accounting-internship"
+"accounting-internship",
+"restructuring-internship"
 ]
 ],
 "https://hl.wd1.myworkdayjobs.com/en-US/Campus/job/New-York-NY-USA/XMLNAME-2027-Financial-Analyst--Corporate-Valuation-Advisory-Services--Complex-Securities---Multiple-Locations_R3792": [
@@ -3721,7 +3525,8 @@
 "200",
 "6-Month Off-Cycle Internship - Corporate Finance (M&A)",
 [
-"finance-internship-after-graduation"
+"finance-internship-after-graduation",
+"search-fund-europe"
 ]
 ],
 "https://hl.wd1.myworkdayjobs.com/en-US/Campus/job/San-Francisco-CA-USA/Summer-2027-Financial-Analyst--Class-of-2028---Portfolio-Valuation-and-Fund-Advisory-Services---Multiple-Locations_R2915": [
@@ -3779,7 +3584,6 @@
 "403",
 "",
 [
-"finance-internships",
 "houlihan-lokey-internship",
 "restructuring-internship"
 ]
@@ -3805,6 +3609,7 @@
 "200",
 "July 2027 Corporate Banking Analyst- Institutional Government & Nonprofit (IGNP)",
 [
+"corporate-banking-internship",
 "full-time-investment-banking-recruiting"
 ]
 ],
@@ -3815,6 +3620,7 @@
 [
 "finance-jobs-without-internship",
 "finance-rotational-programs",
+"no-internship-junior-year-finance",
 "no-return-offer-finance"
 ]
 ],
@@ -3960,15 +3766,6 @@
 "perella-weinberg-internship"
 ]
 ],
-"https://jci.wd5.myworkdayjobs.com/en-US/JCI/job/Milwaukee-Wisconsin-United-States-of-America/Accounting---Finance-Rotational-I_WD30278087": [
-"closed",
-"403",
-"",
-[
-"finance-jobs-without-internship",
-"finance-rotational-programs"
-]
-],
 "https://jefferies.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-4/candidate/so/pm/1/pl/2/opp/1858-2027-Investment-Banking-Analyst-Houston-Energy-Group-February-Start/en-GB": [
 "ok",
 "200",
@@ -3994,9 +3791,9 @@
 ]
 ],
 "https://jefferies.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/2059-2028-Fixed-Income-Sales-Trading-Summer-Analyst-New-York/en-GB": [
-"closed",
+"ok",
 "200",
-"opportunity is closed",
+"",
 [
 "jefferies-internship",
 "sales-and-trading-internship"
@@ -4043,9 +3840,9 @@
 ]
 ],
 "https://jefferies.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/2069-2027-Equity-Sales-Trading-Quantitative-Summer-Analyst-New-York/en-GB": [
-"closed",
+"ok",
 "200",
-"opportunity is closed",
+"",
 [
 "jefferies-internship"
 ]
@@ -4055,7 +3852,8 @@
 "200",
 "Research Analyst Intern - Summer 2027",
 [
-"imc-internship"
+"imc-internship",
+"quant-internship"
 ]
 ],
 "https://job-boards.eu.greenhouse.io/imc/jobs/4907368101": [
@@ -4095,6 +3893,7 @@
 "200",
 "Capital Markets Specialist I, Early Career",
 [
+"no-internship-junior-year-finance",
 "sales-and-trading-internship"
 ]
 ],
@@ -4119,7 +3918,10 @@
 "200",
 "Internship - Finance, Asset Planning & Analysis, San Diego (Summer 2027)",
 [
-"junior-year-finance-internships"
+"corporate-finance-internship",
+"finance-internships",
+"junior-year-finance-internships",
+"real-estate-private-equity-internship"
 ]
 ],
 "https://job-boards.greenhouse.io/bridgewater89/jobs/8937917002": [
@@ -4127,7 +3929,8 @@
 "200",
 "2028 Investment Associate Intern",
 [
-"bridgewater-internship"
+"bridgewater-internship",
+"hedge-fund-internship"
 ]
 ],
 "https://job-boards.greenhouse.io/bridgewatercampusrecruiting/jobs/8916612002": [
@@ -4162,14 +3965,6 @@
 "risk-management-internship"
 ]
 ],
-"https://job-boards.greenhouse.io/dvtrading/jobs/4719106005": [
-"closed",
-"404",
-"",
-[
-"quant-internship"
-]
-],
 "https://job-boards.greenhouse.io/financialtechnologypartners/jobs/8687854002": [
 "live",
 "200",
@@ -4191,7 +3986,8 @@
 "200",
 "2027 Special Executions Group Summer Analyst",
 [
-"investment-banking-internship"
+"investment-banking-internship",
+"junior-year-finance-internships"
 ]
 ],
 "https://job-boards.greenhouse.io/fiveringsllc/jobs/5255334008": [
@@ -4265,6 +4061,8 @@
 "200",
 "Accounting & Finance Internship - Summer 2027",
 [
+"corporate-finance-internship",
+"finance-internships",
 "junior-year-finance-internships",
 "remote-finance-internships"
 ]
@@ -4276,7 +4074,8 @@
 [
 "accounting-internship",
 "corporate-finance-internship",
-"finance-internships"
+"finance-internships",
+"junior-year-finance-internships"
 ]
 ],
 "https://job-boards.greenhouse.io/planetlabs/jobs/8460730": [
@@ -4284,7 +4083,9 @@
 "200",
 "Intern, Financial Planning & Analysis",
 [
-"corporate-finance-internship"
+"corporate-finance-internship",
+"finance-internships",
+"junior-year-finance-internships"
 ]
 ],
 "https://job-boards.greenhouse.io/point72/jobs/8885715002?gh_jid=8885715002": [
@@ -4301,7 +4102,8 @@
 "200",
 "2028 Roark Summer Analyst ",
 [
-"private-equity-internship"
+"private-equity-internship",
+"search-fund-jobs"
 ]
 ],
 "https://job-boards.greenhouse.io/robinhood/jobs/8421861": [
@@ -4375,7 +4177,6 @@
 "job is no longer accepting",
 [
 "finance-internship-resume",
-"finance-internships",
 "investment-banking-internship",
 "morgan-stanley-internship"
 ]
@@ -4418,14 +4219,6 @@
 "",
 [
 "real-estate-private-equity-internship"
-]
-],
-"https://jobs.bmwgroup.com/job/Woodcliff-Lake-Intern,-Treasury-Reporting-Spring-2027-Summer-2027-New/203151-en_US/": [
-"ok",
-"200",
-"",
-[
-"corporate-finance-internship"
 ]
 ],
 "https://jobs.bostonscientific.com/job/Marlborough-Finance-Leadership-Development-Program-%28FLDP%29-2027-MA-01230/1416902700/": [
@@ -4499,14 +4292,6 @@
 "high-school-finance-internships"
 ]
 ],
-"https://jobs.fidelity.com/en/students/entry-level-roles/": [
-"ok",
-"200",
-"",
-[
-"fidelity-internship"
-]
-],
 "https://jobs.fidelity.com/en/students/internships/": [
 "ok",
 "200",
@@ -4546,7 +4331,9 @@
 "Summer Intern, Finance",
 [
 "corporate-finance-internship",
-"finance-internships"
+"finance-internships",
+"junior-year-finance-internships",
+"sophomore-finance-internships"
 ]
 ],
 "https://jobs.lever.co/emersoncollective/4066ec1d-c06d-43d6-8bab-3a314a92c64b": [
@@ -4582,14 +4369,6 @@
 "rbc-internship"
 ]
 ],
-"https://jobs.opennash.com/companies/zoetis/jobs/51ce8e14e6d421ca44b8/": [
-"ok",
-"200",
-"",
-[
-"no-internship-junior-year-finance"
-]
-],
 "https://jobs.rbc.com/ca/en/job/RBCAA0088R0000188801EXTERNALENCA/2027-Global-Markets-Summer-Analyst-Securitization-Financing-Portfolio-Managment-Delaware": [
 "ok",
 "200",
@@ -4619,7 +4398,7 @@
 "410",
 "",
 [
-"sophomore-finance-internships"
+"rbc-internship"
 ]
 ],
 "https://jobs.rbc.com/ca/en/job/RBCAA0088R0000191769EXTERNALENCA/2028-Global-Markets-Summer-Associate-Equity-Research": [
@@ -4704,21 +4483,12 @@
 "jpmorgan-internship"
 ]
 ],
-"https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210810495": [
-"closed",
-"200",
-"",
-[
-"jpmorgan-internship"
-]
-],
 "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210811409": [
 "closed",
 "200",
 "",
 [
-"jpmorgan-internship",
-"sophomore-finance-internships"
+"jpmorgan-internship"
 ]
 ],
 "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210811687": [
@@ -4758,6 +4528,7 @@
 "200",
 "2028 Global Investment Banking Sophomore Analyst Program - Latin America Advisor | ends 2027-01-16",
 [
+"investment-banking-internship",
 "jpmorgan-internship"
 ]
 ],
@@ -4766,6 +4537,10 @@
 "200",
 "2028 Global Investment Banking Summer Analyst Program | ends 2027-01-04",
 [
+"finance-internship-interview-questions",
+"finance-internship-resume",
+"how-to-get-a-return-offer",
+"investment-banking-internship",
 "jpmorgan-internship"
 ]
 ],
@@ -4779,8 +4554,8 @@
 ]
 ],
 "https://karriere.db.com/students-graduates/your-application/index?language_id=1": [
-"blocked",
-"000",
+"ok",
+"200",
 "",
 [
 "deutsche-bank-internship"
@@ -4826,7 +4601,8 @@
 "200",
 "2027 KBCM Investment Banking Summer Analyst - Charlotte, NC | ends 2027-01-04",
 [
-"investment-banking-internship"
+"investment-banking-internship",
+"junior-year-finance-internships"
 ]
 ],
 "https://keybank.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/Cleveland-OH/XMLNAME-2027-Commercial-Bank-Rotational-Analyst-Program---Product--Risk---Operations-Track_R-41401": [
@@ -4837,6 +4613,7 @@
 "corporate-banking-internship",
 "finance-jobs-without-internship",
 "finance-rotational-programs",
+"no-internship-junior-year-finance",
 "no-return-offer-finance",
 "risk-management-internship"
 ]
@@ -4910,6 +4687,7 @@
 "200",
 "New Grad 2027 - Foundational Analyst Rotational (FAR) Program - Corporate Financ",
 [
+"finance-rotational-programs",
 "no-internship-junior-year-finance"
 ]
 ],
@@ -4991,7 +4769,8 @@
 "200",
 "2027 Banking Summer Analyst (NY) \u2013 Global Transaction Banking | ends 2027-01-15",
 [
-"investment-banking-internship"
+"investment-banking-internship",
+"junior-year-finance-internships"
 ]
 ],
 "https://mizuho.wd1.myworkdayjobs.com/en-US/Mizuho_Confidential/job/XMLNAME-2027-M-A-Analyst---New-York_R7457": [
@@ -4999,7 +4778,9 @@
 "200",
 "2027 M&A Analyst - New York",
 [
-"investment-banking-internship"
+"full-time-investment-banking-recruiting",
+"investment-banking-internship",
+"no-return-offer-finance"
 ]
 ],
 "https://mlt.smapply.org/prog/careerprep2029_application/": [
@@ -5023,8 +4804,7 @@
 "403",
 "",
 [
-"asset-management-internship",
-"junior-year-finance-internships"
+"asset-management-internship"
 ]
 ],
 "https://mmc.wd1.myworkdayjobs.com/en-US/MMC/job/Minneapolis---South-Seventh/Government-Health-Consulting-Financial-Summer-Intern---College-Program-2027_R_362071": [
@@ -5354,14 +5134,6 @@
 "northern-trust-internship"
 ]
 ],
-"https://notify.careers/postings/f39c4835-3605-486d-b340-e535a44781b6": [
-"blocked",
-"403",
-"",
-[
-"investment-banking-internship"
-]
-],
 "https://novastone-ca.com/programs/executive-search/": [
 "ok",
 "200",
@@ -5411,14 +5183,6 @@
 "centerview-internship"
 ]
 ],
-"https://ocpd.georgiasouthern.edu/jobs/lands-end-internal-audit-intern/": [
-"dead",
-"404",
-"",
-[
-"accounting-internship"
-]
-],
 "https://ogscapital.com/service/quality-of-earnings/": [
 "ok",
 "200",
@@ -5440,6 +5204,8 @@
 "200",
 "2027 Summer Intern - Client Management Account Analyst, US",
 [
+"asset-management-internship",
+"finance-internships",
 "pimco-internship"
 ]
 ],
@@ -5496,8 +5262,7 @@
 "403",
 "",
 [
-"no-internship-junior-year-finance",
-"sophomore-finance-internships"
+"piper-sandler-internship"
 ]
 ],
 "https://pipersandler.wd501.myworkdayjobs.com/en-US/Piper_Sandler_Careers/job/Campus-Recruiting---2028-Investment-Banking-Summer-Analyst---Chicago--IL_R-100783": [
@@ -5609,7 +5374,8 @@
 "200",
 "2028 Summer Analyst \u2013 Park Hill Real Estate",
 [
-"pjt-partners-internship"
+"pjt-partners-internship",
+"real-estate-private-equity-internship"
 ]
 ],
 "https://pjtpartners.wd1.myworkdayjobs.com/en-US/Students/job/XMLNAME-2028-Summer-Analyst---Private-Capital-Solutions_R0003633": [
@@ -5625,8 +5391,10 @@
 "200",
 "2028 Summer Analyst - Restructuring & Special Situations",
 [
+"finance-internships",
 "pjt-partners-internship",
-"restructuring-internship"
+"restructuring-internship",
+"sophomore-finance-internships"
 ]
 ],
 "https://pjtpartners.wd1.myworkdayjobs.com/en-US/Students/job/XMLNAME-2028-Summer-Analyst---Strategic-Advisory--Boston-_R0003626": [
@@ -5642,7 +5410,9 @@
 "200",
 "2028 Summer Analyst \u2013 Strategic Advisory (New York)",
 [
-"pjt-partners-internship"
+"investment-banking-internship",
+"pjt-partners-internship",
+"sophomore-finance-internships"
 ]
 ],
 "https://pjtpartners.wd1.myworkdayjobs.com/en-US/Students/job/XMLNAME-2028-Summer-Analyst---Strategic-Advisory--San-Francisco-_R0003628": [
@@ -5670,21 +5440,13 @@
 "finance-internships"
 ]
 ],
-"https://plantemoran.wd1.myworkdayjobs.com/en-US/pmexternalcareers/job/XMLNAME-2027-Audit-or-Tax-Intern_JR-00430": [
-"closed",
-"403",
-"",
-[
-"accounting-internship",
-"finance-internships"
-]
-],
 "https://pnc.wd5.myworkdayjobs.com/en-US/External/job/Corporate---Institutional-Banking-Undergraduate-Intern---Commercial---Corporate-Banking_R243321": [
 "live",
 "200",
 "Corporate & Institutional Banking Undergraduate Intern \u2013 Commercial & Corporate ",
 [
-"corporate-banking-internship"
+"corporate-banking-internship",
+"pnc-internship"
 ]
 ],
 "https://poetsandquants.com/2026/12/14/mbb-is-recruiting-earlier-what-does-that-mean-for-the-mba/": [
@@ -5741,15 +5503,6 @@
 "live",
 "200",
 "Finance Intern Summer 2027 (Pulte Mortgage) | ends 2027-03-12",
-[
-"junior-year-finance-internships",
-"sophomore-finance-internships"
-]
-],
-"https://pultegroup.wd1.myworkdayjobs.com/en-US/PGI/job/Finance-Intern-Summer-2027---Central-Florida_JR9895": [
-"closed",
-"403",
-"",
 [
 "junior-year-finance-internships",
 "sophomore-finance-internships"
@@ -5870,7 +5623,8 @@
 "200",
 "2027 Summer Internship Program - Strategy and Risk Intern | ends 2027-01-09",
 [
-"federal-reserve-internship"
+"federal-reserve-internship",
+"junior-year-finance-internships"
 ]
 ],
 "https://rb.wd5.myworkdayjobs.com/en-US/FRS/job/Board-of-Governors-BOG/Research-Associate-2027---Washington--DC_R-0000033212": [
@@ -5950,6 +5704,7 @@
 "200",
 "Research Associate 2027",
 [
+"federal-reserve-internship",
 "finance-jobs-without-internship"
 ]
 ],
@@ -5990,6 +5745,14 @@
 "closed",
 "403",
 "",
+[
+"rbc-internship"
+]
+],
+"https://rbc.wd3.myworkdayjobs.com/en-US/RBCEARLYTALENT1/job/TORONTO-Ontario-Canada/XMLNAME-2028-Capital-Markets--Global-Investment-Banking-Summer-Analyst--4-Months-_R-0000195084": [
+"live",
+"200",
+"2028 Capital Markets, Global Investment Banking Summer Analyst (4 Months) | ends 2027-03-31",
 [
 "rbc-internship"
 ]
@@ -6066,14 +5829,6 @@
 "rbc-internship"
 ]
 ],
-"https://recruiting.paylocity.com/Recruiting/Jobs/Details/4623161": [
-"ok",
-"200",
-"",
-[
-"real-estate-private-equity-internship"
-]
-],
 "https://recruiting2.ultipro.com/fro1003ftair/JobBoard/1efcf859-1b48-4a31-b014-ef62bdcab988/OpportunityDetail?opportunityId=f08f693d-aa02-4ae5-86a6-f07507a5c76d": [
 "ok",
 "200",
@@ -6090,14 +5845,6 @@
 "2027 Summer Intern Finance, Accounting, Tax & Treasury",
 [
 "finance-internship-after-graduation"
-]
-],
-"https://relx.wd3.myworkdayjobs.com/en-US/relx/job/Financial-Analyst-Rotational-Program_R119866-1": [
-"closed",
-"403",
-"",
-[
-"no-internship-junior-year-finance"
 ]
 ],
 "https://resourcehub.bakermckenzie.com/en/resources/global-private-ma-guide-limited/north-america/united-states-of-america/topics/preliminary-documents": [
@@ -6124,14 +5871,6 @@
 "rsm-internship"
 ]
 ],
-"https://santander.wd3.myworkdayjobs.com/SantanderCareers/job/Dallas/XMLNAME-2027-Auto-Financial-Planning---Analysis-Summer-Analyst-Program---Dallas_Req1629548": [
-"closed",
-"404",
-"",
-[
-"junior-year-finance-internships"
-]
-],
 "https://scoutify.com/companies/us2-cx-oj46269/jobs/3459239/": [
 "dead",
 "410",
@@ -6145,7 +5884,8 @@
 "200",
 "Real Estate Intern, Acquisitions\u2013 Summer 2028 | ends 2027-04-16",
 [
-"real-estate-private-equity-internship"
+"real-estate-private-equity-internship",
+"sophomore-finance-internships"
 ]
 ],
 "https://search.jobs.barclays/discovery": [
@@ -6308,22 +6048,6 @@
 "junior-year-finance-internships"
 ]
 ],
-"https://sifter.finance/jobs/role/corient-wealth-management-intern-summer-2027-chicago-771b2444": [
-"ok",
-"200",
-"",
-[
-"sophomore-finance-internships"
-]
-],
-"https://sifter.finance/jobs/role/ft-partners-2027-special-executions-group-summer-analyst-6f57d67a": [
-"ok",
-"200",
-"",
-[
-"junior-year-finance-internships"
-]
-],
 "https://sifter.finance/jobs/role/icapital-corporate-finance-summer-2027-intern-c360da2e": [
 "ok",
 "200",
@@ -6337,16 +6061,9 @@
 "200",
 "",
 [
+"full-time-investment-banking-recruiting",
 "investment-banking-internship",
 "moelis-internship"
-]
-],
-"https://sifter.finance/jobs/role/pimco-2027-summer-intern-client-management-account-analyst-us-ec396d6c": [
-"ok",
-"200",
-"",
-[
-"asset-management-internship"
 ]
 ],
 "https://sifter.finance/jobs/role/state-street-state-street-enterprise-risk-management-ai-risk-governance-summer-inte-cc5ff68c": [
@@ -6461,14 +6178,6 @@
 "",
 [
 "american-express-internship"
-]
-],
-"https://simplify.jobs/p/91d065c8-231d-4ec6-9fd6-ad94b140629f/2027-Blackstone-Real-Estate-Core--Summer-Analyst": [
-"ok",
-"200",
-"",
-[
-"blackstone-internship"
 ]
 ],
 "https://simplify.jobs/p/d7b76cb8-5050-433e-b745-66d1afc4a0d6/Financial-Due-Diligence-Intern": [
@@ -6595,7 +6304,6 @@
 "403",
 "",
 [
-"junior-year-finance-internships",
 "state-street-internship"
 ]
 ],
@@ -6604,7 +6312,6 @@
 "403",
 "",
 [
-"finance-internships",
 "risk-management-internship"
 ]
 ],
@@ -6613,7 +6320,6 @@
 "403",
 "",
 [
-"junior-year-finance-internships",
 "private-credit-internship"
 ]
 ],
@@ -6662,7 +6368,8 @@
 "200",
 "",
 [
-"corporate-finance-internship"
+"corporate-finance-internship",
+"junior-year-finance-internships"
 ]
 ],
 "https://summerintern.link/internships/rb-summer-intern-people-and-culture-hr-boston-2027-09b016": [
@@ -6671,14 +6378,6 @@
 "posting is closed",
 [
 "federal-reserve-internship"
-]
-],
-"https://tapestry.wd108.myworkdayjobs.com/en-US/Tapestry_Careers/job/Summer-Finance-Internship_JR20962": [
-"live",
-"200",
-"Summer Finance Internship",
-[
-"junior-year-finance-internships"
 ]
 ],
 "https://the-trackr.com/blog/us-finance-summer-2028-timeline/": [
@@ -6727,14 +6426,6 @@
 "",
 [
 "equity-research-internship"
-]
-],
-"https://tiaa.wd1.myworkdayjobs.com/en-US/Search/job/Early-Talent-Internship--Corporate-Finance--OCFO---Nuveen-Finance-_R261000273-1": [
-"closed",
-"403",
-"",
-[
-"junior-year-finance-internships"
 ]
 ],
 "https://tmobile.wd1.myworkdayjobs.com/en-US/External/job/Bellevue-Washington/Summer-2027-Finance-Internship_REQ385055": [
@@ -6952,7 +6643,8 @@
 "403",
 "",
 [
-"corporate-banking-internship"
+"corporate-banking-internship",
+"truist-internship"
 ]
 ],
 "https://truist.wd1.myworkdayjobs.com/en-US/Careers/job/XMLNAME-2027-Wholesale-Summer-Analyst-Program--Client-Coverage---Credit-and-Enterprise-Payments--Return-Intern-_R0122239": [
@@ -6961,14 +6653,6 @@
 "",
 [
 "truist-internship"
-]
-],
-"https://uhaul.wd1.myworkdayjobs.com/en-US/UhaulJobs/job/Financial-Analysis-Spring-Internship_R259171": [
-"closed",
-"403",
-"",
-[
-"off-cycle-finance-internships"
 ]
 ],
 "https://umb.wd1.myworkdayjobs.com/UMBExternal/job/Kansas-City-MO/Risk-Reporting-and-Analytics-Intern_R-9856": [
@@ -6993,14 +6677,6 @@
 "",
 [
 "blue-owl-internship"
-]
-],
-"https://us.trabajo.org/job-2850-8c6b5b8195a28345b7e0da0ebca8b9ea": [
-"dead",
-"410",
-"",
-[
-"junior-year-finance-internships"
 ]
 ],
 "https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers/job/Gresham-OR/XMLNAME-2027-Business-Banking-Rotational-Development-Program_2026-0039027": [
@@ -7232,6 +6908,7 @@
 "200",
 "2028 Markets Summer Analyst Program - Early Careers | ends 2027-01-25",
 [
+"sales-and-trading-internship",
 "wells-fargo-internship"
 ]
 ],
@@ -7248,6 +6925,7 @@
 "200",
 "2028 Investment Banking Summer Internship \u2013 Early Careers (Chicago/DC) | ends 2027-01-25",
 [
+"finance-internships",
 "wells-fargo-internship"
 ]
 ],
@@ -7257,31 +6935,6 @@
 "",
 [
 "wealth-management-internship"
-]
-],
-"https://willisjohnsonwealth.applytojob.com/apply/GvbCPvr56J/Wealth-Management-Internship-Spring-2027": [
-"dead",
-"410",
-"",
-[
-"off-cycle-finance-internships"
-]
-],
-"https://wintrust.wd1.myworkdayjobs.com/en-US/Search/job/Wintrust-2027-Summer-Internship--Commercial-Banking--Texas-_261946": [
-"closed",
-"403",
-"",
-[
-"junior-year-finance-internships"
-]
-],
-"https://wintrust.wd1.myworkdayjobs.com/en-US/Search/job/Wintrust-2027-Summer-Internship--Commercial-Banking_261936": [
-"closed",
-"403",
-"",
-[
-"corporate-banking-internship",
-"junior-year-finance-internships"
 ]
 ],
 "https://wintrust.wd1.myworkdayjobs.com/en-US/Search/job/Wintrust-2027-Summer-Internship--Wealth-Management_261937": [
@@ -7353,6 +7006,7 @@
 "200",
 "",
 [
+"finance-jobs-without-internship",
 "finance-rotational-programs"
 ]
 ],
@@ -8103,15 +7757,6 @@
 "junior-year-finance-internships"
 ]
 ],
-"https://www.collegerecruiter.com/job/2948215438-part-time-intern-spring-2027-employee-stock-ownership-plans-esop-chicagonewyorkremote": [
-"dead",
-"410",
-"",
-[
-"off-cycle-finance-internships",
-"remote-finance-internships"
-]
-],
 "https://www.colorado.edu/business/node/15613": [
 "ok",
 "200",
@@ -8506,14 +8151,6 @@
 "federal-reserve-internship"
 ]
 ],
-"https://www.genzjobs.com/jobs/677214803-spring-2027-buy-side-m-a-investment-banking-internship-columbus": [
-"dead",
-"404",
-"",
-[
-"off-cycle-finance-internships"
-]
-],
 "https://www.getclera.com/jobs/grant-thornton-us/financial-due-diligence-intern-summer-2027-3d1adwx8ou20": [
 "ok",
 "200",
@@ -8536,7 +8173,6 @@
 "",
 [
 "goldman-sachs-internship",
-"investment-banking-internship",
 "sophomore-finance-internships"
 ]
 ],
@@ -8547,7 +8183,8 @@
 [
 "finance-internship-interview-questions",
 "goldman-sachs-internship",
-"investment-banking-internship"
+"investment-banking-internship",
+"sales-and-trading-internship"
 ]
 ],
 "https://www.goldmansachs.com/careers/students/programs-and-internships/americas/2028-summer-analyst-program": [
@@ -8555,7 +8192,10 @@
 "200",
 "",
 [
-"goldman-sachs-internship"
+"finance-internships",
+"goldman-sachs-internship",
+"investment-banking-internship",
+"sales-and-trading-internship"
 ]
 ],
 "https://www.goldmansachs.com/careers/students/programs-and-internships/americas/emerging-leaders-series": [
@@ -8604,8 +8244,7 @@
 "200",
 "",
 [
-"asset-management-internship",
-"risk-management-internship"
+"asset-management-internship"
 ]
 ],
 "https://www.grantthornton.com/careers/students": [
@@ -8864,14 +8503,6 @@
 "ubs-internship"
 ]
 ],
-"https://www.internships.com/browse/finance/charlotte-nc": [
-"ok",
-"200",
-"",
-[
-"sophomore-finance-internships"
-]
-],
 "https://www.internships.com/c/u-s-bank": [
 "ok",
 "200",
@@ -8934,14 +8565,6 @@
 "role has closed",
 [
 "accenture-internship"
-]
-],
-"https://www.internships.com/posting/finance-structuring-intern-summer-2027-aep-service-corporation-1169809315": [
-"closed",
-"200",
-"role has closed",
-[
-"corporate-finance-internship"
 ]
 ],
 "https://www.internships.com/posting/investment-banking-student-analyst-spring-semester-internship-olsen-palmer-llc-1105693735": [
@@ -9157,14 +8780,6 @@
 "search-fund-jobs"
 ]
 ],
-"https://www.jofdav.com/jobs/60095349-summer-2027-winter-2028-tax-or-audit-internship": [
-"dead",
-"404",
-"",
-[
-"accounting-internship"
-]
-],
 "https://www.jorb.ai/firms/carlyle": [
 "ok",
 "200",
@@ -9225,9 +8840,9 @@
 ]
 ],
 "https://www.jpmorganchase.com/careers/how-we-hire/faqs": [
-"closed",
-"200",
-"job opportunity is no longer available",
+"blocked",
+"403",
+"",
 [
 "jpmorgan-internship"
 ]
@@ -9238,14 +8853,6 @@
 "",
 [
 "jpmorgan-internship"
-]
-],
-"https://www.justjobs.com/career/18616531/Intern-Strategic-Finance": [
-"closed",
-"200",
-"Job posting has expired",
-[
-"remote-finance-internships"
 ]
 ],
 "https://www.kansascityfed.org/education/student-board-of-directors/oklahoma-city-student-board-of-directors/": [
@@ -9539,17 +9146,9 @@
 "search-fund-europe"
 ]
 ],
-"https://www.linkedin.com/jobs/view/2027-investment-associate-intern-at-bridgewater-associates-4366931709": [
-"dead",
-"404",
-"",
-[
-"hedge-fund-internship"
-]
-],
 "https://www.linkedin.com/jobs/view/2027-north-america-private-equity-analyst-associate-program-at-bain-capital-4432946674": [
-"dead",
-"404",
+"blocked",
+"429",
 "",
 [
 "private-equity-internship"
@@ -9568,8 +9167,7 @@
 "200",
 "",
 [
-"search-fund-accelerators",
-"search-fund-jobs"
+"search-fund-accelerators"
 ]
 ],
 "https://www.linkedin.com/posts/guggenheim-securities_guggenheim-securities-llc-congratulates-activity-7430298919647096832-pVz_": [
@@ -9694,14 +9292,6 @@
 "sba-loan-to-buy-a-business"
 ]
 ],
-"https://www.nablacareers.com/finance-jobs/ubs/north-america/asset-wealth-management/2027-summer-internship-financial-advisor-new-jersey/": [
-"dead",
-"404",
-"",
-[
-"ubs-internship"
-]
-],
 "https://www.naceweb.org/career-development/organizational-structure/advisory-opinion-setting-reasonable-deadlines-for-job-offers": [
 "ok",
 "200",
@@ -9823,14 +9413,6 @@
 "",
 [
 "high-school-finance-internships"
-]
-],
-"https://www.olive.jobs/job/pst_60cbceec03c56fbe": [
-"dead",
-"404",
-"",
-[
-"remote-finance-internships"
 ]
 ],
 "https://www.opm.gov/policy-data-oversight/hiring-information/students-recent-graduates/": [
@@ -10026,8 +9608,7 @@
 "200",
 "",
 [
-"investment-banking-internship",
-"sophomore-finance-internships"
+"investment-banking-internship"
 ]
 ],
 "https://www.relayinvestments.com/": [
@@ -10069,14 +9650,6 @@
 "",
 [
 "oliver-wyman-internship"
-]
-],
-"https://www.rothschildandco.com/en/careers/students-and-graduates/opportunities/us-2028-global-advisory-summer-analyst---global-markets-solutions-new-york/": [
-"ok",
-"200",
-"",
-[
-"sophomore-finance-internships"
 ]
 ],
 "https://www.rsmus.com/careers/starting-your-career/consulting": [
@@ -10354,14 +9927,6 @@
 "northern-trust-internship"
 ]
 ],
-"https://www.the-inroad.com/companies/oliver-wyman/summer-internship/2027": [
-"ok",
-"200",
-"",
-[
-"oliver-wyman-internship"
-]
-],
 "https://www.the-inroad.com/companies/pimco/summer-internship/2027": [
 "ok",
 "200",
@@ -10424,14 +9989,6 @@
 "",
 [
 "ubs-internship"
-]
-],
-"https://www.the-inroad.com/companies/vanguard": [
-"ok",
-"200",
-"",
-[
-"vanguard-internship"
 ]
 ],
 "https://www.the-inroad.com/off-cycle-internships/finance/us": [
@@ -10574,10 +10131,6 @@
 "404",
 "",
 [
-"finance-internship-interview-questions",
-"finance-internship-resume",
-"how-to-get-a-return-offer",
-"investment-banking-internship",
 "jpmorgan-internship"
 ]
 ],
@@ -10608,14 +10161,6 @@
 "https://www.vanguardjobs.com/early-career/": [
 "ok",
 "200",
-"",
-[
-"vanguard-internship"
-]
-],
-"https://www.vanguardjobs.com/job/23726843/technology-leadership-program-application-development-pa-malvern-pa/": [
-"dead",
-"404",
 "",
 [
 "vanguard-internship"
@@ -10696,6 +10241,7 @@
 "jefferies-internship",
 "junior-year-finance-internships",
 "lazard-internship",
+"no-internship-junior-year-finance",
 "sophomore-finance-internships",
 "wells-fargo-internship"
 ]
@@ -10778,7 +10324,6 @@
 "",
 [
 "how-to-get-a-return-offer",
-"morgan-stanley-internship",
 "wealth-management-internship"
 ]
 ],
@@ -10803,8 +10348,10 @@
 "200",
 "Finance Analyst, Rotational Program - Full Time 2027 | ends 2027-02-05",
 [
+"corporate-finance-internship",
 "finance-jobs-without-internship",
 "finance-rotational-programs",
+"no-internship-junior-year-finance",
 "no-return-offer-finance"
 ]
 ]

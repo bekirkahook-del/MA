@@ -291,6 +291,12 @@ GUIDES = [
             ("The work sample: how to win it",
              ol("<b>Restate the rules</b> at the top: industry, size, region, what counts as a fail.", "<b>Quality over count.</b> If they ask for 50, send 50 real ones, not 80 with 30 bad.",
                 "<b>Add one useful column</b> nobody asked for, like \"years in business\" or \"owner near retirement age?\"", "<b>Flag your top 5</b> with one line each on why.", "<b>List what you were unsure about.</b> Searchers trust people who say so.")),
+            ("Which ones to practice at 17, 18, 19, 20 or 21",
+             ul("<b>17.</b> You are asking an owner for a day of shadowing, not sitting an interview. Practice one answer: why you want to see how the business runs. Two sentences is plenty.",
+                "<b>18.</b> The rejection question and the \"this is mostly list building\" question. Then make a practice list of 10 companies in one trade, so you have something to show.",
+                "<b>19.</b> All the intern fit questions, plus a full work sample of 25 companies with your top 5 flagged.",
+                "<b>20.</b> Add the quick return problem above. Do it on paper, out loud, in under five minutes.",
+                "<b>21.</b> Everything here. Spend the most time on \"4x with no growth or 7x with growth\", because a full-time hire is expected to have an opinion and defend it.")),
             ("Sources", sources((*STAN, "success rates, deal medians, LOI timing"), (*YALE, "step-up, equity, first six months advice"), (*NALLS, "1.25x coverage rule"))),
         ],
         faqs=[
@@ -507,6 +513,13 @@ GUIDES = [
             ("How to answer \"Why PE and not a search fund?\"",
              script_block("Sample", "\"I like the idea of running a company one day, and I looked closely at search funds. But right now I want to see twenty deals, not one, and learn from people who have done it for decades. I would rather build judgment across many companies before I bet several years on a single one.\"")
              + p("Flip it if you are in the other chair. The point is to show you know both and chose.")),
+            ("So what do you do this year?",
+             tbl(["Your age", "Move", "Why"], [
+                 ["17", "Run something small: a team, a shift, a club budget", "It tells you which chair you would like, the analyst's or the owner's"],
+                 ["18", "Join a finance club and talk to one local owner who bought the business", "You hear both worlds before you pick a side"],
+                 ["19", f"Do the bank and PE applications first. See {a('sophomore-finance-internships', 'sophomore internships')}", "Big junior-summer programs take applications while you are a sophomore. Searchers hire all year"],
+                 ["20", "Search fund work during a semester, PE or banking in the summer", "You get one real deal story and one known name"],
+                 ["21", "Not sure? Take the job with the most training", "PE to search is a common move. Search to PE is not"]])),
             ("Sources", sources((*STAN, "deal size, returns, pay, backgrounds"), (*YALE, "roles, debt level, timeline"), note="PE descriptions are general. Size and holding period vary a lot by firm.")),
         ],
         faqs=[
@@ -550,6 +563,10 @@ GUIDES = [
              + p(f"There is a middle ground. A {a('self-funded-search-fund', 'self-funded searcher')} pays their own way like a sponsor but becomes the CEO like a searcher.")),
             ("What this means for interns",
              p(f"Both hire students, and the work overlaps: target lists, industry memos and first-pass screening. With a sponsor you are more likely to see models and lender materials. With a searcher you are more likely to talk to owners. Either one belongs in your {a('search-fund-internship', 'search fund internship')} hunt, so search for \"independent sponsor intern\" too.")),
+            ("Where each one fits, from 17 to 21",
+             p("At 17 or 18, neither is a job you need to chase. Take the deal above, change the price by 10% and work out the new fees and carry by hand. Once you can explain who gets paid and when, you know more about this than most interns do on day one.",
+               "At 19, write to searchers first. Many investors list the searchers they back on their own sites, so they are easier to find than sponsors. At 20, lean toward a sponsor if banking or PE interviews are next, since models and lender papers are easier to talk about there.",
+               "At 21, ask both the same thing before you say yes: who will teach me, and what happens to my job if no deal closes this year? These are very small teams, and that answer matters more than the title.")),
             ("Sources", sources((*CC25, "fees, hurdles and carry"), (*CC26, "target size, returns, family offices"), (*STAN, "search fund size, LOI failures"), (*YALE, "searcher role and equity"))),
         ],
         faqs=[
@@ -590,6 +607,12 @@ GUIDES = [
              p(f"They earn nothing while they look. After the purchase they set their own salary, inside what the bank allows, and own far more of the company. Yale's model of one deal gives the searcher about $4.6 million after five years from a $4 million purchase. That is a scenario, not an average. See {a('self-funded-search-fund', 'self-funded search')}.")),
             ("How pay gets set and raised",
              ul("<b>While searching:</b> it is a line in your budget, agreed when you raise the fund.", "<b>As CEO:</b> the board sets it. Size of company matters most: a $2.5M EBITDA business cannot pay like a big one.", "<b>Raises:</b> they follow growth. Many boards tie the bonus to EBITDA and a few goals.", "<b>Watch out for:</b> asking for a large raise early. Investors notice.")),
+            ("What this money means if you are 17 to 21",
+             ul("<b>17.</b> Nothing here is your pay yet. An hourly job with a real boss beats an unpaid title at this age.",
+                "<b>18.</b> If you take unpaid search work, cap it at one semester and get the credit in writing first.",
+                "<b>19.</b> Ten hours a week at $25 is $250 a week during term. That is a fair target to ask for once you have done one good list.",
+                "<b>20.</b> Price the unpaid summer before you accept. Ten weeks of 40 hours at $25 is $10,000 you did not earn. Do the search work in a semester and keep the summer for a paid job if you can.",
+                "<b>21.</b> The $148,000 searcher salary is not a first-job number. Most people who get it have years of work behind them. Pick your first job for what it teaches: selling, leading people or doing deals.")),
             ("Sources", sources((*STAN, "searcher and CEO pay, equity outcomes"), (*YALE, "median payout and yearly equivalent"), GLEN, LIGHT, ARC, (*YSBA, "self-funded model"))),
         ],
         faqs=[
@@ -634,6 +657,13 @@ GUIDES = [
             ("How to talk about this in an interview",
              script_block("Sample", "\"The headline is a 34% IRR, but it's concentrated. Without the funds that returned 10x or more it's about 27% and 2.8x, and four in ten searches never buy anything. So for an investor it only works as a portfolio. For the searcher, who has one company, the average isn't the number that matters.\"")
              + p("That answer shows you can read a return figure instead of repeating it. It works for any asset class.")),
+            ("Use these numbers at your age",
+             tbl(["Age", "Do this", "What you learn"], [
+                 ["17", "Take the 100-search table to your statistics class. Compare the average result with the middle one", "Why a few giant winners make an average lie"],
+                 ["18", f"Turn 4.75x into a yearly rate for 5, 6 and 7 years. The {a('irr-moic-cheat-sheet', 'IRR and MOIC cheat sheet')} helps", "The same multiple is worth less when it takes longer"],
+                 ["19", "Say the sample answer above from memory in under 30 seconds", "How to sound calm with numbers"],
+                 ["20", "Multiply 58% by 74% and explain the result: about 43 of every 100 searches end up making investors money", "How to build a figure nobody handed you"],
+                 ["21", "Offered a job with equity at a company a searcher just bought? Ask the price paid, the debt, and what has to happen before your equity is worth anything", "How to value your own offer"]])),
             ("Sources", sources((*STAN, "all US and Canada figures"), (*YALE, "comparison with Yale's investor research"), (*IESE, "international figures"),
                                 ("Stanford GSB Insights, Search Funds Keep Offering a Proven Path to Ownership", "https://www.gsb.stanford.edu/insights/search-funds-keep-offering-proven-path-ownership"),
                                 note="Returns are before taxes and include company values that have not been sold yet. Past returns do not predict future ones. This page is for learning, not investment advice.")),
@@ -678,6 +708,13 @@ GUIDES = [
                 f"To see how a price like that gets paid for, read {a('what-is-an-lbo', 'what an LBO is')}. It is the same thing, only smaller.")),
             ("How to start as a student",
              ol("Read two free documents: Stanford's primer and Yale's field guide.", f"Learn to read three financial statements and {a('what-is-ebitda', 'EBITDA')}.", f"Get a {a('search-fund-internship', 'search fund internship')} for a semester.", "Shadow a small business owner for a day. Ask what they would worry about if they sold.", "Take a first job that teaches you to lead, sell or do deals. Most searchers start around 30.", f"When you are ready, follow {a('how-to-start-a-search-fund', 'the nine steps')}.")),
+            ("One step for each age, 17 to 21",
+             tbl(["You are", "This year", "Time it takes"], [
+                 ["17", "Ask three local owners how they got the business: started it, bought it or inherited it. Somebody will tell you an ETA story without knowing the word", "Three short chats"],
+                 ["18", "Take accounting as early as your school allows, and read Stanford's primer over one break", "One class, one weekend"],
+                 ["19", "Work for one searcher for a semester. At Penn, take MGMT 2130 while you are still an undergrad", "About 10 hours a week"],
+                 ["20", "Spend the summer on deals or on sales. A searcher needs both, and sales is the one students skip", "One summer"],
+                 ["21", "Take a first job where you lead people, sell or close deals. Most searchers start around 30, so you are not behind", "The next few years"]])),
             ("Sources", sources((*YALE, "definition, target counts, variants"), (*STAN, "ETA course share, deal medians"), (*YSTRUCT, "structures and self-funded size"), PENN, BOOTH, CBS, CETA)),
         ],
         faqs=[
@@ -723,6 +760,9 @@ GUIDES = [
             ("How students can use this list",
              p("Investors publish the names of the searchers they back. Search Fund Partners lists more than 40 active ones on a single page. Each is a one or two person team that could use help.")
              + ol("Open an investor's page and copy 20 searcher names.", "Find each fund's website and what it wants to buy.", "Build a short target list for the five you like best.", f"Send it with the {a('search-fund-internship', 'cold email in our internship guide')}.")),
+            ("At 17, 18, 19, 20 and 21, what to take from this page",
+             p("<b>17 and 18:</b> you are not pitching anyone. Read three investor sites and write one line on what each looks for in a person. Compare your three lines with the section above. That is a free list of things to build in college.",
+               f"<b>19:</b> start the list of 20 searchers above. Write to five. <b>20:</b> ask the searcher you work with if you can sit in on one investor call and only listen. One hour of that teaches more than a month of reading. <b>21:</b> look at who these investors have already backed and bought with, then check {a('search-fund-jobs', 'search fund jobs')} at those companies. A business that was just bought needs hands.")),
             ("Sources", sources(PLP, SFP, ("Search Fund Partners, approach", "https://www.searchfunds.net/approach"), RELAY, ("Relay Investments, home page FAQ", "https://www.relayinvestments.com/"), ANA, (*STAN, "investor count, raise time, returns"), (*YSBA, "why institutions avoid SBA deals"))),
         ],
         faqs=[

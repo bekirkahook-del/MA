@@ -1036,7 +1036,7 @@
       ]
     }
   ],
-  "APP_OPEN_DATE": "Nov 28, 2026",
+  "APP_OPEN_DATE": "Jan 1, 2027",
   "APP_OPEN": [
     [
       "Evercore",
@@ -1192,9 +1192,10 @@
       "IB",
       "open",
       "2026-11-23",
-      "Opened Nov 23",
+      "Opened Nov 23 (NYC, Chicago, SF, Houston)",
       "",
-      "Per Superday Room check Nov 26; confirm on the firm's site"
+      "$110,000 annualized (Barclays careers, checked Jan 1)",
+      "confirmed"
     ],
     [
       "Deutsche Bank",
@@ -1358,11 +1359,12 @@
       "UBS",
       "2028 Summer Internship",
       "IB",
-      "exp",
-      "2027-01-15",
-      "Jan 2027",
+      "open",
+      "2027-01-01",
+      "Opened Jan 1 (NYC, Chicago, SF)",
       "",
-      ""
+      "$52.88/hr; three applications per school year (school and job-board copies, checked Jan 1)",
+      "reported"
     ],
     [
       "Wells Fargo",
@@ -1453,10 +1455,11 @@
       "2028 Summer Analyst",
       "IB",
       "open",
-      "2026-10-29",
-      "Opened Oct",
-      "2026-11-18",
-      "Houston Energy posting"
+      "2027-01-01",
+      "Opened Jan 1 (17 postings)",
+      "2027-01-15",
+      "$48/hr; banking, markets, credit and more; graduating Dec 2028 to Jun 2029 (Truist careers, checked Jan 1)",
+      "confirmed"
     ],
     [
       "Harris Williams",
@@ -1721,8 +1724,8 @@
       "open",
       "2026-10-30",
       "Opened Oct 30",
-      "",
-      ""
+      "2026-12-21",
+      "Closed on the firm site (checked Jan 1)"
     ],
     [
       "Cantor Fitzgerald",
@@ -2755,8 +2758,8 @@
       "open",
       "2026-10-09",
       "Open (Oct 9 check)",
-      "",
-      "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
+      "2026-12-21",
+      "Closed on the firm site (checked Jan 1)",
       "Summer 2027"
     ],
     [
@@ -2766,8 +2769,8 @@
       "open",
       "2026-10-28",
       "Listed late Oct",
-      "",
-      "Junior summer",
+      "2026-12-21",
+      "Closed on the firm site (checked Jan 1)",
       "Summer 2027"
     ],
     [
@@ -4495,6 +4498,28 @@
       "Open now",
       "2027-01-17",
       "$110,000 annualized, 10 weeks (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Baird",
+      "2028 IB Debt Advisory Intern (NYC, Chicago)",
+      "IB",
+      "open",
+      "2026-12-10",
+      "Posted Dec",
+      "",
+      "Summer 2028 (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "U.S. Bank",
+      "2027 Full-Time Business Banking Rotational Program (OR, CO), class of 2027",
+      "Other",
+      "open",
+      "2026-12-15",
+      "Open now",
+      "2027-01-17",
+      "For seniors; $68,680 to $80,800 (firm posting, checked Jan 1)",
       "confirmed"
     ]
   ]

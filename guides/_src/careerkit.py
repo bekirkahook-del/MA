@@ -18,6 +18,26 @@ from topclusters import tbl, card, problem, script_block, ROOT, G  # noqa: F401 
 e = lambda s: html.escape(str(s), quote=True)
 DATE = tc.DATE
 WIRE = json.loads((ROOT / "data" / "wire.json").read_text(encoding="utf-8"))
+# outside pages that came down after we read them (job posts mostly). Written by tools/career_linkcheck.py
+_g = ROOT / "guides" / "_src" / "career_gone.json"
+GONE = set(json.loads(_g.read_text(encoding="utf-8"))) if _g.exists() else set()
+
+
+def drop_gone(slug, sections):
+    """A source that came down keeps its name but loses the dead link, and says so.
+    Anywhere else a dead link means a closed job sits in the page text: stop the build."""
+    if not GONE:
+        return sections
+    out, bad = [], []
+    for h, b in sections:
+        def li(m):
+            return m[0] if html.unescape(m[1]) not in GONE else (
+                "<li>" + m[2] + m[3] + " (posting since taken down)</li>")
+        b = re.sub(r'<li><a href="([^"]+)" rel="noopener">(.*?)</a>(.*?)</li>', li, b) if h.startswith("Sources") else b
+        bad += [(h, u) for u in re.findall(r'href="(https?://[^"]+)"', b) if html.unescape(u) in GONE]
+        out.append((h, b))
+    assert not bad, (slug, "closed or dead links outside Sources", bad)
+    return out
 
 
 def p(*t):
@@ -39,7 +59,7 @@ def a(slug, text):
 def sources(*rows, note=""):
     """rows: (name, url) or (name, url, what it supports)"""
     li = "".join(f'<li><a href="{e(r[1])}" rel="noopener">{e(r[0])}</a>{": " + r[2] if len(r) > 2 else ""}</li>' for r in rows)
-    n = note or "Checked in December 2026. Firms change dates and pay without notice, so confirm on the official page before you rely on a number."
+    n = note or "Checked in December 2026 and again in January 2027. Firms change dates and pay without notice, so confirm on the official page before you rely on a number."
     return f'<ol style="font-size:14.5px;padding-left:20px;margin:0 0 8px">{li}</ol><p style="font-size:14px;color:var(--ink-2,#4A5672)">{n}</p>'
 
 
@@ -118,6 +138,17 @@ def run(guides, mark, cta=None):
         # these tables hold sentences, not just numbers: left-aligned text reads better on a phone
         s = s.replace("</head>", '<style>main .tbl th,main .tbl td{text-align:left;vertical-align:top}'
                       '@media(max-width:560px){main .tbl th,main .tbl td{padding:9px 9px;font-size:14px;line-height:1.45}}</style></head>', 1)
+        # the same sources as Article "citation", so AI search can see where a figure comes from
+        src = [b for h, b in g["sections"] if h.startswith("Sources")]
+        cites = [(html.unescape(re.sub(r"<[^>]+>", "", n)), html.unescape(u)) for b in src
+                 for u, n in re.findall(r'<li><a href="(https?://[^"]+)"[^>]*>(.*?)</a>', b)]
+        def cite(m):
+            d = json.loads(m[1])
+            for x in (d.get("@graph", [d]) if isinstance(d, dict) else d):
+                if x.get("@type") == "Article" and cites:
+                    x["citation"] = [{"@type": "CreativeWork", "name": n, "url": u} for n, u in cites[:20]]
+            return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+        s = re.sub(r'<script type="application/ld\+json">(.*?)</script>', cite, s, flags=re.S)
         if "data-openings" in s:
             s = s.replace("</body>", '<script src="/js/openings.js" defer></script>\n</body>', 1)
         return s
@@ -136,6 +167,7 @@ def run(guides, mark, cta=None):
     tc.titles, tc.build, tc.link_parents, tc.GUIDES, tc.MARK = titles, build, link_parents, guides, mark
     words = {}
     for g in guides:
+        g["sections"] = drop_gone(g["slug"], g["sections"])
         assert len(g["title"]) <= 65, (g["slug"], "title", len(g["title"]))
         t = " ".join([*g["lede"], g["short"], *(h + " " + c for h, c in g["sections"]), *(q + " " + x for q, x in g["faqs"])])
         words[g["slug"]] = len(re.sub(r"<[^>]+>", " ", t).split())

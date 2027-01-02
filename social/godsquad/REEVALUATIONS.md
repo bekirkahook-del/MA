@@ -1,6 +1,12 @@
 # Reevaluations (Bekir, Dec 14, 2026: "every time u fail u reevaluate")
 Newest on top. Every failure gets an entry the same run, before any other work continues.
 
+## 2027-01-01 Internship and search fund guides did not ship on Dec 22 as Bekir was told
+- Facts: on Dec 21 Bekir was told 69 new guides would go out in the Dec 22 4:03 AM deploy. About 17 writing agents ran at once, the account hit its 5-hour usage limit at 9:30 PM ET, every agent died, nothing was on staging, and the session slept until Jan 1. No guide went live for 10 days. In that time 84 job postings cited on the pages closed and 38 links died.
+- Root cause: [Certain] finished pages were held back to ship together with unfinished ones, and nothing checked at 4 AM that the promise came true.
+- One change: finished files go to staging as soon as they pass, unfinished files stay out of guides/_src. `tools/career_linkcheck.py` asks the firms' job sites what is still open, and the build stops when a closed job sits outside a Sources list. A promised ship date gets its own check scheduled for right after the deploy.
+- 7-day test: by Jan 9 all finished pages answer 200 on mnaprep.com and are in sitemap.xml, and `career_linkcheck.py --fresh` finds no closed job in an open table. Site impressions stay the main number (see the Dec 29 entry): these pages are researched one by one, not a template, but if impressions fall again after they ship, cut the weakest.
+
 ## 2026-12-30 HERMES: 99,765 ElevenLabs credits gone in the first hours of the new cycle; part 2 list not queued
 - Facts: Dec 29 03Z 19,655 were left of 242,266 (old cycle, reset Dec 30 19:27Z). Dec 31 02:53Z: limit 125,989, used 99,765, left 26,224, next reset Jan 30 2027. credits-ledger.md has one Dec 30 row (ATHENA, 0 credits). Separately, the "#51-100" part 2 list ordered for Dec 31 10:35 PM is not in getScheduledPosts; Dec 31 noon + 6 PM and Jan 1 noon + 6 PM videos are not queued either.
 - Root cause: [Guessing] either the plan's monthly limit changed at renewal (242,266 -> 125,989) with usage counted from an earlier point, or an unlogged job spent ~100k. HERMES cannot see the ElevenLabs usage history from here, so this is not settled. [Certain] the part 2 has no owner: APOLLO fills the 4:55/7:05 slots, nobody owns an extra 10:35 PM slot.

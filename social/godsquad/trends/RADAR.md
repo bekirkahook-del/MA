@@ -6,9 +6,9 @@ The radar says what's hot, never what's true: every number in a video still need
 Samples: 24.
 
 ## ZEUS: ride now (core audience, before the peak)
-1. **Carl Icahn — The Most Brutal Downfall on Wall Street | Documentary** (NEW, youtube, 1 sample) - "14x this channel's normal views/hour, 3 h old" https://youtube.com/watch?v=DHOfJPLlpVs
-2. **I Started a Hedge Fund.  Here's the Truth.** (NEW, youtube, 1 sample) - "19.2x this channel's normal views/hour, 2 h old" https://youtube.com/watch?v=EkRlg2N784I
-3. **BOB LBO Interview 2026–27 | How to Prepare for the Interview? Complete Strategy, Important Topics** (NEW, youtube, 1 sample) - "15x this channel's normal views/hour, 7 h old" https://youtube.com/watch?v=kIptRo5ja0M
+1. **Zepto** (EARLY, news-name, 3 samples) - "Zepto Raises Rs 444.36 Cr In First Tranche Of Pre-IPO Placement" https://news.google.com/search?q=Zepto
+2. **💡 The Alternative Career Path Aspiring Bankers Overlook** (NEW, youtube, 1 sample) - "9.6x this channel's normal views/hour, 2 h old" https://youtube.com/watch?v=kBmD4srkDKI
+3. **🤯 The Finance Salary That Shocks Your Friends** (NEW, youtube, 1 sample) - "8.2x this channel's normal views/hour, 2 h old" https://youtube.com/watch?v=dfvPT62wOlM
 
 ## ZEUS: last call (peak is close)
 None.
@@ -16,32 +16,32 @@ None.
 ## Board
 | Stage | Topic | Growth | Call | Fit | Sources | Based on | Source URL |
 |---|---|---|---|---|---|---|---|
-| NEW | Carl Icahn — The Most Brutal Downfall on Wall Street / Documentary | +0%/day | watch / ride | core | youtube | 1 sample | https://youtube.com/watch?v=DHOfJPLlpVs |
-| EARLY | Government Internship Calendar 2027: Month-Wise Guide for College Stud | +352%/day | ride now | near | youtube | 4 samples | https://youtube.com/watch?v=DBmzbaMSsSQ |
-| NEW | I Started a Hedge Fund.  Here's the Truth. | +0%/day | watch / ride | core | youtube | 1 sample | https://youtube.com/watch?v=EkRlg2N784I |
-| NEW | BOB LBO Interview 2026–27 / How to Prepare for the Interview? Complete | +0%/day | watch / ride | core | youtube | 1 sample | https://youtube.com/watch?v=kIptRo5ja0M |
-| LAST CALL | 2022 Idaho student murders | +98%/day | peak in ~49 h | near | wikipedia | daily history | https://en.wikipedia.org/wiki/2022_Idaho_student_murders |
-| EARLY | Class | +342%/day | ride now | core | news-name | 24 samples | https://news.google.com/search?q=Class |
-| NEW | college football bracket | +0%/day | watch / ride | near | google-trends | 1 sample | https://trends.google.com/trending?geo=US |
-| LAST CALL | Rothschild Global Head of Equities: The Best Analysts Aren't the Smart | +94%/day | peak in ~4 h | near | youtube | 4 samples | https://youtube.com/watch?v=CW0ogV2-Fsc |
-| EARLY | NASDAQ | +64%/day | ride now | core | news-name | 24 samples | https://news.google.com/search?q=NASDAQ |
-| RISING | Dow dumped record amount of likely cancer-causing toxin into Mississip | +399%/day | ride now | near | hackernews | 2 samples | https://news.ycombinator.com/item?id=51143406 |
-| NEW | Founder | +0%/day | watch / ride | core | news-name | 1 sample | https://news.google.com/search?q=Founder |
-| EARLY | $CMCSA | +588%/day | ride now | near | stocktwits | 9 samples | https://stocktwits.com/symbol/CMCSA |
-| NEW | Ask HN: What career will you switch to when AI replaces developers? | +0%/day | watch / ride | near | hackernews | 1 sample | https://news.ycombinator.com/item?id=51146328 |
-| EARLY | $DAL | +137%/day | ride now | near | stocktwits | 17 samples | https://stocktwits.com/symbol/DAL |
-| EARLY | $ICP.X | +172%/day | ride now | near | stocktwits | 17 samples | https://stocktwits.com/symbol/ICP.X |
-| EARLY | wall street grill | +57%/day | ride now | core | autocomplete | 17 samples | https://www.google.com/search?q=wall%20street%20grill |
-| EARLY | $TOSHI.X | +71%/day | ride now | near | stocktwits | 21 samples | https://stocktwits.com/symbol/TOSHI.X |
-| EARLY | superday express | +31%/day | ride now | core | autocomplete | 24 samples | https://www.google.com/search?q=superday%20express |
+| EARLY | Daily Stock Market News (31 December 2026): Crude Falls Below $85, Pat | +1335365033327192800%/day | ride now | near | youtube | 7 samples | https://youtube.com/watch?v=V_gxT1rU_5Y |
+| EARLY | Co-founder | +19806146990%/day | ride now | near | news-name | 5 samples | https://news.google.com/search?q=Co-founder |
+| EARLY | Zepto | +1516252%/day | ride now | core | news-name | 3 samples | https://news.google.com/search?q=Zepto |
+| NEW | 💡 The Alternative Career Path Aspiring Bankers Overlook | +0%/day | watch / ride | core | youtube | 1 sample | https://youtube.com/watch?v=kBmD4srkDKI |
+| NEW | 🤯 The Finance Salary That Shocks Your Friends | +0%/day | watch / ride | core | youtube | 1 sample | https://youtube.com/watch?v=dfvPT62wOlM |
+| EARLY | $USO | +434%/day | ride now | near | stocktwits, ticker | 20 samples | https://stocktwits.com/symbol/USO |
+| RISING | Ask HN: What career will you switch to when AI replaces developers? | +323%/day | ride now | near | hackernews | 2 samples | https://news.ycombinator.com/item?id=51146328 |
+| EARLY | $LMT | +189%/day | ride now | near | stocktwits, ticker | 22 samples | https://stocktwits.com/symbol/LMT |
+| RISING | Founder | +262%/day | ride now | near | news-name | 2 samples | https://news.google.com/search?q=Founder |
+| EARLY | $XLE | +1235%/day | ride now | near | stocktwits | 9 samples | https://stocktwits.com/symbol/XLE |
+| LAST CALL | Dow dumped record amount of likely cancer-causing toxin into Mississip | +19%/day | peak in ~1 h | near | hackernews | 3 samples | https://news.ycombinator.com/item?id=51143406 |
+| NEW | Muthoot Finance | +0%/day | watch / ride | core | news-name | 1 sample | https://news.google.com/search?q=Muthoot%20Finance |
+| EARLY | $MELANIA.X | +169%/day | ride now | near | stocktwits | 16 samples | https://stocktwits.com/symbol/MELANIA.X |
+| EARLY | $TRUMP.X | +60%/day | ride now | near | stocktwits | 24 samples | https://stocktwits.com/symbol/TRUMP.X |
+| EARLY | wall street journal login | +25%/day | ride now | core | autocomplete | 24 samples | https://www.google.com/search?q=wall%20street%20journal%20login |
+| EARLY | finance internships near me | +24%/day | ride now | core | autocomplete | 24 samples | https://www.google.com/search?q=finance%20internships%20near%20me |
+| EARLY | private equity vet | +24%/day | ride now | core | autocomplete | 24 samples | https://www.google.com/search?q=private%20equity%20vet |
+| EARLY | wall street bull | +39%/day | ride now | core | autocomplete | 24 samples | https://www.google.com/search?q=wall%20street%20bull |
 
 ## Too late (peaked or fading: do not chase)
-- DIXON CRASHES 14% | JIO GETS INSURANCE LICENCE | 3 IPO LISTINGS - DEC 30, MARKET NEWS (PEAK, youtube)
 - This Hedge Fund Bought More Nvidia… Then I Read the Next Line (PEAK, youtube)
-- S&P 500 Death Cross: The One Date Nobody Wants To Remember (PEAK, youtube)
-- 12-0 VOTE, 9-8-1 SPLIT: What Today's Fed Minutes Are Really Hiding! (PEAK, youtube)
 - Daily Stock Market News (1 January 2027): Yes Bank 62% Stake, Fiscal Deficit, Phone Prices Up 21% (PEAK, youtube)
+- Rothschild Global Head of Equities: The Best Analysts Aren't the Smartest (PEAK, youtube)
+- How Do Banks Earn? | IBPS RRB PO Mock Interview | Banking Questions (PEAK, youtube)
 - 2 Biotech Stocks to Watch in 2027, According to 5-Star Analysts! (PEAK, youtube)
+- $TLT (PEAK, stocktwits)
 
-Sources that answered: autocomplete, google-trends, stocktwits, yahoo-trending, bluesky, hackernews, youtube, wikipedia, google-news, mastodon. Signals: autocomplete 73, google-trends 10, stocktwits 20, ticker 15, youtube 53, bluesky 10, news-volume 10, hackernews 2, wikipedia 4, news-name 15, mastodon 12.
+Sources that answered: autocomplete, stocktwits, google-trends, yahoo-trending, hackernews, bluesky, youtube, wikipedia, mastodon, google-news. Signals: autocomplete 73, stocktwits 20, google-trends 10, ticker 15, youtube 19, hackernews 2, bluesky 10, news-volume 10, wikipedia 3, mastodon 12, news-name 15.
 

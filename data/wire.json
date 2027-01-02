@@ -1036,7 +1036,7 @@
       ]
     }
   ],
-  "APP_OPEN_DATE": "Nov 28, 2026",
+  "APP_OPEN_DATE": "Jan 1, 2027",
   "APP_OPEN": [
     [
       "Evercore",
@@ -1129,7 +1129,7 @@
       "2026-12-15",
       "Open now (Global Markets)",
       "2027-01-03",
-      "Global Markets; 3.4 GPA preferred (BMO careers, checked Dec 22)",
+      "Global Markets; 3.4 GPA preferred (BMO careers, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -1150,7 +1150,7 @@
       "2026-12-15",
       "Open now (Chicago)",
       "2027-01-03",
-      "Chicago posting (William Blair careers, checked Dec 22)",
+      "Nine 2028 roles (William Blair careers, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -1192,9 +1192,10 @@
       "IB",
       "open",
       "2026-11-23",
-      "Opened Nov 23",
+      "Opened Nov 23 (NYC, Chicago, SF, Houston)",
       "",
-      "Per Superday Room check Nov 26; confirm on the firm's site"
+      "$110,000 annualized (Barclays careers, checked Jan 1)",
+      "confirmed"
     ],
     [
       "Deutsche Bank",
@@ -1210,11 +1211,12 @@
       "JPMorgan",
       "2028 Summer Analyst",
       "IB",
-      "exp",
-      "2026-12-15",
-      "Dec 2026",
-      "",
-      "Some trackers expect later"
+      "open",
+      "2026-12-28",
+      "Open now (New York posting)",
+      "2027-01-03",
+      "Global Investment Banking; graduating Dec 2028 to Jun 2029 (JPMorganChase careers, checked Jan 1)",
+      "confirmed"
     ],
     [
       "Citi",
@@ -1224,7 +1226,7 @@
       "2026-12-01",
       "Opened Dec 1 (6 US cities)",
       "2027-02-01",
-      "NY, Chicago, Houston, LA, Boston, SF postings; expected close Feb 1 (jobs.citi.com, checked Dec 22)",
+      "NY, Chicago, Houston, LA, Boston, SF postings; expected close Feb 1 (jobs.citi.com, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -1235,7 +1237,7 @@
       "2026-10-23",
       "Opened Oct 23",
       "2027-01-14",
-      "New York M&A and restructuring postings; apply before Jan 15, rolling (Lazard student careers, checked Dec 22)",
+      "New York M&A and restructuring postings; apply before Jan 15, rolling (Lazard student careers, checked Jan 1)",
       "reported"
     ],
     [
@@ -1256,7 +1258,7 @@
       "2026-11-05",
       "Opened Nov (8 cities)",
       "2026-12-21",
-      "Closed on the firm site when checked Dec 22"
+      "Closed on the firm site (checked Jan 1)"
     ],
     [
       "Qatalyst Partners",
@@ -1315,52 +1317,54 @@
       "IB",
       "open",
       "2026-12-15",
-      "Open now (Chicago)",
+      "Open now (NYC, Chicago)",
       "2027-01-03",
-      "Chicago posting; one location only (Moelis careers, checked Dec 22)",
+      "New York and Chicago postings; one location only (Moelis careers, checked Jan 1)",
       "confirmed"
     ],
     [
       "Goldman Sachs",
       "2028 Summer Analyst",
       "IB",
-      "exp",
+      "open",
       "2027-01-01",
-      "Opens Jan 1, 2027",
+      "Opened Jan 1 (select businesses)",
       "",
-      "Official date; up to 4 applications (goldmansachs.com, checked Dec 22)",
+      "New York banking and more; up to 4 applications (goldmansachs.com, checked Jan 1)",
       "confirmed"
     ],
     [
       "Morgan Stanley",
       "2028 Summer Analyst",
       "IB",
-      "exp",
-      "2027-01-10",
-      "Jan 2027",
+      "open",
+      "2027-01-01",
+      "Open now (US investment banking)",
       "",
-      ""
+      "$52.89/hr; 3.4 GPA; graduating Dec 2028 to Jun 2029; rank up to three groups (Morgan Stanley campus site, checked Jan 1)",
+      "confirmed"
     ],
     [
       "Bank of America",
       "2028 Summer Analyst",
       "IB",
-      "exp",
-      "2027-01-04",
-      "Opens January 2027",
+      "open",
+      "2027-01-01",
+      "Open now (Global Investment Banking)",
       "",
-      "Banking, markets and wealth open in January; rolling (careers.bankofamerica.com, checked Dec 22)",
+      "No closing date on the posting (Bank of America campus site, checked Jan 1)",
       "confirmed"
     ],
     [
       "UBS",
       "2028 Summer Internship",
       "IB",
-      "exp",
-      "2027-01-15",
-      "Jan 2027",
+      "open",
+      "2027-01-01",
+      "Opened Jan 1 (NYC, Chicago, SF)",
       "",
-      ""
+      "$52.88/hr; three applications per school year (school and job-board copies, checked Jan 1)",
+      "reported"
     ],
     [
       "Wells Fargo",
@@ -1370,38 +1374,41 @@
       "2026-12-01",
       "Opened Dec 1 (NY, Charlotte, CA, Chicago, DC)",
       "2027-01-24",
-      "IB postings; may close early (wellsfargojobs.com, checked Dec 22)",
+      "IB postings; may close early (wellsfargojobs.com, checked Jan 1)",
       "confirmed"
     ],
     [
       "PJT Partners",
       "2028 Summer Analyst",
       "IB",
-      "exp",
-      "2027-01-15",
-      "Jan 2027",
+      "open",
+      "2026-12-16",
+      "Opened Dec 16",
       "",
-      ""
+      "Nine 2028 roles posted Dec 16 to 17 (PJT careers, checked Jan 1)",
+      "confirmed"
     ],
     [
       "Centerview Partners",
       "2028 Summer Analyst",
       "IB",
-      "exp",
-      "2027-01-15",
-      "Jan 2027",
-      "",
-      "Some trackers say as late as March"
+      "open",
+      "2026-12-08",
+      "Opened Dec 8 (school listings)",
+      "2027-01-08",
+      "Wesleyan lists Jan 8, Harvard Jan 12; listings do not name the summer (checked Dec 22)",
+      "reported"
     ],
     [
       "Guggenheim",
       "2028 Summer Analyst",
       "IB",
-      "exp",
-      "2027-01-15",
-      "Jan 2027",
+      "open",
+      "2026-12-01",
+      "Opened Dec 1",
       "",
-      ""
+      "Eleven 2028 roles (Guggenheim careers, checked Jan 1)",
+      "confirmed"
     ],
     [
       "Piper Sandler",
@@ -1448,10 +1455,11 @@
       "2028 Summer Analyst",
       "IB",
       "open",
-      "2026-10-29",
-      "Opened Oct",
-      "2026-11-18",
-      "Houston Energy posting"
+      "2027-01-01",
+      "Opened Jan 1 (17 postings)",
+      "2027-01-15",
+      "$48/hr; banking, markets, credit and more; graduating Dec 2028 to Jun 2029 (Truist careers, checked Jan 1)",
+      "confirmed"
     ],
     [
       "Harris Williams",
@@ -1537,11 +1545,12 @@
       "Blackstone",
       "2028 Summer Analyst",
       "Buy side",
-      "exp",
-      "2027-01-05",
-      "Early Jan 2027 (est.)",
+      "open",
+      "2026-12-28",
+      "Opened Dec 28 (13 postings)",
       "",
-      ""
+      "Private equity, credit, real estate and more, mostly New York; rolling (Blackstone campus careers, checked Jan 1)",
+      "confirmed"
     ],
     [
       "KKR",
@@ -1558,11 +1567,12 @@
       "Bain Capital",
       "2028 Summer Analyst",
       "Buy side",
-      "exp",
-      "2027-01-05",
-      "Early Jan 2027 (est.)",
+      "open",
+      "2026-11-20",
+      "Opened Nov 20 (Boston)",
       "",
-      ""
+      "Private equity, credit, special situations, real estate (Bain Capital careers, checked Jan 1)",
+      "confirmed"
     ],
     [
       "Ares Management",
@@ -1572,7 +1582,7 @@
       "2026-11-15",
       "Closed Dec 16",
       "2026-12-16",
-      "Closed on the firm site when checked Dec 22",
+      "Closed on the firm site when checked Jan 1",
       ""
     ],
     [
@@ -1599,11 +1609,12 @@
       "Bridgewater",
       "2028 Investment Associate Intern",
       "Buy side",
-      "exp",
-      "2027-01-15",
-      "Mid-Jan 2027 (est.)",
+      "open",
+      "2026-11-11",
+      "Opened Nov 11",
       "",
-      ""
+      "(bridgewater.com, checked Jan 1)",
+      "confirmed"
     ],
     [
       "BlackRock",
@@ -1663,7 +1674,7 @@
       "2026-11-08",
       "Opened Nov",
       "2026-12-21",
-      "Closed on the firm site when checked Dec 22"
+      "Closed on the firm site (checked Jan 1)"
     ],
     [
       "JPMorgan",
@@ -1693,7 +1704,7 @@
       "2026-10-29",
       "Opened Oct 29",
       "2026-12-21",
-      "Closed on the firm site when checked Dec 22",
+      "Closed on the firm site (checked Jan 1)",
       "confirmed"
     ],
     [
@@ -1713,8 +1724,8 @@
       "open",
       "2026-10-30",
       "Opened Oct 30",
-      "",
-      ""
+      "2026-12-21",
+      "Closed on the firm site (checked Jan 1)"
     ],
     [
       "Cantor Fitzgerald",
@@ -1918,7 +1929,7 @@
       "2026-11-15",
       "Closed Dec 21",
       "2026-12-21",
-      "Private equity closed Dec 21; see Private Debt (Audax careers, checked Dec 22)",
+      "Private equity closed Dec 21; see Private Debt (Audax careers, checked Jan 1)",
       ""
     ],
     [
@@ -1945,11 +1956,12 @@
       "CIBC",
       "2028 Summer Analyst",
       "IB",
-      "exp",
-      "2026-12-31",
-      "Dec 2026–Jan 2027 (est.)",
-      "",
-      "Estimate from Adventis's tracker (based on last cycle)"
+      "open",
+      "2027-01-01",
+      "Opened Jan 1 (Global Markets, NYC)",
+      "2027-01-21",
+      "$115,000 annualized; graduating Dec 2028 to Jun 2029 (CIBC careers, checked Jan 1)",
+      "confirmed"
     ],
     [
       "DC Advisory",
@@ -1985,12 +1997,11 @@
       "HSBC",
       "2028 Summer Analyst",
       "IB",
-      "open",
-      "2026-12-15",
-      "Open now (Markets)",
-      "2027-01-01",
-      "Markets internship, 3.2 GPA; one application per cycle (HSBC careers, checked Dec 22)",
-      "confirmed"
+      "exp",
+      "2026-12-31",
+      "Dec 2026–Jan 2027 (est.)",
+      "",
+      "Estimate from Adventis's tracker (based on last cycle)"
     ],
     [
       "JLL",
@@ -2060,7 +2071,7 @@
       "2026-12-15",
       "Open now (Global Markets)",
       "2027-01-15",
-      "Global Markets, Jun 5 to Aug 11, 2028; 3.3 GPA preferred (MUFG careers, checked Dec 22)",
+      "Global Markets, Jun 5 to Aug 11, 2028; 3.3 GPA preferred (MUFG careers, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -2202,7 +2213,7 @@
       "2026-12-18",
       "Opened Dec 18",
       "2027-01-18",
-      "Boston (Weiss careers, checked Dec 22)",
+      "Boston (Weiss careers, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -2494,8 +2505,8 @@
       "open",
       "2026-11-16",
       "Posted Nov 16",
-      "",
-      "Junior summer (class of 2028). Per Adventis update; check the firm's site",
+      "2026-12-21",
+      "Closed on the firm site (checked Jan 1)",
       "Summer 2027"
     ],
     [
@@ -2682,7 +2693,7 @@
       "2026-10-09",
       "Open (Oct 9 check)",
       "2026-12-21",
-      "Closed on the firm site when checked Dec 22",
+      "Closed on the firm site (checked Jan 1)",
       "Summer 2027"
     ],
     [
@@ -2747,8 +2758,8 @@
       "open",
       "2026-10-09",
       "Open (Oct 9 check)",
-      "",
-      "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
+      "2026-12-21",
+      "Closed on the firm site (checked Jan 1)",
       "Summer 2027"
     ],
     [
@@ -2758,8 +2769,8 @@
       "open",
       "2026-10-28",
       "Listed late Oct",
-      "",
-      "Junior summer",
+      "2026-12-21",
+      "Closed on the firm site (checked Jan 1)",
       "Summer 2027"
     ],
     [
@@ -2899,11 +2910,11 @@
       "2027 Internships",
       "Buy side",
       "open",
-      "2026-10-09",
-      "Open (Oct 9 check)",
+      "2026-12-15",
+      "Open now (software, hardware)",
       "",
-      "Junior summer. Open as of Extern's Oct 9 check; confirm on the firm's site",
-      "Summer 2027"
+      "Junior summer; $4,325 a week (careers.twosigma.com, checked Dec 22)",
+      "confirmed"
     ],
     [
       "D.E. Shaw",
@@ -3617,6 +3628,17 @@
       "Freshman"
     ],
     [
+      "Blackstone",
+      "Future Innovators Program (Miami, Mar 18 and 19, 2027)",
+      "Buy side",
+      "open",
+      "2026-12-28",
+      "Open now",
+      "2027-02-12",
+      "Early program (Blackstone campus careers, checked Jan 1)",
+      "confirmed"
+    ],
+    [
       "EY",
       "Consulting and EY-Parthenon internships",
       "Consulting",
@@ -3645,40 +3667,7 @@
       "2026-12-10",
       "Posted Dec",
       "",
-      "Graduating fall 2028 to spring 2029 (PJT careers, checked Dec 22)",
-      "confirmed"
-    ],
-    [
-      "Jefferies",
-      "2028 Sales & Trading Summer Analyst (New York)",
-      "Markets",
-      "open",
-      "2026-12-15",
-      "Open now",
-      "",
-      "Equities, fixed income and quant postings; one application per cycle (Jefferies careers, checked Dec 22)",
-      "confirmed"
-    ],
-    [
-      "Jefferies",
-      "2027 IB Full-Time Analyst (Houston), class of 2027",
-      "IB",
-      "open",
-      "2026-12-15",
-      "Open now",
-      "",
-      "For seniors (Jefferies careers, checked Dec 22)",
-      "confirmed"
-    ],
-    [
-      "JPMorgan",
-      "2027 Emerging Talent internships: market risk, sales, LatAm DCM (sophomores)",
-      "Markets",
-      "open",
-      "2026-12-15",
-      "Open now",
-      "2026-12-31",
-      "New York, summer 2027 (JPMorganChase careers, checked Dec 22)",
+      "Graduating fall 2028 to spring 2029 (PJT careers, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -3688,8 +3677,8 @@
       "open",
       "2026-12-15",
       "Open now",
-      "2026-12-31",
-      "For seniors (JPMorganChase careers, checked Dec 22)",
+      "",
+      "For seniors (JPMorganChase careers, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -3700,7 +3689,7 @@
       "2026-12-15",
       "Open now",
       "2027-01-23",
-      "(JPMorganChase careers, checked Dec 22)",
+      "(JPMorganChase careers, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -3711,7 +3700,7 @@
       "2026-12-15",
       "Open now",
       "2027-02-27",
-      "(JPMorganChase careers, checked Dec 22)",
+      "(JPMorganChase careers, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -3722,7 +3711,7 @@
       "2026-12-15",
       "Open now",
       "",
-      "Rolling (Morgan Stanley campus board, checked Dec 22)",
+      "Rolling (Morgan Stanley campus board, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -3750,11 +3739,11 @@
       "Jane Street",
       "AMP, NYC Jun 28 to Jul 30, 2027 (2027 high school graduates)",
       "Markets",
-      "exp",
-      "2027-01-15",
-      "Early 2027 (est.)",
-      "",
-      "Free five-week program with $5,000 scholarship (janestreet.com, checked Dec 22)"
+      "open",
+      "2026-12-15",
+      "Open now",
+      "2027-03-11",
+      "Free five-week program with $5,000 scholarship (janestreet.com, checked Jan 1)"
     ],
     [
       "Fidelity",
@@ -3774,7 +3763,7 @@
       "2026-12-15",
       "Open now",
       "2027-01-31",
-      "Deloitte Corporate Finance (apply.deloitte.com, checked Dec 22)",
+      "Deloitte Corporate Finance (apply.deloitte.com, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -3815,40 +3804,7 @@
       "2026-12-09",
       "Posted Dec 9",
       "",
-      "$2,115 a week minimum (Blue Owl careers, checked Dec 22)",
-      "confirmed"
-    ],
-    [
-      "State Street Alpha",
-      "Summer Internship 2027 (Boston)",
-      "Other",
-      "open",
-      "2026-12-15",
-      "Open now",
-      "2026-12-30",
-      "$41,600 to $65,000 annualized (firm posting, checked Dec 22)",
-      "confirmed"
-    ],
-    [
-      "Tapestry",
-      "Summer 2027 Finance Internship (NYC)",
-      "Other",
-      "open",
-      "2026-12-15",
-      "Open now",
-      "2027-01-01",
-      "$20/hr (firm posting, checked Dec 22)",
-      "confirmed"
-    ],
-    [
-      "Mary Kay",
-      "2027 Finance Summer Internship (Dallas area)",
-      "Other",
-      "open",
-      "2026-12-15",
-      "Open now",
-      "2027-01-02",
-      "From $20/hr (firm posting, checked Dec 22)",
+      "$2,115 a week minimum (Blue Owl careers, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -3859,7 +3815,7 @@
       "2026-12-15",
       "Open now",
       "2027-01-03",
-      "$23/hr (firm posting, checked Dec 22)",
+      "$23/hr (firm posting, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -3870,7 +3826,7 @@
       "2026-12-15",
       "Open now",
       "2027-01-04",
-      "FP&A, treasury, audit; $20/hr (firm posting, checked Dec 22)",
+      "FP&A, treasury, audit; $20/hr (firm posting, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -3881,18 +3837,7 @@
       "2026-12-15",
       "Open now",
       "2027-01-05",
-      "$25/hr (firm posting, checked Dec 22)",
-      "confirmed"
-    ],
-    [
-      "Centric Brands",
-      "Summer 2027 FP&A Intern (NYC)",
-      "Other",
-      "open",
-      "2026-12-15",
-      "Open now",
-      "2027-01-08",
-      "$22/hr (firm posting, checked Dec 22)",
+      "$25/hr (firm posting, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -3903,7 +3848,7 @@
       "2026-12-15",
       "Open now",
       "2027-01-08",
-      "$21 to $25/hr (firm posting, checked Dec 22)",
+      "$21 to $25/hr (firm posting, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -3914,7 +3859,7 @@
       "2026-12-15",
       "Open now",
       "2027-01-15",
-      "$27/hr plus $2,000 (firm posting, checked Dec 22)",
+      "$27/hr plus $2,000 (firm posting, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -3925,7 +3870,7 @@
       "2026-12-15",
       "Open now",
       "2027-01-18",
-      "$19/hr (firm posting, checked Dec 22)",
+      "$19/hr (firm posting, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -3936,7 +3881,7 @@
       "2026-12-15",
       "Open now",
       "2027-02-14",
-      "$20/hr (firm posting, checked Dec 22)",
+      "$20/hr (firm posting, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -3947,18 +3892,18 @@
       "2026-12-15",
       "Open now",
       "2027-02-28",
-      "$23/hr (firm posting, checked Dec 22)",
+      "$23/hr (firm posting, checked Jan 1)",
       "confirmed"
     ],
     [
       "PulteGroup",
-      "Summer 2027 Finance Intern (Central Florida, Las Vegas)",
+      "Summer 2027 Finance Intern (Las Vegas)",
       "Other",
       "open",
       "2026-12-15",
       "Open now",
       "2027-03-12",
-      "$21 to $27/hr (firm posting, checked Dec 22)",
+      "$21 to $27/hr (firm posting, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -3969,7 +3914,7 @@
       "2026-12-15",
       "Open now",
       "2027-04-04",
-      "Paid, 10 weeks (firm posting, checked Dec 22)",
+      "Paid, 10 weeks (firm posting, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -3984,39 +3929,6 @@
       "confirmed"
     ],
     [
-      "Santander",
-      "2027 Auto FP&A Summer Analyst (Dallas)",
-      "Other",
-      "open",
-      "2026-12-15",
-      "Open now",
-      "",
-      "3.5 GPA (firm posting, checked Dec 22)",
-      "confirmed"
-    ],
-    [
-      "TIAA",
-      "2027 Corporate Finance Internship (Charlotte)",
-      "Other",
-      "open",
-      "2026-12-15",
-      "Open now",
-      "",
-      "$22 to $30/hr (firm posting, checked Dec 22)",
-      "confirmed"
-    ],
-    [
-      "CME Group",
-      "Summer 2027 Rates and OTC Products Internship (Chicago)",
-      "Markets",
-      "open",
-      "2026-12-15",
-      "Open now",
-      "",
-      "$21.68 to $36.10/hr (firm posting, checked Dec 22)",
-      "confirmed"
-    ],
-    [
       "Ardian",
       "Secondaries & Primaries Intern, September 2027 (NYC)",
       "Buy side",
@@ -4024,7 +3936,7 @@
       "2026-12-15",
       "Open now",
       "",
-      "May 2027 graduates or students free full-time (firm posting, checked Dec 22)",
+      "May 2027 graduates or students free full-time (firm posting, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -4035,18 +3947,7 @@
       "2026-12-10",
       "Posted Dec 10",
       "",
-      "Junior summer; $110,000 annualized (firm posting, checked Dec 22)",
-      "confirmed"
-    ],
-    [
-      "Regiment Securities",
-      "2027 IB Summer Analyst (Chicago)",
-      "IB",
-      "open",
-      "2026-12-15",
-      "Open now",
-      "2026-12-31",
-      "Junior summer; $17.05/hr (firm posting, checked Dec 22)",
+      "Junior summer; $110,000 annualized (firm posting, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -4057,7 +3958,7 @@
       "2026-12-15",
       "Open now",
       "2027-01-08",
-      "Junior summer; $25 to $27/hr (firm posting, checked Dec 22)",
+      "Junior summer; $25 to $27/hr (firm posting, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -4068,7 +3969,7 @@
       "2026-12-01",
       "Opened Dec 1",
       "",
-      "Junior summer; $25/hr, 8 weeks (firm posting, checked Dec 22)",
+      "Junior summer; $25/hr, 8 weeks (firm posting, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -4079,7 +3980,7 @@
       "2026-12-17",
       "Posted Dec 17",
       "",
-      "Junior summer; $90,000 to $120,000 annualized (firm posting, checked Dec 22)",
+      "Junior summer; $90,000 to $120,000 annualized (firm posting, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -4090,7 +3991,7 @@
       "2026-12-15",
       "Open now",
       "",
-      "$110,000 annualized (firm posting, checked Dec 22)",
+      "$110,000 annualized (firm posting, checked Jan 1)",
       "confirmed"
     ],
     [
@@ -4101,7 +4002,590 @@
       "2026-12-08",
       "Posted Dec 8",
       "",
-      "For seniors; $110,000 (firm posting, checked Dec 22)",
+      "For seniors; $110,000 (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Houlihan Lokey",
+      "2028 Summer Analyst: private debt, valuation, West Palm Beach",
+      "IB",
+      "open",
+      "2026-12-15",
+      "Open now",
+      "",
+      "(firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Houlihan Lokey",
+      "2027 Valuation (SF) and Due Diligence (NY) Summer Analyst",
+      "IB",
+      "open",
+      "2026-12-15",
+      "Open now",
+      "",
+      "Junior summer (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Houlihan Lokey",
+      "2027 Full-Time Valuation Analyst (LA, Atlanta), class of 2027",
+      "IB",
+      "open",
+      "2026-12-15",
+      "Open now",
+      "",
+      "For seniors (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Moelis",
+      "2027 Full-Time GP-Led Analyst (New York), class of 2027",
+      "IB",
+      "open",
+      "2026-12-15",
+      "Open now",
+      "2027-01-05",
+      "For seniors (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "PJT Partners",
+      "2027 Full-Time Camberview Analyst, class of 2027",
+      "IB",
+      "open",
+      "2026-12-15",
+      "Open now",
+      "",
+      "For seniors (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Guggenheim",
+      "2027 Full-Time Financial Sponsors Analyst (NY), class of 2027",
+      "IB",
+      "open",
+      "2026-12-15",
+      "Posted Dec 14",
+      "",
+      "For seniors (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Optiver",
+      "FutureFocus",
+      "Markets",
+      "open",
+      "2026-12-15",
+      "Open now",
+      "",
+      "Early program (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Optiver",
+      "QuantFocus",
+      "Markets",
+      "open",
+      "2026-12-15",
+      "Open now",
+      "2027-01-22",
+      "Early program (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "IMC",
+      "Launchpad (Mar 18 to 19, Mar 31 to Apr 1, 2027)",
+      "Markets",
+      "open",
+      "2026-12-15",
+      "Open now",
+      "",
+      "Early program (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Hudson River Trading",
+      "Explore HRT, NYC Apr 12 to 14, 2027",
+      "Markets",
+      "open",
+      "2026-12-11",
+      "Opened Dec 11",
+      "",
+      "Early program (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Point72",
+      "2027 Canvas and Sector Analyst internships",
+      "Buy side",
+      "open",
+      "2026-12-15",
+      "Open now",
+      "",
+      "Junior summer (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Nautic Partners",
+      "Business Development Analyst Intern (Providence), Jan 2027",
+      "Buy side",
+      "open",
+      "2026-12-15",
+      "Open now",
+      "2027-01-08",
+      "$30/hr, 20 hours a week (checked Dec 22)",
+      "reported"
+    ],
+    [
+      "Mirante Partners",
+      "Search Fund Sourcing Intern (remote)",
+      "Buy side",
+      "open",
+      "2026-12-15",
+      "Open now",
+      "2027-02-13",
+      "Rising juniors and seniors (checked Dec 22)",
+      "reported"
+    ],
+    [
+      "Stripe",
+      "Finance & Strategy Intern, summer 2027 (SF, NYC)",
+      "Other",
+      "open",
+      "2026-12-17",
+      "Posted Dec 17",
+      "2027-01-29",
+      "Junior summer; 12 weeks; graduating Dec 2027 to Jun 2028 (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Robinhood",
+      "Corporate Finance Intern, summer 2027 (NYC)",
+      "Other",
+      "open",
+      "2026-11-13",
+      "Posted Nov 13",
+      "",
+      "$33/hr (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Robinhood",
+      "Investor Relations Intern, summer 2027 (NYC)",
+      "Other",
+      "open",
+      "2026-12-01",
+      "Posted Dec 1",
+      "",
+      "Junior summer; $33/hr (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Coinbase",
+      "Accounting Intern, summer 2027 (NYC)",
+      "Other",
+      "open",
+      "2026-09-08",
+      "Open now",
+      "",
+      "$40/hr, 12 weeks (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Tower Research",
+      "Finance Intern (NYC)",
+      "Other",
+      "open",
+      "2026-11-10",
+      "Posted Nov 10",
+      "",
+      "$1,000 to $2,000 a week; ask which term (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Tower Research",
+      "Quant Trader/Researcher Intern, summer 2027 (NYC, Chicago)",
+      "Markets",
+      "open",
+      "2026-07-05",
+      "Open now",
+      "",
+      "$3,500 to $5,700 a week (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Planet Labs",
+      "FP&A and Finance & Accounting Interns, summer 2027 (SF)",
+      "Other",
+      "open",
+      "2026-12-10",
+      "Posted Dec 10",
+      "2027-01-31",
+      "$35 to $40/hr for undergraduates, 10 weeks (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Emerson Collective",
+      "Summer 2027 Finance Intern (SF)",
+      "Other",
+      "open",
+      "2026-12-15",
+      "Open now",
+      "2027-01-05",
+      "$25/hr, 8 weeks; rising sophomores to seniors (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Galaxy",
+      "2027 Ventures Intern (NYC)",
+      "Buy side",
+      "open",
+      "2026-11-19",
+      "Posted Nov 19",
+      "",
+      "Junior summer; $55/hr (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "IMC",
+      "Research Analyst Intern, summer 2027 (Chicago)",
+      "Markets",
+      "open",
+      "2026-11-04",
+      "Posted Nov 4",
+      "",
+      "Junior summer; 10 weeks (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "FT Partners",
+      "2027 Special Executions Group Summer Analyst (NYC)",
+      "IB",
+      "open",
+      "2026-12-07",
+      "Posted Dec 7",
+      "",
+      "Junior summer; graduating Dec 2027 to Jun 2028 (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "FT Partners",
+      "2028 IB Summer Analyst (San Francisco)",
+      "IB",
+      "open",
+      "2026-11-13",
+      "Posted Nov 13",
+      "",
+      "Graduating Dec 2028 to Jun 2029; 3.7 GPA minimum (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Roark Capital",
+      "2028 PE Summer Analyst (Atlanta)",
+      "Buy side",
+      "open",
+      "2026-11-13",
+      "Posted Nov 13",
+      "",
+      " (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Ares Management",
+      "2027 Marketing Summer Intern (NYC)",
+      "Other",
+      "open",
+      "2026-12-21",
+      "Posted Dec 21",
+      "2027-01-30",
+      "Junior summer (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Sculptor",
+      "Summer 2028 Real Estate Acquisitions Intern (NYC)",
+      "Buy side",
+      "open",
+      "2026-12-01",
+      "Posted Dec 1",
+      "2027-04-15",
+      "$115,000 to $125,000 annualized (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Citi",
+      "2027 US Consumer Cards Summer Analyst (Wilmington, DE)",
+      "Other",
+      "open",
+      "2026-12-15",
+      "Posted Dec 15",
+      "",
+      "Junior summer; $90,000 annualized (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "M&T Bank",
+      "2027 Commercial Credit Internship (Buffalo)",
+      "Other",
+      "open",
+      "2026-12-10",
+      "Posted Dec 10",
+      "",
+      "$18 to $28/hr (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Graybar",
+      "Summer 2027 Treasury Intern (Clayton, MO)",
+      "Other",
+      "open",
+      "2026-12-15",
+      "Posted Dec 15",
+      "",
+      "$20/hr (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Conning",
+      "Summer 2027 Credit Research Intern (Hartford)",
+      "Buy side",
+      "open",
+      "2026-11-19",
+      "Posted Nov 19",
+      "",
+      "$25/hr (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Huntington",
+      "2027 Full-Time Finance Rotation Analyst (Columbus), class of 2027",
+      "Other",
+      "open",
+      "2026-12-21",
+      "Posted Dec 21",
+      "2027-01-07",
+      "For seniors (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "KeyBank",
+      "2027 Full-Time Commercial Bank Rotational Analyst (Cleveland), class of 2027",
+      "Other",
+      "open",
+      "2026-12-18",
+      "Posted Dec 18",
+      "2027-01-07",
+      "For seniors; $75,000 plus $5,000 signing (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Zoetis",
+      "2027 Full-Time Finance Rotational Analyst (NJ), class of 2027",
+      "Other",
+      "open",
+      "2026-11-09",
+      "Posted Nov 9",
+      "2027-02-04",
+      "For seniors; $61,000 to $85,000 (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Affirm",
+      "2027 Full-Time Capital Markets Specialist (NYC), class of 2027",
+      "Other",
+      "open",
+      "2026-11-19",
+      "Posted Nov 19",
+      "",
+      "For seniors; $137,500 on target (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Houlihan Lokey",
+      "2027 Full-Time Complex Securities Analyst (NYC), class of 2027",
+      "IB",
+      "open",
+      "2026-12-30",
+      "Posted Dec 30",
+      "",
+      "For seniors; $85,000 (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "JPMorgan",
+      "2028 IB Sophomore Analyst, Latin America Advisory (NYC)",
+      "IB",
+      "open",
+      "2026-12-28",
+      "Posted Dec 28",
+      "2027-01-15",
+      "Graduating Dec 2029 to Jun 2030; spoken Spanish or Portuguese (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Wells Fargo",
+      "2028 Markets Summer Analyst",
+      "Markets",
+      "open",
+      "2027-01-01",
+      "Opened Jan 1",
+      "2027-01-24",
+      "$53/hr (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "KeyBanc Capital Markets",
+      "2027 IB Summer Analyst (Charlotte)",
+      "IB",
+      "open",
+      "2026-12-22",
+      "Posted Dec 22",
+      "2027-01-03",
+      "Junior summer; $1,730 a week; 3.5 GPA (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Mizuho",
+      "2027 Global Transaction Banking Summer Analyst (NYC)",
+      "Other",
+      "open",
+      "2026-12-18",
+      "Posted Dec 18",
+      "2027-01-14",
+      "Junior summer; $35/hr; 3.5 GPA (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Capstone Partners",
+      "2028 IB Summer Internship (Boston)",
+      "IB",
+      "open",
+      "2026-12-01",
+      "Posted Dec 1",
+      "2027-01-05",
+      "$30/hr (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Wells Fargo",
+      "2028 Corporate Banking Summer Internship",
+      "Other",
+      "open",
+      "2027-01-01",
+      "Opened Jan 1 (NYC, Charlotte)",
+      "2027-01-24",
+      "$1,923 a week; graduating Dec 2028 to Jun 2029 (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Wells Fargo",
+      "2028 Commercial Real Estate Summer Analyst",
+      "Other",
+      "open",
+      "2027-01-01",
+      "Opened Jan 1",
+      "2027-01-24",
+      "10 weeks; graduating Dec 2028 to Jun 2029 (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Perella Weinberg",
+      "2028 Capital Markets Advisory Summer Analyst (NYC)",
+      "IB",
+      "open",
+      "2026-12-15",
+      "Open now",
+      "2027-01-17",
+      "$110,000 annualized, 10 weeks (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Baird",
+      "2028 IB Debt Advisory Intern (NYC, Chicago)",
+      "IB",
+      "open",
+      "2026-12-10",
+      "Posted Dec",
+      "",
+      "Summer 2028 (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "U.S. Bank",
+      "2027 Full-Time Business Banking Rotational Program (OR, CO), class of 2027",
+      "Other",
+      "open",
+      "2026-12-15",
+      "Open now",
+      "2027-01-17",
+      "For seniors; $68,680 to $80,800 (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "BMO",
+      "2027 Corporate Audit Summer Analyst (Chicago)",
+      "Other",
+      "open",
+      "2026-12-29",
+      "Posted Dec 29",
+      "2027-01-14",
+      "Junior summer; 10 weeks; posting lists $45,000 to $95,000 a year (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "BMO",
+      "2027 Risk Summer Analyst (Chicago)",
+      "Other",
+      "open",
+      "2026-12-29",
+      "Posted Dec 29",
+      "2027-01-14",
+      "Junior summer; 10 weeks; posting lists $45,000 to $95,000 a year (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "M&T Bank",
+      "2027 Corporate Banking Summer Internship (Boston)",
+      "Other",
+      "open",
+      "2026-12-29",
+      "Posted Dec 29",
+      "2027-01-21",
+      "$18 to $28/hr (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Marsh",
+      "2027 Government Health Consulting Financial Intern (Minneapolis, Phoenix)",
+      "Other",
+      "open",
+      "2026-12-21",
+      "Posted Dec 21",
+      "2027-01-21",
+      "Graduating Dec 2027 or spring 2028; 3.0 GPA preferred (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "BDO",
+      "2027 Risk Advisory Summer Intern (Chicago)",
+      "Other",
+      "open",
+      "2027-01-01",
+      "Posted Jan 1",
+      "2027-01-31",
+      "Junior summer (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "BDO Capital Advisors",
+      "2027 Full-Time IB Analyst (San Francisco), class of 2027",
+      "IB",
+      "open",
+      "2026-11-10",
+      "Open now",
+      "",
+      "For seniors; $90,000 and up in California (firm posting, checked Jan 1)",
       "confirmed"
     ]
   ]

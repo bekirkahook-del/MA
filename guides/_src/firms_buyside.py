@@ -14,7 +14,7 @@ def openings(*args, **kw):
 
 # ---------------------------------------------------------------- sources
 BX = ("Blackstone, Students", "https://www.blackstone.com/careers/students/", "timing, interviews, cover letters, multiple groups")
-BXPW = ("Blackstone, 2027 Private Wealth Summer Analyst posting", "https://blackstone.wd1.myworkdayjobs.com/en-US/BX_External_Site/job/XMLNAME-2027-Blackstone-Private-Wealth-Summer-Analyst_46747", "pay, resume rules, AI screening")
+BXPW = ("Blackstone, 2027 Private Wealth Summer Analyst posting", "https://blackstone.wd1.myworkdayjobs.com/en-US/BX_External_Site/job/XMLNAME-2027-Blackstone-Private-Wealth-Summer-Analyst_46747", "pay, resume rules, AI screening (now closed)")
 BXRE = ("Out for Undergrad job board copy, 2027 Blackstone Real Estate Asset Management Summer Analyst", "https://careers.outforundergrad.org/companies/blackstone-2/jobs/64426868-2027-blackstone-real-estate-asset-management-summer-analyst", "pay, closed status")
 BXPC = ("Out for Undergrad job board copy, 2027 Blackstone Private Credit Strategies Summer Analyst", "https://careers.outforundergrad.org/companies/blackstone-2/jobs/64426854-2027-blackstone-credit-and-insurance-private-credit-strategies-summer-analyst", "pay, closed status")
 BXSR = ("Simplify copy, 2027 Blackstone Real Estate Core+ Summer Analyst, BREIT Shareholder Relations", "https://simplify.jobs/p/91d065c8-231d-4ec6-9fd6-ad94b140629f/2027-Blackstone-Real-Estate-Core--Summer-Analyst", "pay (posting now closed)")
@@ -28,8 +28,8 @@ KSTU = ("KKR, Student Careers", "https://www.kkr.com/careers/student-careers", "
 KHC = ("KKR, 2027 Summer Analyst Program, Human Capital posting", "https://www.kkr.com/careers/student-careers/student-career-opportunities/post?gh_jid=6149022004", "2027 hourly pay")
 KFOR = ("Fortune, how to get hired at KKR (September 2024)", "https://fortune.com/2024/09/05/kkr-summer-interns-analysts-getting-hired-blackstone-pay-private-equity/", "applications, class size, interviews, a former intern's pay")
 
-ASOPH = ("Apollo, 2027 Sophomore Summer Analyst posting", "https://athene.wd5.myworkdayjobs.com/en-US/nonpubapollocareersite/job/XMLNAME-2026-Sophomore-Summer-Analyst_R253747", "class year, teams, duties, pay")
-AENG = ("Apollo, 2027 Summer Analyst, Engineering posting", "https://athene.wd5.myworkdayjobs.com/en-US/nonpubapollocareersite/job/XMLNAME-2027-Summer-Analyst--Engineering_R255266", "offices, graduation date, pay")
+ASOPH = ("Apollo, 2027 Sophomore Summer Analyst posting", "https://athene.wd5.myworkdayjobs.com/en-US/nonpubapollocareersite/job/XMLNAME-2026-Sophomore-Summer-Analyst_R253747", "class year, teams, duties, pay (now closed)")
+AENG = ("Apollo, 2027 Summer Analyst, Engineering posting", "https://athene.wd5.myworkdayjobs.com/en-US/nonpubapollocareersite/job/XMLNAME-2027-Summer-Analyst--Engineering_R255266", "offices, graduation date, pay (now closed)")
 AKLE = ("University of Pennsylvania, Kleinman Apollo Fellowship", "https://kleinmanenergy.upenn.edu/education/kleinman-apollo-fellowship/", "Penn-only role and its deadline")
 AQ3 = ("Apollo, third quarter 2026 results", "https://www.apollo.com/insights-news/pressreleases/2026/11/apollo-reports-third-quarter-2026-results-3394015", "total assets")
 ACRED = ("Alternative Credit Investor, Apollo's third quarter (November 2026)", "https://alternativecreditinvestor.com/2026/11/03/apollo-posts-record-q3-origination-and-strong-inflows/", "credit assets")
@@ -230,8 +230,8 @@ GUIDES = [
         sections=[
             ("What Apollo has posted",
              tbl(["Role", "Who", "Pay, annualized", "Status"], [
-                 ["2027 Sophomore Summer Analyst, 10 weeks", "Class of 2029", "$70,000 to $100,000", "We could not confirm it is still open. Check the posting"],
-                 ["2027 Summer Analyst, Engineering, 10 weeks. New York, Austin, El Segundo", "Graduating May or June 2028", "$120,000, about $2,310 a week", "We could not confirm it is still open. Check the posting"],
+                 ["2027 Sophomore Summer Analyst, 10 weeks", "Class of 2029", "$70,000 to $100,000", "Closed when we checked on December 21, 2026"],
+                 ["2027 Summer Analyst, Engineering, 10 weeks. New York, Austin, El Segundo", "Graduating May or June 2028", "$120,000, about $2,310 a week", "Closed when we checked on December 21, 2026"],
                  ["Kleinman Apollo Fellowship, 10 weeks", "University of Pennsylvania, Class of 2029 only", "$70,000 to $100,000", "Closed October 23, 2026"],
                  ["Summer 2028 roles", "Not announced", "Not announced", "No date published"]])
              + p("Two practical notes. The engineers are paid more than anyone in the sophomore range. And Apollo's job links run through a site with Athene in the address. Athene is its retirement and insurance business, so you are in the right place.")),
@@ -261,7 +261,7 @@ GUIDES = [
             ("What Apollo offers at 21, 20, 19, 18 and 17",
              tbl(["Age", "What is realistic at Apollo", "What to do instead or as well"], [
                  ["21, senior", "Apollo does not describe a route for seniors without an internship on the postings we read. Assume it is closed until experienced hiring", f"Look at bank leveraged finance and {a('private-credit-internship', 'private credit')} analyst jobs. That is the most direct training for this firm"],
-                 ["20, junior", "Engineering is the 2027 role we could find for your year. Our tracker saw client and corporate credit internships up in October", "Apply this week if a role is live. Then try regional banks' credit programs and smaller direct lenders, which hire late"],
+                 ["20, junior", "Engineering was the 2027 role we could find for your year, and it is closed. Our tracker saw client and corporate credit internships up in October", "Check Apollo's job site once for anything new. Then try regional banks' credit programs and smaller direct lenders, which hire late"],
                  ["19, sophomore", "A rare paid summer built for your year. Penn's version closed in October, so treat the fall as the season", "If it is gone, get any 2027 job that involves a balance sheet. Then watch for summer 2028 posts through spring and fall"],
                  ["18, freshman", "Your turn is fall 2027, if Apollo repeats the program for the Class of 2030. It has not said so", "The posting wants earlier internships. So a small finance job this coming summer helps most"],
                  ["17, high school senior", "Nothing", "Learn to read a balance sheet. Give it a weekend. Every job on this page starts there"]])),
@@ -272,7 +272,7 @@ GUIDES = [
             ("Sources", sources(ASOPH, AENG, AKLE, AQ3, ACRED)),
         ],
         faqs=[
-            ("Does Apollo have a sophomore internship?", "Yes. Apollo posted a 2027 Sophomore Summer Analyst role for the Class of 2029: 10 weeks, $70,000 to $100,000 annualized. Check the posting for whether it is still open."),
+            ("Does Apollo have a sophomore internship?", "Yes. Apollo posted a 2027 Sophomore Summer Analyst role for the Class of 2029: 10 weeks, $70,000 to $100,000 annualized. It was closed when we checked on December 21, 2026."),
             ("What is the Apollo internship acceptance rate?", "Apollo does not publish one, and it does not share how many people apply. Treat any percentage you find online as an estimate."),
             ("How much do Apollo interns make?", "Summer 2027 postings listed $70,000 to $100,000 for sophomores and $120,000 for engineering. Over 10 weeks that is about $13,460 to $19,230, and about $23,080 for engineering, before tax."),
             ("When do Apollo summer 2028 applications open?", "Apollo has not said. Our tracker carries an estimate based on past cycles. Set an alert and check the job site monthly."),

@@ -12,10 +12,11 @@ m1 = lambda x: f"${x:,.1f}M"
 m2 = lambda x: f"${x:,.2f}M"
 
 # ------------------------------------------------------------------ sources used
-AC_CTS = ("Accenture, Client Transaction Services Summer Analyst, New York (R00371373)", "https://www.accenture.com/us-en/careers/jobdetails?id=R00371373_en")
-AC_SF = ("Accenture, Client Transaction Services Summer Analyst, San Francisco (R00371377)", "https://www.accenture.com/us-en/careers/jobdetails?id=R00371377_en")
-AC_CFM = ("Accenture, Client Financial Management Summer Analyst, Morristown (R00357960)", "https://www.accenture.com/us-en/careers/jobdetails?id=R00357960_en")
-AC_CORP = ("Accenture, Corporate Development Finance Summer Analyst (R00369309)", "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Corporate-Development---Finance-Summer-Analyst---NAELFY27_R00369309")
+AC_DAL = ("Accenture, Client Transaction Services Summer Analyst, Dallas area (R00357966)", "https://www.accenture.com/us-en/careers/jobdetails?id=R00357966_en")
+AC_CTS = ("Internships.com, copy of Accenture's Client Transaction Services posting, New York", "https://www.internships.com/posting/client-transaction-services-summer-analyst-new-york-naelfy27-accenture-1136286595")
+AC_CFM = ("Jobera, copy of Accenture's Client Financial Management posting, Morristown", "https://jobera.com/job/accenture-client-financial-management-summer-analyst-morristown-naelfy27-9c4b213c/")
+AC_CORP = ("Bandana, copy of Accenture's Corporate Development Finance posting, New York", "https://bandana.com/jobs/9c91717b-ba44-46e8-856d-a62273809a4e")
+AC_TRK = ("Inroad, Accenture roles open and closed", "https://www.the-inroad.com/companies/accenture")
 AC_ADV = ("Internships.com, copy of Accenture's Entry Level Advisory Summer Analyst posting", "https://www.internships.com/posting/entry-level-advisory-summer-analyst-various-locations-naelfy27-accenture-1020498718")
 AC_PROG = ("Accenture, student opportunities", "https://www.accenture.com/us-en/careers/asep")
 AC_PROC = ("Accenture, journey to Accenture", "https://www.accenture.com/us-en/careers/explore-careers/area-of-interest/journey-to-accenture")
@@ -23,6 +24,8 @@ AC_EXT = ("Extern, Accenture internship guide", "https://www.extern.com/post/acc
 
 OW_US = ("Built In, copy of Oliver Wyman's Summer 2027 Intern, US posting", "https://builtin.com/job/oliver-wyman-summer-2027-intern-us/8659371")
 HARV = ("Harvard Mignone Center, consulting application deadlines", "https://careerservices.fas.harvard.edu/blog/2026/06/11/consulting-application-deadlines/")
+OW_BI = ("Built In, copy of the Oliver Wyman Actuarial internship posting", "https://builtin.com/job/oliver-wyman-actuarial-internship-summer-2027/12437138")
+OW_TRK = ("Inroad, Oliver Wyman summer internships 2027", "https://www.the-inroad.com/companies/oliver-wyman/summer-internship/2027")
 OW_ACT = ("Marsh McLennan careers, Oliver Wyman Actuarial Internship, Summer 2027", "https://mmc.wd1.myworkdayjobs.com/en-US/MMC/job/Oliver-Wyman-Actuarial---Internship---Summer-2027_R_356561")
 OW_DA = ("Bandana, copy of the Data and Analytics Summer Analyst posting, Raleigh", "https://bandana.com/jobs/da9f93b3-7062-43b6-b5b8-b64d8771cd3d")
 OW_FY = ("University of Oklahoma, Oliver Wyman 2026 First-Year Immersion Program", "https://career.online.ou.edu/events/2026/03/11/oliver-wyman-2026-first-year-immersion-program/")
@@ -53,6 +56,7 @@ AM_LIST = ("A&M, all open intern jobs", "https://careers.alvarezandmarsal.com/se
 AM_CMS = ("A&M, 2028 Restructuring Summer Analyst, Case Management Services", "https://careers.alvarezandmarsal.com/jobs/18296450-2028-restructuring-summer-analyst-case-management-services-cms")
 AM_DAL = ("A&M, Disputes and Investigations intern, Dallas, Summer 2027", "https://careers.alvarezandmarsal.com/jobs/18422225-intern-disputes-and-investigations-dallas-summer-2027")
 AM_DEN = ("A&M, Disputes and Investigations intern, Denver, Summer 2027", "https://careers.alvarezandmarsal.com/jobs/18409760-intern-disputes-and-investigations-denver-summer-2027")
+AM_TRK = ("Inroad, A&M summer internships 2027", "https://www.the-inroad.com/companies/alvarez-and-marsal/summer-internship/2027")
 AM_VAL = ("Middlebury, A&M Valuation Services intern, Summer 2027", "https://elc.middlebury.edu/jobs/alvarez-marsal-llc-intern-valuation-services-alternative-investment-services-summer-2027/")
 AM_TAG = ("A&M Transaction Advisory Group, campus recruiting", "https://am-globaltag.com/join-us/campus-recruiting/")
 AM_UGA = ("University of Georgia, A&M TAG info session", "https://calendar.uga.edu/event/alvarez-marsal-transaction-advisory-group-tag-tax-info-session")
@@ -72,9 +76,11 @@ GT_28 = ("Jorb, Grant Thornton posting tracker", "https://www.jorb.ai/firms/gran
 RS_ELEV = ("Built In, copy of RSM's 2027 Elevate Program and 2028 Summer intern posting", "https://builtin.com/job/2027-elevate-program-and-2028-summer-technology-risk-and-controls-consulting-intern/10880257")
 RS_ELG = ("Internship Deadlines, RSM Elevate 2027 guide", "https://internshipdeadlines.com/guides/rsm-elevate-2027-2028-internship-guide/")
 RS_28 = ("Inroad, RSM summer internship 2028 status", "https://www.the-inroad.com/companies/rsm-us/summer-internship/2028")
-RS_FDD = ("Notify Careers, copy of RSM's Deal Services Financial Due Diligence intern posting, Chicago", "https://notify.careers/postings/97079ea7-e757-4b40-86cf-1950f68cd1db")
+RS_FDD = ("Built In, copy of RSM's Deal Services Financial Due Diligence intern posting, Chicago", "https://builtin.com/job/deal-services-financial-due-diligence-consulting-intern-summer-2027/10940364")
+RS_TRK = ("Inroad, RSM summer internship 2027 status", "https://www.the-inroad.com/companies/rsm-us/summer-internship/2027")
+RS_STR = ("Internships.com, copy of RSM's Strategy and Management Consulting intern posting, New York", "https://www.internships.com/posting/strategy-management-consulting-intern-summer-2027-rsm-us-llp-1017262653")
 RS_TAC = ("Built In, copy of RSM's Transaction Advisory Consulting intern posting, Boston", "https://builtin.com/job/transaction-advisory-consulting-intern-summer-2027/8379538")
-RS_TAX = ("RSM, Federal Tax Services Intern, Winter 2028, San Antonio", "https://jobs.rsmus.com/posting/federal-tax-services-intern-winter-2028/JR115189/")
+RS_TAX = ("WayUp, copy of RSM's State and Local Tax intern posting, Winter 2028, Houston", "https://www.wayup.com/i-Professional-Services-j-State-and-Local-Tax-Income-Franchise-Intern-Winter-2028-RSM-336323655148113/")
 RS_BAU = ("University of Houston Bauer, RSM jobs", "https://careercenter.bauer.uh.edu/companies/rsm-us-llp/jobs/")
 RS_EXP = ("RSM, Explore program", "https://www.rsmus.com/careers/starting-your-career/explore")
 RS_EXP2 = ("RSM, Explore spring 2027 interest page", "https://rsmcareers.yello.co/app/collect/form/cHaYzyXcQCtV0sVvgv7MJA")
@@ -86,7 +92,7 @@ BD_28 = ("Built In, copy of BDO Capital Advisors Summer Analyst, Summer 2028, Ri
 BD_27R = ("BDO, Investment Banking Summer Analyst, Summer 2027, Richmond", "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/bdoentrylevelcareers/job/10683")
 BD_27S = ("BDO, Investment Banking Summer Analyst, Summer 2027, San Francisco", "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/bdoentrylevelcareers/job/14702")
 BD_TRS = ("Built In, copy of BDO's Turnaround and Restructuring intern posting, New York", "https://builtin.com/job/advisory-intern-management-consulting-turnaround-restructuring-services-summer-2027-new-york/10675808")
-BD_TAX = ("University of Houston Bauer, BDO Core Tax intern, Summer 2028, Chicago", "https://careercenter.bauer.uh.edu/jobs/bdo-tax-intern-core-tax-services-summer-2028-chicago/")
+BD_TAX = ("iAgora, copy of BDO's Core Tax intern posting, Summer 2028, Chicago", "https://www.iagora.com/work/en/offer/internship-united-states-legal/6412590")
 BD_CNT = ("Intern Insider, count of BDO internship listings", "https://interninsider.me/blog/bdo-internships")
 BD_FAQ = ("BDO, internships", "https://www.bdo.com/careers/internship")
 BD_PATH = ("BDO, Pathway to Success program", "https://www.bdo.com/careers/internship/pathway-to-success-program")
@@ -168,25 +174,25 @@ GUIDES = [
         h1="Accenture Internship: Finance Seats, Pay and Dates for 2027 and 2028",
         title="Accenture Internship 2027 and 2028: Pay, Dates | M&A Prep",
         desc="Accenture internship pay of $27 to $35 an hour, the three finance seats most students miss, dates for summer 2027 and 2028, class year rules and a solved case.",
-        short="An Accenture internship for summer 2027 pays $27 to $35 an hour in the advisory and corporate development postings. Most of those are closed. The last finance postings we found said they would stay up until December 26, 2026. Summer 2028 is not posted yet, and August to September 2027 is the best estimate.",
+        short="An Accenture internship for summer 2027 pays $27 to $35 an hour in the advisory and corporate development postings. Most of those are closed. The last finance posting we could still open, near Dallas, said it would come down around December 20, 2026. Summer 2028 is not posted yet, and August to September 2027 is the best estimate.",
         lede=["Search for an Accenture internship and you get technology consulting. The company also runs three finance teams that hire summer analysts: one prices its contracts, one tracks client profit, and one buys other companies.",
               "They ask for finance, accounting or business majors, and they are easy to miss under a wall of technology listings."],
         sections=[
             ("Three finance seats, plus the regular internship", tbl(
                 ["Seat (summer 2027)", "What you would do", "Where and posted until", "Pay listed"], [
-                    ["Client Transaction Services", "Build the financial model behind a new contract. You sit in Deal Structuring and Pricing, a team of more than 700 that reports to the chief operating officer.", "New York and San Francisco. Text says until December 26, 2026.", "$21.39 to $64.23 an hour in New York, a very wide state range"],
-                    ["Client Financial Management", "Track budgets, forecasts and profit on live client work.", "Morristown, NJ. Until December 5, 2026, so treat it as closed.", "$24.62 to $49.57 an hour in New Jersey"],
-                    ["Corporate Development", "DCF, accretion and dilution, and comparable company work on companies Accenture may buy.", "New York. Until December 18, 2026, so closed.", "$27 to $35 an hour"],
+                    ["Client Transaction Services", "Build the financial model behind a new contract. You sit in Deal Structuring and Pricing, a team of more than 700 that reports to the chief operating officer.", "Dallas area (Irving, TX): page still up on December 22, though its text says until December 20. New York closed December 17.", "$21.39 to $64.23 an hour in New York, a very wide state range. No Texas figure."],
+                    ["Client Financial Management", "Track budgets, forecasts and profit on live client work.", "Morristown, NJ. Posted in October, gone now.", "$23.13 to $49.57 an hour, depending on the state"],
+                    ["Corporate Development", "DCF, accretion and dilution, and comparable company work on companies Accenture may buy.", "New York. Closed December 20, 2026.", "$27 to $35 an hour"],
                     ["Entry Level Advisory", "The regular consulting internship, about 10 weeks from June.", "Arlington plus 13 more. Taken down.", "$27 to $35 an hour"]])
-             + p("All of these want a graduation date between December 2027 and August 2028. In plain terms, that means current juniors. We saw no GPA minimum in any of them. The Client Transaction Services posting rules out visa sponsorship, now or later.",
-                 "Check the link before you prepare. When we opened the two December 26 postings on December 22, one copy showed the full job and another showed no opening.")),
+             + p("All of these want a graduation date between December 2027 and August 2028. In plain terms, that means current juniors. We saw no GPA minimum in any of them. The New York posting offered no visa sponsorship.",
+                 "The New York job closed nine days before the date printed in its own text. Treat a \"posted until\" date as the latest it could last, not a promise.")),
             ("What the summer adds up to", p(
                 "At $27 to $35 an hour, 40 hours a week for 10 weeks is $10,800 to $14,000 before tax. That is our math, not a company figure, and overtime would change it.",
                 "The $21.39 to $64.23 range is so wide it tells you almost nothing. If you get an offer call, ask one direct question: \"What is the hourly rate for summer analysts in this office?\"",
                 f"For context, strategy firms pay interns more per week. See {a('kearney-internship', 'Kearney')} and {a('oliver-wyman-internship', 'Oliver Wyman')} for the numbers.")),
             ("Your year decides which door is open", tbl(
                 ["You are", "What exists for you", "Do this"], [
-                    ["<b>20, junior</b> (class of 2028)", "Summer 2027, the two December 26 postings above if they are still live", "Apply this week. Put 6 or more accounting credits on your resume if you have them, since that is a listed preference."],
+                    ["<b>20, junior</b> (class of 2028)", "Summer 2027, and only the Dallas-area job if the page still takes applications", "Try it today. If it is gone, move to the similar seats listed below. Put 6 or more accounting credits on your resume if you have them, since that is a listed preference."],
                     ["<b>21, senior</b> (class of 2027)", "None of these. A spring 2027 degree falls outside the date window.", f"Search full-time analyst roles, not internships. Read {a('no-return-offer-finance', 'what to do without a return offer')} and {a('finance-internship-after-graduation', 'internships after graduation')}."],
                     ["<b>19, sophomore</b> (class of 2029)", "The Innovation Challenge case competition and the semester-long Student Leadership Program. Both are for second-years and both are marked open.", "Apply to one now. Then watch for summer 2028 from August 2027."],
                     ["<b>18, freshman</b> (class of 2030)", "Elevate to Innovate, a two-day virtual externship for first-years, marked open", "Apply. Two days online is a small cost for a real line on a resume."],
@@ -213,12 +219,12 @@ GUIDES = [
                 "Nobody pays to work there. The company warns about fake recruiters who ask for money.")),
             ("Similar seats to watch", openings(firm="^(kpmg|pwc|deloitte|ey)\\b", limit=8)),
             ("Sources", sources(
-                (*AC_CTS, "team, dates, class window, pay range"), (*AC_SF, "second city"), (*AC_CFM, "date and New Jersey pay"),
-                (*AC_CORP, "work, pay, date"), (*AC_ADV, "10 weeks, pay, locations"), (*AC_PROG, "programs for first-years and second-years"),
+                (*AC_DAL, "team, class window, December 20 date"), (*AC_CTS, "New York pay, sponsorship, December 17 close"), (*AC_CFM, "October post date and pay"),
+                (*AC_CORP, "work and pay"), (*AC_TRK, "December 20 close"), (*AC_ADV, "10 weeks, pay, locations"), (*AC_PROG, "programs for first-years and second-years"),
                 (*AC_PROC, "interview format and scam warning"), (*AC_EXT, "summer 2028 estimate"))),
         ],
         faqs=[
-            ("When do Accenture internships for summer 2028 open?", "They were not posted when we checked in December 2026. One guide expects August to September 2027. The summer 2027 finance postings kept appearing into late November 2026, so keep looking after the first wave."),
+            ("When do Accenture internships for summer 2028 open?", "They were not posted when we checked in December 2026. One guide expects August to September 2027. The summer 2027 finance postings kept appearing into November 2026, so keep looking after the first wave."),
             ("How much do Accenture interns get paid?", "The summer 2027 advisory and corporate development postings listed $27 to $35 an hour. Other finance postings only show a wide state range, such as $21.39 to $64.23 in New York."),
             ("What GPA do you need?", "The finance and advisory postings we read state no minimum. That does not mean grades are ignored. It means there is no published line."),
             ("Can freshmen apply to Accenture?", "Not for the summer analyst jobs. First-year students can apply to Elevate to Innovate, a two-day virtual program."),
@@ -263,7 +269,7 @@ GUIDES = [
                 "<b>Weeks 13 and 14.</b> Do timed cases with someone who will interrupt you.")
              + p(MINOR)),
             ("If you are not a sophomore", card("Junior, 20: the main door is shut", [
-                "The one US Oliver Wyman internship we still found listed is the property and casualty <b>actuarial</b> role for summer 2027. It takes the class of 2028 or 2029 and pays $1,350 to $1,600 a week.",
+                "One US role may be left for summer 2027: the property and casualty <b>actuarial</b> internship, for the class of 2028 or 2029, at $1,350 to $1,600 a week. Built In dropped its copy on December 11, but a tracker still listed it on December 22. Open the link before you prepare.",
                 "It needs a degree in actuarial science, math, statistics or something close. A finance major with no statistics should skip it.",
                 "The data and analytics internship in Raleigh closed October 11, 2026.",
                 f"Better use of your time: full-time roles for the class of 2028. The last full-time deadline was August 9, 2026, so expect summer 2027. Until then, look at {a('restructuring-internship', 'restructuring')} and {a('corporate-finance-internship', 'corporate finance')} for this summer."])
@@ -294,7 +300,7 @@ GUIDES = [
             ("Other consulting dates for the same class", openings(cats=("Consulting",), limit=6)),
             ("Sources", sources(
                 (*OW_US, "deadline, class year, pay, offices, tracks"), (*HARV, "confirms March 29 for interns and August 9 for full-time"),
-                (*OW_APP, "2025 and 2026 deadlines, documents, summer 2028 estimate"), (*OW_ACT, "actuarial pay and class years"), (*OW_DA, "Raleigh deadline"),
+                (*OW_APP, "2025 and 2026 deadlines, documents, summer 2028 estimate"), (*OW_ACT, "actuarial pay and class years"), (*OW_BI, "removed December 11"), (*OW_TRK, "still listed December 22"), (*OW_DA, "Raleigh deadline"),
                 (*OW_FY, "first-year program dates and rules"), (*OW_FY2, "no 2027 edition announced"), (*OW_INT, "interview format"))),
         ],
         faqs=[
@@ -462,21 +468,21 @@ GUIDES = [
         h1="Alvarez and Marsal Internship: Summer 2027 and 2028 Are Both Open",
         title="Alvarez and Marsal Internship 2027 and 2028 | M&A Prep",
         desc="The Alvarez and Marsal internship is hiring for two summers at once. Restructuring 2028, disputes and valuation 2027, pay, GPA rules and a 13-week cash flow.",
-        short="The Alvarez and Marsal internship is hiring for two summers right now. Restructuring roles for summer 2028 are posted in seven US cities at $25 to $35 an hour. Disputes and valuation roles for summer 2027 are still open at $35 an hour. The restructuring listing on one campus board ends January 23, 2027.",
+        short="The Alvarez and Marsal internship is hiring for two summers right now. Restructuring roles for summer 2028 are posted in seven US cities at $25 to $35 an hour. The Dallas disputes role for summer 2027 is still open at $35 an hour. The restructuring listing on one campus board ends January 23, 2027.",
         lede=["Many firms are done with summer 2027. An Alvarez and Marsal internship is one of the few serious finance seats a junior can still get, if you pick the right team.",
-              "The catch: the famous team, restructuring, has moved on to summer 2028. The open 2027 seats are in disputes and valuation, so start there."],
+              "The catch: the famous team, restructuring, has moved on to summer 2028. What is left for 2027 is in disputes and valuation, so start there."],
         sections=[
             ("What is open, by summer", tbl(
                 ["Team", "Summer", "Where", "Pay", "Status on December 22, 2026"], [
                     ["Restructuring and Turnaround", "<b>2028</b>", "New York, Atlanta, Scottsdale, Houston, Dallas, Los Angeles, Troy MI", "$25 to $35 an hour", "Open. Reposted December 17. Duke's copy ends January 23, 2027."],
                     ["Case Management Services (bankruptcy admin)", "<b>2028</b>", "Chicago", "$25 to $35 an hour", "Open. Posted December 17."],
-                    ["Disputes and Investigations", "2027", "Dallas", "$35 an hour", "Open. Posted December 15."],
-                    ["Disputes and Investigations", "2027", "Denver", "$35 an hour", "Open. Posted December 11."],
-                    ["Valuation, alternative investments", "2027", "Listed at Middlebury", "$35 an hour", "Listing ends January 5, 2027"]])
-             + p("A&amp;M fills these as people apply. Its Denver posting says candidates are looked at until the job is gone. A posting date is your only warning.")),
+                    ["Disputes and Investigations", "2027", "Dallas", "$35 an hour", "Open. Dated December 15 on the firm's list."],
+                    ["Disputes and Investigations", "2027", "Denver", "$35 an hour", "Gone. Dated December 11, but not on the firm's list when we checked."],
+                    ["Valuation, alternative investments", "2027", "New York", "$35 an hour", "Unclear. Middlebury lists it until January 5, 2027, and a tracker shows it open, but it is not on A&amp;M's own intern list."]])
+             + p("A&amp;M fills these as people apply. Its Denver posting said candidates are looked at until the job is gone, and it left the list within two weeks of that date. So open the firm's own intern list (first link in Sources) and apply the day you see a fit.")),
             ("Match your grade and GPA to a team", tbl(
                 ["You", "Best fit", "The rule that decides it"], [
-                    ["<b>Junior, 20</b>, class of 2028", "Disputes in Denver or Dallas, or valuation, for summer 2027", "Denver asks for a 3.0 and 2028 graduation. Dallas asks for a 3.7. Same job, very different bar."],
+                    ["<b>Junior, 20</b>, class of 2028", "Disputes in Dallas for summer 2027. Try valuation too.", "Dallas asks for a 3.7. Denver asked for a 3.0 for the same job, so check every city that posts."],
                     ["<b>Senior, 21</b>, class of 2027", "Disputes in Dallas", "Dallas accepts a 2027 or 2028 graduation date, so a senior qualifies. You need the 3.7."],
                     ["<b>Sophomore, 19</b>, class of 2029", "Restructuring for summer 2028", "The posting names no GPA and no graduation year. It wants accounting, finance or another analytical major."],
                     ["<b>Freshman, 18</b>", "Nothing yet", "Take financial accounting early. Every seat above leans on it."],
@@ -511,13 +517,13 @@ GUIDES = [
             ("Restructuring openings right now", openings(firm="alvarez|piper|pjt|houlihan|evercore|lazard", text="restructur|alvarez", limit=8)),
             ("Sources", sources(
                 (*AM_LIST, "open cities and post dates"), (*AM_NACR, "duties, pay, majors"), (*AM_DUKE, "summer 2028 dates"), (*AM_CMS, "Chicago role and the 2026 date"),
-                (*AM_DAL, "3.7 GPA, 2027 or 2028 graduation"), (*AM_DEN, "3.0 GPA, ongoing review"), (*AM_VAL, "dates and pay, class of 2028"),
+                (*AM_DAL, "3.7 GPA, 2027 or 2028 graduation"), (*AM_DEN, "3.0 GPA, ongoing review"), (*AM_VAL, "dates and pay, class of 2028"), (*AM_TRK, "valuation role in New York still shown"),
                 (*AM_TAG, "deal team steps and CPA rule"), (*AM_UGA, "CPA track for summer 2027"), (*AM_PEPI, "two interview rounds"))),
         ],
         faqs=[
             ("Is the Alvarez and Marsal summer 2028 internship open?", "Yes, for restructuring. The summer analyst role is posted in seven US cities, plus a case management role in Chicago. Duke's listing ends January 23, 2027."),
             ("How much does Alvarez and Marsal pay interns?", "The summer 2028 restructuring posting lists $25 to $35 an hour. The summer 2027 disputes and valuation postings list $35."),
-            ("What GPA does Alvarez and Marsal want?", "It depends on the team. Denver disputes asks for a 3.0, Dallas disputes asks for a 3.7, and the restructuring posting prints no number."),
+            ("What GPA does Alvarez and Marsal want?", "It depends on the team. Dallas disputes asks for a 3.7, Denver disputes asked for a 3.0, and the restructuring posting prints no number."),
             ("What is the acceptance rate?", "The firm does not publish one."),
             ("Can seniors apply?", "The Dallas disputes internship accepts a 2027 graduation date, so yes there. For the rest, look at entry-level jobs instead."),
         ],
@@ -611,10 +617,10 @@ GUIDES = [
         slug="rsm-internship", parent="accounting-internship",
         h1="RSM Internship: The 90-Credit Rule, Elevate, Pay and Dates",
         title="RSM Internship: 90-Credit Rule, Pay, Dates | M&A Prep",
-        desc="An RSM internship depends on credits, not class year: 90 hours by the start date. Pay of $33 to $40 an hour, Elevate and Explore dates, and deal seats.",
-        short="An RSM internship pays about $33 to $40 an hour in the postings below, and most need 90 college credits by the start date. RSM hires very early. Its first batch of summer 2028 roles was tied to a January 2027 conference called Elevate and closed October 4, 2026. More summer 2028 roles are expected.",
+        desc="An RSM internship depends on credits, not class year: 90 hours by the start date. Pay of $33 to $41 an hour, Elevate and Explore dates, and deal seats.",
+        short="An RSM internship pays about $33 to $41 an hour in the postings below, and most need 90 college credits by the start date. RSM hires very early. Its first batch of summer 2028 roles was tied to a January 2027 conference called Elevate and closed October 4, 2026. More summer 2028 roles are expected.",
         lede=["The RSM internship postings we read don't ask what year you are in. They ask how many credits you will have. The usual number is 90.",
-              "That one line explains the whole timetable. It is why sophomores were applying last fall for summer 2028, and why a junior can still find a tax seat for this summer."],
+              "That one line explains the timetable. It is why sophomores applied last fall for summer 2028, and why a junior can still find a tax seat."],
         sections=[
             ("Count your credits first", p(
                 "A full load is about 15 credits a semester. This table is simple arithmetic, not RSM's words. Add any AP or summer credits you have.")
@@ -629,22 +635,23 @@ GUIDES = [
                     ["Elevate 2027 plus summer 2028 internship", "Students who hit 90 credits by summer 2028", "Main group closed October 4, 2026. A tracker still shows two tax versions, Dallas and Houston."],
                     ["Elevate conference", "People already picked", "January 5 to 8, 2027. Unpaid, but travel is covered."],
                     ["International Business Tax, Houston, <b>summer 2027</b>", "Juniors", "Listed at the University of Houston until February 11, 2027"],
-                    ["Federal Tax, San Antonio, <b>winter 2028</b>", "Accounting majors with 90 credits", "On RSM's site, dated December 1, 2026"],
+                    ["State and Local Tax, Houston, <b>winter 2028</b>", "Accounting majors with 90 credits", "Listed at the University of Houston until January 27, 2027. WayUp has closed its copy, so check RSM's site."],
                     ["Explore, spring 2027", "Two or more years from graduating", "Interest page is open. No date yet."]])
              + p(f"Winter 2028 means January to about April of 2028, in tax season. It costs you a lighter spring term. It also counts as real experience before you graduate. See {a('finance-internship-deadlines', 'the full deadline calendar')}.")),
             ("The deal seats, and who gets them", card("Accounting majors", [
-                "<b>Deal Services, Financial Due Diligence</b>, Chicago, summer 2027: $33 to $39 an hour, accounting major, 90 credits, 3.0 GPA preferred. Posted August 31, 2026.",
+                "<b>Deal Services, Financial Due Diligence</b>, Chicago, summer 2027: $33 to $39 an hour, accounting major, 90 credits, 3.0 GPA preferred. It went up around the end of August and was gone by September 2, 2026.",
                 "<b>Transaction Advisory Consulting</b>, Boston, summer 2027: $34 to $40 an hour, 3.5 GPA preferred, 20% to 30% travel. It was gone by March 16, 2026, more than a year ahead.",
                 "Summer 2028 versions have not been posted. Watch from January."])
              + card("Finance majors", [
-                 "The deal roles name accounting. Don't fight that. RSM's own page lists finance under <b>financial consulting</b> and under <b>strategy and management consulting</b>.",
+                 "Your seat is <b>Strategy and Management Consulting</b>. The summer 2027 role in New York named finance as a major, listed M&amp;A among its specialties and paid $35 to $41 an hour, with a 3.5 GPA preferred. It opened September 4 and closed September 28, 2026.",
+                 "If that repeats, the summer 2028 version opens around September 2027. The two deal roles above name accounting, so don't fight that.",
                  "A double major in accounting and finance is described as an ideal match for the deals team. If you are a sophomore with room, that is the cheapest fix there is.",
                  f"Otherwise compare {a('grant-thornton-internship', 'Grant Thornton')}, where a valuation role asked for finance."])),
             ("What the interview is, by the numbers", p(
                 "RSM doesn't publish its stages or an acceptance rate. In 110 reports collected from US and Canadian candidates, most described friendly talks about their resume and why they chose that service. The middle wait was 21 days. Just 1% called it hard. In those reports, March, October and November were the busy months.",
                 "RSM does publish prep tips. It says \"tell me about yourself\" is usually the first question, and it wants three things: your background, what sets you apart, and why this job.")
              + script_block("Sample answer for a finance and accounting student",
-                            "\"I'm a junior studying accounting and finance. Last year I took over the books for my club and found we had counted one sponsor twice. Fixing it was boring and I loved it, which told me something. I want deal services because it is the same job with higher stakes: find what is wrong before the money moves. And I'd rather learn that on mid-size companies, where one mistake actually matters.\"")
+                            "\"I'm a junior studying accounting and finance. Last year I took over the books for my club and found we had counted one sponsor twice. Fixing it was boring and I loved it. I want deal services because it is the same job with higher stakes: find what is wrong before the money moves. And I'd rather learn that on mid-size companies, where one mistake actually matters.\"")
              + p(f"Forty seconds is enough. Then expect Excel and basic accounting. Review {a('accounting-interview-questions', 'accounting interview questions')} and {a('behavioral-interview-questions-finance', 'behavioral questions')}.")),
             ("A deal question to practice", problem(
                 "Who pays for the missing working capital?",
@@ -662,13 +669,13 @@ GUIDES = [
             ("More accounting and deal openings", openings(firm="^(rsm|kpmg|pwc|ey|deloitte|bdo|grant)\\b", limit=8)),
             ("Sources", sources(
                 (*RS_ELEV, "conference dates, pay, 90 credits"), (*RS_ELG, "October 4 deadline, unpaid conference"), (*RS_28, "summer 2028 roles open and closed"),
-                (*RS_BAU, "Houston listing dates"), (*RS_TAX, "winter 2028 rules"), (*RS_FDD, "Chicago pay and rules"), (*RS_TAC, "Boston pay, GPA, travel"),
+                (*RS_BAU, "Houston listing dates"), (*RS_TAX, "winter 2028 rules"), (*RS_FDD, "Chicago pay, rules, removal date"), (*RS_STR, "New York pay, majors, close date"), (*RS_TRK, "September 4 open date"), (*RS_TAC, "Boston pay, GPA, travel"),
                 (*RS_EXP, "who Explore is for"), (*RS_EXP2, "spring 2027 interest"), (*RS_CON, "ideal majors by team"), (*RS_INT, "interview tips"), (*RS_REP, "interview reports"),
                 ("Trackr, US summer 2028 timeline", "https://the-trackr.com/blog/us-finance-summer-2028-timeline/", "January estimate"))),
         ],
         faqs=[
             ("When do RSM internships for summer 2028 open?", "Some already did. The Elevate plus summer 2028 roles closed October 4, 2026. A tracker still showed two tax versions, and it is estimated that the main group posts in early January 2027."),
-            ("How much do RSM interns get paid?", "The postings we read list $33 to $40 an hour, depending on the city and team."),
+            ("How much do RSM interns get paid?", "The postings we read list $33 to $41 an hour, depending on the city and team."),
             ("What GPA does RSM want?", "Most postings prefer a 3.0. Elevate preferred a 3.4, and the Boston deals role preferred a 3.5."),
             ("What is RSM Elevate?", "A conference in January for students who have been picked for a later internship. One application covers both. The conference is unpaid, and RSM pays for travel."),
             ("Does RSM sponsor visas for interns?", "The postings we read say no."),
@@ -701,7 +708,7 @@ GUIDES = [
                     ["Investment banking, summer 2027", "California", "$40 to $45"],
                     ["Core tax, summer 2028", "Chicago, Illinois", "$36 to $40"],
                     ["Turnaround and restructuring, summer 2027 (closed)", "New York City", "$36 to $40"]])
-             + p("A Chicago tax intern is listed above a Richmond banking intern. That is about the state, not the job. The same banking posting shows $36 to $40 for Illinois.",
+             + p("A Chicago tax intern was listed above a Richmond banking intern. That is about the state, not the job. The same banking posting shows $36 to $40 for Illinois.",
                  "At 40 hours, $28 to $32 is about $1,120 to $1,280 a week before tax. One tracker puts the middle of posted banking intern pay at $46 to $55. What you are buying here is the title and a real sale to talk about in your next interview.")),
             ("How the year you are in changes the plan", tbl(
                 ["Age and class", "First move", "Backup"], [

@@ -27,7 +27,9 @@ TIN = ("Two Sigma, Internships", "https://www.twosigma.com/careers/internships/"
 TQR = ("Two Sigma, Quantitative Researcher Intern, summer 2027", "https://careers.twosigma.com/careers/JobDetail/New-York-New-York-United-States-Quantitative-Researcher-Intern-2027-Summer/13945", "pay, length, requirements")
 TFT = ("Two Sigma, Quantitative Researcher, full-time campus hire", "https://careers.twosigma.com/careers/JobDetail/New-York-New-York-United-States-Quantitative-Researcher-Full-Time-Campus-Hire/13946", "full-time base pay")
 TAI = ("Two Sigma, AI Research Scientist Intern, summer 2027", "https://careers.twosigma.com/careers/JobDetail/New-York-New-York-United-States-AI-Research-Scientist-Intern-2027-Summer/14096", "graduate students only, pay")
-TSW = ("AnitaB.org job board copy, Two Sigma Software Engineering Internship, summer 2027", "https://jobs.anitab.org/companies/two-sigma-2/jobs/92567016-software-engineering-internship-summer-2027", "software pay and team matching")
+TSW = ("Two Sigma, Software Engineering Internship, summer 2027", "https://careers.twosigma.com/careers/JobDetail/New-York-New-York-United-States-Software-Engineering-Internship-Summer-2027/14016", "software pay, length and team matching")
+THW = ("Two Sigma, Hardware Engineering Internship, summer 2027", "https://careers.twosigma.com/careers/JobDetail/New-York-New-York-United-States-TSS-Hardware-Engineering-Internship-Summer-2027/14289", "hardware pay and requirements")
+TSF = ("Two Sigma, Software Engineering, full-time campus hire, New York", "https://careers.twosigma.com/careers/JobDetail/New-York-New-York-United-States-Software-Engineering-Full-Time-Campus-Hire-NYC/14014", "full-time software base pay")
 TNS = ("Two Sigma, New Seekers Summit", "https://www.twosigma.com/new-seekers-summit/", "who it is for")
 TNA = ("Two Sigma, a researcher's path from New Seekers Summit", "https://www.twosigma.com/articles/how-new-seekers-summit-kick-started-one-quantitative-researchers-career-at-two-sigma/", "one-day virtual format, one attendee's path")
 TIV = ("Two Sigma, Interviewing for quantitative research and modeling", "https://www.twosigma.com/careers/interviewing-at-two-sigma/interviewing-for-quantitative-research-modeling/", "the three topics, prep call, hints")
@@ -232,28 +234,30 @@ GUIDES = [
     # ------------------------------------------------------------------ Two Sigma
     dict(
         slug="two-sigma-internship", parent="hedge-fund-internship",
-        h1="Two Sigma internship: two tracks and about 80 seats",
+        h1="Two Sigma internship: two main tracks and about 80 seats",
         title="Two Sigma Internship: Pay, Tracks, Interview | M&A Prep",
-        desc="A Two Sigma internship posts $5,800 a week for quant research. How the software and research tracks differ, first-year programs, and a worked data problem.",
-        short="A Two Sigma internship lasts 10 weeks in New York. The firm takes about 80 interns a summer across quant research and software engineering. The summer 2027 research internship posts $5,800 a week, the same for bachelor's, master's and PhD students, and was still listed on December 22, 2026.",
+        desc="A Two Sigma internship posts $5,800 a week for research and $4,325 for software. Who fits each track, first-year programs, and a worked data problem.",
+        short="A Two Sigma internship lasts 10 weeks in New York. The firm takes about 80 interns a summer. For summer 2027, quant research posts $5,800 a week and software engineering posts $4,325, the same for bachelor's, master's and PhD students. Both were still listed on December 22, 2026.",
         lede=["The thing to know about a Two Sigma internship is that finance is optional. The firm says more than half of its people came from outside the industry. It hires for math, data and code, then teaches the money part.",
-              f"The second thing: the two tracks have different age rules. A sophomore can qualify for one and not the other. For how this compares with a trading firm, see {a('quant-internship', 'quant internships')}."],
+              f"The second thing: the two tracks have different age rules. A sophomore can apply for software this summer, but usually not for research. For how this compares with a trading firm, see {a('quant-internship', 'quant internships')}."],
         sections=[
             ("Research or engineering?",
              tbl(["", "Quantitative research", "Software engineering"], [
                  ["Who can apply", "About one year left in your degree. For most people that means juniors", "Undergraduates entering junior or senior year, plus graduate students"],
                  ["Main skill", "Statistics on messy real data", "Writing code other people depend on"],
-                 ["What they want to see", "One serious research project and one programming language", "Technical coursework"],
+                 ["What they want to see", "One serious research project and one programming language", "Technical coursework and strong code. The posting says finance experience is not required"],
                  ["Your summer", "One project, one mentor, a final presentation", "One project, one mentor, a final presentation. Teams are matched 2 to 3 months before you start"],
-                 ["Summer 2027 status", "<b>Listed</b> on the official site", "Not on the official list when we checked"]])
-             + p("Both run 10 weeks at the SoHo office. The firm provides corporate housing for the whole program and helps with relocation.")),
+                 ["Summer 2027 status", "<b>Listed</b>", "<b>Listed</b>"]])
+             + p("Status checked December 22, 2026. Both run 10 weeks at the SoHo office. The firm provides corporate housing for the whole program and helps with relocation.")),
             ("The pay gap between the tracks",
              tbl(["Summer 2027 role", "Bachelor's", "Master's", "PhD"], [
                  ["Quantitative researcher", "$5,800 a week", "$5,800", "$5,800"],
-                 ["Software engineer (job board copy)", "$3,800 a week", "$3,900", "$4,200"],
+                 ["Software engineer", "$4,325 a week", "$4,325", "$4,325"],
+                 ["Hardware engineer", "$4,325 a week", "$4,325", "Bachelor's and master's students only"],
                  ["AI research scientist", "Not eligible", "$5,000", "$5,500"]])
-             + p("The research number is the odd one. A 20-year-old earns the same as someone finishing a doctorate. Ten weeks at $5,800 is $58,000 before tax. The software numbers come from a job board copy posted September 9, 2026, so treat them as recent, not current.",
-                 "Some job board copies still show $4,900 for research. The live posting says $5,800.")),
+             + p("Over ten weeks that is $58,000 for research and $43,250 for software, before tax. In both, a 20-year-old earns the same as someone finishing a doctorate.",
+                 "Be careful with copies on job boards. Some still show $4,900 for research and $3,800 for software. The live postings say $5,800 and $4,325.",
+                 "The hardware role is the one people miss. It is for students who have done digital logic or computer architecture in class. It says a past hardware job is not required.")),
             ("If you are a first- or second-year",
              card("First-Year Software Engineering Internship", [
                  "Ten weeks in the New York office for people in the first year of a four-year degree.",
@@ -281,16 +285,16 @@ GUIDES = [
              script_block("Example answer, made-up student", "\"I wanted to know if rain changes bike-share rides or just moves them. I had two years of city data. My first model said rain cut rides by 15%, but I had mixed weekends with weekdays. When I split them, weekday rides barely fell, because commuters still ride. Weekend rides fell by half. If I did it again I would hold back the last three months before I touched anything, because I tuned the model on data I later used to grade it.\"")
              + p("It has a question, a mistake, a fix and a thing learned. No finance in it anywhere. That is fine here.")),
             ("Your plan by class year",
-             ul("<b>Junior, 20.</b> Research if you have about a year left and a real project. Apply now, since the firm's advice on timing is \"as early as possible\". If you are a coder, set an alert in case the software role returns, and apply this week to " + a('hudson-river-trading-internship', 'Hudson River Trading') + ", where software internships were still listed.",
-                "<b>Senior, 21.</b> The full-time quant researcher campus job was listed in December with a posted base of $300,000. It takes bachelor's through doctorate. Graduating in May? That is your line, not the internship.",
-                "<b>Sophomore, 19.</b> The software track takes people entering junior year, so you would qualify for summer 2027 if that role comes back. For research, aim at summer 2028. Applications go up the summer or fall before.",
+             ul("<b>Junior, 20.</b> Research if you have about a year left and a real project. Apply now, since the firm's advice on timing is \"as early as possible\". If you are a coder, the software role is the better fit. Send it this week, along with " + a('hudson-river-trading-internship', 'Hudson River Trading') + ", where software internships were still listed too.",
+                "<b>Senior, 21.</b> Two full-time campus jobs were listed in December: quant researcher, with a posted base of $300,000, and software engineer in New York, at $225,000. Both take bachelor's through doctorate. Graduating in May? That is your line, not the internship.",
+                "<b>Sophomore, 19.</b> This is the rare firm where you do not have to wait. The software track takes people entering junior year, which is you next fall, and it was listed. Apply now. For research, aim at summer 2028. Applications go up the summer or fall before.",
                 "<b>Freshman, 18.</b> January is your month. Check the first-year internship weekly.",
                 f"<b>High school senior, 17.</b> No program yet, but if the first-year internship keeps running, you are its target a year from January. Learn Python this spring. {a('high-school-finance-internships', 'What high schoolers can do now')} has more.")),
             ("Openings we track here", openings(firm=r"two sigma|d\.e\. shaw|jane street|^citadel$", limit=8)),
-            ("Sources", sources(TIN, TQR, TFT, TAI, TSW, TNS, TNA, TIV, TPH)),
+            ("Sources", sources(TIN, TQR, TSW, THW, TAI, TFT, TSF, TNS, TNA, TIV, TPH)),
         ],
         faqs=[
-            ("What is the Two Sigma internship salary?", "The summer 2027 quantitative researcher internship posts $5,800 a week at every degree level, or $58,000 over 10 weeks before tax. A job board copy of the software internship showed $3,800 a week for bachelor's students."),
+            ("What is the Two Sigma internship salary?", "The summer 2027 quantitative researcher internship posts $5,800 a week at every degree level, or $58,000 over 10 weeks before tax. The software and hardware internships post $4,325 a week."),
             ("What is the Two Sigma acceptance rate?", "The firm does not publish one. It says it takes about 80 interns each summer, which is a better number to plan around."),
             ("Can freshmen intern at Two Sigma?", "Yes, in some years. The First-Year Software Engineering Internship ran for summer 2026. The 2027 version had not been posted by December 22, 2026."),
             ("What is on the Two Sigma interview?", "For quant research, the firm lists open-ended data analysis, coding and algorithms, and statistics. Interviews are by video, and there is a prep call beforehand."),

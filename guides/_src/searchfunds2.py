@@ -37,8 +37,8 @@ ALPINE = ("Alpine Investors, 2028 sourcing internship", "https://jobs.ashbyhq.co
 NAUTIC = ("Nautic Partners, business development analyst intern (Babson)", "https://career.babson.edu/jobs/nautic-partners-business-development-analyst-intern/")
 MIRANTE = ("Mirante Partners, sourcing intern (CafeRemote)", "https://www.caferemote.com/jobs/mirante-partners-private-equity-sourcing-intern")
 KINTARRA = ("Kintarra, buyside acquisitions internship (LSU Alexandria)", "https://careercenter.lsua.edu/jobs/kintarra-technologies-buyside-deal-acquisitions-internship-investment-sourcing-paid-remote/")
+GLEN = ("Glendenning Partners, sourcing associate, winter 2027 (now closed)", "https://jobs.dover.com/glendenning-partners/ceb11a9c-35f6-4c66-939f-bb81c298aded")
 EXECCAP = ("ExecCap Advisors, winter 2027 internship post", "https://www.linkedin.com/posts/execcap-advisors_execcapadvisors-internship-privateequity-activity-7534315539939123200-6Tzh")
-GLEN = ("Glendenning Partners, sourcing associate posting", "https://career.rady.ucsd.edu/jobs/glendenning-partners-sourcing-associate/")
 
 LBOCALC = '<a href="/tools/lbo-calculator/">LBO calculator</a>'
 XLS = '<a href="/tools/excel-templates/">free Excel templates</a>'
@@ -225,13 +225,13 @@ GUIDES = [
                  ["Chief of staff to an owner-CEO", "Meadow Equity Partners, Chicago. Owns testing labs", "3 to 10 years", "$100,000 to $125,000 base, 20% to 50% bonus"],
                  ["Associate at a fund that backs searchers", "Heritage Search Partners, Boston or New York. 75+ minority investments", "3+ years, MBA not required", "Not stated"],
                  ["Sourcing analyst at a PE firm", "Alpine Investors, Austin. Calls owners all day", "Summer 2028, for Spring 2029 graduates", "Not stated"],
-                 ["Part-time sourcing for one searcher", "Glendenning Partners, remote", "None", "$25 an hour, about 10 hours a week"]])
-             + p("Saturn Five and Meadow are not search funds. They buy and hold small companies, which makes the daily work close to what you would do for a searcher after a deal. The Glendenning deadline was December 20, so treat it as a pay marker for the next one.")),
+                 ["Part-time sourcing for one searcher", "Glendenning Partners, remote (posting now closed)", "None stated", "$25 an hour, about 10 hours a week"]])
+             + p("Saturn Five and Meadow are not search funds. They buy and hold small companies, which makes the daily work close to what you would do for a searcher after a deal. Glendenning is a search fund, and its winter 2027 posting closed on December 20, 2026. Learn from it anyway: step two was a work sample, a list of 50 targets with your method explained.")),
             ("Why the searcher probably can't hire you",
              p(f"Do the math on the budget. Stanford's 2026 study puts the median raise at {D(BUDGET)} per searcher, for a search of about two years. Searchers paid themselves {D(PAY)} a year on average. Two years of that is {D(2 * PAY)}.",
                 f"That leaves roughly <b>{D(LEFT)}</b>, or {D(LEFT / 2)} a year, for travel, data tools, benefits, lawyers and accountants. One $70,000 analyst would eat more than half of it. This mixes a median with an average, so it is a sketch. But it explains why the ads say part-time.")
              + p("After a purchase the picture flips. The median company bought in 2024 and 2025 had $8.1 million of revenue and 30 employees. It now has a new CEO, a bank that wants monthly reports, and often no finance person beyond a bookkeeper.")),
-            ("Student roles you can apply to right now",
+            ("Student roles open in late December 2026",
              tbl(["Role", "What the posting says", "Date to know"], [
                  ["ExecCap Advisors, winter cohort", "Remote, 10 to 20+ hours, January 18 to April 30. Unpaid, with a possible $10,000 sourcing bonus. All undergraduates", "Due December 24, 2026"],
                  ["Nautic Partners, business development analyst intern", "Providence, 20 hours a week, $30 an hour, starts January 2027", "Listing ends January 8, 2027"],
@@ -264,14 +264,14 @@ GUIDES = [
                 "<b>19, sophomore graduating in Spring 2029.</b> Alpine's 2028 sourcing program is written for your exact class. Fill in the interest form now and apply when it opens in early 2027.",
                 "<b>18, freshman.</b> Take a part-time list-building role for a semester. It is easier to get than anything with a brand, and it is the experience the later jobs ask about.",
                 "<b>17, high school senior.</b> We found no posting open to you. Get a normal job at a small business and learn how it makes money: what sells, who is late paying, what breaks. That is a better story at 19 than a made-up title. Keep a parent in the loop before you send details to anyone you met online.")),
-            ("Sources", sources((*SATURN, "duties, pay, experience"), (*MEADOW, "duties, pay, apply-by date"), (*HERITAGE, "experience, investments"), (*ALPINE, "class year and opening window"), (*GLEN, "hourly pay, December 20 deadline"),
+            ("Sources", sources((*SATURN, "duties, pay, experience"), (*MEADOW, "duties, pay, apply-by date"), (*HERITAGE, "experience, investments"), (*ALPINE, "class year and opening window"), (*GLEN, "hourly pay, deadline, work sample"), 
                                 (*NAUTIC, "pay, hours, dates"), (*KINTARRA, "hours, conversions"), (*MIRANTE, "eligibility and deadline"), (*EXECCAP, "dates and terms"), (*STAN, "raise size, searcher pay, company size"), (*SFP, "list of active searchers"))),
         ],
         faqs=[
             ("Do search funds hire full-time analysts?", "Rarely while they are still searching. The budget covers one or two people. Full-time hiring happens at the company after it is bought, or at investors and holding companies that own many small businesses."),
-            ("How much do search fund jobs pay?", "It depends on the seat. A current operations analyst posting pays $70,000 to $80,000 plus a 10% bonus. A chief of staff posting pays $100,000 to $125,000 plus 20% to 50%. Part-time sourcing for one searcher was posted at $25 an hour."),
+            ("How much do search fund jobs pay?", "It depends on the seat. A current operations analyst posting pays $70,000 to $80,000 plus a 10% bonus. A chief of staff posting pays $100,000 to $125,000 plus 20% to 50%. For student sourcing, one PE firm posts $30 an hour, and a search fund role that is now closed offered $25."),
             ("Can I get a search fund job right after college?", "Yes, on the operating side. Look for 0 to 4 years of experience. Jobs at the investors who back searchers usually ask for about three years of work first."),
-            ("Is a search fund associate the same as a private equity associate?", "No. A search fund associate mostly finds and screens companies for one buyer. A PE associate works on several deals for a fund and is paid far more. The screening skill carries over."),
+            ("Is a search fund associate the same as a private equity associate?", "No. A search fund associate mostly finds and screens companies for one buyer. A PE associate works on several deals for a fund and is usually paid more. The screening skill carries over."),
             ("Do these jobs lead to running a company?", "They can. You see how a small company is run from close up, and you meet the investors. Most searchers still get several years of work and often an MBA first. The median searcher is 32."),
         ],
         related=["search-fund-internship", "search-fund-interview-questions", PILLAR, "search-fund-salary", "finance-jobs-without-internship", "private-equity-internship", "finance-internship-after-graduation", "search-fund-accelerators"],
@@ -418,7 +418,7 @@ GUIDES = [
         faqs=[
             ("What is a search fund model?", "A spreadsheet that shows what happens to the money when a searcher buys, runs and sells one company. It covers the purchase, the debt, yearly cash flow, the exit and the split between investors and the searcher."),
             ("How is it different from an LBO model?", "The purchase, debt and cash flow parts are the same. A search fund model adds search capital with its 1.5x credit, an 8% preferred return and the searcher's three-part equity."),
-            ("Is there a free search fund model template?", f"Start from a simple LBO template and add the split at the end. We have {XLS} with an LBO model and an IRR calculator, both free."),
+            ("Is there a free search fund model template?", f"Start from a simple LBO template and add the split at the end. Our {XLS} page has an LBO model and an IRR calculator."),
             ("What IRR should a search fund model show?", "Base cases that need 35% to look good are a warning sign. Stanford's 2026 study shows 33.9% across all funds, but that falls to about 20% without the top 10%."),
             ("Do interns build these models?", "Sometimes, once a letter of intent is signed. Most of an intern's time goes to finding companies. Being able to update one safely still sets you apart."),
         ],
@@ -504,7 +504,7 @@ GUIDES = [
         desc="What a letter of intent to buy a business says, which parts bind you, how long exclusivity lasts, a plain sample outline, and why signed LOIs still die.",
         short="A letter of intent to buy a business sets the price, structure and timeline before the expensive work starts. Most of it is not binding. Usually four parts are: exclusivity, confidentiality, who pays costs and which state's law applies. Exclusivity often runs 30 to 90 days, while closing tends to take two to four months after signing.",
         lede=["A letter of intent to buy a business is two to five pages long and gets signed before anyone has checked the numbers. It feels like the finish line. It is closer to the start of an audit.",
-              f"Interns get pulled in at this exact moment, because the work triples overnight. {ADVICE} Real letters go through a lawyer who does small deals."],
+              f"Interns get pulled in at this moment, because the work piles up fast. {ADVICE} Real letters go through a lawyer who does small deals."],
         sections=[
             ("What binds and what doesn't",
              tbl(["Term", "Usually binding?", "What it means in practice"], [
@@ -541,14 +541,14 @@ GUIDES = [
             ("Why signed letters still die",
              p("Axial studied 75 deals that broke after a signed letter in 2025. It names one main reason for each.")
              + tbl(["Main reason", "Share of broken deals"], [["Problems found in diligence, outside the earnings report", "25.3%"], [f"{a('quality-of-earnings-report', 'Quality of earnings')} showed lower EBITDA", "21.3%"], ["Price or structure talks failed", "14.7%"], ["Seller backed out", "13.3%"], ["Financing fell through", "10.7%"], ["The business got worse", "8.0%"]])
-             + p("Search funds see it constantly. Outside the US and Canada, the average searcher in 2024 and 2025 signed close to six letters. Those who ended up buying a company signed 4.6. In Stanford's US data, searchers who bought signed 2.5.",
+             + p("Search funds see it too. Outside the US and Canada, the average searcher in 2024 and 2025 signed close to six letters. Those who ended up buying a company signed 4.6. In Stanford's US data, searchers who bought signed 2.5.",
                  "Broken search fund deals in Axial's group had been in exclusivity for 70 days on average. That is ten weeks of work, plus legal and accounting bills.")),
             ("What an intern does in the 48 hours after signing",
              ol("Build the request list: three years of tax returns, monthly financials, customer list by sales, payroll, leases, licenses, insurance.",
                 "Set up a shared folder with numbered sections, and a tracker showing what arrived and what is missing.",
                 f"Put the letter's terms into the {a('search-fund-model', 'model')} so price, loan and seller note match the paper.",
                 "Count the days. Put the end of exclusivity on everyone's calendar with a warning two weeks before.",
-                "Keep your mouth shut. The seller's employees usually do not know. One careless LinkedIn message can end a deal.")
+                "Keep it quiet. The seller's staff may not know the company is for sale. One careless LinkedIn message can end a deal.")
              + p("Can you name these five from memory? That is a complete answer to \"What happens after an LOI is signed?\" in an interview.")),
             ("How students at each age can use this",
              tbl(["Year", "Use it for"], [
@@ -559,15 +559,329 @@ GUIDES = [
                  ["17", "Do a mock deal in class. One group sells a pizza shop, one buys it, both sign a one-page version"]])),
             ("Sources", sources(("Kegler Brown, deal protection provisions", "https://www.keglerbrown.com/publications/deal-protection", "exclusivity length"), ("Baker McKenzie, US private M&A guide", "https://resourcehub.bakermckenzie.com/en/resources/global-private-ma-guide-limited/north-america/united-states-of-america/topics/preliminary-documents", "what binds, break fees"),
                                 ("Braverman Law, letters of intent (July 2026)", "https://bravermanlawfirm.com/m-a/letter-of-intent-business-sale/", "the four binding parts"), ("Sheppard Mullin on SIGA v. PharmAthene", "https://www.sheppardhealthlaw.com/2013/09/articles/mergers-and-acquisitions/when-is-a-non-binding-term-sheet-or-letter-of-intent-enforced-as-a-binding-contract/", "good faith duty"),
-                                ("SEC filing, Exousia Pro letter of intent (Dec 2025)", "https://www.sec.gov/Archives/edgar/data/1492448/000155335025000218/maji_ex6z25.htm", "a real letter"), (*AXIAL, "why letters break, days in exclusivity"), (*PULSE, "months from LOI to closing"), (*IESE, "letters signed"), (*STAN, "letters signed, US"), (*SOP, "earnout ban, consultant limit, standby notes"))),
+                                ("SEC filing, Exousia Pro letter of intent (Dec 2025)", "https://www.sec.gov/Archives/edgar/data/1492448/000155335025000218/maji_ex6z25.htm", "a real letter"), (*AXIAL, "why letters break, days in exclusivity"), (*PULSE, "months from LOI to closing"), (*IESE, "letters signed"), (*STAN, "letters signed, US"), (*SOP, "earnout ban, consultant limit, standby notes"), note="Checked in December 2026. The two offers and the sample outline are invented for teaching.")),
         ],
         faqs=[
             ("Is a letter of intent to buy a business legally binding?", "Mostly no, partly yes. Price and structure usually are not. Exclusivity, confidentiality, costs and governing law usually are. The letter should say which is which, and a lawyer should check it."),
             ("Can a seller back out after signing a letter of intent?", "Often, yes, because the sale itself is not agreed yet. They still have to respect exclusivity and confidentiality. In Axial's 2025 sample, 13.3% of broken deals ended because of the seller's decision."),
-            ("Do you pay a deposit with a letter of intent?", "It varies. Small deals run by brokers sometimes ask for one. Searchers buying larger companies usually offer their time and diligence spending instead. If you pay one, the letter should say when you get it back."),
+            ("How long does a letter of intent last?", "The exclusivity part usually runs 30 to 90 days. Closing took a median of two to four months after the letter in Q3 2026, so many buyers need an extension. Some letters renew on their own, so read that line before you sign."),
             ("What is the difference between an LOI and a purchase agreement?", "The LOI is a short outline signed before diligence. The purchase agreement is the long, fully binding contract signed at or near closing."),
             ("How many LOIs does a searcher sign?", "In Stanford's US and Canada data, 2.5 on average for those who bought a company. In IESE's international data for 2024 and 2025 it was 4.6 for those who bought and 8.2 for those who did not."),
         ],
         related=["how-to-find-a-business-to-buy", "quality-of-earnings-report", "search-fund-model", "sba-loan-to-buy-a-business", "seller-financing-explained", "how-to-start-a-search-fund", "net-working-capital-explained"],
         cta=("Deal terms come up in every interview. Practice explaining them out loud, free.", "Start training free"),
     ),
+    # =============================================================== 6. QUALITY OF EARNINGS
+    dict(
+        slug="quality-of-earnings-report", parent=PILLAR,
+        h1="Quality of earnings report: what it checks, with a worked example",
+        title="Quality of Earnings Report: Add-Backs and Example | M&A Prep",
+        desc="A quality of earnings report tests whether a company's EBITDA is real. What it checks, add-backs that fail, a worked example, cost and the 2026 SBA rule.",
+        short=f"A quality of earnings report (QoE) is an accountant's test of whether a company's profit is real and will repeat. It ends in one number: adjusted EBITDA. In our example the seller claims $1,025,000 and the report supports $850,000. At 4.5x, that is {D(PGAP * 1000)} off the price. SBA lenders must get one for most purchases of $3 million or more.",
+        lede=["A seller says the business makes a million dollars. A quality of earnings report asks: for whom, which year, and will it happen again?",
+              f"If EBITDA itself is new to you, start with {a('what-is-ebitda', 'what is EBITDA')}. Then come back, because this is where the number gets argued over."],
+        sections=[
+            ("QoE, audit and valuation are three different jobs",
+             tbl(["", "Quality of earnings", "Audit", "Business valuation"], [
+                 ["Question", "Are the earnings real and repeatable?", "Do the statements follow accounting rules?", "What is the company worth?"], ["Ends with", "Adjusted EBITDA", "An opinion letter", "A dollar value"],
+                 ["Main user", "Buyer and lender", "Owners, lenders, investors", "Lender, courts, tax, buyer"], ["Looks closely at", "Add-backs, customers, cash in the bank", "Whole financial statements", "Multiples, cash flow, assets"]])
+             + p("Many small companies have never been audited. So the QoE is often the first time anyone outside has checked the books.")),
+            ("The SBA rule since October 1, 2026",
+             ul("<b>When:</b> first-time purchases and expansions where the business price is $3 million or more. Real estate the business occupies does not count toward the $3 million if it has its own appraisal.",
+                "<b>Not needed for:</b> owner buyouts and employee-ownership deals.",
+                "<b>Who:</b> an independent professional working for the lender's benefit. A report made by or for the seller does not count. A report the buyer ordered can be used if the lender's own reviewer checks it.",
+                "<b>Must include a \"cash proof\":</b> bank statements matched to the income statement and tax returns for the last 12 months and the last two fiscal years.",
+                "<b>What it decides:</b> the lender has to use the report's earnings to test the loan. If coverage fails, the loan gets cut.")
+             + p(f"Full loan rules are in {a('sba-loan-to-buy-a-business', 'SBA loans to buy a business')}. Investor-backed searchers without an SBA loan are not bound by this, but they normally want a QoE anyway. {ADVICE}")),
+            ("Worked example: from net income to adjusted EBITDA",
+             p("An illustrative landscaping company. All figures in thousands.")
+             + tbl(["Line", "Seller says", "Report says", "Why"], [
+                 ["Net income", f"{NI}", f"{NI}", "From the tax return"], ["Interest, taxes, depreciation", f"{INT + TAX + DA}", f"{INT + TAX + DA}", ""], ["<b>Reported EBITDA</b>", f"<b>{REP}</b>", f"<b>{REP}</b>", ""]]
+                 + [[n, f"+{v}", f"+{v}" if ok else "0", w] for (n, v, ok), w in zip(ADD, ["Accepted. A new owner can hire at $160K", "Accepted. Will not repeat", "Accepted. Personal", "Rejected. It happens every year", "Rejected. Someone has to do that job"])]
+                 + [["December invoices for January work", "0", "-35", "Sales booked too early"], ["Owner's building rented to the company below market", "0", "-45", "The new owner will pay full rent"], ["<b>Adjusted EBITDA</b>", f"<b>{SELLER:,}</b>", f"<b>{QOE}</b>", f"<b>{(SELLER - QOE) / SELLER:.0%} lower</b>"]])
+             + problem("What the gap costs", f"The letter of intent said {MULT}x EBITDA.",
+                       [("Price on the seller's number", f"{SELLER:,} × {MULT}", D(SELLER * MULT * 1000)), ("Price on the report's number", f"{QOE} × {MULT}", D(QOE * MULT * 1000)), ("<b>Difference</b>", f"{SELLER - QOE} × {MULT}", f"<b>{D(PGAP * 1000)}</b>"),
+                        ("Most debt payments allowed at 1.25x, seller's number", f"{SELLER:,} ÷ 1.25", f"{D(SELLER / 1.25 * 1000)} a year"), ("Same, report's number", f"{QOE} ÷ 1.25", f"{D(QOE / 1.25 * 1000)} a year")],
+                       "Notice the last two adjustments. Nobody listed them, because sellers list the items that help. Finding the ones that hurt is what you pay for.")),
+            ("Four tests for any add-back",
+             ol("<b>Is there paper?</b> An invoice, a payroll record, a settlement letter. No paper, no add-back.",
+                "<b>Has it happened before?</b> Check three years. A \"one-time\" cost that shows up twice is a cost.",
+                "<b>Would the new owner still pay it?</b> If yes, it stays in.",
+                "<b>What is missing?</b> Look for costs that are too low: rent, the owner's pay, skipped repairs, a family member working for free.")
+             + p("Unsupported add-backs are one of the reasons brokers gave for small sales falling apart in Market Pulse's Q3 2026 survey.")),
+            ("What it costs and how long it takes",
+             p("These are published prices, checked in December 2026. A quote for a real deal depends on how messy the books are.")
+             + tbl(["Firm", "Listed price", "Time"], [
+                 ["Kerdai, lender report", "$9,500, for prices up to $5M", "10 business days once documents are in"], ["OGScapital", "From $9,500 for an SBA deal", "10 to 14 business days"], ["Cooper CPA", "From $12,500 for deals up to about $5M", "3 to 4 weeks"],
+                 ["Midwest CPA", "About $15,000 under $5M, $18,000 to $25,000 when an SBA lender requires it", "2 to 4 weeks"]])
+             + p(f"Set that against the example. A $15,000 report moved the price by {D(PGAP * 1000)}. And the danger is common: in Axial's study of 75 deals that broke after a signed letter in 2025, 21.3% broke because the report's EBITDA did not match. One buyer there said EBITDA was off by between $265,000 and $594,000.")),
+            ("Try it: accept or reject?",
+             qa([("The owner's country club dues, $18,000 a year", "Accept, if invoices show it. A new owner does not need the club. Ask one follow-up: do big customers get entertained there?"),
+                 ("A $70,000 truck repair \"after an accident\"", "Maybe. Ask for the insurance claim. If the fleet is old and repairs run $50,000 every year, only the extra part is one-time."),
+                 ("Owner takes no salary at all", "This one cuts EBITDA. Someone must run the company, so subtract market pay for that job. Sellers often present it as good news."),
+                 ("Revenue from a contract that ended in June", "Take it out. The last 12 months include sales that will not repeat."),
+                 ("Staff bonuses the owner \"chose\" to pay", "Reject unless the team would stay without them. Test it by asking what happened in the year with no bonus.")])),
+            ("Interview answer: \"What is quality of earnings?\"",
+             script_block("Sample, 30 seconds", "\"It's a check on whether EBITDA is real and repeatable. The accountant ties sales to the bank statements, then goes through each add-back. The seller might show a million dollars. If $175,000 of that is costs that recur, sales booked early, rent that's too low and a relative's real job, the buyer is paying four or five times that amount for profit that isn't there. It also gives the lender a number to size the loan on.\"")
+             + p("Seniors and juniors should be able to add one example of an adjustment that lowers EBITDA. Most candidates only name the ones that raise it.")),
+            ("Practice by age",
+             tbl(["Age", "Exercise", "Time"], [
+                 ["21", f"Read two job posts for transaction services at accounting firms. This report is the core product of that team. See {a('accounting-internship', 'accounting internships')}", "1 hour"],
+                 ["20", "Take the example above, change three lines and rebuild adjusted EBITDA in Excel with a reason for each", "2 hours"],
+                 ["19", "Finish your first accounting class, then explain why December invoices for January work are a problem", "20 minutes"],
+                 ["18", "Memorize the four add-back tests. Use them on any company in a case competition", "20 minutes"],
+                 ["17", "Ask a parent or neighbor who owns a business which costs a new owner would not have. You just did an add-back list", "30 minutes"]])),
+            ("Sources", sources((*SOP, "Appendix 15: threshold, independence, cash proof, use of findings"), (*AXIAL, "share of broken deals, buyer comment"), (*PULSE, "unsupported add-backs"), ("Kerdai", "https://www.kerdai.com/", "price and time"), ("OGScapital, quality of earnings", "https://ogscapital.com/service/quality-of-earnings/", "price and time"),
+                                ("Cooper CPA Group, quality of earnings", "https://www.coopercpagroup.com/quality-of-earnings", "price and time"), ("Midwest CPA, pricing", "https://midwest.cpa/pricing/", "price and time"), note="Prices are examples we found published, not recommendations. The landscaping company is invented and its totals are computed.")),
+        ],
+        faqs=[
+            ("Who pays for a quality of earnings report?", "Usually the buyer, or the buyer through the lender. In an SBA loan it can count as part of the project cost. Some sellers buy their own before going to market, but an SBA lender cannot rely on that one."),
+            ("Is a quality of earnings report required for an SBA loan?", "Yes, since October 1, 2026, for first-time purchases and expansions when the business price is $3 million or more. Lenders can ask for one on smaller deals too."),
+            ("How long does a quality of earnings report take?", "Published timelines run from about 10 business days to four weeks for small companies, counted from when the seller hands over complete records. That last part is what usually slips."),
+            ("What is the difference between EBITDA and adjusted EBITDA?", "EBITDA is profit before interest, taxes, depreciation and amortization. Adjusted EBITDA also removes one-time and personal items and puts costs such as owner pay and rent at market levels."),
+        ],
+        related=["what-is-ebitda", "sba-loan-to-buy-a-business", "letter-of-intent-to-buy-a-business", "how-to-value-a-small-business", "accounting-interview-questions", "search-fund-model", "net-working-capital-explained", "accounting-internship"],
+        cta=("Adjusted EBITDA is a favorite interview topic. Drill it free, 5 minutes at a time.", "Start training free"),
+    ),
+    # =============================================================== 7. SBA LOAN
+    dict(
+        slug="sba-loan-to-buy-a-business", parent=PILLAR,
+        h1="SBA loan to buy a business: 2026 rules, down payment and math",
+        title="SBA Loan to Buy a Business: New 2026 Rules + Math | M&A Prep",
+        desc="How an SBA loan to buy a business works after October 1, 2026: 10% down, 1.25x coverage, who qualifies, fees, timeline and a $3.5 million worked example.",
+        short="An SBA loan to buy a business is a bank loan of up to $5 million that the government partly guarantees. Since October 1, 2026 a first-time buyer needs at least 10% equity, and the company's past earnings must cover yearly debt payments 1.25 times. The loan runs up to 10 years, and every owner of 20% or more signs a personal guarantee.",
+        lede=["You never borrow from the SBA. You get an SBA loan to buy a business from a bank, and the SBA promises the bank most of its money back if you fail. You still owe all of it.",
+              f"The rules changed this fall, so be careful with older guides. {ADVICE} Check anything that matters to you on sba.gov or with a lender."],
+        sections=[
+            ("The rules on one page",
+             tbl(["Rule", "Since October 1, 2026"], [
+                 ["Largest 7(a) loan", "$5 million. The SBA guarantees up to 75% above $150,000"], ["Equity from a first-time buyer", "10% of total project cost. The lender cannot waive it"], ["Coverage", "1.25x on last year or the average of the last two. Projections cannot be used to pass"],
+                 ["Length", "Up to 10 years, no balloon. Real estate can stretch it"], ["Highest variable rate", "Prime plus 3.0% on loans above $350,000. With prime at 7.25% in December 2026, that is 10.25%"],
+                 ["Reports", f"Independent valuation above a $350,000 price. {a('quality-of-earnings-report', 'Quality of earnings')} at $3 million or more"], ["Owners", "All must be US citizens or US nationals living in the US"], ["Guarantee", "Unlimited, from anyone with 20% or more"],
+                 ["Seller", "Must leave as owner and employee. May consult for up to 24 months. No earnouts"]])),
+            ("What counts as your 10%",
+             card("Counts", ["Cash you did not borrow, including a gift with a paper trail.", "A personal loan, if you repay it from income outside the business.", "What you already spent on required due diligence reports."], tag="Yes")
+             + card("Counts for up to half", ["A seller note with no payments of principal or interest for the whole SBA loan. Interest may build up.", "Money from small investors who own under 20% and have no control."], tag="Up to 5 of the 10 points")
+             + card("Does not count", ["A seller note you start paying next month.", "Cash borrowed against the company you are buying."], tag="No")
+             + p(f"So on a $2 million project you need $200,000, and at least $100,000 of that has to be real money. More on the note itself in {a('seller-financing-explained', 'seller financing explained')}.")),
+            ("Worked example: a $3.5 million company",
+             p(f"An illustrative purchase. EBITDA was {D(SEBITDA)} last year, after paying a manager's salary. The buyer also needs {D(SOTHER)} for working capital, lawyers and reports. The SBA's upfront fee can be paid from the loan, so it is part of the project.")
+             + tbl(["Uses", "", "Sources", ""], [
+                 ["Purchase price", D(SPRICE), "SBA loan, 90%", D(SLOAN)], ["Working capital and costs", D(SOTHER), "Seller note on full standby, 5%", D(SEQ / 2)], ["SBA upfront fee", D(fee(SLOAN)), "Buyer's cash, 5%", D(SEQ / 2)], ["<b>Total</b>", f"<b>{D(STOTAL)}</b>", "<b>Total</b>", f"<b>{D(STOTAL)}</b>"]])
+             + problem("Does it pass?", "10-year loan at 10.25%, the highest variable rate allowed today.",
+                       [("Upfront fee", "3.5% of first $1M guaranteed + 3.75% of the rest", D(fee(SLOAN))), ("Monthly payment", "", D(SPAY / 12)), ("Yearly payments", "× 12", D(SPAY)), ("<b>Coverage</b>", f"{D(SEBITDA)} ÷ {D(SPAY)}", f"<b>{SDSC:.2f}x, passes</b>"), ("EBITDA needed for 1.25x", f"{D(SPAY)} × 1.25", D(SNEED))],
+                       f"EBITDA can fall {SDROP:.0%} before the deal would have failed the test. At {D(SPRICE)} the price is above $3 million, so a quality of earnings report is required, and that report's EBITDA is the one that counts.")
+             + p("If rates move, the payment moves with them:") + tbl(["Rate", "Monthly", "Yearly", "Coverage"], STRESS)),
+            ("The upfront fee, by loan size",
+             tbl(["Loan", "Guaranteed 75%", "FY 2027 fee"], [[D(x), D(x * 0.75), D(fee(x))] for x in (1e6, 2e6, 3e6, 5e6)])
+             + p("That schedule covers loans of $700,001 to $5 million approved in the government's 2027 fiscal year. Smaller loans pay 2% or 3% of the guaranteed part. Manufacturers and a few other groups pay nothing on loans up to $700,000.")),
+            ("From letter to closing",
+             tbl(["Step", "Who does it", "What slows it down"], [
+                 ["1. Talk to two or three lenders before you sign a letter", "You", "Waiting until you have a deal"], [f"2. Sign the {a('letter-of-intent-to-buy-a-business', 'letter of intent')}", "You and the seller", "Terms that break SBA rules"],
+                 ["3. Send three years of business tax returns, this year's numbers, your resume and personal finances", "You and the seller", "Missing returns"], ["4. Valuation, quality of earnings report, site visit", "Lender's experts", "Messy books"],
+                 ["5. Credit approval and SBA loan number", "Lender, or the SBA in 5 to 10 business days", "A lender new to SBA loans"], ["6. Lease, insurance, licenses, final contract", "Lawyers", "Landlords"], ["7. Closing", "Everyone", ""]])
+             + p("Live Oak, a large SBA lender, says 60 days on average. Munera Capital says to plan on 60 to 90 days from signed letter to funding. Market Pulse found a median of two to four months for all small deals.")),
+            ("What lenders look at in you",
+             ul("<b>Experience.</b> The lender has to document that you know the industry or how to manage. Prior work in the trade helps a lot.", "<b>Credit.</b> Your personal credit gets pulled.",
+                "<b>Cash left over.</b> If the 10% is your last dollar, expect questions.", "<b>Your house.</b> If the business has too few assets to secure the loan, the lender must look at equity in real estate you own.",
+                "<b>Your citizenship status.</b> The current rule is strict: every owner and guarantor must be a US citizen or national who lives in the US.")),
+            ("What this means at 17, 18, 19, 20 and 21",
+             ul("<b>21.</b> Can a new graduate do this? The SBA rulebook we read sets no minimum age, but it does want experience, equity and a guarantee. A realistic route is two to five years working in the kind of company you want to buy. Banking is another: SBA lending teams hire credit analysts.",
+                f"<b>20.</b> Learn the coverage formula cold. It is the same one used in {a('corporate-banking-internship', 'corporate banking')} and {a('private-credit-internship', 'private credit')} interviews. Practice line: \"I'd want 1.25 times at last year's earnings, and I'd check it again with a 20% drop.\"",
+                "<b>19.</b> Rebuild the $3.5 million example in Excel. Then find the highest price that still passes at 1.25x.", "<b>18.</b> Start a credit history and never miss a payment. It sounds dull. It is on every lender's list.",
+                "<b>17.</b> Nothing to apply for here. If your family runs a business, ask how it borrows and what the bank asks to see each year.")),
+            ("Sources", sources((*SOP, "Appendix 15: equity, coverage, term, reports, seller limits, citizenship"), (*SBA7, "maximum loan, how lenders work"), (*SBAFEE, "upfront fee schedule"), (*FED, "prime rate, December 21, 2026"), (*LIVEOAK, "documents, 60-day average"), (*MUNERA, "60 to 90 days"), (*PULSE, "months from LOI to closing"),
+                                ("SBA, lender turnaround times", "https://www.sba.gov/sba-lenders/", "5 to 10 business days"), ("New Majority Capital, bETA FAQ", "https://nmcbeta.com/beta", "680 credit score"), note="Rules checked in December 2026 against SOP 50 10 8.1. The SBA updates them often and lenders can be stricter. The example company is invented and its math was run in code.")),
+        ],
+        faqs=[
+            ("How much do you have to put down on an SBA loan to buy a business?", "At least 10% of the total project cost for a first purchase. Up to half of that can come from a seller note on full standby or similar limited sources, so the lowest cash share is about 5%. Many lenders want more."),
+            ("What credit score do you need?", "The SBA rulebook leaves most of that to the lender, and lenders differ. New Majority Capital, which trains buyers, tells its fellows that lenders typically want 680. Ask each lender for its own cutoff."),
+            ("Can I use projections to qualify?", "No. For a purchase, the coverage test uses last year's results or the average of the last two. Lenders may read your projections, but they cannot rely on them to pass."),
+            ("Can an international student get an SBA loan?", "Not under the current rule. Every owner and guarantor must be a US citizen or US national whose main home is in the US."),
+            ("What happens if the business fails?", "The lender collects what it can from the business, then from the owners who signed. The SBA's guarantee protects the bank. It does not erase your debt."),
+        ],
+        related=["self-funded-search-fund", "seller-financing-explained", "quality-of-earnings-report", "how-to-value-a-small-business", "letter-of-intent-to-buy-a-business", "corporate-banking-internship", "private-credit-internship", "how-to-find-a-business-to-buy"],
+        cta=("Coverage ratios come up in banking and credit interviews. Practice them free.", "Start training free"),
+    ),
+    # =============================================================== 8. VALUATION
+    dict(
+        slug="how-to-value-a-small-business", parent=PILLAR,
+        h1="How to value a small business: SDE, EBITDA and real multiples",
+        title="How to Value a Small Business: SDE and Multiples | M&A Prep",
+        desc="How to value a small business with current numbers: SDE vs EBITDA, median multiples by deal size from Q3 2026, a full worked example and a class project.",
+        short="To value a small business, find the yearly cash it gives one owner, then multiply. In Q3 2026 the median small deal sold for 2.0x that cash under $500,000, 2.8x from $500,000 to $1 million, and 3.3x from $1 million to $2 million. Bigger deals use EBITDA: 3.8x from $2 million to $5 million. So the first question is how big the deal is.",
+        lede=["You can value a small business on one sheet of paper. The hard part is not the multiplying. It is agreeing on which profit to multiply.",
+              f"Big-company methods such as {a('valuation-methods-explained', 'DCF and public comps')} rarely fit a plumbing company with one owner. This page covers what brokers and buyers use instead."],
+        sections=[
+            ("What small companies sold for in Q3 2026",
+             tbl(["Deal size", "Median multiple", "Of what", "Sale price vs asking"], [
+                 ["Under $500,000", "2.0x", "SDE", "87%"], ["$500,000 to $1 million", "2.8x", "SDE", "94%"], ["$1 million to $2 million", "3.3x", "SDE", "91%"], ["$2 million to $5 million", "3.8x", "EBITDA", "100%"], ["$5 million to $50 million", "5.3x (only 7 deals)", "EBITDA", "117% (few deals)"]])
+             + p("Source: Market Pulse, a survey of 251 brokers and advisors about 162 closed deals. The smallest group has been at 2.0x in all but 7 of the last 53 quarters.",
+                 "BizBuySell, with 2,132 sales in the same quarter, shows the same pattern: an average of 2.30x cash flow under $1 million and 3.73x above it. The median search fund deal, at $16 million, went for 6.2x EBITDA.")),
+            ("SDE or EBITDA?",
+             tbl(["", "SDE", "Adjusted EBITDA"], [
+                 ["Full name", "Seller's discretionary earnings", "Earnings before interest, taxes, depreciation, amortization, cleaned up"], ["Owner's pay", "One owner's whole pay is added back", "A normal manager's pay is taken out"],
+                 ["Answers", "What does one working owner take home before tax and debt?", "What does the company earn if I hire someone to run it?"], ["Used for", "Owner-run companies, mostly under $2 million", "Larger companies and investors"]])
+             + p("The difference is one salary. That is why 3x SDE and 4x EBITDA can come out near the same price. When someone quotes a multiple, your first question is always \"of what?\"")),
+            ("Worked example: a heating and cooling company",
+             p("Illustrative. Revenue is $1.9 million and the owner works full-time. Figures in thousands.")
+             + tbl(["Start with net income, then add back", "$K"], [[n, f"{v}"] for n, v in V] + [["<b>SDE</b>", f"<b>{SDE}</b>"], ["Less a hired manager, with benefits", f"-{MGR}"], ["<b>Adjusted EBITDA</b>", f"<b>{AEB}</b>"]])
+             + problem("Turn it into a price range", "The size group is not obvious, so try both.",
+                       [("At 2.8x SDE ($500K to $1M group)", f"{SDE} × 2.8", MM2(LOW / 1000)), ("At 3.3x SDE ($1M to $2M group)", f"{SDE} × 3.3", f"${HIGH / 1000:.3f}M"), ("Same range as an EBITDA multiple", f"{LOW:,.0f} ÷ {AEB} and {HIGH:,.0f} ÷ {AEB}", f"{LOW / AEB:.1f}x to {HIGH / AEB:.1f}x"),
+                        ("<b>Working range</b>", "", f"<b>about ${LOW / 1000:.1f}M to ${HIGH / 1000:.1f}M</b>")],
+                       "Both answers land above $1 million, so the second group fits better. But the lower number is your opening position if the records are messy or the owner does all the selling.")),
+            ("Check it a second way: can the business pay for itself?",
+             p(f"A bank will not lend on a multiple. It lends on cash. At the SBA's 1.25x coverage rule, {D(AEB * 1000)} of EBITDA supports {D(VMAXDEBT)} of yearly payments. Over 10 years at 10.25%, that carries a loan of about <b>{MM2(VMAXLOAN / 1e6)}</b>.",
+                f"The loan needed on a {MM(HIGH / 1000)} price with 10% down is about {MM2(HIGH * 0.9 / 1000)}. So the price passes, with room to spare. If it had not, the price would be too high no matter what the multiple said. The formula is explained in {a('sba-loan-to-buy-a-business', 'SBA loans to buy a business')}.")),
+            ("What moves a business up or down",
+             tbl(["Pushes the multiple up", "Pushes it down"], [
+                 ["Customers on yearly contracts", "Every job is a new sale"], ["A manager who stays", "The owner is the only one customers call"], ["Biggest customer under 10% of sales", "One customer near half"], ["Clean monthly books", "Add-backs with no invoices"], ["Room to grow without new equipment", "Trucks and machines that are due for replacement"]])
+             + p("Industry matters too. In BizBuySell's Q3 2026 data, restaurants sold for an average of 2.39x cash flow and manufacturers for 3.02x.",
+                 "Check working capital as well. In most deals under $5 million, receivables and inventory were not part of the multiple. Buyers paid for them separately or brought their own. So a $1.4 million price may need another check for the cash the business runs on.")),
+            ("Five mistakes students make",
+             ol("Using a public company's multiple. If a listed HVAC giant trades at 15x, that tells you nothing about a shop with eight vans.", f"Multiplying SDE by an EBITDA multiple. In the example, {SDE} × 3.8 gives {MM2(SDE * 3.8 / 1000)}, at least {D((SDE * 3.8 - HIGH) * 1000)} too much.",
+                "Using the best year. Buyers look at the last 12 months and the average of three years.", "Forgetting to pay the manager. If you plan to hire someone, use EBITDA.", "Giving one number. A range with a reason beats a decimal point.")
+             + p(f"Public-company methods still matter for interviews. See {a('valuation-multiples', 'valuation multiples')} for those.")),
+            ("A class project you can finish in a week",
+             card("Value five local listings", ["Pick one trade and one state on a listing site.", "Record asking price, revenue and cash flow for five companies.", "Compute price ÷ cash flow for each, then the median.", "Compare it with the table at the top. Is your trade higher or lower, and why?", "Write half a page on the listing you would call first."], tag="Project")
+             + p("Asking prices are not sale prices. Deals under $2 million closed at 87% to 94% of asking, so take about 10% off before you compare.")),
+            ("How much of this you need, by year",
+             tbl(["Year", "Be able to do this"], [
+                 ["Senior, 21", "Value a company from a three-line summary out loud in two minutes, with a range and the main risk. It is a fair interview test at a searcher or a small bank"],
+                 ["Junior, 20", "Rebuild SDE and EBITDA from a tax return summary. Know why the multiples differ"], ["Sophomore, 19", "Finish the class project and put the sheet in your cold emails to searchers"],
+                 ["Freshman, 18", "Explain SDE to a friend using a food truck"], ["High school senior, 17", "Do the food truck yourself: sales, costs, owner's pay, then 2.0x. It makes a good economics project"]])
+             + script_block("Sample two-minute answer", f"\"Net income is 190. I add back the owner's pay and benefits, interest, depreciation and two personal or one-time items, so SDE is about 450. Deals this size went for around 3 times SDE last quarter, so I'd say $1.3 to $1.5 million. If I had to hire a manager, EBITDA is 330, and that price is about 4 to 4.5 times. My main worry is that the owner sells every job himself, so I'd start at the low end.\"")
+             + p(ADVICE)),
+            ("Sources", sources((*PULSE, "multiples by size, sale price vs asking, working capital"), (*BBS, "average cash flow multiples"), (*IBBA, "definitions of SDE and adjusted EBITDA"), (*SOP, "1.25x coverage rule"), (*FED, "prime rate behind the 10.25%"), (*STAN, "median search fund deal"),
+                                note="Multiples are for the third quarter of 2026 and change every quarter. BizBuySell reports averages and Market Pulse reports medians, so they will not match exactly. The heating company is invented.")),
+        ],
+        faqs=[
+            ("How many times profit is a small business worth?", "In Q3 2026, about 2.0x to 3.3x seller's discretionary earnings for deals under $2 million and 3.8x EBITDA from $2 million to $5 million, based on Market Pulse medians. Strong contracts and a good manager push it up."),
+            ("What is the difference between SDE and EBITDA?", "SDE adds back one owner's full pay. EBITDA takes out a normal manager's pay. For the same company SDE is higher, so its multiple is lower."),
+            ("Can you value a small business by its revenue?", "As a quick check only. BizBuySell's Q3 2026 averages were 0.62x revenue under $1 million and 0.97x above. Two companies with the same sales can have very different profit, so cash flow comes first."),
+            ("Do I need a professional valuation?", "For a class or an interview, no. For an SBA-backed purchase above $350,000, the lender has to order an independent one. For taxes, divorce or a lawsuit, hire a certified appraiser."),
+        ],
+        related=["valuation-multiples", "what-is-ebitda", "quality-of-earnings-report", "how-to-find-a-business-to-buy", "sba-loan-to-buy-a-business", "valuation-methods-explained", "seller-financing-explained", "self-funded-search-fund"],
+        cta=("Get fast at multiples and EBITDA. Free practice, 5 minutes at a time.", "Start training free"),
+    ),
+    # =============================================================== 9. SELLER FINANCING
+    dict(
+        slug="seller-financing-explained", parent=PILLAR,
+        h1="Seller financing explained: notes, standby and a payment schedule",
+        title="Seller Financing Explained: Notes, Standby, Math | M&A Prep",
+        desc="Seller financing explained with real numbers: how often it is used, a full payment schedule, SBA standby rules, taxes, and what a standby note is worth.",
+        short=f"Seller financing means the seller lets you pay part of the price later, with interest. In 2026 it made up about 13% of small-deal value. On a {D(NP)} note at 6% over five years, you pay {D(NPAY)} a month and {D(NINT)} of interest in total. If the note has to help your SBA down payment, the seller gets no payments at all until the SBA loan is gone.",
+        lede=["Here is seller financing explained in one line: the seller becomes one of your lenders. They hand over the company and take a promise for part of the money.",
+              f"It sounds like a favor. It is also a signal. A seller who refuses to leave a dollar behind may know something you don't. {ADVICE}"],
+        sections=[
+            ("How much of a deal sellers really finance",
+             tbl(["Deal size, Q3 2026", "Buyer's own money", "Bank loan", "Seller note", "Earnout and other"], [
+                 ["Under $500,000", "71%", "13%", "14%", "3%"], ["$500,000 to $1 million", "34%", "49%", "10%", "8%"], ["$1 million to $2 million", "30%", "56%", "10%", "3%"], ["$2 million to $5 million", "33%", "50%", "13%", "4%"], ["$5 million to $50 million", "42%", "39%", "18%", "1%"]])
+             + p("The average across groups was 13% in 2026, up from 10% in 2024 and 2025. Either way it is a minority piece. Sellers got 81% to 86% of the value in cash at closing. If a course tells you to buy a company with nothing but a seller note, these are the numbers to hold up against it. Rows can miss 100% by a point from rounding.")),
+            ("A full schedule, year by year",
+             p(f"Illustrative: a {D(NP)} note, 6% interest, equal monthly payments for five years.")
+             + tbl(["Year", "Opening balance", "Paid", "Interest", "Principal", "Closing balance"], SCHED)
+             + p(f"The monthly payment is {D(NPAY)}. In Excel: <b>=PMT(6%/12, 60, -400000)</b>. Interest shrinks every year because the balance does. Total interest is {D(NINT)}, or 16% of what you borrowed.")),
+            ("The terms people negotiate",
+             tbl(["Term", "What it means", "Who wants it"], [
+                 ["Interest-only start", "No principal for 6 to 24 months", "Buyer"], ["Balloon", "Small payments, then the rest at once", "Seller, usually"], ["Subordination", "The bank gets paid before the seller", "Bank, always"],
+                 ["Full standby", "No payments at all while the bank loan is open", "Bank and buyer"], ["Offset right", "Buyer can cut the note if the seller hid something", "Buyer"], ["Personal guarantee", "Buyer pays even if the company cannot", "Seller"]])
+             + p("Offset is the quiet star here. If a $60,000 tax bill from before closing shows up, you subtract it from what you owe instead of suing. Without that clause, you chase someone who has retired to Florida.")),
+            ("Two kinds of note in an SBA deal",
+             card("Regular note", ["Payments start right after closing.", "Does not count toward your 10% down.", "Its payments count in the lender's 1.25x coverage test. An interest-only note is tested as if it paid off over 10 years or less."], tag="Paid now")
+             + card("Full standby note", ["No principal or interest for the whole SBA loan, up to 10 years.", "Can supply up to half of your 10% down.", "Interest may build up and gets paid after the bank is done."], tag="Paid last")
+             + p(f"What does a standby note cost the seller? Take {D(SBY)} at 6%, building up for 10 years. It grows to {D(SBY_END)}. If the seller thinks 10% is a fair return for that risk, it is worth {D(SBY_PV)} today, or {SBY_PV / SBY:.0%} of its face. Expect a careful seller to ask for a higher price or a higher rate in exchange.")),
+            ("When the note breaks the deal, and how to fix it",
+             problem("Coverage with a seller note", f"Price $1.5M. EBITDA {D(TE)}. SBA loan $1.2M at 10.25% for 10 years. Buyer cash $150,000. Seller note $150,000 at 6%.",
+                     [("SBA payments", "yearly", D(TLOAN)), ("Note over 5 years", "yearly", D(TN5)), ("Coverage", f"{D(TE)} ÷ {D(TLOAN + TN5)}", f"<b>{T5:.2f}x, fails 1.25x</b>"), ("Same note over 7 years", "yearly", D(TN7)), ("Coverage", f"{D(TE)} ÷ {D(TLOAN + TN7)}", f"<b>{T7:.2f}x, passes</b>")],
+                     "The seller gets the same $150,000 back, two years slower and with more interest. That one change saves the deal. Being the intern who spots it is worth more than any formatting.")),
+            ("Taxes and the interest rate, briefly",
+             ul("<b>Installment sale.</b> When at least one payment comes after the tax year of the sale, the seller can often spread the gain over the years they get paid. It does not work for inventory or for a loss.",
+                "<b>Not everything spreads.</b> Depreciation recapture is taxed in the year of the sale, even if the cash comes later.", "<b>Interest is regular income</b> to the seller, reported separately from the gain.",
+                "<b>There is a floor on the rate.</b> If a note charges too little, the IRS can treat part of the price as interest. For January 2027 the federal rates are 4.71% up to three years, 4.91% for over three and up to nine, and 5.36% beyond that, with yearly compounding.")
+             + p("A 6% five-year note clears that floor. The seller's accountant should check the rest.")),
+            ("Interview questions with short answers",
+             qa([("Why would a buyer want a seller note?", "It lowers the cash needed, and it keeps the seller interested in a smooth handover. If the seller lied, the unpaid balance gives you something to hold."),
+                 ("Why would a seller agree?", "It can raise the price, bring in more buyers and spread the tax bill. It also earns interest. The cost is risk: they are behind the bank if things go wrong."),
+                 ("Is a seller note debt or equity in an LBO?", "Debt, below the bank loan. In an SBA deal, a full standby note can count toward the equity requirement, but it is still owed."),
+                 ("Seller note or earnout?", "A note is owed no matter what, unless there is an offset. An earnout is only paid if the business hits a target. The SBA bans earnouts paid to the seller.")])),
+            ("Where this shows up from 17 to 21",
+             ul("<b>21 and 20.</b> Lower mid-market banks, search funds and small PE firms ask about it because their deals use it. Big banks mostly do not. Know the four answers above and the coverage fix.", f"<b>19.</b> Add a note to your {a('search-fund-model', 'search fund model')} and watch what happens to IRR when it replaces investor cash.",
+                "<b>18.</b> Build the five-year schedule in Excel from the first row. Check that the last balance is zero.", "<b>17.</b> It is the same math as a car loan. Work out the monthly payment on a $10,000 car at 6% for five years. You should get $193.")),
+            ("Sources", sources((*PULSE, "how buyers paid, by deal size"), (*SOP, "standby rules, coverage treatment, earnout ban"), ("IRS Topic 705, installment sales", "https://www.irs.gov/taxtopics/tc705", "installment method, recapture"), ("IRS Publication 537", "https://www.irs.gov/publications/p537", "stated interest rules"),
+                                ("IRS Revenue Ruling 2027-2", "https://www.irs.gov/pub/irs-drop/rr-27-02.pdf", "January 2027 federal rates"), (*FED, "prime rate behind the 10.25%"), note="Checked in December 2026. All schedules are illustrative and computed.")),
+        ],
+        faqs=[
+            ("What is a typical seller note?", "It varies by deal. In Q3 2026 seller notes covered 10% to 18% of deal value on average, depending on size. Rates and length are negotiated, and we found no public survey that settles a typical rate, so ask your broker or lender what they see."),
+            ("What is a full standby seller note?", "A note with no principal or interest payments while the SBA loan is open. It can count for up to half of a first-time buyer's 10% equity. Interest may build up and gets paid later."),
+            ("What happens if the buyer stops paying a seller note?", "It depends on the contract. The seller may have rights over the business or a personal guarantee, but the bank usually comes first. On full standby, the seller agrees not to act without the bank's consent."),
+            ("Can you buy a business with 100% seller financing?", "It is rare in the data. Sellers received 81% to 86% of value in cash at closing in Q3 2026. An SBA loan also needs at least 10% equity from a first-time buyer."),
+        ],
+        related=["sba-loan-to-buy-a-business", "letter-of-intent-to-buy-a-business", "self-funded-search-fund", "how-to-value-a-small-business", "search-fund-model", "bankruptcy-recovery-waterfall", "what-is-an-lbo", "private-credit-internship"],
+        cta=("Debt terms are easy points in an interview. Practice them free.", "Start training free"),
+    ),
+    # =============================================================== 10. EUROPE
+    dict(
+        slug="search-fund-europe", parent=PILLAR,
+        h1="Search funds in Europe: countries, internships and visas",
+        title="Search Fund Europe: Spain, UK and Internships | M&A Prep",
+        desc="Search fund Europe guide for students: 291 funds in 17 countries, Spain and UK numbers, internships in Berlin, Brussels and Barcelona, languages and dates.",
+        short="Search fund Europe activity has a clear center: Spain. IESE counted 291 search funds in 17 European countries through December 2025, with 98 in Spain and 52 in the UK. About 78% of finished European searches bought a company, against 58% in the US and Canada. Most internships we found ask for a local language, and some for EU citizenship.",
+        lede=["The search fund Europe market is younger and smaller than the American one, and it runs through one school more than any other: IESE in Barcelona.",
+              f"This page is for students in Europe, and for Americans who want a semester or summer there. For the basics of the model, read {a('what-is-a-search-fund', 'what is a search fund')} first."],
+        sections=[
+            ("Where the search funds are",
+             tbl(["Country", "Search funds", "Companies bought"], [
+                 ["Spain", "98", "56"], ["UK", "52", "17"], ["Italy", "36", "15"], ["France", "35", "15"], ["Germany", "32", "14"], ["Poland", "11", "5"], ["Portugal", "7", "4"], ["Netherlands", "5", "Not listed here"], ["Austria", "4", "Not listed here"], ["Switzerland", "3", "Not listed here"]])
+             + p("Count through December 2025, from IESE's 2026 study. Seven more countries have one or two each. Spain alone has a third of the funds. The UK has many searches but few purchases so far.")),
+            ("Europe next to the US",
+             tbl(["", "Europe (IESE)", "US and Canada (Stanford)"], [
+                 ["Finished searches that bought a company", "78% (135 of 172)", "58%"], ["Time spent searching", "23 months, average", "21 months, median"], ["Purchase price", "$15M, average", "$16.0M, median"], ["Company revenue", "$11M, average", "$8.1M, median"], ["Company EBITDA", "$2.6M, average", "$2.5M, median"], ["Employees", "50, average", "30, median"]])
+             + p("Read that with care. One column is averages and the other is medians, and averages run higher. The deals look alike. The hit rate is the real gap.",
+                 "Searchers in Europe had a median age of 33. About 64% had an MBA and 36% worked with a partner. Only 5% were women.")),
+            ("Internships in Europe: what we found in December 2026",
+             tbl(["Firm", "Where", "Language", "Dates and rules"], [
+                 ["Pina Capital, private equity intern", "Berlin or Frankfurt", "German and English", "At least 3 months from early 2027"], ["Schulze Nachfolgekapital", "Berlin", "German and English", "3 to 6 months, full-time, from February 2027"], ["Linta Partners, founder's associate intern", "Berlin", "German and English", "At least 12 weeks, first quarter of 2027. Invests in searchers"],
+                 ["WAD Capital, analyst internship", "Brussels, hybrid", "English. Dutch, French, German or Italian helps", "3 to 6 months. Final-year students and recent graduates. EU citizens only, no visa help"],
+                 ["Inveready, off-cycle analyst", "Barcelona, hybrid", "Native Spanish, plus English", "January to July or December 2027. Final-year engineering or double degree. Apply by December 25, 2026"],
+                 ["HoldCo Iberia, sourcing analyst intern", "Remote, Spain", "Spanish or Portuguese, plus English", "Pays a stipend. Needs access to SABI, a company database. Listing closes January 4, 2027"]])
+             + p("These are over, but show what to watch for. Riva Capital in Barcelona hired paid analysts for six months from September 2026. Vericor Capital in the UK paid minimum wage for remote cold calling, with a deadline in May 2026. Perennia Capital in London ran an unpaid autumn term and posted again for interns in October 2026. Ask if that one is still open.",
+                 f"Small firms take listings down fast. Confirm each one on its own page. US options are in {a('search-fund-internship', 'search fund internships')}.")),
+            ("Can you legally work there?",
+             card("You hold an EU passport", ["You generally don't need a work permit anywhere in the EU.", "The UK is separate. An EU passport alone does not give you the right to work there."], tag="Easiest")
+             + card("You are a US student", ["Ask your study abroad office first. Student permits often allow some work, with limits that differ by country.", "Then ask the firm in writing: \"Can you host a student who needs a permit?\" Many tiny firms are not set up for it, so ask early.", "A remote internship still has tax and permit rules. Ask, do not guess."], tag="Plan early")
+             + card("You are an EU or UK student going to the US", [f"Different rules apply. Start with {a('finance-internships-for-international-students', 'finance internships for international students')}."], tag="Other way")
+             + p("This is general information, not immigration advice. Your school's international office can check your own case.")),
+            ("An email that fits a European searcher",
+             mail("Practicante para marzo a julio, analista de búsqueda", "Hola [name],\n\nI'm a third-year business student at [school] in Madrid. I read that you're looking for a B2B services company with 1 to 3 million euros of EBITDA.\n\nI built a list of 25 companies in that range from public filings, with owner age where it was available. It's attached.\n\nI'm free 20 hours a week from March to July, with a university internship agreement. I speak Spanish and English. Could we talk for 15 minutes?\n\nGracias,\n[name]\n[phone]")
+             + p("Two European details in there. In France a signed internship agreement between student, school and firm is required, and schools elsewhere use them too, so say you can get one. And official company records are easy to search in some countries. The UK's Companies House lists directors and filed documents for free, which helps you spot older owners.",
+                 "If you are under 18, have a parent read it first, and keep any call on video with an adult nearby.")),
+            ("Programs that place searchers",
+             ul("<b>Novastone Capital Advisors.</b> Runs a program that backs future CEOs. It reports 32 deals and more than 70 searchers in 11 countries since 2019. Those are its own numbers.",
+                "<b>WAD Capital, Brussels.</b> CEO-in-Residence role with a monthly fee and full funding for the purchase. It looks for companies with 1 to 5 million euros of EBITDA and asks for at least two European languages.")
+             + p(f"Both are for people with work experience, not students. How such programs trade pay for ownership is covered in {a('search-fund-accelerators', 'search fund accelerators')}.")),
+            ("Conferences on the calendar",
+             tbl(["Event", "Date", "Notes"], [
+                 ["London Business School ETA Conference", "April 8 and 9, 2027", "Student-run, 8th edition, more than 300 people expected"], ["INSEAD ETA Conference, Fontainebleau", "May 22, 2027", "Near Paris"], ["IESE International Search Fund Conference, Barcelona", "Last held October 15 and 16, 2026", "The student fee was 350 euros. It has run every two years, so the next is likely in 2028"]])
+             + p("One day there can replace months of cold emails. Prices and student rules change, so check each site.")),
+            ("What to do from here, youngest first",
+             ul("<b>17.</b> Keep up your second language. In Europe it decides who gets hired. We found no search fund there that takes high school interns.", "<b>18.</b> Pick a school with the language or the location. Read IESE's study summary, it's free.",
+                "<b>19.</b> Plan the study abroad term now. Junior spring in Madrid, Barcelona, Berlin or London puts you within a train ride of the searchers.",
+                "<b>20.</b> This is the best window. European internships often run 3 to 6 months and start in January, February or September. That fits a semester abroad or a gap term, not a 10-week US summer. Start emailing about four months ahead. If your junior summer is set aside for US banking, use the spring.",
+                "<b>21.</b> Final-year students and new graduates are who most of these listings want. Several of the roles above run up to six months, which is hard to fit in before you graduate. Compare that with a master's in finance in Europe, and ask each school about internship terms and work rights. See " + a('masters-in-finance-for-investment-banking', "master's in finance") + " and " + a('off-cycle-finance-internships', 'off-cycle internships') + ".")),
+            ("Sources", sources((*IESE, "country counts, European averages, searcher profile"), (*STAN, "US and Canada comparison"), ("Searchers Hub, jobs board", "https://www.searchershub.com/jobs", "Pina, Schulze and Linta listings"), ("WAD Capital, analyst internship", "https://wadcap.com/analyst-intern-form", "length, languages, citizenship"), ("WAD Capital, CEO-in-Residence", "https://wadcap.com/join-cir", "program terms"),
+                                ("Inveready listing on Kit Empleo", "https://www.kitempleo.es/empleo/600863825/off-cycle-analyst-venture-and-private-equity-barcelona", "requirements, deadline"), ("HoldCo Iberia listing on Eurojobs", "https://www.eurojobs.com/jobs/39547287/job-39547287", "closing date, languages"), ("Riva Capital post", "https://es.linkedin.com/posts/iagocanela_searchfund-eta-privateequity-activity-7482370584786481152-NUzM", "2026 analyst role"),
+                                ("Vericor Capital listing, The R3cruit", "https://ther3cruit.co.uk/the-details-3600/", "2026 role, expired"), ("Perennia Capital listing, Searchfunder", "https://searchfunder.com/post/uk-search-fund-internship-application-autumn-2026", "2026 role, expired"), ("Perennia Capital, October 2026 post", "https://www.linkedin.com/feed/update/urn:li:activity:7513522493488447491", "intern hiring post"), ("Novastone, executive search program", "https://novastone-ca.com/programs/executive-search/", "deals, searchers, countries"),
+                                ("LBS ETA Club post", "https://www.linkedin.com/feed/update/urn:li:activity:7524085569346342912", "April 2027 dates"), ("INSEAD ETA Conference", "https://www.insead.edu/insead-centre-entrepreneurship/entrepreneurship-through-acquisition/conference", "May 2027 date"), ("IESE International Search Fund Conference", "https://apply.iese.edu/international-search-fund-conference/", "2026 dates and student fee"), ("Your Europe, work permits", "https://europa.eu/youreurope/citizens/work/work-abroad/work-permits/index_en.htm", "EU nationals and work permits"), ("Service Public, internships in France", "https://www.service-public.gouv.fr/particuliers/vosdroits/F16734?lang=en", "internship agreement"), ("GOV.UK, company information", "https://www.gov.uk/get-information-about-a-company", "free Companies House records"), ("CapitalPad, search fund conferences", "https://capitalpad.com/search-fund-conferences/", "two-year cycle"),
+                                note="Listings checked in December 2026. Dollar figures are IESE's.")),
+        ],
+        faqs=[
+            ("Which European country has the most search funds?", "Spain, with 98 of the 291 European search funds IESE counted through December 2025. The UK is second with 52, then Italy with 36, France with 35 and Germany with 32."),
+            ("Are search funds in Europe more successful than in the US?", "A larger share of finished searches end in a purchase: about 78% against 58%. That is not the same as higher returns. IESE puts the overall return outside the US and Canada at 2.8x, against 4.75x in Stanford's US and Canada data."),
+            ("Can I get a search fund internship in Europe with only English?", "It is harder. WAD Capital in Brussels works in English but asks for EU citizenship. UK funds work in English and need the right to work in the UK. The German and Spanish listings we found all ask for the local language."),
+            ("When do European search funds hire interns?", "All year. Most listings we saw were for January to March 2027 starts and ran 3 to 6 months. September is the other common start."),
+        ],
+        related=["search-fund-internship", "what-is-a-search-fund", "off-cycle-finance-internships", "finance-internships-for-international-students", "search-fund-accelerators", "masters-in-finance-for-investment-banking", "search-fund-jobs", "remote-finance-internships"],
+        cta=("Interviews in Berlin and Barcelona ask the same technicals. Practice them free.", "Start training free"),
+    ),
+]

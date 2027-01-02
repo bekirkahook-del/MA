@@ -20,11 +20,11 @@ GUIDES = [
         h1="Houlihan Lokey internship: what is still open after the December deadline",
         title="Houlihan Lokey Internship 2027, 2028: What's Open | M&A Prep",
         desc="Houlihan Lokey internship seats still open for summer 2027 and 2028, with pay by practice, end dates, full-time roles for seniors and a restructuring problem.",
-        short="Houlihan Lokey's big summer 2028 M&A postings listed December 19, 2026 as their last day, but the firm is still hiring. A New York power seat closes January 1, 2027, valuation and due diligence roles are open, and juniors still have three summer 2027 postings. Summer 2028 pay runs $80,000 to $120,000 annualized.",
-        lede=["The Houlihan Lokey internship has an odd calendar. The large M&A postings for summer 2028 ended December 19, 2026, and most students stopped looking there. On December 22 the firm's board still had seats for sophomores, juniors and seniors.",
+        short="Houlihan Lokey's New York M&A posting for summer 2028 listed December 19, 2026 as its last day, but the firm is still hiring. A New York power seat closes January 1, 2027, valuation and due diligence roles are open, and juniors still have three summer 2027 postings. Summer 2028 pay runs $80,000 to $120,000 annualized.",
+        lede=["The Houlihan Lokey internship has an odd calendar. The New York M&A posting for summer 2028 ended December 19, 2026, and it's easy to stop looking there. On December 21 the firm's board still had seats for sophomores, juniors and seniors.",
               "The uncomfortable part: most of what's left isn't M&A. It's valuation, due diligence, private debt and one corner of restructuring. Those are real jobs with real pay, and they lead to different careers."],
         sections=[
-            ("What was on the board on December 22, 2026",
+            ("What was on the board on December 21, 2026",
              tbl(["For", "Seat", "Where", "Posted pay, annualized", "Last day"], [
                  ["<b>Summer 2028</b> (class of 2029)", "Power, Utilities and Renewables, inside the restructuring group", "New York", "$110,000", "<b>January 1, 2027</b>"],
                  ["", "Secondaries and Directs Advisory", "West Palm Beach", "$110,000", "None shown"],
@@ -48,7 +48,7 @@ GUIDES = [
              + p(f"New York restructuring was posted at $10,000 more than M&A. The firm doesn't say why. If it interests you, start with {a('what-is-restructuring-investment-banking', 'what restructuring bankers do')} and the wider {a('restructuring-internship', 'restructuring internship guide')}.")),
             ("What \"number one\" means here",
              p("Houlihan did more M&A deals in 2025 than any other bank in the LSEG table: 458, against 441 for Goldman Sachs. That's a count, not a dollar total, so expect companies you've never heard of. The firm says it does more deals than other banks with smaller teams, which is good news for an intern.")
-             + p("It also led 2025 distressed deals with 83. PJT had 55 and Lazard had 50. The restructuring group says it has worked on more than 1,900 cases since 1988.")),
+             + p("It also led 2025 distressed deals with 83. PJT had 55 and Lazard had 50.")),
             ("Find your graduation year",
              tbl(["You graduate", "The true answer", "What to do"], [
                  ["<b>2027</b>, about 21", "No US investment banking analyst seat was listed. Portfolio valuation was, in Los Angeles and Atlanta, plus New York if you're fluent in Japanese. Los Angeles starts July 2027 and wants a data, math or financial engineering degree.", f"Apply this week. Then widen the search with {a('finance-jobs-without-internship', 'jobs that don' + chr(39) + 't need a prior internship')}."],
@@ -75,7 +75,7 @@ GUIDES = [
              + openings(cats=("IB",), firm="McLean|Piper|Raymond|TD Sec|BDO|Loop|Lincoln|Regions|Scotia", text="2027", limit=10)),
             ("Sources", sources(
                 ("Houlihan Lokey early careers board", HL, "every open seat above, checked December 21 and 22, 2026"),
-                ("Power, Utilities and Renewables, New York, summer 2028", HL + "/job/XMLNAME-2028-Summer-Financial-Analyst---Power--Utilities---Renewables--Class-of-2029----New-York_R3853", "January 1 end date, pay, 1,900 cases"),
+                ("Power, Utilities and Renewables, New York, summer 2028", HL + "/job/XMLNAME-2028-Summer-Financial-Analyst---Power--Utilities---Renewables--Class-of-2029----New-York_R3853", "January 1 end date, pay"),
                 ("New York M&A, summer 2028", HL + "/job/XMLNAME-2028-Investment-Banking-Summer-Financial-Analyst--Class-of-2029----NY-M-A_R3721-1", "December 19 end date"),
                 ("New York Financial Restructuring, summer 2028", HL + "/job/XMLNAME-2028-Summer-Financial-Analyst---Financial-Restructuring--Class-of-2029----New-York_R3678", "$120,000"),
                 ("Portfolio Valuation, summer 2028", HL + "/job/Summer-2028-Financial-Analyst--Class-of-2029---Portfolio-Valuation-and-Fund-Advisory-Services---Multiple-Locations_R3802", "9 locations, pay"),
@@ -85,10 +85,10 @@ GUIDES = [
                 ("Houlihan Lokey fiscal 2026 annual report", "https://www.sec.gov/Archives/edgar/data/1302215/000130221526000061/hlify2610k.pdf", "revenue by practice, how juniors are hired"),
                 ("Houlihan Lokey early careers", "https://hl.com/careers/early-careers/", "2025 deal counts from LSEG"),
                 ("US internships", "https://hl.com/careers/early-careers/internships-united-states", "10 weeks, training week"),
-                ("Barnard Investment Group newsletter", "https://barnardinvestmentgroup.substack.com/p/barnard-investment-group-weekly-newsletter-848", "Insight Day deadline and cities, from a student club"))),
+                ("Paperclip program guide", "https://www.meetpaperclip.com/guides/freshman-sophomore-finance-programs/houlihan-lokey-investment-banking-insight-day", "Insight Day deadline and cities, from a career site"))),
         ],
         faqs=[
-            ("Is Houlihan Lokey still hiring for summer 2027?", "Yes, as of December 22, 2026. The board listed Atlanta Business Services in investment banking, portfolio valuation in San Francisco and financial due diligence in New York. All three are for the class of 2028."),
+            ("Is Houlihan Lokey still hiring for summer 2027?", "Yes, as of December 21, 2026. The board listed Atlanta Business Services in investment banking, portfolio valuation in San Francisco and financial due diligence in New York. All three are for the class of 2028."),
             ("What does a Houlihan Lokey intern make?", "It depends on the practice. Summer 2028 postings showed $120,000 annualized for New York restructuring, $110,000 for corporate finance and $80,000 to $95,000 for valuation and due diligence. For a 10-week summer, $110,000 comes to about $21,150 before tax."),
             ("What is the Houlihan Lokey acceptance rate?", "The firm doesn't publish one. Any percentage you see online is a guess."),
             ("Do I have to take the Suited assessment?", "For the corporate finance postings we read, yes. The New York M&A posting gave candidates 5 calendar days to finish it after the link arrives."),
@@ -181,7 +181,7 @@ GUIDES = [
         desc="The PJT Partners internship for summer 2028 opened December 16, 2026. All nine postings, $120,000 pay, extra essay rules and full-time roles for seniors.",
         short="PJT Partners posted nine summer 2028 internships on December 16 and 17, 2026, in New York, Boston and San Francisco. No deadline is shown. The postings list $120,000 annualized, about $2,308 a week, and require the Suited assessment. Two full-time analyst jobs for the class of 2027 are also open.",
         lede=["If you're waiting for spring to apply for a PJT Partners internship, stop. The firm's students page still says US applications \"generally open in the spring.\" The summer 2028 postings went up the week before Christmas.",
-              "PJT is known for restructuring, so that's the door everyone runs to. There are eight others. Some of them ask for a short essay that restructuring doesn't, so read before you click."],
+              "PJT is known for restructuring, so that's the door people notice first. There are eight others. Some of them ask for a short essay that restructuring doesn't, so read before you click."],
         sections=[
             ("Pick a door",
              tbl(["Posting", "City", "The work", "Read this before you apply"], [
@@ -200,7 +200,7 @@ GUIDES = [
                   "<b>Size:</b> 1,314 people and 140 partners as of September 30, 2026. Small for a firm this well known.",
                   "<b>Class size:</b> not set. The firm says it varies by year and that every intern is eligible for a full-time offer.")),
             ("The resume line most sophomores forget",
-             p("At least four of the postings ask you to include your <b>summer 2027</b> internship. That's next summer, before the one you're applying for. PJT wants to see that you'll arrive with experience. Here's how to write it honestly.")
+             p("At least four of the postings ask you to include your <b>summer 2027</b> internship. That's next summer, before the one you're applying for. The likely reason is to see whether you'll arrive with experience. Here's how to write it honestly.")
              + tbl(["Your situation", "What to write"], [
                  ["Signed", "Incoming Summer Analyst, [Firm], June 2027"],
                  ["Offered, not signed", "Offer received: [Firm], summer 2027"],
@@ -228,7 +228,7 @@ GUIDES = [
                  "Both need an answer of up to 300 words on why you want that work. Without it you won't be considered. The Governance posting has been up since August.",
                  "They ask for basic capital markets knowledge, not modeling."], tag="Open now")
              + card("Juniors (20, class of 2028)", [
-                 "No summer 2027 analyst posting was on the board on December 22.",
+                 "No summer 2027 analyst posting was on the board on December 21.",
                  "PJT says occasional full-time openings go up in early August, with interviews in August and September. That's your next shot, in 2027.",
                  f"Until then, a restructuring or credit summer anywhere helps most. See {a('junior-year-finance-internships', 'the junior year guide')}."], tag="Next chance: August 2027")
              + card("Sophomores (19, class of 2029)", [
@@ -281,7 +281,7 @@ GUIDES = [
             ("What's known, what's reported, what nobody will tell you",
              tbl(["Question", "Best answer we found", "How solid"], [
                  ["When is it open?", "Listed December 8, 2026 at Harvard (expires January 12) and Wesleyan (expires January 8)", "School listings. Expiry dates belong to the school's system, not always the firm"],
-                 ["Which summer?", "The listings don't say. Wesleyan's September coffee chat with the firm was about the 2028 program, so we read it as summer 2028", "Our reading"],
+                 ["Which summer?", "The listings don't say. An NYU event page from November is for the firm's 2028 Menlo Park technology program, so we read them as summer 2028", "Our reading"],
                  ["Where?", "New York, Menlo Park and San Francisco in the US. London and Paris too", "Firm"],
                  ["Who can apply?", "College juniors for the summer itself. Any school, any major, and little or no finance exposure is fine", "Firm"],
                  ["Training?", "One week, then live projects", "School listing"],
@@ -292,8 +292,8 @@ GUIDES = [
              ol("<b>Search your school's job board first.</b> The title is plain: \"Investment Banking Summer Analyst.\" Search the firm name instead.",
                 "<b>Not there? Use the form on the firm's careers page.</b> It asks for contact details, a resume, a category and an office. Choose the undergraduate summer internship category.",
                 "<b>Pick one office.</b> The page says applications for multiple offices won't be reviewed. Menlo Park and San Francisco are separate choices.",
-                "<b>Use the comments box.</b> It's optional, so most people leave it empty. Two or three sentences is enough.",
-                "<b>Email your career center.</b> Ask whether Centerview sends them the role. If it does, that path is better than the form.")
+                "<b>Use the comments box.</b> It's optional. Fill it in anyway. Two or three sentences is enough.",
+                "<b>Email your career center.</b> Ask whether Centerview sends them the role. If it does, apply that way.")
              + script_block("Example for the comments box", "\"Sophomore at [school], graduating May 2029. I'm applying for the summer 2028 analyst program in New York only. I ran [project], which is where I learned to build a model someone else could check. Happy to send a transcript or a writing sample.\"")),
             ("One email, not twenty",
              p("Most networking advice says email everyone. Here that can hurt you. Centerview asks applicants not to send unsolicited emails to multiple people at the firm. So choose one person you share something real with, and write once.")
@@ -322,8 +322,8 @@ GUIDES = [
              p("<b>Sophomores, about 19.</b> This is your window. Aim to be in before January 8, the earlier of the two dates.",
                "<b>Juniors, about 20.</b> We couldn't find a public count of summer 2027 seats left, so assume few or none. Better news: the firm says it hires full-time analysts from campuses \"and also in the marketplace.\" A strong banking summer elsewhere gives you a second try next fall.",
                "<b>Seniors, about 21.</b> There's no dated full-time posting. The same form takes full-time resumes, and the firm keeps them on file. Use it, but build your plan around " + a("full-time-investment-banking-recruiting", "firms with a live full-time opening") + ". After a year at another bank, that \"marketplace\" line applies to you.",
-               "<b>Freshmen, about 18.</b> Show up. Wesleyan's coffee chat invited every class year. The University of Chicago lists four Centerview events this fall. Going as a freshman costs you an hour.",
-               "<b>High school seniors, about 17.</b> There's nothing to apply to, but you can use this. The firm recruits formally at \"a number of\" campuses and doesn't name them. Before you commit to a college, ask its career center which banks came to campus last year.")),
+               "<b>Freshmen, about 18.</b> Show up. The University of Chicago listed four Centerview events this fall, and two NYU clubs hosted one in November. Going as a freshman costs you an hour.",
+               "<b>High school seniors, about 17.</b> There's nothing to apply to, but you can use this. The firm recruits formally at \"a number of\" campuses, not all of them. Before you commit to a college, ask its career center which banks came to campus last year.")),
             ("Banks expected to open around the same time",
              p("Banks move early. A row marked \"expected\" may already be open, so check the firm's own board before you wait.")
              + openings(cats=("IB",), firm="Goldman Sachs|Morgan Stanley|JPMorgan|UBS|Solomon|Tidal|Nomura", text="2028", limit=8)),
@@ -331,7 +331,7 @@ GUIDES = [
                 ("Centerview careers page", "https://www.centerviewpartners.com/careers", "who can apply, one office, no mass emails, long-term model"),
                 ("Harvard career center listing", "https://careerservices.fas.harvard.edu/jobs/centerview-partners-investment-banking-summer-analyst-3/", "posted December 8, 2026, expires January 12, 2027"),
                 ("Wesleyan career center listing", "https://careercenter.wesleyan.edu/jobs/centerview-partners-investment-banking-summer-analyst/", "expires January 8, 2027, training week"),
-                ("Wesleyan coffee chat", "https://careercenter.wesleyan.edu/events/2026/09/28/centerview-partners-coffee-chats-2/", "2028 program, all class years"),
+                ("NYU information session", "https://nyu.campuslabs.com/engage/event/12977924", "names the 2028 Menlo Park program"),
                 ("University of Chicago employer page", "https://careeradvancement.uchicago.edu/careers-in/finance/finance-meet-top-employers/", "campus events, timing to be announced"),
                 ("DoorDash press release", "https://about.doordash.com/en-us/news/doordash-to-acquire-instacart", "deal terms and advisors"),
                 ("Aced salary page", "https://www.aced.io/jobs/investment-banking/centerview", "third-party reading of visa filings"),
@@ -393,7 +393,7 @@ GUIDES = [
                 "Offers. The stated goal is to turn interns into full-time analysts.")
              + p("We didn't see Suited or a recorded video interview mentioned anywhere in that process. If you've been dreading those, this is good news, and it puts more weight on the resume.")),
             ("Read the last earnings release first",
-             p("Perella Weinberg is a public company with about 700 people. Its numbers are free, and few applicants open them.")
+             p("Perella Weinberg is a public company with about 700 people. Its numbers are free to read, so read them.")
              + ul("Third quarter 2026 revenue was $251 million, up 53% from a year earlier. For nine months it was $557 million, up only 5%.",
                   "The firm started a review of the business in the second quarter that led to job cuts. It expects about $28 million in costs from it through the end of 2026.",
                   "It also grew. It bought Gleacher Shacklock, a London firm, on September 1, and added 14 partners and 13 managing directors during the year.")
@@ -405,7 +405,7 @@ GUIDES = [
                 "<b>Class of 2028 (20): not posted.</b> No summer 2027 seat. The firm says it recruits full-time hires in August, so mark August 2027. The best way to arrive is a deal internship anywhere, even a small one. " + a("no-internship-junior-year-finance", "What to do if you don't have one yet") + ".",
                 "<b>Class of 2027 (21): not posted.</b> The August window has passed. Off-cycle internships exist, but only in Europe. Look at " + a("off-cycle-finance-internships", "off-cycle seats in the US") + " and smaller banks.",
                 "<b>Class of 2030 (18): next fall.</b> The Prep Program is the way in. This year's deadline was October 25 and next year's isn't out. Start checking in September 2027, and learn accounting before then.",
-                "<b>Class of 2031 (17): nothing.</b> The Prep Programs are for college students. If you're choosing between colleges, one in or near a city with several banks makes the next two years easier. " + a("finance-internships-chicago", "Chicago") + " is a good example.")),
+                "<b>Class of 2031 (17): nothing.</b> The Prep Program is for college students. If you're choosing between colleges, one in or near a city with several banks makes the next two years easier. " + a("finance-internships-chicago", "Chicago") + " is a good example.")),
             ("Other deadlines landing in the same weeks",
              openings(cats=("IB",), firm="Perella|Rothschild|Lazard|RBC|Ducera|Jefferies", text="2028", limit=7)),
             ("Sources", sources(
@@ -489,7 +489,7 @@ GUIDES = [
                      "That gap between 35% and 50% is why junior notes pay 9% and senior notes pay 6%. It's the same company and the same burgers. Only the place in line is different. If you can explain that in thirty seconds, you're ready to list structured products first.")
              + p(f"For the restructuring group, use the {a('bankruptcy-recovery-waterfall', 'recovery waterfall')} instead.")),
             ("Three healthcare deals to know",
-             p("Healthcare is a strength here. Naming one of these beats saying so.")
+             p("A lot of the bank's recent announcements are healthcare deals. Naming one beats saying you like the sector.")
              + ul("<b>Forte Biosciences, sold to argenx for $2.2 billion</b> (July 2026). Guggenheim was the seller's only financial advisor.",
                   "<b>Soleno Therapeutics, sold to Neurocrine for about $2.9 billion</b> (April 2026). Guggenheim and Centerview were both advisors on the sale.",
                   "<b>Cencora's animal health business, merged with Covetrus at $3.5 billion</b> (February 2026). Guggenheim was lead advisor.")
@@ -504,7 +504,7 @@ GUIDES = [
                  ["Early November 2027", "2030", "Sophomore FOCUS, if it repeats. This year it closed November 9 and came with a mentor and a guaranteed interview"],
                  ["Early 2028", "2031, about 17 today", "The first thing you could join is Freshman Day, in your first year of college. Nothing before that"],
              ])
-             + p("Both early programs are aimed at people who've shown resilience in hard circumstances, personal, academic or professional. If that's you, say it plainly in the application. FOCUS also required US work authorization without sponsorship.")),
+             + p("Both early programs are aimed at people who've shown resilience in hard circumstances, personal, academic or professional. If that's you, say it plainly in the application.")),
             ("If healthcare is your first choice, add these",
              openings(cats=("IB",), firm="Leerink|TripleTree|Ziegler", limit=5)),
             ("Sources", sources(
@@ -515,7 +515,8 @@ GUIDES = [
                 ("Private Capital Solutions", GS + "/job/XMLNAME-2028-Guggenheim-Securities-Investment-Banking-Summer-Analyst---New-York-Private-Capital-Solutions_14975", "what the group does"),
                 ("Richmond Healthcare", GS + "/job/XMLNAME-2028-Guggenheim-Securities-Investment-Banking-Summer-Analyst---Richmond-Healthcare_14979", "pharma services focus"),
                 ("Financial Sponsors Advisory, full time 2027", GS + "/job/XMLNAME-2027-Guggenheim-Securities-Investment-Banking-Analyst---New-York-Financial-Sponsors-Advisory---FSA--_15015", "senior seat"),
-                ("Villanova FOCUS listing", "https://connections.villanova.edu/events/2026/12/03/guggenheim-securities-investment-banking-sophomore-focus-program/", "January 14 interviews, November 9 deadline"),
+                ("University of Rochester FOCUS notice", "https://careereducation.rochester.edu/blog/2026/11/03/guggenheim-securities-investment-banking-sophomore-focus-program/", "January 14 interviews, mentor"),
+                ("Guggenheim on LinkedIn, Sophomore FOCUS", "https://www.linkedin.com/posts/guggenheim-securities_investmentbanking-activity-7523038820020359169-w9n-", "November 9 deadline, guaranteed interview"),
                 ("Guggenheim on LinkedIn, Freshman Day", "https://www.linkedin.com/feed/update/urn:li:activity:7424107458723487746", "2026 dates"),
                 ("Guggenheim careers", "https://www.guggenheimsecurities.com/careers", "early programs"),
                 ("Harvard listing", "https://careerservices.fas.harvard.edu/jobs/guggenheim-partners-llc-2028-guggenheim-securities-ib-ny-generalist-summer-analyst/", "January 4 expiry"),
@@ -544,7 +545,7 @@ GUIDES = [
         desc="The William Blair internship for summer 2028 closes January 3, 2027. Nine postings, $110,000 pay, the 48-hour Suited rule, and a 2027 tech job for freshmen up.",
         short="William Blair's summer 2028 internship applications close January 3, 2027, a Sunday. There are nine US investment banking postings across seven cities. The program runs 9 weeks at $110,000 annualized, about $19,000 before tax. Once the Suited link arrives you have 48 hours. A 3.5 GPA is preferred, not required.",
         lede=["The William Blair internship runs on a short fuse. You apply, an assessment link lands in your inbox, and you have 48 hours to finish it. The link can go to spam. Apply from an airport and you may lose your seat to a filter.",
-              "The rest is friendlier than most banks. Every major is considered, the 3.5 GPA is a preference, and there's a summer 2027 job at the same firm that finance students tend to scroll past."],
+              "The rest is friendlier than most banks. Every major is considered, the 3.5 GPA is a preference, and there's a summer 2027 job at the same firm that's easy to miss."],
         sections=[
             ("Nine postings, all due January 3",
              tbl(["Posting", "City", "In a sentence"], [
@@ -560,14 +561,14 @@ GUIDES = [
              ])
              + p("All nine opened November 30, 2026 and list $110,000. They want graduation between December 2028 and June 2029. None offers visa sponsorship, now or later, so international students should read " + a("finance-internships-for-international-students", "this first") + ".")),
             ("Plan around the 48 hours",
-             ol("<b>Pick a two-day window</b> when you'll be home with good internet. December 28 and 29 works for most people.",
+             ol("<b>Pick a two-day window</b> when you'll be home with good internet. December 28 and 29, a Monday and Tuesday, is a good choice.",
                 "<b>Finish everything else first.</b> Resume, city, posting. Only then apply.",
-                "<b>Check spam</b> within the hour. The posting itself warns that the email gets caught in filters.",
-                "<b>Take Suited the same evening,</b> rested. Answer as yourself. Part of it measures personality, and trying to game it makes your answers disagree with each other.",
+                "<b>Check spam</b> within the hour. The posting itself warns that the email may get caught there.",
+                "<b>Take Suited the same evening,</b> rested. Answer as yourself. Part of it measures personality, and trying to game it can make your answers contradict each other.",
                 "<b>Screenshot the completed page.</b>")
              + p("Doing this on January 3 leaves no room for anything to go wrong.")),
             ("Nine weeks changes the math",
-             p("Most bank programs run 10 weeks. This one runs 9. Same yearly rate, one less paycheck.")
+             p("Moelis, PJT and Guggenheim run 10 weeks. This one runs 9. That's one less week of pay.")
              + tbl(["", "9 weeks here", "10 weeks elsewhere"], [
                  ["Weekly pay at $110,000", "$2,115", "$2,115"],
                  ["Whole summer, before tax", "About $19,040", "About $21,150"],
@@ -578,7 +579,7 @@ GUIDES = [
              p("William Blair isn't on the stock market. Its postings say the firm is \"100% owned by active partners,\" the people still working there. It also does investment management and private wealth, not just banking. Use one of those facts and connect it to yourself.")
              + script_block("Example: why William Blair?", "\"I grew up around [my uncle's body shop], where the person who owned it was also the person fixing the car. You can tell the difference. William Blair is owned by the partners who do the work, and I'd like to learn from people with that much riding on it. I also want a team, not a pool, and here interns join one sector group from the start. I'd put [industrials] first because [I spent a summer in a parts warehouse].\"")
              + p(f"Keep the shape and lose the uncle, unless you have one. More help: {a('why-investment-banking-answer', 'why investment banking')}.")),
-            ("The summer 2027 job people scroll past",
+            ("The summer 2027 job that's easy to miss",
              p("The same careers page lists <b>Working in Technology, Agentic AI Development</b>, summer 2027, in Chicago. It pays $35 an hour for 12 weeks. At 40 hours a week that's $16,800. Interns build AI tools for people inside the firm.")
              + ul("It takes undergraduates graduating from December 2027 all the way to <b>June 2030</b>. So freshmen, sophomores and juniors all qualify.",
                   "You need to be in computer science, data science or a related major, and to know Python.",
@@ -596,7 +597,7 @@ GUIDES = [
             ("Where each year stands",
              "<h3>Class of 2029 (sophomores)</h3>" + p("Apply by December 30. If you went to the firm's Chicago event on November 19 and 20, you may already be fast-tracked to final rounds. If you didn't, you're in the main pool with everyone else.")
              + "<h3>Class of 2028 (juniors)</h3>" + p(f"No US banking seat for summer 2027 was listed. The tech job was. If you don't code, start with {a('baird-internship', 'Baird')} and other mid-size banks.")
-             + "<h3>Class of 2027 (seniors)</h3>" + p(f"The firm has a full-time analyst program that starts each July with four weeks of training, but no campus posting for it was up. The US analyst jobs on the board were marked experienced. Look at {a('full-time-investment-banking-recruiting', 'full-time recruiting')} and come back after a year somewhere else.")
+             + "<h3>Class of 2027 (seniors)</h3>" + p(f"The firm has a full-time analyst program that starts each July with four weeks of training, but no campus posting for it was up. The US banking analyst jobs on the board were marked experienced. Look at {a('full-time-investment-banking-recruiting', 'full-time recruiting')} and come back after a year somewhere else.")
              + "<h3>Class of 2030 (freshmen)</h3>" + p("Tech job if you code. If not, watch for next fall's fast-track event for sophomores. This year it was advertised on October 7.")
              + "<h3>Class of 2031 (high school seniors)</h3>" + p("Nothing here until you're enrolled in college. If anyone messages you offering a William Blair job on WhatsApp, Telegram or iMessage, it's a scam. The firm says it doesn't recruit that way.")),
             ("Similar banks for your list",
@@ -608,7 +609,7 @@ GUIDES = [
                 ("Private Capital Markets posting", WB + "5280561007", "what the group does"),
                 ("Secondary Advisory posting", WB + "5279425007", "what the group does"),
                 ("Working in Technology, undergraduate", WB + "5242282007", "$35 an hour, 12 weeks, graduation window, scam warning"),
-                ("William Blair job feed", "https://boards-api.greenhouse.io/v1/boards/williamblair/jobs?content=true", "all nine postings and their dates, checked December 21, 2026"),
+                ("William Blair job search", "https://www.williamblair.com/Careers/Job-Search", "the nine postings and the experienced roles, checked December 21, 2026"),
                 ("Investment banking campus page", "https://www.williamblair.com/en/Careers/Campus-Recruiting/Investment-Banking", "groups, July full-time start, four weeks of training"),
                 ("William Blair Investment Banking on LinkedIn", "https://www.linkedin.com/posts/william-blair-investment-banking_ready-to-accelerate-your-path-to-investment-activity-7513568988564455424-Bv5N", "November event and fast track"))),
         ],

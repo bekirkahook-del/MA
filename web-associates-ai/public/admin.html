@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Associates AI · Dashboard</title>
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<div id="login" class="login hidden">
+  <form class="login-card">
+    <div class="logo">W</div>
+    <h1>Web Associates AI</h1>
+    <p>Sign in to manage chatbots and prospects.</p>
+    <input type="password" name="password" placeholder="Admin password" autocomplete="current-password" required>
+    <button class="btn primary" type="submit">Sign in</button>
+    <div class="err"></div>
+  </form>
+</div>
+
+<div id="app" class="app hidden">
+  <aside>
+    <div class="brand"><div class="logo">W</div><div><b>Web Associates</b><span>AI Receptionist</span></div></div>
+    <nav>
+      <a href="#overview" data-tab="overview">Overview</a>
+      <a href="#prospects" data-tab="prospects">Prospects <em id="n-prospects"></em></a>
+      <a href="#clients" data-tab="clients">Client chatbots</a>
+      <a href="#conversations" data-tab="conversations">Conversations</a>
+      <a href="#leads" data-tab="leads">Leads <em id="n-leads"></em></a>
+      <a href="#offer" data-tab="offer">Offer &amp; setup</a>
+    </nav>
+    <div class="ai-status" id="ai-status"></div>
+    <button class="btn ghost small" id="logout">Sign out</button>
+  </aside>
+  <main id="view"></main>
+</div>
+
+<div id="drawer" class="drawer hidden" role="dialog" aria-modal="true">
+  <div class="drawer-bg" data-close></div>
+  <div class="drawer-panel"><button class="drawer-x" data-close aria-label="Close">×</button><div id="drawer-body"></div></div>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="/admin.js"></script>
+</body>
+</html>

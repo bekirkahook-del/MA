@@ -1,0 +1,19 @@
+{
+  "name": "web-associates-ai",
+  "version": "1.0.0",
+  "description": "Web Associates AI Receptionist: an embeddable website chatbot trained on each client's own site, plus a prospect pipeline that rebuilds a business's website for free with the chatbot installed.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "postgres": "^3.4.11",
+    "zod": "^4.6.7"
+  }
+}

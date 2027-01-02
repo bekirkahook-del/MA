@@ -1,6 +1,14 @@
 # Reevaluations (Bekir, Dec 14, 2026: "every time u fail u reevaluate")
 Newest on top. Every failure gets an entry the same run, before any other work continues.
 
+## 2027-01-01 HERMES: 2nd unlogged ElevenLabs burn (rethink)
+- Facts: Dec 31 02:53Z used 99,765; Jan 2 02:54Z used 106,382 (+6,617). credits-ledger.md Dec 31 - Jan 1 rows: 0, 0, 0. The Dec 30 7-day test ("used grows only by what the ledger logs") failed on day 2. BlueChip store videos (#tiktokshopfinds, voiced) started posting on our TikTok Dec 30-31; SHARED.md has no ElevenLabs line.
+- Root cause: [Likely] another business or session (store videos, or a project thread) uses the same ElevenLabs account and logs nowhere we read. [Certain] nothing in SHARED.md makes any business log or cap ElevenLabs spend.
+- One change: a PROPOSED line in SHARED.md: every business logs each ElevenLabs call in social/studio/credits-ledger.md with its business name, and the shared allowance formula covers all of them. Until approved, HERMES keeps measuring the gap every night.
+- 7-day test: by Jan 8 the daily used-minus-ledger gap is under 1,000.
+- Rethink (same failure 2x): with ~160/day left for 29 days, M&A Prep videos run on the January bank only; new voice work waits for the Jan 30 reset or an approved shared cap.
+- Plan updated: VIRAL.md ORDERS 4 (bank voices only).
+
 ## 2027-01-01 A scratch link named node_modules shipped with the guides deploy
 - **Facts:** the 7:41 PM deploy carried a symlink `node_modules -> /home/user/MA/node_modules`. Live functions were checked at once and all answered (the Stripe webhook still rejects a bad signature), because Netlify installs its own packages. In this container the next merge replaced the real folder with a link to itself and 45 tests failed.
 - **Root cause:** the staging script used `git add -A` inside a scratch worktree that held the link. `.gitignore` said `node_modules/`, which matches a folder and not a link. Tests ran before staging, never on the staged commit.

@@ -1,0 +1,258 @@
+{
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": null
+ },
+ "script": "Miami or Florida, which business school ranks higher? FIU and UCF, one twenty-nine. South Florida, one sixteen. Florida State, fifty-eight. Miami, thirty-nine. And number one? Florida. Tied for twenty-fourth in America, at six thousand four thirty-six a year in-state. Try Level 1 free: M and A Prep dot com slash play.",
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/backpack-dig-dorm.jpg",
+   "at": 0,
+   "move": "push",
+   "zoom": [
+    1.8,
+    1.0,
+    0.35,
+    1.3
+   ],
+   "act": "proud"
+  },
+  {
+   "type": "color",
+   "at": "w:FIU-0.05",
+   "board": "FIU \u00b7 UCF"
+  },
+  {
+   "type": "color",
+   "at": "w:South-0.05",
+   "board": "SOUTH FLORIDA"
+  },
+  {
+   "type": "color",
+   "at": "w:Florida#3-0.05",
+   "board": "FLORIDA STATE"
+  },
+  {
+   "type": "color",
+   "at": "w:Miami#2-0.05",
+   "board": "MIAMI"
+  },
+  {
+   "type": "color",
+   "at": "w:Florida#4-0.05",
+   "board": "FLORIDA \u00b7 #1 IN FLORIDA"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
+   "at": "w:Tied-0.05",
+   "move": "punch",
+   "punch": "w:America"
+  },
+  {
+   "type": "color",
+   "at": "w:6-0.05",
+   "board": "$6,436"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/send-proud-dorm.jpg",
+   "at": "w:Try-0.05",
+   "move": "push"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:FIU-0.05",
+   "lines": [
+    "Miami or Florida?",
+    "6 Florida schools in the top 129."
+   ],
+   "y": 1300,
+   "lint_ok": true,
+   "hide_captions": true
+  },
+  {
+   "kind": "text",
+   "from": "w:FIU-0.05",
+   "to": "w:South-0.05",
+   "lines": [
+    [
+     "T-129",
+     120,
+     "yel"
+    ],
+    [
+     "FIU \u00b7 UCF",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:South-0.05",
+   "to": "w:Florida#3-0.05",
+   "lines": [
+    [
+     "T-116",
+     120,
+     "yel"
+    ],
+    [
+     "SOUTH FLORIDA",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Florida#3-0.05",
+   "to": "w:Miami#2-0.05",
+   "lines": [
+    [
+     "T-58",
+     120,
+     "yel"
+    ],
+    [
+     "FLORIDA STATE",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Miami#2-0.05",
+   "to": "w:Florida#4-0.05",
+   "lines": [
+    [
+     "T-39",
+     120,
+     "yel"
+    ],
+    [
+     "MIAMI",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Florida#4-0.05",
+   "to": "w:Tied-0.05",
+   "lines": [
+    [
+     "T-24",
+     120,
+     "yel"
+    ],
+    [
+     "FLORIDA \u00b7 #1 IN FLORIDA",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:6-0.05",
+   "to": "w:Try-0.05",
+   "lines": [
+    [
+     "$6,436",
+     120,
+     "yel"
+    ],
+    [
+     "A YEAR IN-STATE AT UF",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 via Poets&Quants \u00b7 in-state tuition"
+  },
+  {
+   "kind": "text",
+   "from": "w:FIU-0.05",
+   "to": "end",
+   "lines": [
+    [
+     "Jake is fictional \u00b7 AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  },
+  {
+   "kind": "cta",
+   "from": "w:Try-0.05",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com/play",
+    "Level 1 \u00b7 5 min \u00b7 free to start"
+   ]
+  }
+ ],
+ "title": "Jake said Miami beats Florida. Florida is #1 in the state.",
+ "out": "out/v2-florida.mp4",
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "credits": {
+  "voice_est": 0,
+  "new_stills_est": 0,
+  "note": "voice paid (social/rankings/jan gs-florida take 2); count-rule line 'Florida has six on the list.' spliced out locally with ffmpeg (3.3-5.75 s)"
+ },
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:Florida#4+0.45",
+   "gain": 0.7
+  }
+ ],
+ "captions": {
+  "phrases": [
+   [
+    "M &A prep .com slash play",
+    "mnaprep.com/play"
+   ],
+   [
+    "m and a prep .com slash play",
+    "mnaprep.com/play"
+   ]
+  ],
+  "highlight": []
+ }
+}

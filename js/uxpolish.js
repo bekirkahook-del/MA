@@ -40,7 +40,7 @@
     if(isLoadingNote(root))list.push(root);
     if(root.querySelectorAll)root.querySelectorAll("p.note").forEach(function(p){if(isLoadingNote(p))list.push(p)});
     list.forEach(function(p){
-      if(p.closest("#authBox,.auth"))return; /* keep "Signed in. Loading…" style messages */
+      if(!p.parentNode||p.closest("#authBox,.auth"))return; /* detached already, or a "Signed in. Loading…" style message */
       p.outerHTML=skeleton(4);
     });
   }

@@ -1,6 +1,15 @@
 # Reevaluations (Bekir, Dec 14, 2026: "every time u fail u reevaluate")
 Newest on top. Every failure gets an entry the same run, before any other work continues.
 
+## 2027-01-01 Noon video lost to the permission prompt again, and no run said "failed"
+- Facts: gs-tied-83 passed at 95 at 4:46 AM ET, was hosted, and the first createScheduledPost stopped on a permission prompt (rule source: the Metricool connector's tool setting). APOLLO's session still shows "Waiting on permission" at 5:45 PM. ATHENA made the same call at 5:18 AM and it went through with no prompt, so the prompt is not there every time. FINISHER said "nothing pending" from 8:25 AM on, because APOLLO had pushed nothing. APOLLO's task still says SUCCEEDED.
+- Later: the prompt was cleared about 6:30 PM and APOLLO posted the video at 8:30 PM. Jan 2, 4:44 AM: the same prompt froze APOLLO again (gs-texas, judge 100, nothing on main), while ATHENA booked 6 PM with no prompt. Two days running it hit only APOLLO's session.
+- Root cause: [Certain] the prompt froze the run; [Certain] nothing was on main, so the rescue run could not see it; [Certain] the task status only reports the wake. [Guessing] why the prompt comes and goes. This corrects the Dec 31 entry below for this day: it was the prompt, not a worker restart.
+- Why the Dec 28 fix missed: READY.md before the call was a written rule, and APOLLO skipped it.
+- One change, in code: `vstudio schedule` pushes the plan to main before it prints a create call and refuses if the push fails. `vstudio slots` + the slot-watch workflow mark an empty slot FAILED. A fresh session per fire is not the cure for the prompt: the tool setting applies there too.
+- Still open: the Metricool "create scheduled post" tool setting at claude.ai/customize/connectors. Only the account owner can change it.
+- 7-day test, Jan 2-8: 0 passed videos lost (a freeze costs at most the wait for FINISHER), and every empty slot has a SLOT FAILED line.
+
 ## 2027-01-01 HERMES: 2nd unlogged ElevenLabs burn (rethink)
 - Facts: Dec 31 02:53Z used 99,765; Jan 2 02:54Z used 106,382 (+6,617). credits-ledger.md Dec 31 - Jan 1 rows: 0, 0, 0. The Dec 30 7-day test ("used grows only by what the ledger logs") failed on day 2. BlueChip store videos (#tiktokshopfinds, voiced) started posting on our TikTok Dec 30-31; SHARED.md has no ElevenLabs line.
 - Root cause: [Likely] another business or session (store videos, or a project thread) uses the same ElevenLabs account and logs nowhere we read. [Certain] nothing in SHARED.md makes any business log or cap ElevenLabs spend.

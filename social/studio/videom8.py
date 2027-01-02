@@ -103,6 +103,7 @@ sys.exit(main(sys.argv[1:]))
   python3 social/studio/vstudio judge     <DATE/v1 folder> '<json>'          save a judge's answer, show the verdict
   python3 social/studio/vstudio schedule  <DATE/v1 folder> [--media <url>] [--at HH:MM] [--date D]  restart-proof posting: the next call to make
   python3 social/studio/vstudio pending   [--hook]             judged or half-scheduled videos still missing a network: finish these FIRST
+  python3 social/studio/vstudio slots     [YYYY-MM-DD] [--log] did the noon and 6 PM videos get booked? empty slot = FAILED, exit 1
   python3 social/studio/vstudio posted    <DATE/v1 folder> tiktok=<id> ...   mark it scheduled
   python3 social/studio/vstudio faces     <still.jpg> [out.jpg]              draw a still's face box to check it by eye
   python3 social/studio/vstudio check     <video.mp4>          QA only
@@ -114,8 +115,8 @@ sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) 
 
 
 def main(argv):
-    cmds = ('next', 'pick', 'preflight', 'stills', 'build', 'plan', 'hear', 'brief', 'judge', 'posted', 'faces', 'check', 'ahead', 'schedule', 'pending')
-    if not argv or argv[0] not in cmds or (len(argv) < 2 and argv[0] not in ('stills', 'pending')):
+    cmds = ('next', 'pick', 'preflight', 'stills', 'build', 'plan', 'hear', 'brief', 'judge', 'posted', 'faces', 'check', 'ahead', 'schedule', 'pending', 'slots')
+    if not argv or argv[0] not in cmds or (len(argv) < 2 and argv[0] not in ('stills', 'pending', 'slots')):
         print(__doc__); return 2
     cmd, args = argv[0], [a for a in argv[1:] if not a.startswith('--')]
     path = args[0] if args else None
@@ -148,8 +149,25 @@ def main(argv):
         if opt('--media'):
             schedule.write_plan(folder, opt('--media'), day=opt('--date'), at=opt('--at'))
         net, text = schedule.next_step(folder)
+        if net and net != 'host' and '--no-save' not in argv:   # Jan 1: on main first, so another session can finish it
+            ok, why = schedule.save(folder, f'{os.path.relpath(folder)}: judged, hosted, plan saved before posting')
+            if not ok:
+                print(f'NOT SAVED TO MAIN ({why}). Fix that and run this again: the create call is printed only once the plan '
+                      f'is on main, because a create can stop on a permission prompt for hours. (--no-save skips this.)')
+                return 4
         print(text)
         return 0
+    if cmd == 'slots':
+        import datetime, schedule
+        from zoneinfo import ZoneInfo
+        root = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'godsquad')
+        day = path or datetime.datetime.now(ZoneInfo(schedule.TZ)).date().isoformat()
+        rows = schedule.slots(root, day)
+        for kind, st, what in rows:
+            print(f'{day} {schedule.SLOTS[kind]} ET {kind}: {st}   {what}')
+        if '--log' in argv:   # logs each empty slot once, but stays red while it is empty
+            schedule.log_failed(os.path.join(root, 'runs.log'), day, rows)
+        return 1 if any(st == 'FAILED' for _, st, _ in rows) else 0
     if cmd == 'check':
         import vqa
         r = vqa.check(path)
@@ -166,7 +184,12 @@ def main(argv):
         if cmd == 'brief':
             print(pipeline.brief(path)); return 0
         if cmd == 'posted':
-            print('scheduled:', pipeline.posted(path, args[1:])); return 0
+            print('scheduled:', pipeline.posted(path, args[1:]))
+            if '--no-save' not in argv:
+                import schedule
+                ok, why = schedule.save(path, f'{os.path.relpath(path)}: posted {" ".join(args[1:])}')
+                print('saved to main' if ok else f'NOT SAVED TO MAIN ({why}): commit and push this folder now')
+            return 0
         text = args[1] if len(args) > 1 else sys.stdin.read()
         b, n, pts = pipeline.save_judge(path, open(text).read() if os.path.exists(text) else text)
         print(f'judge {n} on build {b}: {pts}/100')
@@ -3524,7 +3547,7 @@ spec.json `"mna_prep": false` keeps a general finance or market video off it (co
     python3 social/studio/vstudio schedule social/godsquad/2026-12-29/v1 --media https://... [--date 2026-12-29] [--at 12:00]
     python3 social/studio/vstudio schedule social/godsquad/2026-12-29/v1          # what is still pending
 """
-import datetime, json, os, re, sys
+import datetime, glob, json, os, re, subprocess, sys
 
 sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from copygate import networks  # noqa: E402
@@ -3705,6 +3728,122 @@ def next_step(folder):
     return net, (f'{len(left)} left ({", ".join(left)}). {check}\nTHEN createScheduledPost (only {net}, alone):\n'
                  + json.dumps(c, ensure_ascii=False, indent=1)
                  + f'\nTHEN at once: vstudio posted {folder} {net}=<id>')
+
+
+# ---------------------------------------------------------------- saved before posted (Jan 1, 2027)
+# Jan 1 the noon video passed at 95 and was hosted at 4:46 AM, then createScheduledPost stopped on a permission
+# prompt nobody answered. Nothing had been pushed, so the hourly FINISHER (another session, reads main) saw
+# "nothing pending" until the slot was gone. So the plan goes to main BEFORE the first create call is printed.
+
+def save(folder, msg, run=subprocess.run):
+    """Commit this video's folder and push it to main. (ok, text). Only main is pushed: other branches are left alone."""
+    try:
+        return _save(folder, msg, run)
+    except (OSError, subprocess.TimeoutExpired) as e:   # no git, or a pull/push that hangs: say so, never crash the posting step
+        try:
+            run(['git', '-C', os.path.abspath(folder), 'rebase', '--abort'], capture_output=True, text=True, timeout=30)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+        return False, f'git did not finish: {e}'[:300]
+
+
+def _save(folder, msg, run):
+    folder = os.path.abspath(folder)
+    def git(*a):
+        return run(['git', '-C', folder, *a], capture_output=True, text=True, timeout=120)
+    b = git('rev-parse', '--abbrev-ref', 'HEAD')
+    if b.returncode:
+        return False, 'not a git folder'
+    if b.stdout.strip() != 'main':
+        return False, f'on branch {b.stdout.strip()}, not main'
+    r = git('add', '--', '.')
+    if r.returncode:
+        return False, r.stderr.strip()[-300:]
+    if git('diff', '--cached', '--quiet', '--', '.').returncode:
+        r = git('commit', '-qm', msg, '--', '.')
+        if r.returncode:
+            return False, (r.stderr or r.stdout).strip()[-300:]
+    for _ in range(4):
+        r = git('pull', '-q', '--rebase', '--autostash', 'origin', 'main')
+        if r.returncode:
+            git('rebase', '--abort')
+            continue
+        r = git('push', '-q', 'origin', 'HEAD:main')
+        if not r.returncode:
+            return True, 'on main'
+    return False, r.stderr.strip()[-300:]
+
+
+# ---------------------------------------------------------------- was every slot filled? (Jan 1, 2027)
+# A scheduled task says "succeeded" as soon as it wakes its session, even if the video never posts.
+# This reads the folders instead and calls an empty slot what it is: FAILED.
+
+def _why(folder):
+    for name, text in (('schedule.json', 'passed and hosted, but the posts were never made'),
+                       ('builds.json', 'built, never booked'), ('spec.json', 'written, never built (or the build was never pushed)')):
+        if os.path.exists(os.path.join(folder, name)):
+            return text
+    return 'no script'
+
+
+def slots(root, day, now=None, grace=30):
+    """[(kind, 'ok'|'held'|'FAILED'|'later', text)] for the noon and 6 PM video of one New York day."""
+    from zoneinfo import ZoneInfo
+    now = now or datetime.datetime.now(ZoneInfo(TZ))
+    d0 = datetime.date.fromisoformat(day)
+    out = []
+    for kind, at in SLOTS.items():
+        slot = datetime.datetime.fromisoformat(f'{day}T{at}:00').replace(tzinfo=ZoneInfo(TZ))
+        if now < slot + datetime.timedelta(minutes=grace):
+            out.append((kind, 'later', f'{at} not due yet')); continue
+        best, text = 'FAILED', ''
+        for back in range(-7, 8):   # a video moved from another day can fill this slot
+            d = (d0 + datetime.timedelta(days=back)).isoformat()
+            for f in sorted(glob.glob(os.path.join(root, d, kind + '*'))):
+                if not os.path.isdir(f):
+                    continue
+                ids = _load(os.path.join(f, 'posted.json'), {}) or {}
+                plan = _load(plan_path(f)) or {}
+                if (ids.get('moved_to') or plan.get('day') or d) != day:
+                    continue
+                if d != day and not ids.get('moved_to') and abs((when_of(plan, next(iter(plan['calls']))) - slot).total_seconds()) > 3600:
+                    continue   # yesterday's late video at 3 PM does not fill today's noon
+                left = [n for n in nets_of(f) if not ids.get(n)]
+                rel = f'{d}/{os.path.basename(f)}'
+                if not left:
+                    best, text = 'ok', f'{rel} booked on every network'
+                elif best == 'FAILED' and (ids.get('held') or _held(f)):
+                    best, text = 'held', f'{rel} held on purpose'
+                elif best == 'FAILED':
+                    some = len(left) < len(nets_of(f))
+                    text = f'{rel}: ' + (f'missing on {", ".join(left)}' if some else _why(f))
+        out.append((kind, best, text or 'no video folder for this slot'))
+    return out
+
+
+def _held(folder):
+    p = os.path.join(folder, 'report.md')
+    if not os.path.exists(p):
+        return False
+    with open(p) as f:
+        return bool(re.search(r'\bHELD\b', f.read(900)))
+
+
+def log_failed(log, day, rows):
+    """One FAILED line per empty slot in runs.log, once. Returns the new lines."""
+    old = ''
+    if os.path.exists(log):
+        with open(log) as f:
+            old = f.read()
+    new = []
+    for kind, st, text in rows:
+        key = f'SLOT FAILED {day} {SLOTS[kind]}'
+        if st == 'FAILED' and key not in old:
+            new.append(f'{key} ET ({kind}): {text}')
+    if new:
+        with open(log, 'a') as f:
+            f.write(('' if not old or old.endswith('\n') else '\n') + '\n'.join(new) + '\n')
+    return new
 
 #@@ FILE vstudio/test_vstudio.py
 """python3 social/studio/vstudio/test_vstudio.py     (about 15 s, no render, no network, no credits)"""
@@ -4273,6 +4412,140 @@ class CardPop(unittest.TestCase):
         a = np.asarray(gfx.card_notif(t, who='x', msg='y'))
         b = np.asarray(gfx.card_notif(t + 1.0, who='x', msg='y'))
         self.assertTrue((a == b).all())
+
+
+class SavedBeforePosted(unittest.TestCase):
+    """Jan 1, 2027: a create call froze on a prompt and nothing was on main, so nobody could finish the noon video."""
+    def write(self, p, text):
+        with open(p, 'w') as f:
+            f.write(text)
+
+    def repo(self, r):
+        import subprocess
+        g = lambda *a: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *a], check=True, capture_output=True, text=True).stdout
+        o, w = os.path.join(r, 'o.git'), os.path.join(r, 'w')
+        g('init', '-q', '--bare', '-b', 'main', o); g('clone', '-q', o, w)
+        g('-C', w, 'config', 'user.name', 't'); g('-C', w, 'config', 'user.email', 't@t')
+        g('-C', w, 'checkout', '-q', '-B', 'main')
+        self.write(os.path.join(w, 'other.txt'), 'a'); g('-C', w, 'add', '.'); g('-C', w, 'commit', '-qm', 'x'); g('-C', w, 'push', '-q', 'origin', 'main')
+        d = os.path.join(w, '2026-12-29', 'v1'); os.makedirs(d)
+        self.write(os.path.join(d, 'caption.txt'), 'a\nmnaprep.com/play')
+        return g, o, w, d
+
+    def test_plan_reaches_main(self):
+        import schedule
+        with tempfile.TemporaryDirectory() as r:
+            g, o, w, d = self.repo(r)
+            schedule.write_plan(d, 'https://x/v.mp4')
+            self.write(os.path.join(w, 'other.txt'), 'mid-edit')       # someone else's unsaved work stays unsaved
+            self.assertEqual(schedule.save(d, 'plan'), (True, 'on main'))
+            files = g('-C', o, 'ls-tree', '-r', '--name-only', 'main')
+            self.assertIn('2026-12-29/v1/schedule.json', files)
+            self.assertEqual(g('-C', o, 'show', 'main:other.txt'), 'a')
+            self.assertEqual(open(os.path.join(w, 'other.txt')).read(), 'mid-edit')
+
+    def test_failed_push_or_branch_is_not_saved(self):
+        import schedule, shutil
+        with tempfile.TemporaryDirectory() as r:
+            g, o, w, d = self.repo(r)
+            shutil.move(o, o + '.gone')
+            self.assertFalse(schedule.save(d, 'plan')[0])
+            shutil.move(o + '.gone', o)
+            g('-C', w, 'checkout', '-qb', 'claude/x')
+            self.assertFalse(schedule.save(d, 'plan')[0])
+            self.assertNotIn('claude/x', g('-C', o, 'branch'))
+
+    def test_missing_or_hung_git_is_reported_not_raised(self):
+        import schedule, subprocess
+        def gone(*a, **k): raise FileNotFoundError('git')
+        def hung(cmd, **k):
+            if 'pull' in cmd: raise subprocess.TimeoutExpired(cmd, 120)
+            return subprocess.CompletedProcess(cmd, 0, 'main\n', '')
+        for run in (gone, hung):
+            ok, why = schedule.save('/tmp', 'plan', run=run)
+            self.assertFalse(ok); self.assertIn('git did not finish', why)
+
+    def test_create_call_is_printed_only_after_saving(self):
+        import contextlib, importlib.util, io, schedule
+        from unittest import mock
+        sp = importlib.util.spec_from_file_location('vs_main', os.path.join(os.path.dirname(os.path.abspath(__file__)), '__main__.py'))
+        m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+        with tempfile.TemporaryDirectory() as r:
+            d = os.path.join(r, '2026-12-29', 'v1'); os.makedirs(d)
+            self.write(os.path.join(d, 'caption.txt'), 'a\nmnaprep.com/play')
+            for ok, code in ((False, 4), (True, 0)):
+                out = io.StringIO()
+                with mock.patch.object(schedule, 'save', return_value=(ok, 'x')), contextlib.redirect_stdout(out):
+                    self.assertEqual(m.main(['schedule', d, '--media', 'https://x/v.mp4']), code)
+                self.assertEqual('THEN createScheduledPost' in out.getvalue(), ok)
+
+
+class Slots(unittest.TestCase):
+    """An empty slot is FAILED, whatever the scheduled task says."""
+    def at(self, h, mi=0):
+        import datetime
+        from zoneinfo import ZoneInfo
+        return datetime.datetime(2027, 1, 1, h, mi, tzinfo=ZoneInfo('America/New_York'))
+
+    def put(self, r, day, kind, **files):
+        d = os.path.join(r, day, kind); os.makedirs(d, exist_ok=True)
+        for k, v in files.items():
+            json.dump(v, open(os.path.join(d, k + '.json'), 'w'))
+        return d
+
+    def st(self, r, now):
+        import schedule
+        return {k: (s, t) for k, s, t in schedule.slots(r, '2027-01-01', now=now)}
+
+    ALL = {'tiktok': '1', 'instagram': '2', 'facebook': '3'}
+
+    def test_empty_noon_fails_and_six_waits(self):
+        with tempfile.TemporaryDirectory() as r:
+            self.put(r, '2027-01-01', 'v1', spec={'title': 'T'})
+            self.assertEqual(self.st(r, self.at(12, 10))['v1'][0], 'later')
+            s = self.st(r, self.at(12, 45))
+            self.assertEqual((s['v1'][0], s['v2'][0]), ('FAILED', 'later'))
+            self.assertIn('never built', s['v1'][1])
+
+    def test_booked_partial_sibling_moved(self):
+        with tempfile.TemporaryDirectory() as r:
+            self.put(r, '2027-01-01', 'v1', posted={'tiktok': '1'})
+            self.put(r, '2027-01-01', 'v2')
+            self.put(r, '2027-01-01', 'v2-sat', posted=self.ALL)
+            s = self.st(r, self.at(19))
+            self.assertEqual((s['v1'][0], s['v2'][0]), ('FAILED', 'ok'))
+            self.assertIn('instagram, facebook', s['v1'][1])
+            self.put(r, '2026-12-30', 'v1', posted={**self.ALL, 'moved_to': '2027-01-01'})
+            self.assertEqual(self.st(r, self.at(19))['v1'][0], 'ok')
+            self.put(r, '2026-12-30', 'v1', posted={**self.ALL, 'moved_to': '2027-01-02'})
+            self.assertEqual(self.st(r, self.at(19))['v1'][0], 'FAILED')
+
+    def test_late_video_from_yesterday_does_not_fill_noon(self):
+        import schedule
+        with tempfile.TemporaryDirectory() as r:
+            d = self.put(r, '2026-12-31', 'v1', posted=self.ALL)
+            for at, want in (('15:00', 'FAILED'), ('12:00', 'ok')):
+                json.dump(schedule.build_plan(d, 'u', day='2027-01-01', at=at, caption='a'), open(os.path.join(d, 'schedule.json'), 'w'))
+                self.assertEqual(self.st(r, self.at(13))['v1'][0], want)
+
+    def test_log_stays_red_while_the_slot_is_empty(self):
+        import contextlib, importlib.util, io, schedule
+        from unittest import mock
+        sp = importlib.util.spec_from_file_location('vs_main', os.path.join(os.path.dirname(os.path.abspath(__file__)), '__main__.py'))
+        m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+        for rows, code in (([('v1', 'FAILED', 'x')], 1), ([('v1', 'ok', 'x')], 0)):
+            with mock.patch.object(schedule, 'slots', return_value=rows), mock.patch.object(schedule, 'log_failed', return_value=[]), \
+                 contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(m.main(['slots', '2027-01-01', '--log']), code)
+
+    def test_logged_once(self):
+        import schedule
+        with tempfile.TemporaryDirectory() as r:
+            log = os.path.join(r, 'runs.log'); open(log, 'w').write('old')
+            rows = schedule.slots(r, '2027-01-01', now=self.at(12, 45))
+            self.assertEqual(len(schedule.log_failed(log, '2027-01-01', rows)), 1)
+            self.assertEqual(schedule.log_failed(log, '2027-01-01', rows), [])
+            self.assertTrue(open(log).read().startswith('old\nSLOT FAILED 2027-01-01 12:00 ET'))
 
 
 class Pending(unittest.TestCase):

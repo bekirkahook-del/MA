@@ -566,6 +566,140 @@ class CardPop(unittest.TestCase):
         self.assertTrue((a == b).all())
 
 
+class SavedBeforePosted(unittest.TestCase):
+    """Jan 1, 2027: a create call froze on a prompt and nothing was on main, so nobody could finish the noon video."""
+    def write(self, p, text):
+        with open(p, 'w') as f:
+            f.write(text)
+
+    def repo(self, r):
+        import subprocess
+        g = lambda *a: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *a], check=True, capture_output=True, text=True).stdout
+        o, w = os.path.join(r, 'o.git'), os.path.join(r, 'w')
+        g('init', '-q', '--bare', '-b', 'main', o); g('clone', '-q', o, w)
+        g('-C', w, 'config', 'user.name', 't'); g('-C', w, 'config', 'user.email', 't@t')
+        g('-C', w, 'checkout', '-q', '-B', 'main')
+        self.write(os.path.join(w, 'other.txt'), 'a'); g('-C', w, 'add', '.'); g('-C', w, 'commit', '-qm', 'x'); g('-C', w, 'push', '-q', 'origin', 'main')
+        d = os.path.join(w, '2026-12-29', 'v1'); os.makedirs(d)
+        self.write(os.path.join(d, 'caption.txt'), 'a\nmnaprep.com/play')
+        return g, o, w, d
+
+    def test_plan_reaches_main(self):
+        import schedule
+        with tempfile.TemporaryDirectory() as r:
+            g, o, w, d = self.repo(r)
+            schedule.write_plan(d, 'https://x/v.mp4')
+            self.write(os.path.join(w, 'other.txt'), 'mid-edit')       # someone else's unsaved work stays unsaved
+            self.assertEqual(schedule.save(d, 'plan'), (True, 'on main'))
+            files = g('-C', o, 'ls-tree', '-r', '--name-only', 'main')
+            self.assertIn('2026-12-29/v1/schedule.json', files)
+            self.assertEqual(g('-C', o, 'show', 'main:other.txt'), 'a')
+            self.assertEqual(open(os.path.join(w, 'other.txt')).read(), 'mid-edit')
+
+    def test_failed_push_or_branch_is_not_saved(self):
+        import schedule, shutil
+        with tempfile.TemporaryDirectory() as r:
+            g, o, w, d = self.repo(r)
+            shutil.move(o, o + '.gone')
+            self.assertFalse(schedule.save(d, 'plan')[0])
+            shutil.move(o + '.gone', o)
+            g('-C', w, 'checkout', '-qb', 'claude/x')
+            self.assertFalse(schedule.save(d, 'plan')[0])
+            self.assertNotIn('claude/x', g('-C', o, 'branch'))
+
+    def test_missing_or_hung_git_is_reported_not_raised(self):
+        import schedule, subprocess
+        def gone(*a, **k): raise FileNotFoundError('git')
+        def hung(cmd, **k):
+            if 'pull' in cmd: raise subprocess.TimeoutExpired(cmd, 120)
+            return subprocess.CompletedProcess(cmd, 0, 'main\n', '')
+        for run in (gone, hung):
+            ok, why = schedule.save('/tmp', 'plan', run=run)
+            self.assertFalse(ok); self.assertIn('git did not finish', why)
+
+    def test_create_call_is_printed_only_after_saving(self):
+        import contextlib, importlib.util, io, schedule
+        from unittest import mock
+        sp = importlib.util.spec_from_file_location('vs_main', os.path.join(os.path.dirname(os.path.abspath(__file__)), '__main__.py'))
+        m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+        with tempfile.TemporaryDirectory() as r:
+            d = os.path.join(r, '2026-12-29', 'v1'); os.makedirs(d)
+            self.write(os.path.join(d, 'caption.txt'), 'a\nmnaprep.com/play')
+            for ok, code in ((False, 4), (True, 0)):
+                out = io.StringIO()
+                with mock.patch.object(schedule, 'save', return_value=(ok, 'x')), contextlib.redirect_stdout(out):
+                    self.assertEqual(m.main(['schedule', d, '--media', 'https://x/v.mp4']), code)
+                self.assertEqual('THEN createScheduledPost' in out.getvalue(), ok)
+
+
+class Slots(unittest.TestCase):
+    """An empty slot is FAILED, whatever the scheduled task says."""
+    def at(self, h, mi=0):
+        import datetime
+        from zoneinfo import ZoneInfo
+        return datetime.datetime(2027, 1, 1, h, mi, tzinfo=ZoneInfo('America/New_York'))
+
+    def put(self, r, day, kind, **files):
+        d = os.path.join(r, day, kind); os.makedirs(d, exist_ok=True)
+        for k, v in files.items():
+            json.dump(v, open(os.path.join(d, k + '.json'), 'w'))
+        return d
+
+    def st(self, r, now):
+        import schedule
+        return {k: (s, t) for k, s, t in schedule.slots(r, '2027-01-01', now=now)}
+
+    ALL = {'tiktok': '1', 'instagram': '2', 'facebook': '3'}
+
+    def test_empty_noon_fails_and_six_waits(self):
+        with tempfile.TemporaryDirectory() as r:
+            self.put(r, '2027-01-01', 'v1', spec={'title': 'T'})
+            self.assertEqual(self.st(r, self.at(12, 10))['v1'][0], 'later')
+            s = self.st(r, self.at(12, 45))
+            self.assertEqual((s['v1'][0], s['v2'][0]), ('FAILED', 'later'))
+            self.assertIn('never built', s['v1'][1])
+
+    def test_booked_partial_sibling_moved(self):
+        with tempfile.TemporaryDirectory() as r:
+            self.put(r, '2027-01-01', 'v1', posted={'tiktok': '1'})
+            self.put(r, '2027-01-01', 'v2')
+            self.put(r, '2027-01-01', 'v2-sat', posted=self.ALL)
+            s = self.st(r, self.at(19))
+            self.assertEqual((s['v1'][0], s['v2'][0]), ('FAILED', 'ok'))
+            self.assertIn('instagram, facebook', s['v1'][1])
+            self.put(r, '2026-12-30', 'v1', posted={**self.ALL, 'moved_to': '2027-01-01'})
+            self.assertEqual(self.st(r, self.at(19))['v1'][0], 'ok')
+            self.put(r, '2026-12-30', 'v1', posted={**self.ALL, 'moved_to': '2027-01-02'})
+            self.assertEqual(self.st(r, self.at(19))['v1'][0], 'FAILED')
+
+    def test_late_video_from_yesterday_does_not_fill_noon(self):
+        import schedule
+        with tempfile.TemporaryDirectory() as r:
+            d = self.put(r, '2026-12-31', 'v1', posted=self.ALL)
+            for at, want in (('15:00', 'FAILED'), ('12:00', 'ok')):
+                json.dump(schedule.build_plan(d, 'u', day='2027-01-01', at=at, caption='a'), open(os.path.join(d, 'schedule.json'), 'w'))
+                self.assertEqual(self.st(r, self.at(13))['v1'][0], want)
+
+    def test_log_stays_red_while_the_slot_is_empty(self):
+        import contextlib, importlib.util, io, schedule
+        from unittest import mock
+        sp = importlib.util.spec_from_file_location('vs_main', os.path.join(os.path.dirname(os.path.abspath(__file__)), '__main__.py'))
+        m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+        for rows, code in (([('v1', 'FAILED', 'x')], 1), ([('v1', 'ok', 'x')], 0)):
+            with mock.patch.object(schedule, 'slots', return_value=rows), mock.patch.object(schedule, 'log_failed', return_value=[]), \
+                 contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(m.main(['slots', '2027-01-01', '--log']), code)
+
+    def test_logged_once(self):
+        import schedule
+        with tempfile.TemporaryDirectory() as r:
+            log = os.path.join(r, 'runs.log'); open(log, 'w').write('old')
+            rows = schedule.slots(r, '2027-01-01', now=self.at(12, 45))
+            self.assertEqual(len(schedule.log_failed(log, '2027-01-01', rows)), 1)
+            self.assertEqual(schedule.log_failed(log, '2027-01-01', rows), [])
+            self.assertTrue(open(log).read().startswith('old\nSLOT FAILED 2027-01-01 12:00 ET'))
+
+
 class Pending(unittest.TestCase):
     """A restart must never leave a half-scheduled video unnoticed (Dec 29: two 6 PM slots lost)."""
     def setUp(self):

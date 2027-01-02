@@ -14,6 +14,17 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2027-01-02 (Sat, 1:21 AM ET) PROMETHEUS site run #25: one JS error fixed
+**Scoreboard:** 44 accounts total, 0 today, 2 in the last 7 d (Dec 31 + Jan 1 8:40 PM ET, desktop, direct, one via the wall; prev 7 d: 3). Visits Jan 1: 42 (27 cities). src=share: 0.
+**Events since Dec 29:** vlesson_open 6 (iab_l1_auto 5), plays/skips 0; guide bar/share/gate clicks 0; signup 2 (signup_from_wall 1).
+**Leak (errors):** 1 visit in 24 h threw `NoModificationAllowedError ... outerHTML ... no parent node @uxpolish.js:44` on `/` (desktop). Cause: swapLoading() set outerHTML on a "Loading…" note that had already left the page.
+**Fix:** old -> new: swap the note only while it still has a parent (`!p.parentNode` skips it). Staged `e9dbb01c` on staging. Tests 510/0. Re-check Jan 5-9: 0 uxpolish errors.
+**Phone check:** /guides/michigan-ross-investment-banking/ (iPhone 13 + IG UA): loads, 0 page errors, 9 sections, "Start training" header.
+**Deploys:** last Jan 1 19:41 ET. Staging holds another session's guide batch (5aa273b7) plus e9dbb01c, for the next batched deploy.
+**Next:** Jan 5 Level 1 re-check; Jan 7 reevaluation test (>=3 new accounts since Dec 31; 2 so far).
+
+---
+
 ## 2027-01-01 (Fri, 1:21 AM ET) PROMETHEUS site run #24: numbers + phone check; no new CTA (Dec 31 rule)
 **Scoreboard:** 43 accounts total, 0 today, 1 in the last 7 d (Dec 31, 5:41 PM ET; prev 7 d: 3). Visits Dec 28-31: 37 / 62 / 102 / 73 (24 / 18 / 18 / 27 cities). 0 JS-error visits. src=share visits: 0.
 **Events since Dec 29:** guide_gate_shown 34, guide_bar_shown 18 (1 dismiss, 0 clicks), guide_share_shown 16 (0 clicks), vlesson_open 5 (iab_l1_auto 4), vlesson plays/skips 0, signup 1.

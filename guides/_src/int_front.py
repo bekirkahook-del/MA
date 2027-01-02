@@ -158,6 +158,7 @@ GUIDES = [
              p("Large banks filled this class long ago. Morgan Stanley's 2027 window ran January 1 to February 15, 2026. But late seats are real. These were still up on the firms' own job sites on January 2, 2027:")
              + tbl(["Seat", "Date", "Who it fits"], [
                  ["KeyBanc Capital Markets, technology banking, Charlotte", "Job site shows January 4, 2027 as the end date. Apply by January 3", "Graduating by May 2028. 3.5 GPA minimum. No visa sponsorship"],
+                 ["<a href=\"https://jobs.scotiabank.com/job/Houston-2027-Investment-Banking-Summer-Analyst%2C-Energy-TX-78234/609157917/\" rel=\"noopener\">Scotiabank, energy banking</a>, Houston", "No close date shown", "Graduating December 2027 to July 2028. $110,000 annualized, about $2,115 a week. A real deal team at a large bank, so send it first"],
                  ["Houlihan Lokey, business services banking, Atlanta", "No close date shown", "Class of 2028"],
                  ["FT Partners, special executions group, New York", "Posted December 7, 2026. No close date shown", "Graduating December 2027 to June 2028, with SQL or Python"],
                  ["Mizuho, global transaction banking, New York", "Ends January 15, 2027", "Spring 2028 graduates, 3.5 GPA minimum. $35 an hour. Corporate clients, not M&amp;A"],
@@ -212,6 +213,7 @@ GUIDES = [
                 (*LAZ_MA, "pay, last day January 14"),
                 ("Morgan Stanley 2027 IB summer analyst, AnitaB job board copy", "https://jobs.anitab.org/companies/morgan-stanley/jobs/64372993-2027-investment-banking-summer-analyst-program-united-states", "window, GPA, pay"),
                 ("Houlihan Lokey, 2027 summer financial analyst, Atlanta", "https://hl.wd1.myworkdayjobs.com/en-US/Campus/job/XMLNAME-2027-Investment-Banking-Summer-Financial-Analyst--Class-of-2028----Atlanta-Business-Services_R2863"),
+                ("Scotiabank, 2027 investment banking summer analyst, energy, Houston", "https://jobs.scotiabank.com/job/Houston-2027-Investment-Banking-Summer-Analyst%2C-Energy-TX-78234/609157917/", "pay and graduation dates"),
                 ("KeyBanc Capital Markets, 2027 summer analyst, Charlotte", "https://keybank.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/Charlotte-NC/XMLNAME-2027-KBCM-Investment-Banking-Summer-Analyst---Charlotte--NC_R-37713", "pay, GPA, end date"),
                 ("FT Partners, 2027 Special Executions Group", "https://job-boards.greenhouse.io/financialtechnologypartners/jobs/8975523002"),
                 ("Mizuho, 2027 Global Transaction Banking summer analyst", "https://mizuho.wd1.myworkdayjobs.com/en-US/Mizuho_Confidential/job/XMLNAME-2027-Banking-Summer-Analyst--NY----Global-Transaction-Banking_R7632", "pay, GPA, January 15 end date"),

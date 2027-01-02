@@ -130,6 +130,15 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 ## Trend radar = PYTHIA (Bekir, Dec 17, 2026: "build out a trend bot", "that knows a trend before it peaks, scan all of social media")
 - `social/godsquad/trends/radar.mjs` calls each finance topic's spot on its S-curve (EARLY = ride now, LAST CALL = peak close, PEAK/FADING = too late) from 10 free sources + vidIQ. Samples every 2 h (GitHub Action `trend-radar.yml`) + scheduled task "God Squad: PYTHIA" 3:17 AM ET. Writes `social/godsquad/trends/RADAR.md`; ZEUS reads it first. Lives under social/ so its pushes never cost Netlify credits. Docs: `social/godsquad/trends/README.md`. Tests: `tests/trends.test.mjs`.
 
+## Internship, search fund and firm guides (Dec 22, 2026; shipped Jan 2, 2027)
+- Bekir: "build out guides for all internships and search funds", "think of what seniors-juniors want", "any age from 17-21 should be applicable", "make more". Every page has a part for ages 17 to 21, juniors and seniors first (`tests/careerguides.test.mjs` fails if one is missing).
+- 126+ pages from `guides/_src/career_build.py` (modules `searchfunds*.py`, `int_*.py`, `firms_*.py`; a module is built as soon as its file exists, so keep unfinished drafts out of `guides/_src`).
+- **Closed jobs are the one thing that makes these pages useless. Before any rebuild: `python3 tools/career_linkcheck.py --fresh`, rerun without `--fresh` until nothing is "unchecked".** It asks each firm's own job system (Workday, Greenhouse, Lever, Oracle). A closed job in Sources loses its link; a closed job anywhere else stops the build until the text is fixed.
+- Build order: `python3 guides/_src/career_build.py --date YYYY-MM-DD`, `guides/_src/career_links.py`, `tools/calcs_inject.py`, `tools/toc.py`, `guides/_src/descfix.py`, OG images (`node guides/_src/og.js <slug>`), `tools/guides_hub.py`, `tools/guideidx.py`, `tools/seo_boost.py` (no `--bump`), `tools/llms_build.py`, then `node --test tests/*.test.mjs`. `descfix.py` also trims two `/tools/` pages it should not: `git checkout` them.
+- Every pay figure and date has its link in the page's Sources. No source = not on the page. Firm dates change each cycle: refresh the firm pages in January, June and September.
+- Two pages may share at most about 10% of their wording (measured Jan 1: max 9.2%, typical page 89% its own words). That is what keeps them from being the template pages Google marked down in November.
+- Openings tables on these pages update from `data/wire.json` on main without a deploy (`js/openings.js`). In `wire.json` a deadline is the last SAFE day: Workday takes a posting down as its end date begins, so write the day before. The daily alert email (`app-alerts.mjs`) shows at most 12 new rows.
+
 ## No chores for Bekir (Bekir, Dec 24, 2026)
 - **"Never ask me to do some bullshit like that again."** Never hand Bekir manual setup steps (re-save keys, edit network secrets, install extensions, restart apps, run prompts). Find a path that uses what the apps already have (e.g. DueBack's Twilio keys live in Vercel: the `sms-check` cron uses them and saves results to Supabase `ops_checks`).
 

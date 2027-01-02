@@ -1,0 +1,125 @@
+{
+ "out": "/home/user/MA/social/godsquad/2027-01-02/v2/out/v2-pennsylvania.mp4",
+ "duration": 30.63,
+ "shots": 12,
+ "rendered": 8,
+ "cached": 4,
+ "segments_drawn": 8,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 7.7,
+  "composite": 17.1,
+  "audio+mux": 1.2,
+  "total": 35.3
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 30.63
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "30.63 vs 30.63"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.2
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.4
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "14.8 MB"
+  },
+  "_all_pass": true,
+  "every word is heard right": {
+   "pass": true,
+   "value": []
+  },
+  "right text on screen": {
+   "pass": true,
+   "value": []
+  }
+ },
+ "hearing": {
+  "lufs": -14.2,
+  "checked": true,
+  "voice_misses": [],
+  "mix_misses_first": [
+   [
+    "sixth",
+    "6",
+    17.14,
+    17.46
+   ]
+  ],
+  "mix_misses_left": [],
+  "dips": [
+   [
+    16.79,
+    17.58,
+    0
+   ]
+  ]
+ },
+ "credits": {
+  "voice_est": 0,
+  "new_stills_est": 0,
+  "note": "voice paid (social/rankings/jan take 1, count-rule first line cut locally with ffmpeg: vo.mp3 = trimmed vo-take1.mp3)"
+ },
+ "captions": [
+  "Bucknell,",
+  "129.",
+  "Lehigh,",
+  "101.",
+  "Drexel and Temple,",
+  "83.",
+  "Villanova,",
+  "58.",
+  "Pitt,",
+  "39.",
+  "Penn State,",
+  "24.",
+  "Carnegie Mellon,",
+  "tied for sixth.",
+  "And number one.",
+  "Wharton.",
+  "Number one in",
+  "the country,",
+  "alone.",
+  "Try level one free.",
+  "mnaprep.com/play"
+ ],
+ "sheet": "/home/user/MA/social/godsquad/2027-01-02/v2/out/v2-pennsylvania.sheet.jpg",
+ "build": "34c301f2"
+}

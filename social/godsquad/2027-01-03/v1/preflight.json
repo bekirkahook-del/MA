@@ -1,0 +1,56 @@
+{
+ "draft": false,
+ "score_max": 100,
+ "fails": [],
+ "warns": [
+  {
+   "item": "C1",
+   "msg": "text card sits on Jake's hair in shot 6 for 3.5s (from 16.2s)",
+   "fix": "move the card up/down or start the shot tighter (Ep 9 doc card, Dec 25)"
+  },
+  {
+   "item": "C1",
+   "msg": "text card sits on Jake's hair in shot 7 for 5.9s (from 19.7s)",
+   "fix": "move the card up/down or start the shot tighter (Ep 9 doc card, Dec 25)"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 1.3s to 4.2s (2.9s, \"Guess the best?\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 4.2s to 7.5s (3.2s, \"Miami of Ohio, tied for 83rd.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 7.5s to 10.3s (2.9s, \"Cincinnati, tied for 72nd.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 10.3s to 13.1s (2.7s, \"Case Western, tied for 39th.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E3",
+   "msg": "1 joke beat(s)",
+   "fix": "two real jokes with a sound on each punchline (Dec 11: \"one joke only\")"
+  },
+  {
+   "item": "F1",
+   "msg": "hook card \"4 ohio schools in the top 129 guess the best\" is not what the voice says",
+   "fix": "same words on screen and in the voice (Dec 14)"
+  }
+ ],
+ "auto": [
+  "hook card at 0.00s moved to y=1030-1311 (ended at y=1581)",
+  "shot 0 (lbo-vibes-shrug.jpg) face kept clear: frame [1.14, 0.999], open zoom [1.58, 1.0, 0.523, 1.3]",
+  "shot 7 (send-proud-dorm.jpg) face kept clear: frame [1.18, 0.976]"
+ ],
+ "length": 25.5,
+ "words": 46,
+ "voice_credits_est": null,
+ "secs": 0.3
+}

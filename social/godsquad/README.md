@@ -35,7 +35,7 @@ Setup first: `bash social/studio/vstudio/setup.sh` (1 min). `talk/setup.sh` only
 - **ARGUS:** judge with `vstudio brief` too. Hold a queued video only when your score AND the director's average it under 80, or you find a wrong number.
 
 ## EVERY VIDEO SENDS PEOPLE TO mnaprep.com/play (Bekir, Dec 17, 2026: "do both"; BEATS older CTA lines, keeps Comment PREP)
-Why: videos pull ~1,000+ TikTok views a day but almost no trackable site visits, while the bio link converts ~25% of its visitors (Supabase, last 30 d). mnaprep.com/play opens Level 1 straight away (no form) and tags the visit `utm_source=video&utm_campaign=play`.
+Why: videos pull ~1,000+ TikTok views a day but almost no trackable site visits, while the bio link converts ~25% of its visitors (Supabase, last 30 d). mnaprep.com/play opens the normal first visit since Jan 1, 2027 (sign-up wall, one tap to skip as guest, home, then a pop-up to Learn; never say it opens Level 1 by itself) and tags the visit `utm_source=video&utm_campaign=play`.
 - **Spoken line:** the last spoken line of every video (Jake or narrator) ends with the site hook, short and natural, e.g. "Try Level 1 free, five minutes: mnaprep dot com slash play." Count it in the script length; no extra voice take.
 - **End card:** `mnaprep.com/play` big, with "Level 1 · 5 min · free to start" under it. Keep `Comment "PREP" for the course` above it. No QR on TikTok.
 - **Caption:** the site line becomes "Play Level 1 free: mnaprep.com/play (link in bio)" instead of the old utm link line. IG/FB firstCommentText = `mnaprep.com/play`.

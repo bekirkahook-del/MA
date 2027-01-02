@@ -94,6 +94,18 @@ def lbo_out(v):
             "moic": f"{m:.2f}x", "irr": pct(m ** (1 / v["years"]) - 1)}
 
 
+def search_out(v):
+    first = min(v["exit"], v["basis"] * (1 + v["pref"] / 100) ** v["years"])
+    com, cap = v["exit"] - first, v["cap"] / 100
+    sh = cap
+    for _ in range(200):
+        irr = ((first + com * (1 - sh)) / v["basis"]) ** (1 / v["years"]) - 1
+        sh = 0.5 * sh + 0.5 * cap / 3 * (1 + min(v["years"] / 4, 1) + min(max((irr - 0.2) / 0.15, 0), 1))
+    inv = first + com * (1 - sh)
+    return {"first": usd(first) + "M", "com": usd(com) + "M", "sh": pct(sh), "you": usd(com * sh) + "M",
+            "moic": f"{inv / v['basis']:.2f}x", "irr": pct((inv / v["basis"]) ** (1 / v["years"]) - 1)}
+
+
 def ad_out(v):
     t = 1 - v["tax"] / 100
     newsh = v["pp"] * v["stock"] / 100 / v["ap"]
@@ -214,6 +226,11 @@ CALCS = {
          ("inv", "Inventory ($M)", 80, 1), ("ap", "Payables ($M)", 90, 1)],
         [("nwc", "Net working capital"), ("dso", "DSO"), ("dio", "DIO"), ("dpo", "DPO"), ("ccc", "Cash conversion cycle")],
         nwc_out, None, '<h2 id="negative-working-capital">'),
+    "search-fund-economics": ("Searcher payout calculator", "search",
+        [("basis", "Investor money in, stepped up ($M)", 9.04, 0.1), ("exit", "Sale proceeds to owners ($M)", 35.44, 0.5),
+         ("years", "Years as CEO", 5, 1), ("pref", "Preferred return (%)", 8, 0.5), ("cap", "Max searcher equity (%)", 25, 1)],
+        [("first", "Investors get first"), ("com", "Common equity left"), ("sh", "Your share of the common"), ("you", "You get"),
+         ("moic", "Investor MOIC"), ("irr", "Investor IRR")], search_out, None, '<h2 id="what-moves-the-searcher-s-payout">'),
 }
 # Download link only (no calculator), placed before the FAQ section.
 DOWNLOADS = {"pro-forma-balance-sheet": ("pro-forma-balance-sheet.xlsx", "the pro forma balance sheet template")}

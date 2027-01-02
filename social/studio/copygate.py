@@ -113,6 +113,8 @@ def list_gate(d):
     if not re.search(r'https?://', d.get('source') or ''): why.append('source needs a link')
     if not d.get('sourceLine'): why.append('sourceLine (printed on the list) is missing')
     if not cap: why.append('caption missing')
+    line = 'Look up your school: mnaprep.com/schools'  # the one allowed site line, school posts only, while the VIRAL.md test runs (Jan 2, 2027)
+    if d.get('siteLine') is True: cap = cap.replace(line, '', 1)
     if re.search(r'mnaprep|link in bio|https?://|free to start|comment prep', cap, re.I): why.append('caption has a link or a pitch: the winners had none')
     tags = len(re.findall(r'#\w+', cap))
     if cap and not 3 <= tags <= 5: why.append(f'{tags} hashtags (use 3-5)')

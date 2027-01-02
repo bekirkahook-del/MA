@@ -2975,6 +2975,10 @@ def analyze(path, auto=True, words=None):
     for k, s in enumerate(shots):
         if s.get('type') == 'color' and s.get('todo'):   # APOLLO Dec 29: 10 'todo' color shots = 12 s of blank screen
             F('E1', f'shot {k} is a color shot still marked todo ("{str(s["todo"])[:40]}"): nothing on screen', 'add the card it describes, then delete "todo"')
+        if s.get('type') == 'color' and s.get('board') and sec[k + 1] - sec[k] > 1.8:
+            # ATHENA Jan 1 + Jan 2: ZEUS rank reveals as flat color shots failed "picture band moves" at render time
+            Wn('E1', f'shot {k} is a flat color board ("{str(s["board"])[:30]}") held {sec[k + 1] - sec[k]:.1f}s: the QA band gate will fail it',
+               'draw it as a rankboard still with move push (see social/godsquad/2027-01-02/boards.py)')
         if s.get('punch') is not None:
             s['punch_rel'] = clock(s['punch']) - sec[k]
     caps = engine.chunk_captions(words, spec.get('captions', {}), total, sec[1:-1])
@@ -8733,6 +8737,8 @@ def list_gate(d):
     if not re.search(r'https?://', d.get('source') or ''): why.append('source needs a link')
     if not d.get('sourceLine'): why.append('sourceLine (printed on the list) is missing')
     if not cap: why.append('caption missing')
+    line = 'Look up your school: mnaprep.com/schools'  # the one allowed site line, school posts only, while the VIRAL.md test runs (Jan 2, 2027)
+    if d.get('siteLine') is True: cap = cap.replace(line, '', 1)
     if re.search(r'mnaprep|link in bio|https?://|free to start|comment prep', cap, re.I): why.append('caption has a link or a pitch: the winners had none')
     tags = len(re.findall(r'#\w+', cap))
     if cap and not 3 <= tags <= 5: why.append(f'{tags} hashtags (use 3-5)')

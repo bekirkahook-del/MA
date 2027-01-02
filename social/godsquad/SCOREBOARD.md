@@ -306,3 +306,12 @@ Note 2026-12-30: 3 U.S. News school lists = 65,800 TikTok views; every God Squad
 
 Note 2026-12-31: BlueChip store videos (#tiktokshopfinds) now post on this TikTok account; viral.py files them as "store post (BlueChip, not ours)" so they do not move our typical-post number.
 
+| 2027-01-01 | **gs-georgia (~34 h)** | all | 12-31 17:09 | 1319 | 18 | 1 | 5 | 1 | - | - |
+| 2027-01-01 | **gs-sat-vs-rank (~28 h)** | all | 12-31 23:10 | 1827 | 10 | 0 | 4 | 1 | - | - |
+| 2027-01-01 | **gs-md-10x (update ~58 h)** | all | 12-30 16:50 | 251 | 12 | 0 | 4 | 1 | - | - |
+| 2027-01-01 | **gs-california (update ~52 h)** | all | 12-30 23:05 | 1504 | 13 | 1 | 10 | 1 | - | - |
+| 2027-01-01 | list-top100 (#51-100, 10:35 PM) | TikTok | 01-01 03:35 | 136 | 4 | 0 | - | 0 | - | - |
+| 2027-01-01 | list-priciest | TikTok | 01-01 00:06 | 2873 | 49 | 0 | - | 0 | - | - |
+
+Note 2027-01-01: sat-vs-rank 1,813 on IG in ~28 h = best IG reel since Dec 24. TikTok sat-vs-rank number not in Metricool yet (its 2:10 PM Jan 1 TikTok post is separate).
+

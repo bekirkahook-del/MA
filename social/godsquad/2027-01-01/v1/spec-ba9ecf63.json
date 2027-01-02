@@ -1,0 +1,337 @@
+{
+ "title": "Jake said Wharton shares #1. It stands alone.",
+ "out": "out/v1-tied-83.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.55,
+   "keep": 0.3
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "script": "Ninety-six of the top hundred business schools share their rank. Only four stand alone. Eighteen schools are tied at eighty-three, including Air Force, Howard, T C U, Temple and Miami of Ohio. Fourteen tie at fifty-eight. And the four that stand alone? U S C, eleventh. Berkeley, third. M I T, second. And Wharton. Number one, alone. Try Level 1 free: M and A Prep dot com slash play.",
+ "credits": {
+  "voice_est": 0,
+  "new_stills_est": 0,
+  "note": "voice paid (social/rankings/jan)"
+ },
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
+   "at": 0,
+   "move": "push",
+   "zoom": [
+    1.8,
+    1.0,
+    0.35,
+    1.3
+   ],
+   "act": "proud"
+  },
+  {
+   "type": "color",
+   "at": "w:Only-0.05",
+   "board": "STAND ALONE"
+  },
+  {
+   "type": "color",
+   "at": "w:18-0.05",
+   "board": "AT #83"
+  },
+  {
+   "type": "color",
+   "at": "w:Air-0.05",
+   "board": "AIR FORCE · HOWARD · TCU · TEMPLE · MIAMI (OH)"
+  },
+  {
+   "type": "color",
+   "at": "w:Temple-0.05",
+   "board": "TEMPLE · MIAMI (OH)"
+  },
+  {
+   "type": "color",
+   "at": "w:14-0.05",
+   "board": "AT #58"
+  },
+  {
+   "type": "color",
+   "at": "w:USC-0.05",
+   "board": "USC · ALONE"
+  },
+  {
+   "type": "color",
+   "at": "w:Berkeley-0.05",
+   "board": "BERKELEY · ALONE"
+  },
+  {
+   "type": "color",
+   "at": "w:MIT-0.05",
+   "board": "MIT · ALONE"
+  },
+  {
+   "type": "color",
+   "at": "w:Wharton.-0.05",
+   "board": "WHARTON · ALONE"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
+   "at": "w:Number-0.05",
+   "move": "punch",
+   "punch": "w:alone.#2"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/send-proud-dorm.jpg",
+   "at": "w:Try-0.05",
+   "move": "push"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:Only-0.05",
+   "lines": [
+    "96 of the top 100",
+    "share their rank?"
+   ],
+   "y": 1300,
+   "lint_ok": true,
+   "hide_captions": true
+  },
+  {
+   "kind": "text",
+   "from": "w:Only-0.05",
+   "to": "w:18-0.05",
+   "lines": [
+    [
+     "4",
+     120,
+     "yel"
+    ],
+    [
+     "STAND ALONE",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) · ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:18-0.05",
+   "to": "w:Air-0.05",
+   "lines": [
+    [
+     "18 TIED",
+     120,
+     "yel"
+    ],
+    [
+     "AT #83",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) · ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Air-0.05",
+   "to": "w:Temple-0.05",
+   "lines": [
+    [
+     "T-83",
+     120,
+     "yel"
+    ],
+    [
+     "AIR FORCE · HOWARD · TCU",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) · ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Temple-0.05",
+   "to": "w:14-0.05",
+   "lines": [
+    [
+     "T-83",
+     120,
+     "yel"
+    ],
+    [
+     "TEMPLE · MIAMI (OH)",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) · ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:14-0.05",
+   "to": "w:USC-0.05",
+   "lines": [
+    [
+     "14 TIED",
+     120,
+     "yel"
+    ],
+    [
+     "AT #58",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) · ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:USC-0.05",
+   "to": "w:Berkeley-0.05",
+   "lines": [
+    [
+     "#11",
+     120,
+     "yel"
+    ],
+    [
+     "USC · ALONE",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) · ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Berkeley-0.05",
+   "to": "w:MIT-0.05",
+   "lines": [
+    [
+     "#3",
+     120,
+     "yel"
+    ],
+    [
+     "BERKELEY · ALONE",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) · ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:MIT-0.05",
+   "to": "w:Wharton.-0.05",
+   "lines": [
+    [
+     "#2",
+     120,
+     "yel"
+    ],
+    [
+     "MIT · ALONE",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) · ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Wharton.-0.05",
+   "to": "w:Try-0.05",
+   "lines": [
+    [
+     "#1",
+     120,
+     "yel"
+    ],
+    [
+     "WHARTON · ALONE",
+     50,
+     "white"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business (top 129) · ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Only-0.05",
+   "to": "end",
+   "lines": [
+    [
+     "Jake is fictional · AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  },
+  {
+   "kind": "cta",
+   "from": "w:Try-0.05",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com/play",
+    "Level 1 · 5 min · free to start"
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:83.end+0.05",
+   "gain": 0.6
+  },
+  {
+   "file": "../../../vid/lib/sfx/whoosh.mp3",
+   "at": "w:Wharton..end+0.05",
+   "gain": 0.6
+  }
+ ],
+ "captions": {
+  "phrases": [
+   [
+    "M and A, prep .com slash play",
+    "mnaprep.com/play"
+   ]
+  ],
+  "highlight": []
+ }
+}

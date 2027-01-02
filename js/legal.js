@@ -17,7 +17,8 @@
     function close(){try{localStorage.setItem("ma-notice","1")}catch(e){}d.remove()}
     d.querySelector(".ok").onclick=close;
     var n=d.querySelector(".no");if(n)n.onclick=function(){try{localStorage.setItem("ma-notrack","1")}catch(e){}close()};
-    function add(){document.body.appendChild(d)}
+    /* first visit: the sign-up wall carries this same notice (js/gate.js #mwNote), so no bar on top of it */
+    function add(){if(!document.getElementById("mwNote"))document.body.appendChild(d)}
     if(document.body)setTimeout(add,1200);else document.addEventListener("DOMContentLoaded",function(){setTimeout(add,1200)});
   }catch(e){}
 })();

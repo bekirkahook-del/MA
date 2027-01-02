@@ -3,11 +3,32 @@ Newest on top. Every failure gets an entry the same run, before any other work c
 
 ## 2027-01-01 Noon video lost to the permission prompt again, and no run said "failed"
 - Facts: gs-tied-83 passed at 95 at 4:46 AM ET, was hosted, and the first createScheduledPost stopped on a permission prompt (rule source: the Metricool connector's tool setting). APOLLO's session still shows "Waiting on permission" at 5:45 PM. ATHENA made the same call at 5:18 AM and it went through with no prompt, so the prompt is not there every time. FINISHER said "nothing pending" from 8:25 AM on, because APOLLO had pushed nothing. APOLLO's task still says SUCCEEDED.
+- Later: the prompt was cleared about 6:30 PM and APOLLO posted the video at 8:30 PM. Jan 2, 4:44 AM: the same prompt froze APOLLO again (gs-texas, judge 100, nothing on main), while ATHENA booked 6 PM with no prompt. Two days running it hit only APOLLO's session.
 - Root cause: [Certain] the prompt froze the run; [Certain] nothing was on main, so the rescue run could not see it; [Certain] the task status only reports the wake. [Guessing] why the prompt comes and goes. This corrects the Dec 31 entry below for this day: it was the prompt, not a worker restart.
 - Why the Dec 28 fix missed: READY.md before the call was a written rule, and APOLLO skipped it.
 - One change, in code: `vstudio schedule` pushes the plan to main before it prints a create call and refuses if the push fails. `vstudio slots` + the slot-watch workflow mark an empty slot FAILED. A fresh session per fire is not the cure for the prompt: the tool setting applies there too.
 - Still open: the Metricool "create scheduled post" tool setting at claude.ai/customize/connectors. Only the account owner can change it.
 - 7-day test, Jan 2-8: 0 passed videos lost (a freeze costs at most the wait for FINISHER), and every empty slot has a SLOT FAILED line.
+
+## 2027-01-01 HERMES: 2nd unlogged ElevenLabs burn (rethink)
+- Facts: Dec 31 02:53Z used 99,765; Jan 2 02:54Z used 106,382 (+6,617). credits-ledger.md Dec 31 - Jan 1 rows: 0, 0, 0. The Dec 30 7-day test ("used grows only by what the ledger logs") failed on day 2. BlueChip store videos (#tiktokshopfinds, voiced) started posting on our TikTok Dec 30-31; SHARED.md has no ElevenLabs line.
+- Root cause: [Likely] another business or session (store videos, or a project thread) uses the same ElevenLabs account and logs nowhere we read. [Certain] nothing in SHARED.md makes any business log or cap ElevenLabs spend.
+- One change: a PROPOSED line in SHARED.md: every business logs each ElevenLabs call in social/studio/credits-ledger.md with its business name, and the shared allowance formula covers all of them. Until approved, HERMES keeps measuring the gap every night.
+- 7-day test: by Jan 8 the daily used-minus-ledger gap is under 1,000.
+- Rethink (same failure 2x): with ~160/day left for 29 days, M&A Prep videos run on the January bank only; new voice work waits for the Jan 30 reset or an approved shared cap.
+- Plan updated: VIRAL.md ORDERS 4 (bank voices only).
+
+## 2027-01-01 A scratch link named node_modules shipped with the guides deploy
+- **Facts:** the 7:41 PM deploy carried a symlink `node_modules -> /home/user/MA/node_modules`. Live functions were checked at once and all answered (the Stripe webhook still rejects a bad signature), because Netlify installs its own packages. In this container the next merge replaced the real folder with a link to itself and 45 tests failed.
+- **Root cause:** the staging script used `git add -A` inside a scratch worktree that held the link. `.gitignore` said `node_modules/`, which matches a folder and not a link. Tests ran before staging, never on the staged commit.
+- **One change:** `.gitignore` now says `node_modules`, and `tests/nonodemodules.test.mjs` fails if it is ever tracked. Staging adds only the named files.
+- **7-day test (Jan 8):** no file outside the named list in any staging commit; `git ls-files node_modules` is empty on main.
+
+## 2027-01-01 Internship and search fund guides did not ship on Dec 22 as Bekir was told
+- Facts: on Dec 21 Bekir was told 69 new guides would go out in the Dec 22 4:03 AM deploy. About 17 writing agents ran at once, the account hit its 5-hour usage limit at 9:30 PM ET, every agent died, nothing was on staging, and the session slept until Jan 1. No guide went live for 10 days. In that time 84 job postings cited on the pages closed and 38 links died.
+- Root cause: [Certain] finished pages were held back to ship together with unfinished ones, and nothing checked at 4 AM that the promise came true.
+- One change: finished files go to staging as soon as they pass, unfinished files stay out of guides/_src. `tools/career_linkcheck.py` asks the firms' job sites what is still open, and the build stops when a closed job sits outside a Sources list. A promised ship date gets its own check scheduled for right after the deploy.
+- 7-day test: by Jan 9 all finished pages answer 200 on mnaprep.com and are in sitemap.xml, and `career_linkcheck.py --fresh` finds no closed job in an open table. Site impressions stay the main number (see the Dec 29 entry): these pages are researched one by one, not a template, but if impressions fall again after they ship, cut the weakest.
 
 ## 2026-12-30 HERMES: 99,765 ElevenLabs credits gone in the first hours of the new cycle; part 2 list not queued
 - Facts: Dec 29 03Z 19,655 were left of 242,266 (old cycle, reset Dec 30 19:27Z). Dec 31 02:53Z: limit 125,989, used 99,765, left 26,224, next reset Jan 30 2027. credits-ledger.md has one Dec 30 row (ATHENA, 0 credits). Separately, the "#51-100" part 2 list ordered for Dec 31 10:35 PM is not in getScheduledPosts; Dec 31 noon + 6 PM and Jan 1 noon + 6 PM videos are not queued either.
@@ -355,3 +376,15 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Root cause: the trigger fires into one long-lived session (trig_01GU73bT5SGmy9bs1cAw5ddC, persistent); its worker restarts between tool calls and waits hours to resume. The Dec 23 fix (fresh session per fire) was never done.
 - Change: same failure 4x = rethink. APOLLO's trigger must fire a fresh session each time (create_new_session_on_fire); a bound trigger can't be switched by update_trigger, so HEPHAESTUS (Sun) recreates it as a fresh-session trigger with the same prompt and deletes the old one. Interim: every run checks getScheduledPosts before each create (0 duplicates so far).
 - 7-day test: Jan 1-7, APOLLO noon video queued before 12:00 on 6 of 7 days.
+
+## 2027-01-01 CLIO: two creators said yes, no partner link found live
+- Facts: 2 yeses (Dec 19 and 23), 0 partner sign-ups, 0 partner sales, our link on neither link page. One partner was ready to post and held off over a question we only half answered on Dec 22. The other waited 7 days for a live code.
+- Root cause: we counted a yes as the win, so nobody owned the step from yes to post.
+- Change: the Jan 11 checkpoint now counts live partner links, not codes. Same-day handover after a yes; partners' open questions before new first emails.
+- 7-day test (Jan 8): 0 partner questions older than 1 day, and 1+ partner link up.
+
+## 2027-01-01 ORION: M&A Prep refill found 0 leads, 2 sendable left
+- Facts: 797 TikTok creators new to us on 76 topics, 7 passed the machine, 0 fit by hand (law, fashion, lifestyle). 5 podcasts passed, 0 fit. 25 list pages and newsletters opened, 0 with a live reason plus an address. Book: 2 ready, 10 waiting for their January date.
+- Root cause: about 2,500 creators read in 5 days; the free topic pages are used up, and senders use 8 a day.
+- Change: no more creator sweeps before Jan 11. ORION hunts `listing` (library guides and resource pages with a named person) and `program` leads as schools reopen. The send cap is a ceiling: days with 2 emails are fine.
+- 7-day test (Jan 8): 6+ new proven listing or program leads, 0 padded.

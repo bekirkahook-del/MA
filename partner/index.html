@@ -69,7 +69,7 @@ h3{font:700 15px Archivo,sans-serif;margin:18px 0 8px}.ticks{margin:0;padding-le
   <div class="card hero"><div class="hero-top"><div><p class="eyebrow" id="hello">Your code</p>
     <div class="row"><span class="code big" id="codeBox">code</span><button class="btn alt sm" id="copyCode">Copy code</button></div></div>
     <div class="range" role="group" aria-label="Chart range"><button data-r="7">7d</button><button data-r="30" class="on">30d</button></div></div>
-    <p style="margin:12px 0 0">New members get <b id="pct">50%</b> off their first month of Pro Monthly. You earn <b id="pay">$2.50</b> for every new member who pays, sent to your bank automatically.</p>
+    <p style="margin:12px 0 0">New members get <b id="pct">50%</b> off their first month of Pro Monthly. You earn <b id="pay">$2.50</b> for every new member who pays, sent to your bank once you set up payouts below.</p>
   </div>
   <div class="tiles" id="kpis">
     <div class="tile"><b id="tVis">0</b><span>Link visitors <i id="lVis">(30 days)</i></span></div>
@@ -118,7 +118,7 @@ h3{font:700 15px Archivo,sans-serif;margin:18px 0 8px}.ticks{margin:0;padding-le
   <div class="card"><h2>How it works</h2>
     <ol><li>Someone new opens your link (or types your code at checkout) and makes a free account. They show up in "Your sign-ups" as Free.</li>
     <li>If they buy Pro Monthly with your code, they pay <b>$4.99</b> for the first month (then $9.99) and you earn <b id="pay2">$2.50</b>, half of that first payment.</li>
-    <li>It waits <b id="hold">7</b> days so a refunded signup never costs you a clawback, then Stripe sends it to your account on its own.</li>
+    <li>It waits <b id="hold">7</b> days so a refunded signup never costs you a clawback, then goes to your Stripe account on its own. No payout account yet? It stays saved here until you set one up.</li>
     <li>Stripe pays it out to your bank on its normal schedule.</li></ol>
     <p class="note" style="margin:8px 0 0">You earn once per new member, on their first payment. A full refund or chargeback removes that signup's payout. A sign-up is credited to the first partner link they used, and only for accounts made in the last 7 days.</p>
   </div>
@@ -192,11 +192,11 @@ function links(){var c=J.partner.code,pc=J.partner.percent,box=$("links");box.in
 function rowsFor(){return J.signupsList.filter(function(r){return FILT==="all"||(FILT==="pro"?(r.status==="pro"||r.status==="pro_code"):r.status===FILT)})}
 function table(){var tb=$("rows"),L=rowsFor();tb.innerHTML="";$("none").classList.toggle("hide",L.length>0);
   if(!L.length&&J.signupsList.length){$("none").textContent="Nobody in this filter yet.";$("none").classList.remove("hide")}else $("none").textContent="No sign-ups yet. Share your link and they'll show up here, usually within a minute.";
-  L.forEach(function(r){var tr=el("tr"),st=ST[r.status]||[r.status,""],py=r.pay?(PAY[r.pay.status]||[r.pay.status,""]):null;
+  L.forEach(function(r){var tr=el("tr"),st=ST[r.status]||[r.status,""],late=r.pay&&r.pay.status==="owed"&&Date.parse(r.pay.payAfter)<=Date.now(),py=!r.pay?null:late?(J.connect.ready?["Sending soon","warn"]:["Needs payout setup","warn"]):(PAY[r.pay.status]||[r.pay.status,""]);
     tr.appendChild(el("td",null,day(r.at)));var who=el("td");who.appendChild(el("div",null,r.name||r.who||"New member"));if(r.name&&r.who){var sm=el("div","note",r.who);who.appendChild(sm)}tr.appendChild(who);
     tr.appendChild(el("td",null,srcName(r.src)));var s1=el("td");s1.appendChild(el("span","pill "+st[1],st[0]));tr.appendChild(s1);
     tr.appendChild(el("td",null,usd(r.cents)));var s2=el("td");
-    if(py){s2.appendChild(el("span","pill "+py[1],py[0]));var when=r.pay.status==="paid"?r.pay.paidAt:(r.pay.status==="owed"||r.pay.status==="paying")?r.pay.payAfter:null;if(when)s2.appendChild(el("div","note",(r.pay.status==="paid"?"Sent ":"Sends ")+day(when)))}else s2.textContent="–";
+    if(py){s2.appendChild(el("span","pill "+py[1],py[0]));var when=r.pay.status==="paid"?r.pay.paidAt:(r.pay.status==="owed"||r.pay.status==="paying")?r.pay.payAfter:null;if(when&&!late)s2.appendChild(el("div","note",(r.pay.status==="paid"?"Sent ":"Sends ")+day(when)))}else s2.textContent="–";
     tr.appendChild(s2);tb.appendChild(tr)})}
 function sources(){var box=$("sources"),S=J.sources||{},k=Object.keys(S).sort(function(a,b){return S[b]-S[a]}),max=Math.max(1,k.length?S[k[0]]:1);box.innerHTML="";$("srcNone").classList.toggle("hide",k.length>0);
   k.forEach(function(x){var r=el("div","bar"),bg=el("div"),f=el("i");r.appendChild(el("span",null,srcName(x)));bg.appendChild(f);r.appendChild(bg);r.appendChild(el("b",null,S[x]));box.appendChild(r);setTimeout(function(){f.style.width=(S[x]/max*100)+"%"},30)})}
@@ -231,6 +231,7 @@ function draw(j){J=j;
   var st=STATE[j.connect.state]||STATE.none;$("state").textContent=st[0];$("state").className="pill "+st[1];$("stateText").textContent=st[2];
   $("setup").textContent=j.connect.state==="none"?"Set up payouts":"Continue payout setup";$("setup").classList.toggle("hide",j.connect.ready||!!j.viewAs);
   $("stripeDash").classList.toggle("hide",!!j.viewAs||j.connect.state==="none"||j.connect.state==="incomplete");
+  if(j.connect.off&&!j.viewAs)$("stateText").textContent="Payout setup isn't open on our side yet. Your code still works and everything you earn is saved here. Try again in a day or two.";
   if(j.viewAs){var bn=$("banner");bn.textContent="Owner view of "+p.code.toUpperCase()+" (read-only). Payout buttons are hidden and no payout sweep runs from this view.";bn.classList.add("warn","owner");bn.classList.remove("hide")}
   else if(p.paused){var bp=$("banner");bp.textContent=p.code.toUpperCase()+" is switched off for new members. Money you already earned still pays out on the dates below.";bp.classList.add("warn");bp.classList.remove("hide")}
   $("app").classList.remove("hide");kpis();chart();links();table();sources();tips();ideas();

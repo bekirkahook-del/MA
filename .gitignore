@@ -8,4 +8,4 @@ tools/bots/state/learn/tracks.json
 tools/gaps/cache/
 
 # npm (functions dependencies)
-node_modules/
+node_modules

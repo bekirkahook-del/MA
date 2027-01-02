@@ -11,7 +11,7 @@
 import { json, getUser, getDoc, SB_URL, SITE, hitLimit, tooMany, isOwnerUser } from "./_lib/common.mjs";
 import { svc, sendOne } from "./_lib/mail.mjs";
 import { isEmail, cleanText } from "./_lib/security.mjs";
-import { PARTNERS, partnerCodeOk, mintPartner, loadOverview } from "./_lib/partner.mjs";
+import { PARTNERS, partnerCodeOk, mintPartner, loadOverview, connectHealth } from "./_lib/partner.mjs";
 
 const TERMS = { percent: 50, pay: "$2.50", hold: 7 };
 const esc = (s) => String(s ?? "").replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
@@ -65,8 +65,8 @@ export default async (req) => {
   const badCode = () => json(400, { error: "Codes are 3-24 letters and numbers, starting with a letter." });
   try {
     if (b.action === "list") {
-      const [apps, partners] = await Promise.all([listApps(), loadOverview()]);
-      return json(200, { ok: true, apps: apps.map((a) => ({ ...a.data, id: a.id })), partners });
+      const [apps, partners, payouts] = await Promise.all([listApps(), loadOverview(), connectHealth()]);
+      return json(200, { ok: true, apps: apps.map((a) => ({ ...a.data, id: a.id })), partners, payouts: payouts.state });
     }
     if (b.action === "approve") {
       const app = await getDoc("ambassador_apps", appId);

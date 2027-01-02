@@ -70,7 +70,6 @@
 .sp-mini li.sc span:last-child{font-weight:600}.sp-mini li.lk span:last-child{filter:blur(3.5px);user-select:none;color:var(--ink-2)}.sp-mini li.more{color:var(--ink-2);font-size:13.5px}
 .sp-card .sp-all{display:block;width:100%;margin-top:8px;font-size:14px}
 @media(max-width:520px){.sp-row{grid-template-columns:1fr}}
-.hl-cta.sp-hidecta{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hl-cta.sp-iabcta #landPlan{display:none!important}
 .sp-first .sp-card{margin-top:14px;border-color:var(--cobalt);box-shadow:0 14px 40px rgba(36,72,216,.14)}
 @media(max-width:700px){body.sp-firstvisit #tape{display:none!important}.sp-first .hl-land>p{display:none}.sp-first .hl-land h1{margin-bottom:4px}
@@ -120,14 +119,10 @@
       <button class="btn" id="spGo" style="width:100%">Save my plan →</button>
       <button class="ghost sp-all" id="spAll" type="button">See all my steps</button>`;
     cta.after(d);
-    /* first time on the site (no saved plan yet): building the plan IS the first screen. The card replaces the
-       "Start Level 1 / Plan my path" buttons (its own button starts Level 1); returning guests keep the buttons. */
-    const first=!(S.plan&&S.plan.order);
-    /* Dec 10, 2026 (HELIOS): in Instagram/Facebook in-app browsers the card's "Save my plan" opens sign-up, and the only no-account
-       way into Level 1 was hidden (Dec 7-9: ~140 in-app first visits -> 2 lesson_open). There, keep the existing Start Level 1 button
-       visible (its "Plan my path" twin stays hidden). Revert = drop the iab branch. */
-    const iab=first&&/FBAN|FBAV|FB_IAB|FBIOS|Instagram|musical_ly|BytedanceWebview|TikTok|Snapchat|\bLine\/|Twitter|LinkedInApp/i.test(navigator.userAgent||"");
-    if(first){cta.classList.add(iab?"sp-iabcta":"sp-hidecta");land.classList.add("sp-first");document.body.classList.add("sp-firstvisit")}
+    /* first time on the site (no saved plan yet): the Start Level 1 button stays above the card so the way into Learn is always
+       in sight (Bekir, Jan 1, 2027: push people off the homepage). Its "Plan my path" twin hides; the card does that job. */
+    const first=!(S.plan&&S.plan.order),iab=first&&!!(window.maInApp&&maInApp());
+    if(first){cta.classList.add("sp-iabcta");land.classList.add("sp-first");document.body.classList.add("sp-firstvisit")}
     if(!window._spShown){window._spShown=1;const k=first?(iab?"sp_card_iab":"sp_card_first"):"sp_card_back";
       /* Dec 14: this runs before grow.js defines maEv, so wait for it (the first version dropped every event) */
       (function fire(n){if(window.maEv){try{maEv(k)}catch(e){}return}if(n<80)setTimeout(()=>fire(n+1),250)})(0)}

@@ -34,3 +34,6 @@ The Goldman and JPM proxy links returned HTML (blocked); those rows were not re-
 Captions: the TikTok "Look up your school: mnaprep.com/schools" line is the VIRAL rule 3 even-date test. It is allowed and not held.
 
 Missing: the **noon video slot is empty** (gs-texas spec not queued).
+
+## ARGUS PM run, Jan 2 15:4x ET
+Re-pulled Metricool 15:40-23:59 ET. Same ids and media as the AM run: private, ceopay and countdown #25 lists PASS, gs-pennsylvania 82 PASS. Nothing new, 0 holds. The noon video slot stayed empty.

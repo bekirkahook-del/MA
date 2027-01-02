@@ -1,0 +1,160 @@
+{
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": null
+ },
+ "script": "Bucknell, one twenty-nine. Lehigh, one oh one. Drexel and Temple, eighty-three. Villanova, fifty-eight. Pitt, thirty-nine. Penn State, twenty-four. Carnegie Mellon, tied for sixth. And number one? Wharton. Number one in the country, alone. Try Level 1 free: M and A Prep dot com slash play.",
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/frozen-finger-raised.jpg",
+   "at": 0,
+   "move": "push",
+   "zoom": [
+    1.8,
+    1.0,
+    0.35,
+    1.3
+   ],
+   "act": "proud"
+  },
+  {
+   "type": "still",
+   "img": "boards/c1.jpg",
+   "at": "w:Bucknell-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "boards/c2.jpg",
+   "at": "w:Lehigh-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "boards/c3.jpg",
+   "at": "w:Drexel-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "boards/c4.jpg",
+   "at": "w:Villanova-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "boards/c5.jpg",
+   "at": "w:Pitt-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "boards/c6.jpg",
+   "at": "w:Penn-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "boards/c7.jpg",
+   "at": "w:Carnegie-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/jaw-drop-phone-dorm.jpg",
+   "at": "w:And#2-0.05",
+   "move": "punch",
+   "punch": "w:one."
+  },
+  {
+   "type": "still",
+   "img": "boards/c8.jpg",
+   "at": "w:Wharton.-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
+   "at": "w:Number#2-0.05",
+   "move": "punch",
+   "punch": "w:alone."
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/send-proud-dorm.jpg",
+   "at": "w:Try-0.05",
+   "move": "push"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:Bucknell-0.05",
+   "lines": [
+    "9 Pennsylvania schools in the top 129.",
+    "One is #1 in America."
+   ],
+   "y": 1300,
+   "lint_ok": true,
+   "hide_captions": true
+  },
+  {
+   "kind": "text",
+   "from": "w:Bucknell-0.05",
+   "to": "end",
+   "lines": [
+    [
+     "Jake is fictional \u00b7 AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  },
+  {
+   "kind": "cta",
+   "from": "w:Try-0.05",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com/play",
+    "Level 1 \u00b7 5 min \u00b7 free to start"
+   ]
+  }
+ ],
+ "title": "Jake said Penn State beats Wharton. Wharton is #1 in America.",
+ "out": "out/v2-pennsylvania.mp4",
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "credits": {
+  "voice_est": 0,
+  "new_stills_est": 0,
+  "note": "voice paid (social/rankings/jan take 1, count-rule first line cut locally with ffmpeg: vo.mp3 = trimmed vo-take1.mp3)"
+ },
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/whoosh.mp3",
+   "at": "w:Wharton..end+0.05",
+   "gain": 0.6
+  }
+ ],
+ "captions": {
+  "phrases": [
+   [
+    "M &A prep .com slash play",
+    "mnaprep.com/play"
+   ]
+  ],
+  "highlight": []
+ },
+ "own_brand": false
+}

@@ -20,39 +20,46 @@
    "act": "proud"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c1.jpg",
    "at": "w:Bucknell-0.05",
-   "board": "BUCKNELL"
+   "move": "push"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c2.jpg",
    "at": "w:Lehigh-0.05",
-   "board": "LEHIGH"
+   "move": "push"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c3.jpg",
    "at": "w:Drexel-0.05",
-   "board": "DREXEL \u00b7 TEMPLE"
+   "move": "push"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c4.jpg",
    "at": "w:Villanova-0.05",
-   "board": "VILLANOVA"
+   "move": "push"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c5.jpg",
    "at": "w:Pitt-0.05",
-   "board": "PITT"
+   "move": "push"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c6.jpg",
    "at": "w:Penn-0.05",
-   "board": "PENN STATE"
+   "move": "push"
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c7.jpg",
    "at": "w:Carnegie-0.05",
-   "board": "CARNEGIE MELLON"
+   "move": "push"
   },
   {
    "type": "still",
@@ -62,9 +69,10 @@
    "punch": "w:one."
   },
   {
-   "type": "color",
+   "type": "still",
+   "img": "boards/c8.jpg",
    "at": "w:Wharton.-0.05",
-   "board": "WHARTON \u00b7 ALONE"
+   "move": "push"
   },
   {
    "type": "still",
@@ -92,166 +100,6 @@
    "y": 1300,
    "lint_ok": true,
    "hide_captions": true
-  },
-  {
-   "kind": "text",
-   "from": "w:Bucknell-0.05",
-   "to": "w:Lehigh-0.05",
-   "lines": [
-    [
-     "T-129",
-     120,
-     "yel"
-    ],
-    [
-     "BUCKNELL",
-     50,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
-  },
-  {
-   "kind": "text",
-   "from": "w:Lehigh-0.05",
-   "to": "w:Drexel-0.05",
-   "lines": [
-    [
-     "T-101",
-     120,
-     "yel"
-    ],
-    [
-     "LEHIGH",
-     50,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
-  },
-  {
-   "kind": "text",
-   "from": "w:Drexel-0.05",
-   "to": "w:Villanova-0.05",
-   "lines": [
-    [
-     "T-83",
-     120,
-     "yel"
-    ],
-    [
-     "DREXEL \u00b7 TEMPLE",
-     50,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
-  },
-  {
-   "kind": "text",
-   "from": "w:Villanova-0.05",
-   "to": "w:Pitt-0.05",
-   "lines": [
-    [
-     "T-58",
-     120,
-     "yel"
-    ],
-    [
-     "VILLANOVA",
-     50,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
-  },
-  {
-   "kind": "text",
-   "from": "w:Pitt-0.05",
-   "to": "w:Penn-0.05",
-   "lines": [
-    [
-     "T-39",
-     120,
-     "yel"
-    ],
-    [
-     "PITT",
-     50,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
-  },
-  {
-   "kind": "text",
-   "from": "w:Penn-0.05",
-   "to": "w:Carnegie-0.05",
-   "lines": [
-    [
-     "T-24",
-     120,
-     "yel"
-    ],
-    [
-     "PENN STATE",
-     50,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
-  },
-  {
-   "kind": "text",
-   "from": "w:Carnegie-0.05",
-   "to": "w:And#2-0.05",
-   "lines": [
-    [
-     "T-6",
-     120,
-     "yel"
-    ],
-    [
-     "CARNEGIE MELLON",
-     50,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
-  },
-  {
-   "kind": "text",
-   "from": "w:Wharton.-0.05",
-   "to": "w:Number#2-0.05",
-   "lines": [
-    [
-     "#1",
-     120,
-     "yel"
-    ],
-    [
-     "WHARTON \u00b7 ALONE",
-     50,
-     "white"
-    ]
-   ],
-   "zone": "center",
-   "opaque": true,
-   "source": "U.S. News 2027 Best Undergrad Business (top 129) \u00b7 ties share a rank"
   },
   {
    "kind": "text",
@@ -307,5 +155,6 @@
    ]
   ],
   "highlight": []
- }
+ },
+ "own_brand": false
 }

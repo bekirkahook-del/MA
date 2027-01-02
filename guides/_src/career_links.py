@@ -64,6 +64,17 @@ for page, firms in FIRMS.items():
     have = [x for x in firms.split() if (G / f"{x}-internship" / "index.html").exists()]
     if have and (G / page / "index.html").exists() and page not in LINKS:
         LINKS[page] = "Guides by firm: " + ", ".join(A(x + "-internship", N.get(x, x.replace("-", " ").title())) for x in have) + "."
+MORE = {
+    "how-to-get-a-return-offer": ("Before day one", "how-to-prepare-for-investment-banking-internship", "how to prepare for an investment banking internship"),
+    "superday-investment-banking": ("Got the offer?", "how-to-prepare-for-investment-banking-internship", "what to learn before the summer starts"),
+    "what-do-investment-banking-analysts-do": ("Starting this summer?", "how-to-prepare-for-investment-banking-internship", "how to prepare before day one"),
+    "finance-insight-programs": ("Also see", "finance-programs-for-women", "finance programs for women, with dates"),
+    "freshman-finance-internships": ("Also see", "finance-programs-for-women", "finance programs for women"),
+    "high-school-finance-internships": ("In college next year?", "finance-programs-for-women", "finance programs for women"),
+}
+for page, (lead, to, text) in MORE.items():
+    if (G / page / "index.html").exists() and (G / to / "index.html").exists():
+        LINKS[page] = (LINKS[page] + " " if page in LINKS else "") + f"{lead}{'' if lead.endswith('?') else ':'} {A(to, text)}."
 if (G / "search-fund-europe" / "index.html").exists():
     LINKS["how-to-start-a-search-fund"] = f"Outside the US? See {A('search-fund-europe', 'search funds in Europe')}."
     LINKS["search-fund-returns"] = f"European funds have their own numbers: {A('search-fund-europe', 'search funds in Europe')}."

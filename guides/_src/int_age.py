@@ -29,6 +29,8 @@ S = {
     "inroff": ("The Inroad, US off-cycle roles", "https://www.the-inroad.com/off-cycle-internships/finance/us"),
     # summer 2027, dated
     "minnfed": ("Minneapolis Fed", "https://rb.wd5.myworkdayjobs.com/en-US/FRS/job/Undergraduate-Intern---Business-Analysis-Focus_R-0000033976"),
+    "scotia": ("Scotiabank, 2027 investment banking summer analyst, energy, Houston", "https://jobs.scotiabank.com/job/Houston-2027-Investment-Banking-Summer-Analyst%2C-Energy-TX-78234/609157917/"),
+    "bdosf": ("BDO Capital Advisors, summer 2027 analyst, San Francisco", "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/bdoentrylevelcareers/job/14702"),
     "kbcm": ("KeyBanc Capital Markets, 2027 summer analyst, Charlotte", "https://keybank.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/Charlotte-NC/XMLNAME-2027-KBCM-Investment-Banking-Summer-Analyst---Charlotte--NC_R-37713"),
     "mizgtb": ("Mizuho, 2027 Global Transaction Banking summer analyst", "https://mizuho.wd1.myworkdayjobs.com/en-US/Mizuho_Confidential/job/XMLNAME-2027-Banking-Summer-Analyst--NY----Global-Transaction-Banking_R7632"),
     "capri": ("Capri Holdings", "https://capri.wd1.myworkdayjobs.com/en-US/Michael_Kors/job/XMLNAME-2027-Capri-Holdings-Summer-Corporate-Internship-Program---Finance_R_787646"),
@@ -203,9 +205,9 @@ GUIDES = [
         sections=[
             ("What is closed and what is open",
              tbl(["Type of firm", "Summer 2027 status", "Proof"], [
-                 ["Largest banks, investment banking and trading", "Mostly closed. They are now taking applications for summer 2028.", f"{x('citi28', 'Citi')} and {x('wf28', 'Wells Fargo')} have 2028 postings up"],
+                 ["Largest banks, investment banking and trading", "Mostly closed. They are now taking applications for summer 2028.", f"{x('citi28', 'Citi')} and {x('wf28', 'Wells Fargo')} have 2028 postings up. One live exception: {x('scotia', 'Scotiabank energy banking')}, Houston, about $2,115 a week"],
                  ["Private credit and big buyside", "Mostly closed, a few windows left", f"{x('hps', 'HPS')} closed October 31. {x('ares', 'Ares')} says applications can open as early as January, then around March and August"],
-                 ["Small and mid-size M&amp;A boutiques", "Scattered seats, rolling", f"{x('bdocap', 'BDO Capital Advisors')}, Richmond, $28 to $32 an hour (copy)"],
+                 ["Small and mid-size M&amp;A boutiques", "Scattered seats, rolling", f"{x('bdosf', 'BDO Capital Advisors')}, San Francisco, $40 to $45 an hour. Its {x('bdocap', 'Richmond seat')} pays $28 to $32 (copy)"],
                  ["Corporate finance (FP&amp;A, treasury)", "Wide open", "See the dated table below"],
                  ["Regional and commercial banks", "Open", f"{x('mtb', 'M&amp;T')}, Buffalo, $18 to $28 an hour"],
                  ["Wealth and asset management", "Open", f"{x('ab27', 'AllianceBernstein')} private wealth, Chicago, $65,500 annualized. {x('corient', 'Corient')}, Chicago, $35.50 an hour"],
@@ -258,7 +260,7 @@ GUIDES = [
              + p("Those targets are our plan, not a statistic.")),
             ("Your 4-week plan from January 4",
              tbl(["Week", "Apply", "Talk", "Fix"], [
-                 ["1: Jan 4 to 10", "This weekend: KeyBanc Capital Markets, before its listing ends. Monday: Capri and Empower. Tuesday by 3 pm ET: Emerson Collective. By Thursday: Centric, BioMed, CIBC, Atlanta Fed", "List 40 alumni. First 15 emails", f"One-page {a('finance-internship-resume', 'resume')}, three bullets with numbers"],
+                 ["1: Jan 4 to 10", "This weekend: Scotiabank Houston and KeyBanc Capital Markets, before they go. Monday: Capri and Empower. Tuesday by 3 pm ET: Emerson Collective. By Thursday: Centric, BioMed, CIBC, Atlanta Fed", "List 40 alumni. First 15 emails", f"One-page {a('finance-internship-resume', 'resume')}, three bullets with numbers"],
                  ["2: Jan 11 to 17", "Mizuho, KeyBank, Vertex, Bank of Hawaii, 5 local banks", "5 calls, 15 new emails", f"{a('tell-me-about-yourself-finance', 'Tell me about yourself')} in 60 seconds"],
                  ["3: Jan 18 to 24", "Planet Labs, Robinhood, KPMG when it opens on Wednesday, 8 local banks", "5 calls, 15 new emails. Skip Monday, it is Martin Luther King Jr. Day", "The three statements and one stock or company you can discuss"],
                  ["4: Jan 25 to 31", "Cardinal Health, Prologis, PulteGroup, OpenSesame, 5 more local banks", "5 calls. Ask each person for one more name", f"Mock interview with {a('finance-internship-interview-questions', 'real internship questions')}"]])
@@ -277,7 +279,7 @@ GUIDES = [
              openings(text=r"^(?!Citi 2027 Markets|UBS|Apollo).*2027 .*(Corporate|Wealth|Commercial|Risk|Intern\b)", limit=7)),
             ("Sources", srcs(
                 "sifter", ("hs", "192, 100 and 67 applications per finance internship"), ("ashby", "all jobs, not internships only"), ("nacepaid", "58% of internships paid"),
-                "citi28", "wf28", "hps", "ares", "bdocap", "mtb", "manu", "pwc", "kpmg", "ey", "minnfed", ("kbcm", "pay, GPA, graduation date, January 4 end date"), ("mizgtb", "pay, GPA, January 15 end date"), "capri", "emersonfin", "emerson", "empower", "centric", "biomed", "cibc27", "atlfed",
+                "citi28", "wf28", "hps", "ares", "bdocap", "mtb", "manu", "pwc", "kpmg", "ey", "minnfed", ("kbcm", "pay, GPA, graduation date, January 4 end date"), ("mizgtb", "pay, GPA, January 15 end date"), ("bdosf", "pay"), ("scotia", "$110,000 annual rate, graduating December 2027 to July 2028"), "capri", "emersonfin", "emerson", "empower", "centric", "biomed", "cibc27", "atlfed",
                 "keyden", "vrtxtax", "vrtxrev", "boh", "planetfpa", "planetacc", "yosemite", "opens", "cardinal", "prologis", "pultelv", "pultemtg", "frontier", "jpmcity", "hood", "coinacc", "stripe", "ftp", "icap", "valley",
                 "inrchi", "corient", "ab27", "tu", "kbra", "welling", "panagora", "learfield", "ankura", "globesum", "wfcity", "lplsum")),
         ],
@@ -285,7 +287,7 @@ GUIDES = [
             ("Can I still get an internship for summer 2027?", "Yes. On January 1, 2027 one tracker listed 473 open summer 2027 finance roles, and some employers take applications until March or April. What is mostly gone is the investment banking class at the largest banks."),
             ("Are finance internships paid?", "Most posted ones are. Every hourly rate in the dated table on this page falls between $19 and $40. Across all majors, NACE's 2026 student survey found only 58% of internships were paid, so read the posting before you say yes."),
             ("How do I find a finance internship near me?", "Start with employers, not job boards. List the 20 largest companies, banks and credit unions with an office near you, check each careers page for \"finance\", \"FP&amp;A\", \"treasury\" and \"credit\", then email one alum at each."),
-            ("Is it too late for investment banking in summer 2027?", "For the largest banks, mostly yes. One exception on January 1: KeyBanc Capital Markets in Charlotte, $1,730 a week, with a listing that ends as January 4 begins. Our tracker also shows scattered 2027 seats at smaller and mid-size banks with no deadline listed. Apply the same day you see one, and confirm on the firm's own site that it is still live."),
+            ("Is it too late for investment banking in summer 2027?", "For the largest banks, mostly yes. Two exceptions on January 1: Scotiabank energy banking in Houston, about $2,115 a week with no close date, and KeyBanc Capital Markets in Charlotte, $1,730 a week, with a listing that ends as January 4 begins. Our tracker also shows scattered 2027 seats at smaller and mid-size banks with no deadline listed. Apply the same day you see one, and confirm on the firm's own site that it is still live."),
             ("What if I get a corporate finance internship but want banking?", f"Take it. You will leave with real statements, budgets and forecasts to talk about, which beats a blank summer. Then plan for {a('full-time-investment-banking-recruiting', 'full-time banking recruiting')} in the fall."),
         ],
         related=[PILLAR, "corporate-finance-internship", "no-internship-junior-year-finance", "off-cycle-finance-internships", "finance-internship-resume", "finance-internship-interview-questions", "how-to-get-a-return-offer", "sophomore-finance-internships"],

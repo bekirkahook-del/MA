@@ -1,6 +1,12 @@
 # Reevaluations (Bekir, Dec 14, 2026: "every time u fail u reevaluate")
 Newest on top. Every failure gets an entry the same run, before any other work continues.
 
+## 2027-01-01 A scratch link named node_modules shipped with the guides deploy
+- **Facts:** the 7:41 PM deploy carried a symlink `node_modules -> /home/user/MA/node_modules`. Live functions were checked at once and all answered (the Stripe webhook still rejects a bad signature), because Netlify installs its own packages. In this container the next merge replaced the real folder with a link to itself and 45 tests failed.
+- **Root cause:** the staging script used `git add -A` inside a scratch worktree that held the link. `.gitignore` said `node_modules/`, which matches a folder and not a link. Tests ran before staging, never on the staged commit.
+- **One change:** `.gitignore` now says `node_modules`, and `tests/nonodemodules.test.mjs` fails if it is ever tracked. Staging adds only the named files.
+- **7-day test (Jan 8):** no file outside the named list in any staging commit; `git ls-files node_modules` is empty on main.
+
 ## 2027-01-01 Internship and search fund guides did not ship on Dec 22 as Bekir was told
 - Facts: on Dec 21 Bekir was told 69 new guides would go out in the Dec 22 4:03 AM deploy. About 17 writing agents ran at once, the account hit its 5-hour usage limit at 9:30 PM ET, every agent died, nothing was on staging, and the session slept until Jan 1. No guide went live for 10 days. In that time 84 job postings cited on the pages closed and 38 links died.
 - Root cause: [Certain] finished pages were held back to ship together with unfinished ones, and nothing checked at 4 AM that the promise came true.

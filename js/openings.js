@@ -30,7 +30,7 @@
     });
     var old = box.querySelector("tbody"); old.parentNode.replaceChild(tb, old);
     var note = box.nextElementSibling;
-    if (note && note.hasAttribute("data-openings-note") && data.APP_OPEN_DATE) note.innerHTML = note.innerHTML.replace(/Last full check [A-Z][a-z]+ \d+, \d{4}/, "Last full check " + data.APP_OPEN_DATE.replace(/[<>&]/g, ""));
+    if (note && note.hasAttribute("data-openings-note") && data.APP_OPEN_DATE) note.innerHTML = note.innerHTML.replace(/updated [A-Z][a-z]+ \d+, \d{4}/, "updated " + data.APP_OPEN_DATE.replace(/[<>&]/g, ""));
   }
   fetch(SRC, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
     if (j && Array.isArray(j.APP_OPEN)) boxes.forEach(function (b) { try { draw(b, j); } catch (e) {} });

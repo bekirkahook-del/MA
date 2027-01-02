@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Firm pages: McKinsey, BCG, Bain and the Big 4 (Dec 22, 2026). Built by career_build.py.
+"""Firm pages: McKinsey, BCG, Bain and the Big 4 (Dec 22, 2026; refreshed January 2, 2027). Built by career_build.py.
 
 Every date and pay figure comes from the page named in that guide's Sources. Case and drill
 numbers are invented examples; they are computed below so the worked answers cannot drift.
@@ -62,16 +62,16 @@ GUIDES = [
         h1="McKinsey internship: deadlines, pay, Solve and the interview",
         title="McKinsey Internship: Deadlines, Pay, Interview | M&A Prep",
         desc="The McKinsey internship deadline moved from July to March of sophomore year. Real dates, pay, the Solve test, a worked case and what to do from age 17 to 21.",
-        short="McKinsey's undergraduate internship is the Business Analyst Intern role: 8 to 10 weeks on a client team. The deadline for summer 2027 was March 29, 2026, so it has passed. Summer 2028 dates are not posted, but last year's window opened January 1. A job-board copy lists pay of $108,000 a year, about $2,077 a week.",
+        short="McKinsey's undergraduate internship is the Business Analyst Intern role: 8 to 10 weeks on a client team. The deadline for summer 2027 was March 29, 2026, so it has passed. We have no confirmed summer 2028 dates, but last year's window opened January 1, so check now. A job-board copy lists pay of $108,000 a year, about $2,077 a week.",
         lede=["For summer 2026, the McKinsey internship deadline was July 17. For summer 2027 it was March 29. Anyone who planned to start after spring finals had already missed it.",
-              "So if you are a sophomore reading this over winter break, this page is mostly for you. Juniors and freshmen have something to do this week too, and it takes ten minutes."],
+              "So if you are a sophomore reading this in January, this page is mostly for you. Juniors and freshmen have something to do this week too, and it takes ten minutes."],
         sections=[
             ("The date that moved",
              p("Each McKinsey deadline belongs to one summer. These are the last published dates for US undergraduates.")
              + tbl(["Role", "For students graduating", "Window", "Status"], [
                  ["Business Analyst Intern, <b>summer 2027</b>", "December 2027 to August 2028", "January 1 to March 29, 2026", "Closed"],
                  ["Business Analyst, full-time", "December 2026 to August 2027", "June 1 to August 11, 2026", "Closed"],
-                 ["Business Analyst Intern, <b>summer 2028</b>", "Should be the class of 2029", "Not posted as of December 22, 2026", "Watch from January 1"]])
+                 ["Business Analyst Intern, <b>summer 2028</b>", "Should be the class of 2029", "Not confirmed. McKinsey's job page would not load for us on January 2, 2027", "Last year it opened January 1. Check the page yourself today"]])
              + p("The first two rows come from McKinsey's own page for Notre Dame students, and Harvard's list shows the same closing dates. Check the page for your school.",
                  f"Bloomberg tied the move to the race with big banks. Bain went to March too. BCG closed on June 2. The {a('consulting-internship', 'consulting internship guide')} puts the firms side by side.")),
             ("Open now: Connect with McKinsey",
@@ -79,7 +79,7 @@ GUIDES = [
                  "<b>Who:</b> undergraduates in North America graduating between December 2027 and August 2030. That is this year's juniors, sophomores and freshmen.",
                  "<b>What you get:</b> early notice when applications open, event invites, practice cases and an early invitation to Solve.",
                  "<b>What it is not:</b> an application. McKinsey says so on the form.",
-                 "<b>Until when:</b> McKinsey's school pages say June 30, 2027. The form page says August 31. Sign up now, since the intern window may open in January."], tag="Open")),
+                 "<b>Until when:</b> McKinsey's school pages say June 30, 2027. The form page says August 31. Sign up now, since the intern window may already be opening."], tag="Open")),
             ("McKinsey internship facts",
              tbl(["Question", "Answer"], [
                  ["Length", "8 to 10 weeks on a client service team"],
@@ -110,7 +110,7 @@ GUIDES = [
                        "<b>Say this:</b> \"A 10% drop in members cut profit by about 69% because most costs are fixed. Closing four gyms beats the price rise by about $1.2M. My worry is whether only 3,000 members leave, so I would check how close the next gym is before closing any.\" That last line turns a sum into a judgment.")),
             ("What to do at 17, 18, 19, 20 and 21",
              tbl(["You are", "McKinsey's calendar for you", "Your next step"], [
-                 ["<b>19, sophomore</b> (class of 2029)", "Summer 2028 intern window. If it copies last year, it opens January 1 and closes in late March 2027", "Join Connect today. Resume finished before classes restart. One practice case a week. Check the careers page every Monday in January"],
+                 ["<b>19, sophomore</b> (class of 2029)", "Summer 2028 intern window. If it copies last year, it was due to open January 1 and closes in late March 2027", "Join Connect today. Resume finished before classes restart. One practice case a week. Check the careers page now, then every Monday"],
                  ["<b>20, junior</b> (class of 2028)", "Summer 2027 is closed. McKinsey's page says late applications are reviewed on a rolling basis, but nine months late is a very long shot", "Aim at full-time and join Connect, which covers 2028 starts. Last year's window ran June 1 to August 11 before senior year, so yours would be summer 2027. Get any job with numbers this summer"],
                  ["<b>21, senior</b> (class of 2027)", "Full-time for your class closed August 11, 2026", f"Do not wait for it. Look at smaller consulting firms, Big 4 advisory and {a('finance-jobs-without-internship', 'finance jobs that do not need an internship')}, then reapply with experience"],
                  ["<b>18, freshman</b> (class of 2030)", "Your intern summer is 2029. If the calendar holds, you apply in early 2028. The old Sophomore Summer Business Analyst page no longer loads, and Extern found only a Canadian posting in October", "Join Connect, which takes people graduating through August 2030. Ignore lists that still send you to the US sophomore program"],
@@ -132,7 +132,7 @@ GUIDES = [
                      ("Business Insider, how McKinsey hires (Jan 2026)", "https://www.businessinsider.com/mckinsey-job-candidate-criteria-hiring-ai-2026-1", "resumes a year and the 1% figure"))),
         ],
         faqs=[("What is the McKinsey internship acceptance rate?", "McKinsey does not publish one for interns. The firm gets about 1 million resumes a year and said in 2024 it planned to hire about 1% of applicants, but that covers all roles worldwide."),
-              ("When is the McKinsey summer 2028 internship deadline?", "It is not posted as of December 22, 2026. The summer 2027 window ran January 1 to March 29, 2026, so a sophomore should be ready from the first week of January 2027. Connect with McKinsey members get notice when it opens."),
+              ("When is the McKinsey summer 2028 internship deadline?", "We had not seen one confirmed as of January 2, 2027. The summer 2027 window ran January 1 to March 29, 2026, so a sophomore should check McKinsey's careers page now and every Monday after. Connect with McKinsey members get notice when it opens."),
               ("How much do McKinsey interns get paid?", f"A job-board copy of the US Business Analyst Intern listing shows $108,000 a year. That is about {MCK_WEEK} a week before tax for the 8 to 10 weeks you work. We did not find the number on a McKinsey page."),
               ("Can freshmen or sophomores intern at McKinsey?", "Not in the US that we could find. The Sophomore Summer Business Analyst page no longer loads, and a third-party guide found only a Canadian posting in October 2026. Sophomores apply in spring for the internship a year later."),
               ("Can I use AI in the McKinsey application?", "McKinsey encourages it for polishing a resume or practicing questions. It does not allow made-up achievements or live answers during an interview.")],
@@ -237,7 +237,7 @@ GUIDES = [
                  ["Good for", "Sophomores who have already practiced cases", "People who need the summer to prepare or to finish a first internship"],
                  ["The risk", "You interview before you are ready", "You wait while friends sign bank offers"],
                  ["Status", "Closed", "Closed"]])
-             + p("Bain has not posted <b>summer 2028</b> dates as of December 22, 2026. Its school pages do say intern applications \"typically open in the spring\". Plan for March. If you get August, you lose nothing.",
+             + p("Bain had not posted <b>summer 2028</b> dates when we checked on January 2, 2027. Its school pages do say intern applications \"typically open in the spring\". Plan for March. If you get August, you lose nothing.",
                  "Full-time for 2027 starters closed on July 19, 2026.")),
             ("What the ACI role involves",
              ul("<b>Training first.</b> One week, then you join a real case team.",
@@ -296,7 +296,7 @@ GUIDES = [
         ],
         faqs=[("How much does a Bain internship pay?", f"Bain's US page lists $9,000 a month for Associate Consultant Interns. That is about {BAIN_WEEK} a week before tax."),
               ("What is the Bain internship acceptance rate?", "Bain does not publish one. We found no official figure for interns or for the firm."),
-              ("When does the Bain summer 2028 internship open?", "Not announced as of December 22, 2026. For summer 2027 the deadlines were March 29 and August 31, 2026."),
+              ("When does the Bain summer 2028 internship open?", "Not announced as of January 2, 2027. For summer 2027 the deadlines were March 29 and August 31, 2026."),
               ("Can sophomores do a Bain internship?", "The ACI role is for students with one full summer left, so most people do it after junior year and apply as sophomores. Bain also runs short sophomore summits. Applications for the 2027 ones closed on November 30, 2026."),
               ("Can I use a calculator in Bain interviews?", "Only in the digital assessment. Bain says calculators are not allowed in the interviews that follow.")],
         related=["consulting-internship", "mckinsey-internship", "bcg-internship", "profitability-case-interview", "mental-math-finance-interviews", "behavioral-interview-questions-finance", "exploding-offer-finance"],
@@ -311,7 +311,7 @@ GUIDES = [
         desc="A Deloitte internship can be audit, tax, consulting or real investment banking. The banking posting closes January 31, 2027. Pay, GPA rules and who qualifies.",
         short="Deloitte internship recruiting has one live date worth acting on: its Corporate Finance team is hiring Investment Banking Summer Analysts until January 31, 2027. You must graduate by spring or summer 2029 and have a 3.0 GPA. Listed pay is $25 an hour. The main audit postings closed on October 25, 2026, a third-party guide says.",
         lede=["When people say Deloitte internship they usually mean audit. But Deloitte owns an investment bank, and that bank has a summer analyst posting open right now.",
-              "It is a direct M&A seat at a firm most finance majors never check. It suits sophomores, it closes in under six weeks, and the pay is lower than you would guess. All three facts matter."],
+              "It is a direct M&A seat at a firm most finance majors never check. It suits sophomores, it closes in about four weeks, and the pay is lower than you would guess. All three facts matter."],
         sections=[
             ("The posting to act on before January 31",
              card("Investment Banking Summer Analyst, Corporate Finance", [
@@ -438,7 +438,7 @@ GUIDES = [
                f"From due diligence, your weak spot will be modeling, because diligence looks backward and banking looks forward. Fix that yourself with {a('dcf-interview-questions', 'DCF questions')}, then see {a('full-time-investment-banking-recruiting', 'full-time banking recruiting')}.")),
             ("PwC rows in our tracker",
              openings(firm="pwc|pricewaterhouse")
-             + p("If a row above says expected in November, it is an estimate from an older cycle. PwC's own September and October dates beat it.")),
+             + p("A row marked expected is our estimate. PwC has not posted its next dates.")),
             ("Sources",
              sources(("PwC, US application deadlines", "https://pwc.to/us-application-deadlines", "September 25 and October 2, 2026"),
                      ("PwC, entry-level recruiting process", "https://www.pwc.com/us/en/careers/entry-level/recruiting.html", "assessment, interviews, seasons, AI rule"),
@@ -478,7 +478,7 @@ GUIDES = [
                  ["Consulting, Process and Controls practice", "January 19", "February 17"],
                  ["Tax, for business and technology majors", "January 19", "February 17"],
                  ["Accounting: 360 Careers, Assurance Advisory, EY-Parthenon Transaction Diligence", "\"Check back in January 2027\"", "Not posted"]])
-             + p("These come from EY's early careers page, read on December 22, 2026. The page leaves out the year. Because the accounting row mentions January 2027, we read the February dates as February 2027.",
+             + p("These come from EY's early careers page, read again on January 2, 2027. The page leaves out the year. Because the accounting row mentions January 2027, we read the February dates as February 2027.",
                  "<b>Which summer?</b> EY does not say. A fall round for consulting and EY-Parthenon already closed on September 22, 2026, according to Extern, a third-party guide. It filled summer 2027. So February is more likely to be about summer 2028. Check the title and graduation date on the job itself before you apply.",
                  "<b>You get two applications every six months.</b> Spend both in January and you have nothing left on February 8. Decide first.")),
             ("What the Career Residency changes",

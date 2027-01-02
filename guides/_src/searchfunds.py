@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Search fund / entrepreneurship through acquisition guides (Dec 22, 2026).
+"""Search fund / entrepreneurship through acquisition guides (Dec 22, 2026; refreshed Jan 2, 2027).
 
 Why: zero pages on the site mentioned search funds. Google autocomplete shows steady demand for
 "search fund internship", "search fund vs private equity", "search fund salary", "search fund
@@ -192,7 +192,7 @@ GUIDES = [
                 "<b>LinkedIn.</b> Search the title \"Searcher\" or \"Managing Partner\" with \"search fund\", then filter by your school.")
              + p(f"Send 30 short emails before you judge the channel. Our {a('cold-email-investment-banking', 'cold email guide')} covers follow-ups.")),
             ("The cold email",
-             mail("Ohio State sophomore, can build your HVAC target list",
+             mail("Finance sophomore, can build your HVAC target list",
                   "Hi [Name],\nI saw on [investor's] site that you're searching for a services business in the Midwest. I'm a sophomore studying finance and I want to learn how a search works from the inside.\nI put together 15 commercial HVAC companies in Ohio with owner names and founding year, attached. If it's useful, I'd like to do this for you about 10 hours a week this spring.\nWould a 15-minute call next week work?\n[Your name]")
              + p("The attachment is the whole trick. You already did the job once. Swap in your own school, a real industry they list and a real list you built.")),
             ("What the hiring process looks like",

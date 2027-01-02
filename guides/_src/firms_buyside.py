@@ -12,12 +12,21 @@ def openings(*args, **kw):
     return _openings(*args, **kw).replace("\u2013", " to ")
 
 
+def ext(src, text):
+    """Link to a firm's own job posting from a source tuple or a URL."""
+    return f'<a href="{src if isinstance(src, str) else src[1]}" rel="noopener">{text}</a>'
+
+
 # ---------------------------------------------------------------- sources
 BX = ("Blackstone, Students", "https://www.blackstone.com/careers/students/", "timing, interviews, cover letters, multiple groups")
 BXPW = ("Blackstone, 2027 Private Wealth Summer Analyst posting", "https://blackstone.wd1.myworkdayjobs.com/en-US/BX_External_Site/job/XMLNAME-2027-Blackstone-Private-Wealth-Summer-Analyst_46747", "pay, resume rules, AI screening (now closed)")
-BXRE = ("Out for Undergrad job board copy, 2027 Blackstone Real Estate Asset Management Summer Analyst", "https://careers.outforundergrad.org/companies/blackstone-2/jobs/64426868-2027-blackstone-real-estate-asset-management-summer-analyst", "pay, closed status")
-BXPC = ("Out for Undergrad job board copy, 2027 Blackstone Private Credit Strategies Summer Analyst", "https://careers.outforundergrad.org/companies/blackstone-2/jobs/64426854-2027-blackstone-credit-and-insurance-private-credit-strategies-summer-analyst", "pay, closed status")
-BXSR = ("Simplify copy, 2027 Blackstone Real Estate Core+ Summer Analyst, BREIT Shareholder Relations", "https://simplify.jobs/p/91d065c8-231d-4ec6-9fd6-ad94b140629f/2027-Blackstone-Real-Estate-Core--Summer-Analyst", "pay (posting now closed)")
+BXC = "https://blackstone.wd1.myworkdayjobs.com/en-US/Blackstone_Campus_Careers/job/"
+BXNY = BXC + "New-York/XMLNAME-2028-Blackstone-"
+BX28 = ("Blackstone, 2028 Private Equity (BCP) Summer Analyst posting", BXNY + "Private-Equity--BCP---Summer-Analyst---New-York--San-Francisco_46931", "posting date, pay, graduation window, rolling review, AI screening")
+BXCI = ("Blackstone, 2028 Credit and Insurance Summer Analyst posting", BXNY + "Credit---Insurance-Summer-Analyst_46835", "pay, cities, teams")
+BXRP = ("Blackstone, 2028 Real Estate Partners Summer Analyst posting", BXNY + "Real-Estate-Partners-Summer-Analyst_46937", "pay, acquisitions and asset management teams")
+BXDS = ("Blackstone, 2027 Investment Data Science Summer Analyst posting", BXC + "New-York/XMLNAME-2027-Data-Science-Summer-Analyst_44862", "the one summer 2027 New York role still listed, pay, Python requirement")
+BXFI = ("Blackstone, 2027 Future Innovators Program posting", BXC + "Miami/XMLNAME-2027-Blackstone-Future-Innovators-Program--Session-1--March-18-_47037", "dates, deadline, who can apply")
 BXBI = ("Business Insider, Blackstone's summer interns (June 2025)", "https://www.businessinsider.com/blackstone-summer-analysts-associates-interns-steve-schwarzman-advice-2025-6", "intern headcount")
 BXYF = ("Business Insider via Yahoo Finance, entry-level roles at Blackstone (November 2025)", "https://finance.yahoo.com/news/harder-ever-entry-level-role-180301522.html", "full-time analyst applications, schools, associate hiring")
 BXFL = ("UNC Career Hub, 2026 Blackstone US Future Leaders Program", "https://careerhub.unc.edu/event/2026-blackstone-us-future-leaders-program/", "2026 dates and eligibility")
@@ -25,6 +34,10 @@ BXFL25 = ("Out for Undergrad job board copy, 2025 Blackstone US Future Leaders P
 
 KFAQ = ("KKR, U.S. 2028 Summer Analyst Program FAQ (PDF)", "https://www.kkr.com/content/dam/kkr/careers/student-careers/resources/kkr-2028-summer-analyst-program-faq.pdf", "every summer 2028 date and rule on this page")
 KSTU = ("KKR, Student Careers", "https://www.kkr.com/careers/student-careers", "where the full list of teams goes live")
+KJ = "https://www.kkr.com/careers/student-careers/student-career-opportunities/post?gh_jid="
+KTE = ("KKR, 2027 Summer Analyst Program, Technology posting", KJ + "6149021004", "dates, pay, graduation window")
+KSA = ("KKR, 2027 Summer Analyst Program, Individual Markets Sales posting", KJ + "6173367004", "pay, graduation window, SIE exam")
+KOC = ("KKR, 2027 Finance Off-Cycle Intern posting", KJ + "6306110004", "pay, hours, accounting major, graduation window")
 KHC = ("KKR, 2027 Summer Analyst Program, Human Capital posting", "https://www.kkr.com/careers/student-careers/student-career-opportunities/post?gh_jid=6149022004", "2027 hourly pay")
 KFOR = ("Fortune, how to get hired at KKR (September 2024)", "https://fortune.com/2024/09/05/kkr-summer-interns-analysts-getting-hired-blackstone-pay-private-equity/", "applications, class size, interviews, a former intern's pay")
 
@@ -34,7 +47,7 @@ AKLE = ("University of Pennsylvania, Kleinman Apollo Fellowship", "https://klein
 AQ3 = ("Apollo, third quarter 2026 results", "https://www.apollo.com/insights-news/pressreleases/2026/11/apollo-reports-third-quarter-2026-results-3394015", "total assets")
 ACRED = ("Alternative Credit Investor, Apollo's third quarter (November 2026)", "https://alternativecreditinvestor.com/2026/11/03/apollo-posts-record-q3-origination-and-strong-inflows/", "credit assets")
 
-BKJOB = ("BlackRock, 2027 Summer Internship Program, Americas posting", "https://careers.blackrock.com/job/new-york/2027-summer-internship-program-amers/45831/90628276544", "pay by function and state, eligibility, five-day rule")
+BKJOB = ("BlackRock, 2027 Summer Internship Program, Americas posting", "https://careers.blackrock.com/job/new-york/2027-summer-internship-program-amers/45831/90628276544", "pay by function and state, eligibility, five-day rule (taken down by January 2, 2027)")
 BKFAQ = ("BlackRock, FAQs for students and grads in the Americas", "https://careers.blackrock.com/candidate-faqs-americas", "opening months, review windows, application limits, assessments")
 BKPRG = ("BlackRock, Students and graduates, Americas", "https://careers.blackrock.com/students-and-graduates-americas", "program list and Founders Scholarship")
 BKBI = ("Business Insider, BlackRock's head of talent (January 2026)", "https://www.businessinsider.com/blackrock-head-of-talent-interview-advice-college-students-2026-1", "acceptance rate")
@@ -62,7 +75,7 @@ JSQT = ("Jane Street, Quantitative Trader Internship", "https://www.janestreet.c
 JSQR = ("Jane Street, Quantitative Researcher Internship", "https://www.janestreet.com/join-jane-street/position/8498547002/", "pay and requirements")
 JSFR = ("Jane Street, Fundamental Research Analyst Internship", "https://www.janestreet.com/join-jane-street/position/8347286002/", "pay and requirements")
 JSPDF = ("Jane Street, Probability and Markets (PDF)", "https://www.janestreet.com/static/pdfs/trading-interview.pdf", "the firm's own interview guide")
-JSAMP = ("Jane Street, AMP", "https://www.janestreet.com/join-jane-street/programs-and-events/amp/", "program for 2027 high school graduates")
+JSAMP = ("Jane Street, AMP", "https://www.janestreet.com/join-jane-street/programs-and-events/amp/", "program for 2027 high school graduates, March 11 deadline")
 JSFT = ("Jane Street, FTTP New York application", "https://www.janestreet.com/apply-fttp-nyc/", "March 2027 dates")
 JSFTP = ("Jane Street, FTTP", "https://www.janestreet.com/join-jane-street/programs-and-events/fttp/", "who it is for and what is paid")
 JSPRG = ("Jane Street, Programs and events", "https://www.janestreet.com/join-jane-street/programs-and-events/", "Bridge, FOCUS and other programs")
@@ -70,7 +83,12 @@ JSPRG = ("Jane Street, Programs and events", "https://www.janestreet.com/join-ja
 FDI = ("Fidelity, Internships", "https://jobs.fidelity.com/en/students/internships/", "timing, steps, branch and athlete programs")
 FDAM = ("Fidelity, Asset management opportunities", "https://jobs.fidelity.com/en/students/asset-management/", "summer 2028 timing by role")
 FDCD = ("Fidelity, Career discovery programs", "https://jobs.fidelity.com/en/students/career-discovery-programs/", "high school and first-year programs")
-FDEL = ("Fidelity, Entry-level roles", "https://jobs.fidelity.com/en/students/entry-level-roles/", "roles for graduates")
+FDW = "https://fmr.wd1.myworkdayjobs.com/en-US/targeted/job/"
+FDIB = ("Fidelity, Investor Center internship, Boston", FDW + "Boston-MA/Intern--Investor-Center---Boston--MA_2135876", "dates, class year, pay")
+FDIW = ("Fidelity, Investor Center internship, Winter Park", FDW + "900-North-Orlando-Ave-Winter-Park-FL/Intern--Investor-Center---Winter-Park--FL_2135952-1", "dates, class year")
+FDCF = ("Fidelity, 2027 full-time Corporate Finance", FDW + "Westlake-TX/XMLNAME-2027-Undergraduate-Full-Time---Corporate-Finance_2133637", "pay")
+FDFY = ("Fidelity, 2027 full-time FidYOU Program", FDW + "Westlake-TX/XMLNAME-2027-Undergraduate-Full-Time--Analyst-----FidYOU-Program_2135271", "pay")
+FDIS = ("Fidelity, 2027 Investment Sales Development Program", FDW + "Smithfield-RI/XMLNAME-2027-Undergraduate---Investment-Sales-Development-Program_2133499", "licenses, length")
 FDHS = ("Handshake copy, Fidelity Equity Research Associate Internship, Summer 2027", "https://app.joinhandshake.com/jobs/10607358/share_preview", "pay, GPA, duties")
 FDFI = ("Wikipedia, Fidelity International", "https://en.wikipedia.org/wiki/Fidelity_International", "separate company since 1980")
 
@@ -78,37 +96,42 @@ GUIDES = [
     # ------------------------------------------------------------------ Blackstone
     dict(
         slug="blackstone-internship", parent="private-equity-internship",
-        h1="Blackstone internship: dates, pay and how few seats there are",
-        title="Blackstone Internship 2028: Dates, Pay, Odds | M&A Prep",
-        desc="Blackstone internship guide: when summer 2028 roles appear, posted pay by group, the interview steps, and what the 0.2% acceptance rate really measures.",
-        short="Blackstone's summer analyst internship is 10 weeks and built for college juniors. Its student page says roles appear as early as January through March, with US interviews starting in February for the following year. Summer 2027 postings listed $100,000 to $110,000 annualized. Blackstone does not publish an intern acceptance rate.",
+        h1="Blackstone internship: summer 2028 is open, and seats are few",
+        title="Blackstone Internship 2028: Open Now, Pay, Odds | M&A Prep",
+        desc="Blackstone's summer 2028 internship is open. See the 13 New York groups, the $110,000 posted base, the interview steps and what the 0.2% figure measures.",
+        short="The Blackstone internship for summer 2028 is open. Thirteen New York postings, dated December 28, 2026, were live on January 2, 2027. They take students graduating from fall 2028 to spring 2029, run 10 weeks and list a $110,000 yearly base, about $2,115 a week. Applications are read as they arrive. No intern acceptance rate is published.",
         lede=["The Blackstone internship is not a warm-up for the real hiring. It is the real hiring. Business Insider reported in November 2025 that a large majority of Blackstone's full-time analysts come through the summer program. Miss it, and the next door is the associate one, which wants about two years of experience.",
-              f"So timing matters. If you are a sophomore, your window opens in the next few weeks. If the words fund, buyout or carry are still fuzzy, read {a('what-is-private-equity', 'what private equity is')} first."],
+              f"So timing matters. If you are a sophomore, your window is open now. If the words fund, buyout or carry are still fuzzy, read {a('what-is-private-equity', 'what private equity is')} first."],
         sections=[
             ("Blackstone internship facts",
              tbl(["Question", "Answer"], [
                  ["Length", "About 10 weeks"],
-                 ["Who it is for", "College juniors. First-year business school students apply for the associate version"],
-                 ["When jobs go up", "As early as January through March"],
+                 ["Who it is for", "The summer after junior year. For 2028, students graduating from fall 2028 to spring 2029. First-year business school students apply for the associate version"],
+                 ["When jobs go up", "Summer 2028 postings are dated December 28, 2026. The student page says January through March, so more groups may follow"],
+                 ["Closing date", "None printed. Applications are read on a rolling basis"],
                  ["US interviews", "Start in February for programs the following year, and run through December"],
                  ["How many groups can you apply to?", "More than one. No limit is stated"],
                  ["Cover letter", "Not needed"],
                  ["Interns", "More than 170 in summer 2025, up from more than 150 the year before"],
                  ["Acceptance rate for interns", "Not published"]])),
             ("You apply to a group, not to Blackstone",
-             p("Each posting is its own job with its own interviewers. These are summer 2027 postings, so use them as a preview of what 2028 will look like.")
-             + tbl(["Group", "What the work is", "Posted base, annualized", "What to study first"], [
-                 ["Real Estate Asset Management", "Running buildings the funds already own", "$110,000", "Rent, operating income, cap rates"],
-                 ["Private Credit Strategies", "Lending to companies", "$110,000", "Interest coverage, leverage, downside cases"],
-                 ["BREIT Shareholder Relations", "Answering investors in a real estate fund", "$110,000", "Explaining returns in plain words"],
-                 ["Private Wealth", "Projects for the team that serves wealth managers", "$100,000", "Project stories, client questions"]])
-             + p("$110,000 a year is about $2,115 a week, or roughly $21,150 for 10 weeks before tax. The first two postings are marked closed. The last column is our reading of each job, not a list Blackstone publishes.",
+             p("Each posting is its own job. These 13 were live for summer 2028 on January 2, 2027. All are in New York, and two also hire in San Francisco.")
+             + tbl(["Group", "What the work is", "What to study first"], [
+                 [f"Private equity: {ext(BX28, 'BCP')} (also San Francisco), {ext(BXNY + 'Tactical-Opportunities--Summer-Analyst_46756', 'Tactical Opportunities')}, {ext(BXNY + 'Private-Equity-Infrastructure--Summer-Analyst_46763', 'Infrastructure')}, {ext(BXNY + 'BXPE-Summer-Analyst_46780', 'BXPE')}", "Buying companies, or parts of them. BXPE does it for a fund sold to individuals", "LBO basics, valuation, one industry you know well"],
+                 [f"{ext(BXCI, 'Credit and Insurance')} (also San Francisco)", "Lending to companies, and investing for insurers", "Interest coverage, leverage, downside cases"],
+                 [f"Real estate: {ext(BXRP, 'Partners')}, {ext(BXNY + 'Real-Estate-Core--Summer-Analyst_46952', 'Core+')}", "Partners buys and runs buildings. The Core+ job helps manage the fund itself: cash, financing, reporting", "Rent, operating income, cap rates"],
+                 [f"{ext(BXNY + 'Real-Estate-Debt-Strategies-Summer-Analyst_46886', 'Real Estate Debt Strategies')}", "Lending against property", "Loan size against value, interest coverage"],
+                 [f"{ext(BXNY + 'Strategic-Partners--Investment-Summer-Analyst_46894', 'Strategic Partners, Investment')}", "Buying stakes in other private funds", "How a fund pays its investors back over time"],
+                 [f"{ext(BXNY + 'BXMA-Absolute-Return-Summer-Analyst_46752', 'BXMA Absolute Return')}", "Picking hedge funds and some direct investments", "The main hedge fund strategies"],
+                 [f"{ext(BXNY + 'Investment-Data-Science-Summer-Analyst_46788', 'Investment Data Science')}", "Using data to help deal teams", "Statistics, Python, one project you can explain"],
+                 [f"Client solutions: {ext(BXNY + 'Real-Estate-ICS-Summer-Analyst_46770', 'Real Estate')}, {ext(BXNY + 'Strategic-Partners--Institutional-Client-Solutions-Summer-Analyst_46797', 'Strategic Partners')}", "Raising money and reporting to big investors", "Explaining returns in plain words"]])
+             + p("All 13 list the same $110,000 yearly base. That is about $2,115 a week, or roughly $21,150 for 10 weeks before tax. Private Wealth, which listed $100,000 for summer 2027, was not up for 2028 yet. The last column is our reading of each job, not a list Blackstone publishes.",
                  "Notice that only some of these jobs pick investments. Blackstone does not say how many interns sit in each group.")),
             ("The 0.2% figure is not about interns",
              p("You will see 0.2% quoted as the internship acceptance rate. It is not. That number is 57,000 applications for 138 <b>full-time analyst</b> jobs in the 2025 class. Blackstone has not said how many people applied for its 170 or so internships.",
                  "One useful detail from the same report: the 2025 analyst class came from more than 65 universities. You do not need one of ten famous names on your resume.")),
             ("From resume to final round",
-             ol("<b>Resume.</b> The 2027 Private Wealth posting requires a PDF with your graduation month, year and GPA. It also says an AI tool scores resumes and that the score is one factor. Use the posting's own words for skills you truly have.",
+             ol("<b>Resume.</b> The 2028 postings require a PDF with your graduation month, year and GPA. They also say an AI tool scores resumes and that the score is one factor. Use the posting's own words for skills you truly have.",
                 "<b>First round.</b> A video interview with someone from the team.",
                 "<b>Later rounds.</b> A series of face-to-face meetings.")
              + p(f"Drill {a('private-equity-interview-questions', 'private equity interview questions')} and one {a('paper-lbo-practice-problems', 'paper LBO')} a week.")),
@@ -122,8 +145,8 @@ GUIDES = [
                      "Nothing happened to the building and it still lost $20M, about 17%. Getting back takes 20% more income. Say that in an interview, then ask how long the leases run, because that decides how fast rent can catch up.")),
             ("Who should do what this winter",
              tbl(["You are", "Your honest position", "Do this"], [
-                 ["19, sophomore (Class of 2029)", "This is your year. Summer 2028 roles should start to appear between January and March 2027", "Check the student page every Monday from January 4. Pick two groups you can defend and apply in the first two weeks"],
-                 ["20, junior (Class of 2028)", "Interviews for summer 2027 began in early 2026. By Blackstone's own calendar that cycle is ending", "Take a 2027 seat where you build models: a mid-size bank, a private credit fund, a real estate shop. Then aim at full-time banking"],
+                 ["19, sophomore (Class of 2029)", "This is your year. Summer 2028 is open", f"Pick two groups you can defend and apply in the first two weeks of January. If you lean tech, also apply by February 12, 2027 for the {ext(BXFI, 'Future Innovators Program')}, one day in Miami on March 18 or 19"],
+                 ["20, junior (Class of 2028)", "Interviews for summer 2027 began in early 2026. By Blackstone's own calendar that cycle is ending. One New York role was still listed on January 2", f"If you know Python and statistics, apply to {ext(BXDS, 'Investment Data Science, summer 2027')}. If not, take a 2027 seat where you build models: a mid-size bank, a private credit fund, a real estate shop. Then aim at full-time banking"],
                  ["21, senior (Class of 2027)", "Most full-time analyst jobs go to former interns", "Start in banking or valuation. Blackstone runs its own associate process for people with about two years of experience"],
                  ["18, freshman (Class of 2030)", "The US Future Leaders Program is for sophomores. The 2026 one ran December 1 to 3 in New York", "Put September 2027 in your calendar. The 2025 edition closed on October 3. The 2026 one asked for online games and a recorded interview"],
                  ["17, high school senior", "Nothing here is open to you yet", "Learn accounting basics and join an investment club in your first month of college"]])
@@ -132,15 +155,16 @@ GUIDES = [
              mail("Penn State sophomore, one question about private credit",
                   "Hi Maya,\nI am a sophomore at Penn State applying to Blackstone's 2028 summer analyst roles, and I saw you moved from our finance club to the credit team.\nI have read two of your group's recent loans. My question: when you were an intern, what did you get wrong in your first downside case?\nIf you have ten minutes in the next two weeks I would be grateful. If not, a one-line answer would still help.\nThank you,\nSam")
              + p("This is a made-up example. Ask about something only that person can answer, and do not ask for a referral in the first message. If you are under 18, have a parent or counselor look over any message to an adult you do not know, and keep meetings on video or at school.")),
-            ("Blackstone and similar openings", openings(firm="blackstone|general atlantic|bain capital|ares|charlesbank|riverside", limit=7)),
-            ("Sources", sources(BX, BXPW, BXRE, BXPC, BXSR, BXYF, BXBI, BXFL, BXFL25)),
+            ("Blackstone and similar openings", openings(firm="blackstone|general atlantic|bain capital|ares|charlesbank|riverside", limit=7)
+             + p("If the tracker still shows an estimated date for Blackstone, go by the postings linked above.")),
+            ("Sources", sources(BX, BX28, BXCI, BXRP, BXDS, BXFI, BXPW, BXYF, BXBI, BXFL, BXFL25)),
         ],
         faqs=[
             ("What is the Blackstone internship acceptance rate?", "Blackstone does not publish one. The 0.2% figure online is for full-time analysts in the 2025 class: 57,000 applications for 138 jobs. Blackstone hosted more than 170 interns in summer 2025."),
-            ("How much do Blackstone interns get paid?", "Summer 2027 postings listed $100,000 for Private Wealth and $110,000 for real estate and private credit roles. Those are yearly rates. Ten weeks at $110,000 is about $21,150 before tax."),
-            ("When do Blackstone summer 2028 applications open?", "No exact day is published. Blackstone's student page says campus positions appear as early as January through March, and US interviews start in February for programs the following year."),
+            ("How much do Blackstone interns get paid?", "All 13 summer 2028 New York postings list $110,000. For summer 2027, Private Wealth listed $100,000. Those are yearly rates. Ten weeks at $110,000 is about $21,150 before tax."),
+            ("When do Blackstone summer 2028 applications open?", "They are open. The first postings are dated December 28, 2026, and 13 in New York were live on January 2, 2027. No closing date is printed. The student page says positions appear through March and US interviews start in February."),
             ("Can sophomores intern at Blackstone?", "The summer analyst program is for juniors, but sophomores apply for it more than a year ahead, starting in the winter of sophomore year. Sophomores can also apply in the fall for the US Future Leaders Program, a short event in New York in December."),
-            ("What GPA do you need for Blackstone?", "Blackstone does not state a minimum. Its 2027 postings do require your GPA on the resume, so leaving it off is not an option."),
+            ("What GPA do you need for Blackstone?", "Blackstone does not state a minimum. Its 2028 postings do require your GPA on the resume, so leaving it off is not an option."),
         ],
         related=["private-equity-internship", "kkr-internship", "apollo-internship", "private-equity-recruiting-timeline", "private-equity-interview-questions", "paper-lbo-practice-problems", "sophomore-finance-internships", "real-estate-private-equity-internship"],
         cta=("Blackstone interviews move from your resume to deal math fast. Practice both, free.", "Start practicing", "#train"),
@@ -148,12 +172,12 @@ GUIDES = [
     # ------------------------------------------------------------------ KKR
     dict(
         slug="kkr-internship", parent="private-equity-internship",
-        h1="KKR internship: summer 2028 applications open January 2, 2027",
-        title="KKR Internship 2028: Opens January 2, 2027 | M&A Prep",
-        desc="KKR's summer 2028 internship opens January 2, 2027. Dates, the three-application limit, which teams are hiring, interview steps, pay and acceptance rate.",
-        short="KKR opens applications for its US 2028 summer analyst internship on January 2, 2027. The program runs 10 weeks, June 5 to August 11, 2028, in New York and San Francisco, for students graduating December 2028 to June 2029. You get three applications at most. Interviews are rolling, so apply in the first few days.",
+        h1="KKR internship: the summer 2028 round starts January 2, 2027",
+        title="KKR Internship 2028: January 2 Start, Rules, Pay | M&A Prep",
+        desc="KKR set January 2, 2027 as the start of its summer 2028 internship round. The three-application limit, teams, interview steps, pay, and 2027 jobs still open.",
+        short="KKR set January 2, 2027 as opening day for its US 2028 summer analyst internship. The postings were not up yet when we last looked, on the evening of January 1 in New York, so check its student page. The program runs 10 weeks, June 5 to August 11, 2028, in New York and San Francisco, for students graduating December 2028 to June 2029. You get three applications at most. Interviews are rolling, so apply in the first few days.",
         lede=["Many investment firms make you guess when they open. KKR printed the date. Its FAQ for the summer 2028 KKR internship says January 2, 2027, tells you to apply as soon as possible, and says offers go out on a rolling basis.",
-              "Rolling means early applicants compete for all the seats and late ones compete for what is left. If you are a sophomore, do this over winter break."],
+              "Rolling means early applicants compete for all the seats and late ones compete for what is left. If you are a sophomore, do this before classes start."],
         sections=[
             ("What KKR has confirmed for summer 2028",
              tbl(["Item", "KKR's answer"], [
@@ -165,7 +189,7 @@ GUIDES = [
                  ["Maximum applications", "Three, counting business and office location"],
                  ["Full-time offers", "2029 analyst offers may follow, based on performance and headcount"]])),
             ("Look at what is missing: private equity",
-             p("KKR is a private equity name. Yet its FAQ lists eight businesses that are hiring, and private equity is not one of them. The complete list goes up on January 2, so it may still appear. Do not build your plan around it.")
+             p("KKR is a private equity name. Yet its FAQ lists eight businesses that are hiring, and private equity is not one of them. KKR said the complete list would go up on January 2, so look there before you choose. Do not build your plan around private equity unless you see it.")
              + tbl(["On the list", "What the job is, in plain words", "Prep that pays off"], [
                  ["Leveraged Credit, Private Credit", "Lend to companies and get paid back", "Interest coverage, and what lenders recover when things go wrong"],
                  ["Infrastructure, Real Estate", "Own things people keep using: pipes, towers, buildings", "Contract length, steady cash flow, cap rates"],
@@ -178,12 +202,12 @@ GUIDES = [
              p("The FAQ says the limit counts business <b>and</b> office location. We read that as: Infrastructure in New York plus Infrastructure in San Francisco uses two of your three.")
              + card("A sensible set", ["Two teams that share the same prep, such as Private Credit and Leveraged Credit", "One you have a real reason for: a class, a job, a family trade", "Cities you would really move to"], tag="Do")
              + card("A wasted set", ["Three unrelated teams, so each answer to 'why this group' sounds borrowed", "The same team in both cities plus nothing else", "Any team whose job you cannot explain in two sentences"], tag="Avoid")),
-            ("Your list for the days before January 2",
+            ("Your list for the first three days",
              ul("Finish a one-page resume with your graduation month and year.",
                 "Write three sentences on why each team. If one takes you an hour, drop that team.",
                 "Read about one KKR deal per team. Write down what KKR bought or lent, and one thing that could go wrong.",
                 "Record yourself answering 'tell me about yourself' in 90 seconds. The first step can be a pre-recorded video.",
-                "On January 2, open the student page, check the full list, then send your applications within three days.")
+                "Open the student page, check the full list, then send your applications within three days of the jobs going up.")
              + p(f"Need the 90-second answer? Use {a('tell-me-about-yourself-finance', 'this structure')}.")),
             ("Interviews: what KKR says and what an intern said",
              p("KKR says the steps vary by team and can include recorded video, live behavioral and technical interviews, and case studies or modeling tests where they fit. In 2024 Fortune reported that candidates meet six to eight executives, and one former intern described an online test of nearly an hour.",
@@ -194,29 +218,36 @@ GUIDES = [
                  ("A company has 6x debt to EBITDA. Is that too much?", "It depends on how steady the cash flow is and what the debt costs. At 10% interest, 6x debt means interest eats 60% of EBITDA (6 x 10%). A regulated utility might live with that. A clothing brand probably would not.")])),
             ("Pay and odds",
              tbl(["Data point", "What we know"], [
-                 ["Summer 2028 pay", "Not posted as of December 22, 2026. Check each posting on January 2"],
+                 ["Summer 2028 pay", "Not known yet. Read the pay line on each posting"],
                  ["Summer 2027, Human Capital, Boston", "$35 an hour, about $14,000 for 10 weeks at 40 hours. This is an HR role, not investing"],
                  ["Investment roles, 2024", "A former intern told Fortune analysts earned about $110,000 a year, prorated for interns"],
                  ["Acceptance", "Fortune, 2024: about 7,000 campus applications a year, fewer than 1% get an offer"],
                  ["Class size", "50 summer analysts, according to the same former intern"]])
              + p("Fifty seats across every team in two cities. You can do everything right and still hear no, so apply to banks at the same time.")),
+            ("Juniors: what KKR still has for 2027",
+             tbl(["Job, listed January 2, 2027", "Where", "Pay", "Who it asks for"], [
+                 [f"{ext(KTE, 'Technology Summer Analyst')}", "New York", "$90,000 to $100,000 a year", "Graduating December 2027 to June 2028, computer science or a technical field"],
+                 [f"{ext(KHC, 'Human Capital Summer Analyst')}", "Boston", "$35 an hour", "Graduating December 2027 to June 2028"],
+                 [f"{ext(KSA, 'Insurance sales Summer Analyst')}", "Wayne, PA", "$27.88 an hour", "Graduating December 2027 to June 2028. You study for the SIE exam"],
+                 [f"{ext(KOC, 'Finance Off-Cycle Intern')}", "Boston", "$30 an hour", "Accounting majors graduating December 2027 to June 2028. February to August 2027, at least 20 hours a week"]])
+             + p("None of these is an investing seat, and none prints a closing date. The off-cycle job is accounting and reporting for KKR's credit and markets business. It starts in February, so send that one first.")),
             ("Where you stand, by year",
-             card("Sophomore, 19: this is for you", ["Class of 2029 fits the graduation window exactly.", f"Apply in January, then keep going with banks. Most of {a('sophomore-finance-internships', 'sophomore recruiting')} happens at the same time."], tag="Apply January 2")
-             + card("Junior, 20: look sideways", ["Students apply in the second semester of sophomore year, per Fortune. For you that was last spring.", "Support roles can run later. Our tracker last saw 2027 technology, insurance and K-Star postings up in October. Confirm first.", "Also email small local funds and lenders that do not post jobs. One real question is enough."], tag="Summer 2027")
+             card("Sophomore, 19: this is for you", ["Class of 2029 fits the graduation window exactly.", f"Apply in January, then keep going with banks. Most of {a('sophomore-finance-internships', 'sophomore recruiting')} happens at the same time."], tag="Apply in January")
+             + card("Junior, 20: look sideways", ["Students apply in the second semester of sophomore year, per Fortune. For you that was last spring.", "Support roles run later. The table above shows four that were still listed.", "Also email small local funds and lenders that do not post jobs. One real question is enough."], tag="Summer 2027")
              + card("Senior, 21: come back in two years", ["KKR's FAQ describes analyst offers as following the internship.", "A bank or valuation analyst job is the standard bridge."], tag="Class of 2027")
              + card("Freshman or high school senior, 17 to 18", ["No KKR program for you is listed. Get one analytical job, even at a local lender or an accounting office. Freshmen: your turn is likely January 2028.", "Under 18? Have a parent or counselor read any email to an adult you do not know."], tag="Later")),
             ("KKR and firms on the same calendar", openings(firm="kkr|general atlantic|ares|bain capital|audax|silversmith|alpine", limit=8)
              + p("If the tracker still shows an estimated date for KKR, trust KKR's own FAQ: January 2.")),
-            ("Sources", sources(KFAQ, KSTU, KHC, KFOR)),
+            ("Sources", sources(KFAQ, KSTU, KTE, KHC, KSA, KOC, KFOR)),
         ],
         faqs=[
-            ("When does the KKR summer 2028 internship open?", "January 2, 2027, according to KKR's own FAQ. Interviews and offers are rolling and no closing date is given, so apply within the first few days."),
+            ("When does the KKR summer 2028 internship open?", "KKR's own FAQ gives January 2, 2027. Interviews and offers are rolling and no closing date is given, so apply within the first few days."),
             ("What is the KKR internship acceptance rate?", "Fortune reported in September 2024 that KKR gets about 7,000 campus applications a year and that fewer than 1% of applicants receive an offer. KKR has not published a newer figure."),
             ("How many KKR roles can I apply to?", "Three at most for the summer 2028 program. KKR says the count includes both business and office location."),
             ("Does KKR take sophomores as interns?", "Not for a sophomore summer that we could find. But sophomores apply in January for the internship they do after junior year, so sophomore winter is when it counts."),
         ],
         related=["private-equity-internship", "blackstone-internship", "apollo-internship", "private-credit-internship", "lbo-interview-questions", "why-private-equity-answer", "sophomore-finance-internships", "private-equity-recruiting-timeline"],
-        cta=("KKR's first step can be a recorded video. Practice one before January 2, free.", "Try a mock interview", "#interview"),
+        cta=("KKR's first step can be a recorded video. Practice one before you apply, free.", "Try a mock interview", "#interview"),
     ),
     # ------------------------------------------------------------------ Apollo
     dict(
@@ -230,10 +261,10 @@ GUIDES = [
         sections=[
             ("What Apollo has posted",
              tbl(["Role", "Who", "Pay, annualized", "Status"], [
-                 ["2027 Sophomore Summer Analyst, 10 weeks", "Class of 2029", "$70,000 to $100,000", "Closed when we checked on December 21, 2026"],
-                 ["2027 Summer Analyst, Engineering, 10 weeks. New York, Austin, El Segundo", "Graduating May or June 2028", "$120,000, about $2,310 a week", "Closed when we checked on December 21, 2026"],
+                 ["2027 Sophomore Summer Analyst, 10 weeks", "Class of 2029", "$70,000 to $100,000", "Closed by December 21, 2026"],
+                 ["2027 Summer Analyst, Engineering, 10 weeks. New York, Austin, El Segundo", "Graduating May or June 2028", "$120,000, about $2,310 a week", "Closed by December 21, 2026"],
                  ["Kleinman Apollo Fellowship, 10 weeks", "University of Pennsylvania, Class of 2029 only", "$70,000 to $100,000", "Closed October 23, 2026"],
-                 ["Summer 2028 roles", "Not announced", "Not announced", "No date published"]])
+                 ["Summer 2028 roles", "Not announced", "Not announced", "No date published. Nothing listed on January 2, 2027"]])
              + p("Two practical notes. The engineers are paid more than anyone in the sophomore range. And Apollo's job links run through a site with Athene in the address. Athene is its retirement and insurance business, so you are in the right place.")),
             ("The sophomore posting, read closely",
              p("The posting says roles for rising juniors may be available on these teams: Client and Product Solutions, Credit, Hybrid Value, Private Equity, Sustainability and Infrastructure, Financial Institutions Group, Engineering and Human Capital. A rising junior in summer 2027 is a sophomore today. So yes, a 19-year-old could land on a private equity team. The word doing the work is <b>may</b>. Apollo does not say how many seats exist on any team.")
@@ -261,7 +292,7 @@ GUIDES = [
             ("What Apollo offers at 21, 20, 19, 18 and 17",
              tbl(["Age", "What is realistic at Apollo", "What to do instead or as well"], [
                  ["21, senior", "Apollo does not describe a route for seniors without an internship on the postings we read. Assume it is closed until experienced hiring", f"Look at bank leveraged finance and {a('private-credit-internship', 'private credit')} analyst jobs. That is the most direct training for this firm"],
-                 ["20, junior", "Engineering was the 2027 role we could find for your year, and it is closed. Our tracker saw client and corporate credit internships up in October", "Check Apollo's job site once for anything new. Then try regional banks' credit programs and smaller direct lenders, which hire late"],
+                 ["20, junior", "Engineering was the 2027 role we could find for your year, and it is closed. On January 2 the site showed 2027 jobs only at the summer associate level, above yours", "Try regional banks' credit programs and smaller direct lenders, which hire late"],
                  ["19, sophomore", "A rare paid summer built for your year. Penn's version closed in October, so treat the fall as the season", "If it is gone, get any 2027 job that involves a balance sheet. Then watch for summer 2028 posts through spring and fall"],
                  ["18, freshman", "Your turn is fall 2027, if Apollo repeats the program for the Class of 2030. It has not said so", "The posting wants earlier internships. So a small finance job this coming summer helps most"],
                  ["17, high school senior", "Nothing", "Learn to read a balance sheet. Give it a weekend. Every job on this page starts there"]])),
@@ -272,7 +303,7 @@ GUIDES = [
             ("Sources", sources(ASOPH, AENG, AKLE, AQ3, ACRED)),
         ],
         faqs=[
-            ("Does Apollo have a sophomore internship?", "Yes. Apollo posted a 2027 Sophomore Summer Analyst role for the Class of 2029: 10 weeks, $70,000 to $100,000 annualized. It was closed when we checked on December 21, 2026."),
+            ("Does Apollo have a sophomore internship?", "Yes. Apollo posted a 2027 Sophomore Summer Analyst role for the Class of 2029: 10 weeks, $70,000 to $100,000 annualized. It had closed by December 21, 2026 and was still closed on January 2, 2027."),
             ("What is the Apollo internship acceptance rate?", "Apollo does not publish one, and it does not share how many people apply. Treat any percentage you find online as an estimate."),
             ("How much do Apollo interns make?", "Summer 2027 postings listed $70,000 to $100,000 for sophomores and $120,000 for engineering. Over 10 weeks that is about $13,460 to $19,230, and about $23,080 for engineering, before tax."),
             ("When do Apollo summer 2028 applications open?", "Apollo has not said. Our tracker carries an estimate based on past cycles. Set an alert and check the job site monthly."),
@@ -297,13 +328,12 @@ GUIDES = [
                  ["Corporate and Strategic", "March", "April to May", "$43.26 to $59.13", "$38.46 to $53.37"],
                  ["Technology", "July", "September to December", "$50.48 to $60.10", "$40.87 to $53.85"]])
              + p("Pay is from the summer 2027 posting. Nine weeks of 40 hours in a New York investments seat is about $16,440 to $21,290 before tax.",
-                 "All of these months fall in the year <b>before</b> the internship. By that calendar, Investments for summer 2028 should open in January 2027. BlackRock has not posted the day.")),
-            ("The 2027 posting is still up. Should a junior apply?",
-             p("On December 22, 2026 the summer 2027 posting still had an Apply button and a December 15 posting date. It covers people graduating from September 2027 to July 2028. That looks like good news. Read it next to the calendar above.")
-             + ul("Investments for 2027 was reviewed last February and March. The page does not say which seats are left.",
-                  "Technology is the only function whose review window was still running in December.",
-                  "The posting covers many offices, including Atlanta, Princeton, Boston and Seattle. New York is not the only door.")
-             + p("So send it if you would take technology or a different city. Do not count it as a live shot at a portfolio team, and keep applying elsewhere.")),
+                 "All of these months fall in the year <b>before</b> the internship. By that calendar, Investments for summer 2028 should open in January 2027. BlackRock has not posted the day, and nothing for summer 2028 in the US was on its job site on January 2.")),
+            ("The 2027 posting is gone. What can a junior still do?",
+             p("The summer 2027 posting for the Americas was still up on December 22, 2026. By January 2 the page was gone. That fits the calendar above. Technology was the last function in line, and its review window ended in December.")
+             + ul("<b>If you applied before it came down,</b> check your inbox and spam folder for the video link. The five-day clock below is real.",
+                  "<b>Do not be fooled by the other 2027 listings.</b> The US internships our search of BlackRock's job site turned up on January 2 were Quantitative Masters programs, for graduate students.",
+                  f"<b>Go where the seats are.</b> T. Rowe Price, PIMCO and Vanguard all had summer 2027 jobs up on January 2. {a('asset-management-internship', 'Our asset management guide')} covers the rest.")),
             ("One program, three picks, no do-overs",
              ul("You choose <b>one program</b> for the year.",
                 "One application names up to two functions. A second application can add a third. That is the ceiling.",
@@ -317,9 +347,9 @@ GUIDES = [
              + p("Why it works: one mistake, one skill, one tool, one reason to care. Swap in your own. If you invent the story, the follow-up question will find you.")),
             ("What BlackRock means for you, year by year",
              tbl(["Year", "Eligible for", "Best use of this winter"], [
-                 ["Junior (20)", "Summer 2027 internship, if your function still has room", "Apply to the live posting this week, then work the open list below. An asset manager with a smaller name teaches the same job"],
+                 ["Junior (20)", "Nothing new for summer 2027. The posting is down", "Work the open list below. An asset manager with a smaller name teaches the same job"],
                  ["Senior (21)", "The two-year full-time analyst program, for people graduating September 2026 to July 2027. It opened in July and was reviewed September through December", "Apply now only if it is still listed. If not, look at fund analyst, middle office and wealth management roles"],
-                 ["Sophomore (19)", "Summer 2028, if BlackRock moves its graduation window forward one year as usual", "Be ready by January 4: resume done, two functions chosen, video practiced. This is the closest deadline on this page"],
+                 ["Sophomore (19)", "Summer 2028, if BlackRock moves its graduation window forward one year as usual", "Be ready now: resume done, two functions chosen, video practiced. Investments opens in January, so check the job site twice a week"],
                  ["Freshman (18)", "None. BlackRock's Americas page lists no first-year program", "Run a real or paper portfolio and write one page a month on what you got wrong"],
                  ["High school senior (17)", "None", "Learn what an index fund is and who runs it. Then read one fund's annual letter"]])
              + p("One extra for interns: BlackRock says its 2027 US summer interns are eligible for its Founders Scholarship, a $20,000 merit award.")),
@@ -334,7 +364,7 @@ GUIDES = [
             ("How much does a BlackRock intern make?", "The summer 2027 posting lists $38.46 to $60.10 an hour across functions and states. Investments interns in New York City, California, Washington state and D.C. are listed at $45.67 to $59.13."),
             ("What is BlackRock's acceptance rate?", "Under 3% across all early-career programs in 2025, from more than 60,000 applicants, according to Business Insider. The internship alone is not reported."),
             ("Does BlackRock require a certain GPA?", "The 2027 posting and the student FAQ do not state one."),
-            ("Can freshmen intern at BlackRock?", "Not through the summer program. The 2027 posting is for students graduating between September 2027 and July 2028, which is mostly current juniors."),
+            ("Can freshmen intern at BlackRock?", "Not through the summer program. The 2027 posting was for students graduating between September 2027 and July 2028, which is mostly current juniors."),
         ],
         related=["asset-management-internship", "fidelity-internship", "equity-research-internship", "bond-math-interview-questions", "how-to-pitch-a-stock-interview", "quant-internship", "finance-internship-resume", "junior-year-finance-internships"],
         cta=("Five days, one take. Practice recorded answers before BlackRock's clock starts, free.", "Practice an interview", "#interview"),
@@ -453,13 +483,13 @@ GUIDES = [
              + p("Then change one number and solve it again: a $2 reroll, or a six-sided die. If you can do that without notes, you have the idea.")),
             ("Programs by age, starting at 17",
              tbl(["You are", "Program", "What to know"], [
-                 ["17, finishing high school in 2027", "AMP, New York, June 28 to July 30, 2027", "Five weeks of math, coding and game theory. Free, with housing, meals and travel paid, plus a $5,000 scholarship at the end. Applications open early in 2027. You need US work authorization and a four-year college plan. It is a program, not an internship"],
+                 ["17, finishing high school in 2027", "AMP, New York, June 28 to July 30, 2027", "Five weeks of math, coding and game theory. Free, with housing, meals and travel paid, plus a $5,000 scholarship at the end. Apply by March 11, 2027, at 11:59 pm Eastern. You need US work authorization and a four-year college plan. It is a program, not an internship"],
                  ["18, first-year", "FTTP, New York, March 21 to 25, 2027", "For STEM-minded first-years. Travel, meals and housing are paid. The form shows no closing date. Our tracker has January 31, so apply well before that"],
                  ["18, first-year", "FOCUS", "For first-years who faced barriers to advanced STEM classes. No dates listed"],
                  ["18 or 19", "Bridge", "One day for first- and second-years. The New York track covers strategy and product"],
                  ["19 to 21", "Internships", "Mostly undergraduates and graduate students. Final-year students and recent graduates can apply too"]])),
             ("Juniors and seniors: apply now or wait?",
-             card("Apply now if", ["You can solve both problems above and explain them to a friend.", "You are a junior aiming at summer 2027. Seats fill as people pass, and there is no later deadline to save you.", "You are a senior. Final-year students are welcome, and the firm also runs off-cycle internships."], tag="This month")
+             card("Apply now if", ["You can solve both problems above and explain them to a friend.", "You are a junior aiming at summer 2027. Seats fill as people pass, and there is no later deadline to save you.", "You are a senior. Final-year students are welcome, and the firm also runs off-cycle internships."], tag="Now")
              + card("Take four weeks first if", ["Conditional probability still feels like a trick.", "You have never practiced out loud with someone interrupting you.", "Remember the cost of rushing: the firm suggests students wait at least a year before applying again."], tag="Prepare")
              + p(f"Sophomores: use this year to practice, and look at Bridge. More on the field in {a('quant-internship', 'quant internships')}.")),
             ("Jane Street and other quant openings", openings(firm=r"jane street|two sigma|cubist|d\.e\. shaw|citadel", limit=8)),
@@ -481,17 +511,17 @@ GUIDES = [
         h1="Fidelity internship: three ways in, on three calendars",
         title="Fidelity Internship: Dates, Pay, Requirements | M&A Prep",
         desc="Fidelity's corporate internship is closed for summer 2027, but summer 2028 research roles open in winter 2027. Dates, pay, requirements and who can apply.",
-        short="Fidelity's main 10-week internship takes applications from mid-September to mid-October, and summer 2027 is closed. Investing roles run on a different calendar: Boston equity research and Chicago direct lending for summer 2028 take applications in winter 2027. The summer 2027 equity research posting in Boston listed $30 to $42 an hour.",
+        short="Fidelity's main 10-week internship takes applications from mid-September to mid-October, and summer 2027 is closed. Two branch internships, in Boston and Winter Park, Florida, were still open for juniors on January 2, 2027. Investing roles run on a different calendar: Boston equity research and Chicago direct lending for summer 2028 take applications in winter 2027. The summer 2027 equity research posting in Boston listed $30 to $42 an hour.",
         lede=["Search for a Fidelity internship and you find a page that says closed. That is one program out of three. The investing internships open later, when many students think Fidelity is done.",
               "Fidelity also has programs for high school students, for first-years and for athletes who cannot give up a whole summer."],
         sections=[
             ("Three doors, three calendars",
              tbl(["", "Corporate program", "Asset management", "Branch internship"], [
                  ["Work", "Eight areas: actuary, audit and risk, client relations, corporate services, finance, HR, operations, technology", "Stock, bond and private credit research", "Helping clients in a local office"],
-                 ["Apply", "Mid-September to mid-October", "By role, winter or spring of the year before", "The page still shows last cycle's date, October 2025"],
+                 ["Apply", "Mid-September to mid-October", "By role, winter or spring of the year before", "Branch by branch. The open ones were posted October 12, 2026"],
                  ["Who", "Any major. Apply in the fall of sophomore or junior year", "Undergraduates, by role", "Undergraduates interested in earning a Series 7 license"],
                  ["Where", "Includes Boston, Durham, Westlake and Merrimack", "Boston, Merrimack, Chicago", "More than 200 branches in 38 states and D.C."],
-                 ["Right now", "<b>Summer 2027 closed</b>", "<b>Summer 2028 opening next</b>", "Search the job site for your city"]])
+                 ["Right now", "<b>Summer 2027 closed</b>", "<b>Summer 2028 opening next</b>", f"<b>{ext(FDIB, 'Boston')} and {ext(FDIW, 'Winter Park, Florida')} open</b> on January 2"]])
              + p("One corporate application covers all eight areas, so there is no reason to agonize over which to pick.")),
             ("Investing internships for summer 2028",
              tbl(["Internship", "City", "Apply", "Fidelity says it is for"], [
@@ -499,7 +529,7 @@ GUIDES = [
                  ["Direct Lending Associate", "Chicago", "Winter 2027", "Juniors"],
                  ["Strategic Advisers Research Associate", "Boston", "Spring 2027", "Sophomores"],
                  ["Fixed Income Research Associate", "Merrimack, NH", "Spring 2027", "Juniors"]])
-             + p("No exact opening days are given. We read winter 2027 as January to March. Start checking on January 4, since no closing dates are given either.",
+             + p("No exact opening days are given. We read winter 2027 as January to March. A search for 2028 on Fidelity's job site came up empty on January 2, 2027. Check it every week, since no closing dates are given either.",
                  "The page is also loose with class years. Two roles say juniors but start in summer 2028, after today's juniors graduate. Most likely it means students who will be juniors by then. If you are unsure, ask the recruiter in one line.",
                  "Fidelity International is a separate company with its own applications, and its name appears in many of the same searches.")),
             ("What it pays and what it asks",
@@ -523,10 +553,10 @@ GUIDES = [
              + card("Athletes, any year", ["A six-week corporate internship exists for students whose practice schedule rules out 10 weeks. Timing varies, so join the talent community to hear about it."], tag="Six weeks")),
             ("Sophomores, juniors and seniors",
              ul("<b>Sophomore, 19:</b> equity research this winter, Strategic Advisers in spring, the corporate program in September. That is three separate chances in one year.",
-                "<b>Junior, 20:</b> the corporate door is shut. Search the job site for branch roles near home, meant for students interested in a Series 7 license. In parallel, apply to other asset managers below. A summer spent covering stocks at a small fund beats waiting for a famous name.",
-                f"<b>Senior, 21:</b> Fidelity's entry-level page lists customer roles, including one where you train for a license while answering client calls. It is not research, but you learn on the job and you are in the building. Weigh it against {a('finance-rotational-programs', 'rotational programs')} and {a('equity-research-internship', 'research')} jobs at banks.")),
+                "<b>Junior, 20:</b> the corporate door is shut, but the branch door is not. The Boston and Winter Park internships ask for students in their junior year and run June 7 to August 13, 2027. Boston lists $20 to $32 an hour. In parallel, apply to other asset managers below. A summer spent covering stocks at a small fund beats waiting for a famous name.",
+                f"<b>Senior, 21:</b> jobs for 2027 graduates were up on January 2. {ext(FDCF, 'Corporate Finance')} lists $55,000 to $105,000 a year and {ext(FDFY, 'FidYOU')}, an analyst program, lists $44,000 to $87,000. An {ext(FDIS, 'investment sales program')} trains you for the Series 7 and 63 licenses over 12 to 18 months. None is research, but you are in the building. Weigh them against {a('finance-rotational-programs', 'rotational programs')} and {a('equity-research-internship', 'research')} jobs at banks.")),
             ("Other asset managers to watch", openings(firm=r"t\. rowe|pimco|blackrock|bny|dodge|harris assoc|lazard|wellington", text="t. rowe|pimco|blackrock|investment management|asset management|dodge|harris|wellington", limit=9)),
-            ("Sources", sources(FDI, FDAM, FDHS, FDCD, FDEL, FDFI)),
+            ("Sources", sources(FDI, FDAM, FDIB, FDIW, FDCF, FDFY, FDIS, FDHS, FDCD, FDFI)),
         ],
         faqs=[
             ("Is the Fidelity internship open for summer 2027?", "The corporate program is closed. It takes applications from mid-September to mid-October. Branch internships are posted separately by city on Fidelity's job site."),

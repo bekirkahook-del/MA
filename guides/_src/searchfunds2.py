@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Search fund guides, second set (Dec 22, 2026): jobs, accelerators, the model, finding a company, the LOI,
+"""Search fund guides, second set (Dec 22, 2026; refreshed Jan 2, 2027): jobs, accelerators, the model, finding a company, the LOI,
 quality of earnings, SBA loans, valuing a small business, seller financing and Europe.
 
 Extends searchfunds.py and uses the same Stanford and Yale numbers. SBA rules are from SOP 50 10 8.1 (in force
@@ -36,9 +36,17 @@ MEADOW = ("Meadow Equity Partners, chief of staff", "https://www.chiefofstaff.ne
 ALPINE = ("Alpine Investors, 2028 sourcing internship", "https://jobs.ashbyhq.com/alpine-internships/f92a6ba8-95d2-4972-91b1-44c2d4d4e9fa/application")
 NAUTIC = ("Nautic Partners, business development analyst intern (Babson)", "https://career.babson.edu/jobs/nautic-partners-business-development-analyst-intern/")
 MIRANTE = ("Mirante Partners, sourcing intern (CafeRemote)", "https://www.caferemote.com/jobs/mirante-partners-private-equity-sourcing-intern")
-KINTARRA = ("Kintarra, buyside acquisitions internship (LSU Alexandria)", "https://careercenter.lsua.edu/jobs/kintarra-technologies-buyside-deal-acquisitions-internship-investment-sourcing-paid-remote/")
+ALPINV = ("Alpine Investors, summer 2028 investing internship", "https://jobs.ashbyhq.com/alpine-internships/15c49853-cf48-4356-a01c-bae4bcaa1dbb")
+ROARK = ("Roark Capital, 2028 summer analyst", "https://job-boards.greenhouse.io/roarkcapitalgroup/jobs/5442468008")
+BAINPE = ("Bain Capital, 2028 Path into Private Equity", "https://baincapital.wd1.myworkdayjobs.com/en-US/External_Public/job/XMLNAME-2028-Summer-Analyst--Path-into-Private-Equity_REQ_108451-1")
 GLEN = ("Glendenning Partners, sourcing associate, winter 2027 (now closed)", "https://jobs.dover.com/glendenning-partners/ceb11a9c-35f6-4c66-939f-bb81c298aded")
+HLPARIS = ("Houlihan Lokey, 6-month off-cycle internship, Paris", "https://hl.wd1.myworkdayjobs.com/en-US/Campus/job/Paris-France/XMLNAME-6-Month-Off-Cycle-Internship---Corporate-Finance--M-A-_R3827")
 EXECCAP = ("ExecCap Advisors, winter 2027 internship post", "https://www.linkedin.com/posts/execcap-advisors_execcapadvisors-internship-privateequity-activity-7534315539939123200-6Tzh")
+
+def go(src, text):
+    """Link a role in a table straight to its posting."""
+    return f'<a href="{src[1].replace("&", "&amp;")}" rel="noopener">{text}</a>'
+
 
 LBOCALC = '<a href="/tools/lbo-calculator/">LBO calculator</a>'
 XLS = '<a href="/tools/excel-templates/">free Excel templates</a>'
@@ -214,15 +222,15 @@ GUIDES = [
         slug="search-fund-jobs", parent=PILLAR,
         h1="Search fund jobs: who hires analysts, associates and operators",
         title="Search Fund Jobs: Analyst, Associate, Operator | M&A Prep",
-        desc="Search fund jobs for students and new grads: who really hires, posted pay from $70,000, roles at companies searchers buy, and dates through early 2027.",
+        desc="Search fund jobs for students and new grads: who really hires, posted pay from $70,000, roles at companies searchers buy, and early 2027 deadlines.",
         short="Most search fund jobs are not at the search fund. A searcher has about two years of cash and rarely hires full-time. The real seats are at small companies after they are bought, at firms that own many small companies, and at investors who back searchers. One current analyst posting pays $70,000 to $80,000 for 0 to 4 years of experience.",
         lede=["Type \"search fund jobs\" into a job board and you mostly get unpaid internships. The paid full-time work exists, but it sits one step over from where people look.",
               f"If you want the internship version, start with {a('search-fund-internship', 'search fund internships')}. This page is about real jobs, plus the few student roles that lead to one."],
         sections=[
             ("Five seats, and what each one asks for",
-             tbl(["Seat", "Real example (December 2026)", "Experience", "Pay as posted"], [
+             tbl(["Seat", "Real example (posted in late 2026)", "Experience", "Pay as posted"], [
                  ["Operations analyst across many small companies", "Saturn Five, Denver. Tracks 30+ companies with $2M to $10M of EBITDA", "0 to 4 years", "$70,000 to $80,000 base, 10% bonus"],
-                 ["Chief of staff to an owner-CEO", "Meadow Equity Partners, Chicago. Owns testing labs", "3 to 10 years", "$100,000 to $125,000 base, 20% to 50% bonus"],
+                 ["Chief of staff to an owner-CEO", "Meadow Equity Partners, Chicago. Owns testing labs. Apply before January 26, 2027", "3 to 10 years", "$100,000 to $125,000 base, 20% to 50% bonus"],
                  ["Associate at a fund that backs searchers", "Heritage Search Partners, Boston or New York. 75+ minority investments", "3+ years, MBA not required", "Not stated"],
                  ["Sourcing analyst at a PE firm", "Alpine Investors, Austin. Calls owners all day", "Summer 2028, for Spring 2029 graduates", "Not stated"],
                  ["Part-time sourcing for one searcher", "Glendenning Partners, remote (posting now closed)", "None stated", "$25 an hour, about 10 hours a week"]])
@@ -231,14 +239,15 @@ GUIDES = [
              p(f"Do the math on the budget. Stanford's 2026 study puts the median raise at {D(BUDGET)} per searcher, for a search of about two years. Searchers paid themselves {D(PAY)} a year on average. Two years of that is {D(2 * PAY)}.",
                 f"That leaves roughly <b>{D(LEFT)}</b>, or {D(LEFT / 2)} a year, for travel, data tools, benefits, lawyers and accountants. One $70,000 analyst would eat more than half of it. This mixes a median with an average, so it is a sketch. But it explains why the ads say part-time.")
              + p("After a purchase the picture flips. The median company bought in 2024 and 2025 had $8.1 million of revenue and 30 employees. It now has a new CEO, a bank that wants monthly reports, and often no finance person beyond a bookkeeper.")),
-            ("Student roles open in late December 2026",
+            ("Student roles to apply to in January 2027",
              tbl(["Role", "What the posting says", "Date to know"], [
-                 ["ExecCap Advisors, winter cohort", "Remote, 10 to 20+ hours, January 18 to April 30. Unpaid, with a possible $10,000 sourcing bonus. All undergraduates", "Due December 24, 2026"],
-                 ["Nautic Partners, business development analyst intern", "Providence, 20 hours a week, $30 an hour, starts January 2027", "Listing ends January 8, 2027"],
-                 ["Kintarra, buyside acquisitions intern", "Remote, 10 to 12 hours, paid hourly (rate not given). Says three interns went full-time in 2025", "Listing ends January 16, 2027"],
-                 ["Mirante Partners, sourcing intern", "Remote in the US, part-time, can turn into a full-time summer role. Rising juniors and seniors", "Apply by February 13, 2027"],
-                 ["Alpine Investors, sourcing summer analyst 2028", "Austin. No finance experience needed. Strong interns can return full-time", "Opens early 2027"]])
-             + p("Nautic is a mid-size private equity firm, and Kintarra is an IT company that buys others. Both teach the same skill a searcher needs: finding owners and sorting good companies from bad.")),
+                 [go(NAUTIC, "Nautic Partners, business development analyst intern"), "Providence, 20 hours a week, $30 an hour, starts January 2027", "Listing ends January 8, 2027"],
+                 [go(MIRANTE, "Mirante Partners, sourcing intern"), "Remote in the US, part-time, can turn into a full-time summer role. Rising juniors and seniors", "Apply by February 13, 2027"],
+                 [go(ALPINE, "Alpine Investors, sourcing summer analyst 2028"), "Austin. Graduating spring 2029. No finance experience needed. Strong interns can return full-time", "Opens early 2027. Interest form is up now"],
+                 [go(ALPINV, "Alpine Investors, investing intern 2028"), "San Francisco. Graduating winter 2028 or spring 2029", "Applications open in January 2027"],
+                 [go(ROARK, "Roark Capital, summer analyst 2028"), "Atlanta. Buys franchise businesses. 3.7 GPA minimum", "Open now, no close date shown"],
+                 [go(BAINPE, "Bain Capital, Path into Private Equity 2028"), "Boston, 10 weeks, $2,100 a week. For current sophomores", "Open now, no close date shown"]])
+             + p("None of these is a search fund. They are firms that buy companies. The sourcing roles at Nautic, Mirante and Alpine teach the skill a searcher needs most: finding owners and sorting good companies from bad. The other three are harder to get and teach deal analysis. We checked all six on January 2, 2027.")),
             ("Bigger PE programs on the tracker", openings(firm="Riverside|Audax|Alpine", limit=6, title="PE openings")),
             ("How to find the jobs nobody posts",
              ol("<b>List the backers.</b> Search Fund Partners names its active searchers on its site. Check the sites of other backers for the same.",
@@ -264,8 +273,8 @@ GUIDES = [
                 "<b>19, sophomore graduating in Spring 2029.</b> Alpine's 2028 sourcing program is written for your exact class. Fill in the interest form now and apply when it opens in early 2027.",
                 "<b>18, freshman.</b> Take a part-time list-building role for a semester. It is easier to get than anything with a brand, and it is the experience the later jobs ask about.",
                 "<b>17, high school senior.</b> We found no posting open to you. Get a normal job at a small business and learn how it makes money: what sells, who is late paying, what breaks. That is a better story at 19 than a made-up title. Keep a parent in the loop before you send details to anyone you met online.")),
-            ("Sources", sources((*SATURN, "duties, pay, experience"), (*MEADOW, "duties, pay, apply-by date"), (*HERITAGE, "experience, investments"), (*ALPINE, "class year and opening window"), (*GLEN, "hourly pay, deadline, work sample"), 
-                                (*NAUTIC, "pay, hours, dates"), (*KINTARRA, "hours, conversions"), (*MIRANTE, "eligibility and deadline"), (*EXECCAP, "dates and terms"), (*STAN, "raise size, searcher pay, company size"), (*SFP, "list of active searchers"))),
+            ("Sources", sources((*SATURN, "duties, pay, experience"), (*MEADOW, "duties, pay, apply-by date"), (*HERITAGE, "experience, investments"), (*ALPINE, "class year and opening window"), (*ALPINV, "class years, January opening"), (*ROARK, "location, GPA"), (*BAINPE, "pay, class year"), (*GLEN, "hourly pay, deadline, work sample"), 
+                                (*NAUTIC, "pay, hours, dates"), (*MIRANTE, "eligibility and deadline"), (*STAN, "raise size, searcher pay, company size"), (*SFP, "list of active searchers"))),
         ],
         faqs=[
             ("Do search funds hire full-time analysts?", "Rarely while they are still searching. The budget covers one or two people. Full-time hiring happens at the company after it is bought, or at investors and holding companies that own many small businesses."),
@@ -303,14 +312,14 @@ GUIDES = [
             ("What bETA really costs",
              p("bETA calls itself free, and it can be. You put $5,000 in escrow and pay a $250 setup fee that does not come back. If you close on a business within 24 months of graduating, the $5,000 is returned.",
                 "So the price is $250 if you buy and $5,250 if you don't. Compare that with Stanford's data: 42% of finished searches ended with no company. That number is for investor-backed searchers, so it is only a rough guide, but plan as if you might lose the deposit.",
-                "The Spring 2027 groups are in Los Angeles and Washington, DC. Applications closed December 20, 2026. The next session is planned for fall.")),
+                "The Spring 2027 groups are in Los Angeles and Washington, DC. The stated deadline was December 20, 2026, but the site still showed an Apply Now button on January 2, 2027, so ask if they take late applications. The next session is planned for fall.")),
             ("Work the numbers: does the backer cost you equity?",
              p("In a traditional search, investors who paid for the search are credited with 1.5 times their money when a company is bought. Search Fund Accelerator says it charges no such step-up. What is that worth? An illustrative case with $550,000 of search money:")
              + problem("Value of skipping the step-up", "$550,000 of search money, 8% preferred return, company sold after five years, searcher earns the full 25%.",
                        [("Extra investor credit from the step-up", "$550K × 0.5", D(STEP_EXTRA)), ("What it grows to at 8% for 5 years", f"{D(STEP_EXTRA)} × 1.08<sup>5</sup>", D(STEP_FV)), ("<b>Searcher's 25% of that</b>", f"{D(STEP_FV)} × 25%", f"<b>{D(STEP_SEARCHER)}</b>")],
                        "Nice to have, but small next to the big questions: will this backer say yes to your deal, and can you go elsewhere if they say no?")),
             ("Internships at these programs",
-             ul("<b>ExecCap Advisors.</b> An independent sponsor that starts its first ETA accelerator group in June 2027. Winter interns help build it. Remote, unpaid with a possible bonus, open to all undergraduates, due December 24, 2026.",
+             ul("<b>ExecCap Advisors.</b> An independent sponsor that starts its first ETA accelerator group in June 2027. Winter interns help build it. Remote, unpaid with a possible bonus, open to all undergraduates. This round closed December 24, 2026, so ask about summer.",
                 "<b>NextGen Growth Partners.</b> Its winter 2027 internship (January 11 to March 19, 15 to 20 hours a week, unpaid) was for MBA students and has closed.",
                 "<b>Search Fund Accelerator.</b> Its site describes paid MBA interns for 10 to 12 weeks. An older undergraduate posting asked for 20 hours a week over at least 12 weeks, unpaid, for course credit. We could not confirm a current one.")
              + p(f"Undergraduates usually do better with a solo searcher. See {a('search-fund-internship', 'search fund internships')} for how to reach them.")),
@@ -656,7 +665,7 @@ GUIDES = [
             ("The rules on one page",
              tbl(["Rule", "Since October 1, 2026"], [
                  ["Largest 7(a) loan", "$5 million. The SBA guarantees up to 75% above $150,000"], ["Equity from a first-time buyer", "10% of total project cost. The lender cannot waive it"], ["Coverage", "1.25x on last year or the average of the last two. Projections cannot be used to pass"],
-                 ["Length", "Up to 10 years, no balloon. Real estate can stretch it"], ["Highest variable rate", "Prime plus 3.0% on loans above $350,000. With prime at 7.25% in December 2026, that is 10.25%"],
+                 ["Length", "Up to 10 years, no balloon. Real estate can stretch it"], ["Highest variable rate", "Prime plus 3.0% on loans above $350,000. With prime at 7.25% on December 30, 2026, that is 10.25%"],
                  ["Reports", f"Independent valuation above a $350,000 price. {a('quality-of-earnings-report', 'Quality of earnings')} at $3 million or more"], ["Owners", "All must be US citizens or US nationals living in the US"], ["Guarantee", "Unlimited, from anyone with 20% or more"],
                  ["Seller", "Must leave as owner and employee. May consult for up to 24 months. No earnouts"]])),
             ("What counts as your 10%",
@@ -690,7 +699,7 @@ GUIDES = [
                 f"<b>20.</b> Learn the coverage formula cold. It is the same one used in {a('corporate-banking-internship', 'corporate banking')} and {a('private-credit-internship', 'private credit')} interviews. Practice line: \"I'd want 1.25 times at last year's earnings, and I'd check it again with a 20% drop.\"",
                 "<b>19.</b> Rebuild the $3.5 million example in Excel. Then find the highest price that still passes at 1.25x.", "<b>18.</b> Start a credit history and never miss a payment. It sounds dull. It is on every lender's list.",
                 "<b>17.</b> Nothing to apply for here. If your family runs a business, ask how it borrows and what the bank asks to see each year.")),
-            ("Sources", sources((*SOP, "Appendix 15: equity, coverage, term, reports, seller limits, citizenship"), (*SBA7, "maximum loan, how lenders work"), (*SBAFEE, "upfront fee schedule"), (*FED, "prime rate, December 21, 2026"), (*LIVEOAK, "documents, 60-day average"), (*MUNERA, "60 to 90 days"), (*PULSE, "months from LOI to closing"),
+            ("Sources", sources((*SOP, "Appendix 15: equity, coverage, term, reports, seller limits, citizenship"), (*SBA7, "maximum loan, how lenders work"), (*SBAFEE, "upfront fee schedule"), (*FED, "prime rate, December 30, 2026"), (*LIVEOAK, "documents, 60-day average"), (*MUNERA, "60 to 90 days"), (*PULSE, "months from LOI to closing"),
                                 ("SBA, lender turnaround times", "https://www.sba.gov/sba-lenders/", "5 to 10 business days"), ("New Majority Capital, bETA FAQ", "https://nmcbeta.com/beta", "680 credit score"), note="Rules checked in December 2026 against SOP 50 10 8.1. The SBA updates them often and lenders can be stricter. The example company is invented and its math was run in code.")),
         ],
         faqs=[
@@ -825,7 +834,7 @@ GUIDES = [
         slug="search-fund-europe", parent=PILLAR,
         h1="Search funds in Europe: countries, internships and visas",
         title="Search Fund Europe: Spain, UK and Internships | M&A Prep",
-        desc="Search fund Europe guide for students: 291 funds in 17 countries, Spain and UK numbers, internships in Berlin, Brussels and Barcelona, languages and dates.",
+        desc="Search fund Europe guide for students: 291 funds in 17 countries, Spain and UK numbers, internships in Berlin, Brussels and Paris, languages and 2027 dates.",
         short="Search fund Europe activity has a clear center: Spain. IESE counted 291 search funds in 17 European countries through December 2025, with 98 in Spain and 52 in the UK. About 78% of finished European searches bought a company, against 58% in the US and Canada. Most internships we found ask for a local language, and some for EU citizenship.",
         lede=["The search fund Europe market is younger and smaller than the American one, and it runs through one school more than any other: IESE in Barcelona.",
               f"This page is for students in Europe, and for Americans who want a semester or summer there. For the basics of the model, read {a('what-is-a-search-fund', 'what is a search fund')} first."],
@@ -839,13 +848,13 @@ GUIDES = [
                  ["Finished searches that bought a company", "78% (135 of 172)", "58%"], ["Time spent searching", "23 months, average", "21 months, median"], ["Purchase price", "$15M, average", "$16.0M, median"], ["Company revenue", "$11M, average", "$8.1M, median"], ["Company EBITDA", "$2.6M, average", "$2.5M, median"], ["Employees", "50, average", "30, median"]])
              + p("Read that with care. One column is averages and the other is medians, and averages run higher. The deals look alike. The hit rate is the real gap.",
                  "Searchers in Europe had a median age of 33. About 64% had an MBA and 36% worked with a partner. Only 5% were women.")),
-            ("Internships in Europe: what we found in December 2026",
+            ("Internships in Europe with 2027 start dates",
              tbl(["Firm", "Where", "Language", "Dates and rules"], [
                  ["Pina Capital, private equity intern", "Berlin or Frankfurt", "German and English", "At least 3 months from early 2027"], ["Schulze Nachfolgekapital", "Berlin", "German and English", "3 to 6 months, full-time, from February 2027"], ["Linta Partners, founder's associate intern", "Berlin", "German and English", "At least 12 weeks, first quarter of 2027. Invests in searchers"],
                  ["WAD Capital, analyst internship", "Brussels, hybrid", "English. Dutch, French, German or Italian helps", "3 to 6 months. Final-year students and recent graduates. EU citizens only, no visa help"],
-                 ["Inveready, off-cycle analyst", "Barcelona, hybrid", "Native Spanish, plus English", "January to July or December 2027. Final-year engineering or double degree. Apply by December 25, 2026"],
+                 [go(HLPARIS, "Houlihan Lokey, M&amp;A off-cycle intern") + " (a bank, not a search fund)", "Paris", "French and English, both fluent", "Six months from July or September 2027. At least 6 months of earlier M&amp;A or similar internships"],
                  ["HoldCo Iberia, sourcing analyst intern", "Remote, Spain", "Spanish or Portuguese, plus English", "Pays a stipend. Needs access to SABI, a company database. Listing closes January 4, 2027"]])
-             + p("These are over, but show what to watch for. Riva Capital in Barcelona hired paid analysts for six months from September 2026. Vericor Capital in the UK paid minimum wage for remote cold calling, with a deadline in May 2026. Perennia Capital in London ran an unpaid autumn term and posted again for interns in October 2026. Ask if that one is still open.",
+             + p("These are over, but show what to watch for. Inveready in Barcelona wanted native Spanish for a January start and stopped taking applications December 25, 2026. Riva Capital in Barcelona hired paid analysts for six months from September 2026. Vericor Capital in the UK paid minimum wage for remote cold calling, with a deadline in May 2026. Perennia Capital in London ran an unpaid autumn term and posted again for interns in October 2026. Ask if that one is still open.",
                  f"Small firms take listings down fast. Confirm each one on its own page. US options are in {a('search-fund-internship', 'search fund internships')}.")),
             ("Can you legally work there?",
              card("You hold an EU passport", ["You generally don't need a work permit anywhere in the EU.", "The UK is separate. An EU passport alone does not give you the right to work there."], tag="Easiest")
@@ -870,10 +879,10 @@ GUIDES = [
                 "<b>20.</b> This is the best window. European internships often run 3 to 6 months and start in January, February or September. That fits a semester abroad or a gap term, not a 10-week US summer. Start emailing about four months ahead. If your junior summer is set aside for US banking, use the spring.",
                 "<b>21.</b> Final-year students and new graduates are who most of these listings want. Several of the roles above run up to six months, which is hard to fit in before you graduate. Compare that with a master's in finance in Europe, and ask each school about internship terms and work rights. See " + a('masters-in-finance-for-investment-banking', "master's in finance") + " and " + a('off-cycle-finance-internships', 'off-cycle internships') + ".")),
             ("Sources", sources((*IESE, "country counts, European averages, searcher profile"), (*STAN, "US and Canada comparison"), ("Searchers Hub, jobs board", "https://www.searchershub.com/jobs", "Pina, Schulze and Linta listings"), ("WAD Capital, analyst internship", "https://wadcap.com/analyst-intern-form", "length, languages, citizenship"), ("WAD Capital, CEO-in-Residence", "https://wadcap.com/join-cir", "program terms"),
-                                ("Inveready listing on Kit Empleo", "https://www.kitempleo.es/empleo/600863825/off-cycle-analyst-venture-and-private-equity-barcelona", "requirements, deadline"), ("HoldCo Iberia listing on Eurojobs", "https://www.eurojobs.com/jobs/39547287/job-39547287", "closing date, languages"), ("Riva Capital post", "https://es.linkedin.com/posts/iagocanela_searchfund-eta-privateequity-activity-7482370584786481152-NUzM", "2026 analyst role"),
+                                ("Inveready listing on Kit Empleo", "https://www.kitempleo.es/empleo/600863825/off-cycle-analyst-venture-and-private-equity-barcelona", "requirements, deadline"), (*HLPARIS, "intakes, languages, experience"), ("HoldCo Iberia listing on Eurojobs", "https://www.eurojobs.com/jobs/39547287/job-39547287", "closing date, languages"), ("Riva Capital post", "https://es.linkedin.com/posts/iagocanela_searchfund-eta-privateequity-activity-7482370584786481152-NUzM", "2026 analyst role"),
                                 ("Vericor Capital listing, The R3cruit", "https://ther3cruit.co.uk/the-details-3600/", "2026 role, expired"), ("Perennia Capital listing, Searchfunder", "https://searchfunder.com/post/uk-search-fund-internship-application-autumn-2026", "2026 role, expired"), ("Perennia Capital, October 2026 post", "https://www.linkedin.com/feed/update/urn:li:activity:7513522493488447491", "intern hiring post"), ("Novastone, executive search program", "https://novastone-ca.com/programs/executive-search/", "deals, searchers, countries"),
                                 ("LBS ETA Club post", "https://www.linkedin.com/feed/update/urn:li:activity:7524085569346342912", "April 2027 dates"), ("INSEAD ETA Conference", "https://www.insead.edu/insead-centre-entrepreneurship/entrepreneurship-through-acquisition/conference", "May 2027 date"), ("IESE International Search Fund Conference", "https://apply.iese.edu/international-search-fund-conference/", "2026 dates and student fee"), ("Your Europe, work permits", "https://europa.eu/youreurope/citizens/work/work-abroad/work-permits/index_en.htm", "EU nationals and work permits"), ("Service Public, internships in France", "https://www.service-public.gouv.fr/particuliers/vosdroits/F16734?lang=en", "internship agreement"), ("GOV.UK, company information", "https://www.gov.uk/get-information-about-a-company", "free Companies House records"), ("CapitalPad, search fund conferences", "https://capitalpad.com/search-fund-conferences/", "two-year cycle"),
-                                note="Listings checked in December 2026. Dollar figures are IESE's.")),
+                                note="Listings checked in December 2026, and the Paris one on January 2, 2027. Dollar figures are IESE's.")),
         ],
         faqs=[
             ("Which European country has the most search funds?", "Spain, with 98 of the 291 European search funds IESE counted through December 2025. The UK is second with 52, then Italy with 36, France with 35 and Germany with 32."),

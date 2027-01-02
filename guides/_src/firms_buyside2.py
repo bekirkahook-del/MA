@@ -49,7 +49,7 @@ OST = ("Optiver, From FutureFocus to quant trading internship", "https://www.opt
 OBI = ("Built In Chicago copy, Optiver Quantitative Intern (Summer 2027)", "https://www.builtinchicago.org/job/quantitative-intern-summer-2027/10031643", "eligibility, base range, removal date")
 OLV = ("Levels.fyi, Optiver internships", "https://www.levels.fyi/internships/Optiver/Software-Engineer-Intern", "self-reported hourly pay")
 
-SHM = ("Susquehanna, Careers", "https://sig.com/careers/", "outage notice, December 21, 2026")
+SHM = ("Susquehanna, Careers", "https://sig.com/careers/", "outage notice, seen December 21, 2026 and January 2, 2027")
 SIN = ("Susquehanna, Interns and co-ops", "https://sig.com/careers/interns-co-ops/", "former interns on the daily schedule")
 STR = ("Susquehanna, Trading careers", "https://sig.com/careers/trading/", "program format, Discovery Programs")
 SGT = ("Susquehanna, Game theory and decision science", "https://sig.com/who-we-are/game-theory-decision-science/", "poker, other games, bias puzzles")
@@ -106,11 +106,11 @@ GUIDES = [
                  ["Canvas Fundamental Researcher, summer 2027, 10 weeks, New York", "Bachelor's between fall 2027 and spring 2028", "$90,000 plus overtime", "$1,730"],
                  ["Sector Analyst, Proprietary Research, summer 2027, 10 weeks, New York", "Bachelor's between fall 2027 and spring 2028", "$100,000 plus overtime", "$1,920"],
                  ["Cubist quant research, summer 2027", "PhD students", "$240,000 to $300,000", "$4,620 to $5,770"]])
-             + p("All five were on the firm's job board in December 2026. The pay is a yearly rate, so an Academy intern earns roughly $18,500 to $21,500 before tax over 8 weeks, not $120,000.",
+             + p("All five were on the firm's job board on January 2, 2027. The pay is a yearly rate, so an Academy intern earns roughly $18,500 to $21,500 before tax over 8 weeks, not $120,000.",
                  "Investment Services is the least known of the group. It covers finance, compliance, operations, HR and communications. Those teams are more than half the firm. If you like hedge funds but do not want to pick stocks, start there.")),
             ("Why \"no deadline\" should make you hurry",
              p("The posting says candidates are considered as they apply until the program is full. A deadline would tell you how long you have. This tells you nothing, so assume the answer is \"less than you think\".",
-                 "It cuts the other way too. With one application in the world and no second try, a rushed essay in December is worse than a good one in mid January. Give yourself two weeks, then send it.")),
+                 "It cuts the other way too. With one application in the world and no second try, a rushed essay this week is worse than a good one in mid January. Give yourself two weeks, then send it.")),
             ("Four steps, in order",
              ol("<b>Application, essays and resume.</b> Write the essays yourself. Point72 says generative AI is strictly prohibited here.",
                 "<b>Case study, by invitation.</b> The posting says it is a chance to show your experience and your business judgment. Have an opinion about a few companies ready.",
@@ -135,11 +135,11 @@ GUIDES = [
                  "Week one: pick two companies you already use and read their last annual reports.",
                  "Week two: write the essays, have one person check them for clarity, then submit."], tag="Best fit")
              + card("20, junior, Class of 2028", [
-                 "The 2027 Academy posting was not on the firm's current job board when we checked on December 22. Do not plan around it.",
+                 "The 2027 Academy posting was not on the firm's job board when we checked on January 2. Do not plan around it.",
                  "Canvas, Sector Analyst and Investment Services for summer 2027 were. Your graduation date fits all three.",
                  "Canvas studies supply chains and spends its days talking with company executives. Sector Analyst works beside data scientists. Choose people or data."], tag="Three 2027 options")
              + card("21, senior, Class of 2027", [
-                 "We found no US Academy full-time posting for 2027 graduates on the board in December. The summer internship is the feeder for it.",
+                 "We found no US Academy full-time posting for 2027 graduates on the board. The summer internship is the feeder for it.",
                  f"Aim at equity research or an asset manager now and come back with a real pitch. {a('finance-jobs-without-internship', 'Jobs that do not need an internship')} covers the routes."], tag="Side door")
              + card("18, freshman, Class of 2030, and 17, high school senior", [
                  "We found no Point72 program for you yet. The Academy application for your class is still ahead.",
@@ -149,7 +149,7 @@ GUIDES = [
         ],
         faqs=[
             ("How much does a Point72 intern make?", "The summer 2028 Academy posting lists $120,000 to $140,000 a year, prorated. That is about $2,310 to $2,690 a week before tax. The 2027 Investment Services internship lists $90,000, about $1,730 a week."),
-            ("Is the Point72 Academy internship for 2027 still open?", "The firm's job board showed only the 2028 Academy internship when we checked on December 22, 2026. Other 2027 internships, such as Investment Services and Canvas, were still listed."),
+            ("Is the Point72 Academy internship for 2027 still open?", "The firm's job board showed only the 2028 Academy internship when we checked on January 2, 2027. Other 2027 internships, such as Investment Services and Canvas, were still listed."),
             ("What is the Point72 Academy acceptance rate?", "The firm does not publish one. It does say more than 250 analysts have graduated from the Academy since 2015, which suggests small classes."),
             ("Do you need to be a finance major?", "No. The posting says your major is not a determining factor and that all fields are welcome."),
             ("Does Point72 do coffee chats?", "In the UK, yes. It posted Academy coffee chats for the Class of 2029 on December 9, 2026, and says they are not interviews. We did not find a US version."),
@@ -163,11 +163,11 @@ GUIDES = [
         h1="D. E. Shaw internship: what is open, what closed, what it pays",
         title="D. E. Shaw Internship: 2027 Roles, Pay, 2028 | M&A Prep",
         desc="The D. E. Shaw internship posts $25,000 a month for quant interns. See which summer 2027 roles are still open, which closed, and how to prepare for 2028.",
-        short="A D. E. Shaw internship runs 10 to 12 weeks from early June. Summer 2027 quant research interns in New York are posted at $25,000 a month plus a $25,000 sign-on bonus. Quant, software and startup roles were still open on December 22, 2026. The stock research and trading roles have closed. The firm says to apply by year end.",
-        lede=["The D. E. Shaw internship is split in two this month. The quant and software side is still taking applications for summer 2027. The side a finance major would want has already shut.",
-              "The firm says it usually finishes picking interns early in the first quarter, and it recommends applying before the calendar year ends. If you are reading this in December, that is days, not weeks."],
+        short="A D. E. Shaw internship runs 10 to 12 weeks from early June. Summer 2027 quant research interns in New York are posted at $25,000 a month plus a $25,000 sign-on bonus. Quant, software and startup roles were still listed on January 2, 2027. The stock research and trading roles have closed. The firm advises applying before the new year, so apply now if you want one.",
+        lede=["The D. E. Shaw internship is split in two right now. The quant and software side still lists jobs for summer 2027. The side a finance major would want has already shut.",
+              "The firm says it usually finishes picking interns early in the first quarter, and it recommends applying before the calendar year ends. That date has passed. The jobs are still up, so you are late but not shut out. Count in days, not weeks."],
         sections=[
-            ("Status board, December 22, 2026",
+            ("Status board, January 2, 2027",
              tbl(["Role, summer 2027", "Status", "Who it suits"], [
                  ["Quantitative Researcher, New York", "<b>Open</b>", "Strong math and statistics"],
                  ["Software Developer, New York", "<b>Open</b>", "Computer science and builders"],
@@ -204,13 +204,13 @@ GUIDES = [
                      "With 4,000 people flipping coins, one perfect year is the normal result. Even when some managers are good, this one is more likely lucky than skilled. The follow-up is the real test: what would you ask next? Good answers: how many managers were in the group, how big were the wins, and does it hold up in months you were not shown."),
              ),
             ("Your year, your door",
-             tbl(["Age and year", "What exists for you", "This week"], [
+             tbl(["Age and year", "What exists for you", "Do this first"], [
                  ["<b>21, senior</b>", "The Rotational Associates Program: 12 months, three groups, any major, no finance experience. Posted base of $145,000 to $200,000. It is one of the firm's main entry points into investment roles", "Apply, and have a writing sample ready in case they ask"],
-                 ["<b>20, junior</b>", f"Quant, software and Venture Studio for summer 2027. If you wanted the closed finance roles, see {a('point72-internship', 'Point72')}, which still listed some", "Send it before December 31"],
+                 ["<b>20, junior</b>", f"Quant, software and Venture Studio for summer 2027. If you wanted the closed finance roles, see {a('point72-internship', 'Point72')}, which still listed some", "Send it in the first week of January. Applications are read as they come in"],
                  ["<b>19, sophomore</b>", "You can apply now, though most interns are a year older. Summer 2028 is your main shot", "Fill in the notify form on the campus site"],
                  ["<b>18, freshman</b>", "No first-year program was listed when we checked. The firm's old fellowships address now leads to the campus site, which shows none open", "Write one long paper you are proud of. It becomes the sample"],
                  ["<b>17, high school senior</b>", "Nothing here for you yet", "Take statistics if your school offers it"]])
-             + p(f"One exception on location: the London Insight Programme is on April 8, 2027, for students at UK or European universities graduating in 2029. It closes January 4. If you are at a US school, compare {a('finance-insight-programs', 'US insight programs')} instead.")),
+             + p(f"One exception on location: the London Insight Programme is on April 8, 2027, for students at UK or European universities graduating in 2029. It closes January 4, 2027. If you are at a US school, compare {a('finance-insight-programs', 'US insight programs')} instead.")),
             ("If you only have five days",
              ol("<b>Day 1.</b> Choose one role. The firm says people who apply to several may face several sets of interviewers.",
                 "<b>Day 2.</b> Cut the resume to one page. Lead with the hardest problem you solved, not the job title.",
@@ -223,7 +223,7 @@ GUIDES = [
         ],
         faqs=[
             ("How much do D. E. Shaw interns make?", "Quant research interns in New York are posted at $25,000 a month for summer 2027, about $5,770 a week, plus a $25,000 sign-on bonus. Venture Studio interns are posted at $13,000 a month."),
-            ("When does the D. E. Shaw 2028 internship open?", "The firm has not given a date. Our tracker estimates early January 2027 for some roles. The campus site has a form that will notify you when summer 2028 opens."),
+            ("When does the D. E. Shaw 2028 internship open?", "The firm has not given a date. Nothing for 2028 was listed on January 2, 2027. The campus site has a form that will notify you when summer 2028 opens."),
             ("What is the D. E. Shaw internship acceptance rate?", "The firm does not publish one. Be careful with any site that quotes a number and does not say where it came from."),
             ("Do you need finance experience for D. E. Shaw?", "No. The firm says no previous finance experience is necessary for its stock research internship, and its interview guide says the same about candidates in general."),
             ("Does D. E. Shaw sponsor visas?", "Its candidate FAQ says yes: if it hires someone who needs work authorization, it will work with that person to apply."),
@@ -237,7 +237,7 @@ GUIDES = [
         h1="Two Sigma internship: two main tracks and about 80 seats",
         title="Two Sigma Internship: Pay, Tracks, Interview | M&A Prep",
         desc="A Two Sigma internship posts $5,800 a week for research and $4,325 for software. Who fits each track, first-year programs, and a worked data problem.",
-        short="A Two Sigma internship lasts 10 weeks in New York. The firm takes about 80 interns a summer. For summer 2027, quant research posts $5,800 a week and software engineering posts $4,325, the same for bachelor's, master's and PhD students. Both were still listed on December 22, 2026.",
+        short="A Two Sigma internship lasts 10 weeks in New York. The firm takes about 80 interns a summer. For summer 2027, quant research posts $5,800 a week and software engineering posts $4,325, the same for bachelor's, master's and PhD students. Both were still listed on January 2, 2027.",
         lede=["The thing to know about a Two Sigma internship is that finance is optional. The firm says more than half of its people came from outside the industry. It hires for math, data and code, then teaches the money part.",
               f"The second thing: the two tracks have different age rules. A sophomore can apply for software this summer, but usually not for research. For how this compares with a trading firm, see {a('quant-internship', 'quant internships')}."],
         sections=[
@@ -248,7 +248,7 @@ GUIDES = [
                  ["What they want to see", "One serious research project and one programming language", "Technical coursework and strong code. The posting says finance experience is not required"],
                  ["Your summer", "One project, one mentor, a final presentation", "One project, one mentor, a final presentation. Teams are matched 2 to 3 months before you start"],
                  ["Summer 2027 status", "<b>Listed</b>", "<b>Listed</b>"]])
-             + p("Status checked December 22, 2026. Both run 10 weeks at the SoHo office. The firm provides corporate housing for the whole program and helps with relocation.")),
+             + p("Status checked January 2, 2027. Both run 10 weeks at the SoHo office. The firm provides corporate housing for the whole program and helps with relocation.")),
             ("The pay gap between the tracks",
              tbl(["Summer 2027 role", "Bachelor's", "Master's", "PhD"], [
                  ["Quantitative researcher", "$5,800 a week", "$5,800", "$5,800"],
@@ -262,7 +262,7 @@ GUIDES = [
              card("First-Year Software Engineering Internship", [
                  "Ten weeks in the New York office for people in the first year of a four-year degree.",
                  "Summer 2026 applications opened January 28 and were set to close March 31, according to PracHub, a prep site.",
-                 "The summer 2027 version was not posted when we checked. If the pattern holds, look from mid January."], tag="Watch for January")
+                 "The summer 2027 version was not posted on January 2, 2027. If the pattern holds, look from mid January."], tag="Watch for January")
              + card("New Seekers Summit", [
                  "A one-day online program for first- and second-years who are curious about quant research. No finance background needed.",
                  "It runs once a year. The 2027 date was not posted when we checked.",
@@ -285,7 +285,7 @@ GUIDES = [
              script_block("Example answer, made-up student", "\"I wanted to know if rain changes bike-share rides or just moves them. I had two years of city data. My first model said rain cut rides by 15%, but I had mixed weekends with weekdays. When I split them, weekday rides barely fell, because commuters still ride. Weekend rides fell by half. If I did it again I would hold back the last three months before I touched anything, because I tuned the model on data I later used to grade it.\"")
              + p("It has a question, a mistake, a fix and a thing learned. No finance in it anywhere. That is fine here.")),
             ("Your plan by class year",
-             ul("<b>Junior, 20.</b> Research if you have about a year left and a real project. Apply now, since the firm's advice on timing is \"as early as possible\". If you are a coder, the software role is the better fit. Send it this week, along with " + a('hudson-river-trading-internship', 'Hudson River Trading') + ", where software internships were still listed too.",
+             ul("<b>Junior, 20.</b> Research if you have about a year left and a real project. Apply now, since the firm's advice on timing is \"as early as possible\". If you are a coder, the software role is the better fit. Send it now, along with " + a('hudson-river-trading-internship', 'Hudson River Trading') + ", where software internships were still listed too.",
                 "<b>Senior, 21.</b> Two full-time campus jobs were listed in December: quant researcher, with a posted base of $300,000, and software engineer in New York, at $225,000. Both take bachelor's through doctorate. Graduating in May? That is your line, not the internship.",
                 "<b>Sophomore, 19.</b> This is the rare firm where you do not have to wait. The software track takes people entering junior year, which is you next fall, and it was listed. Apply now. For research, aim at summer 2028. Applications go up the summer or fall before.",
                 "<b>Freshman, 18.</b> January is your month. Check the first-year internship weekly.",
@@ -296,7 +296,7 @@ GUIDES = [
         faqs=[
             ("What is the Two Sigma internship salary?", "The summer 2027 quantitative researcher internship posts $5,800 a week at every degree level, or $58,000 over 10 weeks before tax. The software and hardware internships post $4,325 a week."),
             ("What is the Two Sigma acceptance rate?", "The firm does not publish one. It says it takes about 80 interns each summer, which is a better number to plan around."),
-            ("Can freshmen intern at Two Sigma?", "Yes, in some years. The First-Year Software Engineering Internship ran for summer 2026. The 2027 version had not been posted by December 22, 2026."),
+            ("Can freshmen intern at Two Sigma?", "Yes, in some years. The First-Year Software Engineering Internship ran for summer 2026. The 2027 version had not been posted by January 2, 2027."),
             ("What is on the Two Sigma interview?", "For quant research, the firm lists open-ended data analysis, coding and algorithms, and statistics. Interviews are by video, and there is a prep call beforehand."),
         ],
         related=["quant-internship", "hedge-fund-internship", "de-shaw-internship", "hudson-river-trading-internship", "finance-internships-for-freshmen", "brain-teasers-finance-interviews", "finance-internships-nyc", "high-school-finance-internships"],
@@ -313,11 +313,11 @@ GUIDES = [
               "That tells you what the firm is testing. It trades on views about whole economies: growth, inflation, interest rates, currencies. It wants people who will say what they think, put a number on it, and find out they were wrong."],
         sections=[
             ("What is open and when",
-             tbl(["What", "For", "Status on December 22, 2026"], [
+             tbl(["What", "For", "Status on January 2, 2027"], [
                  ["<b>Investment Associate internship, summer 2028</b>", "Class of 2029", "<b>Open.</b> No deadline listed"],
                  ["Investment Associate internship, summer 2027", "Class of 2028", "Closed"],
-                 ["Economic research event", "Sophomores who applied to the internship", "Applications open January 2027. Event in March"],
-                 ["Hackathon, New York, several days", "Sophomores who applied to the internship", "Applications open February 2027. Event in April"],
+                 ["Economic research event", "Sophomores who applied to the internship", "\"Coming soon.\" Applications due to open in January 2027. Event on March 19"],
+                 ["Hackathon, New York, several days", "Sophomores who applied to the internship", "\"Coming soon.\" Applications due to open in February 2027. Event on April 16 and 17"],
                  ["Macro investing event, January 8, 2027", "Same", "Closed"],
                  ["Metaculus forecasting contest", "Open to anyone in 2026", "\"Coming soon\" for the next one"]])
              + p("The events are the interesting part. They are invitation-only, and you must also apply to the internship. The firm's forms describe last year's version: travel paid, plus up to two nights in a hotel. If you apply to the internship now, you are in line for both.")),
@@ -373,7 +373,7 @@ GUIDES = [
         desc="The main Optiver internship for summer 2027 has closed, but five-day programs in March and April 2027 can lead to a fast-tracked offer. Dates and pay here.",
         short="The main Optiver internship posting for summer 2027 came down in October 2026. The way in now is FutureFocus, a week in Chicago between March 8 and April 9, 2027, travel paid. It takes STEM students graduating December 2028 to June 2030, and top performers may get a fast-tracked internship offer.",
         lede=["Everyone prepares for the Optiver internship by drilling mental math. Fewer people know there is a five-day program where doing well can let you skip the normal hiring process.",
-              "Applications for that week are open right now. So is a small research program with a homework deadline on January 22, 2027. Start with those."],
+              "Applications for that week were open on January 2, 2027. So is a small research program with a homework deadline on January 22, 2027. Start with those."],
         sections=[
             ("Three ways in that are still open",
              card("FutureFocus: Quants, Chicago, five days", [
@@ -385,7 +385,7 @@ GUIDES = [
                  "March 8 to 12, March 15 to 19, or April 5 to 9, 2027.",
                  "For computer science students graduating December 2028 to June 2029. That is one class narrower than the quant version."], tag="Second-years")
              + card("QuantFocus: Performance Research, Chicago, February 18 and 19", [
-                 "Finish a take-home project by <b>January 22, 2027 at 11:59pm</b> local time. You can start it today.",
+                 "Finish a take-home project by <b>January 22, 2027 at 11:59pm</b> local time. You can start it any day before then.",
                  "It can lead to a 2027 internship or a full-time job. You must graduate by June 2029.",
                  "The work is figuring out how exchanges behave at very high speed. It suits people who know computer networks and hardware."], tag="Juniors and seniors too")),
             ("The pay number that confuses everyone",
@@ -422,14 +422,14 @@ GUIDES = [
             ("What each class should do before spring",
              p("<b>Second-year, 19, graduating 2029.</b> You fit all three programs. If you study math or statistics, take Quants. Computer science, choose between Quants and Tech by asking which you would rather do at 7am. Two people Optiver profiled went from the Chicago quant week to internships.",
                  "<b>Third-year, 20, graduating 2028.</b> The summer 2027 quant posting covered your class, but Built In shows it was removed on October 23, 2026. FutureFocus starts at December 2028 graduates, so it misses most of you. QuantFocus is the live option if your background is technical. Otherwise look at firms with 2027 roles still listed, such as " + a('imc-internship', 'IMC') + ".",
-                 "<b>Fourth-year, 21, graduating 2027.</b> QuantFocus can lead to a full-time start in 2027. Outside that, the US graduate quant roles we saw on the board in December were for PhDs.",
-                 "<b>First-year, 18, graduating by June 2030.</b> The quant week takes you. That is unusual. Practice over winter break and apply in January. " + a('finance-internships-for-freshmen', 'Other first-year options') + " are worth lining up too.",
+                 "<b>Fourth-year, 21, graduating 2027.</b> QuantFocus can lead to a full-time start in 2027. Outside that, the US graduate quant roles on the board are for PhDs.",
+                 "<b>First-year, 18, graduating by June 2030.</b> The quant week takes you. That is unusual. Practice for a week or two and apply in January. " + a('finance-internships-for-freshmen', 'Other first-year options') + " are worth lining up too.",
                  "<b>High school senior, 17.</b> If the rules stay the same, you can apply for this in about a year. Play strategy games, which Optiver itself suggests, and get your arithmetic fast. It costs nothing.")),
             ("Sources", sources(OFQ, OFT, OQF, OQA, OST, OBI, OLV)),
         ],
         faqs=[
             ("How much do Optiver interns get paid?", "A Built In Chicago copy of the summer 2027 quant internship showed a base range of $70,000 to $88,000. It does not say whether that is for the summer or a yearly rate. Interns on Levels.fyi report $175 an hour for 2026."),
-            ("Is the Optiver summer 2027 internship still open?", "The US quant posting was removed on October 23, 2026, according to Built In Chicago, and it was not on Optiver's job board in December. QuantFocus can still lead to a 2027 internship in Performance Research."),
+            ("Is the Optiver summer 2027 internship still open?", "The US quant posting was removed on October 23, 2026, according to Built In Chicago, and it was not on Optiver's job board on January 2, 2027. QuantFocus can still lead to a 2027 internship in Performance Research."),
             ("What is the Optiver acceptance rate?", "The firm does not publish one."),
             ("What is Optiver FutureFocus?", "A five-day program in Chicago for students graduating December 2028 to June 2030, with travel and hotel covered. Strong performers could get a fast-tracked internship offer."),
             ("Is there a mental math test at Optiver?", "Optiver says mental math is assessed during its hiring process and suggests practicing it before the online assessment. It does not publish the exact format."),
@@ -442,14 +442,14 @@ GUIDES = [
         slug="susquehanna-internship", parent="quant-internship",
         h1="Susquehanna internship: poker, options and about $7,600 a week",
         title="Susquehanna (SIG) Internship: Pay and Poker | M&A Prep",
-        desc="A Susquehanna internship mixes a trading desk with classes on options for 10 weeks. Reported pay, the current site outage, and a worked poker decision problem.",
-        short="A Susquehanna internship lasts 10 weeks and splits each day between a trading desk and class. Fortune reported in July 2026 that undergraduates earn around $7,600 a week and graduate students $8,600 for 2027 roles, with free housing. As of December 21, 2026, the firm's application site was down.",
+        desc="A Susquehanna internship mixes a trading desk with classes on options for 10 weeks. Reported pay, what to do while the job site is down, and a poker problem.",
+        short="A Susquehanna internship lasts 10 weeks and splits each day between a trading desk and class. Fortune reported in July 2026 that undergraduates earn around $7,600 a week and graduate students $8,600 for 2027 roles, with free housing. The firm's application site went down in December 2026 and was still down on January 1, 2027.",
         lede=["Susquehanna, also called SIG, uses poker to train traders. That is not a perk. The firm says poker teaches people to decide when they can't see all the cards, which is what trading is. It says it is home to two World Series of Poker bracelet winners who co-wrote a book on poker math.",
               "So the Susquehanna internship is a good fit if you like odds, games and being told exactly why your decision was bad."],
         sections=[
             ("If the application page will not load",
-             p("It's not your laptop. A notice on sig.com dated December 21, 2026 says the recruiting platform is having an outage. It links to a short form where you can share your interest instead. We could not open the job listings either, so we can't tell you which summer 2027 roles are still taking applications.",
-                 "Use the form linked from sig.com itself, not from an email or a message. Then check the careers page again in the first week of January. Save your resume and a list of the roles you want, so you can apply the day it returns.")),
+             p("It's not your laptop. We first saw an outage notice for the recruiting platform on sig.com on December 21, 2026. The same notice was still there on January 2, now dated January 1, 2027. It links to a short form where you can share your interest instead. We could not open the job listings either, so we can't tell you which summer 2027 roles are still taking applications.",
+                 "Use the form linked from sig.com itself, not from an email or a message. Then check the careers page twice a week. Save your resume and a list of the roles you want, so you can apply the day it returns.")),
             ("A day there, from people who did it",
              tbl(["Part of the day", "First five weeks", "Last five weeks"], [
                  ["Morning", "On a trading desk, asking questions", "Class"],
@@ -493,11 +493,11 @@ GUIDES = [
             ("How much does Susquehanna pay interns?", "Fortune reported in July 2026 that undergraduates make around $7,600 a week and that master's and PhD interns make $8,600 a week for summer 2027 roles, plus free housing and meals."),
             ("Do you have to know poker to intern at Susquehanna?", "No. The firm uses poker to teach decision making after you arrive. Knowing the odds behind a call helps you think the way they do."),
             ("What is the Susquehanna internship acceptance rate?", "The firm does not publish one, and we did not find a sourced number."),
-            ("Why is the SIG careers site not working?", "A notice on sig.com dated December 21, 2026 says its recruiting platform has an outage and offers a form to share your interest in the meantime."),
+            ("Why is the SIG careers site not working?", "Its recruiting platform has had an outage since at least December 21, 2026. The notice on sig.com, dated January 1, 2027 when we last looked, offers a form to share your interest in the meantime."),
             ("Does Susquehanna take freshmen?", "Not for the internship. Its Discovery Programs are for students who are not eligible yet."),
         ],
         related=["quant-internship", "jane-street-internship", "optiver-internship", "imc-internship", "finance-internships-philadelphia", "brain-teasers-finance-interviews", "sales-and-trading-interview-questions", "off-cycle-finance-internships"],
-        cta=("While the site is down, get your odds and mental math up. Free practice.", "Start training", "#train"),
+        cta=("Get your odds and mental math up before the site comes back. Free practice.", "Start training", "#train"),
     ),
     # ------------------------------------------------------------------ HRT
     dict(
@@ -505,7 +505,7 @@ GUIDES = [
         h1="Hudson River Trading internship: one application, code first",
         title="Hudson River Trading Internship: Pay, Tests | M&A Prep",
         desc="A Hudson River Trading internship pays $5,800 a week in New York. Which summer 2027 roles are open, the coding test, and an April 2027 program for freshmen.",
-        short="A Hudson River Trading internship pays a $5,800 weekly base in New York, plus a signing bonus, housing and meals. Several summer 2027 roles were still listed in December 2026. You may apply to only one. First- and second-years can apply to Explore HRT, in New York April 12 to 14, 2027.",
+        short="A Hudson River Trading internship pays a $5,800 weekly base in New York, plus a signing bonus, housing and meals. Several summer 2027 roles were still listed on January 2, 2027. You may apply to only one. First- and second-years can apply to Explore HRT, in New York April 12 to 14, 2027.",
         lede=["Hudson River Trading, or HRT, is a firm of programmers that trades. A Hudson River Trading internship starts with a coding test, not a stock pitch. Knowing how markets work is not required. If that sounds wrong for you, " + a('hedge-fund-internship', 'hedge fund internships') + " are a different job.",
               "The unusual rule is about applying. You pick one role. HRT reads your application and considers you for everything it has open. Sending three gets you nothing extra. It is not allowed."],
         sections=[
@@ -515,7 +515,7 @@ GUIDES = [
                  ["Data scientist", "New York", "$5,800", "You study any STEM subject. The posting says computer science is not required"],
                  ["Hardware engineer", "New York", "$5,800", "You design chips or circuits and graduate in 2028"],
                  ["Algorithm development, bachelor's or master's", "London and Singapore. New York is not on the listing", "4,350 pounds in London", "You love math and can move for the summer"]])
-             + p("Status checked December 22, 2026. Every one of these adds a signing bonus, paid housing and meals. Summers run from late May to mid August.",
+             + p("Status checked January 2, 2027. Every one of these adds a signing bonus, paid housing and meals. Summers run from late May to mid August.",
                  "A tip on choosing: the data scientist role went up on October 5, about three months after software engineering. If you are a statistics or physics major, it is the newest door and the one that fits you best.")),
             ("What happens after you click submit",
              ol("<b>Up to two weeks of quiet.</b> The firm asks for that long to review. Don't email on day four.",
@@ -544,7 +544,7 @@ GUIDES = [
             ("Can you apply right now?",
              tbl(["You are", "Answer", "Move"], [
                  ["21, senior", "Yes, for a job. A software role for 2027 graduates was listed with a $300,000 US base", "Apply to that, not the internship"],
-                 ["20, junior", "Yes. Summer 2027 is your summer", "Pick the one role this week. Code every day until the test"],
+                 ["20, junior", "Yes. Summer 2027 is your summer", "Pick the one role now. Code every day until the test"],
                  ["19, sophomore", "Yes. Explore HRT is aimed at your class. The software posting names no graduation year, but the student page says the summer program is for 2028 graduates", "Explore HRT first"],
                  ["18, freshman", "Yes, for Explore HRT, if your code is already strong", "Be honest about \"high proficiency\". If not yet, next year is fine"],
                  ["17, high school senior", "No", "Pick one language and finish one real project by September"]])),
@@ -570,7 +570,7 @@ GUIDES = [
         desc="The IMC internship in Chicago has a 2027 role for finance and economics majors. Posted pay, Launchpad dates for sophomores, and a worked options problem.",
         short="An IMC internship runs 10 weeks in Chicago from June 7, 2027. Quant research interns are posted at a $250,000 base salary, about $4,810 a week. Research Analyst interns, a role for finance and economics majors, are posted at $165,000, about $3,170 a week. Sophomores can apply to Launchpad, two-day programs starting March 18.",
         lede=["Trading firms mostly want math and computer science majors. The IMC internship has an exception. Its Research Analyst role asks for economics, business or finance, and Excel. Python is a plus, not a must.",
-              "It was posted on November 4, 2026 and was still listed on December 22. If you are a junior in a business school who assumed this world was closed, read the first table."],
+              "It was posted on November 4, 2026 and was still listed on January 2, 2027. If you are a junior in a business school who assumed this world was closed, read the first table."],
         sections=[
             ("Match your major to a role",
              tbl(["You study", "Summer 2027 role", "Posted base", "About, per week", "About, for 10 weeks"], [

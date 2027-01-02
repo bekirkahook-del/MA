@@ -25,6 +25,10 @@ BXBI = ("Business Insider, Blackstone's 2025 analyst class (November 2025)", "ht
 
 CITIH = ("Citi, 2027 Investment Banking Full Time Analyst, Houston", "https://citi.wd5.myworkdayjobs.com/en-US/2/job/Houston-Texas-United-States/Banking---Investment-Banking--Full-Time-Analyst--Houston---US-2027_26978694")
 CITIC = ("Citi, 2027 U.S. Consumer Cards Full-Time Analyst, Wilmington", "https://citi.wd5.myworkdayjobs.com/en-US/2/job/Wilmington-Delaware-United-States/US-Consumer-Cards---Full-Time-Analyst--Wilmington--DE---USA--2027_261005759")
+MIZ = ("Mizuho | Greenhill, 2027 M&A Analyst, New York", "https://mizuho.wd1.myworkdayjobs.com/en-US/Mizuho_Confidential/job/XMLNAME-2027-M-A-Analyst---New-York_R7457")
+MIZC = ("Mizuho | Greenhill, 2027 M&A Analyst, Chicago", "https://mizuho.wd1.myworkdayjobs.com/en-US/Mizuho_Confidential/job/Chicago/XMLNAME-2027-M-A-Analyst---Chicago_R7449")
+GUGG = ("Guggenheim Securities, 2027 Investment Banking Analyst, Financial Sponsors Advisory", "https://guggenheim.wd1.myworkdayjobs.com/en-US/Guggenheim_Careers_Campus/job/XMLNAME-2027-Guggenheim-Securities-Investment-Banking-Analyst---New-York-Financial-Sponsors-Advisory---FSA--_15015")
+MOEL = ("Sifter copy, Moelis 2027 Analyst, Private Capital Advisory", "https://sifter.finance/jobs/role/moelis-and-company-2027-analyst-investment-banking-private-capital-advisory-gp-led-new-yo-696e97ba")
 HLLA = ("Houlihan Lokey, 2027 Financial Analyst, Portfolio Valuation, Los Angeles", "https://hl.wd1.myworkdayjobs.com/en-US/Campus/job/Los-Angeles-CA-USA/XMLNAME-2027-Financial-Analyst--Class-of-2027---Portfolio-Valuation-and-Fund-Advisory-Services---Los-Angeles_R3715")
 HLAT = ("Houlihan Lokey, same role, Atlanta", "https://hl.wd1.myworkdayjobs.com/en-US/Campus/job/Atlanta-GA-USA/XMLNAME-2027-Financial-Analyst--Class-of-2027---Portfolio-Valuation-and-Fund-Advisory-Services---Atlanta_R3780")
 HLNY = ("Houlihan Lokey, 2027 Financial Analyst, Complex Securities, New York and Los Angeles", "https://hl.wd1.myworkdayjobs.com/en-US/Campus/job/New-York-NY-USA/XMLNAME-2027-Financial-Analyst--Corporate-Valuation-Advisory-Services--Complex-Securities---Multiple-Locations_R3792")
@@ -52,7 +56,7 @@ KEYR = ("KeyBank, 2027 Commercial Bank Rotational Analyst Program", "https://key
 KEYF = ("KeyBank, Finance Rotational Analyst Program", "https://www.key.com/about/careers/students-and-graduates/analysts/finance-analyst.jsp")
 HUNTR = ("Huntington, 2027 Finance Rotation Analyst", "https://huntington.wd12.myworkdayjobs.com/en-US/HNBcareers/job/Columbus-OH/Finance-Rotation-Analyst_R0074952")
 ZOE = ("Zoetis, Finance Analyst Rotational Program 2027", "https://zoetis.wd5.myworkdayjobs.com/en-US/zoetis/job/Parsippany/Finance-Analyst--Rotational-Program---Full-Time-2027_JR00021984-1")
-JCI = ("Johnson Controls, Accounting and Finance Rotational I", "https://jci.wd5.myworkdayjobs.com/en-US/JCI/job/Milwaukee-Wisconsin-United-States-of-America/Accounting---Finance-Rotational-I_WD30278087")
+LPL = ("LPL Financial, New Grad 2027 Foundational Analyst Rotational Program, Corporate Finance", "https://lplfinancial.wd1.myworkdayjobs.com/en-US/Confidential/job/New-Grad-2027---Foundational-Analyst-Rotational--FAR--Program---Corporate-Finance_R-052521")
 AMZ = ("Amazon, Finance Rotational Program, Accounting", "https://www.amazon.jobs/en/jobs/10507283/amazon-finance-rotational-program-afrp-accounting-early-career-2027")
 BLUE = ("Blue Origin, New Graduate Business Rotation Program 2027", "https://blueorigin.wd5.myworkdayjobs.com/en-US/BlueOrigin/job/Greater-Seattle-Area/New-Graduate---Business-Rotation-Program----Spring---Summer---Fall-2027-Start-Date-_R72538")
 GEA = ("GE Aerospace, Financial Management Program", "https://careers.geaerospace.com/global/en/fmp")
@@ -91,7 +95,7 @@ RBS = ("Rutgers Business School, Recruiting policy", "https://myrbs.business.rut
 WASHU = ("WashU, Recruiting expectations and guidelines", "https://careers.washu.edu/recruiting-expectations-and-guidelines/")
 
 GSP = ("Goldman Sachs, Prepare", "https://www.goldmansachs.com/careers/students/prepare")
-JPMLA = ("USA.jobs copy, JPMorgan 2028 Investment Banking Summer Analyst, Los Angeles", "https://www.usa.jobs/jobs/846529038-2028-global-investment-banking-summer-analyst-program-los-angeles")
+JPMLA = ("JPMorgan, 2028 Global Investment Banking Summer Analyst Program", "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210816694")
 BXS = ("Blackstone, Students", "https://www.blackstone.com/careers/students/")
 KKRF = ("KKR, 2028 Summer Analyst Program FAQ (PDF)", "https://www.kkr.com/content/dam/kkr/careers/student-careers/resources/kkr-2028-summer-analyst-program-faq.pdf")
 BKFAQ = ("BlackRock, FAQs for students in the Americas", "https://careers.blackrock.com/candidate-faqs-americas")
@@ -112,7 +116,7 @@ EVRF = ("Evercore, FAQs", "https://www.evercore.com/careers/faqs/")
 JPMFOR = ("JPMorganChase, Investment Banking Summer Analyst", "https://www.jpmorganchase.com/careers/explore-opportunities/programs/investment-banking-summer-analyst")
 BOFSIM = ("Forage, Bank of America investment banking simulation", "https://www.theforage.com/simulations/bank-of-america/investment-banking-bwp7")
 
-CLOSED_NOTE = "Checked December 22, 2026. Postings close without notice, so open the link before you plan around a date."
+CLOSED_NOTE = "Checked January 2, 2027. Postings close without notice, so open the link before you plan around a date."
 
 GUIDES = [
 
@@ -190,7 +194,7 @@ GUIDES = [
         h1="No return offer in finance: what to do next",
         title="No Return Offer in Banking or Big 4? Do This | M&A Prep",
         desc="No return offer from your finance internship? What to do in 48 hours, how to explain it honestly in interviews, who is still hiring, and a plan to graduation.",
-        short="No return offer is common: about 28% of US interns do not get one, by NACE's 2026 numbers. In the first 48 hours, ask why, ask for a reference and start applying. In interviews, say it in two honest sentences and move on. As of December 22, 2026, class of 2027 finance roles are still open.",
+        short="No return offer is common: about 28% of US interns do not get one, by NACE's 2026 numbers. In the first 48 hours, ask why, ask for a reference and start applying. In interviews, say it in two honest sentences and move on. As of January 2, 2027, class of 2027 finance roles are still open.",
         lede=["No return offer feels like a verdict. It is closer to a scheduling problem with a bad mood attached. In investment banking, Big 4 or anywhere else in finance, what you do in the next two weeks matters more than the reason you were given."],
         sections=[
             ("Where you stand", tbl(["Question", "Answer"], [
@@ -198,7 +202,7 @@ GUIDES = [
                 ["Do interviewers ask?", "Assume yes. Many applications ask it too"],
                 ["Can you leave the internship off your resume?", "You can, but a missing junior summer raises the same question with less trust"],
                 ["Do seats open late?", "Yes. Interns turn offers down and groups hire short. Those seats often fill without a public posting"],
-                ["Is it too late in December?", "For the biggest bank classes, mostly. For the rest of finance, no. See the open roles below"]])),
+                ["Is it too late in January?", "For the biggest bank classes, mostly. For the rest of finance, no. See the open roles below"]])),
             ("The first 48 hours", ol(
                 "<b>Say thank you and stay calm on the call.</b> The person telling you may be your reference next month.",
                 "<b>Ask two questions:</b> \"Was this about my work, the fit, or headcount?\" and \"Would you be comfortable being a reference?\"",
@@ -213,22 +217,23 @@ GUIDES = [
              + script_block("Example: it was headcount", "\"No. The group told us in the last week it was making two offers for six interns. My reviews were good, and my associate, Sam Lee, has offered to speak with you.\"")
              + script_block("Example: it was group fit", "\"No. It was a sales role and I kept drifting to the analysis. My manager said so, and she was right. That is why I am applying for credit roles now and not sales.\"")
              + p("Use the version that is true. Firms call each other, and a headcount story that turns out to be a performance story ends the process. If you do not know the reason, say that you asked and what you were told.")),
-            ("Who still hires in December and spring", tbl(["Where", "Example open on December 22, 2026", "Note"], [
+            ("Who still hires in January and spring", tbl(["Where", "Example open on January 2, 2027", "Note"], [
+                ["Bank deal teams", "Mizuho | Greenhill M&amp;A analyst, New York and Chicago. Guggenheim sponsors team, New York", "$110,000 a year in New York. Mizuho offers no sponsorship"],
                 ["Bank offices outside New York", "Citi investment banking analyst, Houston", "$110,000 a year, about $2,115 a week before tax. 3.5 GPA or above"],
-                ["Valuation groups", "Houlihan Lokey portfolio valuation, Atlanta and Los Angeles", "Posted December 18 and 21. $80,000 to $95,000. Atlanta takes finance and accounting majors, Los Angeles wants math or data"],
+                ["Valuation groups", "Houlihan Lokey portfolio valuation, Atlanta and Los Angeles", "Posted December 18 and 21. $80,000 to $95,000. Atlanta takes finance, accounting, data and math majors. Los Angeles wants math or data"],
                 ["Regional bank programs", "KeyBank commercial bank rotational analyst, Cleveland", "Closes January 8, 2027. $75,000 plus $5,000 sign-on"],
                 ["Corporate finance", "Zoetis finance rotational program, New Jersey", "Closes February 5, 2027. $61,000 to $85,000"],
                 ["Asset managers", "Fidelity corporate finance, four cities", "$55,000 to $105,000 range. No visa sponsorship"],
                 ["Big 4", "EY tax (business majors) opens January 19", "Listed to close February 17. KPMG takes graduates from the past 12 months on a rolling basis"]])
              + p("Look one step down in size from where you interned. Middle market banks, bank valuation groups, " + a("corporate-banking-internship", "corporate banking") + " and company finance teams all want someone who has already survived a summer. More in " + a("full-time-investment-banking-recruiting", "full-time banking recruiting") + " and " + a("finance-rotational-programs", "rotational programs") + ".")),
-            ("From now to graduation", card("December to January (you are 21 and it is break)", ["Apply to everything dated: KeyBank and Huntington close January 8.", "Message people from the summer before they go back to work in January.", "Fix the one weakness you were told about, and get proof."])
+            ("From now to graduation", card("January (you are 21 and it is break)", ["Apply to everything dated: KeyBank and Huntington close January 8.", "Message people from the summer in the first full week of January, when they are back at their desks.", "Fix the one weakness you were told about, and get proof."])
              + card("February to March", ["Move toward smaller firms. Many hire when a person leaves, not on a calendar.", "Ask about spring and summer internships that accept graduates. " + a("finance-internship-after-graduation", "Some do.")])
              + card("April to June", ["Widen the job titles: credit analyst, treasury analyst, financial analyst, fund accounting.", "A paid finance job in July beats a perfect one you are still waiting for in October. You can move after a year."])),
             ("If you are not a senior yet", ul(
                 "<b>Age 20, junior:</b> your summer has not happened, so prevent this instead. Ask for feedback in week three and use the " + a("how-to-get-a-return-offer", "return offer plan") + ".",
                 "<b>Age 19, sophomore:</b> not being asked back from a sophomore program is minor. Summer 2028 junior roles are opening now, and nobody expects a sophomore return offer.",
                 "<b>Ages 17 and 18:</b> one summer job that did not ask you back will not follow you. Ask why, thank them, and keep the reference.")),
-            ("Sources", sources((*NACE26, "offer rate"), (*BINO, "reasons, late seats, owning it in interviews"), (*CITIH, "pay, GPA, open since November 27, 2026"),
+            ("Sources", sources((*NACE26, "offer rate"), (*BINO, "reasons, late seats, owning it in interviews"), (*CITIH, "pay, GPA, open since November 27, 2026"), (*MIZ, "pay"), MIZC, (*GUGG, "pay"),
                                 (*HLLA, "posting date, majors, pay"), (*HLAT, "posting date, majors, pay"), (*KEYR, "pay and January 8 close"), (*ZOE, "pay range and February 5 close"),
                                 (*FIDCF, "pay range and cities"), (*EYT, "tax dates"), (*KPMG, "12-month rule"), (*HUNTR, "January 8 close"), note=CLOSED_NOTE)),
         ],
@@ -246,7 +251,7 @@ GUIDES = [
         h1="Full-time investment banking recruiting: how seniors still get in",
         title="Full-Time Investment Banking Recruiting 2027 | M&A Prep",
         desc="Full-time investment banking recruiting for the class of 2027: when postings opened and closed, which analyst roles are still open, and how to find the rest.",
-        short="Full-time investment banking recruiting is small because interns fill most seats. For the class of 2027, big bank postings appeared from July to September 2026 and most have closed. As of December 22, 2026, Citi's Houston analyst role and several Houlihan Lokey valuation roles are still open. After that, seats come from networking.",
+        short="Full-time investment banking recruiting is small because interns fill most seats. For the class of 2027, big bank postings appeared from July to September 2026 and most have closed. As of January 2, 2027, Citi in Houston and Mizuho | Greenhill and Guggenheim in New York still have analyst jobs open. After those, seats come from networking.",
         lede=["Full-time investment banking recruiting is real, but it is the leftovers table, not the main buffet. Banks hire interns first, then post whatever is left. If you are a senior who wants a 2027 full-time investment banking analyst seat, you need to know what is still open, what closed, and how unposted seats get filled."],
         sections=[
             ("How it works now", tbl(["Fact", "What the firms say"], [
@@ -256,18 +261,22 @@ GUIDES = [
                 ["Who runs it", "Campus recruiting while a class is open. After that, usually the group with the empty seat"],
                 ["Base pay", "$110,000 on the JPMorgan and Citi 2027 postings, about $2,115 a week before tax. Bonus is separate"]])),
             ("Class of 2027 roles still open", tbl(["Firm and role", "Where", "Posted", "What it asks for"], [
+                ["<b>Moelis</b>, private capital advisory analyst", "New York", "Listed Dec 21, 2026", "Our tracker shows a <b>January 5, 2027</b> deadline, so go there first. $110,000"],
+                ["<b>Mizuho | Greenhill</b>, M&amp;A analyst", "New York, Chicago", "Dec 8 and Oct 6", "Deal team work. No sponsorship. $110,000 in New York"],
+                ["<b>Guggenheim</b>, financial sponsors analyst", "New York", "Dec 14, 2026", "Degree finished by spring 2027. $110,000"],
                 ["<b>Citi</b>, investment banking analyst", "Houston", "Nov 27, 2026", "Bachelor's December 2026 to June 2027, 3.5 GPA or above. Two years, starts July with six weeks of training. $110,000"],
-                ["<b>Houlihan Lokey</b>, portfolio valuation", "Atlanta, Los Angeles", "Dec 18 and Dec 21", "Atlanta lists finance and accounting majors. Los Angeles lists data, math and financial engineering. Start July 2027. No sponsorship. $80,000 to $95,000"],
+                ["<b>Houlihan Lokey</b>, portfolio valuation", "Atlanta, Los Angeles", "Dec 18 and Dec 21", "Atlanta lists finance, accounting, data and math majors. Los Angeles lists data, math and financial engineering. Start July 2027. No sponsorship. $80,000 to $95,000"],
                 ["<b>Houlihan Lokey</b>, complex securities valuation", "New York, Los Angeles", "Dec 1", "Quantitative degree. Asks you not to contact the team directly. Respect that"],
-                ["<b>PJT Camberview</b>, investor relations and governance", "New York, San Francisco", "Aug 13", "Still enrolled, graduating fall 2026 to spring 2027. Resume and a written prompt in one PDF. $120,000 expected base"],
+                ["<b>PJT Camberview</b>, governance advice", "San Francisco", "Aug 13", "Still enrolled, graduating fall 2026 to spring 2027. Resume and a written prompt in one PDF. $120,000 expected base"],
                 ["<b>FT Partners</b>, strategic insights", "San Francisco", "Aug 25", "3.40 GPA. $100,000. Research and writing, not the deal team"],
                 ["<b>Huntington</b>, corporate banking analyst", "Cincinnati, Pittsburgh", "Dec 17", "Bachelor's, 0 to 2 years in underwriting or commercial banking. No sponsorship"]])
-             + p("Be clear about what these are. Only the Citi role is classic investment banking. Valuation, governance advice and corporate banking sit next to it. They teach real skills and people do move from them, but do not tell an interviewer the job is M&amp;A when it is not.")),
+             + p("Be clear about what these are. Citi, Mizuho | Greenhill and Guggenheim are classic investment banking. Moelis's team advises private fund managers. Valuation, governance advice and corporate banking sit next to banking. They teach real skills and people do move from them, but do not tell an interviewer the job is M&amp;A when it is not.")),
             ("What already closed, and when", tbl(["Posting", "Went up", "Status now"], [
                 ["JPMorgan global investment banking analyst (3.6 GPA minimum)", "July 15, 2026", "Inactive (job board copy)"],
                 ["Morgan Stanley, activism defense, New York (3.4 GPA)", "August 8, 2026", "Closed (job board copy)"],
                 ["Bank of America global investment banking analyst", "September 2, 2026", "Closed (job board copy)"],
-                ["Wells Fargo investment banking analyst", "Before August 9, 2026", "Removed August 9 (job board copy)"]])
+                ["Wells Fargo investment banking analyst", "Before August 9, 2026", "Removed August 9 (job board copy)"],
+                ["PJT Camberview, investor relations, New York", "August 13, 2026", "Closed by January 2, 2027. The San Francisco job is still up"]])
              + p("Read that table as next year's calendar. JPMorgan said it filled classes as applications came in. If you are a junior, have your resume ready by July 1, 2027.")),
             ("How to find the unposted seat", ol(
                 "<b>Build a list of 40 firms</b>, not 10. Include regional and industry-focused banks. Our " + a("bulge-bracket-vs-elite-boutique", "bank types guide") + " explains the tiers.",
@@ -287,12 +296,12 @@ GUIDES = [
                 "<b>20, junior (2028):</b> full-time recruiting is your backup, not your plan. A summer 2027 internship at any bank puts you ahead of a senior with none. Full-time posts for your class should appear from about July 2027, if the pattern holds.",
                 "<b>19, sophomore (2029):</b> the real door is the summer 2028 internship, and it is opening now. See the " + a("investment-banking-recruiting-timeline", "recruiting timeline") + ".",
                 "<b>17 and 18:</b> nothing to apply for here. Know that the intern seat matters most, and plan for sophomore year.")),
-            ("Sources", sources((*PJTS, "share of the class from interns"), (*BXBI, "large majority from interns, 57,000 applications, 138 roles"), (*CITIH, "open role"), (*HLLA, "open role"), (*HLAT, "open role"), (*HLNY, "open role and no-contact request"),
-                                (*PJTNY, "open role and base pay"), (*PJTSF, "open role"), (*FTP, "open role"), (*HUNTCB, "open role"), (*JPMFT, "dates, GPA, pay, rolling classes"), (*MSFT, "dates and GPA"), (*BOFAFT, "dates"), (*WFFT, "removal date"), note=CLOSED_NOTE)),
+            ("Sources", sources((*PJTS, "share of the class from interns"), (*BXBI, "large majority from interns, 57,000 applications, 138 roles"), (*CITIH, "open role"), (*MIZ, "open role, pay"), (*MIZC, "open role"), (*GUGG, "open role, pay"), (*MOEL, "role and pay"), (*HLLA, "open role"), (*HLAT, "open role"), (*HLNY, "open role and no-contact request"),
+                                (*PJTSF, "open role and base pay"), (*PJTNY, "closed New York role"), (*FTP, "open role"), (*HUNTCB, "open role"), (*JPMFT, "dates, GPA, pay, rolling classes"), (*MSFT, "dates and GPA"), (*BOFAFT, "dates"), (*WFFT, "removal date"), note=CLOSED_NOTE)),
         ],
         faqs=[("When does full-time investment banking recruiting start?", "For the class of 2027, JPMorgan's posting went up July 15, 2026, and others followed in August and early September. Expect a similar window in 2027 for 2028 graduates, though no bank has promised dates."),
               ("Can you get into investment banking full time without an internship at a bank?", "Yes, but it is harder. You need related experience such as valuation, audit or corporate banking, solid technicals, and people who will pass your name along."),
-              ("Is it too late for 2027 full-time investment banking analyst roles?", "For most large bank classes, yes. Citi's Houston role and several valuation roles were still open on December 22, 2026, and small banks hire when they need someone."),
+              ("Is it too late for 2027 full-time investment banking analyst roles?", "For most large bank classes, yes. But Citi in Houston, Mizuho | Greenhill and Guggenheim in New York, and several valuation teams still had jobs open on January 2, 2027. Small banks hire when they need someone."),
               ("Do banks hire full-time analysts who start in the spring?", "Some do, when an analyst leaves. These jobs are rarely labeled as campus roles, so ask directly.")],
         related=["investment-banking-recruiting-timeline", "no-return-offer-finance", "investment-banking-interview-questions", "bulge-bracket-vs-elite-boutique", "superday-guide", "cold-email-investment-banking", "finance-rotational-programs", "investment-banking-hours"],
         cta=("See which banks have something open today, with dates. Free.", "Open the tracker", "#recruit")),
@@ -306,7 +315,7 @@ GUIDES = [
         short="You can get a finance job without an internship. Wealth management, brokerage operations, bank rotational programs and Federal Reserve research roles for 2027 are open now, and their postings do not require one. In NACE's 2025 survey, students with no internship still averaged 77 job offers per 100 students, against 85 with a paid one.",
         lede=["Getting a finance job without an internship is normal outside of banking and private equity. The gap between students with and without one is smaller than your group chat thinks. What matters is picking employers whose postings do not ask for it, and having one piece of proof that you can do the work."],
         sections=[
-            ("Roles open now that do not require an internship", p("We read the requirements line on each posting on December 22, 2026.")
+            ("Roles open now that do not require an internship", p("We read the requirements line on each posting and checked that it was still open on January 2, 2027.")
              + tbl(["Role", "What it asks for", "Pay", "Status"], [
                  ["<b>Morgan Stanley</b> Virtual Engagement Associate, wealth management (six cities, in the office)", "Bachelor's. Experience helps but is not required. You must pass the SIE exam before interviewing", "Not on our copy", "Open, 2027 starts"],
                  ["<b>Fidelity</b> FidYOU analyst, operations (several cities)", "A bachelor's degree by the June 2027 start. No sponsorship", "$44,000 to $87,000", "Open since Oct 12"],
@@ -318,7 +327,7 @@ GUIDES = [
             ("The one line that decides it", p("Every posting has two lists. Learn to tell them apart, and you stop wasting applications.")
              + tbl(["The wording", "What it means for you", "Real example"], [
                  ["\"Required\" or \"basic qualifications\"", "Software or a recruiter can reject you for missing it", "Huntington's 2027 finance rotation role lists an internship or other relevant experience in corporate finance as a basic qualification"],
-                 ["\"Preferred\" or \"a plus\"", "Apply anyway", "Johnson Controls' rotational role lists relevant internship experience under preferred"],
+                 ["\"Preferred\" or \"a plus\"", "Apply anyway", "Amazon's 2027 finance rotational program says an internship is preferred, not required"],
                  ["\"Or equivalent experience\"", "Your job counts. Say how", "Morgan Stanley's 2027 Financial Services Representative role accepts work in place of school, but wants two years in a customer-facing role"]])
              + p("That last one is good news for anyone who worked retail or restaurants through college. Two years at a register is two years in a customer-facing role.")),
             ("Jobs that rarely close the door", ul(
@@ -350,7 +359,7 @@ GUIDES = [
                 ["18, freshman", "Old enough for the SIE, but results last four years, so waiting until sophomore or junior year makes more sense"],
                 ["17, high school senior", "A real part-time job beats any paid \"finance camp\". Reliability is the first thing employers check. If you message adults you do not know about work, tell a parent first"]])),
             ("Sources", sources((*NACEIN, "offers per 100 students, 2025 survey"), (*MSVEA, "requirements and SIE rule"), (*MSFSR, "equivalent experience, two years customer-facing"), (*FIDYOU, "pay range and program"), (*FIDIS, "requirements and licenses"), (*FIDCS, "no degree or finance background needed"),
-                                (*KEYR, "requirements, pay, close date"), (*ZOE, "requirements, pay, close date"), (*FEDR, "requirements and pay"), (*HUNTR, "internship in basic qualifications"), (*JCI, "internship preferred"), (*KPMG, "12-month rule"), (*SIE, "format, cost, age, validity"), note=CLOSED_NOTE)),
+                                (*KEYR, "requirements, pay, close date"), (*ZOE, "requirements, pay, close date"), (*FEDR, "requirements and pay"), (*HUNTR, "internship in basic qualifications"), (*AMZ, "internship preferred"), (*KPMG, "12-month rule"), (*SIE, "format, cost, age, validity"), note=CLOSED_NOTE)),
         ],
         faqs=[("Can I get a finance job with no internship and no experience?", "Yes, in operations, brokerage, community banking, accounting and some rotational programs. Investment banking and private equity are very unlikely without related experience first."),
               ("How much does an internship help?", "Less than people think on job count. NACE's 2025 survey found 85 offers per 100 students with a paid internship and 77 per 100 with none. It matters much more for the most competitive firms."),
@@ -366,7 +375,7 @@ GUIDES = [
         title="Finance Rotational Programs 2027: Open and Dated | M&A Prep",
         desc="Finance rotational programs for 2027 graduates: length, rotations, pay, GPA and deadlines at 14 employers, including which leadership programs are open now.",
         short="Finance rotational programs hire new graduates into two or three years of planned moves across teams. For 2027 graduates, Huntington and KeyBank close January 8, 2027 and Zoetis closes February 5. Posted base pay on most open ones falls between $61,000 and $90,000. A 3.0 GPA is the usual floor.",
-        lede=["Finance rotational programs, also called financial leadership development programs, are the most overlooked good job for seniors who missed banking. You get a salary, a training plan and two to four different desks before you have to pick one. We checked each program on December 22, 2026 and kept only what we could confirm."],
+        lede=["Finance rotational programs, also called financial leadership development programs, are the most overlooked good job for seniors who missed banking. You get a salary, a training plan and two to four different desks before you have to pick one. We checked each program on January 2, 2027 and kept only what we could confirm."],
         sections=[
             ("Open now for 2027 graduates", tbl(["Program", "Length and rotations", "Asks for", "Pay", "Closes"], [
                 ["<b>Huntington</b> Finance Rotation Analyst, Columbus", "2 years, three 8-month rotations", "Bachelor's, plus an internship or other relevant corporate finance experience. No sponsorship", "Not on our copy", "<b>Jan 8, 2027</b>"],
@@ -374,8 +383,8 @@ GUIDES = [
                 ["<b>Zoetis</b> Finance Rotational Program, Parsippany NJ", "3 years, four 9-month rotations", "Degree December 2026 to June 2027, 3.0 GPA preferred", "$61,000 to $85,000", "<b>Feb 5, 2027</b>"],
                 ["<b>Citi</b> U.S. Consumer Cards Analyst, Wilmington DE", "2 years, two 12-month rotations", "Graduating December 2026 to June 2027, 3.3 GPA and above", "$90,000 (posted range runs to $155,000)", "No date listed"],
                 ["<b>Amazon</b> Finance Rotational Program, Accounting", "2 years, starts August 9, 2027", "Bachelor's in an accounting field, willing to move anywhere in the US. No sponsorship. Internship preferred, not required", "Not on our copy", "No date listed"],
-                ["<b>Johnson Controls</b> Accounting and Finance Rotational, Milwaukee", "2.5 years, new role every 6 months", "Degree finished by the January 2027 start, so December 2026 graduates only", "$68,000 to $72,000", "No date listed"]])
-             + p("Two of these close January 8, during winter break. Do those first.",
+                ["<b>LPL Financial</b> Foundational Analyst Rotational, Corporate Finance, Fort Mill SC and Charlotte", "2 years, three teams", "Graduating December 2026 to May 2027, 3.3 GPA minimum. All majors, finance and accounting preferred", "$29.36 to $48.93 an hour", "No date listed"]])
+             + p("Two of these close Friday, January 8, 2027. Do those first.",
                  "Read past the title, too. Blue Origin has a posting called New Graduate Business Rotation Program with four 6-month rotations. Its requirements ask for an MBA or equivalent and three to five years of work. That is not for a college senior, whatever the name says.")),
             ("Well-known programs, and what we could confirm", tbl(["Program", "Structure", "Good to know"], [
                 ["GE Aerospace FMP", "2 years, four 6-month rotations", "A job board copy of the 2027 posting lists 3.0 GPA overall and in major, $76,000 plus a 5% target bonus. We could not confirm it is still open"],
@@ -387,7 +396,7 @@ GUIDES = [
                 ["KeyBank Finance Rotational", "2 years, four 6-month rotations", "Different from the commercial bank program above"],
                 ["Roche US Diagnostics", "2 years, starts July or August", "3.0 GPA, one to two years of experience, internships count"],
                 ["Independence Blue Cross", "3 years, two 18-month rotations", "Last window closed November 16, 2026 for a January start"]])
-             + p("Already gone for this cycle: Boston Scientific's 2027 posting is no longer up. Most of the open ones above were posted in November and December, so look again in January and do not assume the season ended in the fall.")),
+             + p("Already gone for this cycle: Boston Scientific's 2027 posting is no longer up. Most of the open ones above were posted in November and December, so look again every week this month and do not assume the season ended in the fall.")),
             ("What you actually do", ul(
                 "<b>FP&amp;A:</b> build the budget, then explain why reality ignored it.",
                 "<b>Controllership:</b> close the books each month and defend the numbers.",
@@ -401,16 +410,16 @@ GUIDES = [
             ("The interview question they all ask", script_block("Example: \"Why a rotational program and not one role?\"", "\"I know I like finance inside a company. I don't yet know if I'm better at planning or at running the close, and I'd rather find out with six months of real work than by guessing. I also want to see a plant. My favorite project last year was working out why one store's labor cost was 4 points higher than the rest.\"")
              + p("Then ask them two things: where did the last class land, and is a job at the end guaranteed or do you compete for it? For more, see " + a("questions-to-ask-interviewer-finance", "questions to ask an interviewer") + ".")),
             ("When it is your turn, by graduation year", tbl(["You graduate", "Age now", "Your move"], [
-                ["December 2026", "21", "Johnson Controls starts in January. Zoetis and Citi also accept December degrees"],
+                ["December 2026", "21", "Zoetis, Citi and LPL all accept December 2026 degrees. Say you can start early"],
                 ["Spring 2027", "21", "Apply to the first table this week, then check the second table every week in January. No internship yet? See " + a("finance-jobs-without-internship", "who hires without one") + ""],
                 ["2028", "20", "Get a summer 2027 internship inside a company, since several programs require or want one. Start checking program pages in August 2027"],
                 ["2029", "19", "Plan your classes. Caterpillar wants 18 hours of finance courses, and Amazon's program wants an accounting degree"],
                 ["2030 and 2031", "17 to 18", "Protect your GPA. A 3.0 floor is common here, and it is easier to keep than to climb back to"]])),
-            ("Sources", sources((*HUNTR, "open program"), (*KEYR, "open program"), (*ZOE, "open program"), (*CITIC, "open program"), (*AMZ, "open program"), (*BLUE, "MBA and experience requirement"), (*JCI, "open program"),
+            ("Sources", sources((*HUNTR, "open program"), (*KEYR, "open program"), (*ZOE, "open program"), (*CITIC, "open program"), (*AMZ, "open program"), (*BLUE, "MBA and experience requirement"), (*LPL, "open program"),
                                 (*GEA, "structure"), (*GEAB, "2027 pay and GPA"), (*GEV, "structure"), (*LMT, "structure"), (*RTX, "structure"), (*JNJ, "structure"), (*CAT, "structure and requirements"), (*KEYF, "structure"), (*ROCHE, "structure"), (*IBX, "structure and last window"), (*BSX, "removed posting"), note=CLOSED_NOTE)),
         ],
         faqs=[("What is a financial leadership development program?", "A two or three year job for new graduates with planned rotations through a company's finance teams, plus training. FLDP, FMP and FRP are different names for the same idea."),
-              ("What GPA do finance rotational programs want?", "3.0 is the most common floor in the programs we checked. KeyBank prefers 3.3 and Citi's cards program asks for 3.3 and above."),
+              ("What GPA do finance rotational programs want?", "3.0 is the most common floor in the programs we checked. KeyBank prefers 3.3, and LPL and Citi's cards program ask for 3.3 and above."),
               ("Do rotational programs require an internship?", "Some do. Huntington lists an internship or other relevant corporate finance experience as a basic requirement. Zoetis and KeyBank do not require one."),
               ("Are rotational programs better than investment banking?", "They are different. Banking pays more and opens deal jobs. Rotational programs give you a normal week and a path to running finance inside a company."),
               ("Can international students apply?", "Often not. Huntington, KeyBank and Amazon all say no visa sponsorship on the 2027 postings we read. Check each one before you spend an evening on it.")],
@@ -431,10 +440,10 @@ GUIDES = [
                 ["<b>Jane Street</b> quantitative trader, New York", "<b>Yes</b>", "Says it welcomes people who already graduated and want a new career in finance"],
                 ["<b>Houlihan Lokey</b> valuation off-cycle, London", "<b>Yes</b>", "Six months, final-year students or recent graduates. You need the right to work in the UK"],
                 ["<b>Houlihan Lokey</b> M&amp;A off-cycle, Paris", "<b>Yes</b>", "Finishing or recently finished, French and English, six months of prior experience"],
-                ["<b>T-Mobile</b> finance, three cities", "No", "You need at least one course left after the internship. Closes December 31, 2026"],
+                ["<b>T-Mobile</b> finance, three cities (closed December 31, 2026)", "No", "You needed at least one course left after the internship"],
                 ["<b>Regeneron</b> finance, accounting, tax, treasury", "No", "You must be going back to school the next semester"],
-                ["<b>Point72 Academy</b> 2027 summer", "No for class of 2027", "Graduating December 2027 to July 2028"],
-                ["<b>BlackRock</b> 2027 summer", "No for class of 2027", "Graduating September 2027 to July 2028"],
+                ["<b>Point72 Academy</b> 2027 summer (now full)", "No for class of 2027", "Graduating December 2027 to July 2028"],
+                ["<b>BlackRock</b> 2027 summer (now closed)", "No for class of 2027", "Graduating September 2027 to July 2028"],
                 ["<b>Ares</b> 2027 summer", "No for class of 2027", "Graduating December 2027 to August 2028"]])),
             ("How to read the graduation window", p("Find the line with dates in it. It decides everything, and it is often buried under the duties.")
              + tbl(["If it says", "And you graduate May 2027", "Do this"], [
@@ -450,7 +459,7 @@ GUIDES = [
                 ["Average US intern with a bachelor's in progress (NACE 2026)", "$23.35 an hour"],
                 ["Capri Holdings, summer 2027", "$20 an hour for 32 hours, about $640 a week before tax"],
                 ["Greenberg Advisors, a Maryland M&amp;A firm, spring, summer and fall 2027", "$16 an hour, after about six weeks of unpaid training"],
-                ["T-Mobile finance, summer 2027 (students only)", "$27 to $50 an hour"]])
+                ["T-Mobile finance, summer 2027 (students only, now closed)", "$27 to $50 an hour"]])
              + p("Unpaid deserves a harder look once you have a degree. The US Department of Labor uses a test of who benefits most from the arrangement. If it is the company, you may legally be an employee who is owed at least minimum wage. The more you do the regular work of the business, the more that question matters.")),
             ("Turn it into a job", ol(
                 "<b>Before you accept, ask:</b> \"How many interns from the last two years were hired full time?\" A pause is an answer.",
@@ -460,8 +469,8 @@ GUIDES = [
                 "<b>Set a limit.</b> One internship after graduation makes sense. A third one is a pattern interviewers will ask about.")
              + p("Conversion does happen. Blue Origin posted a Financial Analyst I job in September 2026 that was open only to its own 2026 interns. The federal government runs two routes: its Recent Graduates Program takes applications within two years of your degree, and Pathways interns can be converted to permanent jobs within 120 days of finishing.")),
             ("Does this apply to you? Check your year", card("21 and graduating in 2027", ["You fit \"recent graduate\" postings, small firms, and full-time jobs. Look at full-time first.", "A paid spring internship before May still counts as a student one. See " + a("off-cycle-finance-internships", "off-cycle internships") + "."])
-             + card("20 and graduating in 2028", ["The windows above were written for you. Point72, BlackRock and Ares all name your dates. Check that each is still open, then apply.", "Graduating a semester early, in December 2027? Several windows start that month, so you still fit."])
-             + card("19, 18 or 17", ["You have the opposite problem: many postings say junior standing. Look at small firms such as Olsen Palmer, which lists sophomores through seniors.", "Leave your options open by not graduating early just to be done."])),
+             + card("20 and graduating in 2028", ["The windows above were written for you. Point72, BlackRock and Ares all named your dates. BlackRock has closed and Point72's class is full, so look for the same window in smaller postings.", "Graduating a semester early, in December 2027? Several windows start that month, so you still fit."])
+             + card("19, 18 or 17", ["You have the opposite problem: many postings say junior standing. Look at small firms. Olsen Palmer's spring posting, now closed, took sophomores through seniors.", "Leave your options open by not graduating early just to be done."])),
             ("Summer 2027 openings to check for the window", p("We track these but have not confirmed that each one takes graduates. Find the graduation line before you apply.") + openings(("Other",), text="2027", limit=8)),
             ("Sources", sources((*CAPRI, "graduate rule, dates, close"), (*JSQT, "graduates welcome"), (*HLLON, "off-cycle rule"), (*HLPAR, "off-cycle rule"), (*TMO, "remaining course rule, pay, close"), (*REGN, "return to school rule"), (*P72, "graduation window"), (*BKJOB, "graduation window"), (*ARES, "graduation window"),
                                 (*NACE26, "average intern pay"), (*GREEN, "pay and training period"), (*OLSEN, "who can apply"), (*DOL, "unpaid internship test"), (*BLUEC, "intern conversion job"), (*OPM, "federal rules"), note=CLOSED_NOTE)),
@@ -497,7 +506,7 @@ GUIDES = [
                 "<b>Write to every other firm you are in process with</b> before you do anything else. One line on the deadline is enough. It often speeds them up.",
                 "<b>Email your career center</b> if the deadline is under two weeks. Ask if it breaks their policy.",
                 "<b>Ask for more time today.</b> A request on day one sounds organized. The same request in the final hour sounds like a stall.")),
-            ("Emails that work", mail("Offer for the analyst role: a question on timing", "Hi Marcus,\nThank you again for the offer. I'm excited about the group and I'm taking the decision seriously.\nI have one process that finishes on January 15. Could I give you my answer by January 16? I'd like to accept knowing I won't look back.\nIf that date doesn't work, please tell me the latest that does.\nThank you,\nElena")
+            ("Emails that work", mail("Offer for the analyst role: a question on timing", "Hi Marcus,\nThank you again for the offer. I'm excited about the group and I'm taking the decision seriously.\nI have one process that finishes on Friday, January 15. Could I give you my answer by Tuesday, January 19? I'd like to accept knowing I won't look back.\nIf that date doesn't work, please tell me the latest that does.\nThank you,\nElena")
              + mail("An offer deadline and your timeline", "Hi Rachel,\nI've received an offer elsewhere with a deadline of Friday, January 8. Your firm is my first choice, so I wanted to tell you before I respond.\nIs there any chance of finishing my interviews before then? I can be free any time this week.\nThank you,\nElena")
              + mail("My decision on the offer", "Hi Marcus,\nThank you for the offer and for the extra week. I've decided to accept a role at another firm, so I'm declining.\nI enjoyed meeting the team, and I hope we work across from each other one day.\nBest,\nElena")
              + p("<b>Examples.</b> Say \"first choice\" to one firm only, and only if it is true. Never invent a second offer. Bankers talk, and the bluff is easy to call.")),
@@ -634,7 +643,7 @@ GUIDES = [
              + card("18: freshman", ["College goes on top. High school stays, one line.", "No college GPA until your first grades post. Do not make one up. Write the SAT or ACT only if it helps you.", "Add the finance or investing club you joined, and what you did there."], tag="Class of 2030")
              + card("19: sophomore", ["Drop most of high school. One strong award can stay.", "One finance line is enough: a small internship, a stock pitch, a club analyst role.", "Get this version finished now. Summer 2028 banking applications are open or opening."], tag="Class of 2029")
              + card("20: junior", ["High school is gone.", "Last summer's job goes first, with three or four bullets.", "Add relevant coursework only if it shows something your jobs do not, like financial modeling or intermediate accounting."], tag="Class of 2028")
-             + card("21: senior", ["Your best internship gets half the experience section. Older jobs shrink to one or two bullets.", "Write \"Available January 2027\" if you finish in December. It is an advantage.", "Passed the SIE? Put it in certifications."], tag="Class of 2027")
+             + card("21: senior", ["Your best internship gets half the experience section. Older jobs shrink to one or two bullets.", "Finished in December? Write \"Available now\". It is an advantage.", "Passed the SIE? Put it in certifications."], tag="Class of 2027")
              + p("Miami University's career office gives a similar cutoff: high school details are not needed after sophomore year.")),
             ("With nothing, one internship, or two", tbl(["You have", "Fill the page with", "Leave off"], [
                 ["<b>No internship</b>", "One paid job (4 bullets), one leadership role (3), one finance project (3), certifications", "A list of 15 clubs you attended once"],
@@ -652,7 +661,7 @@ GUIDES = [
             ("GPA: when to show it", tbl(["Your GPA", "What to do", "Where it stands"], [
                 ["3.6 or higher", "Show it", "JPMorgan's minimum for summer 2028 investment banking is 3.6"],
                 ["3.4 to 3.59", "Show it", "Morgan Stanley's 2027 investment banking minimum was 3.4. Citi prefers 3.5 for 2028"],
-                ["3.0 to 3.39", "Show it", "KeyBank's 2027 Denver internship asks for 3.3, Wintrust's for 3.0"],
+                ["3.0 to 3.39", "Show it", "KeyBank's 2027 Denver internship asks for 3.3. Wintrust's 2027 one, now closed, asked for 3.0"],
                 ["Below 3.0", "Leave it off unless the posting asks. If it asks, give it honestly", "Aim for firms that do not list a cutoff. Add a major GPA if it is better, and label it"]])
              + p("Never round 3.46 to 3.5. Firms check transcripts, and a wrong GPA can end an offer after you have signed it.")),
             ("Simulations, search funds and other gray areas", ul(

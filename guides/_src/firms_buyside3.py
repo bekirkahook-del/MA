@@ -245,7 +245,7 @@ GUIDES = [
                 "Keep one resume ready for investing teams and one for client teams. Change the top third only.",
                 "Found the job on another site? Look it up on Carlyle's own board before you give any details. The firm warns that its people do not contact candidates from personal email addresses or start interviews by text message.")),
             ("Which year are you?",
-             tbl(["You are", "What Carlyle offers you now", "Best move this week"], [
+             tbl(["You are", "What Carlyle offers you now", "Best move now"], [
                  ["<b>Junior, 20</b><br>graduating 2028", "Nothing listed for summer 2027 in the US. The one we saw for your class closed in November", f"Apply to credit, valuation and client teams elsewhere. Start at {a('junior-year-finance-internships', 'junior internships still open')}, and keep checking Carlyle through March"],
                  ["<b>Senior, 21</b><br>graduating 2027", "A two-year Direct Lending associate job for summer 2027 is posted at $150,000, but it needs two to three years of experience. It is not for new graduates", f"Aim for a credit analyst or banking seat now and treat that posting as your 2029 plan. See {a('finance-jobs-without-internship', 'full-time jobs without an internship')}"],
                  ["<b>Sophomore, 19</b><br>graduating 2029", "Nothing listed for summer 2028 yet. Past jobs opened anywhere from 8 to 18 months early", "Start the alert now, then check twice a week from September 2027"],

@@ -114,7 +114,7 @@ def openings(cats=(), firm="", text="", limit=12, title="Openings we're tracking
         body = '<tr><td colspan="4">Nothing in this category is open or dated right now. Set an alert below and we\'ll email you when that changes.</td></tr>'
     return (f'<div class="tbl" data-openings data-cats="{e(",".join(cats))}" data-firm="{e(firm)}" data-text="{e(text)}" data-limit="{limit}">'
             f'<table><thead><tr><th>Firm</th><th>Program</th><th>Status</th><th>Deadline</th></tr></thead><tbody>{body}</tbody></table></div>'
-            f'<p style="font-size:14px;color:var(--ink-2,#4A5672)" data-openings-note>From the M&amp;A Prep tracker. Last full check {e(asof)}, with new dates added since. '
+            f'<p style="font-size:14px;color:var(--ink-2,#4A5672)" data-openings-note>From the M&amp;A Prep tracker, updated {e(asof)}. Many firms take a posting down at midnight before its end date, so apply a day early. '
             '"Expected" dates are estimates based on past cycles. Always confirm on the firm\'s own site.</p>'
             '<p><a href="/?utm_source=guide&amp;utm_campaign=openings#recruit"><b>See every tracked opening</b></a> or '
             '<a href="/tools/internship-alerts/"><b>get new ones by email</b></a>, free.</p>')

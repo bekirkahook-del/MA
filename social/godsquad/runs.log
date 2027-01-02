@@ -252,3 +252,4 @@
 2027-01-02 04:2x ET ZEUS ok: Jan 2 specs (gs-texas, gs-pennsylvania) unchanged, no Jan 2 video queued; wrote Jan 3 D-1 buffer v1 gs-ohio 'Jake said Case Western beats Ohio State. It doesn't.' (radar 72, pf 100) + v2 gs-florida 'Jake said Miami beats Florida. Florida is #1 in the state.' (radar 86, pf 100); both ORDERS 4 (bank voices only, count-rule lines cut locally, 0 cr)
 2027-01-02 05:2x ET ATHENA ok: 'Jake said Penn State beats Wharton. Wharton is #1 in America.' (gs-pennsylvania, judge 100, 0 cr) TT 499199845 18:00 / IG 499200147 + FB 499200402 18:10; list posts 4:55 + 7:05 present
 2027-01-02 08:4x ET ARGUS: pennsylvania 82 PASS; lists private 14/14 + ceopay 6 proxies + countdown #25 GW 8/8 PASS; 0 holds; noon video slot empty
+SLOT FAILED 2027-01-02 12:00 ET (v1): 2027-01-02/v1: written, never built (or the build was never pushed)

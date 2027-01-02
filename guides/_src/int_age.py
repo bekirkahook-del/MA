@@ -29,6 +29,8 @@ S = {
     "inroff": ("The Inroad, US off-cycle roles", "https://www.the-inroad.com/off-cycle-internships/finance/us"),
     # summer 2027, dated
     "minnfed": ("Minneapolis Fed", "https://rb.wd5.myworkdayjobs.com/en-US/FRS/job/Undergraduate-Intern---Business-Analysis-Focus_R-0000033976"),
+    "kbcm": ("KeyBanc Capital Markets, 2027 summer analyst, Charlotte", "https://keybank.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/Charlotte-NC/XMLNAME-2027-KBCM-Investment-Banking-Summer-Analyst---Charlotte--NC_R-37713"),
+    "mizgtb": ("Mizuho, 2027 Global Transaction Banking summer analyst", "https://mizuho.wd1.myworkdayjobs.com/en-US/Mizuho_Confidential/job/XMLNAME-2027-Banking-Summer-Analyst--NY----Global-Transaction-Banking_R7632"),
     "capri": ("Capri Holdings", "https://capri.wd1.myworkdayjobs.com/en-US/Michael_Kors/job/XMLNAME-2027-Capri-Holdings-Summer-Corporate-Internship-Program---Finance_R_787646"),
     "emerson": ("Emerson Collective, venture operations", "https://jobs.lever.co/emersoncollective/4066ec1d-c06d-43d6-8bab-3a314a92c64b"),
     "emersonfin": ("Emerson Collective, finance", "https://jobs.lever.co/emersoncollective/36b6fde7-959c-42d4-8040-255923060a39"),
@@ -212,6 +214,7 @@ GUIDES = [
             ("Finance internships with a close date, January to April",
              tbl(["Closes", "Role", "Where", "Pay"], [
                  ["Jan 3", x("minnfed", "Minneapolis Fed, business analysis"), "Minneapolis", "$23/hr"],
+                 ["Jan 3", x("kbcm", "KeyBanc Capital Markets, investment banking") + " (3.5 GPA, graduating by May 2028)", "Charlotte", "$1,730 a week"],
                  ["Jan 4", x("capri", "Capri Holdings, FP&amp;A, treasury, audit"), "New York and New Jersey", "$20/hr"],
                  ["Jan 4", x("empower", "Empower, wealth solutions") + " (comes down at 12:01 am on January 5)", "Boston", "$22 to $24/hr"],
                  ["Jan 5, 3 pm ET", x("emersonfin", "Emerson Collective, finance") + " or " + x("emerson", "venture operations"), "San Francisco", "$25/hr"],
@@ -219,6 +222,7 @@ GUIDES = [
                  ["Jan 8", x("biomed", "BioMed Realty, finance"), "San Diego", "$21 to $25/hr"],
                  ["Jan 8", x("cibc27", "CIBC Private Wealth, equity research") + " (3.2 GPA)", "Chicago", "$25 to $27/hr"],
                  ["Jan 9", x("atlfed", "Atlanta Fed, strategy and risk"), "Atlanta", "Not listed"],
+                 ["Jan 14", x("mizgtb", "Mizuho, global transaction banking") + " (3.5 GPA)", "New York", "$35/hr"],
                  ["Jan 15", x("keyden", "KeyBank, commercial credit"), "Denver", "$27/hr plus $2,000"],
                  ["Jan 15", x("vrtxtax", "Vertex, tax") + " or " + x("vrtxrev", "revenue accounting"), "Boston", "$23 to $27/hr"],
                  ["Jan 18", x("boh", "Bank of Hawaii"), "Hawaii", "$19/hr"],
@@ -241,7 +245,7 @@ GUIDES = [
                  ["Chicago", f"Trading firms, wealth managers, commercial banks. {x('inrchi', 'One tracker')} showed 210 roles open at 110 companies on January 1.", f"{x('corient', 'Corient wealth management')}, $35.50/hr. {x('ab27', 'AllianceBernstein private wealth')}. {x('tu', 'TransUnion FP&amp;A')}. {x('kbra', 'KBRA credit funds')}, $26/hr (copy)."],
                  ["Boston", f"Asset managers. {x('welling', 'Wellington')} closed October 2.", f"{x('panagora', 'PanAgora investments')}, $25 to $56.25/hr by level. {x('manu', 'John Hancock fixed income')}. Plus Empower and Vertex in the table above."],
                  ["Dallas area", "Corporate finance, consumer lending, commercial banking.", f"{x('learfield', 'Learfield FP&amp;A')}. {x('ankura', 'Ankura risk advisory and forensics')}, $34/hr. {x('globesum', 'Globe Life investments')}, McKinney (3.0 GPA)."],
-                 ["Charlotte", f"Big bank offices. {x('wfcity', 'Wells Fargo')} commercial banking paid $36.06/hr there but closed September 30 (copy).", f"{x('lplsum', 'LPL Financial')}, Fort Mill and Charlotte, sophomores or juniors, 3.0 GPA. It is the one live posting we could confirm there."]])
+                 ["Charlotte", f"Big bank offices. {x('wfcity', 'Wells Fargo')} commercial banking paid $36.06/hr there but closed September 30 (copy).", f"{x('lplsum', 'LPL Financial')}, Fort Mill and Charlotte, sophomores or juniors, 3.0 GPA. {x('kbcm', 'KeyBanc Capital Markets')} investment banking, $1,730 a week, listing ends as January 4 begins."]])
              + p("Live somewhere else? Search your state's biggest employers plus \"FP&amp;A intern\", then every bank and credit union with a head office in your state.")),
             ("How many applications, how many conversations",
              p(f"Finance internships on Handshake averaged {x('hs', '192 applications each')} from February 2024 to January 2025. Two years earlier it was 67. So a resume sent cold is one of about 200.",
@@ -254,8 +258,8 @@ GUIDES = [
              + p("Those targets are our plan, not a statistic.")),
             ("Your 4-week plan from January 4",
              tbl(["Week", "Apply", "Talk", "Fix"], [
-                 ["1: Jan 4 to 10", "Monday: Capri and Empower. Tuesday by 3 pm ET: Emerson Collective. By Thursday: Centric, BioMed, CIBC, Atlanta Fed", "List 40 alumni. First 15 emails", f"One-page {a('finance-internship-resume', 'resume')}, three bullets with numbers"],
-                 ["2: Jan 11 to 17", "KeyBank, Vertex, Bank of Hawaii, 5 local banks", "5 calls, 15 new emails", f"{a('tell-me-about-yourself-finance', 'Tell me about yourself')} in 60 seconds"],
+                 ["1: Jan 4 to 10", "This weekend: KeyBanc Capital Markets, before its listing ends. Monday: Capri and Empower. Tuesday by 3 pm ET: Emerson Collective. By Thursday: Centric, BioMed, CIBC, Atlanta Fed", "List 40 alumni. First 15 emails", f"One-page {a('finance-internship-resume', 'resume')}, three bullets with numbers"],
+                 ["2: Jan 11 to 17", "Mizuho, KeyBank, Vertex, Bank of Hawaii, 5 local banks", "5 calls, 15 new emails", f"{a('tell-me-about-yourself-finance', 'Tell me about yourself')} in 60 seconds"],
                  ["3: Jan 18 to 24", "Planet Labs, Robinhood, KPMG when it opens on Wednesday, 8 local banks", "5 calls, 15 new emails. Skip Monday, it is Martin Luther King Jr. Day", "The three statements and one stock or company you can discuss"],
                  ["4: Jan 25 to 31", "Cardinal Health, Prologis, PulteGroup, OpenSesame, 5 more local banks", "5 calls. Ask each person for one more name", f"Mock interview with {a('finance-internship-interview-questions', 'real internship questions')}"]])
              + p("Still nothing by February 1? Keep the same weekly numbers. Do not spend February rewriting your resume instead of sending it.")),
@@ -273,7 +277,7 @@ GUIDES = [
              openings(text=r"^(?!Citi 2027 Markets|UBS|Apollo).*2027 .*(Corporate|Wealth|Commercial|Risk|Intern\b)", limit=7)),
             ("Sources", srcs(
                 "sifter", ("hs", "192, 100 and 67 applications per finance internship"), ("ashby", "all jobs, not internships only"), ("nacepaid", "58% of internships paid"),
-                "citi28", "wf28", "hps", "ares", "bdocap", "mtb", "manu", "pwc", "kpmg", "ey", "minnfed", "capri", "emersonfin", "emerson", "empower", "centric", "biomed", "cibc27", "atlfed",
+                "citi28", "wf28", "hps", "ares", "bdocap", "mtb", "manu", "pwc", "kpmg", "ey", "minnfed", ("kbcm", "pay, GPA, graduation date, January 4 end date"), ("mizgtb", "pay, GPA, January 15 end date"), "capri", "emersonfin", "emerson", "empower", "centric", "biomed", "cibc27", "atlfed",
                 "keyden", "vrtxtax", "vrtxrev", "boh", "planetfpa", "planetacc", "yosemite", "opens", "cardinal", "prologis", "pultelv", "pultemtg", "frontier", "jpmcity", "hood", "coinacc", "stripe", "ftp", "icap", "valley",
                 "inrchi", "corient", "ab27", "tu", "kbra", "welling", "panagora", "learfield", "ankura", "globesum", "wfcity", "lplsum")),
         ],
@@ -281,7 +285,7 @@ GUIDES = [
             ("Can I still get an internship for summer 2027?", "Yes. On January 1, 2027 one tracker listed 473 open summer 2027 finance roles, and some employers take applications until March or April. What is mostly gone is the investment banking class at the largest banks."),
             ("Are finance internships paid?", "Most posted ones are. Every hourly rate in the dated table on this page falls between $19 and $40. Across all majors, NACE's 2026 student survey found only 58% of internships were paid, so read the posting before you say yes."),
             ("How do I find a finance internship near me?", "Start with employers, not job boards. List the 20 largest companies, banks and credit unions with an office near you, check each careers page for \"finance\", \"FP&amp;A\", \"treasury\" and \"credit\", then email one alum at each."),
-            ("Is it too late for investment banking in summer 2027?", "For the largest banks, mostly yes. Our tracker still shows scattered 2027 seats at smaller and mid-size banks with no deadline listed. Apply the same day you see one, and confirm on the firm's own site that it is still live."),
+            ("Is it too late for investment banking in summer 2027?", "For the largest banks, mostly yes. One exception on January 1: KeyBanc Capital Markets in Charlotte, $1,730 a week, with a listing that ends as January 4 begins. Our tracker also shows scattered 2027 seats at smaller and mid-size banks with no deadline listed. Apply the same day you see one, and confirm on the firm's own site that it is still live."),
             ("What if I get a corporate finance internship but want banking?", f"Take it. You will leave with real statements, budgets and forecasts to talk about, which beats a blank summer. Then plan for {a('full-time-investment-banking-recruiting', 'full-time banking recruiting')} in the fall."),
         ],
         related=[PILLAR, "corporate-finance-internship", "no-internship-junior-year-finance", "off-cycle-finance-internships", "finance-internship-resume", "finance-internship-interview-questions", "how-to-get-a-return-offer", "sophomore-finance-internships"],

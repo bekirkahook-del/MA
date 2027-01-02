@@ -23,7 +23,7 @@ LINKS |= {
     "non-target-investment-banking": f"One route few students use: a {A('search-fund-internship', 'search fund internship')}. Small team, real deals, far fewer applicants.",
     "cold-email-investment-banking": f"Cold email works best where few people send it. Try {A('search-fund-internship', 'search funds')} and {A('family-office-internship', 'family offices')}.",
     "private-equity-recruiting-timeline": f"Still in college? See the {A('private-equity-internship', 'private equity internship guide')}. Want to run a company, not just own it? Read {A('what-is-a-search-fund', 'what a search fund is')}.",
-    "private-equity-vs-venture-capital": f"Students can test either one: {A('private-equity-internship', 'private equity internships')} and {A('venture-capital-internship', 'venture capital internships')}. There is also a third way in: {A('search-fund-vs-private-equity', 'search funds')}.",
+    "private-equity-vs-venture-capital": f"Students can test either one: {A('private-equity-internship', 'private equity internships')} and {A('venture-capital-internship', 'venture capital internships')}. Prefer buildings? See {A('real-estate-private-equity-internship', 'real estate private equity internships')}. There is also a third way in: {A('search-fund-vs-private-equity', 'search funds')}.",
     "private-equity-salary": f"Compare that with {A('search-fund-salary', 'what search fund CEOs earn')}.",
     "what-is-an-lbo": f"The smallest LBOs are done by one person with bank debt. See {A('search-fund-economics', 'search fund economics')}.",
     "irr-moic-cheat-sheet": f"To see IRR decide a real paycheck, try the {A('search-fund-economics', 'searcher payout calculator')}.",

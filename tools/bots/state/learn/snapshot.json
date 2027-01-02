@@ -1,7 +1,7 @@
 {
-  "pulled": "2027-01-01",
+  "pulled": "2027-01-02",
   "note": "Anonymous aggregates from Supabase (docs: feedback + data/users progress). No user ids, emails or free text. Refresh with the SQL in tools/bots/state/learn/README.md.",
-  "users": 46,
+  "users": 47,
   "withAnyLevel": 24,
   "feedback": {
     "total": 3,
@@ -192,19 +192,19 @@
     "2026-11-24": 1
   },
   "events": {
-    "p_any_shown": 1735,
-    "guide_cta_shown": 1061,
+    "p_any_shown": 1755,
+    "guide_cta_shown": 1068,
     "p_lb_shown": 808,
     "p_school_shown": 808,
     "level_clear": 213,
     "lesson_open": 196,
     "lesson_done": 129,
-    "guide_gate_shown": 1408,
+    "guide_gate_shown": 1421,
     "auth_open": 91,
-    "p_plan_shown": 52,
+    "p_plan_shown": 53,
     "gate_plan_saved": 38,
     "gate_signup_open": 35,
-    "signup": 42,
+    "signup": 43,
     "gate_onboarded": 26,
     "auth_submit": 32,
     "signup_from_plan": 28,
@@ -221,14 +221,14 @@
     "signup_open_guide": 4,
     "plan_teaser": 12,
     "since": "2026-11-04",
-    "gate_shown": 198,
-    "guide_bar_shown": 412,
-    "js_error": 103,
-    "gate_leave": 190
+    "gate_shown": 220,
+    "guide_bar_shown": 419,
+    "js_error": 104,
+    "gate_leave": 197
   },
   "billing": {
     "docs": 22,
-    "active": 2,
+    "active": 1,
     "cancelAtEnd": 0
   },
   "lifecycle": {
@@ -247,6 +247,6 @@
     "2026-11-30": 6,
     "2026-12-07": 6,
     "2026-12-14": 7,
-    "2026-12-28": 4
+    "2026-12-28": 9
   }
 }

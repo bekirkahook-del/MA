@@ -260,6 +260,12 @@
   force = true
 
 [[redirects]]
+  from = "/tools/career_linkcheck.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
   from = "/tools/guides_hub.py"
   to = "/404.html"
   status = 404

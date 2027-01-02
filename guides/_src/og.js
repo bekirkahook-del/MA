@@ -1,3 +1,5 @@
+import {createRequire} from 'node:module';import {fileURLToPath} from 'node:url';
+const require=createRequire(import.meta.url),__dirname=fileURLToPath(new URL('.',import.meta.url)); // package.json says type: module
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 const root=require('path').resolve(__dirname,'../..');const items=[{slug:'home',kick:'FREE FINANCE CAREER TRAINING',t:'Train for investment banking & private equity',sub:'5-minute levels · real interview questions · live deals'}];
 for(const d of fs.readdirSync(root+'/guides')){const f=`${root}/guides/${d}/index.html`;if(!fs.existsSync(f)||d==='_src')continue;const s=fs.readFileSync(f,'utf8');const h=(s.match(/<h1>(.*?)<\/h1>/s)||[])[1];if(!h)continue;items.push({slug:d,kick:'FREE GUIDE',t:h.replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&#x27;|&#39;/g,"'").replace(/&amp;/g,'&'),sub:'mnaprep.com/guides'})}

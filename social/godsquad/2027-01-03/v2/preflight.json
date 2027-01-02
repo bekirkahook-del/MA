@@ -1,0 +1,50 @@
+{
+ "draft": false,
+ "score_max": 100,
+ "fails": [],
+ "warns": [
+  {
+   "item": "C1",
+   "msg": "text card sits on Jake's hair in shot 6 for 2.1s (from 16.2s)",
+   "fix": "move the card up/down or start the shot tighter (Ep 9 doc card, Dec 25)"
+  },
+  {
+   "item": "C1",
+   "msg": "text card sits on Jake's hair in shot 8 for 5.6s (from 21.4s)",
+   "fix": "move the card up/down or start the shot tighter (Ep 9 doc card, Dec 25)"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 3.5s to 6.9s (3.4s, \"FIU and UCF, 129.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 11.7s to 14.5s (2.8s, \"Miami, 39. And number one,\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 18.2s to 21.4s (3.2s, \"6 ,436 a year in state.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E3",
+   "msg": "1 joke beat(s)",
+   "fix": "two real jokes with a sound on each punchline (Dec 11: \"one joke only\")"
+  },
+  {
+   "item": "F1",
+   "msg": "hook card \"miami or florida 6 florida schools in the top 129\" is not what the voice says",
+   "fix": "same words on screen and in the voice (Dec 14)"
+  }
+ ],
+ "auto": [
+  "hook card at 0.00s moved to y=1030-1311 (ended at y=1581)",
+  "shot 8 (send-proud-dorm.jpg) face kept clear: frame [1.18, 0.976]"
+ ],
+ "length": 27.0,
+ "words": 47,
+ "voice_credits_est": null,
+ "secs": 0.4
+}

@@ -23,7 +23,7 @@ const GUIDE = {
 };
 // Rules of the trade the AI got wrong in real tests (Dec 25). Used when writing and again when checking.
 // Dec 27: a bull case said older gyms "reach" 31% margins when the case says they already earn that and the newer gyms are the ones behind
-const GROUPS = "When a case gives two groups different figures, the group that already has the better one can't be the one that reaches it: say the lagging group catches up.";
+const GROUPS = "When a case gives two groups different figures, the group that already has the better one can't be the one that reaches it: say the lagging group catches up. Keep each figure with the group the case gives it to, in risks and what-ifs too: never put one group's figure on the other.";
 // Dec 29: the same case gave a $66.60 bull one run and $59.20 the next, because the AI picked its own multiple from a 14x to 18x range
 const MULTS = "If the case gives a range of earnings multiples (what rivals trade at, say) and no multiple for a case, use the top of the range for Bull, the midpoint for Base and the bottom for Bear.";
 const KNOW = {
@@ -119,6 +119,7 @@ Check every line against the case and the results, one at a time:
 - Wrong subject: does it say something rose, fell, recovered or will improve when the case says that about something else, or says nothing of the kind?
 - Made up: does it state a trend, cause, date, promise or party as fact that the case never gives?
 - Against the rules of the trade above?
+Lines marked (Could go wrong) are things that might happen, so never change one because it hasn't happened. Fix it only when it gives a figure to the wrong group, period or measure, and keep it a risk.
 Leave a line alone when it is a recommendation, an opinion, a plan, a question, or starts with "Assumption:", when it is only a matter of style, or when you can't point to the words or result that prove it wrong. Most lines are fine.
 Return JSON {"fixes":[{"line":number,"why":string (what the case or result really says, max 20 words),"text":string (the whole line rewritten so it is true: same format, same length or shorter, only figures from the case or results)}]}. If every line is true return {"fixes":[]}.`,
 
@@ -197,9 +198,10 @@ export function parseInput(body) {
 
 /* The fact check (Dec 25: every number was right, but real decks still said "the larger retailer wins on antitrust" when it was the one under review).
    refs = [[object, key, true for a label that sits under a big number, column heading]], one per line of text. A fix is used only if it stays about the same length and brings in no figure that isn't in the case or the results. */
-const CLAIMS = ["variant", "wrong", "risks", "diligence"]; // first column = what the market believes, what could go wrong, what we'd ask: not statements of fact
+const CLAIMS = ["variant", "diligence"]; // first column = what the market believes, what we'd ask: not statements of fact
+const RISKS = ["wrong", "risks"]; // first column = what could go wrong. Jan 1: one said "older gyms' 18% margin" (they earn 31%) and nothing had checked it
 export const textRefs = (s, type) => { const R = [], add = (o, k) => { if (o && typeof o[k] === "string" && /[a-z]{3}/i.test(o[k])) R.push([o, k]); }, each = (l, f) => (Array.isArray(l) ? l : []).forEach(f);
-  each(s.b, (_, i) => add(s.b, i)); each(s.kpis, (k) => { if (k && typeof k.l === "string" && k.l.trim()) R.push([k, "l", true]); }); each(s.table && s.table.rows, (r) => each(r, (_, i) => { if (typeof r[i] === "string" && /[a-z]{3}/i.test(r[i]) && (i || !CLAIMS.includes(type))) R.push([r, i, false, clean((s.table.head || [])[i], 40)]); })); each(s.phases, (x) => add(x, "d")); each(s.tree, (x) => add(x, "a")); add(s, "notes"); return R; };
+  each(s.b, (_, i) => add(s.b, i)); each(s.kpis, (k) => { if (k && typeof k.l === "string" && k.l.trim()) R.push([k, "l", true]); }); each(s.table && s.table.rows, (r) => each(r, (_, i) => { if (typeof r[i] === "string" && /[a-z]{3}/i.test(r[i]) && (i || !CLAIMS.includes(type))) R.push([r, i, false, !i && RISKS.includes(type) ? "Could go wrong" : clean((s.table.head || [])[i], 40)]); })); each(s.phases, (x) => add(x, "d")); each(s.tree, (x) => add(x, "a")); add(s, "notes"); return R; };
 export function useFixes(p, refs, r) {
   const is = M.known(`${p.text}\n${p.q}`, p.model ? M.facts(p.track, p.model) : []), figs = (t) => [...String(t).matchAll(M.FIG)].map((m) => m[2].replace(/[.,]+$/, ""));
   let n = 0;

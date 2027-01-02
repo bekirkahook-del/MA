@@ -489,7 +489,7 @@ DAL = dict(
          script_block("On the first recruiter call, after they ask if you have questions",
                       "\"Two quick ones. First, what would a good summer look like to the person I'd report to? Second, I'd be moving from out of town, so I'm working out a budget. Is there an hourly range for interns, and any help with housing?\"")
          + p("The budget line does the work. It gives a reason and it is true for most people. If they say \"competitive\", ask \"Is it closer to $20 or $30 an hour?\" People correct a wrong number faster than they volunteer a right one. Then write down what they say and the date.")),
-        ("Seniors: Westlake wants you more than downtown does",
+        ("Seniors, 21: Westlake wants you more than downtown does",
          p(f"Fidelity's campus in Westlake, between Dallas and Fort Worth, is on three full-time 2027 programs: {x('fidcf', 'corporate finance')} ($55,000 to $105,000), {x('fidyou', 'FidYOU')} ($44,000 to $87,000) and {x('fidsd', 'investment sales')}. Morgan Stanley has a {x('msvea', 'wealth management associate program')} in Dallas.",
              f"These are client and company-finance jobs, not banking. If you wanted banking and missed, {a('off-cycle-finance-internships', 'off-cycle internships')} are the usual way back. Read that before you take a sales seat you will resent.")),
         ("Sophomores: summer 2028 in Dallas",
@@ -514,7 +514,8 @@ DAL = dict(
         ("Housing, if Texas is not home",
          p(f"{x('utd', 'UT Dallas')} in Richardson rents to interns from May 30 to August 1, 2027, and its form opens this month. {x('tcu', 'TCU')} in Fort Worth charges $350 a week for two to twelve weeks, and closes its form April 23. Nine weeks at TCU is $3,150. At $22 an hour for 35 hours a week, nine weeks is $6,930 before tax.",
              "Check the map before you check the price. TCU works for Cerity. It is a long daily drive to Irving.")),
-        ("Open and upcoming right now", op(text="Dallas|Houston|Texas|TX", firm="^(?!Santander|Mary Kay)", limit=8)),
+        ("If nothing above fits you",
+         p(f"On January 2 our live tracker had no Dallas-only job that is not already on this page. Two places to look next: {a('finance-internships-houston', 'Houston')}, where the energy banking seats are, and {a('finance-internship-deadlines', 'every deadline we track')}, where you can pick out the national programs that hire in Texas.")),
         ("Sources", srcs("osc", "f500", "lbr", "citiaud", "bgre", "cerfw", "gsqs", "learf", "etfin", "vgc2c", "fidcf", "fidyou", "fidsd", "msvea", "gsdal", "txcap", "wfcre", "hlto", "hlpv", "hlcv", "koch", "dalwk", "utd", "tcu")),
     ],
     faqs=[
@@ -819,7 +820,7 @@ ATL = dict(
              [x("voyafa", "Voya, financial analyst"), "$23 to $27/hr", "Posted December 28. Ask about the term."],
              [x("genpt", "Genuine Parts, finance and accounting"), "Not shown", "May 24 to July 30. Rising juniors and seniors, 3.25 preferred."],
              [x("atlfed", "Atlanta Fed, strategy and risk"), "Paid, rate not shown", "<b>Last day January 8.</b> Free transit passes, no housing."]])),
-        ("Seniors: full-time, class of 2027",
+        ("Seniors, 21: full-time, class of 2027",
          ul(f"{x('hlpva', 'Houlihan Lokey, portfolio valuation')}: $80,000 to $95,000.",
             f"{x('voypm', 'Voya, portfolio analyst')} and {x('voycr', 'credit research')}: $75,000 to $90,000, starting July 2027. Research seats for new graduates do not come up often.",
             f"{x('marre', 'Marsh Re, risk analyst')}: $70,000. Insurance for insurance companies. Strange, stable and good at math.")
@@ -899,7 +900,7 @@ LAX = dict(
              [x("cerla", "Cerity Partners, wealth management"), "$25/hr", "El Segundo. 3.2 GPA, 30 to 40 hours a week."]])
          + p(f"RCLCO says the work is real analysis and that interns are considered for full-time analyst jobs. It advises on about $88 billion of property. That makes it the strongest line on this page for anyone aiming at {a('real-estate-private-equity-internship', 'real estate private equity')}.",
              "Hudson Pacific's April answer is late. Keep interviewing elsewhere while you wait.")),
-        ("Seniors: the class of 2027",
+        ("Seniors, 21: the class of 2027",
          p(f"Houlihan Lokey has two full-time openings with Los Angeles seats: {x('hlla', 'portfolio valuation')} at $80,000 to $95,000 and {x('hlcs', 'complex securities')} at $85,000. Both are about putting a price on things that do not trade. Dry, respected, and a common bridge to other jobs. {a('full-time-investment-banking-recruiting', 'Full-time recruiting')} has the wider plan.")),
         ("The real estate question you will get in LA",
          problem("What is this building worth? (made-up building)",

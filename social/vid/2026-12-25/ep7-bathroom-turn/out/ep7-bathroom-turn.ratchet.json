@@ -1,0 +1,44 @@
+{
+ "file": "vid/2026-12-25/ep7-bathroom-turn/out/ep7-bathroom-turn.mp4",
+ "measured": "2026-12-24 04:23",
+ "aes": 5.14,
+ "warp": 1.81,
+ "alive": 71.7,
+ "frozen": 0.3,
+ "first_move": 0.0,
+ "longest_still": 0.08,
+ "loud_err": 0.1,
+ "voice_match": 1.0,
+ "heard": "friday seven fifty nine pm her birthday dinner is at eight comments on the pitch book need a turn tonight he arrives at ten with flowers fresh from a refrigerator the buzz one more comment one second he retreats to a stall the herd sings to an empty chair he promises her new year's eve",
+ "review": {
+  "one_jake": true,
+  "framing": true,
+  "time_of_day": true,
+  "no_morph": true,
+  "story_clear": true,
+  "jokes_land": true,
+  "hook_1_5s": true,
+  "end_card": true,
+  "grammar_pronunciation": true,
+  "captions_clean": true,
+  "banking_first": true,
+  "characters_talk": true
+ },
+ "review_notes": "Bekir's Ep 6 brief: brighter + new Jake shots. 6 new Jake stills (Nano Banana 2 from the jake-nyc refs, 0 reused from Ep 4-6), 7 distinct Jake angles/locations: bright-office front close-up (face open 1.8x), over-the-shoulder at the monitor, low-angle run down a lit snowy street (LTX), restaurant medium with bodega flowers + flower cut-in, high-angle table close-up (talk: 'One second.'), bathroom-stall profile, side two-shot walking home (LTX). 4 rigged (Living Jake). Every still >= 0.36 mean luma (Ep 6: 0.11-0.32). Banking A-plot: MD 'Comments on the pitch book. thx' at 7:59 PM, turn tonight, 'One more comment.', 'Kill page 12.' from a stall; birthday only as the cost. No card over any face; punchline (waiters + empty chair) 3.0 s; new LTX takes end free (end ''). Weak spots, honest: Maya's LTX take drifted off-model so she is a still with a push; waiters close their mouths in the second half of their take; in the walk take Jake and Maya turn toward camera and Jake's face softens a little; orange price sticker is blank; QA hears 'One second' as 'one second' vs ref '1 second' (normalizer false positive, word is clear); CTA on screen ~1.6 s.",
+ "eye": 100.0,
+ "score": {
+  "total": 51.2,
+  "vs": "ep6-quick-question",
+  "per_metric": {
+   "eye": 60.0,
+   "aes": 11.99999999999983,
+   "warp": 0.0,
+   "alive": 100.0,
+   "frozen": 62.0,
+   "first_move": 60.0,
+   "longest_still": 60.0,
+   "voice_match": 82.00000000000003,
+   "loud_err": 46.666666666666664
+  }
+ }
+}

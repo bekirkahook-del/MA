@@ -1,0 +1,224 @@
+{
+ "title": "5 schools, 1 rank. Guess which?",
+ "out": "out/v2-six-way-tie.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.3,
+   "keep": 0.18
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24,
+  "skip": 2.5,
+  "floor": 0.3
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "script": "Five business schools. One rank. Guess which. U.S. News 2027, undergrad business. Tied at number six: Carnegie Mellon. Cornell. Indiana. North Carolina. Texas. Five schools, one spot. Ties share a rank, so the next school is eleventh: USC. Jake guessed his own school. It's fifteenth. Merry Christmas, Jake. Is yours in the tie? Practice the interview at mnaprep dot com slash play.",
+ "credits": {
+  "voice_est": 170,
+  "new_stills_est": 0
+ },
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/frozen-finger-raised.jpg",
+   "at": 0,
+   "move": "push",
+   "zoom": [
+    1.8,
+    1.0,
+    0.35,
+    1.3
+   ],
+   "act": "thinking",
+   "punch": "w:Guess"
+  },
+  {
+   "type": "still",
+   "img": "boards/b0.jpg",
+   "at": "w:U.S.-0.05",
+   "move": "punch",
+   "punch": "w:undergrad"
+  },
+  {
+   "type": "still",
+   "img": "boards/b0.jpg",
+   "at": "w:Tied-0.05",
+   "move": "punch",
+   "punch": "w:six:"
+  },
+  {
+   "type": "still",
+   "img": "boards/b1.jpg",
+   "at": "w:Carnegie-0.05",
+   "move": "punch",
+   "punch": "w:Mellon."
+  },
+  {
+   "type": "still",
+   "img": "boards/b2.jpg",
+   "at": "w:Cornell.-0.05",
+   "move": "punch",
+   "punch": "w:Cornell."
+  },
+  {
+   "type": "still",
+   "img": "boards/b3.jpg",
+   "at": "w:Indiana.-0.05",
+   "move": "punch",
+   "punch": "w:Indiana."
+  },
+  {
+   "type": "still",
+   "img": "boards/b4.jpg",
+   "at": "w:North-0.05",
+   "move": "punch",
+   "punch": "w:Carolina."
+  },
+  {
+   "type": "still",
+   "img": "boards/b5.jpg",
+   "at": "w:Texas.-0.05",
+   "move": "punch",
+   "punch": "w:Texas."
+  },
+  {
+   "type": "still",
+   "img": "boards/b5.jpg",
+   "at": "w:Five#2-0.05",
+   "move": "punch",
+   "punch": "w:spot."
+  },
+  {
+   "type": "still",
+   "img": "boards/b5.jpg",
+   "at": "w:Ties-0.05",
+   "move": "punch",
+   "punch": "w:rank,"
+  },
+  {
+   "type": "still",
+   "img": "boards/b6.jpg",
+   "at": "w:eleventh:-0.05",
+   "move": "punch",
+   "punch": "w:USC."
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/jaw-drop-phone-dorm.jpg",
+   "at": "w:Jake-0.05",
+   "move": "punch",
+   "punch": "w:fifteenth."
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/facepalm-dorm-night.jpg",
+   "at": "w:Merry-0.05",
+   "move": "punch",
+   "punch": "w:Jake.#2"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/professor-bold-dorm.jpg",
+   "at": "w:Is#2-0.05",
+   "move": "push"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:U.S.-0.05",
+   "lines": [
+    "5 business schools.",
+    "1 rank. Guess which?"
+   ],
+   "y": 1300,
+   "lint_ok": true,
+   "hide_captions": true
+  },
+  {
+   "kind": "text",
+   "from": "w:U.S.-0.05",
+   "to": "end",
+   "lines": [
+    [
+     "Jake is fictional · AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  },
+  {
+   "kind": "cta",
+   "from": "w:Practice-0.05",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com/play",
+    "Level 1 · 5 min · free to start"
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:fifteenth.-0.05",
+   "to": "w:Merry-0.05",
+   "lines": [
+    [
+     "JAKE'S SCHOOL: T-15",
+     84,
+     "yel"
+    ],
+    [
+     "U.S. News 2027 · ties share a rank",
+     40,
+     "white"
+    ]
+   ],
+   "zone": "lower",
+   "opaque": true,
+   "source": "U.S. News 2027"
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/whoosh.mp3",
+   "at": "w:Texas..end+0.05",
+   "gain": 0.6
+  },
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:fifteenth..end+0.05",
+   "gain": 0.8
+  },
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:Jake.#2.end+0.05",
+   "gain": 0.85
+  }
+ ],
+ "captions": {
+  "phrases": [
+   [
+    "mnaprep dot com slash play",
+    "mnaprep.com/play"
+   ],
+   [
+    "Five business schools.",
+    "5 business schools."
+   ]
+  ],
+  "highlight": [
+   "six:",
+   "Texas.",
+   "fifteenth."
+  ]
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "key": "school-01",
+ "format": "list",
+ "layout": "school",
+ "hook": "TOP 25 BUSINESS SCHOOLS",
+ "school": {
+  "rank": 1,
+  "logo": "emory.edu",
+  "name": "Emory"
+ },
+ "axes": [
+  "Teaching money per student",
+  "Pay, year 5",
+  "Average SAT",
+  "Graduation rate",
+  "Students per professor",
+  "Price after aid",
+  "Acceptance rate",
+  "Pay, year 1"
+ ],
+ "of": 25,
+ "formulas": "4 million",
+ "schools": 458,
+ "rows": [
+  {
+   "rank": 1,
+   "logo": "emory.edu",
+   "name": "Emory",
+   "avg": "3.8",
+   "cells": [
+    "$56K",
+    "$138K",
+    "1,520",
+    "91%",
+    "10",
+    "$17K",
+    "11%",
+    "$88K"
+   ],
+   "place": [
+    2,
+    9,
+    4,
+    10,
+    7,
+    6,
+    6,
+    9
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/millions.py",
+ "sourceLine": "Closer to the edge = better place among our top 25. Undergrad. Pay: business majors with federal aid, year 1 and 5 after college. Price: in-state for public schools. Data: U.S. Dept. of Education.",
+ "caption": "No. 1: Emory. Best stat: teaching money per student, 2nd of our 25. Weakest: graduation rate, 10th. Who had them here? That's the whole top 25.\n\n#emory #businessschool #college #finance"
+}

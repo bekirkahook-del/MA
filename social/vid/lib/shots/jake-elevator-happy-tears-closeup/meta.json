@@ -1,0 +1,22 @@
+{
+ "name": "jake-elevator-happy-tears-closeup",
+ "tags": [
+  "elevator",
+  "tears",
+  "cry",
+  "happy",
+  "smile",
+  "closeup",
+  "he is fine"
+ ],
+ "jake": true,
+ "note": "Smile grows into a huge grin while tears roll; mouth sits above the caption line. New engine, seed 7 (crop of the take, sharpened); tears drawn with tears.py.",
+ "frames": 26,
+ "source": "../../../../../../tmp/claude-0/s/607946617865/scratchpad/ep10/shots_fix/cry_close",
+ "prompt": "",
+ "motion": "",
+ "kind": "ltx",
+ "jake_id": null,
+ "engine": "",
+ "added": "2026-12-27"
+}

@@ -1,0 +1,146 @@
+{
+ "key": "list-ceopay",
+ "format": "list",
+ "layout": "table",
+ "hook": "BANK CEOS RANKED BY PAY",
+ "title": "Bank CEOs vs <em>Their Workers</em>",
+ "titleSize": 66,
+ "subtitle": "2025 pay at 11 big U.S. banks",
+ "cols": [
+  "Bank",
+  "CEO pay",
+  "Typical worker",
+  "Times more"
+ ],
+ "bigCol": 0,
+ "cellSize": 31,
+ "bigSize": 36,
+ "rowName": 31,
+ "rowSub": 21,
+ "rows": [
+  {
+   "rank": 1,
+   "logo": "goldmansachs.com",
+   "name": "Goldman Sachs",
+   "sub": "David Solomon",
+   "cells": [
+    "$118.9M*",
+    "$160,667",
+    "740x"
+   ]
+  },
+  {
+   "rank": 2,
+   "logo": "citi.com",
+   "name": "Citi",
+   "sub": "Jane Fraser",
+   "cells": [
+    "$95.8M*",
+    "$73,145",
+    "1,309x"
+   ]
+  },
+  {
+   "rank": 3,
+   "logo": "wellsfargo.com",
+   "name": "Wells Fargo",
+   "sub": "Charles Scharf",
+   "cells": [
+    "$94.5M*",
+    "$82,044",
+    "1,152x"
+   ]
+  },
+  {
+   "rank": 4,
+   "logo": "capitalone.com",
+   "name": "Capital One",
+   "sub": "Richard Fairbank",
+   "cells": [
+    "$65.0M*",
+    "$123,454",
+    "526x"
+   ]
+  },
+  {
+   "rank": 5,
+   "logo": "jpmorganchase.com",
+   "name": "JPMorgan",
+   "sub": "Jamie Dimon",
+   "cells": [
+    "$40.6M",
+    "$111,905",
+    "363x"
+   ]
+  },
+  {
+   "rank": 6,
+   "logo": "morganstanley.com",
+   "name": "Morgan Stanley",
+   "sub": "Ted Pick",
+   "cells": [
+    "$37.2M",
+    "$136,396",
+    "273x"
+   ]
+  },
+  {
+   "rank": 7,
+   "logo": "bankofamerica.com",
+   "name": "Bank of America",
+   "sub": "Brian Moynihan",
+   "cells": [
+    "$33.7M",
+    "$123,990",
+    "272x"
+   ]
+  },
+  {
+   "rank": 8,
+   "logo": "pnc.com",
+   "name": "PNC",
+   "sub": "Bill Demchak",
+   "cells": [
+    "$29.5M",
+    "$130,900",
+    "226x"
+   ]
+  },
+  {
+   "rank": 9,
+   "logo": "usbank.com",
+   "name": "U.S. Bank",
+   "sub": "Gunjan Kedia",
+   "cells": [
+    "$17.0M",
+    "$95,307",
+    "178x"
+   ]
+  },
+  {
+   "rank": 10,
+   "logo": "huntington.com",
+   "name": "Huntington",
+   "sub": "Steve Steinour",
+   "cells": [
+    "$12.1M",
+    "$89,658",
+    "135x"
+   ]
+  },
+  {
+   "rank": 11,
+   "logo": "key.com",
+   "name": "KeyBank",
+   "sub": "Chris Gorman",
+   "cells": [
+    "$11.5M",
+    "$91,077",
+    "127x"
+   ]
+  }
+ ],
+ "source": "2026 proxy statements (year 2025), CEO pay ratio pages. Goldman: https://www.goldmansachs.com/investor-relations/financials/proxy-statements/2026/proxy-statement.pdf | Citi: https://www.citigroup.com/rcs/citigpa/storage/public/Annual_Report/2025/2026-citi-proxy-statement.pdf | Wells Fargo: https://www.wellsfargo.com/assets/pdf/about/investor-relations/annual-reports/2026-proxy-statement.pdf | Capital One: https://www.sec.gov/Archives/edgar/data/927628/000119312526124131/d701179ddef14a.htm (CEO total $64,971,137 via https://www.salary.com/research/executive-compensation/capital-one-financial-corp-executive-salary) | JPMorgan: https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/proxy-statement2026.pdf | Morgan Stanley: https://www.morganstanley.com/content/dam/msdotcom/en/about-us-2026ams/2026_Proxy_Statement.pdf | Bank of America: https://www.sec.gov/Archives/edgar/data/70858/000119312526118929/d43888ddef14a1.pdf | PNC: https://investor.pnc.com/sec-filings/all-sec-filings/content/0001193125-26-102189/d62941ddef14a.htm | U.S. Bank: https://s203.q4cdn.com/711684571/files/doc_financials/2026/ar/US_Bancorp_Proxy_Statement_BookmarkPDF_ADA.pdf | Huntington: https://ir.huntington.com/regulatory-sec-filings/all-sec-filings/content/0001193125-26-103196/0001193125-26-103196.pdf | KeyBank: https://s23.q4cdn.com/646737342/files/doc_financials/2025/ar/KEY-2026-Proxy-Statement.pdf",
+ "sourceLine": "From each bank's 2026 SEC filing. Typical worker = the middle one, all jobs. * = includes a one-time stock award. U.S. Bank CEO is scaled to a full year.",
+ "caption": "What bank CEOs made in 2025 next to their typical worker. At Citi it's 1,309 to 1. Which one shocked you?\n\n#investmentbanking #goldmansachs #jpmorgan #finance #salary"
+}

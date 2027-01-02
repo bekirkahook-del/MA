@@ -1,0 +1,123 @@
+{
+ "key": "list-bigeastpay",
+ "format": "list",
+ "layout": "table",
+ "hook": "BIG EAST BUSINESS SCHOOLS RANKED BY PAY",
+ "hookSize": 88,
+ "title": "Big East, <em>Ranked By Pay</em>",
+ "titleSize": 66,
+ "subtitle": "What business grads make 1 year and 5 years after college",
+ "cols": [
+  "School",
+  "Pay, year 1",
+  "Pay, year 5"
+ ],
+ "bigCol": 0,
+ "cellSize": 32,
+ "bigSize": 40,
+ "rowName": 32,
+ "rows": [
+  {
+   "rank": 1,
+   "logo": "georgetown.edu",
+   "name": "Georgetown",
+   "cells": [
+    "$113K",
+    "$153K"
+   ]
+  },
+  {
+   "rank": 2,
+   "logo": "villanova.edu",
+   "name": "Villanova",
+   "cells": [
+    "$85K",
+    "$137K"
+   ]
+  },
+  {
+   "rank": 3,
+   "logo": "providence.edu",
+   "name": "Providence",
+   "cells": [
+    "$70K",
+    "$108K"
+   ]
+  },
+  {
+   "rank": 4,
+   "logo": "uconn.edu",
+   "name": "UConn",
+   "cells": [
+    "$68K",
+    "$103K"
+   ]
+  },
+  {
+   "rank": 5,
+   "logo": "marquette.edu",
+   "name": "Marquette",
+   "cells": [
+    "$68K",
+    "$102K"
+   ]
+  },
+  {
+   "rank": 6,
+   "logo": "butler.edu",
+   "name": "Butler",
+   "cells": [
+    "$67K",
+    "$86K"
+   ]
+  },
+  {
+   "rank": 7,
+   "logo": "creighton.edu",
+   "name": "Creighton",
+   "cells": [
+    "$66K",
+    "$96K"
+   ]
+  },
+  {
+   "rank": 8,
+   "logo": "depaul.edu",
+   "name": "DePaul",
+   "cells": [
+    "$65K",
+    "$94K"
+   ]
+  },
+  {
+   "rank": 9,
+   "logo": "shu.edu",
+   "name": "Seton Hall",
+   "cells": [
+    "$62K",
+    "$96K"
+   ]
+  },
+  {
+   "rank": 10,
+   "logo": "xavier.edu",
+   "name": "Xavier",
+   "cells": [
+    "$59K",
+    "$87K"
+   ]
+  },
+  {
+   "rank": 11,
+   "logo": "stjohns.edu",
+   "name": "St. John's",
+   "cells": [
+    "$54K",
+    "$96K"
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/majorpay.py",
+ "sourceLine": "Median pay of business majors who had federal aid. Data: U.S. Dept. of Education, 2026.",
+ "caption": "The Big East ranked by what business grads actually get paid, not by reputation. Is number one a surprise?\n\n#bigeast #businessschool #college #finance"
+}

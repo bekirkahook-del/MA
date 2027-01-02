@@ -1,0 +1,185 @@
+{
+ "title": "Jake said boutiques beat bulge brackets. MDs tie at $1.6M.",
+ "out": "out/v2-ib-pay-ladder.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.3,
+   "keep": 0.18
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "script": "Investment banker pay, every level, ranked. First-year analyst: about one sixty K. First-year associate at a bulge bracket: two eighty. At an ee-leet boutique: four hundred. Vice president, year one, New York: five twenty-five. Executive director at a bulge bracket: eight seventy-eight. Managing director, four plus years: one point six million, at both. Same Excel. From a 2025 survey of 866 bankers. Real offers vary. Try Level 1, free to start: mnaprep dot com slash play.",
+ "credits": {
+  "voice_est": 330,
+  "new_stills_est": 0
+ },
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/frozen-finger-raised.jpg",
+   "at": 0,
+   "move": "push",
+   "zoom": [
+    1.8,
+    1.0,
+    0.35,
+    1.3
+   ],
+   "act": "thinking"
+  },
+  {
+   "type": "still",
+   "img": "boards/p0.jpg",
+   "at": "w:ranked.-0.05",
+   "move": "punch",
+   "punch": "w:analyst:"
+  },
+  {
+   "type": "still",
+   "img": "boards/p1.jpg",
+   "at": "w:about-0.05",
+   "move": "punch",
+   "punch": "w:K."
+  },
+  {
+   "type": "still",
+   "img": "boards/p2.jpg",
+   "at": "w:two-0.05",
+   "move": "punch",
+   "punch": "w:eighty."
+  },
+  {
+   "type": "still",
+   "img": "boards/p3.jpg",
+   "at": "w:four#1-0.05",
+   "move": "punch",
+   "punch": "w:hundred."
+  },
+  {
+   "type": "still",
+   "img": "boards/p4.jpg",
+   "at": "w:five-0.05",
+   "move": "punch",
+   "punch": "w:twenty-five."
+  },
+  {
+   "type": "still",
+   "img": "boards/p5.jpg",
+   "at": "w:eight-0.05",
+   "move": "punch",
+   "punch": "w:seventy-eight."
+  },
+  {
+   "type": "still",
+   "img": "boards/p6.jpg",
+   "at": "w:one#3-0.05",
+   "move": "punch",
+   "punch": "w:million,"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "at": "w:Same-0.05",
+   "move": "punch",
+   "punch": "w:Excel."
+  },
+  {
+   "type": "still",
+   "img": "boards/p6.jpg",
+   "at": "w:From-0.05",
+   "move": "punch",
+   "punch": "w:866"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
+   "at": "w:Try-0.05",
+   "move": "push",
+   "act": "proud"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:ranked.-0.05",
+   "lines": [
+    "Banker pay, every level.",
+    "Guess the top?"
+   ],
+   "lint_ok": true,
+   "hide_captions": true,
+   "note": "Jake is fictional \u00b7 AI-generated"
+  },
+  {
+   "kind": "cta",
+   "from": "w:Try-0.05",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com/play",
+    "Level 1 \u00b7 5 min \u00b7 free to start"
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:both..end+0.05",
+   "gain": 0.7
+  },
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:Excel..end+0.05",
+   "gain": 0.85
+  }
+ ],
+ "captions": {
+  "phrases": [
+   [
+    "ee-leet boutique",
+    "elite boutique"
+   ],
+   [
+    "one sixty K",
+    "$160K"
+   ],
+   [
+    "two eighty",
+    "$280K"
+   ],
+   [
+    "four hundred",
+    "$400K"
+   ],
+   [
+    "five twenty-five",
+    "$525K"
+   ],
+   [
+    "eight seventy-eight",
+    "$878K"
+   ],
+   [
+    "one point six million",
+    "$1.6M"
+   ],
+   [
+    "mnaprep dot com slash play",
+    "mnaprep.com/play"
+   ]
+  ],
+  "highlight": [
+   "$1.6M.",
+   "Excel."
+  ]
+ }
+}

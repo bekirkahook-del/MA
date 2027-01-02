@@ -112,7 +112,7 @@
   /* ---------- interactive helpers: tooltip, sparkline, line chart ---------- */
   let FILT={src:"",dev:""},METRIC="visits";
   const MET={visits:"Visits",people:"Unique people",new:"New people"};
-  const tipEl=document.createElement("div");tipEl.id="msTip";tipEl.setAttribute("role","tooltip");document.body.appendChild(tipEl);
+  const tipEl=document.createElement("div");tipEl.id="msTip";tipEl.setAttribute("aria-hidden","true");document.body.appendChild(tipEl);
   const tip=(h,x,y)=>{tipEl.innerHTML=h;tipEl.style.opacity=1;const w=tipEl.offsetWidth,hh=tipEl.offsetHeight;let l=x+14,t=y-hh-12;if(l+w>innerWidth-8)l=x-w-14;if(t<8)t=y+18;tipEl.style.left=Math.max(8,l)+"px";tipEl.style.top=t+"px"};
   const untip=()=>{tipEl.style.opacity=0};
   document.addEventListener("pointermove",e=>{const t=e.target;if(!t||!t.closest)return;const el=t.closest("[data-tip]");if(el)tip(esc(el.dataset.tip),e.clientX,e.clientY);else if(!t.closest(".ms-chart"))untip()});
@@ -189,7 +189,7 @@
     const steps=[["Visitors",ppl(cur),"#2448D8"],["Saw a sign-up nudge",sawN,"#3a5fe0"],["Clicked a nudge",clkN,"#5b7be6"],[C.acc?"New accounts (signed up)":"New accounts (est.)",newA,"#c9a227"],["Paying Pro (now)",C.pro,"#1e8e3e"]];
     const top=Math.max(1,steps[0][1]);
     /* Dec 1, 2026: where people quit the sign-up wall (step events fire once per visit; leave = tab closed with the wall still up) */
-    const wallSteps=[["Visitors",ppl(cur),"#2448D8"],["Went straight in (no wall)",evP(cur,"gate_auto_guest"),"#4b6cdc"],["Saw the wall",evP(cur,"gate_shown"),"#3a5fe0"],["Started the form",new Set(cur.filter(v=>v.ev&&["gate_step_name","gate_step_school","gate_step_year","gate_step_role"].some(k=>v.ev[k])).map(v=>v.vid)).size,"#5b7be6"],["Picked a year",evP(cur,"gate_step_year"),"#7d97ec"],["Picked a career",evP(cur,"gate_step_role"),"#9db0f1"],["Opened sign-up / Google",new Set(cur.filter(v=>v.ev&&(v.ev.gate_signup_open||v.ev.gate_google_click)).map(v=>v.vid)).size,"#c9a227"],["Skipped as guest",evP(cur,"gate_guest"),"#8a94a8"],["Left with the wall up",evP(cur,"gate_leave"),"#b3261e"],["Signed up",evP(cur,"signup"),"#1e8e3e"]];
+    const wallSteps=[["Visitors",ppl(cur),"#2448D8"],["Went straight in (no wall)",evP(cur,"gate_auto_guest"),"#4b6cdc"],["Saw the wall",evP(cur,"gate_shown"),"#3a5fe0"],["Opened sign-up / Google",new Set(cur.filter(v=>v.ev&&(v.ev.gate_signup_open||v.ev.gate_google_click)).map(v=>v.vid)).size,"#c9a227"],["Skipped as guest",evP(cur,"gate_guest"),"#8a94a8"],["Saw \"start with Learn\"",evP(cur,"next_open"),"#7d97ec"],["Went to Learn from it",evP(cur,"next_learn"),"#1e8e3e"],["Left with the wall up",evP(cur,"gate_leave"),"#b3261e"],["Signed up",evP(cur,"signup"),"#1e8e3e"]];
     const wallTop=Math.max(1,wallSteps[0][1]);
     const wall=`<div class="ms-sec"><h3>Sign-up wall: where people quit <small>${N===1?"today":N+" days"} · people, not clicks · each step counts once per visit</small></h3>
       <div class="mx-fun">${wallSteps.map(([l,n,c])=>`<div class="mx-fs" data-tip="${l}: ${n} (${pct(n,wallTop)}% of visitors)"><div class="mx-fb" style="width:${Math.max(6,n/wallTop*100).toFixed(1)}%;background:${c}"><b>${n.toLocaleString()}</b></div><span>${l} · ${pct(n,wallTop)}%</span></div>`).join("")}</div></div>`;
@@ -399,6 +399,7 @@
       <div class="ms-leg"><span>${MET[METRIC]}</span><span class="pv">Previous ${CN} days</span></div></div>
      <div class="ms-sec"><h3>When people visit <small>average visits per weekday × hour, ET · ${N} days · darker = busier</small></h3>${HM.html}<p class="ms-hint">Busiest slot: <b>${HM.best}</b> · busiest day: <b>${HM.bestDay}</b>. Post on social just before these.</p></div>
      <div id="msPro"></div>
+     <div id="msPartners"></div>
      ${H.funnel}
      <div class="ms-grid2">
       <div class="ms-sec"><h3>Where they come from <small>${N} days · tap to filter</small></h3>${donut(srcsU,"visits")}${rows(srcsU,0,"src")}</div>
@@ -480,4 +481,19 @@
   window.maStats=()=>owner&&openStats();
   /* quiet reload for auto-refresh: no "Loading…" flash, keeps range, filters and scroll */
   window.__maStatsReload=async()=>{if(!owner||!document.getElementById("msBody"))return false;try{CACHE=await load();draw();return true}catch(e){return false}};
+
+  /* ---------- Partners (Dec 22, 2026): every creator code, sign-ups, Pro conversions, money. Owner-only server call. ---------- */
+  let PART=null,partAt=0,partBusy=false;
+  async function partners(){const el=document.getElementById("msPartners");if(!el)return;
+    const paint=()=>{if(!PART){el.innerHTML="";return}const L=PART,usd=c=>"$"+((c||0)/100).toFixed(2),T=L.reduce((t,r)=>{t.s+=r.signups;t.p+=r.pro;t.e+=r.earnedCents;t.v+=r.visitors30;return t},{s:0,p:0,e:0,v:0});
+      el.innerHTML=`<div class="ms-sec"><h3>Partners <small>creator codes · sign-ups credited to each code · Pro = paid with the code · link visitors 30 days</small></h3>
+      <p class="ms-hint">${L.length} codes · ${T.v} link visitors · <b>${T.s}</b> sign-ups · <b>${T.p}</b> Pro · ${usd(T.e)} earned by partners</p>
+      <div style="overflow-x:auto"><table class="ms-t" style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th align="left">Code</th><th align="left">Name</th><th align="right">Visitors 30d</th><th align="right">Sign-ups</th><th align="right">30d</th><th align="right">Pro</th><th align="right">Earned</th><th align="right">Sent</th><th align="right">Owed</th><th></th></tr></thead><tbody>
+      ${L.map(r=>`<tr><td><b>${esc(r.code)}</b>${r.claimed?"":` <small class="note">unclaimed</small>`}</td><td>${esc(r.name)}</td><td align="right">${r.visitors30}</td><td align="right">${r.signups}</td><td align="right">${r.signups30}</td><td align="right">${r.pro}</td><td align="right">${usd(r.earnedCents)}</td><td align="right">${usd(r.paidCents)}</td><td align="right">${usd(r.holdCents+r.readyCents)}</td><td><a href="/partner/?as=${encodeURIComponent(r.code)}" target="_blank" rel="noopener">View</a></td></tr>`).join("")}
+      </tbody></table></div></div>`};
+    paint();if(partBusy||(PART&&Date.now()-partAt<300000))return;partBusy=true;
+    try{const tok=A.session&&A.session.access_token||(await sb.auth.getSession()).data.session.access_token;
+      const r=await fetch("/.netlify/functions/partner",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok},body:JSON.stringify({action:"overview"})});
+      const j=await r.json().catch(()=>({}));if(j.ok){PART=j.partners||[];partAt=Date.now()}}catch(e){}partBusy=false;paint()}
+  document.addEventListener("ma-stats-drawn",()=>{try{partners()}catch(e){console.error(e)}});
 })();

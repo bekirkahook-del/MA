@@ -1,0 +1,646 @@
+{
+ "key": "list-octagon25",
+ "format": "list",
+ "layout": "radar",
+ "hook": "TOP 25 BUSINESS SCHOOLS, SCORED ON 8 STATS",
+ "axes": [
+  "Teaching money per student",
+  "Pay, year 5",
+  "Average SAT",
+  "Graduate",
+  "Students per professor",
+  "Price after aid",
+  "Let in",
+  "Pay, year 1"
+ ],
+ "rows": [
+  {
+   "rank": 25,
+   "logo": "gwu.edu",
+   "name": "GW",
+   "cells": [
+    "$25K",
+    "$130K",
+    "1,433",
+    "83%",
+    "13",
+    "$36K",
+    "47%",
+    "$74K"
+   ],
+   "place": [
+    15,
+    13,
+    20,
+    25,
+    18,
+    18,
+    23,
+    22
+   ]
+  },
+  {
+   "rank": 24,
+   "logo": "miami.edu",
+   "name": "Miami",
+   "cells": [
+    "$36K",
+    "$114K",
+    "1,415",
+    "84%",
+    "11",
+    "$36K",
+    "19%",
+    "$70K"
+   ],
+   "place": [
+    8,
+    23,
+    24,
+    23,
+    12,
+    21,
+    15,
+    25
+   ]
+  },
+  {
+   "rank": 23,
+   "logo": "illinois.edu",
+   "name": "Illinois",
+   "cells": [
+    "$15K",
+    "$117K",
+    "1,440",
+    "86%",
+    "20",
+    "$13K",
+    "42%",
+    "$80K"
+   ],
+   "place": [
+    25,
+    22,
+    17,
+    21,
+    25,
+    2,
+    20,
+    16
+   ]
+  },
+  {
+   "rank": 22,
+   "logo": "umd.edu",
+   "name": "Maryland",
+   "cells": [
+    "$20K",
+    "$107K",
+    "1,473",
+    "88%",
+    "17",
+    "$14K",
+    "45%",
+    "$74K"
+   ],
+   "place": [
+    21,
+    25,
+    12,
+    17,
+    22,
+    3,
+    21,
+    23
+   ]
+  },
+  {
+   "rank": 21,
+   "logo": "smu.edu",
+   "name": "SMU",
+   "cells": [
+    "$19K",
+    "$123K",
+    "1,428",
+    "83%",
+    "11",
+    "$40K",
+    "63%",
+    "$81K"
+   ],
+   "place": [
+    22,
+    16,
+    21,
+    24,
+    12,
+    24,
+    25,
+    15
+   ]
+  },
+  {
+   "rank": 20,
+   "logo": "wm.edu",
+   "name": "William & Mary",
+   "cells": [
+    "$18K",
+    "$126K",
+    "1,473",
+    "88%",
+    "12",
+    "$19K",
+    "34%",
+    "$85K"
+   ],
+   "place": [
+    23,
+    15,
+    12,
+    18,
+    17,
+    9,
+    19,
+    12
+   ]
+  },
+  {
+   "rank": 19,
+   "logo": "wisc.edu",
+   "name": "Wisconsin",
+   "cells": [
+    "$21K",
+    "$109K",
+    "1,427",
+    "90%",
+    "18",
+    "$17K",
+    "45%",
+    "$71K"
+   ],
+   "place": [
+    18,
+    24,
+    22,
+    14,
+    23,
+    5,
+    22,
+    24
+   ]
+  },
+  {
+   "rank": 18,
+   "logo": "villanova.edu",
+   "name": "Villanova",
+   "cells": [
+    "$21K",
+    "$137K",
+    "1,460",
+    "93%",
+    "10",
+    "$42K",
+    "27%",
+    "$85K"
+   ],
+   "place": [
+    19,
+    10,
+    15,
+    7,
+    7,
+    25,
+    18,
+    11
+   ]
+  },
+  {
+   "rank": 17,
+   "logo": "utexas.edu",
+   "name": "Texas",
+   "cells": [
+    "$20K",
+    "$120K",
+    "1,395",
+    "89%",
+    "18",
+    "$19K",
+    "27%",
+    "$79K"
+   ],
+   "place": [
+    20,
+    20,
+    25,
+    16,
+    23,
+    8,
+    17,
+    17
+   ]
+  },
+  {
+   "rank": 16,
+   "logo": "babson.edu",
+   "name": "Babson",
+   "cells": [
+    "$16K",
+    "$122K",
+    "1,457",
+    "92%",
+    "15",
+    "$34K",
+    "17%",
+    "$76K"
+   ],
+   "place": [
+    24,
+    17,
+    16,
+    8,
+    19,
+    16,
+    14,
+    21
+   ]
+  },
+  {
+   "rank": 15,
+   "logo": "scu.edu",
+   "name": "Santa Clara",
+   "cells": [
+    "$22K",
+    "$128K",
+    "1,426",
+    "87%",
+    "11",
+    "$36K",
+    "48%",
+    "$84K"
+   ],
+   "place": [
+    16,
+    14,
+    23,
+    20,
+    12,
+    20,
+    24,
+    13
+   ]
+  },
+  {
+   "rank": 14,
+   "logo": "georgetown.edu",
+   "name": "Georgetown",
+   "cells": [
+    "$37K",
+    "$153K",
+    "1,487",
+    "94%",
+    "11",
+    "$34K",
+    "13%",
+    "$113K"
+   ],
+   "place": [
+    7,
+    3,
+    10,
+    5,
+    12,
+    14,
+    10,
+    2
+   ]
+  },
+  {
+   "rank": 13,
+   "logo": "northeastern.edu",
+   "name": "Northeastern",
+   "cells": [
+    "$22K",
+    "$120K",
+    "1,497",
+    "91%",
+    "16",
+    "$18K",
+    "5%",
+    "$81K"
+   ],
+   "place": [
+    17,
+    19,
+    8,
+    11,
+    21,
+    7,
+    1,
+    14
+   ]
+  },
+  {
+   "rank": 12,
+   "logo": "nd.edu",
+   "name": "Notre Dame",
+   "cells": [
+    "$39K",
+    "$142K",
+    "1,520",
+    "95%",
+    "8",
+    "$25K",
+    "11%",
+    "$109K"
+   ],
+   "place": [
+    5,
+    7,
+    4,
+    2,
+    2,
+    11,
+    8,
+    3
+   ]
+  },
+  {
+   "rank": 11,
+   "logo": "bu.edu",
+   "name": "Boston University",
+   "cells": [
+    "$36K",
+    "$119K",
+    "1,480",
+    "90%",
+    "10",
+    "$37K",
+    "11%",
+    "$77K"
+   ],
+   "place": [
+    9,
+    21,
+    11,
+    15,
+    7,
+    22,
+    7,
+    19
+   ]
+  },
+  {
+   "rank": 10,
+   "logo": "lehigh.edu",
+   "name": "Lehigh",
+   "cells": [
+    "$25K",
+    "$131K",
+    "1,440",
+    "85%",
+    "10",
+    "$25K",
+    "26%",
+    "$79K"
+   ],
+   "place": [
+    14,
+    12,
+    17,
+    22,
+    7,
+    10,
+    16,
+    18
+   ]
+  },
+  {
+   "rank": 9,
+   "logo": "cornell.edu",
+   "name": "Cornell",
+   "cells": [
+    "$33K",
+    "$131K",
+    "1,535",
+    "95%",
+    "9",
+    "$34K",
+    "9%",
+    "$97K"
+   ],
+   "place": [
+    11,
+    11,
+    3,
+    3,
+    5,
+    15,
+    3,
+    5
+   ]
+  },
+  {
+   "rank": 8,
+   "logo": "cmu.edu",
+   "name": "Carnegie Mellon",
+   "cells": [
+    "$41K",
+    "$152K",
+    "1,546",
+    "94%",
+    "5",
+    "$36K",
+    "12%",
+    "$97K"
+   ],
+   "place": [
+    4,
+    4,
+    2,
+    4,
+    1,
+    19,
+    9,
+    4
+   ]
+  },
+  {
+   "rank": 7,
+   "logo": "stern.nyu.edu",
+   "name": "NYU",
+   "cells": [
+    "$37K",
+    "$143K",
+    "1,520",
+    "88%",
+    "8",
+    "$36K",
+    "9%",
+    "$92K"
+   ],
+   "place": [
+    6,
+    6,
+    4,
+    19,
+    2,
+    17,
+    4,
+    7
+   ]
+  },
+  {
+   "rank": 6,
+   "logo": "usc.edu",
+   "name": "USC",
+   "cells": [
+    "$50K",
+    "$120K",
+    "1,495",
+    "90%",
+    "9",
+    "$33K",
+    "10%",
+    "$77K"
+   ],
+   "place": [
+    3,
+    18,
+    9,
+    12,
+    5,
+    13,
+    5,
+    20
+   ]
+  },
+  {
+   "rank": 5,
+   "logo": "unc.edu",
+   "name": "UNC",
+   "cells": [
+    "$34K",
+    "$148K",
+    "1,439",
+    "91%",
+    "15",
+    "$11K",
+    "15%",
+    "$88K"
+   ],
+   "place": [
+    10,
+    5,
+    19,
+    9,
+    19,
+    1,
+    11,
+    8
+   ]
+  },
+  {
+   "rank": 4,
+   "logo": "bc.edu",
+   "name": "Boston College",
+   "cells": [
+    "$27K",
+    "$141K",
+    "1,507",
+    "90%",
+    "10",
+    "$39K",
+    "16%",
+    "$87K"
+   ],
+   "place": [
+    13,
+    8,
+    7,
+    13,
+    7,
+    23,
+    13,
+    10
+   ]
+  },
+  {
+   "rank": 3,
+   "logo": "umich.edu",
+   "name": "Michigan",
+   "cells": [
+    "$29K",
+    "$168K",
+    "1,465",
+    "93%",
+    "11",
+    "$14K",
+    "16%",
+    "$97K"
+   ],
+   "place": [
+    12,
+    2,
+    14,
+    6,
+    12,
+    4,
+    12,
+    6
+   ]
+  },
+  {
+   "rank": 2,
+   "logo": "upenn.edu",
+   "name": "Penn",
+   "cells": [
+    "$68K",
+    "$187K",
+    "1,553",
+    "97%",
+    "8",
+    "$30K",
+    "5%",
+    "$131K"
+   ],
+   "place": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    12,
+    2,
+    1
+   ]
+  },
+  {
+   "rank": 1,
+   "logo": "emory.edu",
+   "name": "Emory",
+   "cells": [
+    "$56K",
+    "$138K",
+    "1,520",
+    "91%",
+    "10",
+    "$17K",
+    "11%",
+    "$88K"
+   ],
+   "place": [
+    2,
+    9,
+    4,
+    10,
+    7,
+    6,
+    6,
+    9
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/millions.py",
+ "sourceLine": "Closer to the edge = better place among our top 25. Undergrad. Pay: business majors with federal aid, year 1 and 5 after college. Price: in-state for public schools. Data: U.S. Dept. of Education.",
+ "caption": "Our top 25 business schools as shapes. Emory came out #1, but who has the best shape?\n\n#wharton #businessschool #college #finance"
+}

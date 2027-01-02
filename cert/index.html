@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M&amp;A Prep certificate</title>
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="A certificate earned on M&amp;A Prep, the free finance interview training site.">
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{--ink:#14181f;--ink-2:#5b6472;--paper:#f6f3ec;--sheet:#fffdf8;--rule:#e3ddd0;--cobalt:#2443b8;--brass:#a07a2c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px}
+.c{max-width:640px;width:100%;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:40px 36px;text-align:center;box-shadow:0 10px 30px rgba(20,24,31,.06)}
+.k{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+h1{font-size:30px;line-height:1.2;margin:14px 0 6px}.who{font-size:20px;margin:18px 0 4px}.who b{color:var(--cobalt)}
+.d{color:var(--ink-2);font-size:14px}.what{color:var(--ink-2);font-size:14.5px;margin:20px auto 26px;max-width:480px}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;padding:12px 22px;border-radius:4px}
+.fine{margin-top:22px;font-size:12px;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<main class="c" id="c">
+  <div class="k">M&amp;A Prep</div>
+  <h1 id="t">Certificate</h1>
+  <div class="who" id="who"></div>
+  <div class="d" id="d"></div>
+  <p class="what" id="what">M&amp;A Prep is free interview training for investment banking, private equity and consulting: technical questions, mock Superdays and timed exams.</p>
+  <a class="btn" id="go" href="/?utm_source=cert_page">Try it free</a>
+  <p class="fine">Shared by the person named above. M&amp;A Prep certificates show training completed on the site, not an employer credential.</p>
+</main>
+<script>
+(function(){
+  var N={f:"Foundations",b:"Behavioral",x:"Excel Shortcuts",t:"Technical Questions",ib:"Investment Banking",pe:"Private Equity",pm:"Public Markets",rx:"Restructuring",mc:"Consulting"};
+  var q=new URLSearchParams(location.search),k=q.get("k"),t=q.get("t"),d=q.get("d"),n=(q.get("n")||"").slice(0,40);
+  var $=function(i){return document.getElementById(i)};
+  if(!N[t])return;
+  var title=k==="cert"?N[t]+" Certification":N[t]+" Track: Completed";
+  $("t").textContent=title;document.title=title+" | M&A Prep";
+  if(n){$("who").innerHTML="Earned by <b></b>";$("who").querySelector("b").textContent=n}
+  if(/^\d{4}-\d{2}-\d{2}$/.test(d||"")){var dt=new Date(d+"T12:00:00");if(!isNaN(dt))$("d").textContent=(k==="cert"?"Passed a timed 10-question exam with 80% or better · ":"Every level of the track cleared · ")+dt.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})}
+  $("go").textContent="Try the "+N[t]+" track free";
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,499 @@
+{
+ "key": "list-millions25",
+ "format": "list",
+ "layout": "table",
+ "hook": "TOP 25 BUSINESS SCHOOLS, BY 4 MILLION FORMULAS",
+ "title": "4 Million Formulas, <em>One Top 25</em>",
+ "titleSize": 62,
+ "headH": 190,
+ "subtitle": "Every mix of 22 numbers ranked 458 schools. This is the average.",
+ "cols": [
+  "School",
+  "Avg. finish",
+  "Ranked #1 in",
+  "Pay, yr 1",
+  "Pay, yr 5",
+  "Let in"
+ ],
+ "bigCol": 0,
+ "cellSize": 25,
+ "bigSize": 27,
+ "rowName": 27,
+ "rowLogo": 34,
+ "rows": [
+  {
+   "rank": 1,
+   "logo": "emory.edu",
+   "name": "Emory",
+   "cells": [
+    "3.8",
+    "15%",
+    "$88K",
+    "$138K",
+    "11%"
+   ]
+  },
+  {
+   "rank": 2,
+   "logo": "upenn.edu",
+   "name": "Penn",
+   "cells": [
+    "4.9",
+    "23%",
+    "$131K",
+    "$187K",
+    "5%"
+   ]
+  },
+  {
+   "rank": 3,
+   "logo": "umich.edu",
+   "name": "Michigan",
+   "cells": [
+    "4.9",
+    "21%",
+    "$97K",
+    "$168K",
+    "16%"
+   ]
+  },
+  {
+   "rank": 4,
+   "logo": "bc.edu",
+   "name": "Boston College",
+   "cells": [
+    "7.8",
+    "7%",
+    "$87K",
+    "$141K",
+    "16%"
+   ]
+  },
+  {
+   "rank": 5,
+   "logo": "unc.edu",
+   "name": "UNC",
+   "cells": [
+    "8.2",
+    "16%",
+    "$88K",
+    "$148K",
+    "15%"
+   ]
+  },
+  {
+   "rank": 6,
+   "logo": "usc.edu",
+   "name": "USC",
+   "cells": [
+    "8.2",
+    "6%",
+    "$77K",
+    "$120K",
+    "10%"
+   ]
+  },
+  {
+   "rank": 7,
+   "logo": "stern.nyu.edu",
+   "name": "NYU",
+   "cells": [
+    "8.5",
+    "4%",
+    "$92K",
+    "$143K",
+    "9%"
+   ]
+  },
+  {
+   "rank": 8,
+   "logo": "cmu.edu",
+   "name": "Carnegie Mellon",
+   "cells": [
+    "11.2",
+    "5%",
+    "$97K",
+    "$152K",
+    "12%"
+   ]
+  },
+  {
+   "rank": 9,
+   "logo": "cornell.edu",
+   "name": "Cornell",
+   "cells": [
+    "12.4",
+    "0%",
+    "$97K",
+    "$131K",
+    "9%"
+   ]
+  },
+  {
+   "rank": 10,
+   "logo": "lehigh.edu",
+   "name": "Lehigh",
+   "cells": [
+    "13.1",
+    "0%",
+    "$79K",
+    "$131K",
+    "26%"
+   ]
+  },
+  {
+   "rank": 11,
+   "logo": "bu.edu",
+   "name": "Boston University",
+   "cells": [
+    "14.1",
+    "0%",
+    "$77K",
+    "$119K",
+    "11%"
+   ]
+  },
+  {
+   "rank": 12,
+   "logo": "nd.edu",
+   "name": "Notre Dame",
+   "cells": [
+    "14.4",
+    "<1%",
+    "$109K",
+    "$142K",
+    "11%"
+   ]
+  },
+  {
+   "rank": 13,
+   "logo": "northeastern.edu",
+   "name": "Northeastern",
+   "cells": [
+    "15.1",
+    "<1%",
+    "$81K",
+    "$120K",
+    "5%"
+   ]
+  },
+  {
+   "rank": 14,
+   "logo": "georgetown.edu",
+   "name": "Georgetown",
+   "cells": [
+    "15.4",
+    "<1%",
+    "$113K",
+    "$153K",
+    "13%"
+   ]
+  },
+  {
+   "rank": 15,
+   "logo": "scu.edu",
+   "name": "Santa Clara",
+   "cells": [
+    "16.2",
+    "0%",
+    "$84K",
+    "$128K",
+    "48%"
+   ]
+  },
+  {
+   "rank": 16,
+   "logo": "babson.edu",
+   "name": "Babson",
+   "cells": [
+    "18.1",
+    "0%",
+    "$76K",
+    "$122K",
+    "17%"
+   ]
+  },
+  {
+   "rank": 17,
+   "logo": "utexas.edu",
+   "name": "Texas",
+   "cells": [
+    "19.2",
+    "0%",
+    "$79K",
+    "$120K",
+    "27%"
+   ]
+  },
+  {
+   "rank": 18,
+   "logo": "villanova.edu",
+   "name": "Villanova",
+   "cells": [
+    "19.6",
+    "0%",
+    "$85K",
+    "$137K",
+    "27%"
+   ]
+  },
+  {
+   "rank": 19,
+   "logo": "wisc.edu",
+   "name": "Wisconsin",
+   "cells": [
+    "19.9",
+    "<1%",
+    "$71K",
+    "$109K",
+    "45%"
+   ]
+  },
+  {
+   "rank": 20,
+   "logo": "wm.edu",
+   "name": "William & Mary",
+   "cells": [
+    "20.4",
+    "0%",
+    "$85K",
+    "$126K",
+    "34%"
+   ]
+  },
+  {
+   "rank": 21,
+   "logo": "smu.edu",
+   "name": "SMU",
+   "cells": [
+    "21.0",
+    "0%",
+    "$81K",
+    "$123K",
+    "63%"
+   ]
+  },
+  {
+   "rank": 22,
+   "logo": "umd.edu",
+   "name": "Maryland",
+   "cells": [
+    "21.4",
+    "<1%",
+    "$74K",
+    "$107K",
+    "45%"
+   ]
+  },
+  {
+   "rank": 23,
+   "logo": "illinois.edu",
+   "name": "Illinois",
+   "cells": [
+    "22.5",
+    "<1%",
+    "$80K",
+    "$117K",
+    "42%"
+   ]
+  },
+  {
+   "rank": 24,
+   "logo": "miami.edu",
+   "name": "Miami",
+   "cells": [
+    "25.5",
+    "0%",
+    "$70K",
+    "$114K",
+    "19%"
+   ]
+  },
+  {
+   "rank": 25,
+   "logo": "gwu.edu",
+   "name": "GW",
+   "cells": [
+    "26.0",
+    "0%",
+    "$74K",
+    "$130K",
+    "47%"
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/millions.py",
+ "sourceLine": "Undergrad. 4,194,303 formulas, 458 schools. MIT, WashU, UC Berkeley, Virginia, Wake Forest and others are out: some of their 22 numbers aren't public.",
+ "why": {
+  "layout": "table",
+  "noLogo": true,
+  "rankHead": "No.",
+  "title": "The <em>22 Numbers</em>",
+  "headH": 190,
+  "subtitle": "We tried every mix. Nobody picked the weights.",
+  "cols": [
+   "What counts",
+   "Best of our 25"
+  ],
+  "cellSize": 27,
+  "rowName": 27,
+  "rows": [
+   {
+    "rank": 1,
+    "name": "Pay after 1 year",
+    "cells": [
+     "Penn  $131K"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Pay after 4 years",
+    "cells": [
+     "Penn  $167K"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Pay after 5 years",
+    "cells": [
+     "Penn  $187K"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Raise from year 1 to year 5",
+    "cells": [
+     "GW  +77%"
+    ]
+   },
+   {
+    "rank": 5,
+    "name": "Pay of low-income grads, year 1",
+    "cells": [
+     "Penn  $146K"
+    ]
+   },
+   {
+    "rank": 6,
+    "name": "Pay of low-income grads, year 5",
+    "cells": [
+     "Penn  $202K"
+    ]
+   },
+   {
+    "rank": 7,
+    "name": "Grads who beat high school pay",
+    "cells": [
+     "UNC  98%"
+    ]
+   },
+   {
+    "rank": 8,
+    "name": "Student debt",
+    "cells": [
+     "UNC  $10K"
+    ]
+   },
+   {
+    "rank": 9,
+    "name": "Business grads a year",
+    "cells": [
+     "Wisconsin  1,885"
+    ]
+   },
+   {
+    "rank": 10,
+    "name": "Average SAT",
+    "cells": [
+     "Penn  1,553"
+    ]
+   },
+   {
+    "rank": 11,
+    "name": "Share let in",
+    "cells": [
+     "Penn, Northeastern  5%"
+    ]
+   },
+   {
+    "rank": 12,
+    "name": "Share who graduate",
+    "cells": [
+     "Penn  97%"
+    ]
+   },
+   {
+    "rank": 13,
+    "name": "Freshmen who come back",
+    "cells": [
+     "Penn, Notre Dame  99%"
+    ]
+   },
+   {
+    "rank": 14,
+    "name": "Low-income students who graduate",
+    "cells": [
+     "Penn  95%"
+    ]
+   },
+   {
+    "rank": 15,
+    "name": "Students per professor",
+    "cells": [
+     "Carnegie Mellon  5"
+    ]
+   },
+   {
+    "rank": 16,
+    "name": "Professor pay a month",
+    "cells": [
+     "Penn  $22K"
+    ]
+   },
+   {
+    "rank": 17,
+    "name": "Teaching money per student",
+    "cells": [
+     "Penn  $68K"
+    ]
+   },
+   {
+    "rank": 18,
+    "name": "Price a year after aid",
+    "cells": [
+     "UNC  $11K"
+    ]
+   },
+   {
+    "rank": 19,
+    "name": "Pay 10 years after starting college",
+    "cells": [
+     "Babson  $139K"
+    ]
+   },
+   {
+    "rank": 20,
+    "name": "Same, bottom quarter of students",
+    "cells": [
+     "Babson  $86K"
+    ]
+   },
+   {
+    "rank": 21,
+    "name": "Same, top quarter of students",
+    "cells": [
+     "Carnegie Mellon  $209K"
+    ]
+   },
+   {
+    "rank": 22,
+    "name": "School savings per undergrad",
+    "cells": [
+     "Penn, Notre Dame  $2.1M"
+    ]
+   }
+  ],
+  "sourceLine": "Pay and debt: business majors with federal aid, only in majors big enough to publish. The rest: whole college. Price: in-state if public. Data: U.S. Dept. of Education."
+ },
+ "caption": "4 million formulas ranked 458 business schools. This is where each one lands on average. Who got robbed?\n\n#wharton #businessschool #college #finance"
+}

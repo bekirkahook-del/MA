@@ -1,0 +1,185 @@
+{
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.3,
+   "keep": 0.18
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "title": "Jake said Georgetown beats Ohio State. Both are #15.",
+ "out": "out/v2-georgetown-osu.mp4",
+ "script": "Jake says Georgetown beats Ohio State in business. Not even close. He posted it on his story. U.S. News 2027, undergrad business. Georgetown: tied for fifteenth. Notre Dame: tied for fifteenth. Ohio State: tied for fifteenth. Same rank. Jake deleted the story. The screenshots did not. Drop your school below. Is it in the tie? Practice the interview at mnaprep dot com slash play.",
+ "credits": {
+  "voice_est": 190,
+  "new_stills_est": 0
+ },
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
+   "at": 0,
+   "move": "push",
+   "zoom": [
+    1.8,
+    1.0,
+    0.35,
+    1.3
+   ],
+   "act": "proud",
+   "punch": "w:Not"
+  },
+  {
+   "type": "still",
+   "img": "boards/s0.jpg",
+   "at": "w:He-0.05",
+   "move": "punch",
+   "punch": "w:story."
+  },
+  {
+   "type": "still",
+   "img": "boards/b0.jpg",
+   "at": "w:U.S.-0.05",
+   "move": "punch",
+   "punch": "w:undergrad"
+  },
+  {
+   "type": "still",
+   "img": "boards/b1.jpg",
+   "at": "w:Georgetown:#2-0.05",
+   "move": "punch",
+   "punch": "w:fifteenth."
+  },
+  {
+   "type": "still",
+   "img": "boards/b2.jpg",
+   "at": "w:Notre-0.05",
+   "move": "punch",
+   "punch": "w:fifteenth.#2"
+  },
+  {
+   "type": "still",
+   "img": "boards/b3.jpg",
+   "at": "w:Ohio#2-0.05",
+   "move": "punch",
+   "punch": "w:fifteenth.#3"
+  },
+  {
+   "type": "still",
+   "img": "boards/b4.jpg",
+   "at": "w:Same-0.05",
+   "move": "punch",
+   "punch": "w:rank."
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/jaw-drop-phone-dorm.jpg",
+   "at": "w:Jake#2-0.05",
+   "move": "punch",
+   "punch": "w:deleted"
+  },
+  {
+   "type": "still",
+   "img": "boards/s1.jpg",
+   "at": "w:screenshots-0.05",
+   "move": "punch",
+   "punch": "w:not.#2"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/facepalm-dorm-night.jpg",
+   "at": "w:Drop-0.05",
+   "move": "punch",
+   "punch": "w:Is"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/send-proud-dorm.jpg",
+   "at": "w:Practice-0.05",
+   "move": "push"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:He-0.05",
+   "lines": [
+    "Georgetown beats",
+    "Ohio State? #15"
+   ],
+   "y": 360,
+   "lint_ok": true,
+   "hide_captions": true
+  },
+  {
+   "kind": "text",
+   "from": "w:He-0.05",
+   "to": "end",
+   "lines": [
+    [
+     "Jake is fictional · AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  },
+  {
+   "kind": "cta",
+   "from": "w:Practice-0.05",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com/play",
+    "Level 1 · 5 min · free to start"
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:story..end+0.05",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:fifteenth.#3.end+0.05",
+   "gain": 0.8
+  },
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:not.#2.end+0.05",
+   "gain": 0.6
+  }
+ ],
+ "captions": {
+  "phrases": [
+   [
+    "mnaprep dot com slash play",
+    "mnaprep.com/play"
+   ],
+   [
+    "U.S. News",
+    "U.S. News"
+   ],
+   [
+    "tied for fifteenth",
+    "tied for 15th"
+   ]
+  ],
+  "highlight": [
+   "fifteenth.",
+   "deleted",
+   "not."
+  ]
+ }
+}

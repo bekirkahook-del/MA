@@ -74,6 +74,19 @@ class Acting(unittest.TestCase):
         a, b = A.Take(2., 'shock', seed='1', hit=.3), A.Take(2., 'shock', seed='1', hit=.3, cont=True)
         self.assertLess(a.at(.1)['browl'], -.3); self.assertGreater(b.at(.1)['browl'], -.15)
 
+    def test_hands_act_in_every_mood(self):
+        kit = R.talents(R.meta_of(np.load(R.rig_path(STILL), allow_pickle=False), STILL))
+        self.assertTrue(kit['fingers'])
+        for m in A.MOODS:
+            t = A.Take(2.6, m, seed='h', hit=.5, **kit); P = [t.at(i / 30) for i in range(78)]
+            self.assertGreater(np.ptp([p['hand'] for p in P]), .10, m)
+            n = [k for k in R.REST if k[0] == 'f' and k[1:].isdigit() and np.ptp([p[k] for p in P]) > .15]
+            self.assertGreaterEqual(len(n), 3, m)
+
+    def test_no_joints_no_finger_acting(self):
+        t = A.Take(1.5, 'panic', seed='h', hit=.4)
+        self.assertEqual({t.at(i / 30)[f'f{k}'] for i in range(45) for k in range(10)}, {0.})
+
     def test_mood_words(self):
         for text, m in (('dead tired, blank', 'tired'), ('smug, scheming', 'smug'), ('shocked by the number', 'shock'), ('', 'deadpan'), ('sad, ghosted', 'sad')):
             self.assertEqual(A.mood_of(text), m)
@@ -127,6 +140,30 @@ class Drawing(unittest.TestCase):
             near = e.still[:, :, :].reshape(-1, 3).astype(np.float32); lid = e.draw(0, 0, 1., 0)[0]
             c = lid[int(e.mid), (e.x0 + e.x1) // 2]
             self.assertLess(np.abs(c / c.sum() - np.median(near, 0) / np.median(near, 0).sum()).max(), .06)       # same hue, no white, no iris
+
+    def test_shut_eyes_leave_no_line_on_his_nose(self):
+        r = rig(); a = r.texture(R.REST)[..., :3].astype(np.float32).copy(); b = r.texture(dict(R.REST, lidr=1., lidl=1.))[..., :3].astype(np.float32)
+        e, f = sorted(r.eyes.values(), key=lambda e: e.ox)
+        x0, x1 = e.ox + e.x1 + int(.10 * e.n), f.ox + f.x0 - int(.10 * f.n); y = slice(max(e.oy, f.oy) + 4, min(e.oy + e.n, f.oy + f.n) - 4)
+        step = np.abs(np.diff((b - a)[y, x0:x1].mean(2), axis=1)).mean(0)          # the change from open to shut may not jump from one column to the next
+        self.assertLess(step.max(), 2.5); r.texture(R.REST)
+
+    def test_no_iris_under_a_nearly_shut_lid(self):
+        for e in rig().eyes.values():
+            self.assertLess(e.open_mask(e.up, e.lo).sum() * .02 + 1, e.open_mask(e.up, e.lo).sum())
+            a, b = e.draw(0, 0, .82, 0)[0], e.draw(0, 0, 1., 0)[0]
+            self.assertLess(np.abs(a - b).mean(), 3.)                               # the last bit shuts fast, no green sliver is left
+
+    def test_each_finger_moves_on_its_own(self):
+        r = rig(); self.assertTrue(r.hands); a = pose(); x0, x1, y0, y1 = [int(v * r.s0) for v in r.hands[0]['box']]
+        moved = []
+        for k in range(len(r.hands[0]['L'])):
+            d = np.abs(pose(**{f'f{k}': 1.}) - a).mean(2); moved.append(d)
+            self.assertGreater(d[y0:y1, x0:x1].max(), 8, k)
+            far = d.copy(); far[max(0, y0):y1, max(0, x0):x1] = 0
+            self.assertLess(far.max(), 1.01)                                        # nothing outside the hand moves
+        c = [np.argwhere(m > .5 * m.max()).mean(0) for m in moved]
+        self.assertGreater(min(np.hypot(*(p - q)) for i, p in enumerate(c) for q in c[:i]), 6)          # every finger has its own place
 
     def test_camera_matches_still2motion(self):
         a = argparse.Namespace(move='push', punch_at=None, shake=0, fps=30)

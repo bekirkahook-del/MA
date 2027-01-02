@@ -1,0 +1,51 @@
+unitid,state,name,pay_1yr,pay_5yr,sat_avg,admit_rate,share_25plus,business_grads,url
+100858,AL,Auburn University,60979,86996,1345,0.4592,0.0314,1484,www.auburn.edu/
+104151,AZ,Arizona State University Campus Immersion,63559,88040,,0.8989,0.0768,2038,www.asu.edu/
+106397,AR,University of Arkansas,61988,88670,1169,0.743,0.0675,1579,https://www.uark.edu/
+110635,CA,University of California-Berkeley,94811,159620,,0.1098,0.0505,425,www.berkeley.edu/
+127060,CO,University of Denver,65892,100741,1355,0.7781,0.087,374,www.du.edu/
+129242,CT,Fairfield University,69377,104402,1335,0.3329,0.0099,614,fairfield.edu/
+130943,DE,University of Delaware,68822,106084,1292,0.706,0.0213,1019,www.udel.edu/
+131496,DC,Georgetown University,112867,153335,1487,0.1291,0.0542,524,https://www.georgetown.edu/
+135726,FL,University of Miami,70125,113678,1415,0.189,0.034,751,www.miami.edu/
+139658,GA,Emory University,87830,137599,1520,0.1065,0.0152,500,www.emory.edu/
+141574,HI,University of Hawaii at Manoa,46381,68944,1102,0.866,0.1146,519,https://manoa.hawaii.edu/
+142115,ID,Boise State University,57713,76171,,0.8721,0.1504,917,https://www.boisestate.edu/
+145637,IL,University of Illinois Urbana-Champaign,80418,116808,1440,0.4237,0.0122,1309,www.illinois.edu/
+152080,IN,University of Notre Dame,109431,142085,1520,0.1127,0.0014,585,www.nd.edu/
+153269,IA,Drake University,66016,89012,1292,0.6385,0.0333,181,www.drake.edu/
+155317,KS,University of Kansas,59675,84865,1190,0.9348,0.0693,879,https://ku.edu/
+157447,KY,Northern Kentucky University,58402,76065,1087,0.6765,0.1645,415,www.nku.edu/
+160755,LA,Tulane University of Louisiana,72079,114557,1448,0.1398,0.0442,748,https://tulane.edu/
+161253,ME,University of Maine,52429,70243,,0.9664,0.0994,345,www.umaine.edu/
+163286,MD,University of Maryland-College Park,73654,107036,1473,0.4479,0.0481,1200,www.umd.edu/
+164924,MA,Boston College,86575,141035,1507,0.1643,0.0204,913,www.bc.edu/
+170976,MI,University of Michigan-Ann Arbor,96806,168210,1465,0.1564,0.0163,608,https://umich.edu/
+174066,MN,University of Minnesota-Twin Cities,69602,100221,1362,0.7975,0.0531,967,https://twin-cities.umn.edu/
+176017,MS,University of Mississippi,53932,76094,1184,0.9658,0.042,1023,www.olemiss.edu/
+179867,MO,Washington University in St Louis,96041,177772,1530,0.1206,0.0795,385,https://washu.edu/
+180461,MT,Montana State University,52097,69966,1183,0.8214,0.0783,381,https://www.montana.edu/
+181002,NE,Creighton University,66298,96261,1321,0.7975,0.0382,343,https://www.creighton.edu/
+182281,NV,University of Nevada-Las Vegas,53289,74628,1094,0.9617,0.1788,686,www.unlv.edu/
+183044,NH,University of New Hampshire-Main Campus,61755,90451,1218,0.8816,0.0182,600,https://www.unh.edu/
+186867,NJ,Stevens Institute of Technology,78620,135207,1446,0.4758,0.0051,108,www.stevens.edu/
+187985,NM,University of New Mexico-Main Campus,48195,66190,1038,0.9518,0.2022,447,www.unm.edu/
+190415,NY,Cornell University,96850,131222,1535,0.0876,0.0047,516,www.cornell.edu/
+199847,NC,Wake Forest University,95848,165159,1475,0.2167,0.002,299,www.wfu.edu/
+200280,ND,University of North Dakota,57757,74273,,0.769,0.2117,258,https://und.edu/
+201645,OH,Case Western Reserve University,73573,99150,1513,0.3654,0.0123,148,www.case.edu/
+207971,OK,University of Tulsa,64601,87240,1389,0.6151,0.0523,113,https://utulsa.edu/
+208822,OR,George Fox University,65581,83239,1197,0.9351,0.1079,107,https://www.georgefox.edu/
+215062,PA,University of Pennsylvania,131072,186796,1553,0.054,0.0683,461,www.upenn.edu/
+217402,RI,Providence College,70159,107502,1346,0.5089,0.0215,458,https://www.providence.edu/
+218663,SC,University of South Carolina-Columbia,63631,89078,1297,0.6015,0.0283,1857,www.sc.edu/
+219356,SD,South Dakota State University,56820,56334,1120,0.9834,0.0616,205,https://www.sdstate.edu/
+221759,TN,The University of Tennessee-Knoxville,63778,85796,1311,0.416,0.04,1674,www.utk.edu/
+228246,TX,Southern Methodist University,80720,123135,1428,0.6335,0.0191,537,https://www.smu.edu/
+230038,UT,Brigham Young University,81081,121983,1376,0.6778,0.0739,966,https://byu.edu/
+231174,VT,University of Vermont,55730,90305,1374,0.653,0.0376,245,www.uvm.edu/
+234076,VA,University of Virginia-Main Campus,95369,,1480,0.1681,0.0346,389,https://www.virginia.edu/
+235316,WA,Gonzaga University,66533,97842,1335,0.8169,0.0165,335,https://www.gonzaga.edu/
+238032,WV,West Virginia University,54782,77645,1122,0.89,0.041,725,www.wvu.edu/
+240444,WI,University of Wisconsin-Madison,71324,109214,1427,0.452,0.0342,1885,www.wisc.edu/
+240727,WY,University of Wyoming,50551,66464,,0.9688,0.1571,387,https://www.uwyo.edu/

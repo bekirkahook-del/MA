@@ -1,0 +1,6 @@
+{"shots": [
+ {"id": "s09", "kind": "ltx", "jake": false, "strengths": [1.0, 1.0],
+  "prompt": "Pixar 3D animated film still at night, close-up of one dinner plate fully wrapped in shiny aluminum foil sitting alone on a cozy family kitchen counter, warm yellow kitchen light, soft Christmas tree lights glowing out of focus in the background, dark night window, the plate fills the center of the frame, no people, no text",
+  "motion": "very slow push in on the foil-wrapped plate, Christmas lights twinkle softly in the background",
+  "frames": 97}
+]}

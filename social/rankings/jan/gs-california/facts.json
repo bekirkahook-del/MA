@@ -1,0 +1,49 @@
+{
+ "slug": "gs-california",
+ "status": "script written Dec 27 by HERMES (Bekir ask: January scripts); voice recorded below if vo*.mp3 exists",
+ "source": "https://poetsandquants.com/2026/09/23/u-s-news-2027-best-undergrad-business-schools-ranking-wharton-reclaims-the-solo-crown/3/",
+ "data": "social/rankings/data/usnews2027.csv",
+ "claims_checked": [
+  [
+   "San Luis Obispo",
+   129
+  ],
+  [
+   "University of San Francisco",
+   129
+  ],
+  [
+   "Claremont McKenna",
+   101
+  ],
+  [
+   "San Diego State",
+   72
+  ],
+  [
+   "Pepperdine",
+   72
+  ],
+  [
+   "Santa Clara",
+   58
+  ],
+  [
+   "San Diego (Rady)",
+   50
+  ],
+  [
+   "Irvine",
+   31
+  ],
+  [
+   "Southern California",
+   11
+  ],
+  [
+   "Berkeley",
+   3
+  ]
+ ],
+ "chars": 394
+}

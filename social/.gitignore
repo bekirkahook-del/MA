@@ -4,6 +4,7 @@ vid/**/*.log
 vid/**/*.parts/
 vid/**/cand/
 vid/**/.vstudio/
+vid/**/out/builds/
 vid/**/old/
 vid/**/old2/
 vid/**/shots/*/old*/

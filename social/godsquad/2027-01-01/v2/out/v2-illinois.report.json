@@ -1,0 +1,121 @@
+{
+ "out": "/home/user/MA/social/godsquad/2027-01-01/v2/out/v2-illinois.mp4",
+ "duration": 25.63,
+ "shots": 8,
+ "rendered": 0,
+ "cached": 8,
+ "segments_drawn": 4,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 0.0,
+  "composite": 13.9,
+  "audio+mux": 1.1,
+  "total": 21.6
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 25.63
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "25.63 vs 25.63"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.2
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -1.9
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "11.8 MB"
+  },
+  "_all_pass": true,
+  "every word is heard right": {
+   "pass": true,
+   "value": []
+  },
+  "right text on screen": {
+   "pass": true,
+   "value": []
+  }
+ },
+ "hearing": {
+  "lufs": -14.2,
+  "checked": true,
+  "voice_misses": [],
+  "mix_misses_first": [
+   [
+    "urbana",
+    "burbana",
+    16.18,
+    16.54
+   ]
+  ],
+  "mix_misses_left": [],
+  "dips": [
+   [
+    15.83,
+    16.66,
+    0
+   ]
+  ]
+ },
+ "credits": {
+  "voice_est": 0,
+  "new_stills_est": 0,
+  "note": "voice paid (social/rankings/jan)"
+ },
+ "captions": [
+  "Northwestern isn't",
+  "on the business",
+  "ranking.",
+  "Neither is UChicago.",
+  "So who's number",
+  "one in Illinois?",
+  "DePaul and UIC",
+  "tied at 101.",
+  "Loyola Chicago,",
+  "83.",
+  "And number one,",
+  "Illinois.",
+  "Urbana-Champaign,",
+  "tied for 12th",
+  "in America.",
+  "Try level one free.",
+  "mnaprep.com/play"
+ ],
+ "sheet": "/home/user/MA/social/godsquad/2027-01-01/v2/out/v2-illinois.sheet.jpg",
+ "build": "5db0588b"
+}

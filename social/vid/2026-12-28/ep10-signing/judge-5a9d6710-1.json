@@ -1,0 +1,16 @@
+{
+ "fails": [
+  {
+   "item": "C3",
+   "t": 8.0,
+   "why": "From 7.8 to 9.1 s the VP's mouth talks through 'Closing is months away' but the voice is the narrator's: looks like a bad dub."
+  },
+  {
+   "item": "C3",
+   "t": 24.4,
+   "why": "Lip sync late on 'With her mouth': lips shut 24.3-24.5 while 'mouth' is at full volume, widest 24.6-24.85 when the audio is silent."
+  }
+ ],
+ "best": "17.0-19.6 s: 'He is fine.' over the WORD COUNT card, then the cut to Jake grinning with tears; Maya's four-word note at 27.3 s is a strong second beat",
+ "worst": "7.8-9.1 s: the VP mouths a line in the narrator's voice. Not fails: her palm hovers stiffly 11.5-13.4 s; the closing card is mostly empty for half a second at 28.9 s"
+}

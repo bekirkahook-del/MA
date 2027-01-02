@@ -2,7 +2,7 @@
 const H=+process.env.H||1920;
 const { chromium } = require("playwright");const QR=require("qrcode");const fs=require("fs"),path=require("path");
 const F=p=>"file://"+path.join(__dirname,"node_modules/@fontsource",p);
-const photo="data:image/png;base64,"+fs.readFileSync(path.join(__dirname,"jpm.png")).toString("base64");
+const photo="data:image/jpeg;base64,"+fs.readFileSync(path.join(__dirname,"city/nyc.jpg")).toString("base64");
 const CSS=`@font-face{font-family:Archivo;font-weight:900;font-stretch:62% 125%;src:url(${F("archivo/files/archivo-latin-900-normal.woff2")})}
 @font-face{font-family:Archivo;font-weight:800;src:url(${F("archivo/files/archivo-latin-800-normal.woff2")})}
 @font-face{font-family:Plex;font-weight:400;src:url(${F("ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2")})}

@@ -1,0 +1,24 @@
+{
+ "name": "priya-lectures-jake-tyler-party",
+ "tags": [
+  "office",
+  "night",
+  "conference",
+  "priya",
+  "tyler",
+  "party",
+  "lecture",
+  "ignore",
+  "celebrate"
+ ],
+ "jake": true,
+ "note": "Priya lectures nobody; Jake and Tyler pose behind her. New engine, seed 7. Their dance is jake-tyler-party-closeup.",
+ "frames": 42,
+ "source": "../../../../../../tmp/claude-0/s/607946617865/scratchpad/ep10/shots_fix/c_lecture",
+ "prompt": "In a bright glass-walled bank conference room at night, bright ceiling lights, paper coffee cups on the table. In front stands Priya, a woman in her late thirties with sleek black hair in a low bun, brown skin, gold stud earrings and a charcoal blazer over a cream blouse. Behind her he celebrates in a white shirt and navy tie next to a tired man with messy sandy blond hair, stubble, a light blue shirt and a burgundy tie",
+ "motion": "Priya talks to nobody with a serious face and wags her raised finger. Behind her he and the blond man jump up and down, hug and cheer with their arms in the air while white papers fall. The camera holds still",
+ "kind": "ltx",
+ "jake_id": 0.928,
+ "engine": "wan",
+ "added": "2026-12-27"
+}

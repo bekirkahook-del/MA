@@ -20,20 +20,20 @@
   window.maSchoolFind=find;window.maSchoolNames=SCH.map(r=>r[0]);
   const myKey=()=>{try{return (typeof profKey==="function"?profKey():"all")+"|"+((S.profile&&S.profile.school)||"")}catch(e){return "all|"}};
   /* steps for a school (r) or a generic "your school"; each [year, group, text, go] */
-  function schoolSteps(r){const N=r?r[0]:"your school",c=r&&r[2]||[],c0=c[0],c1=c[1]||c[0],guide=r?`url|/guides/${r[1]}-investment-banking/`:null;
+  function schoolSteps(r){const N=r?r[0]:"your school",A=r?N+" ":"",/* "10 Emory alumni", but "10 alumni from your school" */al=n=>r?`${n}${N} alumni`:`${n}alumni from your school`,c=r&&r[2]||[],c0=c[0],c1=c[1]||c[0],guide=r?`url|/guides/${r[1]}-investment-banking/`:null;
     const s=[
       ["High school","Networking",r?`Look into ${N}'s finance clubs before you get there${c0?`: start with ${c0}`:""}`:"Check which finance clubs your future school has"],
       ["Freshman","Recruiting",r?`Read the ${N} investment banking guide`:"Read your school's guide on getting into banking",guide],
-      ["Freshman","Networking",c0?(c1!==c0?`Find out how to get into ${c0} and ${c1}, and when they take applications`:`Find out how to get into ${c0}, and when it takes applications`):`Join a finance club at ${N}`],
+      ["Freshman","Networking",c0?(c1!==c0?`Find out how to get into ${c0} and ${c1}, and when they take applications`:`Find out how to get into ${c0}, and when it takes applications`):`Apply to your school's student investment fund, if it has one`],
       ["Freshman","Networking",`Go to ${N}'s club fair and sign up for 2 finance groups`],
-      ["Freshman","Networking",`Find 10 ${N} alumni working in banking on LinkedIn`],
-      ["Sophomore","Recruiting",c0?`Apply to ${c0}${c1!==c0?` or ${c1}`:""}, or take a lead role if you are already in`:`Get a leadership role in a ${N} finance club`],
-      ["Sophomore","Networking",`Coffee chat with 3 ${N} alumni at banks you like`],
-      ["Sophomore","Recruiting",`Ask ${N} career services which banks recruit on campus`],
+      ["Freshman","Networking",`Find ${al("10 ")} working in banking on LinkedIn`],
+      ["Sophomore","Recruiting",c0?`Apply to ${c0}${c1!==c0?` or ${c1}`:""}, or take a lead role if you are already in`:`Get a leadership role in a ${A}finance club`],
+      ["Sophomore","Networking",`Coffee chat with ${al("3 ")} at banks you like`],
+      ["Sophomore","Recruiting",`Ask ${r?N:"your school's"} career services which banks recruit on campus`],
       ["Sophomore","Recruiting",`Go to every bank info session that comes to ${N}`],
-      ["Junior","Networking",`Ask ${N} alumni at your target banks to refer you`],
-      ["Junior","Skills",c0?`Do a mock interview with a senior from ${c0}`:`Do a mock interview with a ${N} senior who has an offer`],
-      ["Senior","Networking",c0?`Coach younger ${N} students in ${c0}`:`Coach younger ${N} students recruiting for banking`]];
+      ["Junior","Networking",`Ask ${al("")} at your target banks to refer you`],
+      ["Junior","Skills",c0?`Do a mock interview with a senior from ${c0}`:`Do a mock interview with a ${A}senior who has an offer`],
+      ["Senior","Networking",c0?`Coach younger ${N} students in ${c0}`:`Coach younger ${A}students recruiting for banking`]];
     return s.map((x,i)=>({id:"sc"+(i+1),y:x[0],g:x[1],t:x[2],go:x[3]||null,school:!!r}))}
   /* general steps used to fill the plan to exactly 100 */
   const FILL={"High school":[["Skills","Read one finance book, like The Intelligent Investor"],["Networking","Ask a parent or teacher for one person in finance you can talk to"],["Skills","Learn what a stock, bond and interest rate are"],["Academics","Take a personal finance or accounting class if your school has one"],["Skills","Learn Excel basics: SUM, AVERAGE, simple charts"],["Networking","Join or start an investing club at your high school"],["Skills","Watch one company's earnings call from start to finish"]],
@@ -70,7 +70,6 @@
 .sp-mini li.sc span:last-child{font-weight:600}.sp-mini li.lk span:last-child{filter:blur(3.5px);user-select:none;color:var(--ink-2)}.sp-mini li.more{color:var(--ink-2);font-size:13.5px}
 .sp-card .sp-all{display:block;width:100%;margin-top:8px;font-size:14px}
 @media(max-width:520px){.sp-row{grid-template-columns:1fr}}
-.hl-cta.sp-hidecta{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hl-cta.sp-iabcta #landPlan{display:none!important}
 .sp-first .sp-card{margin-top:14px;border-color:var(--cobalt);box-shadow:0 14px 40px rgba(36,72,216,.14)}
 @media(max-width:700px){body.sp-firstvisit #tape{display:none!important}.sp-first .hl-land>p{display:none}.sp-first .hl-land h1{margin-bottom:4px}
@@ -120,14 +119,10 @@
       <button class="btn" id="spGo" style="width:100%">Save my plan →</button>
       <button class="ghost sp-all" id="spAll" type="button">See all my steps</button>`;
     cta.after(d);
-    /* first time on the site (no saved plan yet): building the plan IS the first screen. The card replaces the
-       "Start Level 1 / Plan my path" buttons (its own button starts Level 1); returning guests keep the buttons. */
-    const first=!(S.plan&&S.plan.order);
-    /* Dec 10, 2026 (HELIOS): in Instagram/Facebook in-app browsers the card's "Save my plan" opens sign-up, and the only no-account
-       way into Level 1 was hidden (Dec 7-9: ~140 in-app first visits -> 2 lesson_open). There, keep the existing Start Level 1 button
-       visible (its "Plan my path" twin stays hidden). Revert = drop the iab branch. */
-    const iab=first&&/FBAN|FBAV|FB_IAB|FBIOS|Instagram|musical_ly|BytedanceWebview|TikTok|Snapchat|\bLine\/|Twitter|LinkedInApp/i.test(navigator.userAgent||"");
-    if(first){cta.classList.add(iab?"sp-iabcta":"sp-hidecta");land.classList.add("sp-first");document.body.classList.add("sp-firstvisit")}
+    /* first time on the site (no saved plan yet): the Start Level 1 button stays above the card so the way into Learn is always
+       in sight (Bekir, Jan 1, 2027: push people off the homepage). Its "Plan my path" twin hides; the card does that job. */
+    const first=!(S.plan&&S.plan.order),iab=first&&!!(window.maInApp&&maInApp());
+    if(first){cta.classList.add("sp-iabcta");land.classList.add("sp-first");document.body.classList.add("sp-firstvisit")}
     if(!window._spShown){window._spShown=1;const k=first?(iab?"sp_card_iab":"sp_card_first"):"sp_card_back";
       /* Dec 14: this runs before grow.js defines maEv, so wait for it (the first version dropped every event) */
       (function fire(n){if(window.maEv){try{maEv(k)}catch(e){}return}if(n<80)setTimeout(()=>fire(n+1),250)})(0)}

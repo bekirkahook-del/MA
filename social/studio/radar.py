@@ -7,6 +7,8 @@ Free public data only (yt-dlp). Facts and patterns only: never copy anyone's scr
   python3 social/studio/radar.py score "Title A" "Title B"   # grade titles/hooks vs what's winning now
   python3 social/studio/radar.py ideas           # our winning idea types x hooks breaking out now
   python3 social/studio/radar.py keywords "investment banking" "superday"   # demand: autocomplete + median views
+  python3 social/studio/radar.py creator @handle [@handle ...]   # TikTok creators as leads (free, no vidIQ): followers, email (bio or link page),
+                                                 # last post, median views, most-saved clips of 60 days, paid deals, rival deals (--json for data)
 
 What `scan` does (what vidIQ shows, plus what it doesn't):
   1. Channel pool = social/scout-accounts.json (youtube + radar_pool). Auto-discovery adds finance channels
@@ -18,7 +20,7 @@ What `scan` does (what vidIQ shows, plus what it doesn't):
   5. Spoken hooks: first words said in the top outliers (auto captions), because Shorts hooks are spoken,
      not titled. For pattern study only.
 """
-import concurrent.futures as cf, datetime as dt, json, math, os, re, statistics, subprocess, sys
+import concurrent.futures as cf, datetime as dt, json, math, os, re, shutil, statistics, subprocess, sys, time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 ACC = os.path.join(ROOT, 'social', 'scout-accounts.json')
@@ -52,6 +54,8 @@ def tags_of(t):
 
 
 def ytdlp(args, timeout=120):
+    if not shutil.which('yt-dlp'):   # fresh cloud containers do not have it
+        subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'yt-dlp'], capture_output=True)
     try:
         out = subprocess.run(["yt-dlp", "--no-warnings", "-j", *args], capture_output=True, text=True,
                              timeout=timeout).stdout
@@ -64,6 +68,90 @@ def ytdlp(args, timeout=120):
         except json.JSONDecodeError:
             pass
     return rows
+
+
+# Tools that sell what M&A Prep sells. A creator already paid by one of these is not a partner lead.
+RIVALS = re.compile(r"wall ?street ?oasis|\bwso\b|wall ?street ?prep|breaking ?into ?wall ?street|\bbiws\b|\brareliquid\b|"
+                    r"peak ?frameworks|training ?the ?street|wall ?street ?mastermind|ib ?vine|corporate ?finance ?institute|\bcfi\b|"
+                    r"10x ?ebitda|leland|superday ?ai|wallstreetguide", re.I)
+PAID = re.compile(r"#ad\b|#sponsored|partner\b|partner(ed|ing|ship)? with|paid partnership|% off|link in (my )?bio|use (my )?code", re.I)
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+
+
+def creator_facts(handle, bio, followers, clips, today):
+    """Pure: one TikTok creator as a lead. clips = [{id, title, view_count, save_count}], newest first."""
+    rows = []
+    for c in clips:
+        d = dt.datetime.fromtimestamp(int(c['id']) >> 32, dt.timezone.utc).date()   # TikTok ids carry the post time
+        rows.append({'date': str(d), 'age': (today - d).days, 'views': c.get('view_count') or 0, 'saves': c.get('save_count') or 0,
+                     'text': (c.get('title') or '').replace('\n', ' '), 'url': f"https://www.tiktok.com/@{handle}/video/{c['id']}"})
+    rows.sort(key=lambda r: r['date'], reverse=True)
+    recent = [r for r in rows if r['age'] <= 60]
+    email = EMAIL.search(bio or '')
+    return {'handle': handle, 'followers': followers, 'bio': bio, 'email': email.group(0) if email else '',
+            'last_post': rows[0]['date'] if rows else '', 'median_views': int(statistics.median([r['views'] for r in rows])) if rows else 0,
+            'top_saved': sorted(recent, key=lambda r: r['saves'], reverse=True)[:3],
+            'paid': [r for r in recent if PAID.search(r['text'])][:4],
+            'rivals': [r for r in rows if r['age'] <= 120 and RIVALS.search(r['text'])]}
+
+
+NOT_THEIRS = re.compile(r"linktr\.?ee|beacons|stan\.store|sentry|example\.|wixpress|godaddy|squarespace|shopify|\.(png|jpe?g|webp|gif|svg|js|css)$|^(support|help|privacy|legal|abuse|noreply|no-reply|you|your|name|email|user|yourname|your\.?email)@|@(school|university|college|domain|email|yourschool)\.", re.I)
+
+
+def page_email(html):
+    """Pure: the address a creator shows on their own link page ('' when none). mailto: links first, then plain text."""
+    page = (html or '').replace('\\u0040', '@').replace('%40', '@').replace('&#64;', '@')
+    for found in (re.findall(r'mailto:([^"\'?&<>\\\s]+)', page, re.I), EMAIL.findall(re.sub(r'(?is)<(script|style).*?</\1>', ' ', page))):
+        for e in found:
+            m = EMAIL.fullmatch(e.strip())
+            if m and not NOT_THEIRS.search(e):
+                return e.strip()
+    return ''
+
+
+def creator(handles, n=40, need_email=False):
+    """need_email: do not read the clips of someone who shows no address (most of them), so a big search takes minutes, not an hour."""
+    def one(h):
+        h = h.strip().lstrip('@').split('?')[0].rstrip('/').split('@')[-1].split('/')[0]
+        ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+        get = lambda u: subprocess.run(['curl', '-sL', '-m', '25', '-A', ua, '--', u], capture_output=True, text=True, errors='ignore').stdout
+        bio, fol, link = '', 0, ''
+        for path in (f'@{h}', f'embed/@{h}', f'@{h}', f'embed/@{h}'):   # public pages: bio + follower count. TikTok sometimes answers empty, so try again
+            page = get(f'https://www.tiktok.com/{path}')
+            m = re.search(r'"signature":("(?:[^"\\]|\\.)*")', page); bio = json.loads(m.group(1)) if m else bio
+            m = re.search(r'"followerCount":(\d+)', page); fol = int(m.group(1)) if m else fol
+            m = re.search(r'"bioLink":\{"link":("(?:[^"\\]|\\.)*")', page); link = json.loads(m.group(1)) if m else link
+            if bio or fol:
+                break
+            time.sleep(1.5)
+        # Their link page says who already pays them (Dec 27: a creator with a clean feed had "15% off Wall Street Prep" there)
+        if link and not re.match(r'https?://', link):
+            link = 'https://' + link
+        lp = get(link) if link else ''
+        seen = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', re.sub(r'(?is)<(script|style).*?</\1>', ' ', lp)))
+        hit = RIVALS.search(seen); page_says = seen[max(0, hit.start() - 40):hit.end() + 40].strip() if hit else ''
+        in_bio = EMAIL.search(bio or ''); on_page = '' if in_bio else page_email(lp)
+        def done(f):
+            f['email'] = f['email'] or on_page
+            f['email_url'] = '' if not f['email'] else f'https://www.tiktok.com/@{h}' if in_bio else link
+            f['link'], f['link_read'] = link, len(seen.strip()) > 200 and 'you have been blocked' not in seen.lower()
+            if page_says:
+                f['rivals'].insert(0, {'date': 'link page', 'text': page_says, 'url': link})
+            return f
+        if need_email and not in_bio and not on_page:
+            return done(creator_facts(h, bio, fol, [], dt.date.today()))
+        clips = ytdlp(['--flat-playlist', '--playlist-end', str(n), f'https://www.tiktok.com/@{h}'], 90)
+        f = creator_facts(h, bio, fol, clips, dt.date.today())
+        # list titles are cut short: read the full caption of the clips that matter (newest 6 + most saved)
+        want = {c['id'] for c in clips[:6]} | {r['url'].rsplit('/', 1)[1] for r in f['top_saved']}
+        for c in clips:
+            if c['id'] in want and (c.get('title') or '').endswith('...'):
+                full = ytdlp([f"https://www.tiktok.com/@{h}/video/{c['id']}"], 60)
+                if full and full[0].get('description'):
+                    c['title'] = full[0]['description']
+        return done(creator_facts(h, bio, fol, clips, dt.date.today()))
+    with cf.ThreadPoolExecutor(5) as ex:
+        return list(ex.map(one, handles))
 
 
 def load(p, d):
@@ -335,6 +423,17 @@ def keywords(seeds):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
+    if a and a[0] == 'creator':
+        out = creator([x for x in a[1:] if not x.startswith('--')], need_email='--need-email' in a)
+        if '--json' in a:
+            print(json.dumps(out, ensure_ascii=False, indent=1)); sys.exit()
+        for f in out:
+            print(f"\n@{f['handle']}  {f['followers']:,} followers | median {f['median_views']:,} views | last post {f['last_post'] or 'none seen'} | {f['email'] or 'no email shown'}")
+            print('  bio:', ' / '.join(f['bio'].split('\n')), '| link:', f['link'] or 'none', '' if f['link_read'] or not f['link'] else '(would not open: read it by hand)')
+            for r in f['top_saved']: print(f"  saved {r['saves']:,}  views {r['views']:,}  {r['date']}  {r['text'][:150]}  {r['url']}")
+            for r in f['paid']: print(f"  PAID {r['date']}  {r['text'][:170]}")
+            for r in f['rivals']: print(f"  RIVAL DEAL {r['date']}  {r['text'][:170]}")
+        sys.exit()
     cmd = a[0] if a else 'scan'
     if cmd == 'score':
         sys.exit(score(a[1:]))

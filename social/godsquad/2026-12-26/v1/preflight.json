@@ -1,0 +1,47 @@
+{
+ "draft": false,
+ "score_max": 100,
+ "fails": [],
+ "warns": [
+  {
+   "item": "B3",
+   "msg": "same opening still as 2026-12-24/v2 (frozen-finger-raised.jpg): the covers look identical in the feed",
+   "fix": "open on another face"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 3.1s to 5.8s (2.7s, \"The return went from eleven percent to twent\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 7.3s to 10.5s (3.2s, \"I ran it in the M and A Prep LBO calculator.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 10.5s to 13.3s (2.8s, \"Zero debt: one point seven times your money.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 15.9s to 18.9s (2.9s, \"Less equity goes in, so the gain lands on a \")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "F1",
+   "msg": "hook card \"same company same price 11 or 28\" is not what the voice says",
+   "fix": "same words on screen and in the voice (Dec 14)"
+  }
+ ],
+ "auto": [
+  "hook card at 0.00s moved to y=1030-1311 (ended at y=1581)",
+  "shot 0 (frozen-finger-raised.jpg) face kept clear: frame [1.16, 0.986], open zoom [1.45, 1.0, 0.521, 1.3]",
+  "shot 8 (cheer-dorm-fistpump.jpg) face kept clear: frame [1.06, 0.998]",
+  "shot 9 (cheer-dorm-fistpump.jpg) face kept clear: frame [1.08, 0.932]"
+ ],
+ "length": 26.4,
+ "words": 70,
+ "voice_credits_est": null,
+ "secs": 0.2
+}

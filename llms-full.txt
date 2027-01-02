@@ -10,7 +10,7 @@ How the income statement, balance sheet and cash flow statement link together, p
 
 M&A Prep › Guides
 Accounting interview questions: the three statements, explained simply
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 Almost every finance interview starts its technicals with accounting, because everything else (valuation, LBOs, merger models) is built on the three statements.
 The income statement shows profit over a period. The balance sheet is a snapshot of what a company owns and owes on one date, and it always balances: assets = liabilities + equity. The cash flow statement starts with net income and explains how cash changed. If you can walk any change through all three statements, you're in good shape.
 ### Short answer
@@ -221,7 +221,7 @@ How a bankruptcy recovery waterfall works: the order creditors are paid, how to 
 
 M&A Prep › Guides
 Bankruptcy recovery waterfall: who gets paid, with an example
-Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 The waterfall is the core idea behind restructuring interview questions. Once you can run one by hand, most RX technicals make sense.
 The example uses illustrative numbers and a simplified order. Real cases add details like administrative claims and negotiated settlements.
 ### Short answer
@@ -268,6 +268,10 @@ Often nothing, because they're paid last. Sometimes they receive a small amount 
 Start with the main guide: Restructuring interview questions.
 Practice these questions with instant feedback, free.
 Start training
+## Sources
+- 11 U.S. Code § 507 (Cornell Law School): the order in which priority claims are paid
+- 11 U.S. Code § 1129 (Cornell Law School): what a court needs before it confirms a plan
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -410,7 +414,7 @@ The bond math that comes up in sales and trading interviews: why prices fall whe
 
 M&A Prep › Guides
 Bond math for interviews: price, yield and duration
-Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 Sales and trading interviews, especially for rates and credit desks, test whether you can reason about bonds quickly (see S&T interview questions).
 Every example below is illustrative and can be done with a pen.
 ### Short answer
@@ -466,6 +470,10 @@ Usually not exactly. Know what it means, which way it moves and how it compares 
 Start with the main guide: Sales and trading interview questions.
 Practice these questions with instant feedback, free.
 Start training
+## Sources
+- SEC Investor Bulletin: When Interest Rates Go Up, Prices of Fixed-Rate Bonds Fall: why bond prices fall when rates rise, with worked prices
+- FINRA: Interest Rate Changes and Duration: the duration rule of thumb
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -781,9 +789,6 @@ Many students who land banking jobs do dozens over a recruiting cycle. Track the
 Before your next call, read how to prepare for a coffee chat or try a mock coffee chat with an AI banker.
 Track every contact and follow-up date in M&A Prep's free networking tracker.
 Open the tracker →
-Track every coffee chat and follow-up
-Finance Internship Kit: run your recruiting like a pipeline. $12.
-See what's inside → On our store, Blue Chip Financial.
 
 ---
 
@@ -1038,7 +1043,7 @@ A clear answer to 'walk me through a DCF', plus WACC, terminal value and the fol
 
 M&A Prep › Guides
 How to walk through a DCF (and the questions that follow)
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 A discounted cash flow (DCF) values a company as the present value of the cash it will generate. The standard answer: project unlevered free cash flow for 5 to 10 years, estimate a terminal value for everything after that, discount both back at WACC to get enterprise value, then bridge to equity value and divide by diluted shares.
 Interviewers then poke at the assumptions: how you get WACC, why terminal value is usually more than half the value, and what happens when inputs change. The questions below cover those follow-ups.
 ### Short answer
@@ -1165,7 +1170,7 @@ How the dividend discount model values a stock, the Gordon growth formula, a two
 
 M&A Prep › Guides
 Dividend discount model (DDM) explained, with examples
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 The dividend discount model (DDM) says a share is worth the value today of all the dividends it will pay in the future.
 It is a DCF where the cash flows are dividends and the discount rate is the cost of equity.
 ### Short answer
@@ -1220,6 +1225,9 @@ What happens if the growth rate is higher than the cost of equity?
 The formula gives a negative or infinite value, which means the assumptions are wrong. Long-term growth must stay below the cost of equity.
 Learn it in 5-minute levels and practice real interview questions, free.
 Start training free →
+## Sources
+- Aswath Damodaran, NYU Stern: Discounted Cash Flow Valuation (PDF): a stock's value as the present value of expected future dividends
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -1281,7 +1289,7 @@ What enterprise value and equity value mean, how to bridge between them, which m
 
 M&A Prep › Guides
 Enterprise value vs. equity value
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 Equity value is what the shareholders' stake is worth: share price × diluted shares. Enterprise value (EV) is what the whole operating business is worth to everyone who funds it, debt and equity together.
 The bridge: EV = equity value + debt + preferred stock + noncontrolling interest − cash. Match multiples to the right numerator: metrics before interest (revenue, EBITDA, EBIT) go with EV; metrics after interest (net income, so P/E) go with equity value.
 ### Short answer
@@ -1503,13 +1511,100 @@ Sources: Exponent: Evercore IB summer analyst interview guide · Glassdoor: Ever
 
 ---
 
+# Finance glossary: interview terms in plain English
+URL: https://mnaprep.com/guides/finance-glossary/
+Plain-English definitions of the finance terms that come up in investment banking, private equity and hedge fund interviews, each with a full guide.
+
+M&A Prep › Guides
+Finance glossary: interview terms in plain English
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
+This glossary defines 60 finance terms that come up in investment banking, private equity and hedge fund interviews. Each definition stands on its own, and each one links to a full guide with examples.
+## Accounting
+Adjusted EBITDAEBITDA after a company also adds back items it calls one-time or non-cash, such as restructuring costs. Check each add-back, because they usually raise the number. Full guide
+Balance sheetThe financial statement that shows what a company owns (assets), what it owes (liabilities) and what is left for shareholders (equity) on one date. Assets always equal liabilities plus equity. Full guide
+Capital expenditures (CapEx)Money a company spends to buy or improve long-lived assets such as buildings and equipment. Full guide
+Cash flow statementThe financial statement that shows how cash moved in and out of a company over a period, split into operating, investing and financing activities. Full guide
+Depreciation and amortization (D&A)The yearly expense for using up long-lived assets: depreciation for physical ones like equipment, amortization for intangible ones like patents. It lowers profit but is not a cash payment. Full guide
+EBIT (Earnings before interest and taxes)Profit before interest and taxes are taken out. It is often close to operating income, but it can also include items below the operating line. Full guide
+EBITDA (Earnings before interest, taxes, depreciation and amortization)Net income with interest, taxes, depreciation and amortization added back. It is used to compare core profit across companies, but it is not cash flow because it ignores capital spending and working capital. Full guide
+GoodwillThe part of an acquisition price above the fair value of the target's identifiable net assets. It sits on the buyer's balance sheet as an intangible asset. Full guide
+Income statementThe financial statement that shows a company's revenue, costs and profit over a period of time, such as a quarter or a year. Full guide
+Net working capital (NWC)Current assets minus current liabilities. In deals and DCFs it usually leaves out cash and debt, so it shows the money tied up in running the business day to day. Full guide
+## Valuation
+BetaA measure of how much a stock tends to move with the overall market. A beta of 1 moves with the market; above 1 moves more. Full guide
+Comparable company analysis (Trading comps)Valuing a company from the multiples that similar public companies trade at today. Full guide
+Cost of equityThe return shareholders require for owning a stock. The usual estimate (CAPM) is the risk-free rate plus beta times the equity risk premium. Full guide
+Diluted sharesThe share count after including shares that options, warrants and convertible securities could create. Full guide
+Discounted cash flow (DCF)A valuation method that forecasts a company's future free cash flow and discounts it back to what it is worth today. Full guide
+Dividend discount model (DDM)A model that values a stock as today's value of all the dividends it is expected to pay. Full guide
+Enterprise value (EV)The value of a company's core business to everyone who funds it: equity value plus debt, preferred stock and noncontrolling interest, minus cash. Full guide
+Equity value (Market capitalization, for a public company)What the shareholders' stake is worth: share price times diluted shares. Full guide
+EV/EBITDAEnterprise value divided by EBITDA. It is popular because both parts are before interest, so companies with different debt levels can be compared. Full guide
+Free cash flow (FCF)The cash a business has left after paying to run and maintain itself. Unlevered free cash flow is before debt payments; levered free cash flow is after them. Full guide
+Net debtA company's total debt minus its cash. Subtract it from enterprise value on the way to equity value. Full guide
+P/E ratio (Price-to-earnings ratio)Share price divided by earnings per share. Unlike EV/EBITDA, it is affected by how much debt a company has. Full guide
+Precedent transactions (Deal comps)Valuing a company from the multiples buyers paid for similar companies in past deals. These often include a premium for control. Full guide
+Terminal valueThe value in a DCF of all the years after the forecast ends, estimated with a perpetual growth rate or an exit multiple. Full guide
+Valuation multipleA company's value divided by one of its numbers, such as EV/EBITDA or price/earnings. It lets you compare companies of different sizes. Full guide
+Weighted average cost of capital (WACC)The average return a company's lenders and shareholders require, weighted by how much of each the company uses. It is the discount rate for unlevered free cash flow. Full guide
+## Mergers and acquisitions
+Accretion and dilutionWhether a deal raises (accretive) or lowers (dilutive) the buyer's earnings per share. Full guide
+Initial public offering (IPO)The first time a company sells its shares to the public. Full guide
+Mergers and acquisitions (M&A)The buying, selling and combining of companies. Full guide
+Pitch bookThe presentation bankers use to win a client or suggest a deal, usually covering the bank, the market, a valuation and options. Full guide
+Pro formaNumbers that show what a company would look like as if a deal had already happened. Full guide
+SynergiesExtra profit two companies expect from combining, through lower costs or higher sales. Full guide
+## Private equity and LBOs
+Carried interest (Carry)The share of a fund's profits paid to its managers. Full guide
+Dividend recapitalization (Dividend recap)When a company borrows money to pay its owners a dividend. It raises IRR by returning cash earlier, but adds debt. Full guide
+Internal rate of return (IRR)The yearly return on an investment, taking into account when the cash went in and came out. The same MOIC means a higher IRR if it happens faster. Full guide
+Leveraged buyout (LBO)Buying a company with a large share of borrowed money, which the company's own cash flow then helps repay. Full guide
+Limited partners and general partners (LPs and GPs)In an investment fund, limited partners (such as pension funds) supply most of the money and general partners run the fund and pick the investments. Full guide
+Multiple on invested capital (MOIC)Money returned divided by money invested. Turning $40M into $100M is a 2.5x MOIC, no matter how long it took. Full guide
+Paper LBOA simplified LBO worked out by hand in an interview, using round numbers to reach a money multiple and a return. Full guide
+Private equity (PE)Investing in companies outside the public stock market, often by buying control, improving the business and selling it years later. Full guide
+Sources and usesA table that shows where the money for a deal comes from (sources) and what it pays for (uses). The two totals must match. Full guide
+Venture capital (VC)Investing in young companies with high growth potential, usually for a minority stake. Full guide
+## Restructuring
+Absolute priority ruleThe bankruptcy principle that a senior class of claims is paid in full before a junior class gets anything, unless creditors agree otherwise. Full guide
+Chapter 11The part of US bankruptcy law that lets a company keep operating while it reorganizes its debts under court supervision. Full guide
+Chapter 7The part of US bankruptcy law in which a company stops operating and a trustee sells its assets to pay creditors. Full guide
+Fulcrum securityThe class of debt where a bankrupt company's value runs out, so it is only partly covered. Its holders often end up owning the reorganized company. Full guide
+Restructuring (RX)Changing a struggling company's debts or operations so it can survive, or so creditors recover as much as possible. Full guide
+## Markets and hedge funds
+DurationA measure of how sensitive a bond's price is to interest rates. With a duration of 7, a one-point rise in rates lowers the price by roughly 7%. Full guide
+Equity research (ER)The job of studying a group of public companies and publishing opinions on whether to buy, hold or sell their stocks. Full guide
+Hedge fundA private investment fund for wealthy individuals and institutions that can use borrowing, short selling and other flexible strategies. Full guide
+Long/short equityA hedge fund strategy that buys stocks expected to rise and shorts stocks expected to fall. Full guide
+Sales and trading (S&T)The part of a bank that buys and sells stocks, bonds and other assets for large clients. Full guide
+Short sellingSelling borrowed shares in the hope of buying them back cheaper. If the price rises instead, the loss has no fixed limit. Full guide
+Stock pitchA short argument for buying or shorting a stock, with a reason it is mispriced, a valuation, catalysts and risks. Full guide
+## Recruiting
+Bulge bracket (BB)The largest global investment banks, which offer lending, trading and deal advice under one roof. Full guide
+Coffee chatA short, informal call or meeting with someone who works where you want to work, used to learn about the job and get known. Full guide
+Coverage groupA bank team that focuses on one industry, such as healthcare or technology. Product groups focus on a type of deal instead. Full guide
+Elite boutique (EB)A smaller investment bank known mainly for advising on large deals rather than lending or trading. Full guide
+SuperdayThe final round of investment banking recruiting: several back-to-back interviews, usually in one day. Full guide
+Target schoolA college that banks recruit from heavily, with on-campus events and many alumni. Other schools are called non-targets. Full guide
+## Common questions
+What finance terms should I know for an investment banking interview?
+Start with the three financial statements, EBITDA, enterprise value, equity value, free cash flow, WACC, DCF, valuation multiples, accretion and dilution, and LBO. Most technical questions are built from these.
+What is the difference between enterprise value and equity value?
+Equity value is what the shareholders' stake is worth. Enterprise value is the whole core business to everyone who funds it: equity value plus debt, preferred stock and noncontrolling interest, minus cash.
+What is the difference between IRR and MOIC?
+MOIC is how many times you got your money back. IRR is the yearly return, so it also depends on how long it took. A 2.0x MOIC is about a 26% IRR over 3 years but about 15% over 5 years.
+Learn these in 5-minute levels and practice real interview questions, free to start.
+Start training →
+
+---
+
 # Finance internships for freshmen and sophomores
 URL: https://mnaprep.com/guides/finance-internships-for-freshmen/
 Where freshmen and sophomores can find finance internships and early programs, what counts as good experience.
 
 M&A Prep › Guides
 Finance internships for freshmen and sophomores
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 31, 2026 · Written and reviewed by the M&A Prep team
 ### Short answer
 Big banks mostly hire juniors for summer internships, but what you do as a freshman and sophomore is what gets you there.
 Any experience with numbers, research or clients counts. It doesn't have to have a famous name on it.
@@ -1522,6 +1617,18 @@ Wealth management offices, small M&A advisors, accounting firms and family offic
 Finance roles at startups, or running research in your school's student investment fund.
 ### Your school
 Career fairs, Handshake and alumni from finance clubs.
+## Programs open to freshmen and sophomores
+Most of these are short programs, not summer jobs. They put a real firm on your resume before junior-year recruiting starts. Each row comes from the organization's own page, checked Dec 31, 2026.
+Program | Who can apply | When to apply |
+Citi Freshman DiscoveryThree days, virtual | First-years at a US four-year school | Late March or early April, for a May start |
+Citi Early IdentificationThree weeks, virtual, 2 to 3 hours a day | Sophomores | February (March start) or November (December start) |
+Citi D1 Athlete Development ProgramJune to August, virtual mentorship | First-year or sophomore Division I athletes, managers and team assistants | March to April |
+Jane Street FTTPIn person. Travel, meals and housing are covered | First-years only | Dates are announced by email sign-up. Apply only to the location nearest you |
+SEO CareerTraining plus summer internships with partner firms | First-years, sophomores and juniors, any major. 3.2 GPA, though 3.0 may be considered | Rolling. Summer internship candidates are reviewed October to April |
+Windows move from year to year, so check the page before you plan around a date.
+## What internships pay, and when unpaid is allowed
+Paid interns working toward a bachelor's degree average $23.35 an hour across all industries, per NACE's 2026 report. That average covers every class year, so a freshman at a small local firm may see less.
+For-profit employers have to pay their employees, and courts decide whether an intern counts as one by asking who benefits most, the intern or the company. Signs that an unpaid internship is fair: it works like training, it ties to your coursework or credit, it fits your school calendar, and it doesn't replace the work of paid staff. If you'd be doing a regular employee's job for free, ask about pay.
 ## What counts as good freshman experience
 ### Options that help later
 - Early-insight or diversity programs at banks.
@@ -1559,7 +1666,7 @@ These are illustrative. Use your own real numbers: what you did, how much, and t
 Do freshmen get finance internships?
 Yes, though usually at smaller firms or through special early programs instead of the standard junior internship.
 Is an unpaid or small-firm internship worth it?
-Usually yes, if you do real work. It gives you stories for interviews and something solid on your resume.
+A small firm, usually yes, if you do real work. It gives you stories for interviews. Be careful with unpaid: it should work like training, not replace a paid employee.
 When should freshmen apply?
 Many early programs open in the fall and winter, so start looking soon after school starts.
 What is an early insight program?
@@ -1568,11 +1675,563 @@ Should a freshman take a non-finance job?
 Yes, if there's nothing in finance. Any job where you work with numbers, customers or responsibility gives you stories and resume lines.
 How many firms should I email?
 Enough that a low reply rate still gets you conversations. Many students email a few dozen small firms to land one or two roles.
+## Sources
+- Citi, early career pre-internship programs · checked Dec 31, 2026
+- Jane Street, FTTP · checked Dec 31, 2026
+- SEO Career, application FAQ · checked Dec 31, 2026
+- NACE, internship pay (2026 Internship and Co-op Report) · checked Dec 31, 2026
+- US Department of Labor, Fact Sheet 71: internships · checked Dec 31, 2026
 Learn it in 5-minute levels and practice real interview questions, free.
 Start training free →
-Track every firm in one sheet
-Finance Internship Kit: run your recruiting like a pipeline. $12.
-See what's inside → On our store, Blue Chip Financial.
+
+---
+
+# Finance major salary by school: 411 colleges ranked
+URL: https://mnaprep.com/guides/finance-major-salary-by-school/
+What finance majors earn 1 and 5 years after graduating at 411 US colleges, from October 2026 federal data. Search your school, plus economics and business.
+
+M&A Prep › Guides
+Finance major salary by school: 411 colleges ranked
+Updated Dec 29, 2026 · Written and reviewed by the M&A Prep team
+### Short answer
+The median US finance major earns $63,115 one year after graduating and $89,719 five years after. The highest-paid finance grads five years out come from University of Pennsylvania ($228,201), Washington University in St Louis ($206,525) and Wake Forest University ($182,268).
+These are federal numbers built from tax records, not a survey. We ranked every US college with published five-year pay for finance majors.
+- 82 of the 411 schools clear $100,000 at five years.
+- Highest-paid public schools: University of Texas at Austin ($140,429), University of Illinois Urbana-Champaign ($134,215), University of Maryland-College Park ($125,324), Miami University-Oxford ($123,613), James Madison University ($121,170).
+- The middle half of all finance grads earn $64,793 to $122,916 at five years.
+## Finance major salary at 411 schools
+Find your school
+Rank | School | State | 1 year out | 5 years out |
+1 | University of Pennsylvania | PA | $154,404 | $228,201 |
+2 | Washington University in St Louis | MO | $108,590 | $206,525 |
+3 | Wake Forest University | NC | $116,242 | $182,268 |
+4 | University of Notre Dame | IN | $141,543 | $175,480 |
+5 | Georgetown University | DC | $126,622 | $174,282 |
+6 | Boston College | MA | $92,127 | $154,741 |
+7 | Southern Methodist University | TX | $93,440 | $152,428 |
+8 | Fordham University | NY | $91,218 | $151,428 |
+9 | George Washington University | DC | $78,114 | $151,129 |
+10 | Villanova University | PA | $90,558 | $146,896 |
+11 | Lehigh University | PA | $84,219 | $141,015 |
+12 | University of Texas at Austin | TX | $81,536 | $140,429 |
+13 | Tulane University of Louisiana | LA | $80,282 | $140,060 |
+14 | University of Illinois Urbana-Champaign | IL | $86,669 | $134,215 |
+15 | University of San Francisco | CA | $70,026 | $133,740 |
+16 | Brigham Young University | UT | $89,500 | $132,789 |
+17 | American University | DC | $76,317 | $131,818 |
+18 | Texas Christian University | TX | $81,791 | $128,004 |
+19 | Santa Clara University | CA | $88,868 | $125,893 |
+20 | University of Miami | FL | $79,813 | $125,814 |
+21 | University of Maryland-College Park | MD | $79,340 | $125,324 |
+22 | Syracuse University | NY | $80,290 | $124,129 |
+23 | Miami University-Oxford | OH | $72,332 | $123,613 |
+24 | Illinois Wesleyan University | IL | $66,227 | $122,479 |
+25 | James Madison University | VA | $71,110 | $121,170 |
+26 | University of Wisconsin-Madison | WI | $71,913 | $119,644 |
+27 | University of Washington* | WA | $76,160 | $119,412 |
+28 | Bentley University | MA | $77,361 | $118,085 |
+29 | Elon University | NC | $75,885 | $117,650 |
+30 | Drexel University | PA | – | $116,723 |
+31 | Providence College | RI | $75,735 | $116,544 |
+32 | University of Utah | UT | $72,186 | $116,355 |
+33 | Pennsylvania State University* | PA | $69,230 | $115,485 |
+34 | University of Minnesota-Twin Cities | MN | $72,692 | $115,402 |
+35 | University of Connecticut* | CT | $73,532 | $115,169 |
+36 | Seattle University | WA | $70,516 | $115,083 |
+37 | Texas A&M University-College Station | TX | $73,192 | $113,869 |
+38 | Baylor University | TX | $77,600 | $113,509 |
+39 | Muhlenberg College | PA | $67,873 | $113,507 |
+40 | Fairfield University | CT | $75,667 | $113,364 |
+41 | University of Florida | FL | $81,782 | $112,861 |
+42 | University of Arizona | AZ | $68,684 | $112,782 |
+43 | Binghamton University | NY | $78,985 | $112,484 |
+44 | University of Delaware | DE | $73,286 | $112,326 |
+45 | Loyola Marymount University | CA | $74,882 | $111,873 |
+46 | Sacred Heart University | CT | $68,436 | $111,763 |
+47 | Howard University | DC | $87,804 | $111,443 |
+48 | Michigan State University | MI | $71,484 | $110,548 |
+49 | Stonehill College | MA | $76,810 | $110,504 |
+50 | Endicott College | MA | $72,355 | $109,873 |
+51 | Marquette University | WI | $71,150 | $109,469 |
+52 | Loyola University Chicago | IL | $72,192 | $109,039 |
+53 | Creighton University | NE | $69,833 | $108,800 |
+54 | University of Tulsa | OK | $68,944 | $108,398 |
+55 | University of San Diego | CA | $71,135 | $108,232 |
+56 | University of Dayton | OH | $64,890 | $108,214 |
+57 | Saint Anselm College | NH | $65,765 | $107,715 |
+58 | Siena University | NY | $66,840 | $107,576 |
+59 | University of Massachusetts-Amherst | MA | $71,584 | $106,937 |
+60 | Rutgers University-New Brunswick* | NJ | $75,103 | $106,915 |
+61 | Virginia Polytechnic Institute and State University | VA | $71,665 | $106,877 |
+62 | University of Georgia | GA | $74,200 | $105,348 |
+63 | University of Oklahoma | OK | $65,204 | $105,209 |
+64 | University of Denver | CO | $68,889 | $104,656 |
+65 | Manhattan University | NY | $69,107 | $104,489 |
+66 | Ohio State University | OH | $69,964 | $103,876 |
+67 | Menlo College | CA | $71,822 | $103,710 |
+68 | Abilene Christian University | TX | $57,507 | $103,468 |
+69 | Saint Joseph's University - Philadelphia | PA | $65,587 | $102,711 |
+70 | San Jose State University | CA | – | $102,696 |
+71 | Saint Edward's University | TX | $60,963 | $102,383 |
+72 | Saint Mary's University of Minnesota | MN | $56,086 | $102,098 |
+73 | Saint Louis University | MO | $68,072 | $101,875 |
+74 | Louisiana State University and Agricultural & Mechanical College | LA | $65,667 | $101,304 |
+75 | DePaul University | IL | $70,933 | $101,145 |
+76 | George Mason University | VA | $65,183 | $100,994 |
+77 | North Central College | IL | $60,009 | $100,693 |
+78 | Manhattanville University | NY | – | $100,539 |
+79 | Seton Hall University | NJ | $63,018 | $100,411 |
+80 | Gordon College | MA | – | $100,331 |
+81 | University of Pittsburgh* | PA | $68,739 | $100,148 |
+82 | Florida State University | FL | $62,381 | $100,050 |
+83 | Trinity University | TX | $72,138 | $99,930 |
+84 | Bryant University | RI | $66,971 | $99,794 |
+85 | University of St Thomas | MN | $68,672 | $99,247 |
+86 | Utah Valley University | UT | $70,145 | $98,839 |
+87 | Roger Williams University | RI | $66,562 | $98,677 |
+88 | St. John's University-New York | NY | $58,448 | $98,636 |
+89 | Quinnipiac University | CT | $69,388 | $98,067 |
+90 | University of South Carolina-Columbia | SC | $69,692 | $97,909 |
+91 | College of Charleston | SC | $61,455 | $97,395 |
+92 | Case Western Reserve University | OH | $73,573 | $97,266 |
+93 | Utah State University | UT | $67,388 | $96,848 |
+94 | Bradley University | IL | $66,266 | $96,529 |
+95 | University of Alabama | AL | $62,101 | $96,451 |
+96 | Point Loma Nazarene University | CA | $63,772 | $96,406 |
+97 | University of Arkansas | AR | $61,923 | $95,984 |
+98 | Texas Tech University | TX | $67,908 | $95,825 |
+99 | Salisbury University | MD | $58,526 | $95,726 |
+100 | Clemson University | SC | $67,685 | $95,494 |
+101 | Pace University | NY | $68,440 | $95,410 |
+102 | Salve Regina University | RI | $52,697 | $95,388 |
+103 | Jacksonville University | FL | – | $95,116 |
+104 | Capella University | MN | – | $95,049 |
+105 | Arizona State University | AZ | $66,711 | $94,985 |
+106 | Queens University of Charlotte | NC | – | $94,599 |
+107 | Brigham Young University-Idaho | ID | $60,282 | $94,472 |
+108 | University of Iowa | IA | $67,881 | $94,395 |
+109 | Southern New Hampshire University | NH | $65,606 | $93,967 |
+110 | St Bonaventure University | NY | $46,236 | $93,921 |
+111 | Aurora University | IL | $59,426 | $93,709 |
+112 | University of Scranton | PA | $66,207 | $93,545 |
+113 | John Carroll University | OH | $64,488 | $93,430 |
+114 | Hofstra University | NY | $65,360 | $93,401 |
+115 | DeSales University | PA | $57,538 | $93,168 |
+116 | La Salle University | PA | $60,538 | $93,136 |
+117 | Lake Forest College | IL | $69,803 | $92,997 |
+118 | Ouachita Baptist University | AR | $60,608 | $92,763 |
+119 | San Diego State University | CA | $59,206 | $92,275 |
+120 | Kennesaw State University | GA | $60,273 | $92,259 |
+121 | Illinois State University | IL | $62,209 | $92,250 |
+122 | Iona University | NY | $55,893 | $91,833 |
+123 | Benedictine University | IL | $64,600 | $91,656 |
+124 | University of Kansas | KS | $66,413 | $91,621 |
+125 | Purdue University | IN | $67,193 | $91,563 |
+126 | University of Texas at Dallas | TX | $66,810 | $91,468 |
+127 | Cedarville University | OH | $56,806 | $91,430 |
+128 | Suffolk University | MA | $64,894 | $91,216 |
+129 | Northeastern University* | MA | – | $91,189 |
+130 | Drake University | IA | $67,902 | $91,177 |
+131 | University of Rhode Island | RI | $61,646 | $91,065 |
+132 | University of Alabama in Huntsville | AL | $48,355 | $90,910 |
+133 | CUNY Bernard M Baruch College | NY | $63,219 | $90,733 |
+134 | Duquesne University | PA | $53,792 | $90,648 |
+135 | George Fox University | OR | $67,019 | $90,647 |
+136 | Ohio University* | OH | $61,403 | $90,477 |
+137 | King's College | PA | $60,571 | $90,410 |
+138 | Washington State University | WA | $56,571 | $90,300 |
+139 | The Catholic University of America | DC | $66,279 | $90,281 |
+140 | Elmhurst University | IL | $72,349 | $90,272 |
+141 | Wofford College | SC | $60,562 | $90,245 |
+142 | Oregon State University* | OR | $60,472 | $90,144 |
+143 | Dallas Baptist University | TX | $65,255 | $89,939 |
+144 | Bellarmine University | KY | – | $89,869 |
+145 | Rochester Institute of Technology | NY | – | $89,526 |
+146 | Northern Illinois University | IL | $63,036 | $89,524 |
+147 | Auburn University | AL | $63,634 | $89,492 |
+148 | Susquehanna University | PA | $67,368 | $89,491 |
+149 | Temple University | PA | $64,646 | $89,190 |
+150 | University of Kentucky | KY | $61,293 | $89,014 |
+151 | University of Northern Iowa | IA | $58,372 | $88,891 |
+152 | University of Maryland Global Campus | MD | $58,302 | $88,818 |
+152 | Widener University | PA | $58,736 | $88,818 |
+154 | University of Nebraska-Lincoln | NE | $61,616 | $88,756 |
+155 | University of Tennessee-Knoxville | TN | $62,997 | $88,651 |
+156 | Fairleigh Dickinson University-Florham Campus* | NJ | $57,656 | $88,510 |
+157 | Harding University | AR | $50,668 | $88,505 |
+158 | Marian University | IN | $54,899 | $88,451 |
+159 | Georgia State University | GA | $63,321 | $88,386 |
+160 | West Chester University of Pennsylvania | PA | $61,670 | $88,337 |
+161 | York College of Pennsylvania | PA | $54,576 | $88,291 |
+162 | Park University | MO | – | $88,277 |
+163 | Utah Tech University | UT | – | $87,988 |
+164 | Samford University | AL | $63,012 | $87,952 |
+165 | Xavier University | OH | $64,668 | $87,488 |
+166 | Central Michigan University | MI | $65,020 | $87,453 |
+167 | Rider University | NJ | $67,053 | $87,436 |
+168 | University of Michigan-Dearborn | MI | $62,589 | $86,467 |
+169 | University of Wisconsin-Eau Claire | WI | $61,060 | $86,451 |
+170 | CUNY Brooklyn College | NY | $50,853 | $86,185 |
+171 | Le Moyne College | NY | $49,206 | $86,173 |
+172 | University of North Florida | FL | $61,485 | $86,104 |
+173 | Albion College | MI | $57,368 | $85,847 |
+174 | University of Cincinnati | OH | $61,280 | $85,622 |
+175 | Butler University | IN | $68,256 | $85,606 |
+176 | University of Mississippi | MS | $55,622 | $85,565 |
+177 | University of Central Florida | FL | $62,565 | $85,390 |
+178 | Saint Ambrose University | IA | – | $85,360 |
+179 | CUNY Queens College | NY | $52,479 | $85,317 |
+180 | Lasell University | MA | – | $85,112 |
+181 | University of Michigan-Flint | MI | $61,689 | $85,017 |
+182 | Florida Gulf Coast University | FL | $56,723 | $85,007 |
+183 | University of Minnesota-Duluth | MN | $59,946 | $84,867 |
+184 | University of Illinois Chicago | IL | $60,498 | $84,866 |
+185 | St. Mary's University | TX | $63,639 | $84,831 |
+186 | University of North Texas | TX | $60,242 | $84,724 |
+187 | University of Louisville | KY | $57,643 | $84,689 |
+188 | Adelphi University | NY | $61,930 | $84,608 |
+189 | University of North Carolina at Charlotte | NC | $59,618 | $84,544 |
+190 | Oklahoma State University | OK | $62,830 | $84,480 |
+191 | Immaculata University | PA | – | $84,277 |
+192 | University of Texas at Tyler | TX | $44,078 | $84,216 |
+193 | St. John Fisher University | NY | $55,983 | $84,204 |
+194 | Northern Arizona University | AZ | $53,966 | $84,164 |
+195 | University of Hartford | CT | $62,765 | $84,160 |
+196 | Kansas State University | KS | $57,056 | $84,022 |
+197 | Lewis University | IL | $61,238 | $83,863 |
+198 | Carthage College | WI | $59,570 | $83,771 |
+199 | Lindenwood University | MO | $50,331 | $83,738 |
+200 | Portland State University | OR | $60,668 | $83,665 |
+201 | Ball State University | IN | $51,243 | $83,547 |
+202 | Campbell University | NC | $66,360 | $83,431 |
+203 | Valdosta State University | GA | – | $83,366 |
+204 | West Virginia University | WV | $54,663 | $83,362 |
+205 | Mercyhurst University | PA | $54,906 | $83,320 |
+206 | Nichols College | MA | $57,783 | $83,303 |
+207 | University of Mount Union | OH | – | $83,205 |
+208 | Southern Utah University | UT | $59,168 | $83,143 |
+209 | University of Nevada-Reno | NV | $54,950 | $83,070 |
+210 | University of Portland | OR | – | $82,982 |
+211 | Regis University | CO | – | $82,850 |
+212 | East Texas A&M University | TX | $60,184 | $82,816 |
+213 | Canisius University | NY | $57,793 | $82,549 |
+214 | Metropolitan State University of Denver | CO | $58,080 | $82,481 |
+215 | Austin College | TX | $52,547 | $82,383 |
+216 | Weber State University | UT | – | $82,379 |
+217 | University of Tampa | FL | $62,043 | $82,297 |
+218 | Nova Southeastern University | FL | $47,840 | $82,277 |
+219 | Wayne State University | MI | $57,162 | $82,205 |
+220 | University of South Florida | FL | $58,085 | $82,141 |
+221 | Johnson & Wales University-Providence* | RI | $52,623 | $82,122 |
+222 | Boise State University | ID | $62,950 | $81,970 |
+223 | State University of New York at Oswego | NY | $53,569 | $81,908 |
+224 | Valparaiso University | IN | $71,168 | $81,804 |
+225 | University of Wisconsin-La Crosse | WI | $59,445 | $81,746 |
+226 | Oakland University | MI | $57,334 | $81,675 |
+227 | Texas State University | TX | $55,255 | $81,667 |
+228 | Western Connecticut State University | CT | $55,795 | $81,629 |
+229 | Saint Xavier University | IL | $61,992 | $81,583 |
+230 | Iowa State University | IA | $64,168 | $81,454 |
+231 | Winona State University | MN | $56,908 | $81,367 |
+232 | University of Maine | ME | $53,557 | $81,289 |
+233 | Augsburg University | MN | $60,944 | $81,286 |
+234 | University of West Georgia | GA | $51,155 | $81,157 |
+235 | Appalachian State University | NC | $56,909 | $80,894 |
+236 | Dordt University | IA | $61,022 | $80,852 |
+237 | University of Texas at Arlington | TX | $59,927 | $80,766 |
+238 | Linfield University | OR | – | $80,762 |
+239 | University of Findlay | OH | – | $80,747 |
+240 | Stetson University | FL | $56,564 | $80,667 |
+241 | Western Washington University | WA | $62,980 | $80,600 |
+242 | North Dakota State University | ND | $54,392 | $80,493 |
+243 | Saint Vincent College | PA | $54,996 | $80,224 |
+244 | University of West Florida | FL | – | $80,222 |
+245 | Rowan University | NJ | $61,873 | $80,167 |
+246 | University of Idaho | ID | $56,060 | $80,127 |
+247 | Mercer University | GA | $68,995 | $80,042 |
+248 | Columbus State University | GA | $45,526 | $79,938 |
+249 | Wilkes University | PA | $51,290 | $79,890 |
+250 | California State University-San Marcos | CA | $58,814 | $79,800 |
+251 | State University of New York at Plattsburgh | NY | – | $79,758 |
+252 | Bowling Green State University | OH | $55,591 | $79,689 |
+253 | Midwestern State University | TX | $53,189 | $79,675 |
+254 | University of Nevada-Las Vegas | NV | $56,216 | $79,617 |
+255 | Michigan Technological University | MI | – | $79,495 |
+256 | Mississippi Christian University | MS | – | $79,457 |
+257 | Grand Valley State University | MI | $54,928 | $79,422 |
+258 | Northwood University | MI | $63,065 | $79,371 |
+259 | Gannon University | PA | $52,876 | $79,351 |
+260 | Illinois College | IL | $57,362 | $79,316 |
+260 | University of Houston | TX | $62,157 | $79,316 |
+262 | University of Wisconsin-Oshkosh | WI | $60,213 | $79,260 |
+263 | Wright State University | OH | $48,696 | $79,231 |
+264 | Georgia Southern University | GA | $54,283 | $79,172 |
+265 | University of Phoenix-Arizona | AZ | $60,741 | $79,069 |
+266 | East Carolina University | NC | $54,672 | $79,015 |
+267 | University of South Dakota | SD | $49,843 | $79,008 |
+268 | Westminster University | UT | $68,803 | $78,935 |
+269 | Central Connecticut State University | CT | $56,681 | $78,903 |
+270 | California State University-Long Beach | CA | $56,158 | $78,901 |
+271 | Missouri State University-Springfield | MO | $55,600 | $78,706 |
+272 | Indiana Wesleyan University-Marion* | IN | $54,566 | $78,255 |
+273 | SUNY at Fredonia | NY | $53,902 | $78,125 |
+274 | University of Texas at San Antonio | TX | $55,304 | $78,121 |
+275 | Radford University | VA | $53,760 | $78,109 |
+276 | Metropolitan State University | MN | $58,367 | $78,082 |
+277 | Davenport University | MI | $50,140 | $77,928 |
+278 | University of Southern Indiana | IN | $52,181 | $77,910 |
+279 | Eastern Illinois University | IL | $49,064 | $77,885 |
+280 | University of Toledo | OH | $57,498 | $77,798 |
+281 | Ashland University | OH | – | $77,766 |
+282 | Shippensburg University of Pennsylvania | PA | $54,031 | $77,733 |
+283 | University of Akron | OH | $56,585 | $77,716 |
+284 | California State University-Fresno | CA | $50,127 | $77,699 |
+285 | Texas A&M University-Victoria | TX | $54,759 | $77,561 |
+286 | William Paterson University of New Jersey | NJ | $53,654 | $77,555 |
+287 | Southern Illinois University-Carbondale | IL | $61,740 | $77,427 |
+288 | Florida International University | FL | $57,133 | $77,297 |
+289 | Niagara University | NY | – | $76,976 |
+290 | Concordia University-Wisconsin* | WI | $65,259 | $76,916 |
+291 | Western Michigan University | MI | $55,156 | $76,851 |
+292 | Baldwin Wallace University | OH | $52,435 | $76,777 |
+293 | Idaho State University | ID | $44,436 | $76,720 |
+294 | Rhode Island College | RI | $54,774 | $76,622 |
+295 | Walsh College | MI | $51,008 | $76,573 |
+296 | California State University-Northridge | CA | $55,572 | $76,530 |
+297 | Indiana State University | IN | $55,323 | $76,446 |
+298 | University of Massachusetts-Dartmouth | MA | $53,877 | $76,178 |
+299 | Florida Atlantic University | FL | $52,350 | $76,157 |
+300 | State University of New York at New Paltz | NY | $51,365 | $76,132 |
+301 | University of Houston-Clear Lake | TX | $56,686 | $76,098 |
+302 | Minnesota State University-Mankato | MN | $55,199 | $76,063 |
+303 | California State University-San Bernardino | CA | $46,248 | $76,043 |
+304 | Kent State University at Kent | OH | $55,160 | $76,032 |
+305 | Framingham State University | MA | $52,702 | $75,879 |
+306 | Washburn University | KS | $52,752 | $75,847 |
+307 | Western Illinois University | IL | $47,557 | $75,817 |
+308 | Northern Kentucky University | KY | $59,723 | $75,802 |
+309 | University of North Dakota | ND | $55,129 | $75,737 |
+310 | Kean University | NJ | $53,095 | $75,693 |
+311 | Old Dominion University | VA | $57,644 | $75,598 |
+312 | Indiana University of Pennsylvania | PA | $52,090 | $75,509 |
+313 | Grand Canyon University | AZ | $60,514 | $75,422 |
+314 | Eastern Michigan University | MI | $58,179 | $75,283 |
+315 | Wilmington University | DE | $62,256 | $75,217 |
+316 | University of Wisconsin-Whitewater | WI | $57,192 | $75,201 |
+317 | University of Alabama at Birmingham | AL | $51,715 | $75,179 |
+318 | University of Southern Maine | ME | $53,149 | $75,011 |
+319 | Tennessee Technological University | TN | $49,965 | $74,751 |
+320 | SUNY Old Westbury | NY | $49,156 | $74,430 |
+321 | Saint Cloud State University | MN | $57,215 | $74,285 |
+322 | Rasmussen University-Florida* | FL | $61,711 | $74,269 |
+323 | Texas A&M University-San Antonio | TX | $50,538 | $74,222 |
+324 | University of Memphis | TN | $53,431 | $74,105 |
+325 | University of North Georgia | GA | $52,177 | $74,058 |
+326 | University of Wisconsin-Milwaukee | WI | $58,914 | $73,821 |
+327 | Franklin University | OH | $57,320 | $73,741 |
+328 | University of Houston-Downtown | TX | $56,883 | $73,631 |
+329 | Roosevelt University | IL | $45,816 | $73,527 |
+330 | Post University | CT | $65,404 | $73,268 |
+331 | University of Minnesota-Crookston | MN | $56,556 | $72,827 |
+332 | Berkeley College-New York | NY | – | $72,767 |
+333 | University of Central Missouri | MO | $56,952 | $72,702 |
+334 | Jacksonville State University | AL | $46,892 | $72,440 |
+335 | University of Arizona Global Campus | AZ | $59,325 | $72,386 |
+336 | Cleveland State University | OH | $53,753 | $72,361 |
+337 | Middle Tennessee State University | TN | $54,959 | $72,322 |
+338 | Minnesota State University Moorhead | MN | $51,391 | $72,153 |
+339 | Texas Wesleyan University | TX | – | $72,150 |
+340 | Coastal Carolina University | SC | $55,513 | $71,998 |
+341 | Baker College | MI | – | $71,707 |
+342 | SUNY Brockport | NY | $49,769 | $71,475 |
+343 | Stephen F Austin State University | TX | $53,294 | $71,399 |
+344 | Sam Houston State University | TX | $56,982 | $71,150 |
+345 | Goldey-Beacom College | DE | – | $70,991 |
+346 | Northeastern Illinois University | IL | $54,433 | $70,751 |
+347 | Eastern Connecticut State University | CT | $49,007 | $70,665 |
+348 | University of Wyoming | WY | $53,140 | $70,249 |
+349 | Eastern Washington University | WA | $55,524 | $70,211 |
+350 | Pittsburg State University | KS | $51,726 | $69,802 |
+351 | University of Hawaii at Manoa | HI | $46,678 | $69,798 |
+352 | Eastern Kentucky University | KY | $46,192 | $69,673 |
+353 | Angelo State University | TX | $51,862 | $69,511 |
+354 | Western Kentucky University | KY | $51,468 | $69,482 |
+355 | Wichita State University | KS | $59,986 | $69,250 |
+356 | Slippery Rock University of Pennsylvania | PA | $50,701 | $69,248 |
+357 | Southeast Missouri State University | MO | $51,224 | $69,235 |
+358 | Texas A&M University-Corpus Christi | TX | $49,227 | $69,152 |
+359 | Youngstown State University | OH | $48,786 | $68,918 |
+360 | Marshall University | WV | $41,391 | $68,848 |
+361 | New Jersey City University | NJ | $45,244 | $68,774 |
+362 | Mississippi State University | MS | $53,927 | $68,765 |
+363 | Saginaw Valley State University | MI | $55,678 | $68,741 |
+364 | Pennsylvania Western University | PA | $48,563 | $68,679 |
+365 | Northwest Missouri State University | MO | $49,287 | $68,387 |
+366 | Ferris State University | MI | – | $68,363 |
+367 | Columbia College | MO | $56,844 | $68,084 |
+368 | University of North Carolina at Greensboro | NC | $53,797 | $67,613 |
+369 | Grand View University | IA | $59,277 | $67,561 |
+370 | Southwest Minnesota State University | MN | – | $67,382 |
+371 | Loras College | IA | $60,590 | $67,350 |
+372 | Missouri Western State University | MO | – | $67,330 |
+373 | Upper Iowa University | IA | $60,423 | $66,814 |
+374 | Southeastern Louisiana University | LA | $51,578 | $66,738 |
+375 | University of North Alabama | AL | $48,743 | $66,635 |
+376 | University of Tennessee-Martin | TN | $44,669 | $66,622 |
+377 | Morgan State University | MD | $66,982 | $66,262 |
+378 | Texas Woman's University | TX | $57,816 | $65,699 |
+379 | Louisiana Tech University | LA | $46,965 | $65,451 |
+380 | University of Central Oklahoma | OK | $52,200 | $65,144 |
+381 | Mount Mercy University | IA | $55,292 | $64,848 |
+382 | Quincy University | IL | – | $64,552 |
+383 | Northern Michigan University | MI | $49,513 | $64,544 |
+384 | Northeastern State University | OK | $52,588 | $64,249 |
+385 | Arkansas State University | AR | $39,110 | $64,057 |
+386 | McNeese State University | LA | – | $63,404 |
+387 | Buena Vista University | IA | $55,443 | $63,323 |
+388 | Western Carolina University | NC | $50,769 | $62,961 |
+389 | University of Louisiana at Lafayette | LA | $45,700 | $62,724 |
+390 | University of South Alabama | AL | $46,284 | $62,572 |
+391 | University of Southern Mississippi | MS | $45,741 | $62,258 |
+392 | Fayetteville State University | NC | – | $62,124 |
+393 | Robert Morris University | PA | $58,886 | $61,648 |
+394 | University of Texas at El Paso | TX | $55,245 | $61,590 |
+395 | West Texas A&M University | TX | $55,550 | $60,883 |
+396 | Northern State University | SD | – | $59,674 |
+397 | Texas Southern University | TX | $64,065 | $58,946 |
+398 | University of Arkansas at Little Rock | AR | – | $58,824 |
+399 | University of Central Arkansas | AR | $44,179 | $58,399 |
+400 | Minot State University | ND | – | $58,193 |
+401 | East Tennessee State University | TN | $42,453 | $57,427 |
+402 | New Mexico State University | NM | $46,889 | $56,799 |
+403 | University of New Orleans | LA | $50,447 | $56,297 |
+404 | University of Texas Rio Grande Valley | TX | $41,387 | $55,660 |
+405 | SUNY College of Technology at Canton | NY | $52,057 | $55,426 |
+406 | University of Puerto Rico-Rio Piedras | PR | $16,524 | $55,071 |
+407 | Auburn University at Montgomery | AL | – | $54,797 |
+408 | Murray State University | KY | $45,889 | $52,409 |
+409 | University of Puerto Rico | PR | – | $46,891 |
+410 | University of Puerto Rico-Aguadilla | PR | – | $36,434 |
+411 | University of Puerto Rico-Carolina | PR | – | $34,967 |
+Median pay. Linked schools have a guide on getting into investment banking from there. * = the data combines more than one campus. Download the table (CSV)
+## Best-paid economics majors
+Many top liberal arts and Ivy League schools have no finance major. Their future bankers often study economics, so compare those here. Top 50 of 346 schools.
+Rank | School | State | 1 year out | 5 years out |
+1 | Duke University | NC | $124,433 | $191,550 |
+2 | Harvard University | MA | $120,683 | $181,244 |
+3 | Amherst College | MA | $109,806 | $175,020 |
+4 | Williams College | MA | $105,744 | $172,984 |
+5 | Yale University | CT | $108,619 | $170,350 |
+6 | University of Chicago | IL | $98,564 | $167,294 |
+7 | Dartmouth College | NH | $115,308 | $166,274 |
+8 | Claremont McKenna College | CA | $99,125 | $165,345 |
+9 | Cornell University | NY | $90,181 | $159,654 |
+10 | Carnegie Mellon University | PA | $98,098 | $158,818 |
+11 | Colgate University | NY | $93,136 | $156,013 |
+12 | Stanford University | CA | $108,498 | $151,201 |
+13 | University of California-Berkeley | CA | $88,608 | $148,703 |
+14 | Georgetown University | DC | $85,753 | $147,644 |
+15 | Vanderbilt University | TN | $90,777 | $147,395 |
+16 | Wellesley College | MA | $79,471 | $144,876 |
+17 | Princeton University | NJ | $108,471 | $144,719 |
+18 | Northwestern University | IL | $96,688 | $144,639 |
+19 | Fairfield University | CT | $68,745 | $142,075 |
+20 | Trinity College | CT | $78,300 | $140,893 |
+21 | University of Pennsylvania | PA | $97,624 | $139,805 |
+22 | Rice University | TX | $86,485 | $138,594 |
+23 | University of Notre Dame | IN | $84,700 | $138,498 |
+24 | Middlebury College | VT | $92,382 | $137,360 |
+25 | Columbia University | NY | $97,674 | $134,286 |
+26 | Swarthmore College | PA | $87,244 | $132,818 |
+27 | Marist University | NY | $73,803 | $132,583 |
+28 | Santa Clara University | CA | $71,361 | $132,322 |
+29 | University of Richmond | VA | $76,662 | $131,918 |
+30 | Johns Hopkins University | MD | $96,806 | $131,776 |
+31 | Hobart William Smith Colleges | NY | $74,215 | $131,694 |
+32 | Washington and Lee University | VA | $94,764 | $129,765 |
+33 | Brown University | RI | $108,964 | $129,347 |
+34 | Tufts University | MA | $86,483 | $128,212 |
+35 | Pomona College | CA | $101,681 | $124,817 |
+36 | Hamilton College | NY | $91,817 | $124,594 |
+37 | Boston College | MA | $79,225 | $124,494 |
+38 | Haverford College | PA | – | $124,428 |
+39 | College of the Holy Cross | MA | $75,524 | $124,418 |
+40 | New York University | NY | $79,212 | $123,074 |
+41 | Bucknell University | PA | $77,602 | $122,327 |
+42 | University of Rochester | NY | $79,646 | $122,277 |
+43 | Pace University | NY | $65,028 | $122,015 |
+44 | Lafayette College | PA | $75,329 | $121,951 |
+45 | Bates College | ME | $74,917 | $120,118 |
+46 | Wake Forest University | NC | $77,516 | $119,516 |
+47 | University of Michigan-Ann Arbor | MI | $75,235 | $119,515 |
+48 | Connecticut College | CT | $78,297 | $118,313 |
+49 | Brandeis University | MA | $71,881 | $117,413 |
+50 | Bowdoin College | ME | $83,500 | $115,806 |
+## Best-paid business administration majors
+Some business schools give everyone one business degree instead of a finance major. Top 25 of 1,115 schools.
+Rank | School | State | 1 year out | 5 years out |
+1 | University of Michigan-Ann Arbor | MI | $96,806 | $168,210 |
+2 | University of California-Berkeley | CA | $94,811 | $159,620 |
+3 | Carnegie Mellon University | PA | $97,419 | $152,349 |
+4 | Manhattan University | NY | $97,889 | $150,562 |
+5 | University of Pennsylvania | PA | $108,743 | $148,970 |
+6 | Johns Hopkins University | MD | – | $148,240 |
+7 | University of North Carolina at Chapel Hill | NC | $88,182 | $147,870 |
+8 | Emory University | GA | $87,830 | $137,599 |
+9 | Stevens Institute of Technology | NJ | $78,620 | $135,207 |
+10 | Georgetown University | DC | – | $134,123 |
+11 | William & Mary | VA | $84,722 | $125,639 |
+12 | Boston College | MA | $75,464 | $125,184 |
+13 | Brigham Young University | UT | $75,525 | $124,983 |
+14 | Franklin and Marshall College | PA | $70,650 | $122,449 |
+15 | Babson College | MA | $75,834 | $121,878 |
+16 | City University of Seattle | WA | $81,614 | $119,045 |
+17 | Boston University | MA | $77,263 | $118,536 |
+18 | University of Illinois Urbana-Champaign | IL | $75,767 | $118,428 |
+19 | Bismarck State College | ND | $113,408 | $117,244 |
+20 | University of Southern California | CA | $75,082 | $115,806 |
+21 | University of Richmond | VA | $79,080 | $115,661 |
+22 | Lehigh University | PA | – | $114,727 |
+23 | Bucknell University | PA | – | $114,432 |
+24 | Southern Methodist University | TX | $70,326 | $114,171 |
+25 | California Polytechnic State University-San Luis Obispo | CA | $73,444 | $113,339 |
+## Pay by major, all US schools
+Medians for bachelor’s grads nationwide, highest first.
+Major | 1 year out | 5 years out | Middle half, 5 years out |
+Computer science | $80,182 | $116,280 | $80,794–$166,097 |
+Statistics | $68,688 | $99,165 | $68,662–$137,585 |
+Computer and information science | $70,762 | $98,966 | $67,943–$139,103 |
+Applied math | $66,131 | $97,431 | $64,871–$136,997 |
+Finance | $63,115 | $89,719 | $64,793–$122,916 |
+Economics | $60,917 | $89,628 | $62,999–$127,707 |
+Management science | $68,249 | $89,075 | $63,247–$121,005 |
+Managerial economics | $56,982 | $84,668 | $58,940–$117,233 |
+Accounting | $60,798 | $80,105 | $58,151–$104,109 |
+Math | $52,843 | $73,886 | $51,505–$106,095 |
+General business | $54,795 | $72,160 | $50,243–$101,639 |
+Business administration | $55,206 | $71,390 | $49,172–$99,142 |
+Political science | $43,306 | $69,240 | $48,653–$95,120 |
+History | $38,156 | $54,018 | $38,981–$72,060 |
+## How to read these numbers
+- Who is counted: grads who got federal student aid, were working and were not in school that year. Students who paid without federal aid are missing, and that share is large at some private schools.
+- Which classes: “1 year out” is the classes of 2021 and 2022. “5 years out” is the classes of 2017 and 2018. They are different people, so don’t read the gap as one person’s raise.
+- What counts as pay: wages, deferred pay and self-employment income from tax records, in 2024 dollars.
+- Every job is included: these are all finance grads, not just bankers. For banker pay, see investment banking pay by level.
+- Ranking: by five-year median. Campuses that share one federal ID are counted once.
+## Common questions
+Which college has the highest paid finance majors?
+The University of Pennsylvania. Its finance grads earned a median $228,201 five years after graduating, ahead of Washington University in St Louis at $206,525.
+How much do finance majors make?
+The US median is $63,115 one year after a bachelor’s degree and $89,719 five years after. At five years, the middle half earn $64,793 to $122,916.
+Which public university has the highest paid finance majors?
+University of Texas at Austin, at $140,429 five years out. Next are University of Illinois Urbana-Champaign ($134,215) and University of Maryland-College Park ($125,324).
+Do finance majors earn more than economics majors?
+They are close. Finance grads earn a median $89,719 five years out and economics grads $89,628. The school you attend moves the number far more than the choice between the two.
+Why isn’t my school on the list?
+The government hides small groups to protect privacy, and some schools file finance under a general business degree. Michigan, Berkeley and NYU are examples: look for them in the business and economics tables.
+Your school sets the starting line. Interview skill gets the offer. Practice real questions in 5-minute levels, free.
+Start training free →
+Source: US Department of Education, College Scorecard, field of study data, October 2026 release.
 
 ---
 
@@ -1582,7 +2241,7 @@ What free cash flow is, the formulas for levered and unlevered free cash flow, a
 
 M&A Prep › Guides
 Free cash flow explained simply
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 Free cash flow is the cash a company has left after paying to run and maintain the business. It's the money that could go to investors.
 Bankers care about it because a company is worth the cash it can produce in the future.
 ### Short answer
@@ -1649,6 +2308,9 @@ If depreciation goes up by $10, how does free cash flow change?
 With a 25% tax rate, free cash flow rises by $2.50: net income falls $7.50, but you add back the full $10 of depreciation.
 Learn it in 5-minute levels and practice real interview questions, free.
 Start training free →
+## Sources
+- Aswath Damodaran, NYU Stern: Financial Ratios and Measures: free cash flow to the firm (before debt payments) and to equity (after them)
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -1925,9 +2587,6 @@ What follow-up questions will I get?
 Expect "Why now?", "What if interest rates rise?", "What would make you wrong?" and "How does it compare to its competitors?" More in hedge fund interview questions.
 Practice pitching and follow-up questions in M&A Prep. Free to start.
 Practice now →
-Free Excel sheet for your pitch
-Stock Pitch Lite: type 3 numbers, get bear / base / bull price targets. Free.
-Get it free → On our store, Blue Chip Financial.
 
 ---
 
@@ -2444,9 +3103,9 @@ What 2026 investment banking summer analysts are paid: about $110,000 annualized
 
 M&A Prep › Guides
 Investment banking internship salary (2026 summer analyst pay)
-Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 31, 2026 · Written and reviewed by the M&A Prep team
 Short answer: at large US investment banks, a 2026 summer analyst is paid at an annualized rate of about $110,000 (roughly $52.89 an hour). That is the same base as a first-year full-time analyst. Some middle-market and regional banks post lower rates, around $30-45 an hour.
-Every number below comes from a bank's own 2026 job posting (US pay-transparency laws make banks list pay). Bonuses are not part of intern pay.
+Bank pay below comes from the banks' own job postings (US pay-transparency laws make banks list pay). Bonuses are not part of intern pay.
 ## 2026 summer analyst pay by bank
 Bank (New York) | Posted 2026 pay | About per year |
 Morgan Stanley | $52.89 / hour | ~$110,000* |
@@ -2456,6 +3115,15 @@ Santander CIB | $52.88 / hour | ~$110,000* |
 TD Securities | $30-45 / hour | ~$62,000-94,000* |
 Intrepid (MUFG middle market) | $33 / hour (typical) | ~$69,000* |
 *Our math: hourly rate × 40 hours × 52 weeks. Interns are paid only for the weeks of the program, and paid hours and overtime rules vary by bank.
+## Summer 2027 and 2028 postings
+Banks post the next class more than a year ahead, so the newest pay numbers are already out. The base has barely moved at the large banks we checked, and one elite boutique lists more.
+Bank | Class | Posted pay | Per week* |
+Evercore, New York (equity capital markets) | Summer 2028 | $120,000 annualized | $2,308 |
+Citi, New York | Summer 2028 | $110,000 annualized | $2,115 |
+Wells Fargo, New York and Charlotte | Summer 2028 | $2,115 a week | $2,115 |
+Morgan Stanley, US | Summer 2027 | $52.89 / hour | $2,116 (40 hours) |
+*Our math: annual rate ÷ 52, or hourly rate × 40. Before tax.
+Citi and Wells Fargo both list a 10-week program. Ten weeks at $2,115 is $21,150 before tax. For comparison, NACE puts the average for paid bachelor's-level interns in all industries at $23.35 an hour, less than half the big-bank rate.
 ## Intern pay vs. full-time analyst pay
 The intern rate matches the first-year base. J.P. Morgan's 2026 full-time IB analyst posting lists $110,000 in New York, Boston, Chicago, San Francisco and Los Angeles, and Citi's lists $110,000 inside a $110,000-135,000 range. Full-time analysts also earn a year-end bonus, which interns don't. BBVA's 2026 full-time analyst range in New York is $90,000-100,000, so smaller and non-US banks can sit below the big-bank number.
 See every level after analyst on our investment banking pay chart.
@@ -2486,6 +3154,11 @@ The base rate is the same at large banks ($110,000 in 2026 postings from J.P. Mo
 - J.P. Morgan 2026 IB Full-Time Analyst posting, via Tech:NYC jobs · checked Dec 18, 2026
 - Citi 2026 IB Full-Time Analyst posting, via Tech:NYC jobs · checked Dec 18, 2026
 - BBVA 2026 CIB USA Analyst posting, via Built In · checked Dec 18, 2026
+- Evercore 2028 Equity Capital Markets Summer Analyst posting · checked Dec 31, 2026
+- Citi 2028 IB Summer Analyst posting · checked Dec 31, 2026
+- Wells Fargo 2028 IB Summer Internship posting · checked Dec 31, 2026
+- Morgan Stanley 2027 IB Summer Analyst posting, via AnitaB · checked Dec 31, 2026
+- NACE, 2026 Internship and Co-op Report · checked Dec 31, 2026
 
 ---
 
@@ -2633,14 +3306,15 @@ If you want a summer 2028 investment banking internship, recruiting runs through
 
 M&A Prep › Guides
 Investment banking recruiting in sophomore year: the January 2027 plan for summer 2028
-Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 31, 2026 · Written and reviewed by the M&A Prep team
 Short answer: if you're a sophomore aiming for a summer 2028 investment banking internship, recruiting is happening now. Tufts' career center reports that a majority of large banks now recruit during the winter and spring of sophomore year, with some deadlines as early as December or January, about 18 months before the internship.
 Below: what career offices and news outlets have reported, the sophomore programs we could confirm, and a January plan. Bank dates change every year, so always check each bank's own careers page.
 ## How early recruiting runs now
 - Sophomore winter and spring. Tufts Career Center (Dec 7, 2026): firms are taking applications from current sophomores for summer 2028, with deadlines as early as December or January.
 - Boutiques can go first. Yale's career office (Sep 2026) says some boutique banks opened summer 2028 applications as early as September or October 2026.
 - Not every bank opens at once. In December 2025, eFinancialCareers reported that Goldman Sachs and JPMorgan had no 2027 internships open yet, while Perella Weinberg and Raine were open and Rothschild's deadline was January 1.
-- Goldman's last two openings were mid-August. Goldman opened summer 2026 applications on Aug 15, 2025 (eFinancialCareers), and opportunities starting in 2027 on Aug 15, 2026 (Northeastern Career Design).
+- Goldman opens January 1, 2027 for some businesses. Its 2028 Summer Analyst page says applications for "select businesses" open that day, so check there whether investment banking is one of them. Its last two openings came later in the year: Aug 15, 2025 for summer 2026 (eFinancialCareers) and Aug 15, 2026 for opportunities starting in 2027 (Northeastern Career Design).
+- Citi is open now in New York. Citi posted its summer 2028 investment banking analyst role on Dec 1, 2026 and expects to close it Feb 1, 2027. It is for students graduating between December 2028 and June 2029.
 ## Sophomore programs to know
 Program | What we could confirm |
 Citi Early Identification | For US sophomores. Three weeks, in December or March; applications open in November (December session) and February (March session). |
@@ -2648,7 +3322,7 @@ Morgan Stanley Early Insights | Two-week virtual series in January; the 2025 cyc
 Goldman Sachs Emerging Leaders Series | For sophomores; the 2026-27 cycle closed Oct 4, 2026 (reported by FE Training). Watch for next year's. |
 Early-insight programs are often a path into the summer analyst process. Many banks run them; these are the ones we could confirm from a public source.
 ## A January plan, week by week
-- Week 1: Lists. Pick 20-30 banks across bulge bracket, elite boutique and middle market. Check each careers page for summer 2028 or sophomore programs and note deadlines. Our recruiting timeline calculator helps.
+- Week 1: Lists. Pick 20-30 banks across bulge bracket, elite boutique and middle market. Check each careers page for summer 2028 or sophomore programs and note deadlines. Start with Goldman Sachs (January 1) and Citi New York (closes around February 1). Our recruiting timeline calculator helps.
 - Week 2: Resume and story. One page, finance-format resume. Draft your "why banking" answer.
 - Week 3: Networking. Email alumni at target banks (email generator, networking guide). Aim for a few calls a week.
 - Week 4: Technicals. Accounting first, then valuation. Accounting and DCF questions. Practice daily, out loud.
@@ -2666,6 +3340,8 @@ Short programs for sophomores, such as Citi Early Identification and Morgan Stan
 Is it too late if I'm starting in January?
 No. Many large banks recruit through sophomore spring. Use January to set your list, resume, networking and technicals.
 ## Sources
+- Goldman Sachs: 2028 Summer Analyst Program, Americas · checked Dec 31, 2026
+- Citi: Investment Banking Summer Analyst, New York, 2028 · posted Dec 1, 2026, checked Dec 31, 2026
 - Tufts Career Center: Early recruiting cycle for summer 2028 finance internships · Dec 7, 2026
 - Yale OCS: Investment banking summer internship overview for sophomores · Sep 28, 2026
 - eFinancialCareers: Which bank internships are open for 2027 · Dec 12, 2025
@@ -2881,7 +3557,7 @@ How bankers value a company for an IPO, set the price, size the raise and work o
 
 M&A Prep › Guides
 How an IPO is valued and priced: the IPO model explained
-Updated Dec 7, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 An initial public offering (IPO) is when a private company sells shares to the public for the first time and lists on a stock exchange.
 An IPO model answers three questions: what is the company worth, how many shares get sold, and at what price.
 ### Short answer
@@ -2932,6 +3608,10 @@ What is a greenshoe option?
 An option for the underwriters to sell up to 15% more shares than planned if demand is strong, which also helps support the price after the IPO.
 Learn it in 5-minute levels and practice real interview questions, free.
 Start training free →
+## Sources
+- SEC Investor.gov: Initial Public Offering (IPO): what an IPO is
+- U.S. Bureau of Labor Statistics: Securities, Commodities, and Financial Services Sales Agents: bankers' job of estimating what the company is worth
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -3137,7 +3817,7 @@ How a leveraged buyout works, what makes a good LBO candidate, and a step-by-ste
 
 M&A Prep › Guides
 LBO interview questions and a worked paper LBO
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 In a leveraged buyout, a private equity firm buys a company using a lot of borrowed money. The company's own cash flow pays the debt down, and the sponsor earns its return when it sells. Returns come from three levers: EBITDA growth, multiple expansion and debt paydown.
 Worked example: buy $100 of EBITDA at 10x ($1,000), funded with $600 of debt and $400 of equity. In five years EBITDA is $150, you exit at 10x ($1,500), and debt is down to $300. Exit equity is $1,500 − $300 = $1,200, so MOIC is $1,200 ÷ $400 = 3.0x and IRR is about 25%.
 ### Short answer
@@ -3299,7 +3979,7 @@ How long/short equity hedge funds work: short selling, gross vs. net exposure, a
 
 M&A Prep › Guides
 Long/short equity explained: short selling, gross and net exposure
-Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 Long/short equity is one of the most common hedge fund strategies (see what is a hedge fund). Interviewers expect you to explain short selling and exposure clearly.
 All numbers below are illustrative.
 ### Short answer
@@ -3343,6 +4023,10 @@ No. A market-neutral book still has stock-picking risk: if your longs fall and y
 Start with the main guide: What is a hedge fund? Explained simply.
 Practice these questions with instant feedback, free.
 Start training
+## Sources
+- SEC Investor.gov: Short Sales: how a short sale makes or loses money
+- SEC Investor.gov: Hedge Funds: hedge funds' use of leverage and short selling
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -4070,7 +4754,7 @@ A simple comparison of private equity and hedge funds: what they invest in, how 
 
 M&A Prep › Guides
 Private equity vs. hedge funds: what's the difference?
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 Private equity and hedge funds are both investment firms that many students dream of joining, and people often mix them up. They work very differently.
 Here is a plain-English comparison.
 ### Short answer
@@ -4139,6 +4823,10 @@ Which has more job security, PE or a hedge fund?
 Usually PE. Its money is locked up for years, while hedge fund investors can pull money after bad performance, which can shrink teams quickly.
 Practice LBO math, stock pitches and market questions, free.
 Start training free →
+## Sources
+- SEC Investor.gov: Private Equity Funds: private equity's long holding periods and controlling stakes
+- SEC Investor.gov: Hedge Funds: hedge fund strategies, fees and lock-ups
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -4148,7 +4836,7 @@ Private equity vs. venture capital: company stage, ownership, use of debt, how r
 
 M&A Prep › Guides
 Private equity vs. venture capital: the real differences
-Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 Both invest private money in private companies. Almost everything else differs: the companies, the math and the skills.
 If you're comparing PE with banking, start with PE vs IB.
 ### Short answer
@@ -4195,6 +4883,9 @@ Both are competitive. PE has a more structured path through banking. VC hiring i
 Start with the main guide: Private equity vs. investment banking, explained simply.
 Practice these questions with instant feedback, free.
 Start training
+## Sources
+- Kaplan and Strömberg, NBER: Leveraged Buyouts and Private Equity: buyout firms buy control of mature companies; venture firms back young ones and usually don't take control
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -4401,7 +5092,7 @@ Chapter 11 vs Chapter 7, recovery waterfalls, the fulcrum security, liability ma
 
 M&A Prep › Guides
 Restructuring interview questions
-Updated Nov 17, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 Restructuring (RX) bankers advise companies, or their creditors, when a company has more debt than it can handle. Interviews test how bankruptcy works, who gets paid in what order, and how to value a distressed business.
 Learn the capital stack (secured debt, then unsecured, then equity), how to run a recovery waterfall and why the fulcrum security, the class where value runs out, usually ends up owning the company.
 ### Short answer
@@ -4824,7 +5515,7 @@ What valuation multiples are, how EV/EBITDA, EV/Revenue and P/E work, which to u
 
 M&A Prep › Guides
 Valuation multiples explained: EV/EBITDA, P/E and more
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 A multiple compares a company's value to one of its numbers, like profit. It's how bankers quickly say whether something is cheap or expensive.
 If similar companies sell for 10x their EBITDA, a company with $50M of EBITDA might be worth about $500M.
 ### Short answer
@@ -4866,6 +5557,22 @@ Always compare like with like: LTM against LTM, NTM against NTM.
 - Margins and returns: more profit per dollar of sales usually earns more.
 - Risk: steadier, more predictable businesses usually trade higher.
 - Capital needs: a company that must spend heavily to grow is worth less per dollar of EBITDA.
+## EV/EBITDA multiples by industry
+In January 2026, US companies outside financials traded at about 17x EBITDA overall. Semiconductors were near 35x and oil and gas producers near 5x.
+Industry (US) | EV/EBITDA |
+Semiconductor | 34.8x |
+Software (System & Application) | 24.5x |
+Aerospace/Defense | 21.6x |
+Healthcare Products | 19.8x |
+Restaurant/Dining | 17.5x |
+Machinery | 16.2x |
+Steel | 11.6x |
+Trucking | 10.4x |
+Retail (Grocery and Food) | 8.9x |
+Telecom. Services | 6.5x |
+Oil/Gas (Production and Exploration) | 5.2x |
+Total Market (without financials) | 16.9x |
+Source: Aswath Damodaran, NYU Stern, data as of January 2026, companies with positive EBITDA only. Multiples move with the market, so check current comps before an interview.
 ## Trading comps vs. precedent transactions
 | Trading comps | Precedent transactions |
 Based on | Current public market prices | Prices paid to buy whole companies |
@@ -4878,7 +5585,7 @@ Weakness | Markets can be too high or low today | Old deals may reflect differen
 - Using EV/EBITDA when EBITDA is negative. Use EV/revenue instead.
 ## Common questions
 What is a good EV/EBITDA multiple?
-A good EV/EBITDA multiple depends on the industry. Fast-growing tech companies trade at much higher multiples than slow-growing industries.
+It depends on the industry. In January 2026, US companies outside financials traded at about 17x overall, from about 5x for oil and gas producers to about 35x for semiconductors (NYU Stern data). Compare a company with its own peers, not the whole market.
 Why can't you use EV / net income?
 Net income is after interest, so it only belongs to shareholders. It doesn't match enterprise value, which includes debt holders.
 What are trading comps?
@@ -4891,6 +5598,10 @@ What multiple do you use if EBITDA is negative?
 Use EV/revenue, or an industry metric such as value per subscriber, since a multiple of a negative number has no meaning.
 Learn it in 5-minute levels and practice real interview questions, free.
 Start training free →
+## Sources
+- Aswath Damodaran, NYU Stern: Enterprise Value Multiples by Sector (US), January 2026: the industry table on this page
+- Aswath Damodaran, NYU Stern: Financial Ratios and Measures: how EV/EBITDA is built and why cash is netted out
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -4900,7 +5611,7 @@ What WACC (weighted average cost of capital) means, the formula, a worked exampl
 
 M&A Prep › Guides
 WACC explained simply
-Updated Dec 18, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 WACC is the average return a company has to pay the people who fund it: its lenders (debt) and its owners (equity). It's weighted by how much of each the company uses.
 In a DCF, WACC is the discount rate. A higher WACC means future cash is worth less today.
 ### Short answer
@@ -4925,6 +5636,21 @@ Weights | Target or market-value mix of debt and equity | Use market values, not
 - Higher interest rates raise both the cost of debt and the risk-free rate, so WACC rises and DCF value falls.
 - Adding some debt usually lowers WACC because debt is cheaper and interest is tax-deductible.
 - Too much debt raises the risk of distress, which pushes both the cost of debt and the cost of equity up.
+## Typical WACC by industry
+In January 2026, the cost of capital for US companies outside financials was about 7.7% overall. Utilities were near 4.4% and semiconductors near 10.6%.
+Industry (US) | Cost of capital |
+Semiconductor | 10.55% |
+Software (System & Application) | 9.34% |
+Drugs (Pharmaceutical) | 7.85% |
+Machinery | 7.70% |
+Aerospace/Defense | 7.60% |
+Retail (Grocery and Food) | 7.24% |
+Restaurant/Dining | 7.16% |
+Oil/Gas (Production and Exploration) | 6.25% |
+Telecom. Services | 5.39% |
+Utility (General) | 4.36% |
+Total Market (without financials) | 7.72% |
+Source: Aswath Damodaran, NYU Stern, data as of January 2026. These are industry averages; a single company's WACC depends on its own beta, debt and tax rate.
 ## Unlevering and relevering beta, step by step
 You can't just use a peer's beta. Each peer has its own debt load, and debt makes equity riskier. So you strip the debt out of each peer's beta (unlever), average the results, then add back the target's own debt (relever).
 ### The two formulas
@@ -4980,6 +5706,10 @@ What discount rate do you use for levered free cash flow?
 The cost of equity, because levered free cash flow belongs only to shareholders. It gives equity value, not enterprise value.
 Learn it in 5-minute levels and practice real interview questions, free.
 Start training free →
+## Sources
+- Aswath Damodaran, NYU Stern: Cost of Equity and Capital (US), January 2026: the industry table on this page
+- Aswath Damodaran, NYU Stern: Financial Ratios and Measures: the cost of capital, cost of equity and after-tax cost of debt formulas
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -5142,7 +5872,7 @@ What hedge funds are, how they invest and make money, the main strategies, and h
 
 M&A Prep › Guides
 What is a hedge fund? Explained simply
-Updated Dec 7, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 A hedge fund is an investment fund that pools money from wealthy people and institutions and tries to earn strong returns in any market, up or down.
 Unlike a normal mutual fund, hedge funds can bet on stocks falling (short selling), use borrowed money and trade almost anything.
 ### Short answer
@@ -5226,6 +5956,9 @@ What is the difference between gross and net exposure?
 Gross exposure adds longs and shorts together. Net exposure subtracts shorts from longs. A fund with equal longs and shorts has high gross but zero net exposure.
 Learn it in 5-minute levels and practice real interview questions, free.
 Start training free →
+## Sources
+- SEC Investor.gov: Hedge Funds: what hedge funds do, who can invest, and typical fees of 1 to 2 percent of assets plus 15 to 20 percent of profits
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -5280,7 +6013,7 @@ What a leveraged buyout is, why private equity firms use debt, and a simple step
 
 M&A Prep › Guides
 What is an LBO? A simple explanation with an example
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 A leveraged buyout (LBO) is when an investor, usually a private equity firm, buys a company using mostly borrowed money. The company's own cash flow pays down that debt over time.
 It's like buying a rental house with a mortgage: the rent pays the loan, and when you sell, you keep the gain.
 ### Short answer
@@ -5341,6 +6074,10 @@ What are the three ways an LBO makes money?
 Growing EBITDA, paying down debt with the company's cash flow, and selling at a higher multiple than the purchase multiple.
 Learn it in 5-minute levels and practice real interview questions, free.
 Start training free →
+## Sources
+- Kaplan and Strömberg, NBER: Leveraged Buyouts and Private Equity: what an LBO is, and debt at 60 to 90 percent of a typical deal (2008 paper)
+- U.S. GAO: Private Equity, Recent Growth in Leveraged Buyouts (PDF): how a buyout is financed; the average 2005 deal used 66 percent debt and 34 percent equity
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -5350,7 +6087,7 @@ What EBITDA means, how to calculate it, why bankers and investors use it so much
 
 M&A Prep › Guides
 What is EBITDA? Simple definition and example
-Updated Dec 8, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 EBITDA stands for Earnings Before Interest, Taxes, Depreciation and Amortization. It's a quick way to measure how much money a company's core business makes.
 It ignores how the company is financed (interest), taxes, and non-cash costs (depreciation and amortization), so it's easier to compare companies.
 ### Short answer
@@ -5420,6 +6157,10 @@ Why use EV/EBITDA instead of P/E?
 EBITDA is before interest, so it compares companies with different debt levels on equal terms. Enterprise value matches it because both include debt and equity holders.
 Learn it in 5-minute levels and practice real interview questions, free.
 Start training free →
+## Sources
+- SEC staff guidance: Non-GAAP Financial Measures: the definition of EBITDA, that “earnings” means net income, and why changed versions must be called Adjusted EBITDA
+- Aswath Damodaran, NYU Stern: Financial Ratios and Measures: why EBITDA is only a rough stand-in for cash flow
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -5485,7 +6226,7 @@ What private equity is, how PE firms and funds work, the main types of PE, how a
 
 M&A Prep › Guides
 What is private equity? How private equity firms work
-Updated Dec 7, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 23, 2026 · Written and reviewed by the M&A Prep team
 Private equity (PE) is money that buys whole companies, or big stakes in them, outside the stock market. A private equity firm raises that money from big investors like pension funds and universities, buys companies, tries to make them more valuable over about 3 to 7 years, and then sells them for a profit.
 Famous PE firms include Blackstone, KKR, Apollo and Carlyle.
 ### Short answer
@@ -5602,6 +6343,11 @@ What is the difference between DPI and TVPI?
 DPI counts only cash already returned to investors. TVPI adds the estimated value of companies the fund still owns.
 Learn it in 5-minute levels and practice real interview questions, free.
 Start training free →
+## Sources
+- SEC Investor.gov: Private Equity Funds: what a private equity fund does, who can invest and why the money is tied up
+- Congressional Research Service: Private Equity and Capital Markets Policy: how buyouts use debt
+- Kaplan and Strömberg, NBER: Leveraged Buyouts and Private Equity: what an LBO is, and debt at 60 to 90 percent of a typical deal (2008 paper)
+Links checked Dec 23, 2026. New to a term? See the finance glossary.
 
 ---
 
@@ -5611,7 +6357,7 @@ Placement rates, starting pay, finance hiring and the banks that recruit at 12 u
 
 M&A Prep › Guides
 Where business school grads go: placement, pay and finance hiring by school
-Updated Nov 29, 2026 · Written and reviewed by the M&A Prep team
+Updated Dec 29, 2026 · Written and reviewed by the M&A Prep team
 Where do business school grads actually end up? We pulled each school's own outcomes report and put the numbers side by side: how many grads land jobs, what they earn, how many go into finance, and which banks hire them.
 ### Key takeaways
 - Every school here reports 84% or more of grads with a job or next step.
@@ -5633,6 +6379,7 @@ Rutgers Business School (New Brunswick) | 2025 | 84% within 3 months | Not repor
 Notre Dame Mendoza | 2022 | 85% employed | Not reported | Not reported | Not named | report |
 DePauw (all majors) | 2025 | 93% reached their desired outcome | Not reported | Not reported | None in top 10 | report |
 "Not reported" means the school's report didn't include that number. We left it blank rather than guess. Ohio State Fisher isn't listed yet because its public page doesn't report a comparable placement rate or salary.
+School not here? See finance major salary at 411 schools, ranked from federal data.
 ## How to read these numbers
 - "Placed" isn't the same everywhere. Some schools count only grads who were looking for a job (that pushes the number up); others count everyone.
 - Median vs. average. A median is the middle salary. An average gets pulled up by a few big offers, like investment banking.

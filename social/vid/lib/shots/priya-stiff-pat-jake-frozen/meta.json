@@ -1,0 +1,24 @@
+{
+ "name": "priya-stiff-pat-jake-frozen",
+ "tags": [
+  "office",
+  "night",
+  "conference",
+  "priya",
+  "vp",
+  "awkward",
+  "pat",
+  "compliment",
+  "frozen"
+ ],
+ "jake": true,
+ "note": "Priya slowly raises a stiff hand to Jake, who freezes. New engine (FastWan), seed 7.",
+ "frames": 70,
+ "source": "../../../../../../tmp/claude-0/s/607946617865/scratchpad/ep10/shots/d_pat",
+ "prompt": "He stands on the right in a bright glass-walled bank conference room at night, bright ceiling lights, paper coffee cups on the table, in a white shirt and navy tie, hugging a stack of white papers. On the left, facing him, stands Priya, a woman in her late thirties with sleek black hair in a low bun, brown skin, gold stud earrings and a charcoal blazer over a cream blouse",
+ "motion": "Priya slowly looks him up and down with a serious face. Then she stiffly raises one hand and gives his shoulder two short pats. He freezes, leans back a little and his eyes follow her hand. The camera holds still",
+ "kind": "ltx",
+ "jake_id": 0.953,
+ "engine": "wan",
+ "added": "2026-12-27"
+}

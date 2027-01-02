@@ -1,0 +1,26 @@
+{
+ "ep": 17,
+ "slug": "the-silence",
+ "hook_card": "His dad asked him one question. He couldn't answer.",
+ "narration": "Three a.m. A hospital tray. A comps table. The elder wakes up and watches. The elder asks the question the young one has been avoiding.",
+ "lines": [
+  {
+   "who": "jake",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "It's comps. You value a company by looking at its neighbors."
+  },
+  {
+   "who": "dad",
+   "voice_id": "8vYCG1Q6bAbJWXdRuCIr",
+   "text": "Like houses on a street. Got it."
+  },
+  {
+   "who": "dad",
+   "voice_id": "8vYCG1Q6bAbJWXdRuCIr",
+   "text": "I drove twenty-five years so you wouldn't have to do something you don't love. Do you love it?"
+  }
+ ],
+ "narrator_voice_id": "CJlEMfhTiz6ruIfdcWB8",
+ "caption_question": "would you do your major if it paid nothing?",
+ "status": "pre-written + pre-voiced Dec 27 by HERMES (Bekir ask). KUBRICK: shot list, stills, build, ratchet as usual; rewrite freely if a better joke lands (then record again)."
+}

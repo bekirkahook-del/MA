@@ -1,0 +1,55 @@
+{
+ "key": "school-17",
+ "format": "list",
+ "layout": "school",
+ "hook": "TOP 25 BUSINESS SCHOOLS",
+ "school": {
+  "rank": 17,
+  "logo": "utexas.edu",
+  "name": "Texas"
+ },
+ "axes": [
+  "Teaching money per student",
+  "Pay, year 5",
+  "Average SAT",
+  "Graduation rate",
+  "Students per professor",
+  "Price after aid",
+  "Acceptance rate",
+  "Pay, year 1"
+ ],
+ "of": 25,
+ "formulas": "4 million",
+ "schools": 458,
+ "rows": [
+  {
+   "rank": 17,
+   "logo": "utexas.edu",
+   "name": "Texas",
+   "avg": "19.2",
+   "cells": [
+    "$20K",
+    "$120K",
+    "1,395",
+    "89%",
+    "18",
+    "$19K",
+    "27%",
+    "$79K"
+   ],
+   "place": [
+    20,
+    20,
+    25,
+    16,
+    23,
+    8,
+    17,
+    17
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/millions.py",
+ "sourceLine": "Closer to the edge = better place among our top 25. Undergrad. Pay: business majors with federal aid, year 1 and 5 after college. Price: in-state for public schools. Data: U.S. Dept. of Education.",
+ "caption": "No. 17: Texas. Best stat: price after aid, 8th of our 25. Weakest: SAT scores, 25th. Fair or robbed? No. 16 is next.\n\n#utaustin #businessschool #college #finance"
+}

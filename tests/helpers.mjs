@@ -2,7 +2,7 @@
 // can be exercised end to end without any network or real keys.
 export const J = (s, b) => new Response(b === undefined ? null : JSON.stringify(b), { status: s, headers: { "content-type": "application/json" } });
 
-export function installBackend({ users = {}, rpc = true, stripeSub = null, anthropicText = '{"ok":true}' } = {}) {
+export function installBackend({ users = {}, rpc = true, stripeSub = null, anthropicText = '{"ok":true}', anthropic = null } = {}) {
   const docs = new Map(), calls = [];
   const put = (col, id, uid, data) => docs.set(`${col}|${id}`, { col, id, uid: uid ?? null, data });
   globalThis.fetch = async (url, opts = {}) => {
@@ -36,9 +36,16 @@ export function installBackend({ users = {}, rpc = true, stripeSub = null, anthr
           if (String((opts.headers || {}).Prefer || "").includes("ignore-duplicates") && docs.has(`${b.col}|${b.id}`)) return J(201, []); // first writer wins
           put(b.col, b.id, b.uid, b.data); return J(201, []);
         }
+        if (method === "PATCH") { // honours data->>field=eq.value, like PostgREST
+          const jf = [...q.entries()].filter(([k]) => k.startsWith("data->>"));
+          const hit = [...docs.values()].filter((d) => d.col === col && d.id === id && jf.every(([k, v]) => String((d.data || {})[k.slice(7)]) === v.replace(/^eq\./, "")));
+          hit.forEach((d) => Object.assign(d, JSON.parse(opts.body)));
+          return J(200, hit.map((d) => ({ id: d.id, data: d.data })));
+        }
         if (method === "DELETE") { for (const [k, d] of docs) if (d.col === col) docs.delete(k); return J(204); }
       }
     }
+    if (u.hostname === "api.anthropic.com" && anthropic) return anthropic(); // a test can script failures
     if (u.hostname === "api.anthropic.com") return J(200, { content: [{ type: "text", text: anthropicText }] });
     if (u.hostname === "api.stripe.com") return J(200, stripeSub || { status: "active", current_period_end: Math.floor(Date.now() / 1000) + 30 * 86400 });
     throw new Error("unexpected network call: " + url);
@@ -49,4 +56,5 @@ export function installBackend({ users = {}, rpc = true, stripeSub = null, anthr
 export const UID = (n) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 export const user = (n, over = {}) => ({ id: UID(n), email: `u${n}@example.com`, email_confirmed_at: "2026-11-01T00:00:00Z", created_at: "2026-10-01T00:00:00Z", ...over });
 export const post = (path, body, token, extra = {}) => new Request("https://mnaprep.com/.netlify/functions/" + path, { method: "POST", headers: { "content-type": "application/json", ...(token ? { authorization: "Bearer " + token } : {}), ...extra }, body: typeof body === "string" ? body : JSON.stringify(body ?? {}) });
-export const setEnv = () => { Object.assign(process.env, { SUPABASE_SERVICE_ROLE_KEY: "sb_secret_testkey", STRIPE_SECRET_KEY: "sk_test_x", ANTHROPIC_API_KEY: "ak_test" }); delete process.env.SUPABASE_SERVICE_ROLE_KEY_good; };
+let keyNo = 0; // a refused AI key is remembered by the running copy, so every test gets its own
+export const setEnv = () => { Object.assign(process.env, { SUPABASE_SERVICE_ROLE_KEY: "sb_secret_testkey", STRIPE_SECRET_KEY: "sk_test_x", ANTHROPIC_API_KEY: "ak_test" + ++keyNo }); delete process.env.SUPABASE_SERVICE_ROLE_KEY_good; };

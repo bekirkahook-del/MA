@@ -1,0 +1,7 @@
+# Dec 28 V2b: IB pay at every level (gs-ib-pay-ladder), ATHENA. SCHEDULED Dec 29 8:00 PM (slot moved twice)
+- ORDERS 3 (pay video, IG reels 1.9x). Script by ZEUS; every number re-checked on mnaprep.com/tools/investment-banking-pay/ (Prospect Rock Partners 2025 IB Compensation Report, 866 responses): Analyst 1 ~$160K; Associate 1 $280K bulge / $400K elite boutique; VP 1 $525K (page note: New York median); ED $878K bulge; MD 4+ yrs $1.6M bulge and boutique.
+- Graphics: ZEUS's 10 color placeholders replaced by 7 typed rankboard boards (hidden ladder filling bottom-up, number revealed on its spoken word, MD row gold); stills: frozen-finger-raised opener (B3 swap), eye-twitch on "Same Excel.", cheer end card.
+- Voice: 1 Liam take, 238 cr. Preflight 100. QA ALL PASS. Build b54aa9de.
+- Judge 1: 95 (D1: TTS says "mnaprep" so the URL is clear only on screen; board scale changes between beats; two A1 rows take a second).
+- Posting: judged Dec 28 05:16 ET, hosted, but a worker restart before the first create lost the Dec 28 6 PM slot; the next run (Dec 29 05:11) re-planned for Dec 29 6 PM, then another 13 h restart lost that too. Scheduled Dec 29 18:3x ET for the next free window: TikTok 493146857 8:00 PM, IG REEL 493147985 + FB REEL 493148794 8:10 PM.
+- Improve: spell the CTA "M and A Prep dot com" (ZEUS already moved preflight F2 to it); keep the board at one size across reveals (rankboard fit() shrinks rows as text grows; pin rh for a sequence).

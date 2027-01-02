@@ -1,0 +1,26 @@
+{
+ "name": "jake-priya-tyler-speakerphone-hush",
+ "tags": [
+  "office",
+  "night",
+  "conference",
+  "speakerphone",
+  "tension",
+  "tyler",
+  "priya",
+  "signing",
+  "pen",
+  "wait",
+  "push"
+ ],
+ "jake": true,
+ "note": "All three stare at the speakerphone; the camera drifts in on Jake. New engine, seed 7.",
+ "frames": 54,
+ "source": "../../../../../../tmp/claude-0/s/607946617865/scratchpad/ep10/shots/b_hover",
+ "prompt": "He sits in the middle of a long table in a bright glass-walled bank conference room at night, bright ceiling lights, paper coffee cups on the table, in a white shirt and navy tie. On the right sits Priya, a woman in her late thirties with sleek black hair in a low bun, brown skin, gold stud earrings and a charcoal blazer over a cream blouse. On the left a tired man with messy sandy blond hair, stubble, a light blue shirt and a burgundy tie rests his cheek on his hand",
+ "motion": "They all hold their breath and stare at the speakerphone on the table. He slowly leans in closer, his pen trembles above the page, his eyes grow wider and he gulps. The blond man's eyes slowly fall shut and his head slips off his hand. The camera holds still",
+ "kind": "ltx",
+ "jake_id": 0.904,
+ "engine": "wan",
+ "added": "2026-12-27"
+}

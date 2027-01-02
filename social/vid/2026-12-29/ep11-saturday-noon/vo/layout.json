@@ -1,0 +1,1 @@
+{"maya": [8.42, 11.58], "jake": [22.08, 24.35], "narr_split": [8.17, 17.56], "gaps": {"before_maya": 0.25, "after_maya": 0.35, "buzz": 0.85, "after_jake": 0.3}, "maya_gain_db": 25, "inserted_silence": [[18.3, 0.8], [22.34, 0.85]]}

@@ -1,0 +1,85 @@
+{
+ "draft": false,
+ "score_max": 97,
+ "fails": [
+  {
+   "item": "F2",
+   "msg": "the voice never says the site",
+   "fix": "last line: \"Try Level 1 free, five minutes: mnaprep dot com slash play.\" (docked in all 3 rounds Dec 21)"
+  }
+ ],
+ "warns": [
+  {
+   "item": "A1",
+   "msg": "1 number card(s) and no source on screen",
+   "fix": "add \"source\": \"...\" to the first number card (Dec 21)"
+  },
+  {
+   "item": "B2",
+   "msg": "hook text renders at 75px (aim for 80+)",
+   "fix": "shorter lines, or \"sizes\""
+  },
+  {
+   "item": "B1",
+   "msg": "hook card lands at 0.1s, not on frame 1",
+   "fix": "\"from\": 0"
+  },
+  {
+   "item": "C1",
+   "msg": "notif card sits on Jake's hair in shot 0 for 0.7s (from 0.2s)",
+   "fix": "move the card up/down or start the shot tighter (Ep 9 doc card, Dec 25)"
+  },
+  {
+   "item": "C5",
+   "msg": "caption \"The analyst\" at 2.6s has no free band (cards fill top and lower)",
+   "fix": "end one card earlier"
+  },
+  {
+   "item": "C5",
+   "msg": "caption \"is free.\" at 3.3s has no free band (cards fill top and lower)",
+   "fix": "end one card earlier"
+  },
+  {
+   "item": "C3",
+   "msg": "office-nye-fireworks-chloe-c.jpg: the rigged face is Chloe, not Jake (copy of office-nye-fireworks-chloe.jpg, 1 px differs)",
+   "fix": ""
+  },
+  {
+   "item": "C3",
+   "msg": "office-nye-fireworks-chloe-c.jpg: the rigged face is Chloe, not Jake (copy of office-nye-fireworks-chloe.jpg, 1 px differs)",
+   "fix": ""
+  },
+  {
+   "item": "C3",
+   "msg": "office-nye-fireworks-chloe-c.jpg: the rigged face is Chloe, not Jake (copy of office-nye-fireworks-chloe.jpg, 1 px differs)",
+   "fix": ""
+  },
+  {
+   "item": "C3",
+   "msg": "cab-nye-champagne-phone.jpg is used twice",
+   "fix": ""
+  },
+  {
+   "item": "C3",
+   "msg": "2 sets, 3 outfit notes: check by eye that Jake wears the same clothes",
+   "fix": ""
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 24.8s to 27.4s (2.6s, \"Be Real: the printer.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "F1",
+   "msg": "hook card \"pov your md texts u up on nye guess what he wants\" is not what the voice says",
+   "fix": "same words on screen and in the voice (Dec 14)"
+  }
+ ],
+ "auto": [
+  "shot 0 (cab-nye-champagne-phone.jpg) face kept clear: frame [1.0, 0.0], open zoom [1.55, 1.0, 0.596, 2.6]"
+ ],
+ "length": 31.8,
+ "words": 53,
+ "voice_credits_est": null,
+ "secs": 0.5
+}

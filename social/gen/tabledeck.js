@@ -6,8 +6,13 @@
 const { chromium } = require("playwright"); const fs = require("fs"), path = require("path");
 const F = p => "data:font/woff2;base64," + fs.readFileSync(path.join(__dirname, "node_modules/@fontsource", p)).toString("base64");
 const img = p => "data:image/png;base64," + fs.readFileSync(p).toString("base64");
-const [, , specPath, outDir] = process.argv; const S = JSON.parse(fs.readFileSync(specPath, "utf8"));
-const photo = img(path.join(__dirname, "jpm.png"));
+const [, , specPath, outDir] = process.argv;
+// H1 carousel hook gate (Bekir, Dec 22, 2026): slide 1 + caption line 1 must be a hook, or nothing renders.
+const hookGate = spec => { const r = require("child_process").spawnSync("python3", [path.join(__dirname, "../studio/copygate.py"), "--carousel", spec], { encoding: "utf8" });
+  process.stdout.write(r.stdout || ""); process.stderr.write(r.stderr || ""); if (r.status !== 0) { console.error("Hook gate failed: rewrite slide 1 as a question/conflict aimed at the viewer (<= 10 words)."); process.exit(3); } };
+hookGate(specPath);
+const S = JSON.parse(fs.readFileSync(specPath, "utf8"));
+const photo = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, "city/nyc.jpg")).toString("base64");
 const fonts = `@font-face{font-family:Arc;font-weight:900;src:url(${F("archivo/files/archivo-latin-900-normal.woff2")})}
 @font-face{font-family:Plex;font-weight:600;src:url(${F("ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2")})}
 @font-face{font-family:Mono;font-weight:500;src:url(${F("ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2")})}

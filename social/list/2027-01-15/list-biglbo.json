@@ -1,0 +1,134 @@
+{
+ "key": "list-biglbo",
+ "format": "list",
+ "layout": "table",
+ "hook": "BIGGEST LEVERAGED BUYOUTS EVER",
+ "title": "The <em>Biggest</em> Buyouts Ever",
+ "subtitle": "Leveraged buyouts, price with debt included",
+ "noLogo": true,
+ "cols": [
+  "Company",
+  "Price",
+  "Who bought it",
+  "What happened"
+ ],
+ "bigCol": 0,
+ "cellSize": 25,
+ "bigSize": 36,
+ "rowName": 30,
+ "rows": [
+  {
+   "rank": 1,
+   "name": "EA",
+   "sub": "2025 deal",
+   "cells": [
+    "$55B",
+    "PIF, Silver Lake, Affinity",
+    "Closed Aug 4, 2026"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Atlantia",
+   "sub": "2022 deal",
+   "cells": [
+    "$46.4B",
+    "Blackstone, Edizione",
+    "Now called Mundys"
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "TXU",
+   "sub": "2007 deal",
+   "cells": [
+    "$43.8B",
+    "KKR, TPG, Goldman Sachs",
+    "Bankrupt in 2014"
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "HCA",
+   "sub": "2006 deal",
+   "cells": [
+    "$32.7B",
+    "Bain, KKR, Merrill Lynch",
+    "Back on the stock market"
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Medline",
+   "sub": "2021 deal",
+   "cells": [
+    "$30.0B",
+    "Blackstone, Carlyle, H&F",
+    "Public in Dec 2025"
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Alltel",
+   "sub": "2007 deal",
+   "cells": [
+    "$27.9B",
+    "TPG, Goldman Sachs",
+    "Sold to Verizon"
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "First Data",
+   "sub": "2007 deal",
+   "cells": [
+    "$27.7B",
+    "KKR",
+    "Bought by Fiserv in 2019"
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Heinz",
+   "sub": "2013 deal",
+   "cells": [
+    "$27.5B",
+    "Berkshire Hathaway, 3G",
+    "Merged with Kraft in 2015"
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Air Lease",
+   "sub": "2025 deal",
+   "cells": [
+    "$27.5B",
+    "Sumitomo, Apollo, Brookfield",
+    "Closed Apr 8, 2026"
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "Harrah's",
+   "sub": "2006 deal",
+   "cells": [
+    "$27.4B",
+    "Apollo, TPG",
+    "Renamed Caesars"
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "Hilton",
+   "sub": "2007 deal",
+   "cells": [
+    "$25.8B",
+    "Blackstone",
+    "Public again in 2013"
+   ]
+  }
+ ],
+ "source": "Dealogic list, Reuters, Sept 29, 2025: https://ca.finance.yahoo.com/news/factbox-private-equity-sovereign-wealth-152333072.html | EA closed: https://www.ea.com/news/ea-announces-completion-of-acquisition | Why AES is not here (paid with equity only): https://app.edgar.tools/news/80e43163ee48d6c9 | Air Lease closed: https://avitrader.com/2026/04/09/sumitomo-completes-air-lease-take-over-creates-sumisho-air-lease/ | Medline IPO: https://www.cnbc.com/2025/12/17/medline-debuts-nasdaq-biggest-ipo-2025.html",
+ "sourceLine": "Dealogic list via Reuters, Sept 2025. Other lists count debt a bit differently. Not here: real estate deals, and AES ($35.1B, 2026), bought with no new debt.",
+ "caption": "The 11 biggest leveraged buyouts ever, debt included. One of the top 3 was bankrupt seven years later. Did you know which?\n\n#privateequity #lbo #investmentbanking #finance"
+}

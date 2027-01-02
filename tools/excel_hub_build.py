@@ -96,7 +96,7 @@ def build():
 {lds}
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/">M<span>&amp;</span>A</a><a class="topcta" href="/">Train free</a></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/">M<span>&amp;</span>A</a><a class="topcta" href="/">Start training</a></div></header>
 <main class="wrap">
 <p class="crumb"><a href="/">M&amp;A Prep</a> › <a href="/tools/">Free tools</a></p>
 <h1>Free finance Excel templates</h1>
@@ -109,7 +109,7 @@ def build():
 <h2>More free tools</h2>
 <ul class="more"><li><a href="/tools/lbo-calculator/">LBO calculator</a></li><li><a href="/tools/networking-templates/">Networking tracker</a></li><li><a href="/tools/superday-readiness-test/">Superday readiness test</a></li><li><a href="/tools/recruiting-timeline-calculator/">Recruiting timeline calculator</a></li></ul>
 </main>
-<footer><div class="wrap">M&amp;A Prep is a free, game-style way to train for investment banking, private equity, hedge fund, restructuring and consulting interviews. <a href="/">Start training</a>.</div></footer>
+<footer><div class="wrap"><a href="/">mnaprep</a> (M&amp;A Prep) is a free, game-style way to train for investment banking, private equity, hedge fund, restructuring and consulting interviews. <a href="/">Start training</a>.</div></footer>
 <script src="/js/hit.js" defer></script><script src="/js/grow.js" defer></script>
 <script src="/js/email.js" defer></script>
 </body></html>

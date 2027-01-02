@@ -1,0 +1,1919 @@
+{
+"year": "2023-24",
+"schools": {
+"akron": {
+"city": "Akron",
+"fin": 59,
+"eco": 19,
+"bus": 122,
+"ms": 0,
+"all": 1982,
+"fin_rk": 185,
+"fin_of": 697
+},
+"alabama-culverhouse": {
+"city": "Tuscaloosa",
+"fin": 549,
+"eco": 187,
+"bus": 485,
+"ms": 19,
+"all": 6605,
+"fin_rk": 5,
+"fin_of": 697
+},
+"american-kogod": {
+"city": "Washington",
+"fin": 43,
+"eco": 72,
+"bus": 215,
+"ms": 6,
+"all": 1793,
+"fin_rk": 238,
+"fin_of": 697
+},
+"amherst": {
+"city": "Amherst",
+"fin": 0,
+"eco": 88,
+"bus": 0,
+"ms": 0,
+"all": 486
+},
+"appalachian-state": {
+"city": "Boone",
+"fin": 131,
+"eco": 34,
+"bus": 320,
+"ms": 0,
+"all": 4276,
+"fin_rk": 110,
+"fin_of": 697
+},
+"arizona-eller": {
+"city": "Tucson",
+"fin": 213,
+"eco": 144,
+"bus": 218,
+"ms": 0,
+"all": 7563,
+"fin_rk": 67,
+"fin_of": 697
+},
+"arizona-state-wp-carey": {
+"city": "Tempe",
+"fin": 427,
+"eco": 138,
+"bus": 645,
+"ms": 0,
+"all": 14745,
+"fin_rk": 12,
+"fin_of": 697
+},
+"arkansas-walton": {
+"city": "Fayetteville",
+"fin": 406,
+"eco": 59,
+"bus": 389,
+"ms": 21,
+"all": 4985,
+"fin_rk": 16,
+"fin_of": 697
+},
+"auburn-harbert": {
+"city": "Auburn",
+"fin": 339,
+"eco": 35,
+"bus": 612,
+"ms": 34,
+"all": 5812,
+"fin_rk": 26,
+"fin_of": 697
+},
+"babson": {
+"city": "Wellesley",
+"fin": 0,
+"eco": 0,
+"bus": 721,
+"ms": 0,
+"all": 721
+},
+"baruch-zicklin": {
+"city": "New York",
+"fin": 827,
+"eco": 135,
+"bus": 205,
+"ms": 0,
+"all": 3462,
+"fin_rk": 2,
+"fin_of": 697
+},
+"bates": {
+"city": "Lewiston",
+"fin": 0,
+"eco": 71,
+"bus": 0,
+"ms": 0,
+"all": 433
+},
+"baylor-hankamer": {
+"city": "Waco",
+"fin": 238,
+"eco": 81,
+"bus": 293,
+"ms": 0,
+"all": 3706,
+"fin_rk": 52,
+"fin_of": 697
+},
+"belmont": {
+"city": "Nashville",
+"fin": 18,
+"eco": 22,
+"bus": 58,
+"ms": 0,
+"all": 1610,
+"fin_rk": 399,
+"fin_of": 697
+},
+"bentley": {
+"city": "Waltham",
+"fin": 284,
+"eco": 36,
+"bus": 120,
+"ms": 85,
+"all": 921,
+"fin_rk": 41,
+"fin_of": 697
+},
+"berkeley-haas": {
+"city": "Berkeley",
+"fin": 0,
+"eco": 677,
+"bus": 425,
+"ms": 0,
+"all": 9207
+},
+"binghamton": {
+"city": "Vestal",
+"fin": 135,
+"eco": 316,
+"bus": 73,
+"ms": 0,
+"all": 3684,
+"fin_rk": 107,
+"fin_of": 697
+},
+"boston-college": {
+"city": "Chestnut Hill",
+"fin": 426,
+"eco": 364,
+"bus": 84,
+"ms": 45,
+"all": 2391,
+"fin_rk": 13,
+"fin_of": 697
+},
+"boston-university-questrom": {
+"city": "Boston",
+"fin": 0,
+"eco": 264,
+"bus": 713,
+"ms": 95,
+"all": 4505
+},
+"bowdoin": {
+"city": "Brunswick",
+"fin": 0,
+"eco": 75,
+"bus": 0,
+"ms": 0,
+"all": 482
+},
+"brandeis": {
+"city": "Waltham",
+"fin": 0,
+"eco": 98,
+"bus": 110,
+"ms": 0,
+"all": 753
+},
+"brown": {
+"city": "Providence",
+"fin": 0,
+"eco": 230,
+"bus": 0,
+"ms": 0,
+"all": 1944
+},
+"bryant": {
+"city": "Smithfield",
+"fin": 227,
+"eco": 18,
+"bus": 122,
+"ms": 13,
+"all": 804,
+"fin_rk": 58,
+"fin_of": 697
+},
+"bucknell": {
+"city": "Lewisburg",
+"fin": 0,
+"eco": 94,
+"bus": 9,
+"ms": 0,
+"all": 860
+},
+"buffalo": {
+"city": "Buffalo",
+"fin": 0,
+"eco": 117,
+"bus": 653,
+"ms": 0,
+"all": 4793
+},
+"butler": {
+"city": "Indianapolis",
+"fin": 94,
+"eco": 20,
+"bus": 0,
+"ms": 0,
+"all": 906,
+"fin_rk": 143,
+"fin_of": 697
+},
+"byu": {
+"city": "Provo",
+"fin": 207,
+"eco": 204,
+"bus": 205,
+"ms": 0,
+"all": 6719,
+"fin_rk": 70,
+"fin_of": 697
+},
+"cal-poly-slo-orfalea": {
+"city": "San Luis Obispo",
+"fin": 0,
+"eco": 57,
+"bus": 748,
+"ms": 0,
+"all": 4985
+},
+"case-western-weatherhead": {
+"city": "Cleveland",
+"fin": 56,
+"eco": 68,
+"bus": 55,
+"ms": 100,
+"all": 1268,
+"fin_rk": 192,
+"fin_of": 697
+},
+"charlotte-belk": {
+"city": "Charlotte",
+"fin": 370,
+"eco": 53,
+"bus": 215,
+"ms": 0,
+"all": 5740,
+"fin_rk": 22,
+"fin_of": 697
+},
+"cincinnati-lindner": {
+"city": "Cincinnati",
+"fin": 351,
+"eco": 59,
+"bus": 191,
+"ms": 0,
+"all": 6287,
+"fin_rk": 25,
+"fin_of": 697
+},
+"claremont-mckenna": {
+"city": "Claremont",
+"fin": 0,
+"eco": 120,
+"bus": 0,
+"ms": 13,
+"all": 343
+},
+"clemson": {
+"city": "Clemson",
+"fin": 380,
+"eco": 154,
+"bus": 498,
+"ms": 0,
+"all": 5666,
+"fin_rk": 20,
+"fin_of": 697
+},
+"cmu-tepper": {
+"city": "Pittsburgh",
+"fin": 0,
+"eco": 48,
+"bus": 185,
+"ms": 0,
+"all": 1678
+},
+"colby": {
+"city": "Waterville",
+"fin": 0,
+"eco": 107,
+"bus": 0,
+"ms": 0,
+"all": 532
+},
+"colgate": {
+"city": "Hamilton",
+"fin": 0,
+"eco": 113,
+"bus": 0,
+"ms": 0,
+"all": 729
+},
+"college-of-charleston": {
+"city": "Charleston",
+"fin": 66,
+"eco": 17,
+"bus": 227,
+"ms": 0,
+"all": 2074,
+"fin_rk": 178,
+"fin_of": 697
+},
+"colorado-college": {
+"city": "Colorado Springs",
+"fin": 0,
+"eco": 90,
+"bus": 0,
+"ms": 0,
+"all": 552
+},
+"colorado-leeds": {
+"city": "Boulder",
+"fin": 0,
+"eco": 200,
+"bus": 1147,
+"ms": 35,
+"all": 6649
+},
+"columbia": {
+"city": "New York",
+"fin": 0,
+"eco": 312,
+"bus": 0,
+"ms": 27,
+"all": 2433
+},
+"cornell": {
+"city": "Ithaca",
+"fin": 0,
+"eco": 167,
+"bus": 0,
+"ms": 0,
+"all": 3875
+},
+"creighton-heider": {
+"city": "Omaha",
+"fin": 119,
+"eco": 33,
+"bus": 41,
+"ms": 25,
+"all": 1048,
+"fin_rk": 117,
+"fin_of": 697
+},
+"dartmouth": {
+"city": "Hanover",
+"fin": 0,
+"eco": 196,
+"bus": 0,
+"ms": 0,
+"all": 1257
+},
+"davidson": {
+"city": "Davidson",
+"fin": 0,
+"eco": 89,
+"bus": 0,
+"ms": 0,
+"all": 504
+},
+"dayton": {
+"city": "Dayton",
+"fin": 183,
+"eco": 51,
+"bus": 24,
+"ms": 0,
+"all": 1957,
+"fin_rk": 77,
+"fin_of": 697
+},
+"denison": {
+"city": "Granville",
+"fin": 0,
+"eco": 76,
+"bus": 0,
+"ms": 0,
+"all": 505
+},
+"denver-daniels": {
+"city": "Denver",
+"fin": 85,
+"eco": 26,
+"bus": 51,
+"ms": 0,
+"all": 1272,
+"fin_rk": 147,
+"fin_of": 697
+},
+"depaul-driehaus": {
+"city": "Chicago",
+"fin": 246,
+"eco": 65,
+"bus": 153,
+"ms": 0,
+"all": 3053,
+"fin_rk": 51,
+"fin_of": 697
+},
+"depauw": {
+"city": "Greencastle",
+"fin": 0,
+"eco": 40,
+"bus": 0,
+"ms": 0,
+"all": 328
+},
+"dickinson": {
+"city": "Carlisle",
+"fin": 0,
+"eco": 40,
+"bus": 0,
+"ms": 0,
+"all": 460
+},
+"drexel-lebow": {
+"city": "Philadelphia",
+"fin": 0,
+"eco": 36,
+"bus": 96,
+"ms": 0,
+"all": 3040
+},
+"duke": {
+"city": "Durham",
+"fin": 0,
+"eco": 196,
+"bus": 0,
+"ms": 0,
+"all": 2128
+},
+"duquesne": {
+"city": "Pittsburgh",
+"fin": 2,
+"eco": 9,
+"bus": 5,
+"ms": 0,
+"all": 1249,
+"fin_rk": 660,
+"fin_of": 697
+},
+"elon-love": {
+"city": "Elon",
+"fin": 149,
+"eco": 30,
+"bus": 42,
+"ms": 0,
+"all": 1472,
+"fin_rk": 98,
+"fin_of": 697
+},
+"emory-goizueta": {
+"city": "Atlanta",
+"fin": 0,
+"eco": 134,
+"bus": 55,
+"ms": 0,
+"all": 2034
+},
+"fairfield-dolan": {
+"city": "Fairfield",
+"fin": 249,
+"eco": 39,
+"bus": 85,
+"ms": 0,
+"all": 1056,
+"fin_rk": 49,
+"fin_of": 697
+},
+"fiu": {
+"city": "Miami",
+"fin": 528,
+"eco": 154,
+"bus": 281,
+"ms": 77,
+"all": 11504,
+"fin_rk": 7,
+"fin_of": 697
+},
+"florida": {
+"city": "Gainesville",
+"fin": 225,
+"eco": 318,
+"bus": 552,
+"ms": 49,
+"all": 9443,
+"fin_rk": 59,
+"fin_of": 697
+},
+"florida-state": {
+"city": "Tallahassee",
+"fin": 657,
+"eco": 227,
+"bus": 287,
+"ms": 0,
+"all": 9090,
+"fin_rk": 3,
+"fin_of": 697
+},
+"fordham-gabelli": {
+"city": "Bronx",
+"fin": 0,
+"eco": 106,
+"bus": 160,
+"ms": 0,
+"all": 2115
+},
+"franklin-marshall": {
+"city": "Lancaster",
+"fin": 0,
+"eco": 31,
+"bus": 78,
+"ms": 0,
+"all": 514
+},
+"furman": {
+"city": "Greenville",
+"fin": 0,
+"eco": 39,
+"bus": 57,
+"ms": 0,
+"all": 481
+},
+"george-mason": {
+"city": "Fairfax",
+"fin": 22,
+"eco": 78,
+"bus": 1022,
+"ms": 14,
+"all": 5953,
+"fin_rk": 361,
+"fin_of": 697
+},
+"george-washington": {
+"city": "Washington",
+"fin": 74,
+"eco": 93,
+"bus": 167,
+"ms": 0,
+"all": 2308,
+"fin_rk": 161,
+"fin_of": 697
+},
+"georgetown": {
+"city": "Washington",
+"fin": 223,
+"eco": 173,
+"bus": 43,
+"ms": 140,
+"all": 1835,
+"fin_rk": 60,
+"fin_of": 697
+},
+"georgia-state": {
+"city": "Atlanta",
+"fin": 219,
+"eco": 125,
+"bus": 156,
+"ms": 0,
+"all": 5162,
+"fin_rk": 63,
+"fin_of": 697
+},
+"georgia-tech-scheller": {
+"city": "Atlanta",
+"fin": 0,
+"eco": 46,
+"bus": 392,
+"ms": 0,
+"all": 4576
+},
+"georgia-terry": {
+"city": "Athens",
+"fin": 520,
+"eco": 267,
+"bus": 249,
+"ms": 0,
+"all": 8288,
+"fin_rk": 8,
+"fin_of": 697
+},
+"gettysburg": {
+"city": "Gettysburg",
+"fin": 0,
+"eco": 59,
+"bus": 89,
+"ms": 0,
+"all": 554
+},
+"gonzaga": {
+"city": "Spokane",
+"fin": 0,
+"eco": 23,
+"bus": 271,
+"ms": 0,
+"all": 1134
+},
+"grand-valley-state": {
+"city": "Allendale",
+"fin": 208,
+"eco": 61,
+"bus": 199,
+"ms": 0,
+"all": 4057,
+"fin_rk": 69,
+"fin_of": 697
+},
+"grinnell": {
+"city": "Grinnell",
+"fin": 0,
+"eco": 47,
+"bus": 0,
+"ms": 0,
+"all": 383
+},
+"hamilton": {
+"city": "Clinton",
+"fin": 0,
+"eco": 99,
+"bus": 0,
+"ms": 0,
+"all": 488
+},
+"hampden-sydney": {
+"city": "Hampden-Sydney",
+"fin": 0,
+"eco": 68,
+"bus": 0,
+"ms": 0,
+"all": 186
+},
+"harvard": {
+"city": "Cambridge",
+"fin": 0,
+"eco": 260,
+"bus": 0,
+"ms": 121,
+"all": 1912
+},
+"haverford": {
+"city": "Haverford",
+"fin": 0,
+"eco": 33,
+"bus": 0,
+"ms": 0,
+"all": 322
+},
+"hillsdale": {
+"city": "Hillsdale",
+"fin": 32,
+"eco": 41,
+"bus": 0,
+"ms": 0,
+"all": 355,
+"fin_rk": 287,
+"fin_of": 697
+},
+"hofstra-zarb": {
+"city": "Hempstead",
+"fin": 67,
+"eco": 12,
+"bus": 62,
+"ms": 0,
+"all": 1214,
+"fin_rk": 176,
+"fin_of": 697
+},
+"holy-cross": {
+"city": "Worcester",
+"fin": 0,
+"eco": 128,
+"bus": 0,
+"ms": 0,
+"all": 751
+},
+"hope-college": {
+"city": "Holland",
+"fin": 0,
+"eco": 14,
+"bus": 114,
+"ms": 0,
+"all": 695
+},
+"houston-bauer": {
+"city": "Houston",
+"fin": 420,
+"eco": 129,
+"bus": 581,
+"ms": 0,
+"all": 8124,
+"fin_rk": 14,
+"fin_of": 697
+},
+"howard": {
+"city": "Washington",
+"fin": 72,
+"eco": 37,
+"bus": 18,
+"ms": 9,
+"all": 1995,
+"fin_rk": 166,
+"fin_of": 697
+},
+"illinois-gies": {
+"city": "Champaign",
+"fin": 297,
+"eco": 331,
+"bus": 116,
+"ms": 0,
+"all": 8587,
+"fin_rk": 35,
+"fin_of": 697
+},
+"indiana-kelley": {
+"city": "Bloomington",
+"fin": 0,
+"eco": 68,
+"bus": 2407,
+"ms": 0,
+"all": 7340
+},
+"iowa-state-ivy": {
+"city": "Ames",
+"fin": 232,
+"eco": 32,
+"bus": 260,
+"ms": 11,
+"all": 5797,
+"fin_rk": 54,
+"fin_of": 697
+},
+"iowa-tippie": {
+"city": "Iowa City",
+"fin": 395,
+"eco": 94,
+"bus": 178,
+"ms": 0,
+"all": 5006,
+"fin_rk": 18,
+"fin_of": 697
+},
+"james-madison": {
+"city": "Harrisonburg",
+"fin": 112,
+"eco": 87,
+"bus": 153,
+"ms": 0,
+"all": 4708,
+"fin_rk": 124,
+"fin_of": 697
+},
+"john-carroll": {
+"city": "University Heights",
+"fin": 81,
+"eco": 12,
+"bus": 34,
+"ms": 0,
+"all": 538,
+"fin_rk": 153,
+"fin_of": 697
+},
+"johns-hopkins": {
+"city": "Baltimore",
+"fin": 0,
+"eco": 77,
+"bus": 0,
+"ms": 0,
+"all": 1344
+},
+"kansas": {
+"city": "Lawrence",
+"fin": 175,
+"eco": 39,
+"bus": 258,
+"ms": 0,
+"all": 4011,
+"fin_rk": 83,
+"fin_of": 697
+},
+"kent-state": {
+"city": "Kent",
+"fin": 115,
+"eco": 30,
+"bus": 271,
+"ms": 0,
+"all": 4515,
+"fin_rk": 121,
+"fin_of": 697
+},
+"kentucky-gatton": {
+"city": "Lexington",
+"fin": 323,
+"eco": 94,
+"bus": 442,
+"ms": 0,
+"all": 5055,
+"fin_rk": 30,
+"fin_of": 697
+},
+"kenyon": {
+"city": "Gambier",
+"fin": 0,
+"eco": 42,
+"bus": 0,
+"ms": 0,
+"all": 374
+},
+"lafayette": {
+"city": "Easton",
+"fin": 0,
+"eco": 101,
+"bus": 0,
+"ms": 0,
+"all": 599
+},
+"lehigh": {
+"city": "Bethlehem",
+"fin": 218,
+"eco": 48,
+"bus": 71,
+"ms": 3,
+"all": 1371,
+"fin_rk": 64,
+"fin_of": 697
+},
+"loyola-chicago-quinlan": {
+"city": "Chicago",
+"fin": 106,
+"eco": 58,
+"bus": 91,
+"ms": 0,
+"all": 2509,
+"fin_rk": 130,
+"fin_of": 697
+},
+"loyola-maryland-sellinger": {
+"city": "Baltimore",
+"fin": 71,
+"eco": 25,
+"bus": 39,
+"ms": 0,
+"all": 815,
+"fin_rk": 168,
+"fin_of": 697
+},
+"loyola-marymount": {
+"city": "Los Angeles",
+"fin": 120,
+"eco": 68,
+"bus": 62,
+"ms": 0,
+"all": 1687,
+"fin_rk": 116,
+"fin_of": 697
+},
+"lsu-ourso": {
+"city": "Baton Rouge",
+"fin": 157,
+"eco": 36,
+"bus": 237,
+"ms": 5,
+"all": 5349,
+"fin_rk": 94,
+"fin_of": 697
+},
+"macalester": {
+"city": "Saint Paul",
+"fin": 0,
+"eco": 57,
+"bus": 0,
+"ms": 0,
+"all": 513
+},
+"manhattan-college": {
+"city": "Riverdale",
+"fin": 48,
+"eco": 7,
+"bus": 27,
+"ms": 0,
+"all": 650,
+"fin_rk": 216,
+"fin_of": 697
+},
+"marist": {
+"city": "Poughkeepsie",
+"fin": 0,
+"eco": 11,
+"bus": 206,
+"ms": 0,
+"all": 1084
+},
+"marquette": {
+"city": "Milwaukee",
+"fin": 144,
+"eco": 40,
+"bus": 68,
+"ms": 0,
+"all": 1566,
+"fin_rk": 101,
+"fin_of": 697
+},
+"maryland-smith": {
+"city": "College Park",
+"fin": 389,
+"eco": 270,
+"bus": 272,
+"ms": 3,
+"all": 8036,
+"fin_rk": 19,
+"fin_of": 697
+},
+"miami-herbert": {
+"city": "Coral Gables",
+"fin": 254,
+"eco": 162,
+"bus": 118,
+"ms": 44,
+"all": 2974,
+"fin_rk": 47,
+"fin_of": 697
+},
+"miami-university": {
+"city": "Oxford",
+"fin": 330,
+"eco": 138,
+"bus": 100,
+"ms": 0,
+"all": 3833,
+"fin_rk": 27,
+"fin_of": 697
+},
+"michigan-ross": {
+"city": "Ann Arbor",
+"fin": 0,
+"eco": 731,
+"bus": 608,
+"ms": 0,
+"all": 8444
+},
+"michigan-state-broad": {
+"city": "East Lansing",
+"fin": 398,
+"eco": 249,
+"bus": 438,
+"ms": 7,
+"all": 8757,
+"fin_rk": 17,
+"fin_of": 697
+},
+"middlebury": {
+"city": "Middlebury",
+"fin": 0,
+"eco": 124,
+"bus": 0,
+"ms": 0,
+"all": 727
+},
+"minnesota-carlson": {
+"city": "Minneapolis",
+"fin": 370,
+"eco": 207,
+"bus": 89,
+"ms": 0,
+"all": 7215,
+"fin_rk": 22,
+"fin_of": 697
+},
+"missouri-trulaske": {
+"city": "Columbia",
+"fin": 35,
+"eco": 149,
+"bus": 883,
+"ms": 9,
+"all": 6105,
+"fin_rk": 268,
+"fin_of": 697
+},
+"mit": {
+"city": "Cambridge",
+"fin": 0,
+"eco": 14,
+"bus": 0,
+"ms": 0,
+"all": 1099
+},
+"morehouse": {
+"city": "Atlanta",
+"fin": 0,
+"eco": 14,
+"bus": 150,
+"ms": 0,
+"all": 410
+},
+"nc-state-poole": {
+"city": "Raleigh",
+"fin": 0,
+"eco": 96,
+"bus": 916,
+"ms": 0,
+"all": 6660
+},
+"nebraska": {
+"city": "Lincoln",
+"fin": 196,
+"eco": 63,
+"bus": 327,
+"ms": 8,
+"all": 4021,
+"fin_rk": 73,
+"fin_of": 697
+},
+"northeastern-damore-mckim": {
+"city": "Boston",
+"fin": 0,
+"eco": 197,
+"bus": 986,
+"ms": 18,
+"all": 4808
+},
+"northwestern": {
+"city": "Evanston",
+"fin": 0,
+"eco": 304,
+"bus": 0,
+"ms": 311,
+"all": 2160
+},
+"notre-dame": {
+"city": "Notre Dame",
+"fin": 297,
+"eco": 266,
+"bus": 45,
+"ms": 0,
+"all": 2357,
+"fin_rk": 35,
+"fin_of": 697
+},
+"nyu-stern": {
+"city": "New York",
+"fin": 0,
+"eco": 619,
+"bus": 0,
+"ms": 66,
+"all": 7932
+},
+"ohio-state": {
+"city": "Columbus",
+"fin": 922,
+"eco": 307,
+"bus": 240,
+"ms": 0,
+"all": 11620,
+"fin_rk": 1,
+"fin_of": 697
+},
+"ohio-university": {
+"city": "Athens",
+"fin": 122,
+"eco": 20,
+"bus": 121,
+"ms": 4,
+"all": 4313,
+"fin_rk": 114,
+"fin_of": 697
+},
+"oklahoma-price": {
+"city": "Norman",
+"fin": 260,
+"eco": 97,
+"bus": 27,
+"ms": 46,
+"all": 4574,
+"fin_rk": 46,
+"fin_of": 697
+},
+"oklahoma-state-spears": {
+"city": "Stillwater",
+"fin": 177,
+"eco": 35,
+"bus": 436,
+"ms": 3,
+"all": 4975,
+"fin_rk": 81,
+"fin_of": 697
+},
+"ole-miss": {
+"city": "University",
+"fin": 201,
+"eco": 15,
+"bus": 333,
+"ms": 0,
+"all": 3886,
+"fin_rk": 71,
+"fin_of": 697
+},
+"oregon-lundquist": {
+"city": "Eugene",
+"fin": 0,
+"eco": 129,
+"bus": 605,
+"ms": 1,
+"all": 4132
+},
+"pace-lubin": {
+"city": "New York",
+"fin": 96,
+"eco": 41,
+"bus": 90,
+"ms": 37,
+"all": 1688,
+"fin_rk": 140,
+"fin_of": 697
+},
+"penn-state": {
+"city": "University Park",
+"fin": 533,
+"eco": 355,
+"bus": 0,
+"ms": 0,
+"all": 10914,
+"fin_rk": 6,
+"fin_of": 697
+},
+"pepperdine": {
+"city": "Malibu",
+"fin": 24,
+"eco": 46,
+"bus": 188,
+"ms": 0,
+"all": 832,
+"fin_rk": 343,
+"fin_of": 697
+},
+"pitt": {
+"city": "Pittsburgh",
+"fin": 248,
+"eco": 170,
+"bus": 130,
+"ms": 15,
+"all": 4798,
+"fin_rk": 50,
+"fin_of": 697
+},
+"pomona": {
+"city": "Claremont",
+"fin": 0,
+"eco": 51,
+"bus": 0,
+"ms": 0,
+"all": 451
+},
+"princeton": {
+"city": "Princeton",
+"fin": 0,
+"eco": 124,
+"bus": 0,
+"ms": 0,
+"all": 1324
+},
+"providence-college": {
+"city": "Providence",
+"fin": 164,
+"eco": 41,
+"bus": 115,
+"ms": 0,
+"all": 932,
+"fin_rk": 91,
+"fin_of": 697
+},
+"purdue": {
+"city": "West Lafayette",
+"fin": 276,
+"eco": 135,
+"bus": 167,
+"ms": 0,
+"all": 9078,
+"fin_rk": 43,
+"fin_of": 697
+},
+"quinnipiac": {
+"city": "Hamden",
+"fin": 105,
+"eco": 17,
+"bus": 81,
+"ms": 0,
+"all": 1647,
+"fin_rk": 132,
+"fin_of": 697
+},
+"rhodes": {
+"city": "Memphis",
+"fin": 0,
+"eco": 21,
+"bus": 56,
+"ms": 0,
+"all": 429
+},
+"rice": {
+"city": "Houston",
+"fin": 0,
+"eco": 72,
+"bus": 2,
+"ms": 0,
+"all": 1069
+},
+"richmond-robins": {
+"city": "University of Richmond",
+"fin": 0,
+"eco": 65,
+"bus": 249,
+"ms": 0,
+"all": 793
+},
+"rochester": {
+"city": "Rochester",
+"fin": 0,
+"eco": 72,
+"bus": 0,
+"ms": 0,
+"all": 1734
+},
+"rollins": {
+"city": "Winter Park",
+"fin": 0,
+"eco": 20,
+"bus": 145,
+"ms": 0,
+"all": 557
+},
+"rpi-lally": {
+"city": "Troy",
+"fin": 0,
+"eco": 8,
+"bus": 60,
+"ms": 0,
+"all": 1247
+},
+"rutgers": {
+"city": "New Brunswick",
+"fin": 490,
+"eco": 216,
+"bus": 317,
+"ms": 0,
+"all": 8438,
+"fin_rk": 10,
+"fin_of": 697
+},
+"sacred-heart": {
+"city": "Fairfield",
+"fin": 141,
+"eco": 43,
+"bus": 155,
+"ms": 0,
+"all": 1466,
+"fin_rk": 104,
+"fin_of": 697
+},
+"saint-josephs-haub": {
+"city": "Philadelphia",
+"fin": 89,
+"eco": 7,
+"bus": 46,
+"ms": 15,
+"all": 1058,
+"fin_rk": 145,
+"fin_of": 697
+},
+"saint-louis-chaifetz": {
+"city": "Saint Louis",
+"fin": 79,
+"eco": 36,
+"bus": 24,
+"ms": 0,
+"all": 1503,
+"fin_rk": 156,
+"fin_of": 697
+},
+"samford": {
+"city": "Birmingham",
+"fin": 55,
+"eco": 21,
+"bus": 35,
+"ms": 0,
+"all": 897,
+"fin_rk": 197,
+"fin_of": 697
+},
+"san-diego-state-fowler": {
+"city": "San Diego",
+"fin": 0,
+"eco": 203,
+"bus": 2164,
+"ms": 0,
+"all": 8611
+},
+"santa-clara-leavey": {
+"city": "Santa Clara",
+"fin": 173,
+"eco": 96,
+"bus": 0,
+"ms": 0,
+"all": 1336,
+"fin_rk": 84,
+"fin_of": 697
+},
+"seton-hall-stillman": {
+"city": "South Orange",
+"fin": 136,
+"eco": 52,
+"bus": 2,
+"ms": 22,
+"all": 1193,
+"fin_rk": 106,
+"fin_of": 697
+},
+"sewanee": {
+"city": "Sewanee",
+"fin": 20,
+"eco": 51,
+"bus": 0,
+"ms": 0,
+"all": 401,
+"fin_rk": 380,
+"fin_of": 697
+},
+"siena": {
+"city": "Loudonville",
+"fin": 51,
+"eco": 30,
+"bus": 32,
+"ms": 0,
+"all": 772,
+"fin_rk": 207,
+"fin_of": 697
+},
+"skidmore": {
+"city": "Saratoga Springs",
+"fin": 0,
+"eco": 35,
+"bus": 104,
+"ms": 0,
+"all": 640
+},
+"smu-cox": {
+"city": "Dallas",
+"fin": 280,
+"eco": 180,
+"bus": 73,
+"ms": 0,
+"all": 1946,
+"fin_rk": 42,
+"fin_of": 697
+},
+"south-carolina-darla-moore": {
+"city": "Columbia",
+"fin": 493,
+"eco": 126,
+"bus": 236,
+"ms": 0,
+"all": 5954,
+"fin_rk": 9,
+"fin_of": 697
+},
+"south-florida-muma": {
+"city": "Tampa",
+"fin": 446,
+"eco": 242,
+"bus": 327,
+"ms": 48,
+"all": 9882,
+"fin_rk": 11,
+"fin_of": 697
+},
+"spelman": {
+"city": "Atlanta",
+"fin": 0,
+"eco": 34,
+"bus": 0,
+"ms": 0,
+"all": 481
+},
+"st-johns-tobin": {
+"city": "Queens",
+"fin": 104,
+"eco": 15,
+"bus": 161,
+"ms": 0,
+"all": 1799,
+"fin_rk": 138,
+"fin_of": 697
+},
+"stanford": {
+"city": "Stanford",
+"fin": 0,
+"eco": 117,
+"bus": 0,
+"ms": 0,
+"all": 1827
+},
+"stetson": {
+"city": "DeLand",
+"fin": 40,
+"eco": 7,
+"bus": 72,
+"ms": 0,
+"all": 608,
+"fin_rk": 247,
+"fin_of": 697
+},
+"stevens": {
+"city": "Hoboken",
+"fin": 0,
+"eco": 0,
+"bus": 92,
+"ms": 0,
+"all": 871
+},
+"suny-geneseo": {
+"city": "Geneseo",
+"fin": 18,
+"eco": 15,
+"bus": 107,
+"ms": 0,
+"all": 922,
+"fin_rk": 399,
+"fin_of": 697
+},
+"swarthmore": {
+"city": "Swarthmore",
+"fin": 0,
+"eco": 78,
+"bus": 0,
+"ms": 0,
+"all": 426
+},
+"syracuse-whitman": {
+"city": "Syracuse",
+"fin": 214,
+"eco": 212,
+"bus": 111,
+"ms": 0,
+"all": 3356,
+"fin_rk": 66,
+"fin_of": 697
+},
+"tcnj": {
+"city": "Ewing",
+"fin": 0,
+"eco": 21,
+"bus": 256,
+"ms": 0,
+"all": 1589
+},
+"tcu-neeley": {
+"city": "Fort Worth",
+"fin": 220,
+"eco": 105,
+"bus": 97,
+"ms": 0,
+"all": 2487,
+"fin_rk": 61,
+"fin_of": 697
+},
+"temple-fox": {
+"city": "Philadelphia",
+"fin": 231,
+"eco": 51,
+"bus": 342,
+"ms": 0,
+"all": 5350,
+"fin_rk": 55,
+"fin_of": 697
+},
+"tennessee-haslam": {
+"city": "Knoxville",
+"fin": 311,
+"eco": 68,
+"bus": 570,
+"ms": 0,
+"all": 6048,
+"fin_rk": 33,
+"fin_of": 697
+},
+"texas-am": {
+"city": "College Station",
+"fin": 314,
+"eco": 374,
+"bus": 469,
+"ms": 55,
+"all": 13709,
+"fin_rk": 32,
+"fin_of": 697
+},
+"texas-tech-rawls": {
+"city": "Lubbock",
+"fin": 329,
+"eco": 62,
+"bus": 578,
+"ms": 33,
+"all": 7139,
+"fin_rk": 29,
+"fin_of": 697
+},
+"toledo": {
+"city": "Toledo",
+"fin": 89,
+"eco": 11,
+"bus": 106,
+"ms": 50,
+"all": 2374,
+"fin_rk": 145,
+"fin_of": 697
+},
+"trinity-college": {
+"city": "Hartford",
+"fin": 0,
+"eco": 90,
+"bus": 0,
+"ms": 0,
+"all": 533
+},
+"trinity-university": {
+"city": "San Antonio",
+"fin": 56,
+"eco": 34,
+"bus": 11,
+"ms": 0,
+"all": 588,
+"fin_rk": 192,
+"fin_of": 697
+},
+"tufts": {
+"city": "Medford",
+"fin": 0,
+"eco": 189,
+"bus": 0,
+"ms": 0,
+"all": 1634
+},
+"tulane-freeman": {
+"city": "New Orleans",
+"fin": 311,
+"eco": 94,
+"bus": 202,
+"ms": 63,
+"all": 2022,
+"fin_rk": 33,
+"fin_of": 697
+},
+"uc-davis": {
+"city": "Davis",
+"fin": 0,
+"eco": 432,
+"bus": 0,
+"ms": 0,
+"all": 8157
+},
+"uc-irvine-merage": {
+"city": "Irvine",
+"fin": 0,
+"eco": 874,
+"bus": 430,
+"ms": 0,
+"all": 8219
+},
+"uc-san-diego": {
+"city": "La Jolla",
+"fin": 0,
+"eco": 255,
+"bus": 0,
+"ms": 0,
+"all": 8923
+},
+"uc-santa-barbara": {
+"city": "Santa Barbara",
+"fin": 0,
+"eco": 704,
+"bus": 0,
+"ms": 0,
+"all": 6429
+},
+"ucf": {
+"city": "Orlando",
+"fin": 379,
+"eco": 113,
+"bus": 818,
+"ms": 0,
+"all": 14857,
+"fin_rk": 21,
+"fin_of": 697
+},
+"uchicago": {
+"city": "Chicago",
+"fin": 0,
+"eco": 678,
+"bus": 0,
+"ms": 0,
+"all": 1926
+},
+"ucla": {
+"city": "Los Angeles",
+"fin": 0,
+"eco": 864,
+"bus": 0,
+"ms": 0,
+"all": 9583
+},
+"uconn": {
+"city": "Storrs",
+"fin": 296,
+"eco": 431,
+"bus": 131,
+"ms": 0,
+"all": 5739,
+"fin_rk": 38,
+"fin_of": 697
+},
+"umass-isenberg": {
+"city": "Amherst",
+"fin": 323,
+"eco": 413,
+"bus": 353,
+"ms": 0,
+"all": 6444,
+"fin_rk": 30,
+"fin_of": 697
+},
+"unc-kenan-flagler": {
+"city": "Chapel Hill",
+"fin": 0,
+"eco": 470,
+"bus": 418,
+"ms": 0,
+"all": 5328
+},
+"unh-paul": {
+"city": "Durham",
+"fin": 0,
+"eco": 51,
+"bus": 596,
+"ms": 0,
+"all": 2525
+},
+"union-college": {
+"city": "Schenectady",
+"fin": 0,
+"eco": 90,
+"bus": 0,
+"ms": 0,
+"all": 453
+},
+"uri": {
+"city": "Kingston",
+"fin": 119,
+"eco": 49,
+"bus": 169,
+"ms": 0,
+"all": 3544,
+"fin_rk": 117,
+"fin_of": 697
+},
+"usc-marshall": {
+"city": "Los Angeles",
+"fin": 0,
+"eco": 197,
+"bus": 0,
+"ms": 0,
+"all": 5760
+},
+"ut-austin": {
+"city": "Austin",
+"fin": 417,
+"eco": 383,
+"bus": 250,
+"ms": 0,
+"all": 10478,
+"fin_rk": 15,
+"fin_of": 697
+},
+"utah-eccles": {
+"city": "Salt Lake City",
+"fin": 211,
+"eco": 203,
+"bus": 201,
+"ms": 0,
+"all": 5678,
+"fin_rk": 68,
+"fin_of": 697
+},
+"uva-mcintire": {
+"city": "Charlottesville",
+"fin": 0,
+"eco": 379,
+"bus": 0,
+"ms": 0,
+"all": 4339
+},
+"uvm-grossman": {
+"city": "Burlington",
+"fin": 0,
+"eco": 49,
+"bus": 223,
+"ms": 0,
+"all": 2605
+},
+"vanderbilt": {
+"city": "Nashville",
+"fin": 0,
+"eco": 285,
+"bus": 0,
+"ms": 2,
+"all": 1855
+},
+"vassar": {
+"city": "Poughkeepsie",
+"fin": 0,
+"eco": 53,
+"bus": 0,
+"ms": 0,
+"all": 581
+},
+"villanova": {
+"city": "Villanova",
+"fin": 231,
+"eco": 108,
+"bus": 26,
+"ms": 0,
+"all": 1744,
+"fin_rk": 55,
+"fin_of": 697
+},
+"virginia-tech-pamplin": {
+"city": "Blacksburg",
+"fin": 330,
+"eco": 109,
+"bus": 223,
+"ms": 0,
+"all": 7702,
+"fin_rk": 27,
+"fin_of": 697
+},
+"wabash": {
+"city": "Crawfordsville",
+"fin": 0,
+"eco": 15,
+"bus": 0,
+"ms": 0,
+"all": 184
+},
+"wake-forest": {
+"city": "Winston-Salem",
+"fin": 133,
+"eco": 148,
+"bus": 106,
+"ms": 0,
+"all": 1337,
+"fin_rk": 108,
+"fin_of": 697
+},
+"washington-and-lee": {
+"city": "Lexington",
+"fin": 0,
+"eco": 42,
+"bus": 109,
+"ms": 0,
+"all": 448
+},
+"washington-foster": {
+"city": "Seattle",
+"fin": 297,
+"eco": 255,
+"bus": 27,
+"ms": 0,
+"all": 8460,
+"fin_rk": 35,
+"fin_of": 697
+},
+"washu-olin": {
+"city": "St. Louis",
+"fin": 156,
+"eco": 157,
+"bus": 20,
+"ms": 105,
+"all": 1994,
+"fin_rk": 95,
+"fin_of": 697
+},
+"wesleyan": {
+"city": "Middletown",
+"fin": 0,
+"eco": 125,
+"bus": 0,
+"ms": 0,
+"all": 766
+},
+"western-michigan-haworth": {
+"city": "Kalamazoo",
+"fin": 216,
+"eco": 15,
+"bus": 202,
+"ms": 0,
+"all": 3113,
+"fin_rk": 65,
+"fin_of": 697
+},
+"wharton": {
+"city": "Philadelphia",
+"fin": 1,
+"eco": 206,
+"bus": 103,
+"ms": 2,
+"all": 2827,
+"fin_rk": 684,
+"fin_of": 697
+},
+"wheaton-illinois": {
+"city": "Wheaton",
+"fin": 0,
+"eco": 87,
+"bus": 0,
+"ms": 0,
+"all": 518
+},
+"william-and-mary-mason": {
+"city": "Williamsburg",
+"fin": 0,
+"eco": 88,
+"bus": 201,
+"ms": 37,
+"all": 1667
+},
+"williams-college": {
+"city": "Williamstown",
+"fin": 0,
+"eco": 100,
+"bus": 0,
+"ms": 0,
+"all": 493
+},
+"wisconsin": {
+"city": "Madison",
+"fin": 580,
+"eco": 590,
+"bus": 214,
+"ms": 20,
+"all": 8269,
+"fin_rk": 4,
+"fin_of": 697
+},
+"wofford": {
+"city": "Spartanburg",
+"fin": 90,
+"eco": 37,
+"bus": 0,
+"ms": 0,
+"all": 452,
+"fin_rk": 144,
+"fin_of": 697
+},
+"xavier": {
+"city": "Cincinnati",
+"fin": 56,
+"eco": 21,
+"bus": 30,
+"ms": 3,
+"all": 1211,
+"fin_rk": 192,
+"fin_of": 697
+},
+"yale": {
+"city": "New Haven",
+"fin": 0,
+"eco": 212,
+"bus": 0,
+"ms": 0,
+"all": 1665
+}
+}
+}

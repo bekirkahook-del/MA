@@ -5,7 +5,7 @@
 // Timeline: hook (2.6s) -> rows count down from last place to #2 -> drumroll -> #1 reveal -> hold -> end card.
 const { chromium } = require("playwright"); const fs = require("fs"), path = require("path"); const { execFileSync } = require("child_process");
 const F = p => "data:font/woff2;base64," + fs.readFileSync(path.join(__dirname, "node_modules/@fontsource", p)).toString("base64");
-const photo = "data:image/png;base64," + fs.readFileSync(path.join(__dirname, "jpm.png")).toString("base64");
+const photo = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, "city/nyc.jpg")).toString("base64");
 const [, , specPath, outDir] = process.argv; const S = JSON.parse(fs.readFileSync(specPath, "utf8"));
 const FPS = 30, n = S.rows.length;
 // timeline (seconds)

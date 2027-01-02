@@ -1,0 +1,56 @@
+{
+ "shots": [
+  {
+   "id": "s02",
+   "kind": "ltx",
+   "jake": false,
+   "direct": "stills/maya-birthday-table-smile.jpg",
+   "frames": 70,
+   "end": "",
+   "prompt": "bright warm cozy Italian restaurant, medium close-up of Maya, a young woman with long dark wavy hair and warm brown skin in a dark red dress, sitting alone at a candlelit table for two, chin on her hand, an empty chair across from her, golden string lights, high-key warm light",
+   "motion": "Maya glances toward the door and her face softens into a warm hopeful smile, the candle flame flickers, other diners move softly in the blurred background, gentle slow push in, she keeps moving forward in time and does not return to her first pose"
+  },
+  {
+   "id": "s04",
+   "kind": "ltx",
+   "jake": true,
+   "direct": "../../lib/jake/street-snow-run-flowers.jpg",
+   "frames": 51,
+   "end": "",
+   "lock": false,
+   "prompt": "brightly lit festive New York street in the evening with warm shop windows and holiday lights, low-angle shot of Jake, a young man in a navy suit and coat with messy dark-brown hair and a big round red nose, running toward the camera holding a bouquet of flowers, laptop bag on his hip, snow falling",
+   "motion": "Jake keeps running toward the camera, his coat and tie flapping, the laptop bag bouncing, snowflakes falling past, the camera tracks backward low in front of him, continuous forward motion",
+   "jake_gate": 0.72,
+   "seeds": [
+    7,
+    21
+   ]
+  },
+  {
+   "id": "s09",
+   "kind": "ltx",
+   "jake": false,
+   "direct": "stills/waiters-sing-empty-chair.jpg",
+   "frames": 76,
+   "end": "",
+   "prompt": "bright warm cozy Italian restaurant, three cheerful cartoon waiters in white shirts and black aprons singing happy birthday around a table, one holds a small birthday cake with a lit candle, Maya in a dark red dress smiles politely, an empty chair with an untouched plate of pasta in the foreground, golden string lights",
+   "motion": "the waiters sing happily with open mouths and sway side to side, the candle flame flickers, Maya smiles awkwardly and glances at the empty chair, slow gentle push in toward the empty chair"
+  },
+  {
+   "id": "s10",
+   "kind": "ltx",
+   "jake": true,
+   "direct": "stills/walk-home-hands-snow.jpg",
+   "frames": 111,
+   "end": "",
+   "lock": false,
+   "prompt": "brightly lit festive snowy New York sidewalk in the evening with warm glowing shop windows and holiday lights, Jake, a young man with messy dark-brown hair and a big round red nose in a navy coat, and Maya, a young woman with long dark wavy hair in a camel coat holding red and pink flowers, walk slowly side by side holding hands",
+   "motion": "Jake and Maya walk slowly forward together holding hands, Maya leans her head toward his shoulder, snow falls gently, the camera tracks sideways alongside them, continuous forward walking",
+   "jake_gate": 0.72,
+   "seeds": [
+    7,
+    21
+   ]
+  }
+ ]
+}

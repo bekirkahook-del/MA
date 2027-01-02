@@ -77,9 +77,19 @@ def motion(frames, fps):
         werr.append(np.abs(wb - col[i])[8:-8, 8:-8].mean())
         diffs.append(np.abs(col[i + 1] - col[i]).mean())
     d = np.array(diffs); med = np.median(d) if len(d) else 1
+    # KUBRICK Dec 23: a hard cut is not flicker. Flow cannot warp one shot onto the next, so every cut scored
+    # 48-68 here (Ep 5: 9 cuts = 1.47 -> 2.14 mean, the whole "warp got worse"). Steps whose plain frame
+    # difference is a cut (>= 15 and >= 8x the median) are left out of warp_err and counted in `cuts`.
+    w = np.array(werr); cut = (d >= 15) & (d >= 8 * med) if len(d) else np.zeros(0, bool)
+    steps = ~cut if (~cut).any() else np.ones(len(w), bool)
+    keep, real = w[steps], np.array(own)[steps]
+    # Dec 25: warp alone punishes movement. Over 25 library shots clean motion leaves about as much warp as there is
+    # motion (0.46-1.28 per unit, MiniMax H3's real run 0.97), so `mess` reads it per unit of real motion. Below one
+    # unit it is plain warp: flicker on a still picture has no excuse.
+    mess = float(np.mean(keep)) / max(1.0, float(np.mean(real))) if len(keep) else 0.0
     return {'move': round(float(np.mean(mv)), 2), 'own': round(float(np.mean(own)), 2),
-            'alive%': round(float(np.mean(alive)), 1), 'warp_err': round(float(np.mean(werr)), 2),
-            'frozen%': round(float((d < 0.15 * med).mean() * 100), 1)}
+            'alive%': round(float(np.mean(alive)), 1), 'warp_err': round(float(np.mean(keep)), 2), 'mess': round(mess, 2),
+            'cuts': int(cut.sum()), 'frozen%': round(float((d < 0.15 * med).mean() * 100), 1)}
 
 
 def judge(path):

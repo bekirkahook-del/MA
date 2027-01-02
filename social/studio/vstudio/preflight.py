@@ -75,6 +75,28 @@ def _events(shots, sec, cards, total):
     return sorted({round(min(max(x, 0), total), 2) for x in ev})
 
 
+def quiet_lines(x, words, sr, gap=0.6, db=10.0):
+    """Lines (words split at pauses or sentence ends) whose RMS sits `db` or more under the median line.
+    A multi-voice track is stitched by hand (narrator + Jake + Maya); one take can arrive 25 dB quieter (Ep 11)."""
+    import numpy as np
+    lines, cur = [], []
+    for w in words:
+        if cur and (w[1] - cur[-1][2] > gap or cur[-1][0].endswith(('.', '?', '!'))) and len(cur) >= 3:
+            lines.append(cur); cur = []
+        cur.append(w)
+    if cur:
+        lines.append(cur)
+    lev = []
+    for ln in lines:
+        seg = np.asarray(x[int(ln[0][1] * sr):int(ln[-1][2] * sr)], dtype=np.float64)
+        if len(seg) > sr // 10:
+            lev.append((' '.join(w[0] for w in ln), 20 * np.log10(np.sqrt((seg ** 2).mean()) + 1e-9)))
+    if len(lev) < 3:
+        return []
+    med = float(np.median([l for _, l in lev]))
+    return sorted([(t, med - l) for t, l in lev if med - l >= db], key=lambda r: -r[1])
+
+
 def analyze(path, auto=True, words=None):
     spec = engine.load_spec(path)
     fails, warns, notes = [], [], []
@@ -94,8 +116,12 @@ def analyze(path, auto=True, words=None):
         t = v.get('tighten', {'max_gap': .32, 'keep': .2})
         words = voice.load_words(v['words'])
         if t:
-            x, words = voice.tighten(x, words, t.get('max_gap', .32), t.get('keep', .2), sr=8000)
+            x, words = voice.tighten(x, words, t.get('max_gap', .32), t.get('keep', .2), sr=8000, hold=t.get('hold'))
         vo_dur = len(x) / 8000
+        quiet = quiet_lines(x, words, 8000)
+        if quiet:
+            F('V1', f'"{quiet[0][0][:40]}" is {quiet[0][1]:.0f} dB under the rest of the voice (Whisper and viewers lose it)',
+              'raise that take before mixing (KUBRICK Ep 11: Maya\'s line came back at -52 dB RMS, QA heard nothing)')
     total = vo_dur + spec.get('tail', .5)
     said = ' '.join(w[0] for w in words)
     clock = engine.Clock(words, total)
@@ -112,13 +138,28 @@ def analyze(path, auto=True, words=None):
     except (ValueError, IndexError) as e:
         return {'spec': path, 'draft': draft, 'score_max': 0, 'fails': [{'item': 'BUILD', 'msg': str(e), 'fix': 'fix the anchor word'}],
                 'warns': [], 'auto': [], 'length': round(total, 1), 'words': len(words)}
+    # ---- anchors (ATHENA, Dec 23): "w:Public." also matched the "public" in the hook line and flashed the
+    # answer board in second 1. A shot that resolves earlier than the shot listed before it is almost always
+    # an unnumbered anchor hitting an earlier copy of its word.
+    listed = spec['shots']
+    for k in range(1, len(listed)):
+        a, b = listed[k - 1].get('at', 0), listed[k].get('at', 0)
+        ta, tb = clock(a), clock(b)
+        if tb < ta:
+            ref = str(b)
+            word = ref[2:].split('#')[0].rstrip('+-0123456789.') if ref.startswith('w:') else ref
+            n = sum(1 for w in words if engine._norm(w[0]) == engine._norm(word.split('-')[0])) if ref.startswith('w:') else 0
+            Wn('ANCH', f'shot {k} ({ref}) lands at {tb:.1f}s, before shot {k - 1} ({a}) at {ta:.1f}s'
+               + (f': "{word}" is said {n}x' if n > 1 else ''), 'number the anchor, e.g. w:Word#2, or reorder the shots')
     starts[0] = 0.0
     sec = [round(x * 30) / 30 for x in starts] + [round(total * 30) / 30]
     shots = order
     for k, s in enumerate(shots):
+        if s.get('type') == 'color' and s.get('todo'):   # APOLLO Dec 29: 10 'todo' color shots = 12 s of blank screen
+            F('E1', f'shot {k} is a color shot still marked todo ("{str(s["todo"])[:40]}"): nothing on screen', 'add the card it describes, then delete "todo"')
         if s.get('punch') is not None:
             s['punch_rel'] = clock(s['punch']) - sec[k]
-    caps = engine.chunk_captions(words, spec.get('captions', {}), total)
+    caps = engine.chunk_captions(words, spec.get('captions', {}), total, sec[1:-1])
     pref = spec.get('captions', {}).get('zone', 'lower')
     if auto and spec.get('auto_layout', True):
         notes = layout.auto(shots, sec, cards, caps, pref)
@@ -182,12 +223,36 @@ def analyze(path, auto=True, words=None):
         Wn('B1', 'first frame is not a known Jake face', 'open on a library still or add its face box to faces.json')
 
     # ================= C picture
+    hair = {}
     for k, s in enumerate(shots):
-        obs = layout.obstacles(sec[k], sec[k + 1], cards, caps, pref)
+        obs = layout.obstacles(sec[k], sec[k + 1], cards, caps, shots[k].get('cap_zone') or pref)
         for what, (secs, worst) in layout.overlaps(s, sec[k], sec[k + 1], obs).items():
             if secs >= .35 and worst >= .08:
                 F('C1', f'{what} covers {worst:.0%} of his face for {secs:.1f}s in shot {k} ({os.path.basename(s.get("img") or s.get("src") or "")}, {sec[k]:.1f}s)',
                   'use a still with the face higher or smaller (vstudio stills), or shorten the card')
+        # KUBRICK Ep 10 (Dec 27): Ep 9's doc card brushed the top of Jake's hair at 3 s and passed, because the face box starts
+        # at the brow. HAIR = the band above the brow (45% of the face height); a card sitting in it for 0.3 s+ is flagged,
+        # and so is a card over a second face in the still (faces.json "others": Priya, Dev, Chloe).
+        rec = layout.info(s)
+        if rec and s.get('type', 'still') in ('still', 'talk'):
+            n = max(1, int((sec[k + 1] - sec[k]) / .1))
+            for i in range(n):
+                t = (i + .5) * (sec[k + 1] - sec[k]) / n
+                f = layout.face_px(s, t, sec[k + 1] - sec[k])
+                fh = f[3] - f[1]
+                for y0, y1, what, x0, x1, a, b in obs:
+                    if what == 'caption' or not (a <= sec[k] + t < b):
+                        continue
+                    if min(f[2], x1) - max(f[0], x0) > .2 * (f[2] - f[0]) and y1 > f[1] - .45 * fh and y0 < f[1]:
+                        hair.setdefault((k, what), [0, sec[k] + t])[0] += (sec[k + 1] - sec[k]) / n
+            for ob in rec.get('others') or []:
+                sh = dict(s, face=ob)
+                for what, (secs, worst) in layout.overlaps(sh, sec[k], sec[k + 1], obs).items():
+                    if secs >= .35 and worst >= .15 and what != 'caption':
+                        Wn('C1', f'{what} covers {worst:.0%} of the second face in shot {k} for {secs:.1f}s', 'move the card off Priya/Dev/Chloe too')
+    for (k, what), (secs, at) in hair.items():
+        if secs >= .3:
+            Wn('C1', f'{what} sits on Jake\'s hair in shot {k} for {secs:.1f}s (from {at:.1f}s)', 'move the card up/down or start the shot tighter (Ep 9 doc card, Dec 25)')
     for i, a in enumerate(meas):
         for b in meas[i + 1:]:
             lap = min(a[1], b[1]) - max(a[0], b[0])
@@ -199,6 +264,22 @@ def analyze(path, auto=True, words=None):
                   'different zones, or end one before the other starts')
         if a[2] == 'hook' and a[3].get('hide_captions') is False:
             F('C1', 'captions repeat the hook card under it', 'drop "hide_captions": false (Dec 16, 21)')
+        # KUBRICK Ep 10: Ep 9 hid "Pencils down. He is free." under the associate's email (hide_captions on a notif)
+        if a[2] not in ('hook', 'cta') and a[3].get('hide_captions'):
+            lost = [c for c in caps if c[0] < a[1] - .1 and c[1] > a[0] + .1]
+            if lost:
+                Wn('C5', f'{a[2]} card at {a[0]:.1f}s hides {len(lost)} caption(s) of spoken words', 'drop "hide_captions" (captions move to the free band)')
+    # KUBRICK Ep 10: "The car home." vanished: a text card held the lower band and the chat card the top band, so the
+    # caption had nowhere to go (no card asked to hide it)
+    for c in caps:
+        mid = (c[0] + c[1]) / 2
+        on = [(k_, p_) for s_, e_, k_, p_ in cards if s_ <= mid < e_]
+        if any(p_.get('hide_captions', k_ == 'hook') or k_ == 'cta' for k_, p_ in on):
+            continue
+        busy = {p_.get('zone') for k_, p_ in on if not p_.get('caps_free')}
+        busy |= {'lower'} if busy & {'low', 'under'} else set()
+        if 'lower' in busy and ('top' in busy or 'center' in busy):
+            Wn('C5', f'caption "{c[2]}" at {c[0]:.1f}s has no free band (cards fill top and lower)', 'end one card earlier')
     for s, e, kind, p, bb, sizes in meas:
         k = max(i for i, x in enumerate(sec[:-1]) if x <= s + .05)
         if _cap(shots[k]) and bb and kind in ('text', 'title', 'rank') and bb[1] < 1100 and bb[3] > 420 and not p.get('caps_free'):
@@ -206,11 +287,13 @@ def analyze(path, auto=True, words=None):
         if bb and bb[3] > layout.UI_BOTTOM + 4:
             F('C2', f'{kind} card "{text_of(p, kind).strip()[:30]}" ends at y={bb[3]}, under the app caption', 'shorter lines or fewer of them')
         if bb and bb[2] > 960 and bb[3] > 1100:
-            F('C2', f'{kind} card reaches x={bb[2]}, under the like/share buttons', 'zone "lower"')
+            F('C2', f'{kind} card "{text_of(p, kind).strip()[:30]}" reaches x={bb[2]}, under the like/share buttons', 'zone "lower"')
         small = [(t, z) for t, z in sizes if z < 34 and not str(t).lower().startswith('source') and t not in (p.get('source'), p.get('header'))]
         if small:
             F('C4', f'{kind} card text at {small[0][1]}px: "{small[0][0][:40]}"', 'shorter text or a bigger size (34px minimum)')
-    _stills(shots, sec, words, said, path, F, Wn)
+    _stills(shots, sec, words, said, path, F, Wn, series=bool(spec.get('series')))
+    if spec.get('series'):
+        _fresh(shots, path, F, Wn)
     for s, e, txt, hl in caps:
         bare = txt.strip()
         if engine._norm(bare) in engine.STOP and len(bare.split()) == 1:
@@ -263,7 +346,7 @@ def analyze(path, auto=True, words=None):
             if t and ' '.join(t) not in ' '.join(nrm(said)):
                 (Wn if p.get('lint_ok') else F)('F1', f'hook card "{" ".join(t)}" is not what the voice says', 'same words on screen and in the voice (Dec 14)')
     txt_all = said + ' ' + script
-    if not re.search(r'm\s*-?\s*n\s*-?\s*a\s*-?\s*prep\s*(dot|\.)\s*com|mnaprep', txt_all, re.I):
+    if not re.search(r'm\s*-?\s*(n|and|&)\s*-?\s*a\s*-?\s*prep\s*(dot|\.)\s*com|mnaprep', txt_all, re.I):
         F('F2', 'the voice never says the site', 'last line: "Try Level 1 free, five minutes: mnaprep dot com slash play." (docked in all 3 rounds Dec 21)')
     ctas = [p for _, _, k, p in cards if k == 'cta']
     ct = ' '.join(text_of(p, 'cta') for p in ctas)
@@ -284,7 +367,7 @@ def analyze(path, auto=True, words=None):
             'length': round(total, 1), 'words': len(words), 'voice_credits_est': len(script) // 2 if draft else None}
 
 
-def _stills(shots, sec, words, said, path, F, Wn):
+def _stills(shots, sec, words, said, path, F, Wn, series=False):
     """C3: banned, repeated, mixed rooms/clothes, and Jake staring at us silently while "he" talks."""
     d = layout.db()
     banned, faces = d.get('_banned', {}), d.get('_faces', {})
@@ -315,7 +398,9 @@ def _stills(shots, sec, words, said, path, F, Wn):
     sets = {}
     for b in use:
         sets.setdefault(faces[b]['set'], []).append(b)
-    if len(outfits) > 1:
+    if series and (len(outfits) > 1 or len(sets) > 2):   # story episodes move through rooms on purpose (Bekir, Dec 23: "switch up the shots of jake")
+        Wn('C3', f'{len(sets)} sets, {len(outfits)} outfit notes: check by eye that Jake wears the same clothes')
+    elif len(outfits) > 1:
         F('C3', f'Jake changes clothes: {", ".join(sorted(outfits))}', 'one outfit per video (Dec 10, 11)')
     elif len(sets) > 2:
         F('C3', f'{len(sets)} different rooms/lights: ' + '; '.join(f'{k} ({", ".join(v)})' for k, v in sets.items()), 'stay in two sets at most (docked Dec 11, 14, 15, 21)')
@@ -329,6 +414,101 @@ def _stills(shots, sec, words, said, path, F, Wn):
             if os.path.basename(s0.get('img') or '') == hook:
                 Wn('B3', f'same opening still as {"/".join(p.split(os.sep)[-3:-1])} ({hook}): the covers look identical in the feed', 'open on another face')
                 break
+
+
+BRIGHT_MIN = 0.30   # mean luma of a series shot's still (0-1)
+
+
+def _jake_media(spec_path):
+    """every Jake still/clip an episode spec (and its shots.json) uses, by file name"""
+    out, base = set(), os.path.dirname(spec_path)
+    try:
+        sp = json.load(open(spec_path))
+    except (OSError, ValueError):
+        return out
+    for s in sp.get('shots', []):
+        for k in ('img', 'src'):
+            v = str(s.get(k) or '')
+            if '/lib/jake' in v or ('/lib/shots/' in v and 'jake' in v):
+                out.add(os.path.basename(v) if k == 'img' else v.split('/lib/shots/')[-1].split('/')[0])
+    try:
+        for s in json.load(open(os.path.join(base, 'shots.json'))).get('shots', []):
+            v = str(s.get('direct') or s.get('init') or '')
+            if s.get('jake', True) and '/lib/jake' in v:
+                out.add(os.path.basename(v))
+    except (OSError, ValueError):
+        pass
+    return out
+
+
+def _fresh(shots, path, F, Wn):
+    """FRESH (Bekir, Dec 23, on Ep 6: "u are using alot of the same shots ... switch up the shots of jake"):
+    a series episode (spec "series": true) reuses no Jake still/clip of the last 3 episodes and shows >= 4 distinct Jake angles."""
+    me = os.path.abspath(path)
+    root = os.path.dirname(os.path.dirname(os.path.dirname(me)))
+    prev = [p for p in sorted(glob.glob(os.path.join(root, '20??-??-??', 'ep*', 'spec.json'))) if p < me and p != me][-3:]
+    mine = _jake_media(me)
+    old = set().union(*[_jake_media(p) for p in prev]) if prev else set()
+    again = sorted(mine & old)
+    if again:
+        F('C3', f'Jake shots reused from the last 3 episodes: {", ".join(again)}', 'new stills/angles (FRESH rule, kubrick.md)')
+    jake = {os.path.basename(str(s.get('img'))) for s in shots if '/lib/jake' in str(s.get('img') or '')}
+    jake |= {m for m in mine if not m.endswith(('.jpg', '.png'))}
+    if len(jake | mine) < 4:
+        F('C3', f'only {len(jake | mine)} distinct Jake angles (min 4)', 'add a low angle / over-the-shoulder / profile / wide (FRESH rule)')
+    # BRIGHT: Ep 6's night stills sat at 0.20-0.32 mean luma (aes 4.87); Ep 7's lit sets 0.36-0.56
+    from PIL import Image, ImageStat
+    base = os.path.dirname(me)
+    for k, s in enumerate(shots):
+        f = s.get('img') or (os.path.join(os.path.dirname(str(s.get('src'))), 'still.png') if s.get('src') else '')
+        f = f if os.path.isabs(f) else os.path.join(base, f)
+        if not f or not os.path.exists(f):
+            continue
+        lum = ImageStat.Stat(Image.open(f).convert('L').resize((270, 480))).mean[0] / 255
+        if lum < BRIGHT_MIN:
+            F('C3', f'shot {k} is underexposed (mean luma {lum:.2f} < {BRIGHT_MIN})', 'lift the exposure or pick a lit set (BRIGHT rule, kubrick.md)')
+    _warp_gate(shots, base, F, Wn)
+
+
+def _clip_motion(path, n=72):
+    """(warp, own) of one clip's first n frames: what flicker/morph is left after following the motion, and how much
+    things really move (vjudge)."""
+    import cv2
+    import vjudge
+    cap, fr = cv2.VideoCapture(path), []
+    fps = cap.get(cv2.CAP_PROP_FPS) or 24
+    while len(fr) < n:
+        ok, f = cap.read()
+        if not ok:
+            break
+        fr.append(f)
+    cap.release()
+    if len(fr) < 3:
+        return 0.0, 0.0
+    m = vjudge.motion(fr, fps)
+    return m['warp_err'], m['own']
+
+
+RIG_WARP = 2.0   # worst per-shot warp of a rigged Living Jake still (Ep 7 + Ep 8 measured 1.1-2.4, median ~1.7)
+
+
+def _warp_gate(shots, base, F, Wn):
+    """WARP (KUBRICK Dec 24; made fair Dec 25). A series clip that is messier than a rigged still FAILS before the build,
+    but only when the mess is more than its own movement explains. The first version failed every clip over RIG_WARP, so
+    it threw out real running and walking (MiniMax H3's clean run: warp 5.8, motion 6.1) and taught the bots to ship
+    near-still shots."""
+    from director import warp_limit
+    for k, s in enumerate(shots):
+        if s.get('type') != 'clip' or not s.get('src'):
+            continue
+        f = s['src'] if os.path.isabs(s['src']) else os.path.join(base, s['src'])
+        if not os.path.exists(f):
+            continue
+        w, own = _clip_motion(f)
+        most = warp_limit(own, RIG_WARP)
+        if w > most:
+            F('C3', f'shot {k} clip warps {w:.2f} (> {most:.2f} for how much it moves, {own:.2f}): {"/".join(f.split(os.sep)[-3:-1])}',
+              'another take (next seed), or a rigged still + camera move')
 
 
 # ---------------------------------------------------------------- repairs
@@ -363,7 +543,7 @@ def fix(path):
             t = v.get('tighten', {'max_gap': .32, 'keep': .2})
             words = voice.load_words(v['words'])
             if t:
-                x, words = voice.tighten(x, words, t.get('max_gap', .32), t.get('keep', .2), sr=8000)
+                x, words = voice.tighten(x, words, t.get('max_gap', .32), t.get('keep', .2), sr=8000, hold=t.get('hold'))
             clock = engine.Clock(words, len(x) / 8000 + raw.get('tail', .5))
             mid = [(len(engine._norm(w[0])), i) for i, w in enumerate(words) if a + .8 <= w[1] <= b - .6]
             sh = [s for s in raw['shots'] if clock(s.get('at', 0)) <= a + .02]

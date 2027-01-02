@@ -1,0 +1,32 @@
+{
+ "draft": false,
+ "score_max": 100,
+ "fails": [],
+ "warns": [
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 13.9s to 16.7s (2.8s, \"Claremont McKenna, tied for 101,\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 21.1s to 24.9s (3.7s, \"1430 to 1530, tied for 129.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "F1",
+   "msg": "hook card \"ranked 129 sat floor beats michigan\" is not what the voice says",
+   "fix": "same words on screen and in the voice (Dec 14)"
+  }
+ ],
+ "auto": [
+  "hook card at 0.00s moved to y=1030-1311 (ended at y=1581)",
+  "shot 0 (frozen-finger-raised.jpg) face kept clear: frame [1.16, 0.986], open zoom [1.45, 1.0, 0.521, 1.3]",
+  "shot 1 (jaw-drop-phone-dorm.jpg) face kept clear: frame [1.16, 0.964]",
+  "shot 13 (send-proud-dorm.jpg) face kept clear: frame [1.18, 0.976]"
+ ],
+ "length": 33.0,
+ "words": 67,
+ "voice_credits_est": null,
+ "secs": 0.3
+}

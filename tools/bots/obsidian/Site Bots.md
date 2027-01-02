@@ -1508,8 +1508,8 @@ flowchart LR
 | [[School Pages: Private equity]] | Sensor | Checks the school-specific Private equity guides for thin or copy-paste content. |
 | [[School Pages: Sales and trading]] | Sensor | Checks the school-specific Sales and trading guides for thin or copy-paste content. |
 | [[School Page Sameness Checker]] | Sensor | How similar the school pages are to each other. Near-identical text across hundreds of pages is the main ranking risk of a programmatic site. |
-| [[School Coverage Checker]] | Sensor | Schools that have some career pages but not all five. |
-| [[School Hub Link Checker]] | Sensor | Whether each school page links to the school's other career pages, which spreads ranking power across the set. |
+| [[School Coverage Checker]] | Sensor | Flags any school that has a private equity, hedge fund, consulting or trading page again (cut Dec 29, 2026). |
+| [[School Hub Link Checker]] | Sensor | Whether each school page links to at least two other guides, which spreads ranking power across the set. |
 | [[Robots Checker]] | Sensor | Checks robots.txt blocking pages it should not. |
 | [[Sitemap Size Checker]] | Sensor | Checks sitemap URL count against the guide count. |
 | [[Sitemap Date Checker]] | Sensor | Checks sitemap entries with no lastmod. |

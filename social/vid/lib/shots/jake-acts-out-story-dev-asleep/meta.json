@@ -1,0 +1,25 @@
+{
+ "name": "jake-acts-out-story-dev-asleep",
+ "tags": [
+  "apartment",
+  "couch",
+  "dawn",
+  "morning",
+  "dev",
+  "roommate",
+  "sleep",
+  "story",
+  "gestures",
+  "college"
+ ],
+ "jake": true,
+ "note": "Jake acts out the whole deal behind the couch while Dev sleeps on a gym bag. New engine seed 7; below the couch line Dev is held in his first pose with a slow breath (hold-dev.py).",
+ "frames": 66,
+ "source": "../../../../../../tmp/claude-0/s/607946617865/scratchpad/ep10/shots_fix/f_story",
+ "prompt": "He leans over the back of a teal couch in a small apartment living room at sunrise, warm golden light, in a white shirt and navy tie. On the couch in front of him Dev, a young man with curly black hair, a short beard, round glasses and a light grey hoodie, sleeps hugging a navy gym bag",
+ "motion": "He tells a big story with huge hand gestures, signs his name in the air with an invisible pen, then throws both arms wide and beams. Dev stays fast asleep, his chest slowly rises and falls. The camera holds still",
+ "kind": "ltx",
+ "jake_id": 0.939,
+ "engine": "wan",
+ "added": "2026-12-27"
+}

@@ -1,0 +1,204 @@
+{
+ "title": "Class of 2029. I thought I had a year. Wrong.",
+ "out": "out/v1-timeline.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.5,
+   "keep": 0.35
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24,
+  "skip": 2.5,
+  "floor": 0.3
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.2,
+ "credits": {
+  "voice_est": 205,
+  "new_stills_est": 0
+ },
+ "script": "Class of twenty twenty-nine. I thought I had a year. Wrong. I typed my grad year into M and A Prep's recruiting timeline. It's open now. Not next year. Now. The main window runs through sophomore spring: applications, HireVues, Superdays. My roommate's a freshman. His says nine months. He's smug about it. I'm writing my resume tonight. Type your grad year. Free, no sign-up: M N A prep dot com slash timeline.",
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/jaw-drop-phone-dorm.jpg",
+   "at": 0,
+   "move": "push",
+   "punch": "w:Wrong",
+   "act": "shock",
+   "zoom": [
+    1.6,
+    1.0,
+    0.35,
+    1.2
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "cap/A.mp4",
+   "at": "w:typed-0.05",
+   "start": 0,
+   "todo": "real mnaprep.com/timeline form: grad year 2028 -> 2029, Investment banking",
+   "zoom": [
+    1.0,
+    1.05,
+    0.7,
+    2.0
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "cap/A.mp4",
+   "at": "w:It's-0.05",
+   "start": 3.0,
+   "todo": "tap Show my timeline -> 'It's open now' (reveal at 3.2 s of the capture)"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/frozen-finger-raised.jpg",
+   "at": "w:Not-0.05",
+   "move": "punch",
+   "punch": "w:Now#2",
+   "act": "shock"
+  },
+  {
+   "type": "clip",
+   "src": "cap/B.mp4",
+   "at": "w:The-0.05",
+   "start": 0,
+   "zoom": [
+    1.0,
+    1.05,
+    0.7,
+    2.4
+   ],
+   "todo": "scroll to 'Oct 2026 - Jun 2027 Main IB application window: junior-summer IB applications, HireVues, interviews and Superdays'"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/ghosted-stare-dorm.jpg",
+   "at": "w:My#2-0.05",
+   "move": "push",
+   "act": "deadpan"
+  },
+  {
+   "type": "clip",
+   "src": "cap/C.mp4",
+   "at": "w:His-0.05",
+   "start": 0.3,
+   "todo": "grad year 2030 -> '9 months until your main application window opens (Oct 2027)' (reveal ~0.8 s)"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "at": "w:He's-0.05",
+   "move": "punch",
+   "punch": "w:smug",
+   "act": "awkward"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
+   "at": "w:I'm-0.05",
+   "move": "punch",
+   "punch": "w:tonight",
+   "act": "focus"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/hopeful-phone-sunrise.jpg",
+   "at": "w:Type-0.05",
+   "move": "push",
+   "act": "happy"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:typed-0.05",
+   "lines": [
+    "Class of 2029.",
+    "I thought I had a year.",
+    "Wrong."
+   ],
+   "lint_ok": true,
+   "hide_captions": true,
+   "note": "Jake is fictional · AI-generated"
+  },
+  {
+   "kind": "cta",
+   "from": "w:Type-0.05",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com/timeline",
+    "Type your grad year · free, no sign-up"
+   ],
+   "line_at": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/buzz.mp3",
+   "at": "w:Wrong.end+0.05",
+   "gain": 0.7
+  },
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:Now#2.end+0.05",
+   "gain": 0.8
+  },
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:it.end+0.05",
+   "gain": 0.85
+  }
+ ],
+ "captions": {
+  "phrases": [
+   [
+    "M &A Prep's",
+    "M&A Prep's"
+   ],
+   [
+    "M &A prep .com slash timeline",
+    "mnaprep.com/timeline"
+   ],
+   [
+    "higher views",
+    "HireVues"
+   ],
+   [
+    "super days",
+    "Superdays"
+   ],
+   [
+    "nine months",
+    "9 months"
+   ],
+   [
+    "smug about it",
+    "smug about it"
+   ]
+  ],
+  "highlight": [
+   "Wrong.",
+   "now.",
+   "Now.",
+   "Superdays.",
+   "months.",
+   "smug",
+   "tonight."
+  ]
+ }
+}

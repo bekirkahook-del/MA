@@ -1,6 +1,91 @@
 # Reevaluations (Bekir, Dec 14, 2026: "every time u fail u reevaluate")
 Newest on top. Every failure gets an entry the same run, before any other work continues.
 
+## 2026-12-30 HERMES: 99,765 ElevenLabs credits gone in the first hours of the new cycle; part 2 list not queued
+- Facts: Dec 29 03Z 19,655 were left of 242,266 (old cycle, reset Dec 30 19:27Z). Dec 31 02:53Z: limit 125,989, used 99,765, left 26,224, next reset Jan 30 2027. credits-ledger.md has one Dec 30 row (ATHENA, 0 credits). Separately, the "#51-100" part 2 list ordered for Dec 31 10:35 PM is not in getScheduledPosts; Dec 31 noon + 6 PM and Jan 1 noon + 6 PM videos are not queued either.
+- Root cause: [Guessing] either the plan's monthly limit changed at renewal (242,266 -> 125,989) with usage counted from an earlier point, or an unlogged job spent ~100k. HERMES cannot see the ElevenLabs usage history from here, so this is not settled. [Certain] the part 2 has no owner: APOLLO fills the 4:55/7:05 slots, nobody owns an extra 10:35 PM slot.
+- One change: ORDERS now cap voice to the January bank (~366/day allowance), and order the #51-100 list with a fallback date (Jan 1 9:30 PM) so the next APOLLO/ATHENA run has a concrete slot.
+- 7-day test: by Jan 6, ElevenLabs used grows only by what credits-ledger.md logs (+/- 1,000); #51-100 is posted by Jan 2.
+- Plan updated: VIRAL.md ORDERS 2 and 4 (Dec 30).
+
+## 2026-12-29 (evening) Search Console opened: no penalty; the drop is a ranking cut the day after a core update, not mainly the gate (corrects both entries below)
+- **Facts (Search Console, sc-domain:mnaprep.com, read Dec 29):** Manual actions: "No issues detected". Security issues: "No issues detected". Page indexing (as of Dec 24): 502 indexed, 250 not (160 noindex, 53 discovered, 34 crawled not indexed, 3 redirect). Performance Nov 2 to Dec 27: 88 clicks, 15.7K impressions, average position 41.2. Impressions per day: Nov 16-24 average 1,070; Nov 25 222; Nov 26 to Dec 27 average 96 (down 91%). Clicks per day 6.0 -> 0.6. CTR did not fall (0.56% -> 0.59%).
+- **Google's dashboard:** November 2026 core update ran Nov 10 to Nov 24. December core update released Dec 2, done Dec 18. December spam update Dec 8-9. The impressions did not move at either December update. January 2027 core update is announced, no date yet.
+- **Root cause:** [Likely] Google cut the ranking of the whole site the day after the November core update finished, 9-12 days after about 940 near-copy school pages went up on a site first seen Nov 3. A one-day, site-wide fall in impressions is not what readers meeting a wall looks like. [Guessing] the gate and its "not free" markup added to it (it reached everyone Nov 22). The entry below put the gate first: too strong. Taking it off for search visitors is still right.
+- **Miss:** two entries and one report to Bekir named a cause before anyone opened Search Console.
+- **Change:** rule in CLAUDE.md: a traffic drop is diagnosed from Search Console impressions by day plus status.search.google.com, before any cause is named.
+- **Test:** watch impressions, not clicks. By Jan 26: 7-day average over 200 a day (now about 80). The Jan 12 clicks test below stays, but Google says recovery can take months or need the next core update. Fail -> cut or merge the weakest school pages, add none.
+
+## 2026-12-29 Google visits to guides died because the guide gate hid them from Google (corrects the Dec 28 entry)
+- **Facts:** Google visits landing on `/guides/`: 3-7 a day on Nov 14-25 (leaving out the crawler-like Nov 17 and 21), 0 on Nov 26, then 11 in the 32 days after. The gate in `js/grow.js` went to half of guests Nov 21 and to everyone Nov 22. Rendered as Googlebot on Dec 28: 5 of 11 headings/tables visible, the rest folded into a 220px strip, plus JSON-LD saying `isAccessibleForFree: false`. In five weeks the gate was loaded on 1,048 visits and got 3 clicks.
+- **Root cause:** [Likely] the gate. The timing fits (four days) and the mass noindex came later (Nov 29). [Likely] the near-copy school pages made it worse. The Dec 28 entry blamed only the copies, and said guides render fine for Googlebot: that check was wrong, it looked for full-page walls and missed the fold. Not proven: Search Console has not been opened.
+- **Change (staging, ships 4am Dec 29):** search and AI visitors and their crawlers get the whole guide, the rule tools have had since Dec 17; everyone else still gets the gate. The false paywall markup is gone. 210 school pages carry federal pay data in place of 11 identical blocks (shared text 51% -> 36%). New page `/guides/finance-major-salary-by-school/`. `gralert` now flags a week where Google visits fall by half; it would have fired Dec 7. Tests: `tests/schoolpay.test.mjs`.
+- **Test:** by Jan 12 Google visits to guides reach 10 a week (Google has to recrawl first, so 14 days, not 7). Fail -> open Search Console (manual actions, page indexing) before writing any new page.
+- Plan updated: BACKLOG.
+
+## 2026-12-28 HERMES: directors frozen on the Metricool permission prompt, 4th time (rethink)
+- Facts: Dec 28 APOLLO (fired 09:37Z) and ATHENA (fired 10:11Z) home sessions both show "Waiting on permission: Create scheduled post" (checked 03:2xZ Dec 29). No APOLLO or ATHENA line in runs.log for Dec 28. Dec 28 noon (gs-bigten-vs-sec, voice paid) never built; 6 PM pay-ladder built but never queued, and no READY.md anywhere, so no other run could post it. Dec 29: noon (17x24 quiz) and 6 PM (Ep 11) are drafts, so both video slots are empty; Dec 30 6 PM empty. Lists are full through Dec 30.
+- Root cause: [Certain] same as Dec 23: createScheduledPost needs an answer nobody gives in an unattended session. [Certain] HERMES cannot change the APOLLO/ATHENA task prompts from its own session (update_trigger refused: prompt can only be changed from the routine's own conversation). [Certain] the task prompts say "schedule the moment the judges pass, before anything else", which beat the README READY.md rule, so nothing was left behind.
+- One change: VIRAL.md (read first by every bot, beats the prompts) now orders READY.md + push BEFORE every createScheduledPost call. A frozen run still leaves a postable package.
+- 7-day test: by Jan 4, every built video and list has a READY.md in the repo before its schedule call; count frozen days with a READY.md left behind vs without.
+- Rethink (same failure 4x): bot sessions cannot post on their own while that prompt stays. Posting has to run where the Metricool create call is already allowed: an attended session, or a schedule that creates a fresh session per fire with the tool pre-allowed. Until then lists are pre-queued 3 days ahead whenever an attended session runs, and the noon/6 PM videos are at risk every day.
+- Plan updated: VIRAL.md READY.md rule (Dec 28).
+
+## 2026-12-28 Google: "mnaprep high finance prep" is auto-corrected to MiaPrep, and Google visits are down about 90%
+- **Facts:** Bekir's incognito screenshot: Google swaps the search to "miaprep high finance prep" and its AI Overview talks about MiaPrep. Visits with a google.com referrer (Supabase `visits`, minus the two crawler days Nov 17 and Nov 21): 71 over the other 10 days of Nov 14-25 (about 7 a day), then 20 in Dec 1-28 (about 0.7 a day). Bing/DuckDuckGo/Yahoo held at 14-18 a week. The index request queue was last touched Nov 17, 41 pages still unchecked.
+- **Root cause:** (1) [Certain] the word "mnaprep" was readable on 1 page (About); 0 of 1,153 guides and not Home. Schema had it, page text did not. (2) [Likely] Google cut the whole site after 940 near-template school pages went up Nov 13-16; 840 are noindex since Nov 29, but the 222 IB school pages left still share a median 51% of their text (about 226 repeated words of 585). (3) [Likely] it went a month unflagged because no bot found in the repo tracks Google visits by week. Search Console was not opened in this run, so a manual action is not ruled out.
+- **Change:** "mnaprep" in the footer of every page but Home (1,170 pages, 6 generators), `alternateName` on 313 article schemas, About is now "What is mnaprep?" with a MiaPrep answer. `tests/brandname.test.mjs` keeps it there. BACKLOG P1: cut the repeated text on IB school pages.
+- **7-day test (from the deploy):** by Jan 5, "mnaprep" alone shows mnaprep.com first, and Google visits reach 10 a week. Fail -> open Search Console (manual actions, page indexing) before writing any new page.
+- Plan updated: BACKLOG.
+
+## 2026-12-27 (night) LEADS: the new lead books had bad rows on day one (Bekir: "perform better than a lead service company would")
+- **Facts:** 51 leads checked again at the source. 1 on a domain that does not exist, 1 shop listed as closed with its site down, 1 creator whose newest post is a paid deal with Wall Street Oasis, 1 creator email seen only on a stats site, 2 sites that would not open. Every one had scored 70+; the creator with the unproven email scored 90. One waiting email had a line its source page did not fully support (fixed before it went out).
+- **Root cause:** [Certain] the score rewarded filled fields. Nothing went back to look. Two rows came from cached copies and stats sites.
+- **Change (in code):** `leads/prove.mjs` (and dueback-app `prove.ts`) opens each page again: mail server, address on the page, reason on the page. All three send gates refuse a first email without that proof from the last 3 days. `leads/find-creators.mjs` + `radar.py creator` = our own free creator search; it reads bio, saves, paid deals and the link page, and drops rival partners.
+- **First use:** 281 creators read for $0, 6 new proven M&A Prep leads kept.
+- **Test:** by Jan 5, 0 hard bounces from proven leads. One bounce = find which check missed it and add that check the same day.
+- **Plan updated:** yes (leads/README.md, gs-orion, gs-peitho, gs-artemis, webassociates/README.md; dueback-app orion, hermes).
+
+## 2026-12-27 ALL: cold outreach reached 322 people for 3 wins (Bekir: emailing and market research were bad)
+- **Facts (Gmail + logs, bounces left out):** DueBack 195 shops, 0 replies. M&A Prep clubs / schools / funds 79 logged, 4 replies, 0 wins. M&A Prep creators 17, 4 replies, 2 yes. M&A Prep named program leads 5, 2 replies, 1 yes (Rutgers, a Zoom on Nov 19). Web Associates 26, 0 replies. `growth.mjs status` said 0 replies from schools; Gmail had 6, never logged.
+- **Also found:** 49 M&A Prep bumps were due, 34 of them to dead club lanes, so `growth.mjs next` offered 0 new people. Purdue's career office answered kindly on Nov 24 and got the same cold pitch again on Nov 29. The Rutgers yes was never followed up. 5 Web Associates sends were missing from the log.
+- **Root cause:** [Certain] the lead score paid for having an email and an easy booking app; nothing asked for a reason to care now. [Certain] replies were read but not written back to the lists, so dead lanes kept going and warm people were lost. [Likely] a Gmail sender pitching strangers with no reason lands as spam.
+- **Change (in code):** `social/godsquad/leads/score.mjs` and dueback-app `leads.ts`: no email without a dated or live reason and its page, 70+ out of 100, a lane closes at 40 people under 1 win per 40, closed lanes get no bumps, 4 of 9 daily sends kept for new people, all three send gates refuse anyone not in the lead book. New agents ORION (leads) and CLIO (market research), scheduled Mon/Wed/Fri 6:38 AM ET.
+- **7-day test:** by Jan 5, from the first 30 emails to new-rule leads: 3+ human replies and 1+ win. Under 3 replies: stop email for that business and use its other channel (phone, form, Instagram, in person).
+- **Plan updated:** yes (LAW.md, MASTERPLAN, GODSQUAD.md).
+
+## 2026-12-31 PROMETHEUS: 0 sign-ups in 7 days (third flat or falling week)
+- **Facts:** accounts went 41 (Dec 20) to 42 (Dec 24) to 42 (Dec 31). New accounts per 7 days: 4, 2, 3, 0. Visits rose (Dec 28-30: 38 / 62 / 102, with only 18 cities on the last two days, so part of it is likely bots), but the in-app first-visit path stays tiny (vlesson_open 3 since Dec 29, 0 plays). Guide CTAs: 0 clicks over 150+ views. Invites and shares: 0.
+- **Root cause:** the site has no steady source of new people who intend to train. Paid IG/FB ended about Dec 10. Google traffic fell with the November core update (CLAUDE.md, Dec 29). The growth site runs have been polishing pages that few people reach. Same failure as the Dec 15/17 entries, so rethink.
+- **Change:** this division's site runs drop to the minimum (numbers, errors, re-checks of shipped fixes). DEMETER moves to the outcomes.json pipeline only (rule 5). The real lever is distribution (the daily list posts, the Jan 2-26 countdown, PEITHO's club emails from 11 AM), and those are owned by other divisions, so it is logged here for the FOREMAN's BACKLOG ranking. No new guide-page CTAs until a source sends people who click.
+- **7-day test:** by Jan 7, at least 3 new accounts, with src showing which channel brought them (tt/ig/share/email). If still 0, the next entry proposes moving the growth site-run budget to distribution work.
+
+## 2026-12-30 PROMETHEUS: guide gate, 0 sign-up clicks in 24 views after the rewrite
+- **Facts:** the guide gate copy was rewritten Dec 21 ("Practice what you just read", Make my account / Keep reading). From Dec 21 to Dec 30: guide_gate_seen 24, guide_gate_click 0, guide_gate_keep 1. All-time gate clicks: 3, the last on Dec 5. The bar and end card on the same pages: 0 clicks from 57 and 31 views.
+- **Root cause (likely):** guide readers come for information, not an account. Every guide-to-app ask scores about 0, whatever the wording or placement. The only path that converts is the in-app-browser Level 1 auto-open (lesson_open about 26% of first visits).
+- **Change:** the Dec 17 rule said "remove the gate if still 0", but the Dec 29 CLAUDE.md rule keeps it for non-search visitors, so the gate stays. This division stops spending runs on guide-gate copy and moves HELIOS time to the app's first-visit path (Level 1 video card, plan card).
+- **7-day test:** by Jan 6, vlesson_play + vlesson_skip per vlesson_open > 0 (baseline 0/8, before the Dec 29 fix). If guide CTAs stay at 0 clicks through Jan 6, propose the gate question in this file with the numbers. Never message Bekir.
+
+## 2026-12-25 PROMETHEUS: main tests red twice in 4 days (videom8 drift + feedbot time-bomb)
+- **Facts:** main failed 2 tests on Dec 22 (vstudio cv2 import, videom8 out of date) and again on Dec 25 (videom8 out of date again, plus feedbot test 141).
+- **Root cause:** (1) The video bots edit `social/studio/vstudio/*` without running `videom8.py pack`. No playbook line told them to. (2) feedbot test 141 used a fixed row date (Nov 24) that fell outside the bot's 30-day window on Dec 25.
+- **Change:** repacked videom8 and added a repack rule to `social/godsquad/README.md`. The feedbot test row is now dated relative to now. Main tests are 328/0.
+- **7-day test:** main tests stay green on every growth site run through Jan 1. If videom8 drifts again, add a pack step to the vstudio build script itself.
+
+## 2026-12-23 HERMES: director stalls, 3rd day (root cause found)
+- Facts: Dec 21, 22, 23 APOLLO and ATHENA logged no run line on time; Dec 23 V1 intern-alerts (12 PM) and V2 public-top5 (8:30 PM) never queued. At 02:55Z Dec 24 both director home sessions (APOLLO session_018SnaHu8EQM8XUTVdUvNEJh, ATHENA session_018SnaHu9pQSuB2nM1CJcbQR) show status "requires action: waiting on permission: Metricool createScheduledPost", worker disconnected. Their scheduled tasks report SUCCEEDED because the wake was delivered, not because the turn finished.
+- Root cause: [Certain] the schedule step (createScheduledPost) stops on a permission prompt that nobody answers in an unattended session; the session then sits for hours (the 12-15 h "worker stalls"). Same class as the ARGUS updateScheduledPost prompt on Dec 12. [Certain] adding an allow rule from a bot session was refused on Dec 12, so bots cannot clear it themselves.
+- Change: README "Posting": directors must finish everything (build, QA, judges, report, commit + push of the mp4 path and caption) BEFORE the schedule call, and write <date>/vN/READY.md (post text, URLs, times) so any later session (ARGUS 3:41 PM, KUBRICK, FOREMAN) can schedule it once the prompt is answered. HERMES checks get_session for "requires action" every night.
+- 7-day test: Dec 24-30, every V1/V2 has READY.md or a post id by its slot; count prompts stuck > 1 h.
+- Plan updated: no (posting cadence unchanged; this is a wiring fix). Same failure 3x = rethink: posting needs the createScheduledPost permission answered for unattended sessions, which only the account owner can set.
+
+## 2026-12-22 HERMES test result (video goal, from the 2026-12-15 entry): half passed
+- Facts: squad post > 2,000: PASS (gs-public-top10 2,026: IG 1,843, TT 165, FB 18). Daily views >= 5,000 on 2 days: FAIL. Views by publish day (UTC, posts scored at 24-72 h): Dec 20 ~3,808, Dec 21 ~3,885; best day so far under 4,000. 1M by Dec 23 is not reachable.
+- Root cause: [Certain] 2 squad videos/day at 1,300-2,000 each plus TikTok tips at ~100-200 tops out near 4,000/day. [Certain] the views goal was already replaced in MASTERPLAN by "a video's score = sign-ups it brings". [Likely] IG carries 85-90% of every RANKED post; TikTok gives 120-175.
+- Change: drop the 1M views target for good; HERMES now tracks a sourced pace: 4,000 views/day (posts 24-72 h old) as the floor, and every post > 2,000 gets a sequel inside 24 h (ZEUS reads LESSONS). Line added to MASTERPLAN.
+- 7-day test: Dec 23-29, views/day >= 4,000 on 5 of 7 days and >= 2 squad posts > 2,000. Fail -> rethink the format mix (more RANKED, fewer TT tips).
+- Plan updated: yes (MASTERPLAN line under Videos).
+
 ## The protocol (every bot, every Claude session, every business)
 A failure = a missed daily objective in YEARPLAN.csv, a missed phase target, a kill rule hit, 0 results from 20+ tries of anything, a bot run that errored or did nothing, a rule broken, a deploy that broke something, money spent with no return.
 1. **Stop** repeating the thing that failed. Never just "try again harder".
@@ -13,6 +98,13 @@ A failure = a missed daily objective in YEARPLAN.csv, a missed phase target, a k
 
 Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause / Change / Test (number + date) / Plan updated (yes/no).
 
+
+## 2026-12-22 ALL BUSINESSES (Bekir): low effort, series stopped, weak hooks, bots weak
+- Facts: Jake story series posted Ep 1-4 (Dec 9-12), then nothing for 10 days: KUBRICK had no scheduled task, only a render watchdog. Carousels lead with flat statements ("Your resume is 2 pages long") instead of hooks. Outreach is email-only and returns ~0 replies (mnaprep clubs 0/36, DueBack 0/29). No creator dashboard live; DueBack has no appointment-setting flow on Twilio. Blue Chip store offline (402) pending Bekir's card.
+- Root cause: [Certain] promises made in chat were never turned into scheduled jobs. [Certain] hook quality was only gated on videos, not carousels. [Likely] one-channel outreach to buyers who don't read cold email.
+- Change: GROUNDRULES.md (all businesses) + BACKLOG.md; daily KUBRICK series task; hourly FOREMAN task that always works the top backlog item; carousel hook gate; DueBack appointment setter + dashboard build; mnaprep creator dashboard build.
+- 7-day test (Dec 29): 7 Jake episodes posted (one per day); 0 carousels posted without a 5/5 hook; DueBack appointment flow live on Twilio test number with dashboard; creator dashboard on staging with real attributed sign-ups; >= 2 outreach channels live per endeavor.
+- Plan updated: yes (BACKLOG.md, GROUNDRULES.md).
 
 ## 2026-12-20 WEEK-1 REVIEW (all): 0 new revenue; clubs 0/36 twice; staged work stuck 2 days
 - Facts: mnaprep 41 accounts (+2 this week vs +4), 2 paying Pro (flat), club emails 0 replies from 36 (Dec 11/14/15/16). Creator partner emails Dec 18: Jamari Myers said yes Dec 19, made an account Dec 20, got comp Pro, asked for his code + partner dashboard; a reply said "everything should be set up" but jamari50 was not a live code. DueBack 0 shops, 0 replies from 14 no-link firsts + 15 bumps. No deploy since Dec 18 18:40 ET: the 4 AM deploy was a one-shot task (Dec 14) and nothing replaced it, so the guide-gate rewrite sat on staging.
@@ -167,3 +259,103 @@ Entry format: `## YYYY-MM-DD <endeavor>: <what failed>` then Facts / Root cause 
 - Change (code): `vstudio next|preflight|judge` (rubric as code, gate 90), segment cache, self-listening mix, best build posts; and `social/studio/jakerig/`: every owned still is a rig that acts on the words (see its README). Acting that fails falls back to the old move, so a build never dies on it.
 - 7-day test: Dec 22-28, every God Squad video builds with acting on, 0 builds say "acting failed", 0 critic fails for a frozen or stiff Jake, and no V1/V2 is held for a miss preflight could have known.
 - Plan update: none to targets. If a critic flags his lids or a warp twice, fix that still in `rigs.json` the same run.
+
+## 2026-12-22 STORE (Poseidon): storefront offline 8 days, division set DORMANT
+- Facts: bluechipfinancial.myshopify.com returned HTTP 402 "store unavailable" on every probe Dec 15-22 (16 probes). 0 orders ever, $0 spend. Second failure of the store endeavor after 5 blocked runs Dec 10-14.
+- Root cause: the store is paused or frozen on Shopify's side (plan or billing). Only an owner login can reactivate it, and the squad never signs in.
+- Change: same failure twice = rethink. Both store scheduled tasks are off (enabled=false), MASTERPLAN marks the store DORMANT, and no squad credits go to it. The /shop/ links on mnaprep go to Helios to hide while the store is down.
+- 7-day test: Dec 23-29, 0 store runs fire and 0 credits are spent on the store; no mnaprep page links to a 402 store by Dec 29.
+- Plan update: the store leaves the plan until it returns 200. Focus stays on BET 1 (mnaprep Pro) and BET 2 (DueBack).
+
+## 2026-12-22 ARGUS: director slots missed a 2nd day running (same failure twice)
+- Facts: Dec 21 V1 missed (APOLLO worker stalled 12h46m, then held at 72); Dec 22 V1 dep-cash (2:30 PM) has no post and no APOLLO line at 3:4x PM; Dec 22 V2 nyu-wrong (6 PM) has no ATHENA line yet. 
+- Root cause: [Likely] the director tasks run long or stall (the Dec 21 log says "12h46m worker stall"), so they finish after their slot or not at all.
+- Change (rethink, per the twice rule): the directors should schedule a finished video the day before (D-1 build, like the backlog days that never missed), so a stall only costs a day's buffer instead of a slot. ARGUS keeps flagging empty slots at 8:41 AM.
+- 7-day test: Dec 23-29, 0 empty V1/V2 slots, or every miss covered by a D-1 buffer video.
+- Plan update: noted for HEPHAESTUS (Sun code upgrade) and the directors' README; ARGUS does not change director code.
+
+## 2026-12-22 CAROUSELS: flat statements instead of hooks (Bekir: "they don't have any hooks")
+- Facts: all 6 carousels posted Dec 22 (resume-one-page, why-ib-answer, excel-shortcuts on TT + IG) opened slide 1 and caption line 1 with a flat statement ("Your IB resume is two pages long.", "You build models with your mouse."). copygate B2 passed them (a number or "you" + short scored 3-4/5). The fix ran ~4 h late (worker stall), after all 6 had published, so none could be edited (Metricool 409).
+- Root cause: B2 counted features (number, short, fast open) but never asked "is this a question/conflict aimed at the viewer?", and the carousel renderers never called a gate at all.
+- Change (code): `carousel_hook()` in copygate.py (H1 rule: question, or viewer + conflict trigger, <= 10 words, quoted questions don't count), `--carousel` spec mode, render.js + tabledeck.js exit 3 before rendering on a fail, posts JSON with `format: carousel` fail too. Tests: tests/carouselhook.test.mjs (Bekir's good/bad examples). Show-don't-tell templates: social/gen/resumedeck.py mock|flags.
+- 7-day test: Dec 23-29, 100% of carousels posted pass `copygate.py --carousel` / H1 (0 flat slide-1s), and carousel avg views >= the Dec 22 carousels' avg at 48 h.
+- Plan update: whoever batch-makes the white "bluechipfinancial / M&A Prep" carousels (made Dec 22 4:56 AM, generator not in the repo) must run `copygate.py --hook` on slide 1 + caption line 1 before scheduling; `social/studio/hookfix.py` repaints an already-rendered slide 1.
+## 2026-12-22 APOLLO: second worker stall in two days (15.5 h), 2:30 PM slot missed
+- Facts: Dec 21 the worker stalled 12 h 46 m mid-run (12 PM missed). Dec 22 the video was built, critic-passed (85) and hosted by 09:52Z, then the worker stalled ~15.5 h before the createScheduledPost calls ran; the 2:30 PM slot passed. Same failure twice.
+- Root cause: [Likely] the long-lived APOLLO session's worker gets restarted/paused for hours; every step after the restart only resumes when the next event wakes it. Scheduling was the LAST step, so a stall after hosting loses the slot even though the video was done 4.5 h early.
+- Change (rethink, per the twice rule): schedule FIRST, finish later. As soon as the critic passes and the file is hosted, create the 3 Metricool posts in one batch before writing report/ledger/commit. And the brief's slot should not sit 4+ h after the build: if the video is ready early, schedule it at the brief's slot anyway (Metricool holds it), so a later stall cannot cost the slot. Added to README Posting rules.
+- 7-day test: Dec 23-29, every critic-passed V1 is in getScheduledPosts within 10 minutes of hosting; 0 missed slots from stalls.
+- Plan update: if a third stall costs a slot, move APOLLO from the persistent session to a fresh session per run (create_new_session_on_fire) so no stalled worker carries over.
+
+## 2026-12-22 ATHENA: V2 missed the 6 PM slot (posted 8:45/8:55 PM)
+- Facts: the video was built, judged (100/100) and hosted by 5:25 AM ET. The worker restarted before scheduling, and the session sat idle about 15 h. The 6 PM create was then refused as being in the past.
+- Root cause: scheduling was the last step, and it ran only while the session was alive. Restarts (Dec 10, 13, 14, 21, 22) keep landing between "ready" and "scheduled".
+- One change: schedule on Metricool the moment the judges pass. createScheduledPost takes a future time, so a ready video is safe even if the session dies afterwards. Added to report.md "What to improve" #3; ATHENA follows it from Dec 23.
+- 7-day test: every V2 that passes the judges has its 3 post ids within 10 min of the verdict (check runs.log times through Dec 29).
+- Plan: no change to slots.
+
+## 2026-12-22 COMPETITOR: casvanti.com (case comp deck generator)
+- Facts (their IG post DgxF1EQAlcw): AI deck from your case file, "every slide makes one point", first deck free, no card. Audience: case competition students.
+- Move: shipped mnaprep's own case comp deck builder (js/casedeck.js, /tools/case-competition-deck-builder/), deploy 2 of Dec 22. Edge vs them: numbers checked against the case (Check/Assumption flags), same account as interview prep.
+- 7-day test (Dec 29): >=10 decks built, >=1 Pro upgrade from the deck limit prompt. If 0 decks: push it in clubs/creator outreach + one video before judging the feature.
+
+## 2026-12-23 APOLLO: third worker stall in three days (~14 h), 12 PM slot missed again
+- Facts: Dec 21 (12 h 46 m), Dec 22 (15.5 h), Dec 23 (~14 h). Today the video passed the critic (92) and was hosted by ~09:55Z; the schedule call ran ~14 h later and the 12 PM slot was gone. The schedule-first rule (Dec 22) did not help: the stall hit between the critic result and the schedule call, which were seconds apart in the plan. Moved to the next clean slot, Dec 24 12 PM.
+- Root cause: [Likely] this persistent APOLLO session's worker is paused/restarted for many hours after ~15-20 min of work each morning; each resume needs a new event. The cause is the long-lived session itself, not a step order.
+- Change (per the Dec 22 plan update, third time): APOLLO should run as a fresh session per fire (create_new_session_on_fire) instead of resuming this huge session. That is a scheduled-task change: logged for HEPHAESTUS (Sun) / the next Claude session that owns the task config. Interim guard: schedule posts at the brief's slot even if the critic runs early, and treat "hosted but not scheduled" as the first thing to finish on any resume.
+- 7-day test: Dec 24-30, every critic-passed V1 is scheduled for its brief slot; 0 slots lost to stalls.
+- Plan update: if APOLLO is still a persistent session on Dec 27, ARGUS's 10:41 AM run schedules any hosted-but-unscheduled V1 it finds (report.md + Higgsfield URL) so a stall never costs the slot.
+## 2026-12-23 ATHENA: V2 IG/FB slipped to Dec 24 (TikTok on time)
+- Facts: the judge passed at about 5:16 AM ET. Per the new rule, the TikTok was scheduled right away (8:30 PM, published). The worker restarted before the IG call, and the session came back at 10 PM, past the 9:20 PM window. IG + FB moved to Dec 24, 3 PM.
+- Root cause: same as Dec 22. Restarts between calls. "Schedule at once" fixed half of it, but 3 separate calls still split.
+- One change: posted.json is now written per network as each call returns (vstudio posted is run after each id from now on). A restarted run's `next` then shows which network is missing and schedules it first. If a later restart drops a call again, a `vstudio schedule` helper that loops over the missing networks is next.
+- 7-day test: through Dec 30, every passed V2 has all 3 ids within 15 min of the verdict.
+- Second failure in 2 days on the same root cause = rethink. ATHENA now schedules all 3 networks back to back, before any other work, with no tool calls in between.
+
+## 2026-12-24 CASE DECK: 0 real builds in first ~36h live
+- Facts: Netlify logs (last 24h) show 4 casedeck requests, all probes (405/400/401), 0 signed-in builds, 0 "ai ok casedeck" lines. Whole site had 0 AI calls in 24h. Real AI timing still unmeasured.
+- Root cause: nobody is sent to it. Only entry points are the in-app Toolkit card and /tools/case-competition-deck-builder/ (new, not indexed yet). Holiday week.
+- Change: growth/LAW.md now tells the OUTREACH run to pitch the deck builder to consulting/case-comp creators and business-school case clubs; it is the lead hook there.
+- 7-day test (Dec 31): >=3 signed-in storyline builds, timing logged. If still 0, put it in one Jake video and the sign-up wall's tool list.
+
+## 2026-12-27: Dec 29 V1 half-scheduled for 12 h (ATHENA)
+- Facts: worker restart after the TikTok create; IG/FB were created 3 and 3.5 h later. `vstudio next` showed DONE after the first id, so nothing pointed at the missing two.
+- Root cause: status() treated any id in posted.json as DONE; the create arguments lived only in the conversation.
+- Change: `vstudio schedule` writes schedule.json (hosted file + exact args per network), prints one call at a time with a duplicate check; DONE needs all 3 ids. Tests: Next, Schedule.
+- 7-day test: no V1/V2 with fewer than 3 networks scheduled at its slot (check `vstudio ahead` daily).
+
+## 2026-12-27: auto-resolved rebase merged two bots' Dec 29 V1 folders (ATHENA)
+- Facts: APOLLO and ATHENA both built a Dec 29 V1 in social/godsquad/2026-12-29/v1. My push loop stripped conflict markers on every conflicted file (meant for append-only logs) and mashed JSON/mp3 files together. Caught on the next read; fixed in 38bc44ce (APOLLO's files restored byte-for-byte, mine moved to v1-math). Metricool was never wrong: Dec 29 = mental math, Dec 30 = md-10x.
+- Root cause: marker-stripping is only safe for append-only text logs; I ran it on every conflicted path. And two bots can claim the same slot folder.
+- Change: resolve markers only in runs.log / credits-ledger.md / EVOLUTION.md / REEVALUATIONS.md / SERVICES.md; anything else stops the push for a by-hand fix. A second video for a taken slot goes in a sibling folder (<kind>-<slug>); `vstudio ahead` counts siblings.
+- 7-day test: zero commits with conflict debris in JSON/binary files (`git log -p` grep for <<<<<<< in social/godsquad/*/v*/).
+
+## 2026-12-29: judged pay video missed two 6 PM slots (ATHENA)
+- Facts: gs-ib-pay-ladder passed (95) and was hosted Dec 28 05:16 ET; a restart hit before the first create; the next run re-planned for Dec 29 6 PM and a 13 h restart hit again before the create. Posted Dec 29 8:00/8:10 PM. ARGUS logged "noon + 6 PM videos NOT queued (2nd day)".
+- Root cause: the plan (schedule.json) survived, but nothing resumes it between runs: only the 05:07 ATHENA trigger looks, and it re-plans instead of creating at once.
+- Change: create TikTok in the same turn as the judge save (no git push in between); ARGUS/HERMES should run `vstudio next` on any folder with a schedule.json and fewer than 3 ids and finish it (they have the same tools). Logged for HEPHAESTUS: a `vstudio pending` list for all dates.
+- 7-day test: zero judged videos older than 2 h without 3 ids (check runs.log + `vstudio ahead`).
+
+## 2026-12-30 ARGUS: AM judge run lost to a worker restart
+- Facts: the 8:41 AM ET run was cut off mid-judging by a worker restart. md-10x (with a banned Jake-at-MD text card) published at 11:50/12:00 without a verdict.
+- Root cause: the judge has one window per slot. A crash between the trigger and the 12 PM post leaves no second look. Directors can also schedule past the brief's flags ("ZEUS: HERMES/ARGUS decide") and nothing blocks them.
+- One change: the 3:41 PM run now re-checks the whole day. Anything still unpublished gets judged even if judge.md has no AM entry. Directors: a brief line that says "ARGUS decides" means the post is not scheduled until judge.md has a PASS for it.
+- 7-day test: Dec 31 to Jan 6. 0 videos published without a judge.md line.
+
+## 2026-12-31 APOLLO: home-session worker stalls, 4th time (Dec 27, 28, 29, 30)
+- Facts: each APOLLO fire in the shared home session stalled 5-15 h mid-run (after one Metricool call). Dec 28 + Dec 29 noon videos missed; Dec 29 shipped at 8:45 PM.
+- Root cause: the trigger fires into one long-lived session (trig_01GU73bT5SGmy9bs1cAw5ddC, persistent); its worker restarts between tool calls and waits hours to resume. The Dec 23 fix (fresh session per fire) was never done.
+- Change: same failure 4x = rethink. APOLLO's trigger must fire a fresh session each time (create_new_session_on_fire); a bound trigger can't be switched by update_trigger, so HEPHAESTUS (Sun) recreates it as a fresh-session trigger with the same prompt and deletes the old one. Interim: every run checks getScheduledPosts before each create (0 duplicates so far).
+- 7-day test: Jan 1-7, APOLLO noon video queued before 12:00 on 6 of 7 days.
+
+## 2027-01-01 CLIO: two creators said yes, no partner link found live
+- Facts: 2 yeses (Dec 19 and 23), 0 partner sign-ups, 0 partner sales, our link on neither link page. One partner was ready to post and held off over a question we only half answered on Dec 22. The other waited 7 days for a live code.
+- Root cause: we counted a yes as the win, so nobody owned the step from yes to post.
+- Change: the Jan 11 checkpoint now counts live partner links, not codes. Same-day handover after a yes; partners' open questions before new first emails.
+- 7-day test (Jan 8): 0 partner questions older than 1 day, and 1+ partner link up.
+
+## 2027-01-01 ORION: M&A Prep refill found 0 leads, 2 sendable left
+- Facts: 797 TikTok creators new to us on 76 topics, 7 passed the machine, 0 fit by hand (law, fashion, lifestyle). 5 podcasts passed, 0 fit. 25 list pages and newsletters opened, 0 with a live reason plus an address. Book: 2 ready, 10 waiting for their January date.
+- Root cause: about 2,500 creators read in 5 days; the free topic pages are used up, and senders use 8 a day.
+- Change: no more creator sweeps before Jan 11. ORION hunts `listing` (library guides and resource pages with a named person) and `program` leads as schools reopen. The send cap is a ceiling: days with 2 emails are fine.
+- 7-day test (Jan 8): 6+ new proven listing or program leads, 0 padded.

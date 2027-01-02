@@ -1,0 +1,21 @@
+{
+ "name": "jake-maya-walk-home-snow-bright",
+ "tags": [
+  "walk",
+  "snow",
+  "maya",
+  "hands",
+  "street",
+  "bright",
+  "evening"
+ ],
+ "jake": true,
+ "note": "Ep 7: walk home holding hands; they turn toward camera",
+ "frames": 113,
+ "source": "../2026-12-25/ep7-bathroom-turn/shots/s10",
+ "prompt": "brightly lit festive snowy New York sidewalk in the evening with warm glowing shop windows and holiday lights, Jake, a young man with messy dark-brown hair and a big round red nose in a navy coat, and Maya, a young woman with long dark wavy hair in a camel coat holding red and pink flowers, walk slowly side by side holding hands",
+ "motion": "Jake and Maya walk slowly forward together holding hands, Maya leans her head toward his shoulder, snow falls gently, the camera tracks sideways alongside them, continuous forward walking",
+ "kind": "ltx",
+ "jake_id": 0.777,
+ "added": "2026-12-24"
+}

@@ -1,0 +1,626 @@
+{
+ "University of Pennsylvania (Wharton)": {
+  "short": "Penn",
+  "biz": "Wharton",
+  "logo": "upenn.edu",
+  "conf": "Ivy"
+ },
+ "Massachusetts Institute of Technology (Sloan)": {
+  "short": "MIT",
+  "biz": "Sloan",
+  "logo": "mit.edu",
+  "conf": ""
+ },
+ "University of California-Berkeley (Haas)": {
+  "short": "UC Berkeley",
+  "biz": "Haas",
+  "logo": "berkeley.edu",
+  "conf": "ACC"
+ },
+ "New York University (Stern)": {
+  "short": "NYU",
+  "biz": "Stern",
+  "logo": "stern.nyu.edu",
+  "conf": ""
+ },
+ "University of Michigan (Ross)": {
+  "short": "Michigan",
+  "biz": "Ross",
+  "logo": "umich.edu",
+  "conf": "Big Ten"
+ },
+ "Carnegie Mellon University (Tepper)": {
+  "short": "Carnegie Mellon",
+  "biz": "Tepper",
+  "logo": "cmu.edu",
+  "conf": ""
+ },
+ "Cornell University (Dyson)": {
+  "short": "Cornell",
+  "biz": "Dyson",
+  "logo": "cornell.edu",
+  "conf": "Ivy"
+ },
+ "Indiana University (Kelley)": {
+  "short": "Indiana",
+  "biz": "Kelley",
+  "logo": "indiana.edu",
+  "conf": "Big Ten"
+ },
+ "University of North Carolina at Chapel Hill (Kenan-Flagler)": {
+  "short": "UNC",
+  "biz": "Kenan-Flagler",
+  "logo": "unc.edu",
+  "conf": "ACC"
+ },
+ "University of Texas-Austin (McCombs)": {
+  "short": "Texas",
+  "biz": "McCombs",
+  "logo": "utexas.edu",
+  "conf": "SEC"
+ },
+ "University of Southern California (Marshall)": {
+  "short": "USC",
+  "biz": "Marshall",
+  "logo": "usc.edu",
+  "conf": "Big Ten"
+ },
+ "University of Illinois Urbana-Champaign (Gies)": {
+  "short": "Illinois",
+  "biz": "Gies",
+  "logo": "illinois.edu",
+  "conf": "Big Ten"
+ },
+ "University of Virginia (McIntire)": {
+  "short": "Virginia",
+  "biz": "McIntire",
+  "logo": "virginia.edu",
+  "conf": "ACC"
+ },
+ "Washington University in St. Louis (Olin)": {
+  "short": "WashU",
+  "biz": "Olin",
+  "logo": "wustl.edu",
+  "conf": ""
+ },
+ "Emory University (Goizueta)": {
+  "short": "Emory",
+  "biz": "Goizueta",
+  "logo": "emory.edu",
+  "conf": ""
+ },
+ "Georgetown University (McDonough)": {
+  "short": "Georgetown",
+  "biz": "McDonough",
+  "logo": "georgetown.edu",
+  "conf": "Big East"
+ },
+ "The Ohio State University (Fisher)": {
+  "short": "Ohio State",
+  "biz": "Fisher",
+  "logo": "osu.edu",
+  "conf": "Big Ten"
+ },
+ "University of Notre Dame (Mendoza)": {
+  "short": "Notre Dame",
+  "biz": "Mendoza",
+  "logo": "nd.edu",
+  "conf": "ACC"
+ },
+ "University of Wisconsin-Madison": {
+  "short": "Wisconsin",
+  "biz": "",
+  "logo": "wisc.edu",
+  "conf": "Big Ten"
+ },
+ "Georgia Institute of Technology (Scheller)": {
+  "short": "Georgia Tech",
+  "biz": "Scheller",
+  "logo": "gatech.edu",
+  "conf": "ACC"
+ },
+ "Rice University (Jones)": {
+  "short": "Rice",
+  "biz": "Jones",
+  "logo": "rice.edu",
+  "conf": ""
+ },
+ "University of Minnesota, Twin Cities (Carlson)": {
+  "short": "Minnesota",
+  "biz": "Carlson",
+  "logo": "umn.edu",
+  "conf": "Big Ten"
+ },
+ "University of Washington (Foster)": {
+  "short": "Washington",
+  "biz": "Foster",
+  "logo": "uw.edu",
+  "conf": "Big Ten"
+ },
+ "Boston College (Carroll)": {
+  "short": "Boston College",
+  "biz": "Carroll",
+  "logo": "bc.edu",
+  "conf": "ACC"
+ },
+ "The Pennsylvania State University (Smeal)": {
+  "short": "Penn State",
+  "biz": "Smeal",
+  "logo": "psu.edu",
+  "conf": "Big Ten"
+ },
+ "Purdue University (Daniels)": {
+  "short": "Purdue",
+  "biz": "Daniels",
+  "logo": "purdue.edu",
+  "conf": "Big Ten"
+ },
+ "Texas A&M University (Mays)": {
+  "short": "Texas A&M",
+  "biz": "Mays",
+  "logo": "tamu.edu",
+  "conf": "SEC"
+ },
+ "University of Florida (Warrington)": {
+  "short": "Florida",
+  "biz": "Warrington",
+  "logo": "ufl.edu",
+  "conf": "SEC"
+ },
+ "University of Georgia (Terry)": {
+  "short": "Georgia",
+  "biz": "Terry",
+  "logo": "uga.edu",
+  "conf": "SEC"
+ },
+ "University of Maryland, College Park (Smith)": {
+  "short": "Maryland",
+  "biz": "Smith",
+  "logo": "umd.edu",
+  "conf": "Big Ten"
+ },
+ "Arizona State University (Carey)": {
+  "short": "Arizona State",
+  "biz": "Carey",
+  "logo": "asu.edu",
+  "conf": "Big 12"
+ },
+ "University of California, Irvine (Merage)": {
+  "short": "UC Irvine",
+  "biz": "Merage",
+  "logo": "uci.edu",
+  "conf": ""
+ },
+ "Boston University (Questrom)": {
+  "short": "Boston University",
+  "biz": "Questrom",
+  "logo": "bu.edu",
+  "conf": ""
+ },
+ "Michigan State University (Broad)": {
+  "short": "Michigan State",
+  "biz": "Broad",
+  "logo": "msu.edu",
+  "conf": "Big Ten"
+ },
+ "University of Arizona (Eller)": {
+  "short": "Arizona",
+  "biz": "Eller",
+  "logo": "arizona.edu",
+  "conf": "Big 12"
+ },
+ "University of Colorado Boulder (Leeds)": {
+  "short": "Colorado",
+  "biz": "Leeds",
+  "logo": "colorado.edu",
+  "conf": "Big 12"
+ },
+ "University of Iowa (Tippie)": {
+  "short": "Iowa",
+  "biz": "Tippie",
+  "logo": "uiowa.edu",
+  "conf": "Big Ten"
+ },
+ "Wake Forest University": {
+  "short": "Wake Forest",
+  "biz": "",
+  "logo": "wfu.edu",
+  "conf": "ACC"
+ },
+ "Babson College (Olin)": {
+  "short": "Babson",
+  "biz": "Olin",
+  "logo": "babson.edu",
+  "conf": ""
+ },
+ "Brigham Young University-Provo (Marriott)": {
+  "short": "BYU",
+  "biz": "Marriott",
+  "logo": "byu.edu",
+  "conf": "Big 12"
+ },
+ "Case Western Reserve University (Weatherhead)": {
+  "short": "Case Western",
+  "biz": "Weatherhead",
+  "logo": "case.edu",
+  "conf": ""
+ },
+ "Rutgers University-New Brunswick": {
+  "short": "Rutgers",
+  "biz": "",
+  "logo": "rutgers.edu",
+  "conf": "Big Ten"
+ },
+ "Southern Methodist University (Cox)": {
+  "short": "SMU",
+  "biz": "Cox",
+  "logo": "smu.edu",
+  "conf": "ACC"
+ },
+ "Tulane University (Freeman)": {
+  "short": "Tulane",
+  "biz": "Freeman",
+  "logo": "tulane.edu",
+  "conf": ""
+ },
+ "University of Miami (Herbert)": {
+  "short": "Miami",
+  "biz": "Herbert",
+  "logo": "miami.edu",
+  "conf": "ACC"
+ },
+ "University of Pittsburgh (Katz)": {
+  "short": "Pitt",
+  "biz": "Katz",
+  "logo": "pitt.edu",
+  "conf": "ACC"
+ },
+ "University of Tennessee (Haslam)": {
+  "short": "Tennessee",
+  "biz": "Haslam",
+  "logo": "utk.edu",
+  "conf": "SEC"
+ },
+ "The University of Texas at Dallas (Jindal)": {
+  "short": "UT Dallas",
+  "biz": "Jindal",
+  "logo": "utdallas.edu",
+  "conf": ""
+ },
+ "Virginia Tech (Pamplin)": {
+  "short": "Virginia Tech",
+  "biz": "Pamplin",
+  "logo": "vt.edu",
+  "conf": "ACC"
+ },
+ "George Washington University": {
+  "short": "GW",
+  "biz": "",
+  "logo": "gwu.edu",
+  "conf": ""
+ },
+ "Northeastern University (D'Amore-McKim)": {
+  "short": "Northeastern",
+  "biz": "D'Amore-McKim",
+  "logo": "northeastern.edu",
+  "conf": ""
+ },
+ "University of Alabama (Culverhouse)": {
+  "short": "Alabama",
+  "biz": "Culverhouse",
+  "logo": "ua.edu",
+  "conf": "SEC"
+ },
+ "University of California, San Diego (Rady)": {
+  "short": "UC San Diego",
+  "biz": "Rady",
+  "logo": "ucsd.edu",
+  "conf": ""
+ },
+ "University of Oregon (Lundquist)": {
+  "short": "Oregon",
+  "biz": "Lundquist",
+  "logo": "uoregon.edu",
+  "conf": "Big Ten"
+ },
+ "University of South Carolina (Darla Moore)": {
+  "short": "South Carolina",
+  "biz": "Darla Moore",
+  "logo": "sc.edu",
+  "conf": "SEC"
+ },
+ "University of Utah (Eccles)": {
+  "short": "Utah",
+  "biz": "Eccles",
+  "logo": "utah.edu",
+  "conf": "Big 12"
+ },
+ "William & Mary (Mason)": {
+  "short": "William & Mary",
+  "biz": "Mason",
+  "logo": "wm.edu",
+  "conf": ""
+ },
+ "Auburn University (Harbert)": {
+  "short": "Auburn",
+  "biz": "Harbert",
+  "logo": "auburn.edu",
+  "conf": "SEC"
+ },
+ "Florida State University": {
+  "short": "Florida State",
+  "biz": "",
+  "logo": "fsu.edu",
+  "conf": "ACC"
+ },
+ "Syracuse University (Whitman)": {
+  "short": "Syracuse",
+  "biz": "Whitman",
+  "logo": "syracuse.edu",
+  "conf": "ACC"
+ },
+ "University of Arkansas (Walton)": {
+  "short": "Arkansas",
+  "biz": "Walton",
+  "logo": "uark.edu",
+  "conf": "SEC"
+ },
+ "University of Connecticut": {
+  "short": "UConn",
+  "biz": "",
+  "logo": "uconn.edu",
+  "conf": "Big East"
+ },
+ "University of Kentucky (Gatton)": {
+  "short": "Kentucky",
+  "biz": "Gatton",
+  "logo": "uky.edu",
+  "conf": "SEC"
+ },
+ "University of Nebraska-Lincoln": {
+  "short": "Nebraska",
+  "biz": "",
+  "logo": "unl.edu",
+  "conf": "Big Ten"
+ },
+ "Villanova University": {
+  "short": "Villanova",
+  "biz": "",
+  "logo": "villanova.edu",
+  "conf": "Big East"
+ },
+ "Clemson University (Powers)": {
+  "short": "Clemson",
+  "biz": "Powers",
+  "logo": "clemson.edu",
+  "conf": "ACC"
+ },
+ "North Carolina State University (Poole)": {
+  "short": "NC State",
+  "biz": "Poole",
+  "logo": "ncsu.edu",
+  "conf": "ACC"
+ },
+ "University of Oklahoma (Price)": {
+  "short": "Oklahoma",
+  "biz": "Price",
+  "logo": "ou.edu",
+  "conf": "SEC"
+ },
+ "University of Missouri (Trulaske)": {
+  "short": "Missouri",
+  "biz": "Trulaske",
+  "logo": "missouri.edu",
+  "conf": "SEC"
+ },
+ "University of Louisville": {
+  "short": "Louisville",
+  "biz": "",
+  "logo": "louisville.edu",
+  "conf": "ACC"
+ },
+ "Louisiana State University (Ourso)": {
+  "short": "LSU",
+  "biz": "Ourso",
+  "logo": "lsu.edu",
+  "conf": "SEC"
+ },
+ "University of Mississippi": {
+  "short": "Ole Miss",
+  "biz": "",
+  "logo": "olemiss.edu",
+  "conf": "SEC"
+ },
+ "Mississippi State University": {
+  "short": "Mississippi State",
+  "biz": "",
+  "logo": "msstate.edu",
+  "conf": "SEC"
+ },
+ "Fordham University (Gabelli)": {
+  "short": "Fordham",
+  "biz": "Gabelli",
+  "logo": "fordham.edu",
+  "conf": ""
+ },
+ "Georgia State University (Robinson)": {
+  "short": "Georgia State",
+  "biz": "Robinson",
+  "logo": "gsu.edu",
+  "conf": ""
+ },
+ "Rochester Institute of Technology (Saunders)": {
+  "short": "RIT",
+  "biz": "Saunders",
+  "logo": "rit.edu",
+  "conf": ""
+ },
+ "Santa Clara University (Leavey)": {
+  "short": "Santa Clara",
+  "biz": "Leavey",
+  "logo": "scu.edu",
+  "conf": ""
+ },
+ "University of Massachusetts-Amherst (Isenberg)": {
+  "short": "UMass Amherst",
+  "biz": "Isenberg",
+  "logo": "umass.edu",
+  "conf": ""
+ },
+ "University of Rochester (Simon)": {
+  "short": "Rochester",
+  "biz": "Simon",
+  "logo": "rochester.edu",
+  "conf": ""
+ },
+ "American University (Kogod)": {
+  "short": "American",
+  "biz": "Kogod",
+  "logo": "american.edu",
+  "conf": ""
+ },
+ "Baylor University (Hankamer)": {
+  "short": "Baylor",
+  "biz": "Hankamer",
+  "logo": "baylor.edu",
+  "conf": ""
+ },
+ "CUNY-Baruch College (Zicklin)": {
+  "short": "Baruch",
+  "biz": "Zicklin",
+  "logo": "baruch.cuny.edu",
+  "conf": ""
+ },
+ "Pepperdine University (Graziadio)": {
+  "short": "Pepperdine",
+  "biz": "Graziadio",
+  "logo": "pepperdine.edu",
+  "conf": ""
+ },
+ "Rensselaer Polytechnic Institute (Lally)": {
+  "short": "RPI",
+  "biz": "Lally",
+  "logo": "rpi.edu",
+  "conf": ""
+ },
+ "San Diego State University (Fowler)": {
+  "short": "San Diego State",
+  "biz": "Fowler",
+  "logo": "sdsu.edu",
+  "conf": ""
+ },
+ "University of Cincinnati (Lindner)": {
+  "short": "Cincinnati",
+  "biz": "Lindner",
+  "logo": "uc.edu",
+  "conf": ""
+ },
+ "University of Kansas": {
+  "short": "Kansas",
+  "biz": "",
+  "logo": "ku.edu",
+  "conf": ""
+ },
+ "Bentley University (McCallum)": {
+  "short": "Bentley",
+  "biz": "McCallum",
+  "logo": "bentley.edu",
+  "conf": ""
+ },
+ "Creighton University (Heider)": {
+  "short": "Creighton",
+  "biz": "Heider",
+  "logo": "creighton.edu",
+  "conf": ""
+ },
+ "Drexel University (LeBow)": {
+  "short": "Drexel",
+  "biz": "LeBow",
+  "logo": "drexel.edu",
+  "conf": ""
+ },
+ "George Mason University (Costello)": {
+  "short": "George Mason",
+  "biz": "Costello",
+  "logo": "gmu.edu",
+  "conf": ""
+ },
+ "Howard University": {
+  "short": "Howard",
+  "biz": "",
+  "logo": "howard.edu",
+  "conf": ""
+ },
+ "Iowa State University (Ivy)": {
+  "short": "Iowa State",
+  "biz": "Ivy",
+  "logo": "iastate.edu",
+  "conf": ""
+ },
+ "Loyola Marymount University": {
+  "short": "Loyola Marymount",
+  "biz": "",
+  "logo": "lmu.edu",
+  "conf": ""
+ },
+ "Loyola University Chicago (Quinlan)": {
+  "short": "Loyola Chicago",
+  "biz": "Quinlan",
+  "logo": "luc.edu",
+  "conf": ""
+ },
+ "Miami University-Oxford (Farmer)": {
+  "short": "Miami (OH)",
+  "biz": "Farmer",
+  "logo": "miamioh.edu",
+  "conf": ""
+ },
+ "Oklahoma State University (Spears)": {
+  "short": "Oklahoma State",
+  "biz": "Spears",
+  "logo": "okstate.edu",
+  "conf": ""
+ },
+ "Temple University (Fox)": {
+  "short": "Temple",
+  "biz": "Fox",
+  "logo": "temple.edu",
+  "conf": ""
+ },
+ "Texas Christian University (Neeley)": {
+  "short": "TCU",
+  "biz": "Neeley",
+  "logo": "tcu.edu",
+  "conf": ""
+ },
+ "United States Air Force Academy": {
+  "short": "Air Force",
+  "biz": "",
+  "logo": "usafa.edu",
+  "conf": ""
+ },
+ "University of California, Riverside": {
+  "short": "UC Riverside",
+  "biz": "",
+  "logo": "ucr.edu",
+  "conf": ""
+ },
+ "University of Houston (Bauer)": {
+  "short": "Houston",
+  "biz": "Bauer",
+  "logo": "uh.edu",
+  "conf": ""
+ },
+ "University of San Diego (Knauss)": {
+  "short": "San Diego",
+  "biz": "Knauss",
+  "logo": "sandiego.edu",
+  "conf": ""
+ },
+ "Washington State University (Carson)": {
+  "short": "Washington State",
+  "biz": "Carson",
+  "logo": "wsu.edu",
+  "conf": ""
+ }
+}

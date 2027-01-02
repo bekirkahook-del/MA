@@ -1,0 +1,55 @@
+{
+ "key": "school-09",
+ "format": "list",
+ "layout": "school",
+ "hook": "TOP 25 BUSINESS SCHOOLS",
+ "school": {
+  "rank": 9,
+  "logo": "cornell.edu",
+  "name": "Cornell"
+ },
+ "axes": [
+  "Teaching money per student",
+  "Pay, year 5",
+  "Average SAT",
+  "Graduation rate",
+  "Students per professor",
+  "Price after aid",
+  "Acceptance rate",
+  "Pay, year 1"
+ ],
+ "of": 25,
+ "formulas": "4 million",
+ "schools": 458,
+ "rows": [
+  {
+   "rank": 9,
+   "logo": "cornell.edu",
+   "name": "Cornell",
+   "avg": "12.4",
+   "cells": [
+    "$33K",
+    "$131K",
+    "1,535",
+    "95%",
+    "9",
+    "$34K",
+    "9%",
+    "$97K"
+   ],
+   "place": [
+    11,
+    11,
+    3,
+    3,
+    5,
+    15,
+    3,
+    5
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/millions.py",
+ "sourceLine": "Closer to the edge = better place among our top 25. Undergrad. Pay: business majors with federal aid, year 1 and 5 after college. Price: in-state for public schools. Data: U.S. Dept. of Education.",
+ "caption": "No. 9: Cornell. Best stat: SAT scores, 3rd of our 25. Weakest: price after aid, 15th. Too low, too high, or right? No. 8 is next.\n\n#cornell #businessschool #college #finance"
+}

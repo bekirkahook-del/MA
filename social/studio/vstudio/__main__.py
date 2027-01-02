@@ -9,21 +9,55 @@
   python3 social/studio/vstudio hear      <spec.json> [--save] transcribe the voice; --save writes words.json
   python3 social/studio/vstudio brief     <DATE/v1 folder>     the blind judge's prompt
   python3 social/studio/vstudio judge     <DATE/v1 folder> '<json>'          save a judge's answer, show the verdict
+  python3 social/studio/vstudio schedule  <DATE/v1 folder> [--media <url>] [--at HH:MM] [--date D]  restart-proof posting: the next call to make
+  python3 social/studio/vstudio pending   [--hook]             judged or half-scheduled videos still missing a network: finish these FIRST
   python3 social/studio/vstudio posted    <DATE/v1 folder> tiktok=<id> ...   mark it scheduled
   python3 social/studio/vstudio faces     <still.jpg> [out.jpg]              draw a still's face box to check it by eye
   python3 social/studio/vstudio check     <video.mp4>          QA only
+  python3 social/studio/vstudio ahead     <YYYY-MM-DD> [days]  which V1/V2 are already scheduled (done = skip the build)
 """
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # studio/ (still2motion, jakerig): `vstudio faces` crashed without it (Dec 22)
 
 
 def main(argv):
-    cmds = ('next', 'pick', 'preflight', 'stills', 'build', 'plan', 'hear', 'brief', 'judge', 'posted', 'faces', 'check')
-    if not argv or argv[0] not in cmds or (len(argv) < 2 and argv[0] != 'stills'):
+    cmds = ('next', 'pick', 'preflight', 'stills', 'build', 'plan', 'hear', 'brief', 'judge', 'posted', 'faces', 'check', 'ahead', 'schedule', 'pending')
+    if not argv or argv[0] not in cmds or (len(argv) < 2 and argv[0] not in ('stills', 'pending')):
         print(__doc__); return 2
     cmd, args = argv[0], [a for a in argv[1:] if not a.startswith('--')]
     path = args[0] if args else None
     jobs = int(argv[argv.index('--jobs') + 1]) if '--jobs' in argv else 2
+    if cmd == 'ahead':
+        import pipeline
+        root = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'godsquad')
+        rows = pipeline.ahead(root, path, int(args[1]) if len(args) > 1 else 3)
+        for r in rows:
+            print(*r)
+        return 0
+    if cmd == 'pending':
+        import schedule
+        root = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'godsquad')
+        rows = schedule.scan(root)
+        if '--hook' in argv:
+            if rows:
+                print('UNFINISHED POSTS (finish these before anything else; Bekir: restarts must not lose a slot): '
+                      + '; '.join(os.path.relpath(f, os.path.dirname(os.path.dirname(root))) for f, _ in rows)
+                      + '. Run: python3 social/studio/vstudio pending')
+            return 0
+        for f, what in rows:
+            print(os.path.relpath(f), '\n  ' + what.replace('\n', '\n  '))
+        print(f'{len(rows)} unfinished' if rows else 'nothing pending')
+        return 1 if rows else 0
+    if cmd == 'schedule':
+        import schedule
+        opt = lambda k: argv[argv.index(k) + 1] if k in argv else None
+        folder = os.path.normpath(path)
+        if opt('--media'):
+            schedule.write_plan(folder, opt('--media'), day=opt('--date'), at=opt('--at'))
+        net, text = schedule.next_step(folder)
+        print(text)
+        return 0
     if cmd == 'check':
         import vqa
         r = vqa.check(path)

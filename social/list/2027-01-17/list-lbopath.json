@@ -1,0 +1,97 @@
+{
+ "key": "list-lbopath",
+ "format": "list",
+ "layout": "table",
+ "hook": "LBO PATH: HOW $40M BECOMES $100M",
+ "title": "An <em>LBO</em>, Step by Step",
+ "subtitle": "One simple company, held for 5 years",
+ "noLogo": true,
+ "rankHead": "Step",
+ "cols": [
+  "What happens",
+  "In plain words",
+  "The math"
+ ],
+ "bigCol": 1,
+ "cellSize": 28,
+ "bigSize": 42,
+ "rowName": 32,
+ "rows": [
+  {
+   "rank": 1,
+   "name": "Find a company",
+   "cells": [
+    "It makes $10M a year before interest, tax and depreciation",
+    "$10M"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Agree on a price",
+   "cells": [
+    "You pay 10 times that profit",
+    "$100M"
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Borrow",
+   "cells": [
+    "The company's own cash will pay this loan back",
+    "$60M"
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Add your own cash",
+   "cells": [
+    "The rest of the price comes from you",
+    "$40M"
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Grow the profit",
+   "cells": [
+    "Lower costs, more customers. $10M a year turns into $13M.",
+    "$13M"
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Pay down the loan",
+   "cells": [
+    "Five years of spare cash cuts the $60M loan in half",
+    "$30M"
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Sell it",
+   "cells": [
+    "Same 10 times price, bigger profit",
+    "$130M"
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Clear the loan",
+   "cells": [
+    "The bank gets paid before you do",
+    "-$30M"
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Keep the rest",
+   "cells": [
+    "$40M in, $100M out. 2.5x, or 20% a year",
+    "$100M"
+   ],
+   "hot": true
+  }
+ ],
+ "source": "Worked example, same method as our guide: https://mnaprep.com/guides/what-is-an-lbo/",
+ "sourceLine": "Made-up company, real math. 2.5 times your money in 5 years = 20% a year. Fees and exit taxes left out to keep it simple.",
+ "caption": "How a buyout firm turns $40M into $100M without a miracle. Save it for when they ask you to walk through an LBO.\n\n#lbo #privateequity #investmentbanking #finance"
+}

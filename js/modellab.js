@@ -44,6 +44,7 @@ function open(tr,i,id){
       ${secs}
       <div class="ml-score" id="mlScore" aria-live="polite"></div>
       <div class="actions"><button class="btn" id="mlCheck" type="button">Check all</button><button class="ghost" id="mlShow" type="button">Show answers</button><button class="ghost" id="mlNew" type="button">New numbers</button><button class="ghost" id="mlDone" type="button">Done</button></div>`);
+    if(lvl&&tr)lvChrome(tr,()=>showBrief(tr,i),"Level "+(i+1)+" briefing");
     const root=document.getElementById("panel")||document;
     const ins=[...root.querySelectorAll(".ml-in")];
     ins[0]&&ins[0].focus({preventScroll:true});

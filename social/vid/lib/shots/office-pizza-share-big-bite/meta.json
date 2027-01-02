@@ -1,0 +1,25 @@
+{
+ "name": "office-pizza-share-big-bite",
+ "tags": [
+  "office",
+  "chloe",
+  "pizza",
+  "night",
+  "late",
+  "friends",
+  "eat",
+  "laugh",
+  "clap",
+  "floor"
+ ],
+ "jake": true,
+ "note": "Dec 26 motion engine: Chloe hands him a slice, big bite, she claps (2 blurry hand frames at 1.2 s)",
+ "frames": 49,
+ "source": "test/proj/shots/s02",
+ "prompt": "He sits on the office carpet at night in a white shirt and navy tie, facing Chloe, a young woman with a straight black bob and a light blue shirt, an open pizza box between them, desk lamp glow, city lights in the windows",
+ "motion": "Chloe hands him the slice of pizza. He takes it, lifts it to his mouth and takes a big bite while she laughs and claps her hands. The camera slowly pushes in",
+ "kind": "ltx",
+ "jake_id": 0.95,
+ "engine": "wan",
+ "added": "2026-12-26"
+}

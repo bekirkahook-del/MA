@@ -1,0 +1,112 @@
+{
+ "out": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep11/social/vid/2026-12-29/ep11-saturday-noon/out/ep11-saturday-noon.mp4",
+ "duration": 28.15,
+ "shots": 10,
+ "rendered": 2,
+ "cached": 8,
+ "segments_drawn": 2,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 6.8,
+  "composite": 10.3,
+  "audio+mux": 1.1,
+  "total": 25.0
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 24.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 28.16
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "28.16 vs 28.15"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.1
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.4
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "18.9 MB"
+  },
+  "_all_pass": true,
+  "every word is heard right": {
+   "pass": true,
+   "value": []
+  },
+  "right text on screen": {
+   "pass": true,
+   "value": []
+  }
+ },
+ "hearing": {
+  "lufs": -14.1,
+  "checked": true,
+  "voice_misses": [],
+  "mix_misses_first": [],
+  "mix_misses_left": [],
+  "dips": []
+ },
+ "credits": {
+  "voice": 148,
+  "stills_new": 3,
+  "stills_edit": 1,
+  "talk_shots": 1
+ },
+ "captions": [
+  "Saturday.",
+  "Pencils down,",
+  "until noon.",
+  "Phone face down.",
+  "In his species,",
+  "this means marriage.",
+  "My mom waited up",
+  "for my dad her",
+  "whole life.",
+  "Don't make me her.",
+  "He promises her",
+  "Sundays.",
+  "A pigeon takes",
+  "his muffin.",
+  "He is mid-promise.",
+  "11:59...",
+  "Noon.",
+  "That's...",
+  "probably Duolingo.",
+  "It is not Duolingo."
+ ],
+ "sheet": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep11/social/vid/2026-12-29/ep11-saturday-noon/out/ep11-saturday-noon.sheet.jpg",
+ "build": "f669752d"
+}

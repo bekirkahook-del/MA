@@ -13,3 +13,4 @@ test('link in Gmail body is blocked', () => assert.ok(!gate({ ...good, body: goo
 test('same business domain twice is blocked', () => assert.ok(!gate({ ...good, to: 'hello@fate-cakes.com' }, { now: open, sent }).pass));
 test('shared free-mail domain is not a duplicate', () => assert.ok(gate({ ...good, to: 'a@gmail.com' }, { now: open, sent: [{ date: '2026-12-11T18:00:00Z', email: 'b@gmail.com', status: 'sent' }] }).pass));
 test('missing opt-out fails', () => assert.ok(!gate({ ...good, body: good.body.replace(/no thanks/, '') }, { now: open, sent }).pass));
+test('a long email fails', () => assert.ok(gate({ ...good, body: 'word '.repeat(110) + good.body }, { now: open, sent }).fails.includes('over 120 words with the footer')));

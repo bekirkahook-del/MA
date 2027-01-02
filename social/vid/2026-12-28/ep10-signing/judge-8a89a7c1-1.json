@@ -1,0 +1,16 @@
+{
+ "fails": [
+  {
+   "item": "C1",
+   "t": 17.1,
+   "why": "WORD COUNT: 3 card sits on Jake's head and hides the top of his hair from about 17.1 to 18.4 s. Same problem at 25.2-25.9 s: the caption 'With her mouth.' is printed across Dev's hair. From 29.4 s the end card also covers the bottom edge of Maya's note, just under her signature."
+  },
+  {
+   "item": "C3",
+   "t": 7.8,
+   "why": "Visible glitches. Jake's trousers are near-black/navy while he cheers at 6.7-7.7 s, then khaki with a brown belt in the very next shot at 7.8 s of the same moment. At 10.45-10.65 s the falling sheet above Jake smears and dissolves into the ceiling lights. At 2.5-2.6 s a leftover caption 'all night for 3 words?' flashes for 3 frames over the new conference-room shot before '3 AM.' replaces it."
+  }
+ ],
+ "best": "18.6-19.6 s: 'He is fine.' over the elevator push-in as Jake's huge grin fills with tears. The joke lands with no explanation.",
+ "worst": "12.0-13.6 s: the VP's stiff flat palm hangs beside Jake's chin without touching him and her mouth stays shut while the narrator says she 'makes a sound', so the key beat reads as 'stop' instead of praise."
+}

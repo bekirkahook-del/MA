@@ -1,0 +1,21 @@
+{
+ "name": "jake-elevator-brave-smile",
+ "tags": [
+  "elevator",
+  "cry",
+  "happy",
+  "tears",
+  "punchline",
+  "papers"
+ ],
+ "jake": true,
+ "note": "Brave face in the elevator, then a huge stiff smile. New engine, seed 7. Cut before the model drew slime tears; the tears are jake-elevator-happy-tears-closeup.",
+ "frames": 46,
+ "source": "../../../../../../tmp/claude-0/s/607946617865/scratchpad/ep10/shots/e_cry",
+ "prompt": "He stands alone in a bright steel elevator in a white shirt and navy tie, hugging a stack of white papers",
+ "motion": "He holds a brave calm face, his lower lip trembles, then his face crumples and he bursts into happy tears, squeezes the papers tight, his shoulders shake and tears roll down his cheeks. The camera holds still",
+ "kind": "ltx",
+ "jake_id": 0.91,
+ "engine": "wan",
+ "added": "2026-12-27"
+}

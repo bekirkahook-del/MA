@@ -1,0 +1,11 @@
+{
+ "fails": [
+  {
+   "item": "D1",
+   "t": 31.6,
+   "why": "CTA heard as Maniprep.com slash play; URL only clear on screen"
+  }
+ ],
+ "best": "21s MD row lights up gold at $1.6M answering the hook; source line readable",
+ "worst": "2.5-25s board scale jumps between beats; two A1 rows take a second to parse"
+}

@@ -60,13 +60,13 @@ def shell(slug, title, h1, desc, lede, body, faqs, script, kind="WebApplication"
 {''.join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in ld)}
 {NUNITO}
 </head><body>
-<header class="top"><div class="wrap"><a class="brand" href="/">M<span>&amp;</span>A</a><a class="topcta" href="/">Train free</a></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/">M<span>&amp;</span>A</a><a class="topcta" href="/">Start training</a></div></header>
 <main class="wrap"><p class="crumb"><a href="/">M&amp;A Prep</a> › <a href="/tools/">Free tools</a></p><h1>{e(h1)}</h1><div class="lede">{''.join(f'<p>{x}</p>' for x in lede)}</div>
 {body}
 {('<h2>Common questions</h2>' + faq_html) if faqs else ''}
 <div class="cta"><p>Practice real interview questions in 5-minute levels, free.</p><a href="/">Start training on M&amp;A Prep</a></div>
 <h2>More free tools</h2><ul class="more"><li><a href="/tools/recruiting-timeline-calculator/">Recruiting timeline calculator</a></li><li><a href="/tools/superday-readiness-test/">Superday readiness test</a></li><li><a href="/tools/investment-banking-pay/">Investment banking pay by level</a></li><li><a href="/tools/embed/">Question of the day widget</a></li><li><a href="/deals/">M&amp;A deal database</a></li><li><a href="/guides/">All free guides</a></li></ul></main>
-<footer><div class="wrap">M&amp;A Prep is a free, game-style way to train for investment banking, private equity, hedge fund, restructuring and consulting interviews. <a href="/">Start training</a>.</div></footer>
+<footer><div class="wrap"><a href="/">mnaprep</a> (M&amp;A Prep) is a free, game-style way to train for investment banking, private equity, hedge fund, restructuring and consulting interviews. <a href="/">Start training</a>.</div></footer>
 <script>{script}</script>
 <script src="/js/sharecard.js" defer></script>
 <script src="/js/hit.js" defer></script><script src="/js/grow.js" defer></script>

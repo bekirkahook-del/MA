@@ -1,0 +1,15 @@
+{
+ "shots": [
+  {
+   "id": "m1-pigeon",
+   "kind": "ltx",
+   "engine": "ltx",
+   "frames": 97,
+   "jake": true,
+   "direct": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep11/social/vid/2026-12-29/ep11-saturday-noon/../../lib/jake/park-bench-two-shot-pigeon.jpg",
+   "prompt": "He sits on the left of a wooden park bench in a bright snowy New York park on a sunny January late morning, in a navy hoodie under an open olive-green parka, one hand on his chest. On the right sits Maya, a young woman with long dark wavy hair, tan skin and brown eyes, in a camel wool coat and a cream knit scarf, holding a paper coffee cup. On the bench in front of them: a black phone lying face down, a paper coffee cup, a blueberry muffin on a white napkin, and a plump grey pigeon",
+   "motion": "He keeps talking to Maya with his hand on his chest, nodding earnestly. The grey pigeon steps forward, grabs the blueberry muffin in its beak and hops away to the right out of the frame with it. Maya glances down at the pigeon, then back at him and smiles softly. The camera holds still",
+   "end": ""
+  }
+ ]
+}

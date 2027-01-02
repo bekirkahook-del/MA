@@ -1,4 +1,4 @@
-date_utc,email,subject,status,thread_id
+date_utc,email,subject,status,thread_id,lane
 2026-12-11T18:47:30Z,cherisbaskets@gmail.com,,sent,1a2638dabdbdbc9e
 2026-12-11T18:47:31Z,jrichey1@columbus.rr.com,,auto-reply (new address given),1a265e4733cf7694
 2026-12-11T18:47:33Z,shoptheurbanmarket@yahoo.com,,sent,1a265e5151c3b575
@@ -22,3 +22,8 @@ date_utc,email,subject,status,thread_id
 2026-12-14T00:25:57Z,katie@butterflygc.com,butterfly boutique christmas shop,sent,1a271f10655f8c5f
 2026-12-14T00:26:16Z,dana@joylaneflorals.com,joy lane online orders,bounced (550 no mailbox),1a271f152f61920c
 2026-12-14T00:26:35Z,ME@mixedethically.com,mixed ethically shop page,sent,1a271f199a22695a
+2026-12-14T21:08:57Z,anchorbendcoffee@gmail.com,anchor bend online shop,sent,1a27662d507ab1ff
+2026-12-14T21:09:00Z,info@mybathandbiscuits.com,bath & biscuits online bakery,sent,1a27662dc0e0de52
+2026-12-14T21:09:05Z,help@lostweekendrecords.com,lost weekend online shop,sent,1a27662e33f98a1c
+2026-12-14T21:09:09Z,hello@thelittlelightcollective.com,little light online shop,sent,1a27662e84895680
+2026-12-14T21:09:12Z,jrush@paparushbooks.com,papa rush's online shelves,sent,1a27662f0e58532b

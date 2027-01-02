@@ -1,0 +1,55 @@
+{
+ "key": "school-22",
+ "format": "list",
+ "layout": "school",
+ "hook": "TOP 25 BUSINESS SCHOOLS",
+ "school": {
+  "rank": 22,
+  "logo": "umd.edu",
+  "name": "Maryland"
+ },
+ "axes": [
+  "Teaching money per student",
+  "Pay, year 5",
+  "Average SAT",
+  "Graduation rate",
+  "Students per professor",
+  "Price after aid",
+  "Acceptance rate",
+  "Pay, year 1"
+ ],
+ "of": 25,
+ "formulas": "4 million",
+ "schools": 458,
+ "rows": [
+  {
+   "rank": 22,
+   "logo": "umd.edu",
+   "name": "Maryland",
+   "avg": "21.4",
+   "cells": [
+    "$20K",
+    "$107K",
+    "1,473",
+    "88%",
+    "17",
+    "$14K",
+    "45%",
+    "$74K"
+   ],
+   "place": [
+    21,
+    25,
+    12,
+    17,
+    22,
+    3,
+    21,
+    23
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/millions.py",
+ "sourceLine": "Closer to the edge = better place among our top 25. Undergrad. Pay: business majors with federal aid, year 1 and 5 after college. Price: in-state for public schools. Data: U.S. Dept. of Education.",
+ "caption": "No. 22: Maryland. Best stat: price after aid, 3rd of our 25. Weakest: pay 5 years out, 25th. Who had them here? No. 21 is next.\n\n#umd #businessschool #college #finance"
+}

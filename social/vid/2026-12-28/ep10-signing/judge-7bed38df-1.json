@@ -1,0 +1,11 @@
+{
+ "fails": [
+  {
+   "item": "C3",
+   "t": 9.9,
+   "why": "Broken face model in the celebration close-up: from about 9.4 to 10.4 s the blond coworker's left eye is malformed, a loose black pupil blob sitting on a closed eyelid with a separate lid line beside it. Same kind of glitch at 27.4 s: Jake's far eye turns into a hollow orange socket mid-blink while the note smears into a blurry blob for a few frames. Also at 18.58 s the caption 'He is fine.' jumps from the top of the frame to his chest for one frame before the cut."
+  }
+ ],
+ "best": "15.4-19.7 s: the VP says 'Good work, Jake', the 'WORD COUNT: 3 / her personal record' card lands, then 'He is fine.' plays over Jake laughing and crying in the elevator. The three-word hook pays off clearly, and the 'Four words' note at 28 s twists it.",
+ "worst": "27.0-27.8 s into the punchline: the blink and paper glitch, then Jake lays the note flat on the counter and the next shot shows it standing up as a tent card, a continuity break right on the final joke. Minor, not failed: the 'The deal...' caption at 5.0-6.1 s sits on top of the signature line and the tip of the sign-here arrow, and the 'Next episode: Saturday noon' line is on screen for only about 0.5 s."
+}

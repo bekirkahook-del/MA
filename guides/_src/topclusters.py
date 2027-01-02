@@ -828,7 +828,7 @@ def build(g, css, T):
             f'<meta property="og:title" content="{ttl}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:type" content="article"><meta property="og:site_name" content="M&amp;A Prep">\n'
             f'{css}{ld(art)}{ld(crumbs)}{ld(faq)}\n</head><body>\n')
     parent = g["parent"]
-    body = ['<header class="top"><div class="wrap"><a class="brand" href="/">M<span>&amp;</span>A</a><a class="topcta" href="/">Train free</a></div></header>',
+    body = ['<header class="top"><div class="wrap"><a class="brand" href="/">M<span>&amp;</span>A</a><a class="topcta" href="/">Start training</a></div></header>',
             f'<main class="wrap"><p class="crumb"><a href="/">M&amp;A Prep</a> › <a href="/guides/">Guides</a></p><h1>{h1}</h1>'
             f'<p class="upd" style="margin:-6px 0 14px;font-size:13px;color:#4A5672">Updated <time datetime="{DATE}">{nice}</time> · Written and reviewed by <a href="/about/">the M&amp;A Prep team</a></p>'
             f'<div class="lede">{"".join(f"<p>{p}</p>" for p in g["lede"])}</div>'
@@ -841,7 +841,7 @@ def build(g, css, T):
     body.append('<div class="cta"><p>Practice these questions with instant feedback, free.</p><a href="/">Start training</a></div>')
     rel = "".join(f'<li><a href="/guides/{s}/">{e(T[s])}</a></li>' for s in g["related"] if s in T)
     body.append(f'<h2>More free guides</h2><ul class="more">{rel}</ul></main>')
-    foot = ('<footer><div class="wrap">M&amp;A Prep is a free, game-style way to train for investment banking, private equity, hedge fund, restructuring and consulting interviews. <a href="/">Start training</a>.</div></footer>\n'
+    foot = ('<footer><div class="wrap"><a href="/">mnaprep</a> (M&amp;A Prep) is a free, game-style way to train for investment banking, private equity, hedge fund, restructuring and consulting interviews. <a href="/">Start training</a>.</div></footer>\n'
             '<script src="/js/hit.js" defer></script><script src="/js/grow.js" defer></script>\n<script src="/js/email.js" defer></script>\n</body></html>\n' + MARK + '\n')
     return head + "\n".join(body) + "\n" + foot
 

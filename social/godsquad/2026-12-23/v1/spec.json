@@ -1,0 +1,305 @@
+{
+ "title": "He beat me to the internship with 1 email. How?",
+ "out": "out/v1-intern-alerts.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.3,
+   "keep": 0.18
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24,
+  "skip": 2.5,
+  "floor": 0.3
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "script": "My roommate applied to a summer analyst internship. Before I knew it was open. How? An email. Every Sunday. I get emails too. Mostly pizza coupons. His lists the internship applications that just opened, and the ones closing in the next two weeks. Plus one interview question, answer at the bottom. It's M and A Prep internship alerts. Level one, five minutes, free to start: mnaprep dot com slash play.",
+ "credits": {
+  "voice_est": 190,
+  "new_stills_est": 0
+ },
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/jaw-drop-phone-dorm.jpg",
+   "at": 0,
+   "move": "push",
+   "zoom": [
+    1.8,
+    1.0,
+    0.35,
+    1.3
+   ],
+   "act": "shock"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/frozen-finger-raised.jpg",
+   "at": "w:Before-0.05",
+   "move": "punch",
+   "punch": "w:open."
+  },
+  {
+   "type": "color",
+   "at": "w:An-0.05",
+   "todo": "envelope icon pops: 'EVERY SUNDAY'"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/empty-inbox-slump.jpg",
+   "at": "w:I#2-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/empty-inbox-slump.jpg",
+   "at": "w:Mostly-0.05",
+   "move": "punch",
+   "punch": "w:coupons."
+  },
+  {
+   "type": "clip",
+   "src": "cap/alerts-page.mp4",
+   "at": "w:His-0.05",
+   "todo": "mnaprep.com/tools/internship-alerts/: scroll to 'What's in the email' (Just opened / Closing soon / One curveball); <= 4 s"
+  },
+  {
+   "type": "color",
+   "at": "w:just-0.05",
+   "todo": "'JUST OPENED' strip, then 'CLOSING IN 2 WEEKS' red on 'closing'"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/panic-closeup-phone.jpg",
+   "at": "w:closing-0.05",
+   "move": "punch",
+   "punch": "w:weeks.",
+   "act": "panic"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
+   "at": "w:Plus-0.05",
+   "move": "punch",
+   "punch": "w:bottom."
+  },
+  {
+   "type": "color",
+   "at": "w:It's-0.05",
+   "todo": "M&A Prep internship alerts title card"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/send-proud-dorm.jpg",
+   "at": "w:internship#3-0.05",
+   "move": "punch",
+   "punch": "w:alerts.",
+   "act": "proud"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
+   "at": "w:Level-0.05",
+   "move": "push",
+   "act": "proud"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
+   "at": "w:free-0.05",
+   "move": "punch",
+   "punch": "w:start:"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:An-0.05",
+   "lines": [
+    "My roommate applied before",
+    "I knew it was open. How?"
+   ],
+   "y": 1300,
+   "lint_ok": true,
+   "hide_captions": true
+  },
+  {
+   "kind": "text",
+   "from": "w:An-0.05",
+   "to": "w:I#2-0.05",
+   "lines": [
+    [
+     "1 EMAIL",
+     150,
+     "yel"
+    ],
+    [
+     "EVERY SUNDAY",
+     64,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "mnaprep.com/tools/internship-alerts"
+  },
+  {
+   "kind": "text",
+   "from": "w:just-0.05",
+   "to": "w:closing-0.05",
+   "lines": [
+    [
+     "JUST OPENED",
+     80,
+     "white"
+    ],
+    [
+     "CLOSING IN 2 WEEKS",
+     70,
+     "yel"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "mnaprep.com/tools/internship-alerts"
+  },
+  {
+   "kind": "text",
+   "from": "w:Before-0.05",
+   "to": "w:His-0.05",
+   "lines": [
+    [
+     "Jake is fictional · AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  },
+  {
+   "kind": "cta",
+   "from": "w:Level-0.05",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com/play",
+    "Level 1 · 5 min · free to start"
+   ],
+   "line_at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:It's-0.05",
+   "to": "w:internship#3-0.05",
+   "lines": [
+    [
+     "M&A PREP",
+     64,
+     "white"
+    ],
+    [
+     "INTERNSHIP ALERTS",
+     92,
+     "yel"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true
+  },
+  {
+   "kind": "text",
+   "from": "w:just-0.05",
+   "to": "end",
+   "lines": [
+    [
+     "Jake is fictional · AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  },
+  {
+   "kind": "text",
+   "from": "w:closing-0.05",
+   "to": "w:Plus-0.05",
+   "lines": [
+    [
+     "CLOSING IN 2 WEEKS",
+     80,
+     "yel"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true,
+   "y": 240
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:open..end+0.05",
+   "gain": 0.8
+  },
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:coupons..end+0.05",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/buzz.mp3",
+   "at": "w:weeks..end+0.05",
+   "gain": 0.7
+  }
+ ],
+ "captions": {
+  "phrases": [
+   [
+    "M and A Prep internship alerts.",
+    "M&A Prep internship alerts."
+   ],
+   [
+    "just opened,",
+    "just opened,"
+   ],
+   [
+    "one interview question,",
+    "one interview question,"
+   ],
+   [
+    "M and A Prep",
+    "M&A Prep"
+   ],
+   [
+    "mnaprep dot com slash play",
+    "mnaprep.com/play"
+   ],
+   [
+    "two weeks",
+    "2 weeks"
+   ],
+   [
+    "How? An email.",
+    "How? An email."
+   ]
+  ],
+  "highlight": [
+   "Sunday.",
+   "coupons.",
+   "opened,",
+   "bottom."
+  ]
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "key": "list-pathcredit",
+ "format": "list",
+ "layout": "table",
+ "hook": "PRIVATE CREDIT CAREER PATH, RANKED BY PAY",
+ "hookSize": 88,
+ "title": "The <em>Private Credit</em> Path",
+ "titleSize": 64,
+ "subtitle": "Salary + bonus. Steps 4 to 8 are firms over $25 billion",
+ "noLogo": true,
+ "rankHead": "Step",
+ "cols": [
+  "Job",
+  "What you do",
+  "Pay"
+ ],
+ "bigCol": 1,
+ "cellSize": 27,
+ "bigSize": 34,
+ "rowName": 31,
+ "rows": [
+  {
+   "rank": 1,
+   "name": "Banking internship",
+   "sub": "junior summer",
+   "cells": [
+    "Learn how a company pays its debt",
+    "–"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Analyst",
+   "sub": "first job",
+   "cells": [
+    "Model the loan. Can they pay it back?",
+    "<span style=\"white-space:nowrap\">$190–285K</span>"
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Associate",
+   "sub": "",
+   "cells": [
+    "Run the numbers, write the memo",
+    "<span style=\"white-space:nowrap\">$275–425K</span>"
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Vice president",
+   "sub": "4 to 7 years in",
+   "cells": [
+    "Run the deal day to day",
+    "$545K"
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Principal",
+   "sub": "7 to 12 years in",
+   "cells": [
+    "Find borrowers, set the loan terms",
+    "$734K"
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Managing director",
+   "sub": "10 to 20 years in",
+   "cells": [
+    "Bring in deals and close them",
+    "$1.24M"
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Partner",
+   "sub": "20+ years in",
+   "cells": [
+    "Pick which loans the fund makes",
+    "$2.0M"
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Managing partner",
+   "sub": "often a founder",
+   "cells": [
+    "Raise the money, run the firm",
+    "$3.7M"
+   ],
+   "hot": true
+  }
+ ],
+ "source": "Steps 4-8: Heidrick & Struggles 2025 North American private credit survey (297 people, 2024 pay, averages): https://www.heidrick.com/-/media/heidrickcom/publications-and-reports/2025-north-american-private-credit-investment-professional-compensation-survey.pdf Steps 2-3: RCQ Associates US Compensation Report 2026, asset-based private credit ranges: https://cdn.prod.website-files.com/63c0271d914c3b66dff68815/69e7dbc239ffd1dbc0d6e690_RCQ-Associates-US-Compensation-Report-2026.pdf",
+ "sourceLine": "Steps 4 to 8: Heidrick & Struggles 2025 survey, average 2024 pay. Steps 2 and 3: RCQ Associates 2026 ranges, asset-based credit.",
+ "caption": "How you get from intern to running a private credit firm, and what each step pays. Which step would you stop at?\n\n#privatecredit #finance #careers #salary"
+}

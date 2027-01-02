@@ -27,6 +27,8 @@
   window.maDevKeys=async()=>({device:devId(),fp:fpr(),fp2:await fp2()}); /* used by the referral program (grow.js, invite.js) */
   /* sign-up: claimed automatically once the account's email is confirmed */
   let tries=0;(async function signup(){const s=await sess();if(!s){if(tries++<20)setTimeout(signup,3000);return}
+    /* the server says no until Level 1 is cleared, so don't ask on every page load before that (a whole campus can share one network limit) */
+    if(!Object.values(S.best||{}).some(v=>v>=2))return;
     if(confirmed(s))reward("signup","🎉 Welcome! 1 free day of Pro added to your account.").catch(()=>{})})();
   /* the sign-up day unlocks once Level 1 is cleared (the server checks the profile): retry after each level */
   (function hookLv(n){const q=window.questEvt;if(typeof q!=="function"){if(n<40)setTimeout(()=>hookLv(n+1),250);return}if(q.__rwc)return;

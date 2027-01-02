@@ -1,0 +1,161 @@
+{
+ "key": "list-quantpay",
+ "format": "list",
+ "layout": "table",
+ "hook": "HIGHEST PAYING HEDGE FUNDS AND TRADING FIRMS",
+ "hookSize": 82,
+ "title": "Where The <em>Big Salaries</em> Are",
+ "titleSize": 64,
+ "subtitle": "Typical base salary, all jobs filed in 2025. Bonus comes on top",
+ "noLogo": true,
+ "cols": [
+  "Firm",
+  "Base salary",
+  "Middle half",
+  "Filings"
+ ],
+ "bigCol": 0,
+ "cellSize": 28,
+ "bigSize": 38,
+ "rowName": 32,
+ "rows": [
+  {
+   "rank": "T1",
+   "name": "Five Rings",
+   "cells": [
+    "$300K",
+    "$250–300K",
+    "11"
+   ]
+  },
+  {
+   "rank": "T1",
+   "name": "Jane Street",
+   "cells": [
+    "$300K",
+    "$263–300K",
+    "47"
+   ]
+  },
+  {
+   "rank": "3",
+   "name": "Citadel Securities",
+   "cells": [
+    "$237.5K",
+    "$200–275K",
+    "122"
+   ]
+  },
+  {
+   "rank": "4",
+   "name": "Two Sigma",
+   "cells": [
+    "$218.5K",
+    "$196–235K",
+    "130"
+   ]
+  },
+  {
+   "rank": "5",
+   "name": "Laurion",
+   "cells": [
+    "$212.5K",
+    "$188–244K",
+    "10"
+   ]
+  },
+  {
+   "rank": "6",
+   "name": "Jump Trading",
+   "cells": [
+    "$210K",
+    "$200–250K",
+    "54"
+   ]
+  },
+  {
+   "rank": "7",
+   "name": "D. E. Shaw",
+   "cells": [
+    "$207.5K",
+    "$174–250K",
+    "56"
+   ]
+  },
+  {
+   "rank": "T8",
+   "name": "Balyasny",
+   "cells": [
+    "$200K",
+    "$175–225K",
+    "113"
+   ]
+  },
+  {
+   "rank": "T8",
+   "name": "Brevan Howard",
+   "cells": [
+    "$200K",
+    "$200–250K",
+    "21"
+   ]
+  },
+  {
+   "rank": "T8",
+   "name": "CTC Trading",
+   "cells": [
+    "$200K",
+    "$200–225K",
+    "30"
+   ]
+  },
+  {
+   "rank": "T8",
+   "name": "Citadel",
+   "cells": [
+    "$200K",
+    "$175–225K",
+    "214"
+   ]
+  },
+  {
+   "rank": "T8",
+   "name": "Hudson Bay",
+   "cells": [
+    "$200K",
+    "$200K",
+    "15"
+   ]
+  },
+  {
+   "rank": "T8",
+   "name": "IMC Trading",
+   "cells": [
+    "$200K",
+    "$200–206K",
+    "32"
+   ]
+  },
+  {
+   "rank": "T8",
+   "name": "Point72",
+   "cells": [
+    "$200K",
+    "$175–284K",
+    "188"
+   ]
+  },
+  {
+   "rank": "T8",
+   "name": "Schonfeld",
+   "cells": [
+    "$200K",
+    "$175–248K",
+    "30"
+   ]
+  }
+ ],
+ "source": "U.S. Department of Labor, LCA disclosure files FY2025 Q2-Q4 and FY2026 Q1 (full-time filings certified in 2025): https://www.dol.gov/agencies/eta/foreign-labor/performance Method: social/rankings/careerpay.py",
+ "sourceLine": "Median base salary firms filed with the U.S. Dept. of Labor in 2025. Firms with 10+ filings and a median of $200K or more. T = tied.",
+ "caption": "The hedge funds and trading firms with a typical base salary of $200K or more. That's before the bonus. Which one surprised you?\n\n#quant #hedgefund #trading #finance #salary"
+}

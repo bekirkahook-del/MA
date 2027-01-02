@@ -1,0 +1,149 @@
+rank,rank_2026,school,sat,tuition_out,tuition_in,rep,pq_2026
+1,1,University of Pennsylvania (Wharton),1510-1570,73978,,4.8,1
+2,1,Massachusetts Institute of Technology (Sloan),1520-1580,67140,,4.7,NR
+3,3,University of California-Berkeley (Haas),N/A,57736,18466,4.6,NR
+4,5,New York University (Stern),1480-1560,68576,,4.5,6
+4,4,University of Michigan (Ross),1370-1530,69447,20082,4.5,4
+6,6,Carnegie Mellon University (Tepper),1500-1570,70816,,4.3,12
+6,8,Cornell University (Dyson),1480-1560,74970,,4.3,3
+6,8,Indiana University (Kelley),1200-1410,42703,12144,4.3,NR
+6,8,University of North Carolina at Chapel Hill (Kenan-Flagler),1390-1530,49601,9359,4.3,8
+6,6,University of Texas-Austin (McCombs),1200-1470,44816,11656,4.3,NR
+11,8,University of Southern California (Marshall),1460-1550,77336,,4.2,5
+12,12,University of Illinois Urbana-Champaign (Gies),1390-1540,41110,18434,4.1,15
+12,12,University of Virginia (McIntire),1410-1540,65223,24847,4.1,2
+12,12,Washington University in St. Louis (Olin),1490-1550,72722,,4.1,11
+15,12,Emory University (Goizueta),1460-1550,71448,,4,10
+15,12,Georgetown University (McDonough),1410-1540,74732,,4,7
+15,12,The Ohio State University (Fisher),1340-1470,44271,14050,4,NR
+15,12,University of Notre Dame (Mendoza),1450-1540,69794,,4,9
+15,19,University of Wisconsin-Madison,1380-1520,45931,12416,4,21
+20,19,Georgia Institute of Technology (Scheller),1380-1550,36120,12134,3.9,15
+20,24,Rice University (Jones),1500-1570,70720,,3.9,NR
+20,19,"University of Minnesota, Twin Cities (Carlson)",1290-1490,43198,19162,3.9,23
+20,19,University of Washington (Foster),N/A,44640,13406,3.9,19
+24,32,Boston College (Carroll),1430-1540,76424,,3.8,NR
+24,24,The Pennsylvania State University (Smeal),1260-1430,45214,21518,3.8,NR
+24,24,Purdue University (Daniels),1210-1490,28794,9992,3.8,32
+24,24,Texas A&M University (Mays),1150-1400,40847,12878,3.8,57
+24,24,University of Florida (Warrington),1330-1490,34616,6436,3.8,NR
+24,19,University of Georgia (Terry),1310-1500,33298,11628,3.8,36
+24,24,"University of Maryland, College Park (Smith)",1390-1530,44086,12834,3.8,NR
+31,24,Arizona State University (Carey),1110-1370,37072,13534,3.7,NR
+31,32,"University of California, Irvine (Merage)",N/A,51893,15981,3.7,NR
+33,37,Boston University (Questrom),1420-1530,74594,,3.6,18
+33,24,Michigan State University (Broad),1160-1360,46094,19742,3.6,NR
+33,32,University of Arizona (Eller),1080-1340,43068,13906,3.6,NR
+33,32,University of Colorado Boulder (Leeds),1230-1420,44748,14606,3.6,40
+33,32,University of Iowa (Tippie),1110-1330,34247,11971,3.6,NR
+33,41,Wake Forest University,1400-1510,73170,,3.6,13
+39,37,Babson College (Olin),1400-1520,60288,,3.5,NR
+39,37,Brigham Young University-Provo (Marriott),1270-1460,7096,,3.5,35
+39,41,Case Western Reserve University (Weatherhead),1420-1530,72106,,3.5,44
+39,77,Rutgers University-New Brunswick,1320-1490,40839,19389,3.5,55
+39,51,Southern Methodist University (Cox),1340-1480,71816,,3.5,25
+39,41,Tulane University (Freeman),1420-1510,75134,,3.5,30
+39,41,University of Miami (Herbert),1330-1470,68374,,3.5,22
+39,41,University of Pittsburgh (Katz),1280-1450,45480,23746,3.5,26
+39,37,University of Tennessee (Haslam),1270-1400,34136,14024,3.5,47
+39,51,The University of Texas at Dallas (Jindal),1160-1400,40164,14664,3.5,94
+39,51,Virginia Tech (Pamplin),1280-1450,39577,17087,3.5,NR
+50,41,George Washington University,1360-1490,72420,,3.4,NR
+50,64,Northeastern University (D'Amore-McKim),1430-1530,72700,,3.4,20
+50,51,University of Alabama (Culverhouse),1160-1410,37100,13094,3.4,NR
+50,51,"University of California, San Diego (Rady)",N/A,57261,17991,3.4,NR
+50,41,University of Oregon (Lundquist),1040-1330,45361,16509,3.4,86
+50,41,University of South Carolina (Darla Moore),1190-1370,38498,12688,3.4,68
+50,41,University of Utah (Eccles),1110-1330,36368,11166,3.4,NR
+50,64,William & Mary (Mason),1390-1520,53678,27235,3.4,24
+58,51,Auburn University (Harbert),1270-1400,37596,13572,3.3,NR
+58,51,Florida State University,1280-1430,25702,6517,3.3,NR
+58,77,Fordham University (Gabelli),1340-1490,70474,,3.3,29
+58,51,Georgia State University (Robinson),950-1200,31320,10500,3.3,NR
+58,77,Rochester Institute of Technology (Saunders),1290-1460,64608,,3.3,71
+58,64,Santa Clara University (Leavey),1320-1480,65736,,3.3,NR
+58,51,Syracuse University (Whitman),1290-1430,71049,,3.3,37
+58,41,University of Arkansas (Walton),1020-1220,33184,10916,3.3,NR
+58,51,University of Connecticut,1250-1440,44242,21574,3.3,77
+58,64,University of Kentucky (Gatton),1050-1280,35846,14177,3.3,NR
+58,64,University of Massachusetts-Amherst (Isenberg),1320-1500,43299,19212,3.3,46
+58,64,University of Nebraska-Lincoln,1060-1320,,,3.3,NR
+58,51,University of Rochester (Simon),1380-1530,73372,,3.3,42
+58,51,Villanova University,1410-1520,74014,,3.3,14
+72,77,American University (Kogod),1310-1450,64402,,3.2,96
+72,64,Baylor University (Hankamer),1220-1400,67756,,3.2,NR
+72,64,Clemson University (Powers),1250-1410,,,3.2,NR
+72,77,CUNY-Baruch College (Zicklin),1310-1450,19130,7460,3.2,NR
+72,77,North Carolina State University (Poole),1310-1450,34961,9247,3.2,60
+72,64,Pepperdine University (Graziadio),1240-1430,75202,,3.2,NR
+72,88,Rensselaer Polytechnic Institute (Lally),1370-1520,67976,,3.2,100
+72,64,San Diego State University (Fowler),N/A,23910,9780,3.2,103
+72,88,University of Cincinnati (Lindner),1160-1360,30158,14824,3.2,NR
+72,64,University of Kansas,1070-1290,32844,12909,3.2,101
+72,51,University of Oklahoma (Price),1140-1310,28301,10181,3.2,NR
+83,88,Bentley University (McCallum),1220-1400,66380,,3.1,NR
+83,88,Creighton University (Heider),1270-1420,52902,,3.1,NR
+83,109,Drexel University (LeBow),1260-1440,65448,,3.1,78
+83,88,George Mason University (Costello),1160-1370,39804,14808,3.1,NR
+83,88,Howard University,1030-1280,38936,,3.1,NR
+83,109,Iowa State University (Ivy),1150-1370,31450,11402,3.1,NR
+83,88,Loyola Marymount University,1250-1420,68940,,3.1,50
+83,77,Loyola University Chicago (Quinlan),1190-1380,58510,,3.1,NR
+83,88,Miami University-Oxford (Farmer),1230-1370,41598,18353,3.1,39
+83,77,Oklahoma State University (Spears),1060-1270,24764,9244,3.1,NR
+83,88,Temple University (Fox),1020-1320,41571,24578,3.1,NR
+83,77,Texas Christian University (Neeley),1170-1350,66610,,3.1,28
+83,64,United States Air Force Academy,1230-1440,,,3.1,NR
+83,88,"University of California, Riverside",N/A,56061,16791,3.1,NR
+83,88,University of Houston (Bauer),1130-1320,27776,11888,3.1,52
+83,64,University of Missouri (Trulaske),1170-1350,39324,16162,3.1,61
+83,88,University of San Diego (Knauss),N/A,65199,,3.1,69
+83,88,Washington State University (Carson),N/A,32032,14361,3.1,NR
+101,88,Brandeis University,1370-1510,73678,,3,NR
+101,,Claremont McKenna College,1470-1550,75720,,3,NR
+101,88,Colorado State University,N/A,37443,14101,3,NR
+101,88,DePaul University,1130-1340,49079,,3,NR
+101,88,Gonzaga University,1250-1410,59510,,3,NR
+101,77,Lehigh University,1370-1500,70590,,3,34
+101,109,Marquette University,1210-1380,55090,,3,45
+101,109,Saint Louis University (Chaifetz),1200-1410,59690,,3,79
+101,109,Texas Tech University (Rawls),1090-1270,24451,11852,3,91
+101,88,University at Buffalo-SUNY (Jacobs),1220-1390,32466,11036,3,NR
+101,88,University of Delaware (Lerner),1233-1400,45020,18290,3,64
+101,88,University of Denver (Daniels),1160-1370,65304,,3,84
+101,77,University of Illinois Chicago,1020-1310,35670,18970,3,NR
+101,109,University of Louisville,1040-1280,29960,13614,3,NR
+101,109,University of Richmond (Robins),1400-1520,70725,,3,17
+116,109,Binghamton University-SUNY,1310-1500,33357,10587,2.9,27
+116,,Elon University (Love),1170-1350,51368,,2.9,33
+116,,Hofstra University (Zarb),1240-1400,62110,,2.9,87
+116,109,James Madison University,1160-1350,31596,14250,2.9,NR
+116,,Kansas State University,1020-1310,31151,12050,2.9,NR
+116,88,Louisiana State University (Ourso),1160-1330,29644,12966,2.9,NR
+116,109,Oregon State University,1180-1420,42387,15942,2.9,106
+116,109,Seton Hall University (Stillman),1240-1410,56800,,2.9,58
+116,109,Stony Brook University-SUNY,1330-1490,37241,10931,2.9,107
+116,109,University of Mississippi,970-1190,31228,10438,2.9,NR
+116,109,University of South Florida,1150-1340,18416,6410,2.9,NR
+116,109,University of Wisconsin-Milwaukee (Lubar),N/A,,,2.9,109
+116,,Virginia Commonwealth University,1030-1290,40437,17963,2.9,NR
+129,,Bucknell University (Freeman),1320-1455,73500,,2.8,38
+129,109,California Polytechnic State University-San Luis Obispo,1230-1440,29850,15720,2.8,NR
+129,,Fairfield University (Dolan),1270-1390,62415,,2.8,41
+129,109,Florida International University,1070-1270,20204,6566,2.8,105
+129,,Loyola University Maryland,1240-1380,61810,,2.8,NR
+129,,Mississippi State University,1000-1240,29986,10995,2.8,NR
+129,,Quinnipiac University,1160-1320,59430,,2.8,NR
+129,,Stevens Institute of Technology,1360-1490,68230,,2.8,NR
+129,109,St. John's University (Tobin),1120-1340,57800,,2.8,70
+129,,University of Alabama at Birmingham,1220-1450,30320,12470,2.8,NR
+129,109,University of Central Florida,1210-1370,26732,6368,2.8,NR
+129,109,University of Hawaii at Manoa,1081-1293,,,2.8,NR
+129,,University of Memphis,930-1220,20316,11760,2.8,NR
+129,,University of Nevada-Las Vegas,1010-1260,28192,10279,2.8,NR
+129,,University of New Hampshire (Paul),1100-1330,41864,20172,2.8,63
+129,,University of New Mexico,910-1180,34733,11585,2.8,NR
+129,,University of North Carolina at Charlotte,1140-1350,22274,7020,2.8,NR
+129,,University of San Francisco,1228-1443,64492,,2.8,NR
+129,,Washington and Lee University,1430-1530,74860,,2.8,NR
+129,,West Virginia University,1010-1220,28608,10104,2.8,NR

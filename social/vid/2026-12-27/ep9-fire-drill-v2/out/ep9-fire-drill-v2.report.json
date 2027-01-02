@@ -1,0 +1,142 @@
+{
+ "out": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep9v2/social/vid/2026-12-27/ep9-fire-drill-v2/out/ep9-fire-drill-v2.mp4",
+ "duration": 31.79,
+ "shots": 10,
+ "rendered": 1,
+ "cached": 9,
+ "segments_drawn": 3,
+ "timings_s": {
+  "voice": 0.4,
+  "shots": 24.7,
+  "composite": 23.3,
+  "audio+mux": 1.2,
+  "total": 63.2
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 24.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 31.79
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "31.79 vs 31.79"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.1
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.1
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "22.8 MB"
+  },
+  "_all_pass": false,
+  "every word is heard right": {
+   "pass": true,
+   "value": []
+  },
+  "right text on screen": {
+   "pass": false,
+   "value": [
+    "\"Maya's...\" @28.12s (9% off)",
+    "\"notif card\" @28.33s (9% off)"
+   ]
+  }
+ },
+ "hearing": {
+  "lufs": -14.1,
+  "checked": true,
+  "voice_misses": [],
+  "mix_misses_first": [
+   [
+    "un uber",
+    "unoober",
+    10.56,
+    10.87
+   ],
+   [
+    "be real",
+    "b reel",
+    25.16,
+    25.91
+   ]
+  ],
+  "mix_misses_left": [],
+  "dips": [
+   [
+    10.21,
+    10.99,
+    0.3
+   ],
+   [
+    24.81,
+    26.03,
+    0.3
+   ]
+  ]
+ },
+ "credits": {
+  "voice": 148,
+  "stills_new": 0,
+  "stills_derived": 3,
+  "talk_shots": 2
+ },
+ "captions": [
+  "New Year's Eve.",
+  "Pencils down.",
+  "The analyst",
+  "is free.",
+  "11:40 PM.",
+  "Then...",
+  "the mating call",
+  "of the MD.",
+  "Sir...",
+  "can you un-Uber",
+  "me?",
+  "The group chat",
+  "is supportive.",
+  "Midnight.",
+  "The herd celebrates.",
+  "Happy New Year.",
+  "Your page numbers",
+  "are off.",
+  "12:01.",
+  "His BeReal:",
+  "the printer.",
+  "Maya's...",
+  "two glasses."
+ ],
+ "sheet": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep9v2/social/vid/2026-12-27/ep9-fire-drill-v2/out/ep9-fire-drill-v2.sheet.jpg",
+ "build": "79a18cd8"
+}

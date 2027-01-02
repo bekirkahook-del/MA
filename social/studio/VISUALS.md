@@ -8,7 +8,8 @@ Goal: Pixar-level 3D characters, 2 videos a day, inside the ElevenLabs Creator p
 | Still, nano-banana-2.1, 9:16 2K, with Jake reference | **458** | most shots |
 | Still, nano-banana-2.1, 16:9 1K | 305 | not for vertical |
 | Video, minimax-h3, 480p 5 s | 1,515 | drafts only (too soft) |
-| Video, minimax-h3, 768p 6 s, from a still (start frame) | **2,181** | 1 "money shot" per video, max |
+| Video, minimax-h3, 768p 5 s, from a still (start frame) | **1,818** | 1 "money shot" per video, max; full-body action only (Dec 25) |
+| Video, minimax-h3, 768p 6 s, from a still (start frame) | **2,181** | same rule; 5 s is enough |
 | Video, minimax-h3, 2K 5 s, text only | 3,939 | never (pricey, wrong aspect, garbled text) |
 | Video, seedance-2.5 | ~16,800 | never |
 

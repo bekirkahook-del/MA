@@ -1,0 +1,138 @@
+{
+ "key": "list-bizmajors",
+ "format": "list",
+ "layout": "table",
+ "hook": "BUSINESS MAJORS RANKED BY PAY",
+ "hookSize": 100,
+ "title": "<em>Business Majors</em>, By Pay",
+ "titleSize": 66,
+ "subtitle": "What grads make 5 years after a bachelor's degree",
+ "noLogo": true,
+ "cols": [
+  "Major",
+  "Pay, year 5",
+  "Pay, year 1"
+ ],
+ "bigCol": 0,
+ "cellSize": 33,
+ "bigSize": 42,
+ "rowName": 33,
+ "rows": [
+  {
+   "rank": 1,
+   "name": "Construction management",
+   "cells": [
+    "$100K",
+    "$75K"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Finance",
+   "cells": [
+    "$96K",
+    "$65K"
+   ],
+   "hot": true
+  },
+  {
+   "rank": 3,
+   "name": "Economics",
+   "cells": [
+    "$95K",
+    "$64K"
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Information systems (MIS)",
+   "cells": [
+    "$92K",
+    "$67K"
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Management & actuarial science",
+   "cells": [
+    "$90K",
+    "$68K"
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Business economics",
+   "cells": [
+    "$88K",
+    "$57K"
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Accounting",
+   "cells": [
+    "$84K",
+    "$62K"
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "International business",
+   "cells": [
+    "$83K",
+    "$58K"
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Marketing",
+   "cells": [
+    "$77K",
+    "$53K"
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "Human resources",
+   "cells": [
+    "$75K",
+    "$57K"
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "General business",
+   "cells": [
+    "$74K",
+    "$55K"
+   ]
+  },
+  {
+   "rank": 12,
+   "name": "Business administration",
+   "cells": [
+    "$74K",
+    "$56K"
+   ]
+  },
+  {
+   "rank": 13,
+   "name": "Entrepreneurship",
+   "cells": [
+    "$71K",
+    "$50K"
+   ]
+  },
+  {
+   "rank": 14,
+   "name": "Hospitality",
+   "cells": [
+    "$62K",
+    "$48K"
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/majorpay.py",
+ "sourceLine": "Grads who had federal aid, every college averaged. The government counts construction management as business. Data: U.S. Dept. of Education.",
+ "caption": "Same business school, very different paychecks. 14 business majors ranked by pay 5 years out. Would you switch?\n\n#businessmajor #finance #accounting #marketing #college"
+}

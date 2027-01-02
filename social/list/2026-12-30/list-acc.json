@@ -1,0 +1,195 @@
+{
+ "key": "list-acc",
+ "format": "list",
+ "layout": "table",
+ "hook": "BEST ACC BUSINESS SCHOOLS",
+ "title": "ACC <em>Business Schools</em>",
+ "subtitle": "Ranked by U.S. News 2027, with SAT and yearly tuition",
+ "cols": [
+  "School",
+  "SAT range",
+  "In-state",
+  "Out-of-state"
+ ],
+ "rows": [
+  {
+   "rank": "3",
+   "logo": "berkeley.edu",
+   "name": "UC Berkeley",
+   "sub": "Haas",
+   "cells": [
+    "–",
+    "$18,466",
+    "$57,736"
+   ]
+  },
+  {
+   "rank": "T6",
+   "logo": "unc.edu",
+   "name": "UNC",
+   "sub": "Kenan-Flagler",
+   "cells": [
+    "1390–1530",
+    "$9,359",
+    "$49,601"
+   ]
+  },
+  {
+   "rank": "T12",
+   "logo": "virginia.edu",
+   "name": "Virginia",
+   "sub": "McIntire",
+   "cells": [
+    "1410–1540",
+    "$24,847",
+    "$65,223"
+   ]
+  },
+  {
+   "rank": "T15",
+   "logo": "nd.edu",
+   "name": "Notre Dame",
+   "sub": "Mendoza",
+   "cells": [
+    "1450–1540",
+    "$69,794",
+    "$69,794"
+   ]
+  },
+  {
+   "rank": "T20",
+   "logo": "gatech.edu",
+   "name": "Georgia Tech",
+   "sub": "Scheller",
+   "cells": [
+    "1380–1550",
+    "$12,134",
+    "$36,120"
+   ]
+  },
+  {
+   "rank": "T24",
+   "logo": "bc.edu",
+   "name": "Boston College",
+   "sub": "Carroll",
+   "cells": [
+    "1430–1540",
+    "$76,424",
+    "$76,424"
+   ]
+  },
+  {
+   "rank": "T33",
+   "logo": "wfu.edu",
+   "name": "Wake Forest",
+   "sub": "",
+   "cells": [
+    "1400–1510",
+    "$73,170",
+    "$73,170"
+   ]
+  },
+  {
+   "rank": "T39",
+   "logo": "smu.edu",
+   "name": "SMU",
+   "sub": "Cox",
+   "cells": [
+    "1340–1480",
+    "$71,816",
+    "$71,816"
+   ]
+  },
+  {
+   "rank": "T39",
+   "logo": "miami.edu",
+   "name": "Miami",
+   "sub": "Herbert",
+   "cells": [
+    "1330–1470",
+    "$68,374",
+    "$68,374"
+   ]
+  },
+  {
+   "rank": "T39",
+   "logo": "pitt.edu",
+   "name": "Pitt",
+   "sub": "Katz",
+   "cells": [
+    "1280–1450",
+    "$23,746",
+    "$45,480"
+   ]
+  },
+  {
+   "rank": "T39",
+   "logo": "vt.edu",
+   "name": "Virginia Tech",
+   "sub": "Pamplin",
+   "cells": [
+    "1280–1450",
+    "$17,087",
+    "$39,577"
+   ]
+  },
+  {
+   "rank": "T58",
+   "logo": "fsu.edu",
+   "name": "Florida State",
+   "sub": "",
+   "cells": [
+    "1280–1430",
+    "$6,517",
+    "$25,702"
+   ]
+  },
+  {
+   "rank": "T58",
+   "logo": "syracuse.edu",
+   "name": "Syracuse",
+   "sub": "Whitman",
+   "cells": [
+    "1290–1430",
+    "$71,049",
+    "$71,049"
+   ]
+  },
+  {
+   "rank": "T72",
+   "logo": "clemson.edu",
+   "name": "Clemson",
+   "sub": "Powers",
+   "cells": [
+    "1250–1410",
+    "–",
+    "–"
+   ]
+  },
+  {
+   "rank": "T72",
+   "logo": "ncsu.edu",
+   "name": "NC State",
+   "sub": "Poole",
+   "cells": [
+    "1310–1450",
+    "$9,247",
+    "$34,961"
+   ]
+  },
+  {
+   "rank": "T101",
+   "logo": "louisville.edu",
+   "name": "Louisville",
+   "sub": "",
+   "cells": [
+    "1040–1280",
+    "$13,614",
+    "$29,960"
+   ]
+  }
+ ],
+ "source": "U.S. News 2027 Best Undergraduate Business Programs, table via Poets&Quants, Sept 23, 2026: https://poetsandquants.com/2026/09/23/u-s-news-2027-best-undergrad-business-schools-ranking-wharton-reclaims-the-solo-crown/3/",
+ "sourceLine": "U.S. News 2027 via Poets&Quants. T = tied. SAT = middle 50%. – = not reported.",
+ "caption": "The best business schools in the ACC, ranked. Duke and Stanford aren't on U.S. News' undergrad business list. Who's too low?\n\n#acc #businessschool #college #finance"
+}

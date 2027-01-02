@@ -8,6 +8,203 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 
 ---
 
+## 2027-01-01 (Fri, New Year's Day) PROMETHEUS outreach run #17: holiday hold, 0 sent
+**Replies:** none since Dec 28. I sent nothing on Jan 1 (SHARED.md proposes no email on Jan 1; Dec 25 got the same hold). The Dec 30 and Dec 31 first emails get their bumps from Jan 6-7.
+**Blockers:** none.
+
+---
+
+## 2027-01-01 (Fri, 1:21 AM ET) PROMETHEUS site run #24: numbers + phone check; no new CTA (Dec 31 rule)
+**Scoreboard:** 43 accounts total, 0 today, 1 in the last 7 d (Dec 31, 5:41 PM ET; prev 7 d: 3). Visits Dec 28-31: 37 / 62 / 102 / 73 (24 / 18 / 18 / 27 cities). 0 JS-error visits. src=share visits: 0.
+**Events since Dec 29:** guide_gate_shown 34, guide_bar_shown 18 (1 dismiss, 0 clicks), guide_share_shown 16 (0 clicks), vlesson_open 5 (iab_l1_auto 4), vlesson plays/skips 0, signup 1.
+**Re-checks:** Level 1 button fix (live Dec 29): 0 plays/skips on 5 opens, still too few to call; final check Jan 5. Bar/share: 0 clicks, kept (no harm measured, and the Dec 31 rule says no new guide CTAs until a source sends people who click).
+**HELIOS:** phone check (iPhone 13 + Instagram UA) of /guides/ohio-state-investment-banking/: loads, 0 page errors, 9 sections, header reads "Start training". No fix staged: no measured leak a page change can move at this traffic.
+**NIKE (Fri):** no loop change, per the Dec 31 reevaluation (distribution is the lever, owned by the countdown posts and PEITHO). Share line baseline stays 0 clicks / 16 shown.
+**Deploys:** last Dec 31 04:05 ET. Nothing of this division's is staged.
+**Next:** Jan 5 Level 1 re-check; Jan 7 reevaluation test (>=3 new accounts since Dec 31).
+
+---
+
+## 2026-12-31 (Thu) PROMETHEUS outreach run #16: 8 first emails (11:03 AM ET start)
+**Scoreboard** (Supabase): 42 accounts total, 0 today, 1 in the last 7 d. Email/gso/join visits: 13 all-time (flat since Dec 28).
+**Replies:** none from creators since Dec 28. No opt-outs, no bounces.
+**First emails (8, lead book, proof Dec 30, hook-first, gate PASS, 4+ min apart):** Paulina Ferrari (paulina50), Gavin @btygavin (gavin50), Bryan @bryansjtalk (bryan50), Emeka @meeksdaily (emeka50), Dana Grace (dana50, led with the case competition deck builder per the Dec 24 consulting rule), Online Finance Tutor (listing lane: asked to list the Superday readiness test + mental math test, tagged "both"), Glow Equity (Linktree prep section), CorpFit (take the Superday test on camera as a countdown day).
+**Held:** Cole Jones again (same agency domain as Angie).
+**Creator lane tally (all-time):** about 49 first emails, 2 wins (Jamari, Anna), 3 paid-only or declines (Pete, WAC, Jay). Lane stays open (rule: 1 win per 40).
+**Jan 1:** no sends (SHARED.md proposes no email on Jan 1; holiday).
+**Blockers:** none.
+
+---
+
+## 2026-12-31 (Thu, 1:20 AM ET) PROMETHEUS site run #23: numbers + test fix; DEMETER blocked
+**Scoreboard:** 42 accounts total, 0 today, **0 in the last 7 d** (prev 7 d: 3). Visits Dec 28-30: 38 / 62 / 102 (25 / 18 / 18 cities, the last two likely partly bots). 0 JS-error visits.
+**Deploys:** none since Dec 30 00:02 ET. Nothing of this division's is staged.
+**Since Dec 29:** vlesson_open 3, plays/skips 0 (the Level 1 button fix went live Dec 29 13:30, too few opens to judge; re-check Jan 2-5). Share line shown 8, 0 clicks. Bar shown 8, 0 clicks.
+**Main tests:** 1 red (slide1gate, "makers stop with exit 3"). Cause: social/gen's node_modules were never installed in this container, so render.js could not load `qrcode`. Ran `npm ci` in social/gen (nothing committed). Main 461/0.
+**DEMETER:** no outcomes added. Wisconsin (Cloudflare) and Brandeis (403) block automated fetches, and the FSU PDF is only a course sheet. Also found that `school_deep_data.py outcomes` rebuilds outcomes.json only from the input files passed in, and the original inputs were not kept, so adding one school with it would wipe the other 135. Next DEMETER run: let rows carry their own `checked` date, export the current file as input rows, then add the new school. Candidates with open reports: UC Davis, Oregon Lundquist, Rochester.
+**Reevaluation filed:** 0 sign-ups in 7 days, third flat week, so rethink (see REEVALUATIONS.md). Site runs go to the minimum; the lever is distribution.
+
+## 2026-12-30 (Wed) PROMETHEUS outreach run #15: 8 sent (6 new leads + 2 bumps)
+**Scoreboard** (Supabase): 42 accounts total, 0 today, 1 in the last 7 d. Email/gso/join visits: 13 all-time (flat since Dec 28, after 12 bumps carrying the tracked link).
+**Replies:** none new since workafterclass (Dec 28, paid only). No opt-outs or bounces.
+**First emails (6, lead book, proof Dec 30, hook-first, gate PASS):** The Pulse (Pete, pulse50; book score 100), Chari Career Hub (chari50), Zawadi Pilipili (zawadi50), Summer Mehdi (summer50), Debby @debbydarez (debby50), Babette @itsbabette (babette50).
+**Held:** Cole Jones (cole@undercurrent.net). It's the same talent agency inbox domain as Angie, who got a bump yesterday, so I'm treating it as one org.
+**Bumps (2):** jack, emily. No creator bumps left due.
+**Watch:** 12 bumps with the gso link, 0 new email visits in 2 days. If still flat on Jan 4, write a reevaluation (test a different bump: one line + the Superday test link).
+**Blockers:** none.
+
+---
+
+## 2026-12-30 (Wed, 1:20 AM ET) PROMETHEUS site run #22: gate verdict + DEMETER process change
+**Scoreboard:** 42 accounts total, 0 today, 1 in the last 7 d (prev 7 d: 2). Visits Dec 27-29: 35 / 38 / 62 (27 / 25 / 18 cities). 0 JS-error visits Dec 28-29.
+**Deploys:** Dec 29 13:30 ET (14 changes: Texas A&M, Level 1 buttons, share line, school bar), plus 19:00 and Dec 30 00:02 from other sessions. Everything staged before this run is live.
+**Gate verdict (due today):** since the Dec 21 rewrite, guide_gate_seen 24, sign-up clicks 0, keep 1 (all-time gate clicks: 3, the last on Dec 5). By the Dec 17 rule it should go. But CLAUDE.md (Dec 29) now says search and AI visitors never see it and everyone else does, so it stays, and that rule wins over this division's rule. Filed as a reevaluation; the 0-click result is recorded for whoever revisits that rule.
+**Re-checks:** plan bar (live Dec 26): guide_bar_shown 57 since Dec 21, 0 clicks, so the school naming has not moved it yet (window runs to Jan 2). Level 1 card (live Dec 29): no in-app visits since, nothing to read yet. Share line (live Dec 29): shown 4, 0 clicks.
+**DEMETER:** wrote a UNC outcomes section, then reverted it: since Dec 29 `tools/school_deep.py` builds "Where <School> graduates go" for 135 schools from `guides/_src/outcomes.json`, UNC already had it, and `tests/schooldeep.test.mjs` failed on two sections. Added rule 5 to `.claude/agents/gs-demeter.md`: outcomes go through outcomes.json only. 33 IB pages still have no outcome section at all (Harvard, UCLA, Wisconsin, Johns Hopkins, Florida State, ...). Wisconsin is behind a Cloudflare challenge (403), so it was skipped.
+**Blocker:** the Exa search connector answers 402 "No API credits available". Topping up is a purchase, so it is not done here. Use built-in web search instead.
+**Next:** add 1-2 schools to outcomes.json per DEMETER run (Florida State, UC Davis, Johns Hopkins first).
+
+## 2026-12-29 (Tue) PROMETHEUS outreach run #14: 9/9 sent (4 new leads + 5 bumps)
+**Scoreboard** (Supabase): 42 accounts total, 0 today, 1 in the last 7 d. Email/gso/join visits: 13 all-time (no change).
+**Replies:** workafterclass said no to codes or commission, but they're open to a **paid** sponsored video. They asked for deliverables, timing and budget. I haven't replied: a paid slot needs a Plutus PASS first (logged in creator-partners.md). No opt-outs, no bounces. The Dec 28 batch (TIG, Hannah, Reagan, Aashka) hasn't answered yet.
+**First emails (4, lead book 92, proof Dec 28, hook-first, gate PASS):** Dvon Currie (dvon50, winter break plan + networking generator + Superday test), Cade Brazier (cade50, finance career quiz), Gary Guo (gary50), Annette @annettewrk (annette50, Superday test).
+**Bumps (5):** angie, becca, oba, thomas, avery.
+**Fixes:** the gate refused one draft for the phrase "land an internship" (banned claim), so it was rewritten. Thomas's sent record had a capitalized address, so the bump gate couldn't match his first email; it's lowercased now.
+**Bumps still due:** jack, emily (next run).
+**Blockers:** none.
+
+---
+
+## 2026-12-29 (Tue, 1:20 AM ET) PROMETHEUS site run #21: NIKE (school guide share line)
+**Scoreboard:** 42 accounts total, 0 today, 1 in the last 7 d (prev 7 d: 2). Visits Dec 26-28: 13 / 35 / 38 (13 / 27 / 25 cities). 0 JS-error visits Dec 28.
+**Deploys:** none since Dec 26 04:01. A one-time "4am deploy" task (made by another session) fires Dec 29 09:00 UTC, which should ship Texas A&M `3f594dca`, the Level 1 button fix `ebe839f9` and this run's change.
+**Since Dec 26:** iab_l1_auto 9, vlesson_open 9, plays 0 (fix not live yet). guide_bar_shown 17, cta 11, gate_seen 5, all 0 clicks.
+**NIKE loops:** K-factor about 0. No share, invite or club events in 14 d. School guides had no way to be passed along.
+**NIKE change** (staging `1583bd08`): on school guides, one line before "Free tools" (or under the end card): "Know someone recruiting from <School>? Send them this guide →". It opens the native share sheet on phones and copies the link elsewhere. The link carries `utm_source=share`, so new visits from it are counted. Events: guide_share_shown, _click, _done, _copy. Phone check: shows on Texas A&M, the copy fallback works, no JS errors.
+**Re-checks after deploy:** vlesson plays and skips per open (baseline 0/8); guide_bar_click (0/154); guide_share_click and visits with src=share (baseline 0).
+**Gate decision:** due Dec 30.
+**Noted:** the static guide footer still says "M&A Prep is a free, game-style way to train". That breaks the free-to-start rule; queue a copy fix next run.
+
+## 2026-12-28 (Mon) PROMETHEUS outreach run #13: 9/9 sent (4 new leads + 5 bumps)
+**Scoreboard** (Supabase): 42 accounts total, 0 today, 1 in the last 7 d. Email/gso/join visits: 13 all-time (was 12).
+**Replies:** none new since Dec 23. No opt-outs, no bounces.
+**First emails (4, lead book 92 + proof dated today, hook-first, Class of 2029 / Summer 2028 framing, gate PASS, 4+ min apart):** The Internship Guy (Don Long, tig50: TIG Spotlight ask), Hannah @wallstwardrobe / Wall Street Women (hannah50), Reagan @reagandary (reagan50, led with Excel templates), Aashka @aashkasanghs (aashka50, led with networking email generator).
+**Bumps (5, Dec 18 creator batch, tracked gso link, same thread):** quantbryan, maddox, nocap, steph, ffi.
+**Bumps still due (6):** angie, becca, oba, thomas, avery, jack. Send on the next run (max 5/day while 4 are kept for new leads).
+**Institution lane:** closed per the Dec 27 override. No club bumps.
+**Blockers:** none.
+
+---
+
+## 2026-12-28 (Mon, 1:20 AM ET) PROMETHEUS site run #20: HELIOS (Level 1 video card on phones)
+**Scoreboard:** 42 accounts total, 0 today, 1 in the last 7 d (prev 7 d: 2). Visits Dec 25-27: 10 / 13 / 35 (9 / 13 / 27 cities). 1 error Dec 27: Bing-bot "Object Not Found Matching Id" noise, ignored.
+**Deploys:** none since Dec 26 04:01. Texas A&M `3f594dca` is still staged.
+**Leak found:** Level 1 became a video lesson (vlesson.js, ~Dec 25). Dec 27: 8 in-app visitors got Level 1 auto-opened (`iab_l1_auto` 8, `vlesson_open` 8), and **0 played it**. On Dec 21-24, with the text lesson, there were 4 lesson_done and 4 level_clear.
+- Phone check (iPhone 13 + IG, 390x664): playing works (`vlesson_play` fires on tap). But "Start the lesson" sat at y=617, under the cookie banner (which starts at ~592), and "Skip video" was below the fold. Visitors saw a big video with no visible way forward.
+- Fix (staging `ebe839f9`): on phones the buttons now come right after the video, ahead of the info chips, and the video is capped at 44vh on screens under 760px tall. "Start the lesson" is now at y=503 (bottom 550), clear of the banner. Added a `vlesson_skip` event, since skips were untracked.
+- Re-check 3-7 days after deploy: vlesson_play + vlesson_skip per vlesson_open (baseline 0/8).
+**Main tests:** red 2 again. The video bots added new cv2 uses (director tone-match test, vstudio text_check) that this container can't import. Those 2 tests now skip when cv2 is missing (importlib find_spec), and videom8 was repacked. Main 389/0, staging 363/0.
+**Gate decision:** still due Dec 30.
+**DEMETER (Mon):** skipped tonight for the lesson-card leak. Next run: Harvard or UCLA.
+
+## 2026-12-27 (Sun, 1:20 AM ET) PROMETHEUS site run #19: DEMETER (Texas A&M)
+**Scoreboard:** 42 accounts total, 0 today, **1 in the last 7 d** (prev 7 d: 2). Visits Dec 24-26: 37 / 10 / 13 (22 / 9 / 13 cities). 0 JS-error visits Dec 25-26.
+**Shipped:** deploy Dec 26 04:01 ET. The invite nudge `dfe4b234` and the school-named plan bar `9afaaa2e` are live. Live phone check (Wharton): the bar shows the school version (366x54), no JS errors. The videom8 auto-repack workflow has already fired once (`1372877f`).
+**Since Dec 26:** guide_bar_shown 5, guide_cta_shown 5, gate_seen 1, all with 0 clicks. Too early to judge. Re-check the bar Dec 29 to Jan 2 (baseline 0/154). The invite nudge has had no level clears since the deploy.
+**HELIOS:** held. The bar fix needs its 3-day window, and no errors appeared.
+**DEMETER: Texas A&M IB page deepened** (staging `3f594dca`), from Mays' 2024-25 annual report:
+- 77% of bachelor's grads (Dec 2024 + May 2025) had offers or further education at graduation. Average bachelor's starting salary $73,962.
+- Finance is the largest declared major: 1,014 of 5,712 undergrads. 75% did an internship, co-op or study/work abroad.
+- Programs: Aggies on Wall Street, Deal Makers in M&A, Corporate Finance Program, Reveille and Tanner funds, and TRIP (Bloomberg's "one of the fastest routes to energy trading"). The page says the figures are school-wide, not banking-only.
+**Pages with sourced outcomes:** NYU, Ross, Duke, Georgetown, Cornell, Wharton, Emory, Vanderbilt, Boston College, Texas A&M (+13 earlier). **Next:** Harvard (look for an official OCS source), UCLA and Haas (thin).
+**Watch:** sign-ups were 1 in 7 days. Traffic is about 10-37 visits a day with no paid or social push. If this holds by Dec 30, file a reevaluation (third flat week).
+
+## 2026-12-26 (Sat, 1:20 AM ET) PROMETHEUS site run #18: HELIOS (guide plan bar names the school)
+**Scoreboard:** 42 accounts total, 0 today, 2 in the last 7 d (prev 7 d: 2). Visits Dec 23-25: 22 / 37 / 10 (17 / 22 / 9 cities). 0 JS-error visits Dec 25.
+**Deploys:** none since Dec 25 00:53 ET. Bekir's manual "deploy" on Dec 25 at 13:13 ET was refused by the 2/day cap. The invite nudge `dfe4b234` is still staged.
+**Funnel since Dec 21:** gate seen 16 / clicks 0 / keep 1. Bar shown 36, clicks 0. End CTA shown 19, clicks 0. sp_card_first 39, lesson_open 17, signup 1.
+**HELIOS leak: guide -> app hand-off is dead.** Since Nov 20, guide_bar_click has 0 events against 154 shown, and guide_cta_click has 1 against 146. Checked first whether tracking was broken: a real click with /hit intercepted (nothing written) sent `guide_bar_click:1`, so tracking works and the zero is real.
+- Where the bar lands: in a normal browser, the Home plan card with the school field empty. In an in-app browser, the Level 1 auto-lesson. 0 of the guide visits since Dec 12 were in-app, so that path doesn't matter here.
+- Fix (staging `9afaaa2e`): on school guides the bar reads "Your <School> plan: first steps in 30 seconds." with a "See my plan" button. It links to `/?plan=<School>`, which opens the plan with the school already filled in (tested: "Boston College" pre-filled). Non-school guides keep the old bar. Phone check: 366x54 px, no JS errors.
+- Re-check guide_bar_click 3-7 days after deploy (baseline 0/154).
+**Gate decision moves to Dec 30.** It is still 0 sign-up clicks, but the bar change ships first, so the two can be judged separately.
+**videom8:** drifted on staging again (only staging's stale social/ copy; main is green). Per the Dec 25 reevaluation, added `.github/workflows/videom8-pack.yml`, which repacks on any push to main under social/studio/. It writes only social/, and .github/ is skipped by Netlify, so it costs no credits.
+**Next:** DEMETER Harvard / Texas A&M. Re-checks: invite nudge and bar after the next deploy.
+
+## 2026-12-25 (Fri, 1:20 AM ET) PROMETHEUS site run #17: NIKE (invite nudge) + main tests fixed
+**Scoreboard:** **42 accounts total** (+1, Dec 24), 0 today, 3 in the last 7 d (prev 7 d: 1). Visits Dec 22-24: 16 / 22 / 37 (11 / 17 / 22 cities). 1 JS-error visit Dec 24: Facebook's own Android in-app logger (`navigation_performance_logger_android`), not our code, ignored.
+**Sign-ups since Dec 18, by visit:** ig/Phone/in-app 1, direct/Computer 1, src=video cmp=play/Computer 1.
+**Shipped:** deploys Dec 25 00:31 and 00:53 ET. Boston College `a5fda5e6` is live. Phone check: header, bar and outcomes section OK, no errors.
+**NIKE loops (14 d):** invite_nudge shown 3, dismissed 3, clicked 0. No share, club or referral events. K-factor about 0.
+**NIKE change** (staging `dfe4b234`): the invite nudge now opens with a question ("Who else is recruiting this year?") and asks for one send first ("Send my link"). Old copy: "Bring a friend?" + "Invite friends". The reward wording is unchanged and matches refer.mjs (3 friends clear Level 1 = 7 days Pro). Re-check invite_nudge_click 3-7 days after deploy (baseline 0/3).
+**Main tests:** red 2 (videom8 drift again; feedbot test 141 used a fixed Nov 24 date that fell out of the 30-day window). Fixed on main `efdebb99`; 328/0. Repack rule added to godsquad/README.md and a reevaluation filed (same failure twice).
+**Re-checks due:** gate Dec 28 (remove if still 0 clicks). Plan bar Dec 25-29 (baseline 0/74). Invite nudge after the next deploy.
+**DEMETER:** none tonight (NIKE day). Next: Harvard, Texas A&M.
+
+## 2026-12-24 (Thu, 1:20 AM ET) PROMETHEUS site run #16: DEMETER (Boston College)
+**Scoreboard:** 41 accounts total, 0 today, 2 in the last 7 d (prev 7 d: 1). Visits Dec 21-23: 29 / 16 / 22 (22 / 11 / 17 cities, no bot day). 0 JS-error visits.
+**Shipped:** deploy Dec 23 04:05 ET. Vanderbilt `89c4e0e2` and the "Start training" header `a1dcfe2a` are live. Phone check (iPhone 13 + IG) on the Vanderbilt page: header button fits, plan bar is 366x71, no JS errors, outcomes section present.
+**Funnel since Dec 21:** guide_gate_shown 25, gate_seen 11, gate_keep 1, gate sign-up clicks 0. guide_bar_shown 22, bar clicks 0. sp_card_first 22, lesson_open 7.
+**Gate re-check (day 3 of the 3-7 window):** 0 clicks from 11 seen on the new copy, and 0 from 8 on the old. Decision rule stays: if still 0 clicks on Dec 28, remove the gate and keep the bar.
+**HELIOS:** held. No new error or layout leak found, and the bar and gate are both still inside their re-check windows.
+**DEMETER: Boston College IB page deepened** (staging `a5fda5e6`), from the BC Career Center's Class of 2025 page:
+- 96.6% employed, in grad school, or in fellowship or service. 76% employed, 20% grad school.
+- Financial services & accounting was the #1 industry at 33%. Median salary $74,000.
+- Select employers include Goldman, JPMorganChase, BofA, Morgan Stanley, Citi and UBS. The figures are university-wide, and the page says so.
+- Texas A&M was skipped: no official Mays outcomes report was found (only third-party figures).
+**Next DEMETER:** Harvard, Texas A&M (look for the Mays career report PDF), Berkeley Haas and UCLA (thin).
+
+## 2026-12-23 (Wed, 1:20 AM ET) PROMETHEUS site run #15: DEMETER (Vanderbilt) + header copy
+**Scoreboard:** 41 accounts total, 0 today, 2 in the last 7 d (prev 7 d: 3). Visits Dec 21/22: 29 / 16 (22 / 11 cities, no bot day). 0 JS-error visits.
+**Shipped:** deploys Dec 22 20:33 and 22:54 ET. The plan bar fix `435abb90` and Emory `df8a7b66` are live. Live phone check on the Emory page: bar is 366x71 px, no JS errors, outcomes section present.
+**Funnel since Dec 21:** sp_card_first 20, lesson_open 7, guide_gate_shown 15, guide_gate_seen 9, gate_keep 1, gate sign-up clicks 0, guide_bar_shown 12, bar clicks 0 (the fix only went live last night).
+**Re-checks:** gate copy (live Dec 21) on Dec 24-28. Plan bar (live Dec 22, baseline 0 clicks / 74 shown) on Dec 25-29.
+**HELIOS: header button copy.** All 1,169 guide, tool, deals and cheat-sheet pages had a header button reading "Train free", which breaks the free-to-start rule. It now reads "Start training" (staging `a1dcfe2a`), in the pages and in their 6 generators (build.py, cheatsheet.py, tools.py, topclusters.py, excel_hub_build.py, guides_hub.py). The Home page was not touched. Tests 270/0.
+**DEMETER: Vanderbilt IB page deepened** (staging `89c4e0e2`), from the Vanderbilt Career Center's Class of 2025 outcomes:
+- 97% knowledge rate. 90.5% were employed or in grad school: 61% full-time, 22% continuing education.
+- Accounting & finance was the top industry at 25%. New York was the top destination with 314, ahead of Nashville with 301.
+- Employers: Capital One 25, JPMorganChase 18, BofA 11. Goldman, Bain and McKinsey each hired fewer than 10. Median full-time U.S. income $85K.
+- UCLA was skipped because its outcomes are only in an interactive dashboard, with nothing citable.
+**Staging note:** staging also deletes js/srs.js and tests/srs.test.mjs. That is intentional (`4d13baf3`, review queue removed).
+**Next DEMETER:** Harvard, Boston College, Texas A&M, Berkeley Haas (thin), UCLA (dashboard only).
+
+## 2026-12-25 (Fri, Christmas) PROMETHEUS outreach run #12: holiday hold, 0 sent
+**Replies:** none since Dec 24. Nothing sent on Christmas: cold or bump email today gets buried and reads badly. Creator bumps are still set for Mon Dec 28.
+**Blockers:** none.
+
+---
+
+## 2026-12-24 (Thu, Christmas Eve) PROMETHEUS outreach run #11: hold day, 0 sent
+**Scoreboard** (Supabase): 41 accounts total, 0 today, 2 in the last 7 d. Email/gso/join visits: 12 all-time (no change).
+**Replies:** none new since Dec 23. Anna has no account yet, and `anna50` is still staged, not live (no deploy since Dec 23 04:05 ET).
+**Bumps:** the Dec 18 creator batch (quantbryan, maddox, nocap, steph, ffi, angie, becca) is due from today. Held to **Mon Dec 28** because a Christmas Eve bump gets buried, and LAW says "4+ business days", so later is allowed. Club bumps stay paused.
+**First emails:** none. Batch 5 is used up; Taylor Falls and Kelechi were held as not finance.
+**Next (GROUNDRULES #5, 2+ channels):** widen beyond email to finance-careers Discords and subreddits, value-first answers, plus LinkedIn creators. Dec 28: 7 creator bumps and Dec 21 batch follow-ups (oba, thomas, avery; due Dec 28+).
+**Blockers:** none.
+
+---
+
+## 2026-12-23 (Wed) PROMETHEUS outreach run #10: Anna YES, 2 creator emails
+**Scoreboard** (Supabase): 41 accounts total, 0 today, 2 in the last 7 d. Email/gso/join visits: 12 all-time (no change).
+**Replies:** Anna (@realtalkwithanna) said **YES**, and Bekir is handling her thread himself. `anna50` is added on staging `ccd6dc03` (partner tests 6/6) and goes live on the next deploy. Once she signs up: partner_owner/anna50 row with her uid, comp Pro, one reply with the code and dashboard. Jay said "No thanks" (suppressed). Jamari was told Dec 22 that his link is fixed.
+**Creator channel so far:** 12 first emails Dec 21-22 (Dec 18 batch included) -> 2 yes (Jamari, Anna), 2 declines (Pete, Jay). Clubs: 0 from 36.
+**Sent 2** (new hook-first opener per GROUNDRULES #3: a question aimed at their audience; gate PASS, 4 min apart): Emily Krupicka (emily50), workafterclass (wac50). Today: 2/9.
+**ARTEMIS:** Batch 5 gave 4, 2 used. The pool of US IB student creators who publish an email is nearly used up. Next: widen to finance LinkedIn creators + Discord/Reddit communities (GROUNDRULES #5, 2+ channels).
+**Note:** the staging worktree needed `npm install` (the @bekirkahook/shared package) before partner tests could run.
+**Blockers:** none.
+
+---
+
+## 2026-12-22 (Tue) PROMETHEUS outreach run #9: 3 creator emails, 2 replies
+**Scoreboard** (Supabase): 41 accounts total, 0 today, 2 in the last 7 d. Email/gso visits: 12 all-time (no change).
+**Replies:** Pete (@peteslife4) declined, he only does fixed-fee deals (marked replied, no bump). Jamari said /partner/ shows his account (jamarim03@gmail.com, LinkedIn sign-in) isn't linked to a code. Cause: there's no `partner_owner/jamari50` docs row (arjun50 and kenzo50 have one). The fix insert `{"uids":["d7e9af49-…"]}` was blocked by the permission check and still needs to be made. I haven't replied to Jamari yet; reply once the row exists.
+**Clubs:** still paused, no club bumps.
+**Sent 3 creator first emails** (`creator-nolink-v1`, gate PASS, ~4 min apart): Jack Bretthauer (jack50), Anna @realtalkwithanna (anna50), Jay Singh (jay50). Today: 3/9.
+**ARTEMIS:** 5 candidates in Batch 4. 3 used; Yaw (UK) and Jack Valor (weak fit) held. Most creators in the 2K-150K range sell coaching or publish no email, so the lead pool is thin.
+**Blockers:** Jamari's partner link (DB row above).
+
+---
+
 ## 2026-12-21 (Mon) PROMETHEUS outreach run #8: creator-first, 5 sent
 **Scoreboard** (Supabase): 41 accounts total, 0 today, 2 in the last 7 d. Email/gso visits: 12 all-time (was 9 on Dec 16).
 **Replies:** none new. Jamari Myers (yes on Dec 19): `jamari50` verified live in rewards.js and /partner/ returns 200, so I replied ONCE in his thread with the code, terms and dashboard link. No opt-outs, no bounces.
@@ -49,6 +246,19 @@ Every run adds one dated entry here: scoreboard, actions (old -> new), emails, b
 **Blockers:** none.
 
 ---
+
+## 2026-12-22 (Tue, run late ~1:45 PM ET) PROMETHEUS site run #14: HELIOS (plan bar) + DEMETER (Emory)
+**Scoreboard:** 41 accounts total, 0 today, 2 in the last 7 d (prev 7 d: 3). Visits Dec 19-22: 9 / 23 / 29 / 10 so far (9 / 16 / 22 / 8 cities, no bot day), 0 JS-error visits.
+**Shipped since last run:** deploys Dec 21 04:04 and 17:58 ET. Gate copy `99ff4382`, Cornell `30fe9c51` and Wharton `908af710` are all live (curl-checked).
+**Gate re-check (rewrite live Dec 21):** since Dec 21, seen 6, keep 1, sign-up clicks 0. The old copy had 8 seen, 0 keep, 0 clicks. Too early to call; re-check Dec 24-28.
+**HELIOS leak: the guide plan bar.** 14 d: shown 74 times (41 computer, 33 phone), dismissed 9, **clicked 0**. The phone check (iPhone 13 + IG UA) showed the bar squeezed to a 247 px column, one word per line, 172 px tall, covering the text. The cause is `left:50%` + translate, so its shrink-to-fit width is capped at half the screen. Fix (staging `435abb90`): `width:max-content`; it is now 366x71 px with the text on three lines. Copy changed from "Free plan:" to "Your plan:". Also replaced the other bare "Free" labels on guide CTAs with "Free to start". Re-check guide_bar_click 3-7 days after deploy (baseline 0/74).
+**DEMETER: Emory Goizueta IB page deepened** (staging `df8a7b66`), from Goizueta's 2025 BBA Employment Report:
+- 98% had offers within 3 months, 97% accepted.
+- Financial services had 175 students (44%, median $100,000). IB and capital markets had 76 (19%, median $110,000). PE/VC/private credit had 21 (5%).
+- Class median base $85,000, median signing bonus $10,000. Named banks include Evercore, Goldman, Houlihan Lokey, Jefferies, Morgan Stanley and Rothschild.
+- Date set by hand, toc OK, plain seo_boost, llms.txt reverted. Haas was skipped: its undergrad page has only an average salary and a 90% placement rate, too thin for a section.
+**Main fix:** tests on main failed 2 (vstudio). The cause was this container lacking OpenCV, plus an unpacked videom8. Fixed in `a4b99a6b`: the rig check now treats a missing cv2 as not rigged, and videom8 was repacked. Main tests 251/0, staging 256/0.
+**Next DEMETER:** UCLA, Harvard, Boston College, Vanderbilt, Texas A&M. **Note:** the header button on every page says "Train free" (global nav, not the Home page body). Left for now; flagged for a copy pass.
 
 ## 2026-12-21 (Mon, 1:17 AM ET) PROMETHEUS site run #13: DEMETER (Wharton)
 **Scoreboard:** 41 accounts total, 0 today, 2 in the last 7 d (prev 7 d: 3). Visits Dec 18-20: 18 / 9 / 23 (15 / 9 / 16 cities, no bot day). Visits with JS errors Dec 18-20: 1 / 0 / 0.

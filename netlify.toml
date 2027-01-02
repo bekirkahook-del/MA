@@ -69,7 +69,7 @@
 
 [[redirects]]
   from = "/quora"
-  to = "https://www.quora.com/profile/Bekir-Kahook"
+  to = "/links/"
   status = 302
 
 [[redirects]]
@@ -93,10 +93,10 @@
   to = "/?utm_source=instagram&utm_campaign=bio"
   status = 302
 
-# Dec 17, 2026: the one link every video says out loud and shows on its end card. Lands straight in Level 1 (js/iabstart.js, l1=1).
+# Dec 17, 2026: the one link every video says out loud and shows on its end card. Jan 1, 2027 (Bekir): it now gets the normal first visit (sign-up wall, skip, Home, Learn), not an auto-opened Level 1.
 [[redirects]]
   from = "/play"
-  to = "/?utm_source=video&utm_campaign=play&l1=1"
+  to = "/?utm_source=video&utm_campaign=play"
   status = 302
 
 [[redirects]]
@@ -153,6 +153,11 @@
   force = true
 
 [[redirects]]
+  from = "/tools/usage/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
   from = "/tools/deploy.sh"
   to = "/404.html"
   status = 404
@@ -201,7 +206,103 @@
   force = true
 
 [[redirects]]
+  from = "/tools/school_deep.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/school_deep_data.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/school_pay.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/schools_build.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/schools_page.html"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/scorecard_extract.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
   from = "/tools/templates_build.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/add_partner.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/glossary_build.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/guides_hub.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/shop_build.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/sources_inject.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/yearplan.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/lesson-video/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/node_modules/*"
   to = "/404.html"
   status = 404
   force = true

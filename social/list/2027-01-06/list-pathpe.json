@@ -1,0 +1,99 @@
+{
+ "key": "list-pathpe",
+ "format": "list",
+ "layout": "table",
+ "hook": "PRIVATE EQUITY CAREER PATH, RANKED BY PAY",
+ "hookSize": 88,
+ "title": "The <em>Private Equity</em> Path",
+ "titleSize": 64,
+ "subtitle": "Average salary + bonus. Small = under $500M, giant = $40B+",
+ "noLogo": true,
+ "rankHead": "Step",
+ "cols": [
+  "Job",
+  "Small firm",
+  "Giant firm"
+ ],
+ "bigCol": 1,
+ "cellSize": 38,
+ "bigSize": 40,
+ "rowName": 33,
+ "rows": [
+  {
+   "rank": 1,
+   "name": "Banking internship",
+   "sub": "junior summer",
+   "cells": [
+    "–",
+    "–"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Banking analyst",
+   "sub": "about 2 years",
+   "cells": [
+    "$160K*",
+    "$160K*"
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "PE interviews",
+   "sub": "while you still work in banking",
+   "cells": [
+    "–",
+    "–"
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Associate",
+   "sub": "first PE job",
+   "cells": [
+    "$193K",
+    "$328K"
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Vice president",
+   "sub": "runs the deal team",
+   "cells": [
+    "$296K",
+    "$604K"
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Principal",
+   "sub": "finds and leads deals",
+   "cells": [
+    "$484K",
+    "$791K"
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Partner",
+   "sub": "decides what the fund buys",
+   "cells": [
+    "$710K",
+    "$1.75M"
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Partner's carry",
+   "sub": "their cut of the profits, on paper",
+   "cells": [
+    "$5.4M",
+    "$54.5M"
+   ],
+   "hot": true
+  }
+ ],
+ "source": "Heidrick & Struggles 2025 North America private equity survey (2024 pay, averages; firms under $500M n = 21, $40B or more n = 48): https://www.heidrick.com/-/media/heidrickcom/publications-and-reports/north-america-pe-investment-professional-compensation-survey_2025.pdf Banking analyst: Prospect Rock Partners 2025 IB Compensation Report.",
+ "sourceLine": "Heidrick & Struggles 2025 survey, 2024 pay: 21 people at small firms, 48 at giant ones. * = first year in banking, Prospect Rock 2025.",
+ "caption": "Private equity pay from the banking years to partner. The last row is why people do it. Small firm or giant?\n\n#privateequity #finance #careers #salary"
+}

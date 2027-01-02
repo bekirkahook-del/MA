@@ -16,7 +16,37 @@ Every bot reads TODAY's row (America/New_York date) right after this page: its e
 | P6 Summer build | May 15-Jul 31 | fall SEO pages ready | 2nd Ohio city |
 | P7 Back to school | Aug 1-Sep 30 | 60 Pro | 50 paid shops |
 | P8 Scale | Oct 1-Dec 13 2027 | 100 Pro | 80 paid shops |
-Store: passive until the Mar 31 Plutus kill gate. Videos: 2 a day, every one ends on a mnaprep CTA.
+Store: DORMANT since Dec 22 (storefront offline, HTTP 402 since Dec 15; store scheduled tasks off). Videos: 2 a day, every one ends on a mnaprep CTA.
+
+## DEC 28 REPLAN (from CLIO's market research; beats the week tables below where they differ)
+**What the numbers say.** M&A Prep sign-ups per week since mid-November: 12, 15, 7, 4, 2, 1. Visits since Dec 14: about 150 a week. DueBack: 195 shops reached, 0 replies, $0. Email volume was never the lever; who we write to, and why, is.
+
+**M&A Prep: win this recruiting season (now to Mar 31).**
+| When | Buyer | What they need that week | Our move |
+|---|---|---|---|
+| Dec 28-Jan 31 | Sophomores, Class of 2029 | First rounds in weeks. Goldman opens select businesses Jan 1, Citi closes Feb 1 | Season Pass ($29, never renews) as the lead offer; every page, video and email says "practice for the interview you have in two weeks" |
+| Feb | Same | Superdays | Superday readiness test, AI-graded final rounds |
+| Late Mar on | Freshmen, Class of 2030 | Insight programs, first technicals | Learn-the-basics path, freshman pages |
+- People we write to: creators first, then resource pages that already list outside prep. Program leads are a test, not a proven lane (4 tried, 1 reply, 0 wins): 6 emails Jan 11-22 with the resource ask, no Zoom ask; decide Feb 5. Clubs and career offices stay closed.
+- Price is not the problem: $9.99 is the lowest monthly price among the paid rivals checked. Reach and proof are.
+- Checkpoint Jan 11 (changed Jan 1, CLIO): 1+ partner has our link up, in a clip or on their link page, and its sign-ups show in `partner_refs`. So far 0 partner links seen live and 0 partner sign-ups, so the lane is untested, not failed. No link up = fix the handover, do not add names. Link up, 500+ views, 0 sign-ups after 7 days = stop creator email and put the hours into search pages and videos.
+- A creator's yes is not the finish. Same day: code live, Pro on, dashboard checked, every question answered. Partners' open questions come before new first emails.
+
+**DueBack: stop selling to shops whose app already does it.**
+- Booksy, Vagaro, Fresha, Schedulicity, StyleSeat, MoeGo, Mangomint and Squire already send win-back messages. We used to score most of those shops higher.
+- Hunt dog groomers who book by phone or text (60% of 610 US groomer sites had no online booking), then barbers on theCut or Setmore, in lane `shop-signal`.
+- Second lane, `partner`: teachers and podcasts that already talk about empty chairs and overdue clients. One yes reaches many shops.
+- What we may claim: we start with the people already lost, on each client's own rhythm. Never "the only one".
+- Checkpoint Jan 18: 40 scored emails out, 3+ replies, 1 trial. Miss = cold email is over for DueBack; partners, search pages and in-person near campus only.
+
+**Web Associates: fix what is broken today, then sell.**
+- Old list was home bakers, vintage and gift shops. A one-person Ohio bakery sells about $21,900 a year (Census), so a $499 store was never a fair ask. New list: remodelers, roofers, HVAC, plumbing, landscaping, fence. Ohio firms with staff average $0.9M to $3.2M.
+- Reason to write: one fault on their own site we can show (call button dials the wrong number, site down, template address). The email says what is wrong, how to fix it, and offers to do it free (first 20 projects). A fault alone is not enough: 9% of 1,009 professionals said it makes them reply, 26% said something useful does.
+- Offer order: website repair ($249, up to five faults), trades lead page ($399), care plan ($79/month) only after a fix. Stop pitching review replies, menus, flyers, newsletters.
+- Partners: local trade groups and designers who do not build sites.
+- First batch: week of Jan 4 (December is the weakest reply month). Checkpoint Jan 18: 14 fault emails out, 1+ yes. Miss = change the channel to phone and in person, not the offer.
+
+**Briefs with every source:** private repo `dueback-app/tools/godsquad/data/research/`. Leads: ORION, Mon/Wed/Fri. Research: CLIO, Fri.
 
 ## Starting line (Dec 14)
 | Venture | Paying | Revenue | Cold emails -> real replies |
@@ -31,8 +61,8 @@ Store: passive until the Mar 31 Plutus kill gate. Videos: 2 a day, every one end
 1. **BET 1: mnaprep Pro, recruiting season (now to Mar 31).** Real traffic (~1,490 visits / 14 days), product already sells. Leak = ~0.3% of visits make an account.
 2. **BET 2: DueBack, first 3 paying shops by Jan 31.** Product built and checkout passes 29/29. Leak = nobody answers.
 - **Store audits: STOPPED Dec 14** (0/25 replies, sends from Bekir's Gmail, same buyer as DueBack's would-be customers). Scheduled task paused, not deleted.
-- **Blue Chip store: passive only.** Sells through the mnaprep /shop/ bridge. No paid ads until a sale proves the offer (Plutus law already says so).
-- **Videos: serve BET 1.** Every video ends on one mnaprep CTA with a gs- UTM. A video's score = sign-ups it brings, not views.
+- **Blue Chip store: DORMANT (Dec 22).** Storefront has returned HTTP 402 "store unavailable" every day Dec 15-22, so nothing can sell. Daily loop + PLUTUS CHECK scheduled tasks turned off (not deleted). Wakes only when the store is reactivated and returns 200; then re-enable both tasks and resume the normal loop. No paid ads until a sale proves the offer.
+- **Videos: serve BET 1.** Every video ends on one mnaprep CTA with a gs- UTM. A video's score = sign-ups it brings, not views. Views floor (HERMES, Dec 22, from real numbers): 4,000/day on posts 24-72 h old; 1M-views goal dropped (best day so far ~3,900).
 
 ## BET 1 plan: mnaprep (owner: PROMETHEUS + HELIOS + NIKE)
 | Week | Goal | Move |

@@ -1,0 +1,44 @@
+{
+ "file": "vid/2026-12-27/ep9-fire-drill/out/ep9-fire-drill.mp4",
+ "measured": "2026-12-25 20:41",
+ "aes": 5.19,
+ "warp": 1.94,
+ "alive": 62.0,
+ "frozen": 1.0,
+ "first_move": 0.0,
+ "longest_still": 0.08,
+ "loud_err": 0.1,
+ "voice_match": 1.0,
+ "heard": "new year's eve nine pm the signing slips pencils down he is free eleven forty pm champagne then the buzz a fire drill one small favor can we turn around the driver says nothing midnight the herd celebrates the analyst watches it through glass twelve oh one a photo from maya",
+ "review": {
+  "one_jake": true,
+  "framing": true,
+  "time_of_day": true,
+  "no_morph": true,
+  "story_clear": true,
+  "jokes_land": true,
+  "hook_1_5s": true,
+  "end_card": true,
+  "grammar_pronunciation": true,
+  "captions_clean": true,
+  "banking_first": true,
+  "characters_talk": true
+ },
+ "review_notes": "Bekir's Dec 23 brief carried into Ep 9: 5 new Jake-family stills (Nano Banana 2 from the jake-nyc refs, Chloe from her Ep 8 still) + 1 non-Jake photo, all face stills rigged as Living Jake (the cab driver too), 0 Jake shots reused from Ep 6-8, 0 LTX. 4 distinct Jake angles/locations: front close-up at the desk hitting Send (face open 1.8x), low-angle full-body cheer on the bullpen floor (pencils down), three-quarter front in the lit taxi back seat (talk: 'Can we... turn around?'), side two-shot with Chloe at the window under the fireworks (two framings). Secondary characters move: the driver's eyes in the rearview mirror are rigged (blink, brows, deadpan) and hold 2.9 s as the punchline; the window two-shot gets a camera push. Ending is a NEW angle: Maya's 12:01 AM photo, two champagne glasses, one full (the STORYLINE hook), not the opener re-zoomed. Every still at mean luma >= 0.35 (the cab and mirror stills lifted from 0.25/0.32 before rigging). Banking A-plot: signing slips, pencils down (associate's email), the MD's fire drill for back-pocket pages for a 7 AM call, 'one small favor', print/bind/bring, pizza count 7. Joke beats: the driver says nothing (2.9 s hold); the analyst watches the new year through glass, PIZZA COUNT: 7. No card over a face; CTA 3.0 s. Weak spots, honest: Chloe is not rigged (only the camera moves on her side; Jake's far eye in the window profile is switched off); Jake's coat appears in the pencils-down and cab stills but not at the desk (he put it on to leave, consistent); the doc card brushes the top of Jake's hair at 3 s; QA OCR flags card transitions at 3.3 s and 5.7 s (checked by eye: legible); captions are hidden under the associate's email for 'Pencils down. He is free.'; hook card words are not said in the voice; the voice never says the site (300-char cap).",
+ "eye": 100.0,
+ "score": {
+  "total": 43.4,
+  "vs": "ep8-the-staffer",
+  "per_metric": {
+   "eye": 60.0,
+   "aes": 25.333333333333357,
+   "warp": 0.0,
+   "alive": 5.885634588563448,
+   "frozen": 46.0,
+   "first_move": 60.0,
+   "longest_still": 60.0,
+   "voice_match": 60.0,
+   "loud_err": 46.666666666666664
+  }
+ }
+}

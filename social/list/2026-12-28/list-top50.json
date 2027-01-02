@@ -1,0 +1,417 @@
+{
+ "key": "list-top50",
+ "format": "list",
+ "layout": "grid",
+ "hook": "TOP 50 BUSINESS SCHOOLS",
+ "title": "The <em>Top 50</em> Business Schools",
+ "subtitle": "Undergrad, U.S. News 2027. Ties included, so 57 schools made it.",
+ "rows": [
+  {
+   "rank": "1",
+   "logo": "upenn.edu",
+   "name": "Penn",
+   "sub": "Wharton",
+   "cells": []
+  },
+  {
+   "rank": "2",
+   "logo": "mit.edu",
+   "name": "MIT",
+   "sub": "Sloan",
+   "cells": []
+  },
+  {
+   "rank": "3",
+   "logo": "berkeley.edu",
+   "name": "UC Berkeley",
+   "sub": "Haas",
+   "cells": []
+  },
+  {
+   "rank": "T4",
+   "logo": "stern.nyu.edu",
+   "name": "NYU",
+   "sub": "Stern",
+   "cells": []
+  },
+  {
+   "rank": "T4",
+   "logo": "umich.edu",
+   "name": "Michigan",
+   "sub": "Ross",
+   "cells": []
+  },
+  {
+   "rank": "T6",
+   "logo": "cmu.edu",
+   "name": "Carnegie Mellon",
+   "sub": "Tepper",
+   "cells": []
+  },
+  {
+   "rank": "T6",
+   "logo": "cornell.edu",
+   "name": "Cornell",
+   "sub": "Dyson",
+   "cells": []
+  },
+  {
+   "rank": "T6",
+   "logo": "indiana.edu",
+   "name": "Indiana",
+   "sub": "Kelley",
+   "cells": []
+  },
+  {
+   "rank": "T6",
+   "logo": "unc.edu",
+   "name": "UNC",
+   "sub": "Kenan-Flagler",
+   "cells": []
+  },
+  {
+   "rank": "T6",
+   "logo": "utexas.edu",
+   "name": "Texas",
+   "sub": "McCombs",
+   "cells": []
+  },
+  {
+   "rank": "11",
+   "logo": "usc.edu",
+   "name": "USC",
+   "sub": "Marshall",
+   "cells": []
+  },
+  {
+   "rank": "T12",
+   "logo": "illinois.edu",
+   "name": "Illinois",
+   "sub": "Gies",
+   "cells": []
+  },
+  {
+   "rank": "T12",
+   "logo": "virginia.edu",
+   "name": "Virginia",
+   "sub": "McIntire",
+   "cells": []
+  },
+  {
+   "rank": "T12",
+   "logo": "wustl.edu",
+   "name": "WashU",
+   "sub": "Olin",
+   "cells": []
+  },
+  {
+   "rank": "T15",
+   "logo": "emory.edu",
+   "name": "Emory",
+   "sub": "Goizueta",
+   "cells": []
+  },
+  {
+   "rank": "T15",
+   "logo": "georgetown.edu",
+   "name": "Georgetown",
+   "sub": "McDonough",
+   "cells": []
+  },
+  {
+   "rank": "T15",
+   "logo": "osu.edu",
+   "name": "Ohio State",
+   "sub": "Fisher",
+   "cells": []
+  },
+  {
+   "rank": "T15",
+   "logo": "nd.edu",
+   "name": "Notre Dame",
+   "sub": "Mendoza",
+   "cells": []
+  },
+  {
+   "rank": "T15",
+   "logo": "wisc.edu",
+   "name": "Wisconsin",
+   "sub": "",
+   "cells": []
+  },
+  {
+   "rank": "T20",
+   "logo": "gatech.edu",
+   "name": "Georgia Tech",
+   "sub": "Scheller",
+   "cells": []
+  },
+  {
+   "rank": "T20",
+   "logo": "rice.edu",
+   "name": "Rice",
+   "sub": "Jones",
+   "cells": []
+  },
+  {
+   "rank": "T20",
+   "logo": "umn.edu",
+   "name": "Minnesota",
+   "sub": "Carlson",
+   "cells": []
+  },
+  {
+   "rank": "T20",
+   "logo": "uw.edu",
+   "name": "Washington",
+   "sub": "Foster",
+   "cells": [],
+   "badge": [
+    "W",
+    "#4B2E83",
+    "#E8D3A2"
+   ]
+  },
+  {
+   "rank": "T24",
+   "logo": "bc.edu",
+   "name": "Boston College",
+   "sub": "Carroll",
+   "cells": []
+  },
+  {
+   "rank": "T24",
+   "logo": "psu.edu",
+   "name": "Penn State",
+   "sub": "Smeal",
+   "cells": []
+  },
+  {
+   "rank": "T24",
+   "logo": "purdue.edu",
+   "name": "Purdue",
+   "sub": "Daniels",
+   "cells": []
+  },
+  {
+   "rank": "T24",
+   "logo": "tamu.edu",
+   "name": "Texas A&M",
+   "sub": "Mays",
+   "cells": []
+  },
+  {
+   "rank": "T24",
+   "logo": "ufl.edu",
+   "name": "Florida",
+   "sub": "Warrington",
+   "cells": []
+  },
+  {
+   "rank": "T24",
+   "logo": "uga.edu",
+   "name": "Georgia",
+   "sub": "Terry",
+   "cells": []
+  },
+  {
+   "rank": "T24",
+   "logo": "umd.edu",
+   "name": "Maryland",
+   "sub": "Smith",
+   "cells": []
+  },
+  {
+   "rank": "T31",
+   "logo": "asu.edu",
+   "name": "Arizona State",
+   "sub": "Carey",
+   "cells": []
+  },
+  {
+   "rank": "T31",
+   "logo": "uci.edu",
+   "name": "UC Irvine",
+   "sub": "Merage",
+   "cells": []
+  },
+  {
+   "rank": "T33",
+   "logo": "bu.edu",
+   "name": "Boston University",
+   "sub": "Questrom",
+   "cells": []
+  },
+  {
+   "rank": "T33",
+   "logo": "msu.edu",
+   "name": "Michigan State",
+   "sub": "Broad",
+   "cells": []
+  },
+  {
+   "rank": "T33",
+   "logo": "arizona.edu",
+   "name": "Arizona",
+   "sub": "Eller",
+   "cells": []
+  },
+  {
+   "rank": "T33",
+   "logo": "colorado.edu",
+   "name": "Colorado",
+   "sub": "Leeds",
+   "cells": []
+  },
+  {
+   "rank": "T33",
+   "logo": "uiowa.edu",
+   "name": "Iowa",
+   "sub": "Tippie",
+   "cells": []
+  },
+  {
+   "rank": "T33",
+   "logo": "wfu.edu",
+   "name": "Wake Forest",
+   "sub": "",
+   "cells": []
+  },
+  {
+   "rank": "T39",
+   "logo": "babson.edu",
+   "name": "Babson",
+   "sub": "Olin",
+   "cells": []
+  },
+  {
+   "rank": "T39",
+   "logo": "byu.edu",
+   "name": "BYU",
+   "sub": "Marriott",
+   "cells": []
+  },
+  {
+   "rank": "T39",
+   "logo": "case.edu",
+   "name": "Case Western",
+   "sub": "Weatherhead",
+   "cells": []
+  },
+  {
+   "rank": "T39",
+   "logo": "rutgers.edu",
+   "name": "Rutgers",
+   "sub": "",
+   "cells": []
+  },
+  {
+   "rank": "T39",
+   "logo": "smu.edu",
+   "name": "SMU",
+   "sub": "Cox",
+   "cells": []
+  },
+  {
+   "rank": "T39",
+   "logo": "tulane.edu",
+   "name": "Tulane",
+   "sub": "Freeman",
+   "cells": []
+  },
+  {
+   "rank": "T39",
+   "logo": "miami.edu",
+   "name": "Miami",
+   "sub": "Herbert",
+   "cells": []
+  },
+  {
+   "rank": "T39",
+   "logo": "pitt.edu",
+   "name": "Pitt",
+   "sub": "Katz",
+   "cells": []
+  },
+  {
+   "rank": "T39",
+   "logo": "utk.edu",
+   "name": "Tennessee",
+   "sub": "Haslam",
+   "cells": []
+  },
+  {
+   "rank": "T39",
+   "logo": "utdallas.edu",
+   "name": "UT Dallas",
+   "sub": "Jindal",
+   "cells": []
+  },
+  {
+   "rank": "T39",
+   "logo": "vt.edu",
+   "name": "Virginia Tech",
+   "sub": "Pamplin",
+   "cells": []
+  },
+  {
+   "rank": "T50",
+   "logo": "gwu.edu",
+   "name": "GW",
+   "sub": "",
+   "cells": []
+  },
+  {
+   "rank": "T50",
+   "logo": "northeastern.edu",
+   "name": "Northeastern",
+   "sub": "D'Amore-McKim",
+   "cells": []
+  },
+  {
+   "rank": "T50",
+   "logo": "ua.edu",
+   "name": "Alabama",
+   "sub": "Culverhouse",
+   "cells": []
+  },
+  {
+   "rank": "T50",
+   "logo": "ucsd.edu",
+   "name": "UC San Diego",
+   "sub": "Rady",
+   "cells": []
+  },
+  {
+   "rank": "T50",
+   "logo": "uoregon.edu",
+   "name": "Oregon",
+   "sub": "Lundquist",
+   "cells": []
+  },
+  {
+   "rank": "T50",
+   "logo": "sc.edu",
+   "name": "South Carolina",
+   "sub": "Darla Moore",
+   "cells": []
+  },
+  {
+   "rank": "T50",
+   "logo": "utah.edu",
+   "name": "Utah",
+   "sub": "Eccles",
+   "cells": []
+  },
+  {
+   "rank": "T50",
+   "logo": "wm.edu",
+   "name": "William & Mary",
+   "sub": "Mason",
+   "cells": []
+  }
+ ],
+ "source": "U.S. News 2027 Best Undergraduate Business Programs, table via Poets&Quants, Sept 23, 2026: https://poetsandquants.com/2026/09/23/u-s-news-2027-best-undergrad-business-schools-ranking-wharton-reclaims-the-solo-crown/3/",
+ "sourceLine": "Source: U.S. News 2027 undergrad business, via Poets&Quants. T = tied.",
+ "caption": "The top 50 undergrad business schools in the U.S. Did yours make it?\n\n#businessschool #college #finance #collegedecision"
+}

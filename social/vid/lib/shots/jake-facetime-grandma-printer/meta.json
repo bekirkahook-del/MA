@@ -1,0 +1,25 @@
+{
+ "name": "jake-facetime-grandma-printer",
+ "tags": [
+  "office",
+  "night",
+  "jake",
+  "facetime",
+  "phone",
+  "family",
+  "grandma",
+  "printer",
+  "christmas",
+  "pip",
+  "corner"
+ ],
+ "jake": true,
+ "note": "Ep 5 PiP: office-night-wide + family-table 1.5s + grandma-printer in a propped phone (pip.py)",
+ "frames": 86,
+ "source": "../2026-12-23/ep5-christmas-eve/shots/s07",
+ "prompt": "",
+ "motion": "",
+ "kind": "ltx",
+ "jake_id": null,
+ "added": "2026-12-22"
+}

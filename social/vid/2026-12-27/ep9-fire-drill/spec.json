@@ -1,0 +1,334 @@
+{
+ "series": true,
+ "title": "Ep 9: Fire drill (nature doc)",
+ "out": "out/ep9-fire-drill.mp4",
+ "fps": 24,
+ "grade": "film",
+ "voice": {
+  "file": "vo/vo.mp3",
+  "words": "vo/words.json",
+  "tighten": {
+   "max_gap": 0.45,
+   "keep": 0.3
+  }
+ },
+ "tail": 1.45,
+ "music": {
+  "file": "../../2026-12-08/nyc/music.mp3",
+  "gain": 0.22
+ },
+ "whoosh": "../../lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.12,
+ "cut_punch": 0,
+ "clip_push": 0.025,
+ "credits": {
+  "voice": 149,
+  "stills_new": 6,
+  "talk_shots": 1
+ },
+ "captions": {
+  "replace": {},
+  "highlight": [
+   "slips.",
+   "free.",
+   "buzz.",
+   "favor.",
+   "nothing.",
+   "glass."
+  ],
+  "phrases": [
+   [
+    "nine p.m.",
+    "9 PM."
+   ],
+   [
+    "Eleven forty p.m.",
+    "11:40 PM."
+   ],
+   [
+    "Twelve oh one.",
+    "12:01."
+   ],
+   [
+    "The analyst watches it...",
+    "The analyst watches it..."
+   ]
+  ]
+ },
+ "sfx": [
+  {
+   "file": "../../lib/sfx/buzz.mp3",
+   "at": "w:buzz.-0.35",
+   "gain": 0.4
+  },
+  {
+   "file": "../../lib/sfx/scratch.mp3",
+   "at": "w:favor.+0.1",
+   "gain": 0.2
+  },
+  {
+   "file": "../../lib/sfx/ooh.mp3",
+   "at": "w:glass.",
+   "gain": 0.14
+  }
+ ],
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../lib/jake/office-nye-send-grin.jpg",
+   "at": 0,
+   "zoom": [
+    1.8,
+    1.0,
+    0.44,
+    1.3
+   ],
+   "act": {
+    "mood": "happy"
+   }
+  },
+  {
+   "type": "still",
+   "img": "../../lib/jake/office-nye-send-grin.jpg",
+   "at": "w:The-0.1",
+   "zoom": [
+    1.05,
+    1.15,
+    0.44,
+    1.7
+   ],
+   "act": {
+    "mood": "shock",
+    "size": 0.6
+   }
+  },
+  {
+   "type": "still",
+   "img": "../../lib/jake/office-nye-pencils-down.jpg",
+   "at": "w:Pencils-0.1",
+   "zoom": [
+    1.0,
+    1.12,
+    0.37,
+    3.0
+   ],
+   "act": {
+    "mood": "happy"
+   }
+  },
+  {
+   "type": "still",
+   "img": "../../lib/jake/cab-nye-champagne-phone.jpg",
+   "at": "w:Eleven-0.1",
+   "zoom": [
+    1.0,
+    1.1,
+    0.45,
+    3.0
+   ],
+   "act": {
+    "mood": "happy",
+    "size": 0.8
+   }
+  },
+  {
+   "type": "still",
+   "img": "../../lib/jake/cab-nye-champagne-phone.jpg",
+   "at": "w:Then,-0.05",
+   "zoom": [
+    1.22,
+    1.34,
+    0.44,
+    2.0
+   ],
+   "act": {
+    "mood": "shock"
+   }
+  },
+  {
+   "type": "still",
+   "img": "../../lib/jake/cab-nye-champagne-phone.jpg",
+   "at": "w:One-0.1",
+   "zoom": [
+    1.0,
+    1.08,
+    0.45,
+    2.0
+   ],
+   "act": {
+    "mood": "panic",
+    "size": 0.8
+   }
+  },
+  {
+   "type": "talk",
+   "img": "../../lib/jake/cab-nye-champagne-phone.jpg",
+   "at": "w:Can-0.12",
+   "zoom": [
+    1.4,
+    1.4,
+    0.43,
+    1.0
+   ],
+   "latentsync": 0,
+   "body": 0
+  },
+  {
+   "type": "still",
+   "img": "../../lib/jake/cab-rearview-driver-judge.jpg",
+   "at": "w:around?+0.05",
+   "zoom": [
+    1.0,
+    1.16,
+    0.45,
+    2.9
+   ],
+   "act": {
+    "mood": "deadpan"
+   }
+  },
+  {
+   "type": "still",
+   "img": "../../lib/jake/office-nye-fireworks-chloe.jpg",
+   "at": "w:Midnight.-0.1",
+   "zoom": [
+    1.0,
+    1.1,
+    0.42,
+    3.4
+   ],
+   "act": {
+    "mood": "tired"
+   }
+  },
+  {
+   "type": "still",
+   "img": "../../lib/jake/office-nye-fireworks-chloe.jpg",
+   "at": "w:analyst-0.15",
+   "zoom": [
+    1.32,
+    1.42,
+    0.45,
+    3.2
+   ],
+   "act": {
+    "mood": "sad",
+    "size": 0.7
+   }
+  },
+  {
+   "type": "still",
+   "img": "stills/maya-nye-two-glasses.jpg",
+   "at": "w:Twelve-0.1",
+   "zoom": [
+    1.0,
+    1.22,
+    0.5,
+    5.0
+   ],
+   "act": false
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:The-0.1",
+   "lines": [
+    "1 promise. 1 small favor.",
+    "Guess who wins?"
+   ],
+   "zone": "lower",
+   "note": "Jake is fictional \u00b7 AI-generated",
+   "lint_ok": true
+  },
+  {
+   "kind": "doc",
+   "from": "w:The-0.1",
+   "to": "w:Pencils-0.1",
+   "name": "EP. 9: FIRE DRILL",
+   "latin": "Analysta interruptus",
+   "place": "Native habitat: the bullpen, Dec 31",
+   "zone": "top",
+   "hide_captions": false
+  },
+  {
+   "kind": "notif",
+   "from": "w:Pencils-0.1",
+   "to": "w:Eleven-0.1",
+   "app": "Mail",
+   "who": "Tyler (associate)",
+   "msg": "Signing slipped to Jan. Pencils down tonight. Go.",
+   "zone": "top",
+   "hide_captions": true
+  },
+  {
+   "kind": "text",
+   "from": "w:Eleven-0.1",
+   "to": "w:Then,-0.05",
+   "lines": [
+    [
+     "DEC 31, 11:40 PM",
+     72,
+     "yel"
+    ],
+    [
+     "the cab to Maya",
+     40,
+     "white"
+    ]
+   ],
+   "zone": "top",
+   "hide_captions": false
+  },
+  {
+   "kind": "notif",
+   "from": "w:A-0.1",
+   "to": "w:Can-0.12",
+   "app": "Mail",
+   "who": "MD: one small favor",
+   "msg": "Back-pocket pages for the 7 AM call",
+   "zone": "top",
+   "hide_captions": true
+  },
+  {
+   "kind": "text",
+   "from": "w:celebrates.-0.1",
+   "to": "w:analyst-0.15",
+   "lines": [
+    [
+     "PIZZA COUNT: 7",
+     80,
+     "yel"
+    ],
+    [
+     "print, bind, bring",
+     40,
+     "white"
+    ]
+   ],
+   "zone": "top",
+   "hide_captions": false
+  },
+  {
+   "kind": "notif",
+   "from": "w:Twelve-0.1",
+   "to": "w:photo-0.1",
+   "app": "Messages",
+   "who": "Maya, 12:01 AM",
+   "msg": "sent a photo",
+   "zone": "top",
+   "hide_captions": false
+  },
+  {
+   "kind": "cta",
+   "from": "w:photo-0.1",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com",
+    "Next episode: Signing \u00b7 AI-animated"
+   ]
+  }
+ ]
+}

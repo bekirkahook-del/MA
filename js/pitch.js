@@ -35,7 +35,9 @@ document.head.appendChild(st);
 
 function open(tr,i){
   const c=D.gen(),S=D.SECTORS[c.key],R={math:0,thesis:0,vc:0,seats:0,lost:0,qa:[],secT:[]};
-  const back=()=>tr&&tr.levels&&tr.levels[i]?showBrief(tr,i):closePanel();
+  const lvl=tr&&tr.levels&&tr.levels[i],back=()=>lvl?showBrief(tr,i):closePanel();
+  /* every Pitch Room screen gets the same back button and track look as the level it came from */
+  const openPanel=html=>{window.openPanel(html);if(lvl)lvChrome(tr,back,"Level "+(i+1)+" briefing")};
   const head=t=>`<div class="label">Pitch Room${tr?" · "+E(tr.name):""}</div><h2 style="margin:4px 0 6px">${t}</h2>`;
   const caseCard=()=>`<div class="pt-case"><b>${E(c.co)}</b> <span style="color:var(--ink-2,#5b6577)">(fictional)</span> ${E(c.blurb)}
     <div class="pt-kv"><span>Price $${n(c.P)}</span><span>Next-year EPS $${n(c.E)}</span><span>Trades at ${c.m0}x</span><span>Peers at ${c.peer}x</span></div></div>`;

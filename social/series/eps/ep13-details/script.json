@@ -1,0 +1,21 @@
+{
+ "ep": 13,
+ "slug": "details",
+ "hook_card": "POV: you find out why you're not on the deal.",
+ "narration": "A new pitch kicks off. His name isn't on the email. Some moments in the wild are observed in silence. Six oh two a.m. A thumbs-up from Dad. He almost calls.",
+ "lines": [
+  {
+   "who": "tyler",
+   "voice_id": "rPMkKgdwgIwqv4fXgR6N",
+   "text": "People remember page forty-seven. Details, man."
+  },
+  {
+   "who": "jake",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "Cool. Cool cool cool."
+  }
+ ],
+ "narrator_voice_id": "CJlEMfhTiz6ruIfdcWB8",
+ "caption_question": "what's one mistake you still think about?",
+ "status": "pre-written + pre-voiced Dec 27 by HERMES (Bekir ask). KUBRICK: shot list, stills, build, ratchet as usual; rewrite freely if a better joke lands (then record again)."
+}

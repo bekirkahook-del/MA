@@ -1,3 +1,9 @@
+> # SCRAPPED (Bekir, Dec 27, 2026)
+> "It doesn't seem that these videos that we're making are interesting at all to anybody. Specifically the videos that are just random, talking about Jake being an analyst ... I want to completely scrap that whole series."
+> **Never write, voice, build, schedule, un-draft or repost an episode.** Ep 10 + Ep 11 were pulled to drafts; Ep 12-20 scripts and voices are archive only. KUBRICK's daily task is off: do not turn it back on. This beats every older line anywhere that says the series is daily or promised.
+> Why: TikTok 72-91 views an episode; Instagram fell from 1,940 (Ep 1) to 55-306 (Eps 6-8).
+> What replaced it: `social/godsquad/VIRAL.md`.
+
 # "The First-Year Analyst": Season 1 (50 episodes)
 
 > **v3 (Dec 12): banking-first rewrite.** Bekir on Ep 3: "not about banking at all." Eps 5-50 rewritten so the job is the A-plot of every episode (deal, model, comments, staffer, pitch book, MD, bonus, recruiting, diligence, signing), the first 2 s show the job, and each episode lists 2+ IB terms from `RESEARCH-IB.md`. Family, Maya and holidays stay in the arc only as the cost of the job; no episode is set only at home. Holiday episodes are now desk/deal episodes (Christmas Eve = the MD's 5:58 PM "quick turn" with the family dinner on FaceTime in the corner of the frame). Cast, acts, quiet episodes and the ending are unchanged. Ep 1-4 untouched (Ep 4 locked). Retitled: 6 Quick question, 7 The bathroom turn, 9 Fire drill, 11 Saturday noon, 16 Live deal, 20 Face time, 21 Superday, 25 The bake-off, 26 The lobby, 40 Funds flow, 44 Capacity, 46 One small favor, 47 Pencils down, 48 ETA?, 49 Exit opps.

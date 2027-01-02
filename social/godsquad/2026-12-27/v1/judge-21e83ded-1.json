@@ -1,0 +1,11 @@
+{
+ "fails": [
+  {
+   "item": "C3",
+   "t": 19.0,
+   "why": "Jake character model drifts: 0-10 s brown eyes, light-brown hair, slim face; 17-28 s (19.0, 21.5, 23-28 end card) green/hazel eyes, darker hair, wider face, bulbous nose, reads as a different person. Stray dust-ball tumbleweed with smoke trail on the desk at 17.0."
+  }
+ ],
+ "best": "7.7-9.8 s: real calculator flips to It's open now for 2029 as he says it, then cut to the shocked finger-raise.",
+ "worst": "17.6-21.5 s roommate beat: He's smug about it plays over a sweaty panicked grin; the smug smirk lands on Jake's own resume line; roommate never shown."
+}

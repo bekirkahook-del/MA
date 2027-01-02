@@ -1,0 +1,118 @@
+{
+ "out": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep8/social/vid/2026-12-26/ep8-the-staffer/out/ep8-the-staffer.mp4",
+ "duration": 29.29,
+ "shots": 12,
+ "rendered": 0,
+ "cached": 12,
+ "segments_drawn": 0,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 0.0,
+  "composite": 4.4,
+  "audio+mux": 1.3,
+  "total": 12.4
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 24.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 29.29
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "29.29 vs 29.29"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.1
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.3
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "18.1 MB"
+  },
+  "_all_pass": false,
+  "every word is heard right": {
+   "pass": true,
+   "value": []
+  },
+  "right text on screen": {
+   "pass": false,
+   "value": [
+    "\"doc card\" @2.54s (25% off)",
+    "\"One staffing email.\" @2.62s (25% off)",
+    "\"notif card\" @24.79s (19% off)",
+    "\"Signing target:\" @24.88s (19% off)"
+   ]
+  }
+ },
+ "hearing": {
+  "lufs": -14.1,
+  "checked": true,
+  "voice_misses": [],
+  "mix_misses_first": [],
+  "mix_misses_left": [],
+  "dips": []
+ },
+ "credits": {
+  "voice": 148,
+  "stills_new": 5,
+  "talk_shots": 1
+ },
+ "captions": [
+  "Monday,",
+  "9 AM.",
+  "One staffing email.",
+  "Do you have capacity?",
+  "It is always",
+  "a trap.",
+  "Yeah.",
+  "Totally.",
+  "He is on",
+  "a live deal now.",
+  "Chloe is not.",
+  "She does not care.",
+  "Loudly.",
+  "2 AM.",
+  "The Seamless died",
+  "hours ago.",
+  "She shares her",
+  "pizza.",
+  "Two solitary creatures",
+  "form a bond.",
+  "Signing target:",
+  "Dec 31."
+ ],
+ "sheet": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep8/social/vid/2026-12-26/ep8-the-staffer/out/ep8-the-staffer.sheet.jpg",
+ "build": "cba01557"
+}

@@ -1,0 +1,113 @@
+{
+ "key": "list-ibpay",
+ "format": "list",
+ "layout": "table",
+ "hook": "INVESTMENT BANKING PATH, RANKED BY PAY",
+ "hookSize": 88,
+ "title": "The <em>Banking</em> Career Path",
+ "subtitle": "Total yearly pay (salary + bonus), 2025",
+ "noLogo": true,
+ "rankHead": "Step",
+ "cols": [
+  "Level",
+  "Big banks",
+  "Elite boutiques",
+  "Mid-size banks"
+ ],
+ "cellSize": 30,
+ "rows": [
+  {
+   "rank": 1,
+   "name": "Analyst 1",
+   "sub": "first job after college",
+   "cells": [
+    "$160K*",
+    "$160K*",
+    "$160K*"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Associate 1",
+   "sub": "",
+   "cells": [
+    "$280K",
+    "$400K",
+    "–"
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Associate 2",
+   "sub": "",
+   "cells": [
+    "$339K",
+    "–",
+    "$340K"
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Associate 3",
+   "sub": "",
+   "cells": [
+    "$450K",
+    "–",
+    "$410K"
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "VP 1",
+   "sub": "",
+   "cells": [
+    "$525K*",
+    "$525K*",
+    "$525K*"
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "VP 2",
+   "sub": "",
+   "cells": [
+    "$580K",
+    "$660K",
+    "$500K"
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Exec. Director",
+   "sub": "",
+   "cells": [
+    "$878K",
+    "$788K",
+    "–"
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "MD, years 1-3",
+   "sub": "managing director",
+   "cells": [
+    "$1.2M",
+    "$1.3M",
+    "–"
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "MD, year 4+",
+   "sub": "",
+   "cells": [
+    "$1.6M",
+    "$1.6M",
+    "–"
+   ]
+  }
+ ],
+ "source": "Prospect Rock Partners 2025 IB Compensation Report, 866 bankers, as published on our own sourced page: https://mnaprep.com/tools/investment-banking-pay/",
+ "sourceLine": "Prospect Rock Partners 2025 survey of 866 bankers. Survey medians or reported figures. * = one figure for all banks. – = not reported.",
+ "caption": "What investment bankers make at every level, from first job to managing director. Where would you stop?\n\n#investmentbanking #finance #salary #careertok"
+}

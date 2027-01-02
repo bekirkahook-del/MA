@@ -1,0 +1,168 @@
+{
+ "key": "list-accpay",
+ "format": "list",
+ "layout": "table",
+ "hook": "ACC BUSINESS SCHOOLS RANKED BY PAY",
+ "hookSize": 88,
+ "title": "ACC, <em>Ranked By Pay</em>",
+ "titleSize": 66,
+ "subtitle": "What business grads make 1 year and 5 years after college",
+ "cols": [
+  "School",
+  "Pay, year 1",
+  "Pay, year 5"
+ ],
+ "bigCol": 0,
+ "cellSize": 32,
+ "bigSize": 40,
+ "rowName": 32,
+ "rows": [
+  {
+   "rank": 1,
+   "logo": "nd.edu",
+   "name": "Notre Dame",
+   "cells": [
+    "$109K",
+    "$142K"
+   ]
+  },
+  {
+   "rank": 2,
+   "logo": "wfu.edu",
+   "name": "Wake Forest",
+   "cells": [
+    "$96K",
+    "$165K"
+   ]
+  },
+  {
+   "rank": 3,
+   "logo": "virginia.edu",
+   "name": "Virginia",
+   "cells": [
+    "$95K",
+    "–"
+   ]
+  },
+  {
+   "rank": 4,
+   "logo": "berkeley.edu",
+   "name": "UC Berkeley",
+   "cells": [
+    "$95K",
+    "$160K"
+   ]
+  },
+  {
+   "rank": 5,
+   "logo": "unc.edu",
+   "name": "North Carolina",
+   "cells": [
+    "$88K",
+    "$148K"
+   ]
+  },
+  {
+   "rank": 6,
+   "logo": "bc.edu",
+   "name": "Boston College",
+   "cells": [
+    "$87K",
+    "$141K"
+   ]
+  },
+  {
+   "rank": 7,
+   "logo": "gatech.edu",
+   "name": "Georgia Tech",
+   "cells": [
+    "$82K",
+    "$105K"
+   ]
+  },
+  {
+   "rank": 8,
+   "logo": "smu.edu",
+   "name": "SMU",
+   "cells": [
+    "$81K",
+    "$123K"
+   ]
+  },
+  {
+   "rank": 9,
+   "logo": "syracuse.edu",
+   "name": "Syracuse",
+   "cells": [
+    "$74K",
+    "$108K"
+   ]
+  },
+  {
+   "rank": 10,
+   "logo": "vt.edu",
+   "name": "Virginia Tech",
+   "cells": [
+    "$73K",
+    "$106K"
+   ]
+  },
+  {
+   "rank": 11,
+   "logo": "miami.edu",
+   "name": "Miami",
+   "cells": [
+    "$70K",
+    "$114K"
+   ]
+  },
+  {
+   "rank": 12,
+   "logo": "ncsu.edu",
+   "name": "NC State",
+   "cells": [
+    "$62K",
+    "$90K"
+   ]
+  },
+  {
+   "rank": 13,
+   "logo": "pitt.edu",
+   "name": "Pitt",
+   "cells": [
+    "$61K",
+    "$83K"
+   ]
+  },
+  {
+   "rank": 14,
+   "logo": "clemson.edu",
+   "name": "Clemson",
+   "cells": [
+    "$61K",
+    "$85K"
+   ]
+  },
+  {
+   "rank": 15,
+   "logo": "fsu.edu",
+   "name": "Florida State",
+   "cells": [
+    "$59K",
+    "$93K"
+   ]
+  },
+  {
+   "rank": 16,
+   "logo": "louisville.edu",
+   "name": "Louisville",
+   "cells": [
+    "$54K",
+    "$77K"
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/majorpay.py",
+ "sourceLine": "Duke and Stanford have no undergrad business school. Median pay of business majors who had federal aid. – = not reported. Data: U.S. Dept. of Education, 2026.",
+ "caption": "The ACC ranked by what business grads actually get paid, not by reputation. Who got robbed?\n\n#acc #businessschool #college #finance"
+}

@@ -1,0 +1,69 @@
+{
+ "slug": "gs-bigten-vs-sec",
+ "status": "script written Dec 27 by HERMES (Bekir ask: January scripts); voice recorded below if vo*.mp3 exists",
+ "source": "https://poetsandquants.com/2026/09/23/u-s-news-2027-best-undergrad-business-schools-ranking-wharton-reclaims-the-solo-crown/3/",
+ "data": "social/rankings/data/usnews2027.csv",
+ "claims_checked": [
+  [
+   "Texas-Austin",
+   6
+  ],
+  [
+   "University of Florida",
+   24
+  ],
+  [
+   "University of Georgia",
+   24
+  ],
+  [
+   "Texas A&M",
+   24
+  ],
+  [
+   "Michigan (Ross)",
+   4
+  ],
+  [
+   "Indiana University",
+   6
+  ],
+  [
+   "Southern California",
+   11
+  ],
+  [
+   "Urbana-Champaign",
+   12
+  ],
+  [
+   "Ohio State",
+   15
+  ],
+  [
+   "Wisconsin-Madison",
+   15
+  ],
+  [
+   "Minnesota",
+   20
+  ],
+  [
+   "University of Washington",
+   20
+  ],
+  [
+   "Pennsylvania State",
+   24
+  ],
+  [
+   "Purdue",
+   24
+  ],
+  [
+   "Maryland, College Park",
+   24
+  ]
+ ],
+ "chars": 438
+}

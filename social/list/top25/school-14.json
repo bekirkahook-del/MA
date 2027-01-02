@@ -1,0 +1,55 @@
+{
+ "key": "school-14",
+ "format": "list",
+ "layout": "school",
+ "hook": "TOP 25 BUSINESS SCHOOLS",
+ "school": {
+  "rank": 14,
+  "logo": "georgetown.edu",
+  "name": "Georgetown"
+ },
+ "axes": [
+  "Teaching money per student",
+  "Pay, year 5",
+  "Average SAT",
+  "Graduation rate",
+  "Students per professor",
+  "Price after aid",
+  "Acceptance rate",
+  "Pay, year 1"
+ ],
+ "of": 25,
+ "formulas": "4 million",
+ "schools": 458,
+ "rows": [
+  {
+   "rank": 14,
+   "logo": "georgetown.edu",
+   "name": "Georgetown",
+   "avg": "15.4",
+   "cells": [
+    "$37K",
+    "$153K",
+    "1,487",
+    "94%",
+    "11",
+    "$34K",
+    "13%",
+    "$113K"
+   ],
+   "place": [
+    7,
+    3,
+    10,
+    5,
+    12,
+    14,
+    10,
+    2
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/millions.py",
+ "sourceLine": "Closer to the edge = better place among our top 25. Undergrad. Pay: business majors with federal aid, year 1 and 5 after college. Price: in-state for public schools. Data: U.S. Dept. of Education.",
+ "caption": "No. 14: Georgetown. Best stat: first-year pay, 2nd of our 25. Weakest: price after aid, 14th. Fair or robbed? No. 13 is next.\n\n#georgetown #businessschool #college #finance"
+}

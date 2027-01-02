@@ -1,0 +1,159 @@
+{
+ "key": "list-secpay",
+ "format": "list",
+ "layout": "table",
+ "hook": "SEC BUSINESS SCHOOLS RANKED BY PAY",
+ "hookSize": 88,
+ "title": "SEC, <em>Ranked By Pay</em>",
+ "titleSize": 66,
+ "subtitle": "What business grads make 1 year and 5 years after college",
+ "cols": [
+  "School",
+  "Pay, year 1",
+  "Pay, year 5"
+ ],
+ "bigCol": 0,
+ "cellSize": 32,
+ "bigSize": 40,
+ "rowName": 32,
+ "rows": [
+  {
+   "rank": 1,
+   "logo": "utexas.edu",
+   "name": "Texas",
+   "cells": [
+    "$79K",
+    "$120K"
+   ]
+  },
+  {
+   "rank": 2,
+   "logo": "uga.edu",
+   "name": "Georgia",
+   "cells": [
+    "$70K",
+    "$101K"
+   ]
+  },
+  {
+   "rank": 3,
+   "logo": "tamu.edu",
+   "name": "Texas A&M",
+   "cells": [
+    "$70K",
+    "$101K"
+   ]
+  },
+  {
+   "rank": 4,
+   "logo": "ufl.edu",
+   "name": "Florida",
+   "cells": [
+    "$66K",
+    "$96K"
+   ]
+  },
+  {
+   "rank": 5,
+   "logo": "ou.edu",
+   "name": "Oklahoma",
+   "cells": [
+    "$64K",
+    "$94K"
+   ]
+  },
+  {
+   "rank": 6,
+   "logo": "utk.edu",
+   "name": "Tennessee",
+   "cells": [
+    "$64K",
+    "$86K"
+   ]
+  },
+  {
+   "rank": 7,
+   "logo": "sc.edu",
+   "name": "South Carolina",
+   "cells": [
+    "$64K",
+    "$89K"
+   ]
+  },
+  {
+   "rank": 8,
+   "logo": "uark.edu",
+   "name": "Arkansas",
+   "cells": [
+    "$62K",
+    "$89K"
+   ]
+  },
+  {
+   "rank": 9,
+   "logo": "auburn.edu",
+   "name": "Auburn",
+   "cells": [
+    "$61K",
+    "$87K"
+   ]
+  },
+  {
+   "rank": 10,
+   "logo": "missouri.edu",
+   "name": "Missouri",
+   "cells": [
+    "$61K",
+    "$95K"
+   ]
+  },
+  {
+   "rank": 11,
+   "logo": "ua.edu",
+   "name": "Alabama",
+   "cells": [
+    "$60K",
+    "$87K"
+   ]
+  },
+  {
+   "rank": 12,
+   "logo": "lsu.edu",
+   "name": "LSU",
+   "cells": [
+    "$57K",
+    "$81K"
+   ]
+  },
+  {
+   "rank": 13,
+   "logo": "uky.edu",
+   "name": "Kentucky",
+   "cells": [
+    "$55K",
+    "$82K"
+   ]
+  },
+  {
+   "rank": 14,
+   "logo": "olemiss.edu",
+   "name": "Ole Miss",
+   "cells": [
+    "$54K",
+    "$76K"
+   ]
+  },
+  {
+   "rank": 15,
+   "logo": "msstate.edu",
+   "name": "Mississippi State",
+   "cells": [
+    "$50K",
+    "$68K"
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/majorpay.py",
+ "sourceLine": "Vanderbilt has no undergrad business school. Median pay of business majors who had federal aid. Data: U.S. Dept. of Education, 2026.",
+ "caption": "The SEC ranked by what business grads actually get paid, not by reputation. Who is number one in your house?\n\n#sec #businessschool #college #finance"
+}

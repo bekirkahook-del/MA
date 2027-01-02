@@ -1,0 +1,23 @@
+{
+ "name": "dev-snores-gym-bag-dawn",
+ "tags": [
+  "apartment",
+  "couch",
+  "dev",
+  "roommate",
+  "sleep",
+  "snore",
+  "gym",
+  "college"
+ ],
+ "jake": false,
+ "note": "Dev snores, then cuddles the gym bag. New engine, seed 7; the glasses arm came out pale and was repainted black.",
+ "frames": 37,
+ "source": "../../../../../../tmp/claude-0/s/607946617865/scratchpad/ep10/shots_fix/f_dev",
+ "prompt": "Close-up of Dev, a young man with curly black hair, a short beard, round glasses and a light grey hoodie, asleep on a teal couch at sunrise, hugging a big navy gym bag",
+ "motion": "Dev snores with his mouth open, his chest rises and falls, he smacks his lips, hugs the gym bag tighter and snuggles his cheek into it. The camera holds still",
+ "kind": "ltx",
+ "jake_id": 0.665,
+ "engine": "wan",
+ "added": "2026-12-27"
+}

@@ -1,0 +1,55 @@
+{
+ "key": "school-24",
+ "format": "list",
+ "layout": "school",
+ "hook": "TOP 25 BUSINESS SCHOOLS",
+ "school": {
+  "rank": 24,
+  "logo": "miami.edu",
+  "name": "Miami"
+ },
+ "axes": [
+  "Teaching money per student",
+  "Pay, year 5",
+  "Average SAT",
+  "Graduation rate",
+  "Students per professor",
+  "Price after aid",
+  "Acceptance rate",
+  "Pay, year 1"
+ ],
+ "of": 25,
+ "formulas": "4 million",
+ "schools": 458,
+ "rows": [
+  {
+   "rank": 24,
+   "logo": "miami.edu",
+   "name": "Miami",
+   "avg": "25.5",
+   "cells": [
+    "$36K",
+    "$114K",
+    "1,415",
+    "84%",
+    "11",
+    "$36K",
+    "19%",
+    "$70K"
+   ],
+   "place": [
+    8,
+    23,
+    24,
+    23,
+    12,
+    21,
+    15,
+    25
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/millions.py",
+ "sourceLine": "Closer to the edge = better place among our top 25. Undergrad. Pay: business majors with federal aid, year 1 and 5 after college. Price: in-state for public schools. Data: U.S. Dept. of Education.",
+ "caption": "No. 24: Miami. Best stat: teaching money per student, 8th of our 25. Weakest: first-year pay, 25th. Too low, too high, or right? No. 23 is next.\n\n#umiami #businessschool #college #finance"
+}

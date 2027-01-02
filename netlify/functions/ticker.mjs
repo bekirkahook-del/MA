@@ -20,6 +20,17 @@ function show(kind, p) {
 
 // Yahoo has two public hosts. Try query1, then query2, each with a short timeout, so one slow or failing
 // host never leaves the tape on old prices.
+// Once a futures session ends (nights, weekends, holidays), Yahoo reports that session's own close as the "previous
+// close", so oil, gold and silver all read 0.00%. When the two match, take the close before it from the daily bars.
+async function lastClose(h, sym, p, prev) {
+  try {
+    const r = await fetch(`${h}/v8/finance/chart/${encodeURIComponent(sym)}?range=5d&interval=1d`,
+      { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(4000) });
+    const q = r.ok ? (await r.json()).chart.result[0].indicators.quote[0].close.filter((x) => x > 0) : [];
+    const same = (x) => Math.abs(x / p - 1) < 0.0001, c = q.length && same(q[q.length - 1]) ? q[q.length - 2] : q[q.length - 1];
+    return c > 0 && Math.abs(p / c - 1) <= 0.6 ? c : prev;
+  } catch (e) { return prev; }
+}
 const HOSTS = ["https://query1.finance.yahoo.com", "https://query2.finance.yahoo.com"];
 async function one(sym) {
   let err;
@@ -33,7 +44,8 @@ async function one(sym) {
       if (typeof p !== "number" || typeof prev !== "number" || !(p > 0) || !(prev > 0)) throw new Error(sym + " no price");
       // Sanity check: a move over 60% in a day on an index, commodity or mega-cap is almost always a bad tick.
       if (Math.abs(p / prev - 1) > 0.6) throw new Error(sym + " bad tick");
-      return { p, ch: Math.round((p / prev - 1) * 10000) / 100, t: m.regularMarketTime };
+      const base = p === prev ? await lastClose(h, sym, p, prev) : prev;
+      return { p, ch: Math.round((p / base - 1) * 10000) / 100, t: m.regularMarketTime };
     } catch (e) { err = e; }
   }
   throw err;

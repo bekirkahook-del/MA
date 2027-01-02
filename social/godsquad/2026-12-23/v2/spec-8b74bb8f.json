@@ -1,0 +1,199 @@
+{
+ "title": "No public school in the top 5? Jake was wrong.",
+ "out": "out/v2-public-top5.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.3,
+   "keep": 0.18
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24,
+  "skip": 2.5,
+  "floor": 0.3
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "script": "Jake says no public school makes the top five for business. He's very sure. U.S. News 2027, undergrad business. One: Wharton. Two: MIT. Three: Berkeley. Public. Tied for four: NYU, and Michigan. Also public. Two of the top five are public schools. Jake goes to a private one. He's quiet now. Where does your school land? Practice the interview at mnaprep dot com slash play.",
+ "credits": {
+  "voice_est": 170,
+  "new_stills_est": 0
+ },
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
+   "at": 0,
+   "move": "push",
+   "zoom": [
+    1.8,
+    1.0,
+    0.35,
+    1.3
+   ],
+   "act": "proud"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/professor-bold-dorm.jpg",
+   "at": "w:He's-0.05",
+   "move": "punch",
+   "punch": "w:sure."
+  },
+  {
+   "type": "still",
+   "img": "boards/b0.jpg",
+   "at": "w:U.S.-0.05",
+   "move": "punch",
+   "punch": "w:undergrad"
+  },
+  {
+   "type": "still",
+   "img": "boards/b1.jpg",
+   "at": "w:One:-0.05",
+   "move": "punch",
+   "punch": "w:Wharton."
+  },
+  {
+   "type": "still",
+   "img": "boards/b2.jpg",
+   "at": "w:Two:-0.05",
+   "move": "punch",
+   "punch": "w:MIT."
+  },
+  {
+   "type": "still",
+   "img": "boards/b3a.jpg",
+   "at": "w:Three:-0.05",
+   "move": "punch",
+   "punch": "w:Berkeley."
+  },
+  {
+   "type": "still",
+   "img": "boards/b3.jpg",
+   "at": "w:Public.-0.05",
+   "move": "punch",
+   "punch": "w:Public."
+  },
+  {
+   "type": "still",
+   "img": "boards/b4.jpg",
+   "at": "w:Tied-0.05",
+   "move": "punch",
+   "punch": "w:Michigan."
+  },
+  {
+   "type": "still",
+   "img": "boards/b5.jpg",
+   "at": "w:Also-0.05",
+   "move": "punch",
+   "punch": "w:public.#2"
+  },
+  {
+   "type": "still",
+   "img": "boards/b6.jpg",
+   "at": "w:Two#2-0.05",
+   "move": "punch",
+   "punch": "w:five#2"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/eye-twitch-fake-smile.jpg",
+   "at": "w:Jake#2-0.05",
+   "move": "punch",
+   "punch": "w:private",
+   "zoom": [
+    1.2,
+    1.2,
+    1.0,
+    0.1
+   ]
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/facepalm-dorm-night.jpg",
+   "at": "w:He's#2-0.05",
+   "move": "punch",
+   "punch": "w:quiet"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
+   "at": "w:Where-0.05",
+   "move": "push"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:He's-0.05",
+   "lines": [
+    "Jake says no public school",
+    "makes the top five."
+   ],
+   "y": 1300,
+   "lint_ok": true,
+   "hide_captions": true
+  },
+  {
+   "kind": "text",
+   "from": "w:He's-0.05",
+   "to": "end",
+   "lines": [
+    [
+     "Jake is fictional · AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  },
+  {
+   "kind": "cta",
+   "from": "w:Practice-0.05",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com/play",
+    "Level 1 · 5 min · free to start"
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:sure..end+0.05",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:public.#2.end+0.05",
+   "gain": 0.6
+  },
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:now..end+0.05",
+   "gain": 0.8
+  }
+ ],
+ "captions": {
+  "phrases": [
+   [
+    "mnaprep dot com slash play",
+    "mnaprep.com/play"
+   ]
+  ],
+  "highlight": [
+   "Public.",
+   "public.",
+   "Wharton.",
+   "quiet"
+  ]
+ }
+}

@@ -15,8 +15,11 @@ python3 social/studio/vstudio hear      <spec.json> [--save]   # is every word o
 python3 social/studio/vstudio brief|judge|posted <folder>      # blind judge prompt | save its answer | mark scheduled
 python3 social/studio/vstudio faces     <still.jpg>            # draw a still's face box on a grid
 python3 social/studio/vstudio check     <video.mp4>            # QA only
-python3 social/studio/vstudio/test_vstudio.py                  # tests (~12 s); living Jake: jakerig/test_rig.py (~15 s)
+python3 social/studio/vstudio/test_vstudio.py                  # tests (~12 s); living Jake: jakerig/test_rig.py (~25 s)
 ```
+The same commands work from ONE file with all the code in it: `python3 social/studio/videom8.py build <spec.json>`. Edit the code in the folders,
+then run `python3 social/studio/videom8.py pack` and commit both (a test fails when they differ).
+
 | File | Job |
 |---|---|
 | `engine.py` | timeline, lint, render, composite (segment by segment, cached), mix + `clear_mix()`, contact sheet |

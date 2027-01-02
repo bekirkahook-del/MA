@@ -17,8 +17,7 @@ import html, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 G = ROOT / "guides"
 e = lambda s: html.escape(s, quote=True)
-SUF = {"-investment-banking": "Investment banking", "-private-equity": "Private equity", "-hedge-funds": "Hedge funds",
-       "-consulting": "Consulting", "-sales-and-trading": "Sales and trading"}
+SUF = {"-investment-banking": "Investment banking"}  # the other four careers were cut Dec 29, 2026 (see _redirects)
 STAGES = [("job", "Understand the job"), ("tech", "Technical questions"), ("fit", "Fit questions"), ("hired", "Getting hired"),
           ("age", "By age, 17 to 21"), ("type", "By type of job"), ("offer", "Offers and full-time jobs"), ("firm", "By firm"), ("city", "By city")]
 
@@ -94,8 +93,8 @@ PATHS = [
         "job": ["corporate-finance-vs-investment-banking", "corporate-finance-vs-corporate-banking", "corporate-banking-vs-investment-banking",
                 "corporate-finance-vs-m-and-a", "capital-allocation"]}),
 ]
-SHARED = ["tell-me-about-yourself-finance", "walk-me-through-your-resume", "behavioral-interview-questions-finance", "questions-to-ask-interviewer-finance",
-          "coffee-chat-questions", "how-to-prepare-for-a-coffee-chat", "mental-math-finance-interviews", "brain-teasers-finance-interviews", "where-business-grads-go"]
+SHARED = ["finance-glossary", "tell-me-about-yourself-finance", "walk-me-through-your-resume", "behavioral-interview-questions-finance", "questions-to-ask-interviewer-finance",
+          "coffee-chat-questions", "how-to-prepare-for-a-coffee-chat", "mental-math-finance-interviews", "brain-teasers-finance-interviews", "where-business-grads-go", "finance-major-salary-by-school"]
 # Google search clicks, Nov 4 - Dec 18, 2026 (own visit tracker). Refresh when the data moves.
 MOST_SEARCHED = ["irr-moic-cheat-sheet", "investment-banking-hours", "private-equity-vs-investment-banking", "wells-fargo-investment-banking-interview",
                  "tell-me-about-yourself-finance", "how-to-get-into-investment-banking"]
@@ -112,9 +111,9 @@ def meta(f):
 
 
 def load():
-    pages = {d.name: meta(d / "index.html") for d in G.iterdir() if d.is_dir() and d.name != "_src" and (d / "index.html").exists()}
-    schools = {n[:-len("-consulting")] for n in pages if n.endswith("-consulting") and n + "" != "investment-banking-vs-consulting"}
-    schools.discard("investment-banking-vs")
+    cut = set(re.findall(r"^/guides/([a-z0-9-]+)/ \S+ 301!$", (ROOT / "_redirects").read_text(encoding="utf-8"), re.M))  # pages taken off the site
+    pages = {d.name: meta(d / "index.html") for d in G.iterdir() if d.is_dir() and d.name != "_src" and d.name not in cut and (d / "index.html").exists()}
+    schools = {l.split("|")[0].strip() for l in (G / "_src" / "scorecard_schools.txt").read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")}
     school_pages, banks, topical = {}, [], {}
     for n, m in pages.items():
         track = next((s for s in SUF if n.endswith(s) and n[:-len(s)] in schools), None)
@@ -167,17 +166,17 @@ h1{font-family:Archivo,"IBM Plex Sans",sans-serif;font-weight:800;font-size:clam
 .board .what{color:var(--ink-2);font-size:15px}
 .board .n{font-family:Archivo,sans-serif;font-weight:800;font-size:22px;text-align:right;line-height:1}.board .n small{display:block;font-family:"IBM Plex Sans",sans-serif;font-weight:400;font-size:12px;color:var(--ink-2);margin-top:3px}
 .board .go{font-size:15px}
-@media (max-width:760px){.intro{grid-template-columns:1fr}.board li{grid-template-columns:8px 1fr auto;gap:2px 14px}.board .bar{grid-row:1/4}.board .what,.board .go{grid-column:2/4}.board .n{grid-row:1;grid-column:3}}
+@media (max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}.board li{grid-template-columns:8px 1fr auto;gap:2px 14px}.board .bar{grid-row:1/4}.board .what,.board .go{grid-column:2/4}.board .n{grid-row:1;grid-column:3}}
 h2{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(24px,3.2vw,32px);letter-spacing:-.015em;line-height:1.1;margin:0 0 6px}
 .sec{margin:56px 0 0;padding-top:22px;border-top:6px solid var(--pc,var(--ink))}
 .sec>p{color:var(--ink-2);margin:0 0 18px;max-width:60ch}
 .stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 34px}
-@media (max-width:700px){.stages{grid-template-columns:1fr}}
+@media (max-width:700px){.stages{grid-template-columns:minmax(0,1fr)}}
 h3{font-size:14px;font-weight:600;color:var(--ink-2);margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
 ul.gl{list-style:none;margin:0;padding:0}ul.gl li{padding:8px 0;border-bottom:1px solid var(--rule)}
 ul.gl a{font-weight:600;text-decoration:none;color:var(--ink)}ul.gl a:hover{color:var(--cobalt);text-decoration:underline}
 ul.gl .d{display:block;font-size:13.5px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px}@media (max-width:760px){.hot{grid-template-columns:1fr}}
+.hot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px}@media (max-width:760px){.hot{grid-template-columns:minmax(0,1fr)}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .chips a{display:block;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:8px 12px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
 .chips a:hover{border-color:var(--cobalt);color:var(--cobalt)}
@@ -234,7 +233,7 @@ def build():
     ld = ('<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "M&A Prep guides", '
           '"url": "https://mnaprep.com/guides/"}</script>')
     out = [HEAD + CSS + ld + "</head><body>",
-           '<header class="top"><div class="wrap"><a class="brand" href="/">M<span>&amp;</span>A</a><a class="topcta" href="/">Train free</a></div></header>',
+           '<header class="top"><div class="wrap"><a class="brand" href="/">M<span>&amp;</span>A</a><a class="topcta" href="/">Start training</a></div></header>',
            '<main class="wrap"><p class="crumb"><a href="/">M&amp;A Prep</a> › Guides</p>',
            f'<div class="intro"><div><h1>Finance interview guides</h1><p>{total} free guides to the questions you\'ll get and the steps to get hired, '
            f'sorted by career path. Pick a path below or search everything, including {sum(len(v) for v in school_pages.values())} school pages.</p></div>'
@@ -291,8 +290,8 @@ def build():
             rows.append(f'<li data-s><a href="/guides/{s}/">{e(nm)}</a></li>')
         return "".join(rows)
 
-    out.append('<section class="sec" id="schools" data-g><h2>Guides by school</h2><p>How students from each school get into each field: '
-               'clubs, recruiting and where graduates go.</p>')
+    out.append('<section class="sec" id="schools" data-g><h2>Guides by school</h2><p>How students from each school get into investment banking: '
+               'clubs, recruiting and what graduates earn.</p>')
     for sfx, label in SUF.items():
         items = school_pages.get(sfx, [])
         if not items:
@@ -300,7 +299,7 @@ def build():
         opn = " open" if sfx == "-investment-banking" else ""
         out.append(f'<details class="trk" data-g{opn}><summary>{label}<span>{len(items)} schools</span></summary><ul class="cols">{az(items)}</ul></details>')
     out.append("</section></main>")
-    out.append('<footer><div class="wrap">M&amp;A Prep is a free, game-style way to train for investment banking, private equity, hedge fund, '
+    out.append('<footer><div class="wrap"><a href="/">mnaprep</a> (M&amp;A Prep) is a free, game-style way to train for investment banking, private equity, hedge fund, '
                'restructuring and consulting interviews. <a href="/">Start training</a>.</div></footer>')
     out.append(SEARCH_JS)
     out.append('<script src="/js/hit.js" defer></script><script src="/js/grow.js" defer></script>\n<script src="/js/email.js" defer></script>\n</body></html>\n')

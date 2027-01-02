@@ -40,7 +40,7 @@ Updated every daily run. Views per post (Nov 17-24 data). Route each new post on
 
 **Per-platform rules (current):**
 - **Instagram + Facebook:** character stories first, then RANKED. Market news only when it's a huge headline.
-- **TikTok:** RANKED + tiered interview questions + big live news. Max 4/day (possible throttle after 6 posts on Nov 23).
+- **TikTok:** RANKED + tiered interview questions + big live news. Post cap: 8 a day at most (Bekir, Dec 29, 2026). Watch for a throttle on big days (possible one after 6 posts on Nov 23).
 - **YouTube Shorts:** it's a search/news audience. Market news, week-ahead and recruiting-timing videos win; skip rankings and character skits there unless testing.
 - **Pinterest:** keep pins for rankings/explainers (link clicks, not views).
 

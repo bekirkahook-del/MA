@@ -1,0 +1,118 @@
+{
+ "out": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep9/social/vid/2026-12-27/ep9-fire-drill/out/ep9-fire-drill.mp4",
+ "duration": 30.46,
+ "shots": 11,
+ "rendered": 0,
+ "cached": 11,
+ "segments_drawn": 0,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 0.0,
+  "composite": 4.8,
+  "audio+mux": 1.2,
+  "total": 13.5
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 24.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 30.46
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "30.46 vs 30.46"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.1
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.3
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "22.5 MB"
+  },
+  "_all_pass": false,
+  "every word is heard right": {
+   "pass": true,
+   "value": []
+  },
+  "right text on screen": {
+   "pass": false,
+   "value": [
+    "\"doc card\" @3.33s (32% off)",
+    "\"The signing slips.\" @3.46s (32% off)",
+    "\"Pencils down.\" @5.04s (23% off)",
+    "\"notif card\" @5.67s (23% off)",
+    "\"He is free.\" @6.58s (23% off)"
+   ]
+  }
+ },
+ "hearing": {
+  "lufs": -14.1,
+  "checked": true,
+  "voice_misses": [],
+  "mix_misses_first": [],
+  "mix_misses_left": [],
+  "dips": []
+ },
+ "credits": {
+  "voice": 149,
+  "stills_new": 6,
+  "talk_shots": 1
+ },
+ "captions": [
+  "New Year's Eve,",
+  "9 PM.",
+  "The signing slips.",
+  "Pencils down.",
+  "He is free.",
+  "11:40 PM.",
+  "Champagne.",
+  "Then,",
+  "the buzz.",
+  "A fire drill.",
+  "One small favor.",
+  "Can we...",
+  "turn around?",
+  "The driver says",
+  "nothing.",
+  "Midnight.",
+  "The herd celebrates.",
+  "The analyst watches it...",
+  "through glass.",
+  "12:01.",
+  "A photo from Maya."
+ ],
+ "sheet": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep9/social/vid/2026-12-27/ep9-fire-drill/out/ep9-fire-drill.sheet.jpg",
+ "build": "2ec86c39"
+}

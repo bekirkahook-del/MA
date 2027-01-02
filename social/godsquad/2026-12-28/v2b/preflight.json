@@ -1,0 +1,46 @@
+{
+ "draft": false,
+ "score_max": 100,
+ "fails": [],
+ "warns": [
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 5.3s to 8.1s (2.8s, \"K. First-year associate at a bulge bracket:\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 10.7s to 13.8s (3.1s, \"Vice president, year one, New York:\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 14.1s to 17.4s (3.3s, \"Executive director at a bulge bracket:\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 17.7s to 21.0s (3.3s, \"Managing director, four plus years:\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 26.0s to 29.2s (3.2s, \"bankers. Real offers vary.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "F1",
+   "msg": "hook card \"banker pay every level guess the top\" is not what the voice says",
+   "fix": "same words on screen and in the voice (Dec 14)"
+  }
+ ],
+ "auto": [
+  "shot 0 (frozen-finger-raised.jpg) face kept clear: frame [1.16, 0.986], open zoom [1.45, 1.0, 0.521, 1.3]",
+  "shot 8 (eye-twitch-fake-smile.jpg) face kept clear: frame [1.16, 0.985]",
+  "shot 10 (cheer-dorm-fistpump.jpg) face kept clear: frame [1.06, 0.998]"
+ ],
+ "length": 34.3,
+ "words": 76,
+ "voice_credits_est": null,
+ "secs": 0.3
+}

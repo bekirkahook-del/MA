@@ -1,0 +1,117 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-31/v2-sat/out/v2-sat-vs-rank.mp4",
+ "duration": 33.0,
+ "shots": 14,
+ "rendered": 9,
+ "cached": 5,
+ "segments_drawn": 12,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 6.4,
+  "composite": 22.3,
+  "audio+mux": 1.4,
+  "total": 38.1
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 33.0
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "33.00 vs 33.00"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.2
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.2
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "17.0 MB"
+  },
+  "_all_pass": true,
+  "every word is heard right": {
+   "pass": true,
+   "value": []
+  },
+  "right text on screen": {
+   "pass": true,
+   "value": []
+  }
+ },
+ "hearing": {
+  "lufs": -14.2,
+  "checked": true,
+  "voice_misses": [],
+  "mix_misses_first": [],
+  "mix_misses_left": [],
+  "dips": []
+ },
+ "credits": {
+  "voice_est": 0,
+  "new_stills_est": 0,
+  "note": "voice paid (social/rankings/jan/gs-sat-vs-rank take 1)"
+ },
+ "captions": [
+  "This school's SAT",
+  "range starts higher",
+  "than Michigan's.",
+  "It's ranked 129.",
+  "Guess which?",
+  "Michigan,",
+  "tied for fourth,",
+  "1370 to 1530.",
+  "Rice,",
+  "tied for 20th,",
+  "1500 to 1570.",
+  "Claremont McKenna,",
+  "tied for 101,",
+  "1470 to 1550.",
+  "And the twist?",
+  "Washington and Lee,",
+  "1430 to 1530,",
+  "tied for 129.",
+  "This ranking",
+  "is a reputation",
+  "survey,",
+  "not test scores.",
+  "Try level one free,",
+  "M and A,",
+  "prep .com slash",
+  "play."
+ ],
+ "sheet": "/home/user/MA/social/godsquad/2026-12-31/v2-sat/out/v2-sat-vs-rank.sheet.jpg",
+ "build": "952946c3"
+}

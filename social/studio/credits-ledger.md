@@ -37,3 +37,34 @@ Balance check = 242,266 limit minus account_get_usage character_count.
 | 2026-12-21 | ATHENA v2 top-10 states map: Liam voice 177; 0 new stills (typed tilemap maps) | 177 | ~75,957 |
 | 2026-12-21 | APOLLO v1 IB pay ad (HELD: critic 72/72, not posted): Liam voice 190; 1 new still latte-apron-deadpan 153 (305 listed; banned as off-model) | 343 | ~75,981 |
 | 2026-12-22 | Bekir request: finance careers tier list D->S (critic 90, posted 12 PM): Liam voice 414 + first take 318 discarded after the brief added a criteria intro; 0 stills | 732 | ~75,249 |
+| 2026-12-23 | KUBRICK Jake Ep 5 Christmas Eve: Magellan narrator 149 + Liam (Jake line) 18, 1 take each; 1 LTX shot local (0); rigs/talk/PiP local (0) | 167 | |
+| 2026-12-22 | APOLLO v1 dep-cash guess ad (critic 85, posted Dec 23 9:30 AM after a 15.5 h stall): Liam voice 183; 0 stills | 183 | ~75,066 |
+| 2026-12-22 | ATHENA v2 NYU-wrong ranked: Liam voice 190; 0 new stills (typed rank boards) | 190 | ~74,547 |
+| 2026-12-24 | KUBRICK Jake Ep 6 Quick question: Magellan narrator 135 + Liam (Jake line) 12, 1 take each; 3 LTX shots local (0); rigs/talk local (0) | 147 | |
+| 2026-12-23 | ATHENA v2 public-top5 ranked: Liam voice 187; 0 new stills (rank boards) | 187 | ~74,193 |
+| 2026-12-23 | APOLLO v1 intern-alerts ad (critic 72 -> 92, posted Dec 24 12 PM after a 14 h stall): Liam voice 201; 0 stills | 201 | ~74,865 |
+| 2026-12-24 | KUBRICK Jake Ep 7 The bathroom turn: Magellan narrator 146 + Liam (Jake line) 5, 1 take each; 9 new stills Nano Banana 2 (7 x 406 + 2 x 304 = 3,450, charged full price); 4 LTX shots + 4 rigs local (0) | 3,601 | ~70,244 |
+| 2026-12-24 | APOLLO v1 bank-pay-rank ad (critic 92, posts Dec 24 8:30 PM): Liam voice 212; 0 stills | 212 | ~74,653 |
+| 2026-12-24 | ATHENA v2 six-way-tie ranked: Liam voice 191; 0 new stills (rank boards) | 191 | ~73,654 |
+| 2026-12-24 | KUBRICK Jake Ep 8 The staffer: Magellan narrator 141 + Liam (Jake line) 7, 1 take each; 5 new stills Nano Banana 2 (3 x 204 + 2 x 254 = 1,120, 50% MCP price); rigs/talk local (0), 0 LTX | 1,268 | ~68,573 |
+| 2026-12-25 | APOLLO v1 for Dec 26, lbo-debt ad (critic 82, posts Dec 26 12 PM; built a day early on a backlog day): Liam voice 191; 0 stills | 191 | ~74,462 |
+| 2026-12-25 | ATHENA v2 (Dec 26 buffer) midwest-top10: Liam voice 190; 0 new stills (tile maps) | 190 | ~73,464 |
+| 2026-12-25 | Bekir OK'd test: minimax-h3 768p 5 s, Jake snow run, against our LTX take of the same still (start frame) | 1,818 | 64,712 (measured after; ~1,015 more left the balance in the same window, not from this test) |
+| 2026-12-25 | KUBRICK Jake Ep 9 Fire drill: Magellan narrator 138 + Liam (Jake line) 11, 1 take each; 6 new stills Nano Banana 2.1 (3 x 204 + 254 + 2 x 102 = 1,070, 50% MCP price; 1 discounted image slot left); rigs/talk local (0), 0 LTX | 1,219 | ~67,354 |
+| 2026-12-26 | APOLLO | 0 | no build, Dec 26/27 V1 already scheduled |
+| 2026-12-26 | ATHENA v2 (Dec 27 buffer) mit-wrong: Liam voice 188; 0 new stills (rank + chat boards) | 188 | ~64,500 |
+| 2026-12-26 | ATHENA v2 (Dec 28, Bekir ask) georgetown-osu: Liam voice 190; 0 new stills | 190 | ~64,310 |
+| 2026-12-26 | Ep 10 Signing (Bekir: "make a full episode with the new engine"): 8 new stills Nano Banana 2.1, full price, no MCP discount left (2 x 611 + 4 x 305 + 458 + 204 = 3,104; the first two cost twice the estimate because the estimate had no reference images wired); Magellan 120 + Liam 17 + Elisabeth 8; snore + cheer sounds 7; all video on our own engine (0) | 3,256 | 59,503 (measured) |
+| 2026-12-26 | ATHENA v1 (Dec 28, Bekir ask) superday-ev-borrow: Liam voice 185; 0 new stills (typed quiz + chat boards) | 185 | 59,318 |
+| 2026-12-27 | KUBRICK Jake Ep 10 Signing (backup cut, social/vid/2026-12-28/ep10-signing-kubrick): Magellan narrator 113 + Liam (Jake line, v3 whisper) 29 + Emma (Priya line) 8, 1 take each; 4 new stills Nano Banana 2.1 (1 x 204 last discounted slot + 3 x 407 full price = 1,425); rigs/talk local (0), 0 LTX | 1,575 | ~62,950 |
+| 2026-12-27 | Ep 10 Signing, second round: head-on pen still 204; Magellan retake "Every pen hovers" (the first take sounded like "pans") 28. Episode total 3,488 | 232 | 58,900 (measured 07:45Z; ATHENA Dec 28 V1 185 is in it, another 186 is not in any row yet) |
+| 2026-12-27 | APOLLO | 195 | gs-md-10x, 1 Liam take |
+| 2026-12-27 | ATHENA v1 (Dec 29, Bekir ask) math-17x24: Liam voice 186; 0 new stills; fix round free (audio splice) | 186 | ~59,130 |
+| 2026-12-28 | KUBRICK Jake Ep 11 Saturday noon: 3 new stills Nano Banana 2.1 1K (two-shot with Maya ref 509 + 2 x 407) + 1 edit gemini-3.1-flash-lite (pigeon/muffin gone, 309); Magellan narrator 103 + Hailey (Maya line) 31 + Liam (Jake line) 14, 1 take each; rigs/talk local (0); 1 LTX take local, rejected (0). Over the ~1,300 target by 480 (the edit bought the pigeon jump cut after the free motion take failed) | 1,780 | 50,365 (measured 03:15Z, other bots' spend included) |
+| 2026-12-27 | HERMES (Bekir: spend leftover before the Dec 30 reset): Patriot + A-10 RANKED voice 324; January RANKED bank 16 scripts x 2 Liam takes ~6,100; series Ep 12-20 narration (Magellan) + 20 character lines, 2 takes each ~3,050 | ~9,470 | 47,311 left (measured 03:15Z Dec 28) |
+| 2026-12-28 | ATHENA v2b ib-pay-ladder: Liam voice 238; 0 new stills | 238 | ~47,000 |
+| 2026-12-29 | APOLLO | 0 | gs-bigten-vs-sec (Jan bank take) |
+| 2026-12-30 | ATHENA v2 gs-california: voice from HERMES bank (0); 0 stills | 0 | - |
+| 2026-12-31 | ATHENA v2: slot held by v2-sat, finance-pay parked to BANK; no voice | 0 | - |
+| 2027-01-01 | ATHENA v2 gs-illinois: jan bank voice (0); 4 typed boards, 0 stills | 0 | - |
+| 2027-01-01 | APOLLO | 0 | gs-tied-83 (Jan bank take 2) |

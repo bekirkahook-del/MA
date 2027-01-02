@@ -44,10 +44,15 @@ def paths(d):
 
 def build_id(d, spec):
     """Same spec + same voice = same build."""
-    h = hashlib.sha1(json.dumps({k: v for k, v in spec.items() if k not in ('credits', 'title')}, sort_keys=True).encode())
+    h = hashlib.sha1(json.dumps({k: v for k, v in spec.items() if k not in ('credits', 'title', 'own_brand', 'mna_prep')}, sort_keys=True).encode())   # posting-only keys stay out
     vo = os.path.normpath(os.path.join(d, (spec.get('voice') or {}).get('file') or 'vo.mp3'))
     if os.path.exists(vo):
         h.update(open(vo, 'rb').read())
+    for sh in spec.get('shots', []):   # Dec 30: redrawn boards kept the old id and inherited the old judge's score
+        for k in ('img', 'src'):
+            f = os.path.normpath(os.path.join(d, sh[k])) if sh.get(k) else None
+            if f and os.path.isfile(f):
+                h.update(hashlib.sha1(open(f, 'rb').read()).digest())
     return h.hexdigest()[:8]
 
 
@@ -143,7 +148,7 @@ def brief(d):
 
 # ---------------------------------------------------------------- state machine
 def _clock_left(d, now=None):
-    v = os.path.basename(d)
+    v = (re.match(r'v\d', os.path.basename(d)) or [''])[0]   # v2b / v1-math use their kind's slot
     m = re.search(r'(\d{4}-\d\d-\d\d)', d)
     if v not in SLOTS or not m:
         return ''
@@ -159,13 +164,36 @@ def _clock_left(d, now=None):
     return f'{left:.1f} h to the {SLOTS[v]} ET slot'
 
 
+def _slot_taker(d):
+    """Another folder of the same day + kind (v2 vs v2-sat) already holds the slot on every network
+    (Dec 31: ZEUS's v2 brief still read VOICE ~300 cr after v2-sat took 6 PM). Returns its name or ''."""
+    import schedule
+    base = os.path.basename(os.path.normpath(d))
+    kind = (re.match(r'v\d', base) or [''])[0]
+    if not kind:
+        return ''
+    par = os.path.dirname(os.path.normpath(d))
+    for g in sorted(glob.glob(os.path.join(par, kind)) + glob.glob(os.path.join(par, kind + '-*'))):
+        if os.path.normpath(g) == os.path.normpath(d):
+            continue
+        x = _load(os.path.join(g, 'posted.json'), {}) or {}
+        if not x.get('moved_to') and all(x.get(k) for k in schedule.nets_of(g)):
+            return os.path.basename(g)
+    return ''
+
+
 def status(d, analyze=None):
     """(stage, what to do, command)"""
     d, spec_p, spec, out = paths(d)
     me = 'python3 social/studio/vstudio'
     rel = os.path.relpath(d, os.path.normpath(os.path.join(HERE, '..', '..', '..')))
-    if _load(os.path.join(d, 'posted.json')):
-        return 'DONE', 'scheduled: ' + ', '.join(f'{k} {v}' for k, v in _load(os.path.join(d, 'posted.json')).items()), ''
+    ids = _load(os.path.join(d, 'posted.json'), {}) or {}
+    import schedule
+    if ids and all(ids.get(n) for n in schedule.nets_of(d)):
+        return 'DONE', 'scheduled: ' + ', '.join(f'{k} {v}' for k, v in ids.items()), ''
+    if ids:   # Dec 27: one id used to read as DONE, so a restart between creates left IG/FB unscheduled
+        net, what = schedule.next_step(d)
+        return 'POST', 'PART-SCHEDULED, finish it now: ' + what, f'{me} schedule {rel}'
     rep = os.path.join(d, 'report.md')
     if os.path.exists(rep) and re.search(r'\b(HELD|POSTED|SCHEDULED|DEFERRED)\b', open(rep).read()[:900]):
         return 'DONE', 'report.md closes this video', ''
@@ -174,6 +202,9 @@ def status(d, analyze=None):
     vo = os.path.normpath(os.path.join(d, spec['voice']['file']))
     words = os.path.normpath(os.path.join(d, spec['voice'].get('words') or 'words.json'))
     b = build_id(d, spec)
+    taker = '' if os.path.exists(os.path.join(d, 'builds.json')) else _slot_taker(d)
+    if taker:   # spend nothing on a slot that is already filled
+        return 'SLOT TAKEN', f'{taker} already holds this slot on every network. Buy no voice: park this spec for the next open slot (write BANK.md), or move it with schedule --date/--at once built', ''
     built = os.path.exists(out) and _load(os.path.splitext(out)[0] + '.report.json', {}).get('build') == b
     if not built:
         if analyze is None:
@@ -193,8 +224,11 @@ def status(d, analyze=None):
     if act == 'fix':
         fl = [f'{f["item"]} {f.get("t", "")}s {f.get("why", "")}' for j in judges_of(d, bid) for f in j.get('fails', [])]
         return 'FIX', why + '. Fix only these, touch nothing that passed: ' + '; '.join(fl)[:900], f'{me} build {rel}/spec.json'
+    if act == 'post' and _load(os.path.join(d, 'schedule.json')):
+        import schedule
+        return 'POST', f'{why}. ' + schedule.next_step(d)[1], f'{me} schedule {rel}'
     if act == 'post':
-        return 'POST', f'{why}. File: {os.path.relpath(os.path.join(os.path.dirname(out), "builds", bid + ".mp4"), os.path.dirname(os.path.dirname(os.path.dirname(HERE))))}. AI labels on, cover at 1000 ms, first comment mnaprep.com/play', f'{me} posted {rel} tiktok=<id> instagram=<id> facebook=<id>'
+        return 'POST', f'{why}. SCHEDULE NOW (Bekir, Dec 22: as soon as the judges pass, for the slot time; do not wait). File: {os.path.relpath(os.path.join(os.path.dirname(out), "builds", bid + ".mp4"), os.path.dirname(os.path.dirname(os.path.dirname(HERE))))}. AI labels on, cover at 1000 ms, first comment = the caption link. Host it, then {me} schedule {rel} --media <url> prints each call', f'{me} schedule {rel} --media <hosted url>'
     return 'HOLD', why + ': do not post. Write report.md with the word HELD and a REEVALUATIONS.md entry', ''
 
 
@@ -214,3 +248,31 @@ def posted(d, pairs):
     p = os.path.join(d, 'posted.json')
     json.dump({**_load(p, {}), **ids}, open(p, 'w'), indent=1)
     return ids
+
+
+
+
+def ahead(root, start, days=3):
+    """Which of the next `days` dates already have V1/V2 scheduled on all their networks (posted.json).
+    Returns [(date, kind, 'done'|'part'|'built'|'brief'|'none')]. APOLLO/ATHENA read it first:
+    'done' = skip; anything else = the next D-1 buffer to build (Dec 26: Dec 26+27 V1 were done, no build)."""
+    import datetime as _dt, schedule
+    d0 = _dt.date.fromisoformat(start)
+    out = []
+    for i in range(days):
+        day = (d0 + _dt.timedelta(days=i)).isoformat()
+        for kind in ('v1', 'v2'):
+            f = os.path.join(root, day, kind)
+            ids = _load(os.path.join(f, 'posted.json'), {})
+            nets = schedule.nets_of(f)
+            n = sum(1 for k in nets if ids.get(k))
+            sib = [_load(os.path.join(g, 'posted.json'), {}) for g in sorted(glob.glob(f + '-*'))]   # Dec 27: two bots, one slot
+            if any(all(x.get(k) for k in nets) and not x.get('moved_to') for x in sib): st = 'done'
+            elif ids.get('moved_to'): st = 'moved->' + ids['moved_to']   # Dec 27: md-10x built for Dec 29, slot taken, posted Dec 30
+            elif n == len(nets): st = 'done'
+            elif n: st = 'part'
+            elif os.path.exists(os.path.join(f, 'builds.json')): st = 'built'
+            elif os.path.exists(os.path.join(root, day, 'brief.md')): st = 'brief'
+            else: st = 'none'
+            out.append((day, kind, st))
+    return out

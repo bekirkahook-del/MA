@@ -1,0 +1,186 @@
+{
+ "key": "list-sat",
+ "format": "list",
+ "layout": "table",
+ "hook": "BUSINESS SCHOOLS WITH THE HIGHEST SAT",
+ "title": "<em>Highest SAT</em> Business Schools",
+ "titleSize": 68,
+ "subtitle": "Top 50 only, sorted by the low end of the SAT range",
+ "cols": [
+  "School",
+  "SAT range",
+  "Tuition",
+  "U.S. News rank"
+ ],
+ "bigCol": 0,
+ "rows": [
+  {
+   "rank": 1,
+   "logo": "mit.edu",
+   "name": "MIT",
+   "sub": "Sloan",
+   "cells": [
+    "1520–1580",
+    "$67,140",
+    "#2"
+   ]
+  },
+  {
+   "rank": 2,
+   "logo": "upenn.edu",
+   "name": "Penn",
+   "sub": "Wharton",
+   "cells": [
+    "1510–1570",
+    "$73,978",
+    "#1"
+   ]
+  },
+  {
+   "rank": 3,
+   "logo": "cmu.edu",
+   "name": "Carnegie Mellon",
+   "sub": "Tepper",
+   "cells": [
+    "1500–1570",
+    "$70,816",
+    "#6 (tied)"
+   ]
+  },
+  {
+   "rank": 4,
+   "logo": "rice.edu",
+   "name": "Rice",
+   "sub": "Jones",
+   "cells": [
+    "1500–1570",
+    "$70,720",
+    "#20 (tied)"
+   ]
+  },
+  {
+   "rank": 5,
+   "logo": "wustl.edu",
+   "name": "WashU",
+   "sub": "Olin",
+   "cells": [
+    "1490–1550",
+    "$72,722",
+    "#12 (tied)"
+   ]
+  },
+  {
+   "rank": 6,
+   "logo": "stern.nyu.edu",
+   "name": "NYU",
+   "sub": "Stern",
+   "cells": [
+    "1480–1560",
+    "$68,576",
+    "#4 (tied)"
+   ]
+  },
+  {
+   "rank": 7,
+   "logo": "cornell.edu",
+   "name": "Cornell",
+   "sub": "Dyson",
+   "cells": [
+    "1480–1560",
+    "$74,970",
+    "#6 (tied)"
+   ]
+  },
+  {
+   "rank": 8,
+   "logo": "usc.edu",
+   "name": "USC",
+   "sub": "Marshall",
+   "cells": [
+    "1460–1550",
+    "$77,336",
+    "#11"
+   ]
+  },
+  {
+   "rank": 9,
+   "logo": "emory.edu",
+   "name": "Emory",
+   "sub": "Goizueta",
+   "cells": [
+    "1460–1550",
+    "$71,448",
+    "#15 (tied)"
+   ]
+  },
+  {
+   "rank": 10,
+   "logo": "nd.edu",
+   "name": "Notre Dame",
+   "sub": "Mendoza",
+   "cells": [
+    "1450–1540",
+    "$69,794",
+    "#15 (tied)"
+   ]
+  },
+  {
+   "rank": 11,
+   "logo": "bc.edu",
+   "name": "Boston College",
+   "sub": "Carroll",
+   "cells": [
+    "1430–1540",
+    "$76,424",
+    "#24 (tied)"
+   ]
+  },
+  {
+   "rank": 12,
+   "logo": "northeastern.edu",
+   "name": "Northeastern",
+   "sub": "D'Amore-McKim",
+   "cells": [
+    "1430–1530",
+    "$72,700",
+    "#50 (tied)"
+   ]
+  },
+  {
+   "rank": 13,
+   "logo": "bu.edu",
+   "name": "Boston University",
+   "sub": "Questrom",
+   "cells": [
+    "1420–1530",
+    "$74,594",
+    "#33 (tied)"
+   ]
+  },
+  {
+   "rank": 14,
+   "logo": "case.edu",
+   "name": "Case Western",
+   "sub": "Weatherhead",
+   "cells": [
+    "1420–1530",
+    "$72,106",
+    "#39 (tied)"
+   ]
+  },
+  {
+   "rank": 15,
+   "logo": "tulane.edu",
+   "name": "Tulane",
+   "sub": "Freeman",
+   "cells": [
+    "1420–1510",
+    "$75,134",
+    "#39 (tied)"
+   ]
+  }
+ ],
+ "source": "U.S. News 2027 Best Undergraduate Business Programs, table via Poets&Quants, Sept 23, 2026: https://poetsandquants.com/2026/09/23/u-s-news-2027-best-undergrad-business-schools-ranking-wharton-reclaims-the-solo-crown/3/",
+ "sourceLine": "U.S. News 2027 undergrad business rank, SAT and out-of-state tuition (via Poets&Quants, Sept 2026). SAT = middle 50%. Schools that don't report it are left out.",
+ "caption": "The business schools with the highest SAT scores. Would yours get you in?\n\n#sat #businessschool #college #finance"
+}

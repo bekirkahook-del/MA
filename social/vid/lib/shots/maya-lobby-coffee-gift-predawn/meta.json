@@ -1,0 +1,27 @@
+{
+ "name": "maya-lobby-coffee-gift-predawn",
+ "tags": [
+  "maya",
+  "nurse",
+  "scrubs",
+  "coat",
+  "lobby",
+  "bank",
+  "coffee",
+  "gift",
+  "box",
+  "christmas",
+  "night",
+  "predawn",
+  "girlfriend"
+ ],
+ "jake": false,
+ "note": "Ep6 s05: Maya in the bank lobby with coffee and the watch box, walks in and smiles",
+ "frames": 99,
+ "source": "../2026-12-24/ep6-quick-question/shots/s05",
+ "prompt": "Pixar 3D animated film still at night before dawn, inside a grand marble bank building lobby with tall dark night windows, medium close-up of Maya, a young woman in her twenties with long dark wavy hair and warm brown skin, wearing light blue nurse scrubs under an open dark navy winter coat, holding two paper coffee cups in one hand and a small wrapped gift box with a red ribbon in the other, a warm hopeful smile, soft warm lobby lights, dark night outside, she fills the frame, Every person in the scene is a Pixar 3D animated cartoon character, no text",
+ "motion": "Maya lifts the small gift box a little toward the camera and smiles warmly, steady camera",
+ "kind": "ltx",
+ "jake_id": 0.552,
+ "added": "2026-12-23"
+}

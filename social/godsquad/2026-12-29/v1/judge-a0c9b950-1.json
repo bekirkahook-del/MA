@@ -1,0 +1,11 @@
+{
+ "fails": [
+  {
+   "item": "C4",
+   "t": 15.8,
+   "why": "the Jake: any tips? / MD: grind. card has a stray orphan word Read under the punchline"
+  }
+ ],
+ "best": "10.0 s: big yellow $1.6M MD card with source, right after the ~$160K card; numbers match the source",
+ "worst": "15-16.5 s: MD: grind. punchline is a flat text card with the stray Read label"
+}

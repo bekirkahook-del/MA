@@ -1,0 +1,20 @@
+{
+ "draft": false,
+ "score_max": 100,
+ "fails": [],
+ "warns": [
+  {
+   "item": "F1",
+   "msg": "hook card \"5 business schools 1 rank guess which\" is not what the voice says",
+   "fix": "same words on screen and in the voice (Dec 14)"
+  }
+ ],
+ "auto": [
+  "hook card at 0.00s moved to y=1030-1311 (ended at y=1581)",
+  "shot 0 (frozen-finger-raised.jpg) face kept clear: frame [1.18, 0.963], open zoom [1.42, 1.0, 0.508, 1.3]"
+ ],
+ "length": 29.1,
+ "words": 62,
+ "voice_credits_est": null,
+ "secs": 0.3
+}

@@ -1,0 +1,16 @@
+{
+ "fails": [
+  {
+   "item": "C1",
+   "t": 8.3,
+   "why": "fictional chip covers the top of the U.S. NEWS 2027 heading during the board punch-ins, 8.3-19.7 s"
+  },
+  {
+   "item": "A1",
+   "t": 21.4,
+   "why": "VO says fifteenth but no T-15 shown on screen"
+  }
+ ],
+ "best": "9-19.7 s T-6 rows turn red one at a time, then #11 USC yellow",
+ "worst": "chip clipping the heading during the reveal"
+}

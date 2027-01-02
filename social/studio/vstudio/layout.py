@@ -18,7 +18,13 @@ W, H = gfx.W, gfx.H
 HERE = os.path.dirname(os.path.abspath(__file__))
 FACES_JSON = os.path.normpath(os.path.join(HERE, '..', '..', 'vid', 'lib', 'jake', 'faces.json'))
 UI_BOTTOM = 1430      # TikTok/Reels draw the username, caption and nav below this
-CAP_BAND = {'lower': (1240, 1352), 'top': (205, 317)}
+CAP_BAND = {'lower': (1240, 1352), 'top': (205, 317), 'mid': (945, 1057)}
+
+
+def cap_order(pref):
+    """Where captions go, best place first. A shot can ask for its own ("cap_zone"): Ep 10, Dec 27, two faces in one
+    frame, and the lower band ran across the sleeping one (judge C1)."""
+    return (pref,) + tuple(z for z in ('lower', 'top') if z != pref)
 CAPS_FREE_MAX = 1240  # a caps_free chip ends above the caption line
 FACE_TOP = 100        # brow line never higher than this (eyes then sit well under the app's top bar)
 MAX_FRAME = 1.4       # tightest re-crop of a still: 1536x2752 source stays sharp to about 1.42x
@@ -158,7 +164,7 @@ def obstacles(t0, t1, cards, caps, cap_pref='lower'):
             continue
         busy = {z for x, y, z, h in low_busy if x < b and y > a}
         busy |= {'lower'} if busy & {'low', 'under'} else set()
-        order = ('top', 'lower') if cap_pref == 'top' else ('lower', 'top')
+        order = cap_order(cap_pref)
         z = next((z for z in order if z not in busy and not (z == 'top' and 'center' in busy)), None)
         if z:
             y0, y1 = CAP_BAND[z]
@@ -295,10 +301,10 @@ def auto(shots, bounds, cards, caps, cap_pref='lower'):
             cards[i] = (s, e, kind, q)
             notes.append(f'{kind} card at {s:.2f}s {n}')
     for k, sh in enumerate(shots):
-        obs = obstacles(bounds[k], bounds[k + 1], cards, caps, cap_pref)
+        obs = obstacles(bounds[k], bounds[k + 1], cards, caps, shots[k].get('cap_zone') or cap_pref)
         if info(sh) and overlaps(sh, bounds[k], bounds[k + 1], obs) and \
                 lower_cards(cards, bounds[k], bounds[k + 1]):
-            obs = obstacles(bounds[k], bounds[k + 1], cards, caps, cap_pref)
+            obs = obstacles(bounds[k], bounds[k + 1], cards, caps, shots[k].get('cap_zone') or cap_pref)
         n = solve(sh, bounds[k], bounds[k + 1], obs, first=k == 0)
         if n:
             notes.append(f'shot {k} ({os.path.basename(sh.get("img") or sh.get("src") or "")}) {n}')

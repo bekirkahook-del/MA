@@ -1,4 +1,4 @@
-/* Video mini-lessons (Investment Banking, Private Equity, Public Markets).
+/* Video mini-lessons, on all 9 tracks (TRACKS below).
    Before each level: an optional video card (player left, what the level covers right), then the normal brief + drill.
    Once watched or skipped, the brief shows a "Video lesson" row so it can be rewatched any time.
    After the last level of the track: a short congrats video under the results.
@@ -6,7 +6,7 @@
    Wraps window.showBrief (outermost), never edits lessons.js. Watched state is per-browser (localStorage). */
 (function () {
   "use strict";
-  var MAN = null, TRACK = null, cur = null, LAST = -1, TRACKS = { ib: 1, pe: 1, pm: 1 };
+  var MAN = null, TRACK = null, cur = null, LAST = -1, TRACKS = { f: 1, b: 1, t: 1, x: 1, ib: 1, pe: 1, pm: 1, rx: 1, mc: 1 };
   var KEY = "ma-vlesson";
   function seen() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
   function mark(k) { try { var s = seen(); s[k] = Date.now(); localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
@@ -17,6 +17,7 @@
       .then(function (j) { MAN = j || {}; cb(MAN); }).catch(function () { MAN = {}; cb(MAN); });
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function plain(h) { var t = document.createElement("textarea"); t.innerHTML = h; return t.value; } /* level names can hold &amp; */
   function fmt(sec) { sec = Math.round(sec); return Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2); }
   var DUR = {}; /* url -> seconds, filled as videos load */
 
@@ -76,8 +77,12 @@
     ".vl-card{display:flex;flex-direction:column;gap:0}.vl-info{display:contents}",
     ".vl-card>.vl-frame{order:1;width:100%;max-width:270px;margin:4px auto 0}.vl-frame video{max-height:54vh}",
     "#panel .vl-info .sub{margin-bottom:12px}.vl-cover-list{display:none}",
-    ".vl-facts{order:2;justify-content:center;margin-top:14px}",
-    ".vl-acts{order:3;padding-top:16px;flex-direction:column;align-items:stretch;gap:2px}.vl-acts .btn{width:100%}",
+    /* Dec 28, 2026: on a 390x664 in-app screen "Start the lesson" sat at y=617, under the cookie banner, and "Skip video"
+       was below the fold (Dec 27: 8 auto-opened Level 1, 0 plays). Buttons now come right after the video, and the video
+       is capped lower on short screens so they stay in view. */
+    ".vl-facts{order:3;justify-content:center;margin-top:10px}",
+    ".vl-acts{order:2;padding-top:14px;flex-direction:column;align-items:stretch;gap:2px}.vl-acts .btn{width:100%}",
+    "@media (max-height:760px){.vl-frame video{max-height:44vh}}",
     ".vl-congrats{grid-template-columns:1fr;text-align:center}.vl-congrats .vl-frame{max-width:200px;margin:0 auto}}",
     "@media (prefers-reduced-motion:reduce){.vl-spin{animation:none}.vl-play,.vl-cover{transition:none}}"
   ].join("");
@@ -141,11 +146,11 @@
   /* The pre-level video card. o: {tr, i, url, go(skipped)} */
   function card(o) {
     var tr = o.tr, i = o.i, lv = (tr.levels && tr.levels[i]) || {}, n = tr.levels ? tr.levels.length : 0;
-    var title = lv.n || "Video lesson", tps = topics(lv), dn = drillN(tr), pn = passOf(tr);
+    var title = plain(lv.n || "Video lesson"), sub = plain(lv.sub || ""), tps = topics(lv), dn = drillN(tr), pn = passOf(tr);
     var html = '<div class="vl-card">' + player(o.url, title) +
       '<div class="vl-info">' +
         '<div class="label">' + esc((tr.name || "Lesson") + " · Level " + (i + 1) + (n ? " of " + n : "")) + '</div>' +
-        '<h2>' + esc(title) + '</h2>' + (lv.sub ? '<p class="sub">' + esc(lv.sub) + '</p>' : '') +
+        '<h2>' + esc(title) + '</h2>' + (sub ? '<p class="sub">' + esc(sub) + '</p>' : '') +
         (tps.length ? '<ul class="vl-cover-list">' + tps.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + '</ul>' : '') +
         '<div class="vl-facts"><span class="vl-fact" id="vlFactV">' + IC_CLOCK + '<span>Video' + (DUR[o.url] ? " · " + fmt(DUR[o.url]) : "") + '</span></span>' +
           (dn ? '<span class="vl-fact">' + IC_Q + '<span>' + dn + ' questions' + (pn ? " · " + pn + " to clear" : "") + '</span></span>' : '') + '</div>' +
@@ -154,6 +159,7 @@
       '</div></div>';
     openPanel(html);
     var panel = document.getElementById("panel"); panel.classList.add("vl-panel");
+    if (typeof lvChrome === "function") lvChrome(tr, function () { try { v.pause(); } catch (e) {} if (o.back) o.back(); else backToTrack(tr); }, o.back ? "Level " + (i + 1) + " briefing" : tr.name);
     var fr = panel.querySelector(".vl-frame"), go = document.getElementById("vlGo"), sk = document.getElementById("vlSkip"), fv = document.getElementById("vlFactV");
     var v = wire(fr, o.url, {
       dur: function (d) { if (fv) fv.lastChild.textContent = "Video · " + fmt(d); },
@@ -166,7 +172,7 @@
       err: function () { if (sk) sk.hidden = true; }
     });
     fr.querySelector(".vl-cover").focus();
-    function leave(skip) { try { v.pause(); } catch (e) {} unwide(); o.go(skip); }
+    function leave(skip) { if (skip) evt("vlesson_skip"); try { v.pause(); } catch (e) {} unwide(); o.go(skip); }
     if (go) go.onclick = function () { leave(false); };
     if (sk) sk.onclick = function () { leave(true); };
   }
@@ -185,14 +191,16 @@
   if (typeof prev !== "function") return;
   window.showBrief = function (tr, i) {
     var self = this, args = arguments;
+    window.MAVlRow = null;
     if (!tr || !TRACKS[tr.id]) { cur = null; TRACK = null; return prev.apply(self, args); }
     TRACK = tr.id; cur = i; LAST = tr.levels ? tr.levels.length - 1 : -1;
     var k = TRACK + ":" + i, TR = TRACK;
     load(function (m) {
       var url = m[TR] && m[TR][String(i + 1)];
       if (!url) return prev.apply(self, args);
-      function brief() { prev.apply(self, args); if (TRACK === TR && cur === i) addRow(tr, i, url, show); }
-      function show() { card({ tr: tr, i: i, url: url, go: function () { mark(k); brief(); } }); }
+      function row() { if (TRACK === TR && cur === i) addRow(tr, i, url, function () { show(brief); }); }
+      function brief() { prev.apply(self, args); row(); window.MAVlRow = row; } /* js/lessons.js calls this when Back lands on step 1 again */
+      function show(back) { card({ tr: tr, i: i, url: url, back: back, go: function () { mark(k); brief(); } }); }
       if (seen()[k]) return brief();
       evt("vlesson_open"); show();
     });

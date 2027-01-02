@@ -1,0 +1,26 @@
+{
+ "ep": 18,
+ "slug": "covered",
+ "hook_card": "POV: you think you're getting fired.",
+ "narration": "Behind the frosted glass, a thunderstorm moves across the savanna. The bullpen pretends to type. He braces to be fired. Nothing happens. File history: every comment turned. Every deck sent. By Priya. The pack, it turns out, protects its own. Quietly.",
+ "lines": [
+  {
+   "who": "jake",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "Priya, I don't know how to thank..."
+  },
+  {
+   "who": "priya",
+   "voice_id": "dmWfLQZJq7wNPv9WmtiM",
+   "text": "Don't make me regret it."
+  },
+  {
+   "who": "jake",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "Noted. Forever."
+  }
+ ],
+ "narrator_voice_id": "CJlEMfhTiz6ruIfdcWB8",
+ "caption_question": "who's covered for you when you messed up?",
+ "status": "pre-written + pre-voiced Dec 27 by HERMES (Bekir ask). KUBRICK: shot list, stills, build, ratchet as usual; rewrite freely if a better joke lands (then record again)."
+}

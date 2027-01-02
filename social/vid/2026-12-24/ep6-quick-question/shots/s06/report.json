@@ -1,0 +1,83 @@
+{
+ "stills": [
+  {
+   "cand": "c0.png",
+   "strength": 1.0,
+   "seed": 1,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a person's hand holding a small black box with a red ribbon tied around it. Inside the box, there is a wristwatch with a white face and black ha",
+   "pass": true
+  },
+  {
+   "cand": "c1.png",
+   "strength": 1.0,
+   "seed": 2,
+   "text": [],
+   "real_ratio": 0.0,
+   "jake_face": {},
+   "caption": "The image shows a person's hand holding a small black box with a red ribbon tied around it. Inside the box, there is a wristwatch with a white face and black ha",
+   "pass": true
+  }
+ ],
+ "still_scores": [
+  {
+   "file": "c0.png",
+   "aes": 5.425,
+   "clip": 0.33,
+   "text": 0.01,
+   "jake": 0.0,
+   "dupes": 0,
+   "score": 4.555
+  },
+  {
+   "file": "c1.png",
+   "aes": 5.63,
+   "clip": 0.271,
+   "text": 0.02,
+   "jake": 0.0,
+   "dupes": 0,
+   "score": 4.022
+  }
+ ],
+ "still_pick": {
+  "file": "c0.png",
+  "aes": 5.425,
+  "clip": 0.33,
+  "text": 0.01,
+  "jake": 0.0,
+  "dupes": 0,
+  "score": 4.555
+ },
+ "takes": [
+  {
+   "file": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep6/social/vid/2026-12-24/ep6-quick-question/shots/s06/take-7.raw.mp4",
+   "aes": 5.22,
+   "clip": 0.306,
+   "text": 0.14,
+   "jake": 0.0,
+   "dupes": 0,
+   "warp": 0.71,
+   "drift": 0.0,
+   "blob": 0.046,
+   "eyes": 0.0,
+   "score": 3.459,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep6/social/vid/2026-12-24/ep6-quick-question/shots/s06/take-7.raw.mp4",
+  "aes": 5.22,
+  "clip": 0.306,
+  "text": 0.14,
+  "jake": 0.0,
+  "dupes": 0,
+  "warp": 0.71,
+  "drift": 0.0,
+  "blob": 0.046,
+  "eyes": 0.0,
+  "score": 3.459,
+  "pass": true
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "draft": false,
+ "score_max": 100,
+ "fails": [],
+ "warns": [
+  {
+   "item": "B3",
+   "msg": "same opening still as 2026-12-22/v2 (professor-bold-dorm.jpg): the covers look identical in the feed",
+   "fix": "open on another face"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 5.7s to 8.5s (2.8s, \"Third: middle market. Five hundred K.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 8.5s to 11.2s (2.7s, \"Second: bulge bracket. Five eighty.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 11.2s to 14.4s (3.2s, \"First: the ee-leet boutique. Six sixty.\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "E1",
+   "msg": "nothing new on screen from 17.3s to 20.7s (3.4s, \"First-year associates too: four hundred vers\")",
+   "fix": "add a cut or a \"punch\" on the key word in there"
+  },
+  {
+   "item": "F1",
+   "msg": "hook card \"660k vs 580k guess which bank pays more\" is not what the voice says",
+   "fix": "same words on screen and in the voice (Dec 14)"
+  }
+ ],
+ "auto": [
+  "hook card at 0.00s moved to y=1030-1311 (ended at y=1581)",
+  "text card at 20.67s moved to y=1107-1240 (ended at y=1328)",
+  "shot 0 (professor-bold-dorm.jpg) face kept clear: frame [1.06, 0.943], open zoom [1.53, 1.0, 0.521, 1.3]",
+  "shot 1 (smug-typing-again.jpg) face kept clear: frame [1.24, 0.99]",
+  "shot 9 (cheer-dorm-fistpump.jpg) face kept clear: frame [1.06, 0.998]",
+  "shot 10 (cheer-dorm-fistpump.jpg) face kept clear: frame [1.08, 0.932]"
+ ],
+ "length": 29.1,
+ "words": 70,
+ "voice_credits_est": null,
+ "secs": 0.3
+}

@@ -1,0 +1,21 @@
+{
+ "name": "jake-run-snow-street-flowers-bright",
+ "tags": [
+  "street",
+  "snow",
+  "run",
+  "flowers",
+  "late",
+  "bright",
+  "evening"
+ ],
+ "jake": true,
+ "note": "Ep 7: low-angle run toward camera, lit festive street",
+ "frames": 55,
+ "source": "../2026-12-25/ep7-bathroom-turn/shots/s04",
+ "prompt": "brightly lit festive New York street in the evening with warm shop windows and holiday lights, low-angle shot of Jake, a young man in a navy suit and coat with messy dark-brown hair and a big round red nose, running toward the camera holding a bouquet of flowers, laptop bag on his hip, snow falling",
+ "motion": "Jake keeps running toward the camera, his coat and tie flapping, the laptop bag bouncing, snowflakes falling past, the camera tracks backward low in front of him, continuous forward motion",
+ "kind": "ltx",
+ "jake_id": 0.786,
+ "added": "2026-12-24"
+}

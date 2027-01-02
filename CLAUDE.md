@@ -2,9 +2,13 @@
 
 Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, short casual answers, tables and numbers.
 
+**GROUND RULES (Bekir, Dec 22, 2026): read `social/godsquad/GROUNDRULES.md` first, every session, every business. Never idle: work the top of `social/godsquad/BACKLOG.md`.**
+
+**SHARED CALENDAR AND LIMITS: read `social/godsquad/SHARED.md` before you post, email or queue a site update for BlueChip, MA or TikTok.** Slots, email caps, update limits and which business owns which account. Lines marked PROPOSED are not approved.
+
 ## STANDING PERMISSION (Bekir, Nov 25, 2026, supersedes every older "ask first" line below)
 - **Never ask Bekir to approve anything, except sending email from Gmail.** Websites, crawling, actions on his computer, file changes, installs, scheduled tasks, staging, bots: all pre-approved. Just do it.
-- **Email:** the bots send their scheduled emails on their own, Mon-Fri at 12:00pm ET (inside the 9am-4pm window). When Bekir asks Claude to write an email himself, Claude comes back and asks one short question: "draft or send?". Nothing else about email changes.
+- **Email:** the bots send their scheduled emails on their own, Mon-Fri starting at 11:00am ET (Bekir, Dec 29, 2026: "every email goes out at 11 a.m."; inside the 9am-4pm window). When Bekir asks Claude to write an email himself, Claude comes back and asks one short question: "draft or send?". Nothing else about email changes.
 - **Deploys are pre-approved too,** but keep Bekir's cap: max 2 deploys per ET day (`tools/deploy.sh` enforces it), batch everything staged into one deploy, and tell him after it ships what went live and the credits used.
 - **Not waived (these are about other people or safety, not about asking him):** the email safety rules (one email per org, 2 per school, 9/day, opt-out line, mailing address, no repeat clubs), never print secrets, never invent numbers/quotes/experiences, never add anything to the Home page unless he asks, no crawling past what WebFetch allows or copying competitors' content, and Claude does not type his passwords or create accounts in his name.
 - **Bekir, Dec 9: "allow everything never ask."** Same as above, stronger: do it, don't ask. (Email sending from Gmail still gets the one "draft or send?" question; the safety rules above still hold.)
@@ -66,15 +70,38 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 ## PS2 skits dropped (Bekir, Dec 9, 2026)
 - **No more PS2-style videos, ever** ("they are horrible"). The blocky low-poly engine (`social/studio/ps2/`, `social/gen/jake/`) and the "PS2 skit bot" scheduled task (turned off Dec 9) are retired. Character videos only in the Pixar-style 3D look. Full rule at the top of `social/DAILY.md`.
 
+## Jake analyst series scrapped (Bekir, Dec 27, 2026)
+- **"I want to completely scrap that whole series."** No more "First-Year Analyst" episodes or Jake-at-the-office stories, ever. KUBRICK's daily task is off and stays off. Beats every line that calls the series daily or promised.
+- **"You need to be always looking at what's viral, what makes us viral ... based off of the performance of other videos ... you make all the decisions."** What to post is decided by the numbers: `social/godsquad/VIRAL.md` (what won, what lost, the current format, the weekly loop). Never ask Bekir to pick.
+
+## Daily list post (Bekir, Dec 28, 2026)
+- **"Do one of these a day from now on" / "Similar ideas":** at least one 2-slide LIST photo post every day (our New York cover + ranked table, like the 57-school top-50 list), school/career ranking ideas, real sourced numbers. Rule lives in `social/godsquad/VIRAL.md` STANDING ORDER; ORDERS may go higher (2/day now), never lower.
+
+## The cover and the countdown (Bekir, Dec 28, 2026)
+- **"Same backdrop for every single video" / "Don't make it a real pic" / "Made by u":** every cover uses `social/gen/city/nyc.jpg`, our own 3D New York (code in `social/gen/city/`). No photos, no AI credits, no old `jpm.png`.
+- **"1 by 1, 25 to 1, post for each school":** 25 two-slide posts (cover + octagon chart), one a night at 10:35 PM ET, Jan 2 (#25) to Jan 26 (#1). Details in `social/godsquad/VIRAL.md`.
+
+## Which network (Bekir, Dec 31, 2026)
+- **Instagram (@mnaprep) = only posts that tie to M&A Prep** ("5 Excel shortcuts" yes, "top 5 stock chart terms" no). General finance posts go to TikTok and Facebook. **Facebook: "just literally post everything."** Code: `networks()` in `social/studio/copygate.py`, spec flag `"mna_prep": false`. Full rule: `social/godsquad/VIRAL.md`.
+
+## Hook slide first (Bekir, Dec 29, 2026)
+- **"Remember to keep that first slide the hook slide, as we have done for all of our carousels from now on ... for carousels that rank things like this."** Slide 1 of every ranking carousel = the New York cover with the green ALL CAPS title, on TikTok, IG and FB. Charts and maps start on slide 2. When showing Bekir a finished carousel, send slide 1 too. Test: `tests/hookslide.test.mjs`.
+- **State maps:** the hook slide says COLLEGE ("Mention college in the title slide"): THE COLLEGE WHERE X MAJORS MAKE THE MOST IN EACH STATE. Ohio is always Ohio State ("Make Ohio b osu"), starred, with the real top Ohio school named on the slide.
+
+## Bekir's idea drops (Bekir, Dec 28, 2026)
+- **"I will frequently send u ideas like this"** (a screenshot of someone's post). It means: make OUR OWN version as its own separate post, in our look, with our own sourced numbers. Never copy their numbers, text or logo, and never restyle the post already in progress.
+- **"Always table new ideas for after current idea that is being workshopped."** Finish and queue the current post first. New ideas go to the top of `social/godsquad/BACKLOG.md`, then get done next.
+- **His own rankings:** "make your own list, don't quote anyone", "quote statistics and reasoning". Our formula is called the YASR algorithm (`social/rankings/ourtop50.py`): raw public numbers only, no other ranking named, last slide shows the weights and why.
+
 ## God Squad (Bekir, Dec 9, 2026)
-- **"The God Squad"** = 6 scheduled bots that make the 2 daily Pixar-style videos: ZEUS (3:47 AM writers' room), APOLLO (4:37 AM video 1, Jake story, ~12 PM), ATHENA (5:07 AM video 2, RANKED/market, ~6 PM), ARGUS (10:41 AM blind judge, holds anything under 80), HERMES (9:53 PM numbers + lessons), HEPHAESTUS (Sun 1:23 PM code upgrade). Playbook: `social/godsquad/README.md`. Credit rule: daily allowance = (left - 15,000) / days to reset.
+- **"The God Squad"** = 6 scheduled bots that make the 2 daily Pixar-style videos: ZEUS (3:47 AM writers' room), APOLLO (4:37 AM video 1, school RANKED, 12 PM), ATHENA (5:07 AM video 2, pay/money ranking, 6 PM), ARGUS (10:41 AM blind judge, holds anything under 80), HERMES (9:53 PM numbers + lessons), HEPHAESTUS (Sun 1:23 PM code upgrade). Playbook: `social/godsquad/README.md`. Credit rule: daily allowance = (left - 15,000) / days to reset.
 - **Bekir, Dec 9: "u will never talk to me about these agents u will do it all by urself."** Never report God Squad runs, problems or fixes to Bekir. Bots send no notifications and no summaries to him; they log to `social/godsquad/` and fix things themselves (later Claude sessions included).
 
 ## Never email (Bekir, Nov 29, 2026)
 - **Never email Hadi (tazetrick@gmail.com), Arthur Peron (arthurlouisperon@gmail.com), Nicolas Abdallah (nicea777@outlook.com)** (added to `mailoff` and `outreach-suppressed.json` on Nov 29, 2026). Covers bots, discount emails, bumps, everything.
 
-## SEO index rule (Nov 29, 2026)
-- Only the 221 `*-investment-banking` school pages stay indexable. The 840 school `*-private-equity`, `*-hedge-funds`, `*-consulting` and `*-sales-and-trading` school pages are `noindex, follow` and out of `sitemap.xml` (they were ~52-56% identical to each other and got no Google visits). Keep them that way after any guide regeneration. Next step: deepen the top IB school pages with sourced facts, never invented ones.
+## SEO index rule (Nov 29, 2026; pages cut Dec 29, 2026)
+- **Bekir, Dec 29: "cut the weakest school pages now".** The 840 school `*-private-equity`, `*-hedge-funds`, `*-consulting` and `*-sales-and-trading` pages are off the site: `_redirects` forces each one (`301!`) to that career's main guide. The files stay in the repo because `tools/deploy.sh` refuses mass deletes; the hub, site search and bots skip them. Never bring them back or rebuild them (`tests/schoolcut.test.mjs`). The 210 `*-investment-banking` school pages stay indexable. Next step: deepen them with sourced facts, never invented ones.
 - Sign-up wall (`js/gate.js`): reads `utm_source` / `utm_campaign` and shows "From the video: <topic>"; app shows blurred behind the wall; new sign-ups get a one-time recruiting-timeline card (same dates as /tools/recruiting-timeline-calculator/).
 
 ## Gap Finder (Dec 7, 2026)
@@ -108,3 +135,22 @@ Owner: Bekir Kahook (Ohio State finance student). Wants things done for him, sho
 - 69 pages, one build: `python3 guides/_src/career_build.py --date YYYY-MM-DD`, then `career_links.py` (same folder), `tools/calcs_inject.py`, `tools/toc.py`, `guides/_src/descfix.py`, OG images (`node guides/_src/og.js <slug>`), `tools/shop_build.py --offline`, `tools/guides_hub.py`, `tools/guideidx.py`, `tools/seo_boost.py`, `tools/llms_build.py`.
 - Every pay figure and date has its link in the page's Sources. No source = not on the page. Firm dates change each cycle: refresh the firm pages in January, June and September.
 - Openings tables on these pages update from `data/wire.json` on main without a deploy (`js/openings.js`).
+
+## No chores for Bekir (Bekir, Dec 24, 2026)
+- **"Never ask me to do some bullshit like that again."** Never hand Bekir manual setup steps (re-save keys, edit network secrets, install extensions, restart apps, run prompts). Find a path that uses what the apps already have (e.g. DueBack's Twilio keys live in Vercel: the `sms-check` cron uses them and saves results to Supabase `ops_checks`).
+
+## Google visitors read whole guides + school pay data (Dec 29, 2026)
+- `js/grow.js`: search and AI visitors and their crawlers (`fromSearch()`) never get the halfway guide gate; everyone else does. Never add `isAccessibleForFree: false`. (The Nov 25 traffic fall was mainly a site-wide ranking cut the day after the November core update, not the gate; no manual penalty, checked Dec 29.) Before calling any page fine for Google, render it as Googlebot and count the visible headings and tables, not just full-page walls.
+- The 210 IB school pages carry pay by major from the US Dept. of Education College Scorecard. Never type those numbers by hand: change `guides/_src/scorecard.json` through `tools/scorecard_extract.py`, then run `python3 tools/school_pay.py`, `toc.py`, `seo_boost.py`, `guides_hub.py`, `guideidx.py`, `llms_build.py`.
+- **Banking pages made stronger (Bekir, Dec 29: "make the 210 banking pages stronger now"):** `tools/school_deep.py` writes who hires (`guides/_src/outcomes.json`, quote + link per fact), banks near campus (`bankoffices.json`) and class size (`degrees.json`) onto the 210 pages. Data goes in only through `tools/school_deep_data.py`, never typed. Order: `school_pay.py` -> `school_deep.py --date <day>` -> `toc.py` -> `seo_boost.py` (no `--bump`: it stamps a new date on calculator guides that did not change) -> `guides_hub.py` -> `guideidx.py` -> `llms_build.py`. Test: `tests/schooldeep.test.mjs`. New text on these pages must raise own words, not shared words (measure before and after).
+- **Traffic drop rule:** before naming a cause, read Search Console (manual actions, security issues, page indexing, impressions by day) and status.search.google.com. Impressions fall = ranking; clicks fall alone = the page or the snippet. No new template pages while the site is down.
+
+## /schools/ page (Jan 1, 2027)
+- `/schools/` = where TikTok, IG and FB school-list viewers land: search box, grad pay card, "Get my free <school> plan" (`/?plan=`). Built by `python3 tools/schools_build.py` from `social/rankings/data/*.csv` + the scorecard (template `tools/schools_page.html`); never edit `schools/index.html` by hand. noindex on purpose. Never add `millions25.csv` to it before Jan 27 (countdown answer). Test: `tests/schoolspage.test.mjs`.
+- The plain home page keeps Bekir's own first-visit flow (wall, skip as guest, home); never auto-send people from `/` to `/schools/`. Measure with events `schools_open`, `schools_search`, `schools_cta` and source `tiktok`.
+
+## First visit = wall, skip, home, Learn (Bekir, Jan 1, 2027)
+- **"I want them to see the sign up wall ... be able to click skip as a guest, then go to the homepage ... push them towards the learn section."** Code: `js/gate.js` (wall + "what's next" pop-up + "Start here" tag on Learn), head script "First visit wall" in `index.html`. Shows once per device, home page only. Never auto-open a lesson on a new visitor (`js/iabstart.js` is gone for good). Beats the Dec 6 "no wall" rule. Test: `tests/firstvisit.test.mjs`. Numbers: owner stats funnel (`gate_shown`, `gate_guest`, `next_open`, `next_learn`).
+
+## Bekir stays off the site (Bekir, Jan 1, 2027)
+- **"Don't advertise me at all on the site."** No name, photo, school story ("built by a finance student"), founder badge, personal profile link or `founder` in page data on any public page. Say "M&A Prep" or "the M&A Prep team". Only `/privacy/` and `/terms/` name him, as who runs the site, inside `data-nosnippet`. Test: `tests/noowner.test.mjs`.

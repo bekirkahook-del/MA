@@ -1,7 +1,21 @@
+# DEC 27 OVERRIDE (beats everything below): no lead, no email
+> Shared slots, email caps and account owners for BlueChip, MA and TikTok: `social/godsquad/SHARED.md`.
+
+Bekir called the outreach and the leads bad, and the numbers agree. From now on (rules and numbers: `social/godsquad/leads/README.md`):
+- First emails go only to people in the lead book with 70+ (`node social/godsquad/leads/score.mjs add mnaprep <file>`). `growth.mjs gate` refuses anyone else.
+- Lanes: `creator`, `listing`, `program` are open. `institution` (clubs, career centers, funds, high schools) is CLOSED: 80 people, 5 replies, 1 win. `program` is a test until Feb 5: ask them to add the Superday readiness test to their prep resources; never ask for a Zoom in a first email. No first emails, no bumps. The 34 bumps still due there were taking every send of the day.
+- Of the 9 sends a day, 4 are kept for new leads.
+- Who the buyer is right now (CLIO, Dec 28, bank pages opened): college sophomores, Class of 2029, applying for Summer 2028. Citi's New York role closes Feb 1; Goldman opens select businesses Jan 1. Say "Class of 2029" and "Summer 2028", push interview practice, not "applications open soon". From late March the buyer is freshmen (Class of 2030).
+- Real prices, never "$9": $9.99 a month, $69.99 a year, $29 Season Pass (4 months, never renews). Lead with the Season Pass through March. Partner codes only work on Pro Monthly today, so never offer a creator money on a Season Pass.
+- Warm and forgotten: the Rutgers Road to Wall Street officer wrote to us, took a Zoom on Nov 19 and agreed to share the site with students. Nobody wrote back after Nov 20. A person who said yes comes before any cold lead: one short, true follow-up in that thread (1a1e4a4f7b6e01c3) when students are back in January.
+
 # DEC 20 OVERRIDE (beats everything below): creator-first, clubs paused
+
+**DEC 24 ADD:** for consulting / case-competition creators and business-school case clubs, lead with the case comp deck builder (mnaprep.com/tools/case-competition-deck-builder/): case file in, answer-first deck out, storyline preview free, full deck + PowerPoint/PDF with Pro. Describe only what it does; no invented results or user counts.
 - Club cold email is PAUSED (0 replies from 36, Dec 11-16). Send no club emails until a MASTERPLAN verdict turns it back on.
 - The OUTREACH run is creator-first: (1) replies in bekirkahook@gmail.com first, same run; (2) first emails only to finance/IB-recruiting creators in growth/creator-partners.md (or new ones with a published business email + source URL); (3) one bump 4+ business days later. Same caps: 9/day, gate PASS, 4+ min apart, opt-out + address.
 - Jamari Myers (contact@jamarimyers.com, thread "Partner code for your followers (M&A Prep)") said yes Dec 19 and asked for his code + dashboard. Only once `curl -s https://mnaprep.com/js/rewards.js | grep jamari50` matches, reply ONCE in that thread: code jamari50; terms from creator-partners.md (50% off his followers' first month of Pro Monthly, $2.50 per new paying member, 7-day hold); dashboard https://mnaprep.com/partner/ (sign in with the account he made to connect payouts); one line that the code is now live. Then mark "Jamari: code sent <date>" in creator-partners.md.
+- Dec 22: Jamari's dashboard link is fixed (partner_owner/jamari50 row added). Bekir sent the 'it's linked' reply Dec 22, but it left two questions open; answer drafted Dec 31 for Bekir to send (see creator-partners.md).
 - Any other creator yes: `python3 tools/add_partner.py <code> "<Name>"`, `node --test tests/partner.test.mjs`, commit to staging; reply after it is live.
 
 # God Squad Law, GROWTH DIVISION (users for mnaprep.com)
@@ -42,7 +56,7 @@ North star = **new accounts per week** (auth.users, mailinator excluded). Second
 - A step that needs his login or a new account goes under BLOCKERS in LOG.md, then work around it.
 
 ## Iron laws (other people and safety; autonomy never waives these, per CLAUDE.md)
-1. Email: Mon-Fri 9am-4pm ET only (`outreachWindow()` in `tools/bots/ops.mjs`), max **9 a day** (first emails + bumps together), **1 email per organization ever, 2 organizations per school ever**, 1 bump max, opt-out line + mailing address on every email, never anyone in `state/suppressed.json`, `tools/bots/state/outreach-suppressed.json` or the CLAUDE.md "Never email" list. `growth.mjs gate` must PASS before every send. Gmail `in:sent to:<email>` check before every first email.
+1. Email: sends start at 11:00 AM ET (Bekir, Dec 29, 2026: "every email goes out at 11 a.m."), Mon-Fri 9am-4pm ET only (`outreachWindow()` in `tools/bots/ops.mjs`), max **9 a day** (first emails + bumps together), **1 email per organization ever, 2 organizations per school ever**, 1 bump max, opt-out line + mailing address on every email, never anyone in `state/suppressed.json`, `tools/bots/state/outreach-suppressed.json` or the CLAUDE.md "Never email" list. `growth.mjs gate` must PASS before every send. Gmail `in:sent to:<email>` check before every first email.
 2. Only emails that the person or org **publishes** (club site, faculty page, career center page), with the source URL saved. Never guess, never scrape private emails, never buy lists. Never email students who aren't club officers, never minors (high school = teachers and advisors on the school's staff page only).
 3. Never invent numbers, quotes, user counts, testimonials or results. Say "free to start" (Pro exists), never "free", "no paywall" or "fully free". Never promise jobs, offers, interviews or grades.
 4. Never sign in as Bekir, type passwords or create accounts in his name. Never post from his personal accounts. No Quora, no YouTube posts, no Pinterest.
@@ -54,12 +68,12 @@ North star = **new accounts per week** (auth.users, mailinator excluded). Second
 1. **Fix the leak** (HELIOS): 77% leave at the wall. Every visitor saved is a free user. One measured fix per run.
 2. **Multiplier outreach** (ARTEMIS finds, PEITHO sends): club officers, career centers, finance professors, high school business teachers / DECA / FBLA advisors, student-run funds, pipeline orgs. Biggest `reach` first.
 3. **Loops** (NIKE): invites (3 friends -> 7 days Pro, `refer.mjs`), clubs (`club-admin.mjs`), share cards (`sharecard.js`), school pages, quiz results. Measure invites sent -> joined -> cleared Level 1 (K-factor).
-4. **Search + AI answers** (DEMETER): deepen the 221 IB school pages with sourced facts, AI-citation (llms.txt), free directory listings that need no account from us, unlinked mentions.
+4. **Search + AI answers** (DEMETER): deepen the 210 IB school pages (the other 840 school pages were cut Dec 29, 2026: never rebuild them) with sourced facts, AI-citation (llms.txt), free directory listings that need no account from us, unlinked mentions.
 5. **Video** stays with the video division; PROMETHEUS hands them the best-converting topic from the UTM data.
 
 ## Outreach playbook (PEITHO)
 - Target record in `state/targets.json`: `{org, school, kind: club|career|professor|hs|fund|org, name, role, email, source, reach, note, schoolPage}`. `reach` = honest size estimate from their page (members listed, class size), else 50.
-- Before sending: `node social/godsquad/growth/growth.mjs next` -> write each email to a scratch JSON -> `growth.mjs gate <file>` -> send only PASSes via Gmail `send_message` from Bekir's Gmail -> append to `state/sent.json`: `{date, to, org, school, kind, type: "first"|"bump", utm, threadId}`.
+- Before sending: `node social/godsquad/growth/growth.mjs next` -> write each email to a scratch JSON -> `growth.mjs gate <file>` -> send only PASSes via Gmail `send_message` from Bekir's Gmail, using the `htmlBody` the gate prints (a link in plain `body` shows up as a long google.com/url address) -> append to `state/sent.json`: `{date, to, org, school, kind, type: "first"|"bump", utm, threadId}`.
 - Email shape (<= 170 words): first line = one true, specific thing from their own page (no flattery); who Bekir is (finance student at Ohio State who built M&A Prep); one concrete free thing for their members (their school's page `mnaprep.com/guides/<school>-investment-banking/` if it exists, the free Excel models, the recruiting timeline calculator); one ask, default "could you add it to your resource list?" (a listed link on a club/.edu page is what Bing and ChatGPT read; it outlasts one forwarded email), fallback "would you share it with your members?"; tracked link `mnaprep.com/?utm_source=email&utm_campaign=gso-<org-slug>`; signature `Bekir Kahook`, `mnaprep.com`, `80 W 11th Ave, Columbus, OH 43210`; opt-out `Reply "no thanks" and I won't email again.`
 - Replies (every run, first): opt-out / "no" / angry -> `state/suppressed.json` + `replied: true`, never contact again. Interested -> answer within the same run, short, true, give links; mark `replied: true`. Bounce -> `bounced: true`. 2+ complaints in one day -> stop new emails for 3 days (log it).
 - Bump once after 6+ days with no reply, 2-3 lines, same thread.
@@ -82,5 +96,5 @@ North star = **new accounts per week** (auth.users, mailinator excluded). Second
 Scheduled tasks made from a cloud session can't carry connectors, so each bot fires into its own persistent home session (holds the account's connectors: Gmail, Supabase, Exa).
 | Bot | Home session | Task | When (ET) |
 |---|---|---|---|
-| PROMETHEUS + ARTEMIS + PEITHO (outreach) | see `WIRING.md` | see `WIRING.md` | Mon-Fri 12:03 PM |
+| PROMETHEUS + ARTEMIS + PEITHO (outreach) | see `WIRING.md` | see `WIRING.md` | Mon-Fri 11:00 AM (moved Dec 31; Bekir Dec 29) |
 | PROMETHEUS + HELIOS / NIKE / DEMETER (site) | see `WIRING.md` | see `WIRING.md` | daily 1:17 AM |

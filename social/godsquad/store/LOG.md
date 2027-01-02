@@ -6,6 +6,21 @@
 - TikTok ad account "BKSupplied": balance $0 and 0 pixels. Paid stays at $0 until it is funded and a pixel is connected to the Shopify store (TikTok channel app > Data sharing). Found Dec 9.
 - AfterShip Feed: no active subscription, so TikTok Shop performance reads fail. Found Dec 9.
 
+## 2026-12-31 - Relaunch prep (Bekir: "WE PAY BLUCHIP SOON NEXT WEEK"), store still HTTP 402
+No store writes: the Shopify connector is still DueBack. No spend.
+- Gallery: old 23 pictures -> 23 new ones. Old ones called 4 Excel products and the bundle "Printable PDF" and left the PDF out of the Internship Kit. Generator `_cards.js` -> `_cards.cjs`, reads the product snapshot; `_source-listings.txt` removed (same text is in `tools/bots/state/shop/products.json`).
+- New `relaunch.mjs` (check, query, plan) + `tests/relaunch.test.mjs`: refuses any store but BlueChip, skips pictures already up, flags shirts not on Printful.
+- Shirts: 193 of 193 variants match Printful's public catalog (size, color, US stock). Confirm the link in admin.
+- Still unproven: that a buyer gets the file after checkout. Free Stock Pitch Lite order first, traffic after.
+- Next: follow `RELAUNCH.md` when the store answers 200. It replaces the last line of the Dec 22 wake rule.
+
+## 2026-12-22 - DORMANT (daily loop, 18:20 UTC)
+Recon: storefront still HTTP 402 "store unavailable", 8 straight days (Dec 15-22). Per the PROBE-ONLY rule's Dec 22 test, the division is now DORMANT.
+- Daily loop (trig_017ySUR35ELc8M5BkkK4nDWK) and PLUTUS CHECK (trig_01VxSNQ8dECRLFrQ6LiKUGKg) turned off with enabled=false (not deleted; history kept).
+- MASTERPLAN.md marks the store DORMANT. No spend ever made (ledger $0).
+- Handoff to growth division (Helios): the mnaprep /shop/ page, the /links/ Shop block and the store boxes on 6 guides point at a store that returns 402. Hide or remove them on staging while the store is down.
+- Wake rule: when bluechipfinancial.myshopify.com returns 200, re-enable both tasks; the first run resumes the full loop and uploads the 23 gallery images (assets/gallery/).
+
 ## 2026-12-14 - Manual run (Bekir: "we need sales"), 00:20 ET
 Scoreboard: Blue Chip still unreadable (Shopify connector = DueBack, trydueback.com; DueBack itself: $0, 0 orders, 134 sessions last 30 d). Public storefront: 17 products; the 3 slogan tees are now $26.99 with 7-8 images each (were $20, 1 image). mnaprep.com: 1,438 visits in 14 d (IG 260, FB 100), about 25x the store's traffic, and 0 links to the store.
 - IRIS (traffic bridge, staging `16b93e8b`): new `/shop/` page (12 products, noindex, live prices from the store's public products.json via `tools/shop_build.py`), "Shop" block on `/links/` (free Stock Pitch Lite + /shop/), store box above "More free guides" on 6 guides (stock pitch x2 -> Lite; recruiting timeline, freshman internships, cold email, coffee chat -> Internship Kit). Every link: utm_source=mnaprep, utm_medium=shop|links|guide, utm_campaign=<product>. Clicks fire funnel events `shop_click` + `shop_<product>` (Supabase visits.ev). `/links/` now loads hit.js (its visits were never counted). Ships in the 4 AM ET batch deploy.
@@ -42,7 +57,7 @@ Recon: Shopify connector still on DueBack store (sales/sessions for Blue Chip un
 
 ## 2026-12-10 - Store upgrade push (Bekir: "our store needs to be amazing")
 Storefront audit (public pages, mobile 390px): hero + nav clean, bundle page shows $29 vs $38 (compare-at = live part prices, honest). 17 public products. Gap: every digital product has ONE image (a text card); best-in-class digital stores show what is inside.
-Built 23 gallery images in `assets/gallery/` (1600x1600, brand blue): a "What's inside" card + a "format" card for all 11 paid digital products, plus a bundle-math card ($38.00 separately vs $29.00, from live store prices). Text taken only from each live listing (`_source-listings.txt`); no new claims, no "instant" claim (delivery unverified, leak #7). Generator: `_cards.js`.
+(Replaced Dec 31, wrong file types.) Built 23 gallery images in `assets/gallery/` (1600x1600, brand blue): a "What's inside" card + a "format" card for all 11 paid digital products, plus a bundle-math card ($38.00 separately vs $29.00, from live store prices). Text taken only from each live listing (`_source-listings.txt`); no new claims, no "instant" claim (delivery unverified, leak #7). Generator: `_cards.js`.
 Pending: upload to each product as images 2-3 once the Shopify connector is back on Blue Chip (productCreateMedia). Leak #6 check: public descriptions no longer start with @bluechipfinancial (closed).
 Minor: bundle handle says "all-5-files" while title says 6 tools; leave handle (URL change breaks links), fine.
 

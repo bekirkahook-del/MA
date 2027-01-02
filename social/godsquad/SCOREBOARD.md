@@ -166,3 +166,143 @@ Note 2026-12-19: gs-biggest-movers 1,772 total, gs-recruiting-timeline 1,466 (~3
 | 2026-12-20 | gs-recruiting-timeline (update ~48 h) | all | 12-18 19:31 | 1602 | 28 | 16 | 9 | 1 | - | 7.2 |
 
 Note 2026-12-20: gs-sec-tie 1,488 total, gs-cold-email 225 (~31 h). gs-public-top10 (9:20 PM Dec 19) next run.
+| 2026-12-22 | **gs-public-top10** | TikTok | 12-20 02:20 | 165 | 4 | 0 | - | 0 | - | - |
+| 2026-12-22 | **gs-public-top10** | Instagram | 12-20 02:31 | 1843 | 13 | 3 | 4 | 1 | - | 11.8 |
+| 2026-12-22 | **gs-public-top10** | Facebook (2 reels) | 12-20 02:30 | 18 | 0 | - | - | - | - | 3 / 41 |
+| 2026-12-22 | **gs-superday-test** | TikTok | 12-20 19:31 | 172 | 8 | 0 | - | 0 | - | - |
+| 2026-12-22 | **gs-superday-test** | Instagram | 12-20 19:31 | 1142 | 10 | 0 | 2 | 1 | - | 6.6 |
+| 2026-12-22 | **gs-superday-test** | Facebook (2 reels) | 12-20 19:30 | 25 | 0 | - | - | - | - | 1 / 1 |
+| 2026-12-22 | **gs-bigten-rivalry** | TikTok | 12-21 02:20 | 120 | 2 | 0 | - | 0 | - | - |
+| 2026-12-22 | **gs-bigten-rivalry** | Instagram | 12-21 02:31 | 1640 | 3 | 0 | 1 | 1 | - | 9.7 |
+| 2026-12-22 | **gs-bigten-rivalry** | Facebook (2 reels) | 12-21 02:30 | 49 | 0 | - | - | - | - | 5 / 2 |
+| 2026-12-22 | **gs-state-map (ATHENA Dec 21, /play link, ~28 h)** | TikTok | 12-21 23:05 | 175 | 6 | 0 | - | 0 | - | - |
+| 2026-12-22 | **gs-state-map (~28 h)** | Instagram | 12-21 23:11 | 1450 | 7 | 0 | 4 | 1 | - | 12.2 |
+| 2026-12-22 | **gs-state-map (~28 h)** | Facebook (2 reels) | 12-21 23:10 | 15 | 0 | - | - | - | - | 3 / 1 |
+| 2026-12-22 | gs-sec-tie (update ~96 h) | all | 12-19 02:20 | 1497 | 15 | 0 | 3 | 1 | - | 9.2 |
+| 2026-12-22 | gs-cold-email (update ~79 h) | all | 12-19 19:31 | 230 | 4 | 0 | 2 | 1 | - | 5.0 |
+| 2026-12-22 | c-stock-pitch (tip) | TikTok | 12-20 00:32 | 101 | 1 | 0 | - | 0 | - | - |
+| 2026-12-22 | c-ev-formula (tip) | TikTok | 12-20 16:30 | 144 | 3 | 0 | - | 0 | - | - |
+| 2026-12-22 | c-lbo-drivers (tip) | TikTok | 12-20 21:32 | 197 | 4 | 0 | - | 0 | - | - |
+| 2026-12-22 | c-rule-of-72 (tip) | TikTok | 12-21 00:31 | 146 | 1 | 0 | - | 0 | - | - |
+| 2026-12-22 | c-cold-email (tip) | TikTok | 12-21 16:10 | 145 | 7 | 0 | - | 0 | - | - |
+| 2026-12-22 | c-empty-resume (tip) | TikTok | 12-21 20:30 | 145 | 2 | 0 | - | 0 | - | - |
+| 2026-12-22 | c-three-statements (tip) | TikTok | 12-22 00:31 | 33 | 0 | 0 | - | 0 | - | - |
+
+Note 2026-12-22 (covers Dec 21 + Dec 22 runs): gs-public-top10 2,026 total = first squad post over 2,000. RANKED V2 now 7 of 7 between 1,327 and 2,026 (superday-test V1 1,339). Per publish day (UTC): Dec 20 ~3,808, Dec 21 ~3,885 views; no day reached 5,000. Tier list (12-22 17:00) and nyu-wrong / dep-cash too new: next run.
+| 2026-12-23 | **gs-tier-list (Bekir request, /play link)** | TikTok | 12-22 17:12 | 13 | 0 | 0 | - | 0 | - | - |
+| 2026-12-23 | **gs-tier-list** | Instagram | 12-22 17:16 | 1252 | 11 | 0 | 11 | 1 | - | 14.3 |
+| 2026-12-23 | **gs-tier-list** | Facebook (2 reels) | 12-22 17:13 | 6 | 0 | - | - | - | - | 3 / 0 |
+| 2026-12-23 | **gs-nyu-wrong (ATHENA, /play link, ~25 h)** | TikTok | 12-23 01:45 | 162 | 13 | 0 | - | 0 | - | - |
+| 2026-12-23 | **gs-nyu-wrong (~25 h)** | Instagram | 12-23 01:56 | 1600 | 9 | 5 | 5 | 1 | - | 10.1 |
+| 2026-12-23 | **gs-nyu-wrong (~25 h)** | Facebook (2 reels) | 12-23 01:55 | 22 | 0 | - | - | - | - | 3 / 5 |
+| 2026-12-23 | gs-state-map (update ~76 h) | all | 12-21 23:05 | 1743 | 16 | 0 | 4 | 1 | - | 12.2 |
+| 2026-12-23 | resume-one-page (tip) | TikTok | 12-22 18:15 | 225 | 6 | 1 | - | 0 | - | - |
+| 2026-12-23 | why-ib-answer (tip) | TikTok | 12-22 21:31 | 226 | 5 | 0 | - | 0 | - | - |
+| 2026-12-23 | excel-shortcuts (tip) | TikTok | 12-23 00:45 | 118 | 2 | 0 | - | 0 | - | - |
+
+Note 2026-12-23: tier list 1,271 total but TikTok only 13 views at 34 h (likely held/limited by TikTok; every other post 100+). IG tier list 11 saves, 14.3 s avg watch = best IG watch of the week. nyu-wrong 1,784 at 25 h. Views by publish day (UTC) Dec 22 ~1,862 (only 1 squad post that UTC day). dep-cash + jake-ep5 next run.
+| 2026-12-24 | **gs-dep-cash** | TikTok | 12-23 14:31 | 95 | 2 | 0 | - | 0 | - | - |
+| 2026-12-24 | **gs-dep-cash** | Instagram | 12-23 14:42 | 275 | 5 | 0 | 1 | 1 | - | 7.2 |
+| 2026-12-24 | **gs-dep-cash** | Facebook (2 reels) | 12-23 14:40 | 91 | 1 | - | - | - | - | 3 / 1 |
+| 2026-12-24 | jake-ep5 (KUBRICK series, ~28 h) | TikTok | 12-23 23:03 | 251 | 6 | 0 | - | 0 | - | - |
+| 2026-12-24 | jake-ep5 (~28 h) | Instagram | 12-23 23:07 | 1387 | 12 | 5 | 6 | 1 | - | 11.1 |
+| 2026-12-24 | jake-ep5 (~28 h) | Facebook (2 reels) | 12-23 23:05 | 160 | 0 | - | - | - | - | 4 / 0 |
+| 2026-12-24 | **gs-public-top5 (TikTok only so far, ~25 h)** | TikTok | 12-24 01:31 | 115 | 3 | 0 | - | 0 | - | - |
+| 2026-12-24 | **gs-nyu-wrong (update ~49 h)** | all | 12-23 01:45 | 2131 | 28 | 7 | 6 | 1 | - | 10.4 |
+| 2026-12-24 | **gs-tier-list (update ~58 h)** | all | 12-22 17:12 | 1346 | 14 | 1 | 12 | 1 | - | 14.2 |
+| 2026-12-24 | ev-vs-equity-value (tip) | TikTok | 12-23 17:09 | 84 | 2 | 0 | - | 0 | - | - |
+| 2026-12-24 | open-a-10k (tip) | TikTok | 12-23 21:03 | 84 | 1 | 0 | - | 0 | - | - |
+| 2026-12-24 | recent-deal-answer (tip) | TikTok | 12-24 00:32 | 173 | 2 | 0 | - | 0 | - | - |
+
+Note 2026-12-24: gs-nyu-wrong crossed 2,000 at 49 h (2,131) = 2nd squad post over 2,000, both RANKED "public/myth" angle. dep-cash quiz V1 461 total (IG 275, 7.2 s). jake-ep5 1,798 at 28 h. public-top5 IG/FB not in Metricool yet (Dec 24 IG/FB slots full per ZEUS). Tier list TT still 17 views at 58 h.
+| 2026-12-25 | **gs-intern-alerts** | TikTok | 12-24 17:05 | 92 | 3 | 0 | - | 0 | - | - |
+| 2026-12-25 | **gs-intern-alerts** | Instagram | 12-24 17:14 | 299 | 6 | 2 | 6 | 1 | - | 5.4 |
+| 2026-12-25 | **gs-intern-alerts** | Facebook (2 reels) | 12-24 17:12 | 8 | 0 | - | - | - | - | 1 / 0 |
+| 2026-12-25 | **gs-public-top5** | TikTok (update) | 12-24 01:31 | 161 | 4 | 0 | - | 0 | - | - |
+| 2026-12-25 | **gs-public-top5** | Instagram | 12-24 20:05 | 1669 | 4 | 2 | 2 | 1 | - | 11.7 |
+| 2026-12-25 | **gs-public-top5** | Facebook (2 reels) | 12-24 20:03 | 53 | 0 | - | - | - | - | 2 / 3 |
+| 2026-12-25 | jake-ep6 (KUBRICK series, ~28 h) | TikTok | 12-24 23:04 | 74 | 2 | 1 | - | 0 | - | - |
+| 2026-12-25 | jake-ep6 (~28 h) | Instagram | 12-24 23:05 | 25 | 3 | 1 | 2 | 1 | - | 10.1 |
+| 2026-12-25 | jake-ep6 (~28 h) | Facebook (2 reels) | 12-24 23:04 | 110 | 1 | - | - | - | - | 3 / 2 |
+| 2026-12-25 | **gs-bank-pay-rank (~25 h)** | TikTok | 12-25 01:31 | 69 | 2 | 0 | - | 0 | - | - |
+| 2026-12-25 | **gs-bank-pay-rank (~25 h)** | Instagram | 12-25 01:41 | 456 | 4 | 5 | 2 | 1 | - | 12.6 |
+| 2026-12-25 | **gs-bank-pay-rank (~25 h)** | Facebook (2 reels) | 12-25 01:40 | 2 | 0 | - | - | - | - | 0 / 0 |
+| 2026-12-25 | jake-ep5 (update ~76 h) | all | 12-23 23:03 | 1958 | 19 | 5 | 7 | 1 | - | 11.5 |
+| 2026-12-25 | explain-ebitda (tip) | TikTok | 12-24 16:09 | 162 | 4 | 0 | - | 0 | - | - |
+| 2026-12-25 | ib-recruiting-early (tip) | TikTok | 12-24 21:05 | 143 | 2 | 0 | - | 0 | - | - |
+| 2026-12-25 | paper-lbo (tip) | TikTok | 12-25 00:02 | 118 | 4 | 0 | - | 0 | - | - |
+
+Note 2026-12-25 (Christmas, low-traffic days): public-top5 1,883 (RANKED 9/9 >1,300). Money/tool V1s low: intern-alerts 399, bank-pay-rank 527 at 25 h (IG 12.6 s watch, 5 shares). jake-ep6 IG only 25 views at 28 h vs ep5 1,542: IG likely limited this reel; check before reusing its audio/caption.
+| 2026-12-26 | **gs-six-way-tie** | TikTok | 12-25 17:06 | 64 | 2 | 0 | - | 0 | - | - |
+| 2026-12-26 | **gs-six-way-tie** | Instagram | 12-25 17:11 | 1210 | 11 | 0 | 5 | 1 | - | 7.5 |
+| 2026-12-26 | **gs-six-way-tie** | Facebook (2 reels) | 12-25 17:10 | 145 | 0 | - | - | - | - | 1 / 0 |
+| 2026-12-26 | question-1 Level 1 ad (Bekir ask, /play) | TikTok | 12-25 20:04 | 72 | 1 | 0 | - | 0 | - | - |
+| 2026-12-26 | question-1 Level 1 ad | Instagram | 12-25 20:11 | 176 | 5 | 0 | 4 | 1 | - | 4.0 |
+| 2026-12-26 | question-1 Level 1 ad | Facebook (2 reels) | 12-25 20:10 | 32 | 0 | - | - | - | - | 4 / 1 |
+| 2026-12-26 | jake-ep7 (KUBRICK series, ~28 h) | TikTok | 12-25 23:03 | 134 | 2 | 0 | - | 0 | - | - |
+| 2026-12-26 | jake-ep7 (~28 h) | Instagram | 12-25 23:06 | 213 | 5 | 1 | 2 | 1 | - | 6.9 |
+| 2026-12-26 | jake-ep7 (~28 h) | Facebook (2 reels) | 12-25 23:04 | 387 | 2 | - | - | - | - | 2 / 2 |
+| 2026-12-26 | **gs-bank-pay-rank (update ~49 h)** | all | 12-25 01:31 | 1466 | 10 | 8 | 5 | 1 | - | 10.1 |
+| 2026-12-26 | **gs-intern-alerts (update ~58 h)** | all | 12-24 17:05 | 982 | 15 | 5 | 14 | 1 | - | 5.5 |
+| 2026-12-26 | **gs-public-top5 (update ~72 h)** | all | 12-24 01:31 | 2017 | 10 | 2 | 2 | 1 | - | 11.6 |
+| 2026-12-26 | walk-me-through (tip) | TikTok | 12-25 16:04 | 148 | 3 | 0 | - | 0 | - | - |
+| 2026-12-26 | enterprise-value (tip) | TikTok | 12-25 18:31 | 112 | 1 | 0 | - | 0 | - | - |
+| 2026-12-26 | resume-finance (tip) | TikTok | 12-25 21:31 | 260 | 6 | 0 | - | 0 | - | - |
+
+Note 2026-12-26: public-top5 2,017 = 3rd squad post over 2,000 (all RANKED). V1 tool plugs grew late on IG: bank-pay-rank 527 -> 1,466 (25 -> 49 h, 8 IG shares), intern-alerts 399 -> 982 (14 IG saves). Judge V1s at 48 h, not 24 h. Series ep6/ep7 IG weak (55, 213) after ep5 1,551.
+| 2026-12-27 | **gs-lbo-debt** | TikTok | 12-26 17:06 | 68 | 2 | 0 | - | 0 | - | - |
+| 2026-12-27 | **gs-lbo-debt** | Instagram | 12-26 17:13 | 166 | 2 | 0 | 3 | 1 | - | 4.1 |
+| 2026-12-27 | **gs-lbo-debt** | Facebook (2 reels) | 12-26 17:10 | 64 | 0 | - | - | - | - | 2 / 1 |
+| 2026-12-27 | jake-ep8 (KUBRICK series) | TikTok | 12-26 23:02 | 89 | 3 | 0 | - | 0 | - | - |
+| 2026-12-27 | jake-ep8 | Instagram | 12-26 23:03 | 306 | 2 | 0 | 2 | 1 | - | 9.1 |
+| 2026-12-27 | jake-ep8 | Facebook (2 reels) | 12-26 23:02 | 14 | 0 | - | - | - | - | 3 / 1 |
+| 2026-12-27 | **gs-midwest-top10 (~25 h)** | TikTok | 12-27 01:31 | 136 | 7 | 0 | - | 0 | - | - |
+| 2026-12-27 | **gs-midwest-top10 (~25 h)** | Instagram | 12-27 01:41 | 1503 | 5 | 1 | 3 | 1 | - | 9.5 |
+| 2026-12-27 | **gs-midwest-top10 (~25 h)** | Facebook (2 reels) | 12-27 01:40 | 21 | 0 | - | - | - | - | 2 / 2 |
+| 2026-12-27 | **gs-six-way-tie (update ~58 h)** | all | 12-25 17:06 | 1432 | 13 | 0 | 5 | 1 | - | 7.5 |
+| 2026-12-27 | jake-ep7 (update ~52 h) | all | 12-25 23:03 | 784 | 10 | 1 | 2 | 1 | - | 7.5 |
+| 2026-12-27 | excel-shortcuts (tip) | TikTok | 12-26 18:04 | 187 | 7 | 0 | - | 0 | - | - |
+| 2026-12-27 | read-10k (tip) | TikTok | 12-26 21:03 | 250 | 13 | 0 | - | 0 | - | - |
+
+Note 2026-12-27: midwest-top10 1,660 at 25 h (RANKED 11/11 >1,300). lbo-debt calculator V1 298 (IG 4.1 s) = weakest squad V1 since Dec 15. Series ep8 409 (IG 306). An unlogged "17x24 math ad" took the Dec 29 noon slot (APOLLO moved gs-md-10x to Dec 30).
+
+| 2026-12-28 | **gs-midwest-top10 (update ~49 h)** | TikTok | 12-27 01:31 | 180 | 9 | 0 | - | 0 | - | - |
+| 2026-12-28 | **gs-midwest-top10 (update ~49 h)** | Instagram | 12-27 01:41 | 1807 | 7 | 1 | 5 | 1 | - | - |
+| 2026-12-28 | **gs-midwest-top10 (update ~49 h)** | Facebook (2 reels) | 12-27 01:40 | 33 | 0 | - | - | - | - | - |
+| 2026-12-28 | **gs-mit-wrong (~25 h)** | TikTok | 12-28 01:30 | 78 | 3 | 0 | - | 0 | - | - |
+| 2026-12-28 | **gs-mit-wrong (~25 h)** | Instagram | 12-28 01:41 | 1262 | 8 | 1 | 2 | 1 | - | - |
+| 2026-12-28 | **gs-mit-wrong (~25 h)** | Facebook (2 reels) | 12-28 01:40 | 109 | 0 | - | - | - | - | - |
+| 2026-12-28 | jake-ep9 (series scrapped) | all | 12-27 23:04 | 413 | 5 | 0 | 1 | 1 | - | - |
+
+Note 2026-12-28: midwest-top10 2,020 at 49 h; gs-mit-wrong 1,449 at 25 h (RANKED IG 3.5x, 16 posts). Dec 28 noon RANKED (bigten-vs-sec) and 6 PM pay-ladder never queued: APOLLO + ATHENA blocked on the Metricool createScheduledPost permission prompt again (see REEVALUATIONS). No avg-watch numbers this run (fields not pulled).
+
+| 2026-12-29 | **gs-mit-wrong (update ~49 h)** | all | 12-28 01:30 | 1519 | 13 | 2 | 4 | 1 | - | - |
+| 2026-12-29 | **gs-georgetown-osu (~25 h)** | TikTok | 12-29 01:31 | 46 | 2 | 0 | - | 0 | - | - |
+| 2026-12-29 | **gs-georgetown-osu (~25 h)** | Instagram | 12-29 01:41 | 91 | 3 | 0 | 2 | 1 | - | - |
+| 2026-12-29 | **gs-georgetown-osu (~25 h)** | Facebook (2 reels) | 12-29 01:40 | 47 | 0 | - | - | - | - | - |
+| 2026-12-29 | list-top50 (APOLLO list) | TikTok | 12-28 21:55 | 22241 | 631 | 76 | - | 20 | - | - |
+| 2026-12-29 | list-bigten (APOLLO list) | TikTok | 12-29 00:06 | 7965 | 129 | 6 | - | 4 | - | - |
+
+Note 2026-12-29: the two Dec 28 lists did 30,206 TikTok views in ~1 day, more than every God Squad video since Dec 15 together on TikTok. georgetown-osu 184 at 25 h = weakest RANKED video yet (8:30 PM slot, IG 91 vs RANKED median ~1,440).
+
+| 2026-12-30 | **gs-bigten-vs-sec (~25 h)** | all | 12-30 01:45 | 910 | 7 | 0 | 0 | 1 | - | - |
+| 2026-12-30 | **gs-ib-pay-ladder (~31 h)** | all | 12-30 01:03 | 296 | 2 | 0 | 0 | 1 | - | - |
+| 2026-12-30 | **gs-georgetown-osu (update ~49 h)** | all | 12-29 01:31 | 343 | 7 | 0 | 2 | 1 | - | - |
+| 2026-12-30 | list-top50 (update ~2 d) | TikTok | 12-28 21:55 | 44816 | 1499 | 165 | - | 34 | - | - |
+| 2026-12-30 | list-bigten (update) | TikTok | 12-29 00:06 | 16359 | 323 | 11 | - | 9 | - | - |
+| 2026-12-30 | list-sec | TikTok | 12-30 00:06 | 4625 | 82 | 2 | - | 0 | - | - |
+| 2026-12-30 | list-harvard (career test) | TikTok | 12-29 21:55 | 1074 | 24 | 0 | - | 0 | - | - |
+| 2026-12-30 | list-ourtop50 (YASR, 10:35 PM) | TikTok | 12-30 03:35 | 255 | 8 | 0 | - | 2 | - | - |
+
+Note 2026-12-30: 3 U.S. News school lists = 65,800 TikTok views; every God Squad video this week together < 4,000. md-10x (Dec 30 noon) and gs-california (Dec 30 6 PM) not in Metricool yet.
+
+| 2026-12-31 | **gs-md-10x (~34 h)** | all | 12-30 16:50 | 226 | 9 | 0 | 2 | 1 | - | - |
+| 2026-12-31 | **gs-california (~28 h)** | all | 12-30 23:05 | 830 | 7 | 0 | 6 | 1 | - | - |
+| 2026-12-31 | **gs-bigten-vs-sec (update ~49 h)** | all | 12-30 01:45 | 1363 | 10 | 0 | 1 | 1 | - | - |
+| 2026-12-31 | list-top50 (update ~3 d) | TikTok | 12-28 21:55 | 53887 | 1867 | 191 | - | 43 | - | - |
+| 2026-12-31 | list-finmap (state pay map) | TikTok | 12-30 21:55 | 3339 | 47 | 5 | - | 0 | - | - |
+| 2026-12-31 | list-acc | TikTok | 12-31 00:06 | 1244 | 24 | 1 | - | 2 | - | - |
+| 2026-12-31 | list-prepsites (5 rows, ad label) | TikTok | 12-31 03:35 | 26 | 3 | 0 | - | 0 | - | - |
+
+Note 2026-12-31: BlueChip store videos (#tiktokshopfinds) now post on this TikTok account; viral.py files them as "store post (BlueChip, not ours)" so they do not move our typical-post number.
+

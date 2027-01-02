@@ -75,8 +75,11 @@ def offcolor(bgr, fa):
         return None
     faces = fa.get(bgr, flag_do_landmark_2d_106=False, direction='large-small')
     l, r = np.array(faces[0].kps[0]), np.array(faces[0].kps[1]); d = float(np.linalg.norm(r - l))
-    area = 2 * np.pi * (0.12 * d) ** 2              # typical iris area at this face size
-    return round(float((m > 0.5).sum()) / area, 3)
+    area = np.pi * (0.12 * d) ** 2                  # typical iris area at this face size
+    # Dec 26: the eye that is less off counts. A drift paints both irises; on a turned head the far eye point can sit on
+    # the wall behind him, and one green folder threw out a clean take.
+    ys, xs = np.nonzero(m > 0.5); left = np.hypot(xs - l[0], ys - l[1]) < np.hypot(xs - r[0], ys - r[1])
+    return round(float(min(left.sum(), (~left).sum())) / area, 3)
 
 
 def recolor(bgr, m, hue, sat):

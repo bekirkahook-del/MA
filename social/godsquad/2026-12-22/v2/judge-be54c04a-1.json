@@ -1,0 +1,21 @@
+{
+ "fails": [
+  {
+   "item": "C1",
+   "t": 19.0,
+   "why": "ANN ARBOR = WALL STREET card: location lines overlap the school names"
+  },
+  {
+   "item": "C4",
+   "t": 19.0,
+   "why": "MI in Ann Arbor, MI unreadable under the g of Michigan"
+  },
+  {
+   "item": "C2",
+   "t": 17.0,
+   "why": "rank rows wider than frame on punch-in, rounded ends cut off at 5-15 s and 19 s; headline ~16 px from edges"
+  }
+ ],
+ "best": "13.5-17 s board fills #3,#2,#1 then both T-4 rows turn red on Same rank as Michigan",
+ "worst": "19 s overlapping location lines; 21 s end card mostly empty until URL at 23 s"
+}

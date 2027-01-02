@@ -1,0 +1,272 @@
+{
+ "title": "Depreciation goes up $10. Does cash go up or down?",
+ "out": "out/v1-dep-cash.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.3,
+   "keep": 0.18
+  }
+ },
+ "tail": 1.0,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24,
+  "skip": 2.5,
+  "floor": 0.3
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "script": "Depreciation goes up ten dollars. Forty percent tax. Does cash go up or down? Two seconds. My interviewer asked me that. I said down. With my whole chest. It goes up. Four dollars. Net income drops six, you add back the ten, cash is up four. The M and A Prep accounting guide walks it line by line. Level one, five minutes, free to start: mnaprep dot com slash play.",
+ "credits": {
+  "voice_est": 200,
+  "new_stills_est": 0
+ },
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/frozen-finger-raised.jpg",
+   "at": 0,
+   "move": "push",
+   "zoom": [
+    1.8,
+    1.0,
+    0.35,
+    1.3
+   ],
+   "act": "thinking"
+  },
+  {
+   "type": "color",
+   "at": "w:Two-0.05",
+   "todo": "2-second countdown ring, 2 -> 1, tick sound from music only"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cringe-laptop-email.jpg",
+   "at": "w:My-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cringe-laptop-email.jpg",
+   "at": "w:said-0.05",
+   "move": "punch",
+   "punch": "w:down."
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
+   "at": "w:With-0.05",
+   "move": "punch",
+   "punch": "w:chest."
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/jaw-drop-phone-dorm.jpg",
+   "at": "w:goes#2-0.05",
+   "move": "punch",
+   "punch": "w:up."
+  },
+  {
+   "type": "color",
+   "at": "w:Net-0.05",
+   "todo": "walk graphic line 1: net income -6"
+  },
+  {
+   "type": "color",
+   "at": "w:add-0.05",
+   "todo": "walk line 2: +10 add-back (D&A is non-cash)"
+  },
+  {
+   "type": "color",
+   "at": "w:cash#2-0.05",
+   "todo": "walk line 3: CASH +4, yellow"
+  },
+  {
+   "type": "clip",
+   "src": "cap/acct-guide.mp4",
+   "at": "w:The#2-0.05",
+   "todo": "mnaprep.com/guides/accounting-interview-questions/ scroll to the 'Depreciation goes up by $10' card; <=2.5 s"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/send-proud-dorm.jpg",
+   "at": "w:line-0.05",
+   "move": "punch",
+   "punch": "w:line."
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
+   "at": "w:Level-0.05",
+   "move": "push",
+   "act": "proud"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
+   "at": "w:free-0.05",
+   "move": "punch",
+   "punch": "w:start:"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:Two-0.05",
+   "lines": [
+    "Depreciation goes up $10.",
+    "Cash: up or down?"
+   ],
+   "y": 1300,
+   "lint_ok": true,
+   "hide_captions": true
+  },
+  {
+   "kind": "text",
+   "from": "w:Two-0.05",
+   "to": "w:My-0.05",
+   "lines": [
+    [
+     "2",
+     200,
+     "yel"
+    ],
+    [
+     "SECONDS",
+     56,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true
+  },
+  {
+   "kind": "text",
+   "from": "w:goes#2-0.05",
+   "to": "w:Net-0.05",
+   "lines": [
+    [
+     "UP $4",
+     170,
+     "yel"
+    ]
+   ],
+   "zone": "lower",
+   "opaque": true
+  },
+  {
+   "kind": "text",
+   "from": "w:Net-0.05",
+   "to": "w:The#2-0.05",
+   "lines": [
+    [
+     "NI -6 · +10 add-back",
+     70,
+     "white"
+    ],
+    [
+     "CASH +4",
+     110,
+     "yel"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "mnaprep.com/guides/accounting-interview-questions (40% tax)"
+  },
+  {
+   "kind": "cta",
+   "from": "w:Level-0.05",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com/play",
+    "Level 1 · 5 min · free to start"
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:My-0.05",
+   "to": "w:The#2-0.05",
+   "lines": [
+    [
+     "Jake is fictional · AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  },
+  {
+   "kind": "text",
+   "from": "w:line-0.05",
+   "to": "end",
+   "lines": [
+    [
+     "Jake is fictional · AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:down..end+0.05",
+   "gain": 0.8
+  },
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:chest..end+0.05",
+   "gain": 0.85
+  },
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:dollars.#2.end+0.05",
+   "gain": 0.6
+  },
+  {
+   "file": "../../../vid/lib/sfx/enter.mp3",
+   "at": "w:four#2.end+0.05",
+   "gain": 0.8
+  }
+ ],
+ "captions": {
+  "phrases": [
+   [
+    "M and A Prep",
+    "M&A Prep"
+   ],
+   [
+    "mnaprep dot com slash play",
+    "mnaprep.com/play"
+   ],
+   [
+    "ten dollars",
+    "$10"
+   ],
+   [
+    "Four dollars.",
+    "$4."
+   ],
+   [
+    "Forty percent",
+    "40%"
+   ]
+  ],
+  "highlight": [
+   "UP",
+   "down.",
+   "up.",
+   "four."
+  ]
+ }
+}

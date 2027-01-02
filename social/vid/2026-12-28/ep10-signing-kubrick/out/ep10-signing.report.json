@@ -1,0 +1,142 @@
+{
+ "out": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep10/social/vid/2026-12-28/ep10-signing/out/ep10-signing.mp4",
+ "duration": 30.38,
+ "shots": 8,
+ "rendered": 1,
+ "cached": 7,
+ "segments_drawn": 1,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 7.4,
+  "composite": 10.5,
+  "audio+mux": 1.1,
+  "total": 26.1
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 24.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 30.38
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "30.38 vs 30.38"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.1
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.3
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "17.6 MB"
+  },
+  "_all_pass": false,
+  "every word is heard right": {
+   "pass": true,
+   "value": []
+  },
+  "right text on screen": {
+   "pass": false,
+   "value": [
+    "\"doc card\" @5.33s (30% off)",
+    "\"The boss explains:\" @5.46s (30% off)",
+    "\"The car home.\" @17.75s (99% off)"
+   ]
+  }
+ },
+ "hearing": {
+  "lufs": -14.1,
+  "checked": true,
+  "voice_misses": [],
+  "mix_misses_first": [
+   [
+    "good work jake",
+    "",
+    13.83,
+    14.9
+   ],
+   [
+    "dev dev im basically a partner now",
+    "",
+    21.44,
+    24.36
+   ]
+  ],
+  "mix_misses_left": [],
+  "dips": [
+   [
+    13.48,
+    15.02,
+    0.1
+   ],
+   [
+    21.09,
+    24.48,
+    0.1
+   ]
+  ]
+ },
+ "credits": {
+  "voice": 150,
+  "stills_new": 4,
+  "talk_shots": 1
+ },
+ "captions": [
+  "3 AM.",
+  "The signing call.",
+  "Nobody breathes.",
+  "The boss explains:",
+  "signing is not",
+  "closing.",
+  "Nobody listens.",
+  "Then,",
+  "the woman who praises",
+  "no one...",
+  "Good work,",
+  "Jake.",
+  "6 AM.",
+  "The car home.",
+  "He tells the group",
+  "chat.",
+  "Dev.",
+  "Dev.",
+  "I'm basically",
+  "a partner now.",
+  "He is not.",
+  "On the counter...",
+  "a note."
+ ],
+ "sheet": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep10/social/vid/2026-12-28/ep10-signing/out/ep10-signing.sheet.jpg",
+ "build": "6931d324"
+}

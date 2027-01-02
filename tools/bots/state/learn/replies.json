@@ -1,5 +1,10 @@
 [
   {
+    "from": "workafterclass@gmail.com",
+    "kind": "other",
+    "date": "2026-12-28"
+  },
+  {
     "from": "msbfinancecareerhub@marshall.usc.edu",
     "kind": "interest",
     "date": "2026-11-23"
@@ -78,5 +83,35 @@
     "from": "vietdungtran172@gmail.com",
     "kind": "other",
     "date": "2026-12-04"
+  },
+  {
+    "from": "contact@jamarimyers.com",
+    "kind": "other",
+    "date": "2026-12-22"
+  },
+  {
+    "from": "jaystedtalk@gmail.com",
+    "kind": "decline",
+    "date": "2026-12-22"
+  },
+  {
+    "from": "auroxandco@gmail.com",
+    "kind": "other",
+    "date": "2026-12-22"
+  },
+  {
+    "from": "annas.inbusiness@gmail.com",
+    "kind": "other",
+    "date": "2026-12-23"
+  },
+  {
+    "from": "annas.inbusiness@gmail.com",
+    "kind": "question",
+    "date": "2026-12-23"
+  },
+  {
+    "from": "support+canned.response@peakframeworks.com",
+    "kind": "other",
+    "date": "2026-12-12"
   }
 ]

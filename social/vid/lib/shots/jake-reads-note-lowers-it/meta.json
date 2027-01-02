@@ -1,0 +1,26 @@
+{
+ "name": "jake-reads-note-lowers-it",
+ "tags": [
+  "kitchen",
+  "morning",
+  "dawn",
+  "note",
+  "letter",
+  "reads",
+  "smile",
+  "maya",
+  "roses",
+  "champagne",
+  "flutes"
+ ],
+ "jake": true,
+ "note": "Jake reads a note, lowers it, the smile stays stuck. New engine, seed 7.",
+ "frames": 54,
+ "source": "../../../../../../tmp/claude-0/s/607946617865/scratchpad/ep10/shots/g_note",
+ "prompt": "He stands in a small bright kitchen at sunrise in a white shirt and navy tie and reads a small note card, two champagne glasses and red roses on the counter",
+ "motion": "He reads the note with a soft smile. The smile slowly fades, his eyebrows rise in the middle and his shoulders sink. He lowers the note a little. The camera holds still",
+ "kind": "ltx",
+ "jake_id": 0.899,
+ "engine": "wan",
+ "added": "2026-12-27"
+}

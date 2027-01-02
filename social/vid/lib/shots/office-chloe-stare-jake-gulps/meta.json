@@ -1,0 +1,25 @@
+{
+ "name": "office-chloe-stare-jake-gulps",
+ "tags": [
+  "office",
+  "chloe",
+  "critique",
+  "chart",
+  "font",
+  "awkward",
+  "stare",
+  "reaction",
+  "desk",
+  "day"
+ ],
+ "jake": true,
+ "note": "Dec 26 motion engine: Chloe points at the chart, turns and stares; Jake blinks and leans back",
+ "frames": 49,
+ "source": "test/proj/shots/s01",
+ "prompt": "He sits at his office desk in a white shirt and navy tie. Next to him sits Chloe, a young woman with a straight black bob, bangs and a navy blazer, in a bright modern bank office",
+ "motion": "Chloe taps the chart on her monitor twice with her finger, then turns her head to him and raises one eyebrow. He leans back, gulps and his eyebrows shoot up. The camera holds still",
+ "kind": "ltx",
+ "jake_id": 0.966,
+ "engine": "wan",
+ "added": "2026-12-26"
+}

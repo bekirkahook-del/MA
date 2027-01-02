@@ -1,0 +1,24 @@
+{
+ "name": "pharmacy-bag-gift-card-night",
+ "tags": [
+  "pharmacy",
+  "24-hour",
+  "gift",
+  "card",
+  "bag",
+  "night",
+  "snow",
+  "store",
+  "counter",
+  "christmas"
+ ],
+ "jake": false,
+ "note": "Ep6 s03: 2:47 AM pharmacy gift card; camera swings at ~3.5 s, use the first 3 s",
+ "frames": 99,
+ "source": "../2026-12-24/ep6-quick-question/shots/s03",
+ "prompt": "Pixar 3D animated film still at night, close-up of a small crumpled white paper pharmacy bag on a store checkout counter, a plain blank plastic gift card sticking out of the bag, harsh cold fluorescent store light, a dark night window with falling snow behind, empty 24-hour store at 2 AM, the bag fills the center of the frame, no people, no text, no logos",
+ "motion": "slow push in on the paper bag, snow falls past the dark window, the fluorescent light flickers once",
+ "kind": "ltx",
+ "jake_id": 0.0,
+ "added": "2026-12-23"
+}

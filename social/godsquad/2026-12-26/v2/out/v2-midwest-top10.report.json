@@ -1,0 +1,127 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-26/v2/out/v2-midwest-top10.mp4",
+ "duration": 25.63,
+ "shots": 11,
+ "rendered": 8,
+ "cached": 3,
+ "segments_drawn": 8,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 26.8,
+  "composite": 24.7,
+  "audio+mux": 1.2,
+  "total": 63.2
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 25.63
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "25.63 vs 25.63"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.1
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.4
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "15.0 MB"
+  },
+  "_all_pass": true,
+  "every word is heard right": {
+   "pass": true,
+   "value": []
+  },
+  "right text on screen": {
+   "pass": true,
+   "value": []
+  }
+ },
+ "hearing": {
+  "lufs": -14.0,
+  "checked": true,
+  "voice_misses": [],
+  "mix_misses_first": [
+   [
+    "your",
+    "his",
+    19.86,
+    19.97
+   ]
+  ],
+  "mix_misses_left": [],
+  "dips": [
+   [
+    19.51,
+    20.09,
+    0.3
+   ]
+  ]
+ },
+ "credits": {
+  "voice_est": 160,
+  "new_stills_est": 0
+ },
+ "captions": [
+  "Jake says no Midwest",
+  "school makes",
+  "the top ten",
+  "for business.",
+  "Coasts only.",
+  "He even made",
+  "a map.",
+  "U.S. News 2027,",
+  "undergrad business.",
+  "Michigan:",
+  "tied for fourth.",
+  "Indiana:",
+  "tied for sixth.",
+  "Same rank as Cornell.",
+  "Two Midwest schools",
+  "in the top ten.",
+  "Jake is from Ohio.",
+  "He really should",
+  "have known.",
+  "Where does",
+  "your school land?",
+  "Comment it.",
+  "Practice the interview",
+  "at mnaprep.com/play"
+ ],
+ "sheet": "/home/user/MA/social/godsquad/2026-12-26/v2/out/v2-midwest-top10.sheet.jpg",
+ "build": "345aed3b"
+}

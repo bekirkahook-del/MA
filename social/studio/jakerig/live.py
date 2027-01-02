@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
 import still2motion as s2m
 from act import Take, energy
-from rig import Rig, has_rig, W, H, FPS
+from rig import Rig, has_rig, talents, W, H, FPS
 
 
 def camera(i, n, a, opn):
@@ -47,7 +47,8 @@ def speed(a, b, k):
     d = lambda c: abs(a[c] - b[c])
     head = math.hypot(d('yaw') * .0125 + d('lx') + d('roll') * .012, d('pitch') * .012 + d('ly') + .02 * d('breath')) + .1 * d('shrug') + .5 * d('push') + .8 * d('sq')
     face = .10 * max(d('browr'), d('browl')) + .05 * d('jaw')
-    return k * (head + face)
+    hand = .09 * max(d('hand'), d('handb')) + .06 * max(d(f'f{i}') for i in range(10)) + .04 * d('wave')
+    return k * (head + face + hand)
 
 
 def frames(r, take, dur, a, opn=None):
@@ -90,7 +91,7 @@ def main():
     take = Take(a.dur, act.get('mood') or r.meta.get('mood') or faces.get('mood', ''), act.get('look') or faces.get('look', 'camera'),
                 seed=os.path.basename(a.src) + str(act.get('seed', '')), hit=act.get('hit'), beats=act.get('beats', []),
                 size=float(act.get('size', 1.0)) * energy(r.fs * r.s0), eyes=bool(r.eyes), cont=bool(act.get('cont')),
-                hands={k for h in r.meta.get('hands', []) for k in ('wave', 'wag', 'rub', 'tap') if h.get(k)})
+                **talents(r.meta))
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(a.fps), '-i', '-',
                           '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', a.out],
                          stdin=subprocess.PIPE)

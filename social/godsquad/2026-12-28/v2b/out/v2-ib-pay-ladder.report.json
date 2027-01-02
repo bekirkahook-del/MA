@@ -1,0 +1,153 @@
+{
+ "out": "/home/user/MA/social/godsquad/2026-12-28/v2b/out/v2-ib-pay-ladder.mp4",
+ "duration": 34.25,
+ "shots": 11,
+ "rendered": 11,
+ "cached": 0,
+ "segments_drawn": 11,
+ "timings_s": {
+  "voice": 0.2,
+  "shots": 32.5,
+  "composite": 32.2,
+  "audio+mux": 13.7,
+  "total": 84.0
+ },
+ "qa": {
+  "resolution 1080x1920": {
+   "pass": true,
+   "value": "1080x1920"
+  },
+  "24 or 30 fps": {
+   "pass": true,
+   "value": 30.0
+  },
+  "h264 + yuv420p": {
+   "pass": true,
+   "value": "h264/yuv420p"
+  },
+  "has audio (aac)": {
+   "pass": true,
+   "value": "aac"
+  },
+  "length 7-90 s": {
+   "pass": true,
+   "value": 34.25
+  },
+  "length matches timeline": {
+   "pass": true,
+   "value": "34.25 vs 34.25"
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "pass": true,
+   "value": -14.1
+  },
+  "true peak <= -1 dBTP": {
+   "pass": true,
+   "value": -2.3
+  },
+  "no black frames": {
+   "pass": true,
+   "value": []
+  },
+  "nothing frozen > 1.6 s": {
+   "pass": true,
+   "value": []
+  },
+  "picture band moves (no still > 1.8 s under captions)": {
+   "pass": true,
+   "value": []
+  },
+  "file < 287 MB (TikTok)": {
+   "pass": true,
+   "value": "14.7 MB"
+  },
+  "_all_pass": true,
+  "every word is heard right": {
+   "pass": true,
+   "value": []
+  },
+  "right text on screen": {
+   "pass": true,
+   "value": []
+  }
+ },
+ "hearing": {
+  "lufs": -14.1,
+  "checked": true,
+  "voice_misses": [],
+  "mix_misses_first": [
+   [
+    "2 80",
+    "280k",
+    8.17,
+    8.82
+   ],
+   [
+    "5 25",
+    "525k",
+    13.82,
+    14.85
+   ],
+   [
+    "8 78",
+    "878k",
+    17.42,
+    18.43
+   ]
+  ],
+  "mix_misses_left": [],
+  "dips": [
+   [
+    7.82,
+    8.94,
+    0.1
+   ],
+   [
+    13.47,
+    14.97,
+    0.1
+   ],
+   [
+    17.07,
+    18.55,
+    0.1
+   ]
+  ]
+ },
+ "credits": {
+  "voice_est": 330,
+  "new_stills_est": 0
+ },
+ "captions": [
+  "Investment banker pay,",
+  "every level,",
+  "ranked.",
+  "First-year analyst:",
+  "about $160K.",
+  "First-year associate",
+  "at a bulge bracket:",
+  "$280K.",
+  "At an elite boutique",
+  "$400K.",
+  "Vice president,",
+  "year one,",
+  "New York:",
+  "$525K.",
+  "Executive director",
+  "at a bulge bracket:",
+  "$878K.",
+  "Managing director,",
+  "four plus years:",
+  "$1.6M,",
+  "at both.",
+  "Same Excel.",
+  "From a 2025 survey",
+  "of 866 bankers.",
+  "Real offers vary.",
+  "Try Level 1,",
+  "free to start:",
+  "mnaprep.com/play"
+ ],
+ "sheet": "/home/user/MA/social/godsquad/2026-12-28/v2b/out/v2-ib-pay-ladder.sheet.jpg",
+ "build": "b54aa9de"
+}

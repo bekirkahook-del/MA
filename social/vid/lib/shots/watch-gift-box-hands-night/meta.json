@@ -1,0 +1,25 @@
+{
+ "name": "watch-gift-box-hands-night",
+ "tags": [
+  "watch",
+  "gift",
+  "box",
+  "ribbon",
+  "hands",
+  "night",
+  "christmas",
+  "maya",
+  "insert",
+  "closeup",
+  "be-home-by-9"
+ ],
+ "jake": false,
+ "note": "Ep6 s06: the watch 'Be home by 9' (engraving is a card, never in the picture); push in",
+ "frames": 99,
+ "source": "../2026-12-24/ep6-quick-question/shots/s06",
+ "prompt": "Pixar 3D animated film still at night, extreme close-up of a small open dark gift box held in a young woman's cupped hand, inside it a simple silver wristwatch with a plain white face, a red ribbon untied beside it, warm soft lobby lamp light on the silver, dark night window far behind, shallow depth of field, the watch fills the center of the frame, no text, no numbers, no letters",
+ "motion": "very slow push in on the watch in the gift box, a soft glint of light slides across the silver",
+ "kind": "ltx",
+ "jake_id": 0.0,
+ "added": "2026-12-23"
+}

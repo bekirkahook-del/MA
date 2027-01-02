@@ -117,7 +117,7 @@ input[type=email]{{flex:1;min-width:210px;font:inherit;padding:12px;border:1px s
 .hp{{position:absolute;left:-9999px}}.msg{{font-size:14px;color:var(--ink-2);margin-top:8px}}ul.in{{columns:2;gap:24px;padding-left:18px}}@media(max-width:600px){{ul.in{{columns:1}}}}
 .cats{{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}}@media(max-width:600px){{.cats{{grid-template-columns:repeat(2,1fr)}}}}.cats div{{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:12px;text-align:center}}.cats b{{display:block;font:800 26px Archivo;color:var(--cobalt)}}
 footer{{border-top:1px solid var(--rule);margin-top:40px;padding:22px 0 40px;font-size:14px;color:var(--ink-2)}}</style></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="/">M<span>&amp;</span>A</a><a class="topcta" href="/">Train free</a></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/">M<span>&amp;</span>A</a><a class="topcta" href="/">Start training</a></div></header>
 <main class="wrap"><div class="hero"><div><div class="k">FREE PDF CHEAT SHEET</div><h1>50 investment banking interview questions, answered</h1>
 <p>The questions that come up again and again in IB interviews, each with a short answer you can say out loud. 8 pages. Free.</p>
 <div class="box" id="get"><form id="f" novalidate><input type="email" name="email" placeholder="you@school.edu" autocomplete="email" aria-label="Email address" required><input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button>Send me the PDF</button></form>
@@ -126,7 +126,7 @@ footer{{border-top:1px solid var(--rule);margin-top:40px;padding:22px 0 40px;fon
 <h2>What's inside</h2><div class="cats">{''.join(f'<div><b>{len(i)}</b>{e(c)}</div>' for c, i in Q)}</div>
 <h2>A few of the questions</h2><ul class="in">{preview}</ul>
 <p>Want to practice instead of just read? <a href="/">Train with 1,000+ questions as 5-minute levels</a> or take the <a href="/tools/superday-readiness-test/">Superday readiness test</a>.</p></main>
-<footer><div class="wrap">M&amp;A Prep is a free, game-style way to train for investment banking, private equity, hedge fund, restructuring and consulting interviews. <a href="/">Start training</a>.</div></footer>
+<footer><div class="wrap"><a href="/">mnaprep</a> (M&amp;A Prep) is a free, game-style way to train for investment banking, private equity, hedge fund, restructuring and consulting interviews. <a href="/">Start training</a>.</div></footer>
 <script>
 const f=document.getElementById("f"),m=document.querySelector("#get .msg"),PDF="/cheat-sheet/50-investment-banking-interview-questions.pdf";
 const ok=()=>{{document.getElementById("get").innerHTML='<div class="k">IT\\'S YOURS ✓</div><p style="margin:6px 0 12px">We also emailed you the link so you have it later.</p><a class="dl" href="'+PDF+'" download>Download the PDF</a>'}};

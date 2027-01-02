@@ -1,0 +1,238 @@
+{
+ "key": "list-bankhire",
+ "format": "list",
+ "layout": "table",
+ "noRank": true,
+ "hook": "TOP 3 BANKS HIRING FROM YOUR SCHOOL",
+ "title": "Top 3 Banks <em>By School</em>",
+ "subtitle": "Who hires the most grads, from each school's own numbers",
+ "headH": 210,
+ "cols": [
+  "School",
+  "#1",
+  "#2",
+  "#3"
+ ],
+ "rowName": 30,
+ "rowSub": 19,
+ "rowLogo": 66,
+ "rows": [
+  {
+   "name": "Wharton",
+   "logo": "upenn.edu",
+   "sub": "Class of 2025",
+   "cells": [
+    {
+     "logo": "goldmansachs.com",
+     "name": "Goldman",
+     "n": "26"
+    },
+    {
+     "logo": "morganstanley.com",
+     "name": "Morgan Stanley",
+     "n": "23"
+    },
+    {
+     "logo": "jpmorganchase.com",
+     "name": "JPMorgan",
+     "n": "17"
+    }
+   ]
+  },
+  {
+   "name": "Penn (College)",
+   "logo": "upenn.edu",
+   "sub": "Class of 2025",
+   "cells": [
+    {
+     "logo": "goldmansachs.com",
+     "name": "Goldman",
+     "n": "17"
+    },
+    {
+     "logo": "jpmorganchase.com",
+     "name": "JPMorgan",
+     "n": "14"
+    },
+    {
+     "logo": "morganstanley.com",
+     "name": "Morgan Stanley",
+     "n": "10"
+    }
+   ]
+  },
+  {
+   "name": "Yale",
+   "logo": "yale.edu",
+   "sub": "2025, order only",
+   "cells": [
+    {
+     "logo": "goldmansachs.com",
+     "name": "Goldman"
+    },
+    {
+     "logo": "morganstanley.com",
+     "name": "Morgan Stanley"
+    },
+    {
+     "logo": "jpmorganchase.com",
+     "name": "JPMorgan"
+    }
+   ]
+  },
+  {
+   "name": "Brown",
+   "logo": "brown.edu",
+   "sub": "Classes 2021-25",
+   "cells": [
+    {
+     "logo": "goldmansachs.com",
+     "name": "Goldman",
+     "n": "81"
+    },
+    {
+     "logo": "jpmorganchase.com",
+     "name": "JPMorgan",
+     "n": "47"
+    },
+    {
+     "logo": "capitalone.com",
+     "name": "Capital One",
+     "n": "35"
+    }
+   ]
+  },
+  {
+   "name": "NYU Stern",
+   "logo": "stern.nyu.edu",
+   "sub": "Classes 2021-25",
+   "cells": [
+    {
+     "logo": "jpmorganchase.com",
+     "name": "JPMorgan",
+     "n": "103"
+    },
+    {
+     "logo": "ubs.com",
+     "name": "UBS",
+     "n": "67"
+    },
+    {
+     "logo": "citi.com",
+     "name": "Citi, Goldman",
+     "n": "66 each"
+    }
+   ]
+  },
+  {
+   "name": "Vanderbilt",
+   "logo": "vanderbilt.edu",
+   "sub": "2024, order only",
+   "cells": [
+    {
+     "logo": "capitalone.com",
+     "name": "Capital One"
+    },
+    {
+     "logo": "bankofamerica.com",
+     "name": "BofA"
+    },
+    {
+     "logo": "jpmorganchase.com",
+     "name": "JPMorgan"
+    }
+   ]
+  },
+  {
+   "name": "BU Questrom",
+   "logo": "bu.edu",
+   "sub": "2025, 3-way tie",
+   "cells": [
+    {
+     "logo": "bankofamerica.com",
+     "name": "BofA",
+     "n": "5+"
+    },
+    {
+     "logo": "jpmorganchase.com",
+     "name": "JPMorgan",
+     "n": "5+"
+    },
+    {
+     "logo": "wellsfargo.com",
+     "name": "Wells Fargo",
+     "n": "5+"
+    }
+   ]
+  },
+  {
+   "name": "Maryland Smith",
+   "logo": "umd.edu",
+   "sub": "2025, #2 tie",
+   "cells": [
+    {
+     "logo": "capitalone.com",
+     "name": "Capital One",
+     "n": "20+"
+    },
+    {
+     "logo": "jpmorganchase.com",
+     "name": "JPMorgan",
+     "n": "10-19"
+    },
+    {
+     "logo": "morganstanley.com",
+     "name": "Morgan Stanley",
+     "n": "10-19"
+    }
+   ]
+  },
+  {
+   "name": "Ohio State",
+   "logo": "osu.edu",
+   "sub": "2023-24 + interns",
+   "cells": [
+    {
+     "logo": "jpmorganchase.com",
+     "name": "JPMorgan",
+     "n": "79"
+    },
+    {
+     "logo": "key.com",
+     "name": "KeyBank",
+     "n": "16-30"
+    },
+    {
+     "logo": "huntington.com",
+     "name": "Huntington",
+     "n": "16-30"
+    }
+   ]
+  },
+  {
+   "name": "Fordham",
+   "logo": "fordham.edu",
+   "sub": "2025, #1 tie",
+   "cells": [
+    {
+     "logo": "jpmorganchase.com",
+     "name": "JPMorgan",
+     "n": "15"
+    },
+    {
+     "logo": "morganstanley.com",
+     "name": "Morgan Stanley",
+     "n": "15"
+    },
+    {
+     "logo": "ubs.com",
+     "name": "UBS",
+     "n": "10"
+    }
+   ]
+  }
+ ],
+ "source": "Wharton + Penn College 2025: https://careerservices.upenn.edu/post-graduate-outcomes/undergrad-reports-by-school/; Yale 2025: https://ocs.yale.edu/outcomes/; Brown 2021-25: https://career-center.brown.edu/pathways-outcomes/student-outcomes; NYU Stern 2021-25: https://www.stern.nyu.edu/sites/default/files/2026-04/NYU%20Stern%20Undergraduate%20Class%20of%202025%20Outcomes%20Report.pdf; Vanderbilt 2024: https://cdn.vanderbilt.edu/vu-wpfsx/wp-content/uploads/sites/37/2025/09/LIVE-DOC-Class-of-2024-Outcomes-One-Pager.pdf; BU Questrom 2025: https://www.bu.edu/questrom/wp-content/uploads/sites/2/2026/03/26104-UGEmploymentReport-2026-004.pdf; Maryland Smith 2025: https://rhsmith.umd.edu/offices/career-services/employment-reports/undergraduate-report; Ohio State Fisher 2023-24: Fisher Office of Career Management annual report 2023-24, page 19; Fordham 2025: https://www.fordham.edu/undergraduate-admission/why-fordham/outcomes/top-hiring-employers-statistics/",
+ "sourceLine": "Each school's own career report or tool. Years differ, so compare banks inside a row, not schools. Order only = the school prints no count.",
+ "caption": "JPMorgan is top 3 at all 10 of these schools. Which bank runs your school?\n\n#investmentbanking #jpmorgan #goldmansachs #college #finance"
+}

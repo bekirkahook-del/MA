@@ -1,0 +1,303 @@
+{
+ "title": "Jake said Harvard is #1 in Massachusetts. It's not on the list.",
+ "out": "out/v1-massachusetts.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.8,
+   "keep": 0.45
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.4,
+ "script": "Massachusetts has eight ranked business schools. Harvard isn't one of them. Brandeis, one oh one. Bentley, eighty-three. U Mass Amherst, fifty-eight. Northeastern, fifty. Babson, thirty-nine. Boston University, thirty-three. Boston College, twenty-four. And number one? M I T. Number two in America. Try Level 1 free: M and A Prep dot com slash play.",
+ "credits": {
+  "voice_est": 0,
+  "new_stills_est": 0,
+  "note": "voice paid (social/rankings/jan/gs-massachusetts take 1)"
+ },
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/smug-typing-again.jpg",
+   "at": 0,
+   "move": "push",
+   "zoom": [
+    1.8,
+    1.0,
+    0.35,
+    1.3
+   ],
+   "act": "proud"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/jaw-drop-phone-dorm.jpg",
+   "at": "w:Harvard-0.05",
+   "move": "punch",
+   "punch": "w:them."
+  },
+  {
+   "type": "color",
+   "at": "w:Brandeis-0.05",
+   "board": "Massachusetts board: Brandeis T-101"
+  },
+  {
+   "type": "color",
+   "at": "w:Bentley-0.05",
+   "board": "Bentley T-83"
+  },
+  {
+   "type": "color",
+   "at": "w:UMass-0.05",
+   "board": "UMass Amherst T-58"
+  },
+  {
+   "type": "color",
+   "at": "w:Northeastern-0.05",
+   "board": "Northeastern T-50"
+  },
+  {
+   "type": "color",
+   "at": "w:Babson-0.05",
+   "board": "Babson T-39"
+  },
+  {
+   "type": "color",
+   "at": "w:Boston-0.05",
+   "board": "Boston University T-33"
+  },
+  {
+   "type": "color",
+   "at": "w:Boston#2-0.05",
+   "board": "Boston College T-24"
+  },
+  {
+   "type": "color",
+   "at": "w:MIT.-0.05",
+   "board": "MIT #1 in MA, #2 in America (gold)"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/cheer-dorm-fistpump.jpg",
+   "at": "w:Number#2-0.05",
+   "move": "punch",
+   "punch": "w:America."
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/send-proud-dorm.jpg",
+   "at": "w:Try-0.05",
+   "move": "push"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:Brandeis-0.05",
+   "lines": [
+    "8 Massachusetts business schools.",
+    "Harvard isn't one."
+   ],
+   "y": 1300,
+   "lint_ok": true,
+   "hide_captions": true
+  },
+  {
+   "kind": "text",
+   "from": "w:Harvard-0.05",
+   "to": "end",
+   "lines": [
+    [
+     "Jake is fictional \u00b7 AI-generated",
+     40,
+     "grey"
+    ]
+   ],
+   "zone": "top",
+   "opaque": true
+  },
+  {
+   "kind": "cta",
+   "from": "w:Try-0.05",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com/play",
+    "Level 1 \u00b7 5 min \u00b7 free to start"
+   ]
+  },
+  {
+   "kind": "text",
+   "from": "w:Brandeis-0.05",
+   "to": "w:Bentley-0.05",
+   "lines": [
+    [
+     "T-101",
+     120,
+     "yel"
+    ],
+    [
+     "BRANDEIS",
+     52,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business \u00b7 ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Bentley-0.05",
+   "to": "w:UMass-0.05",
+   "lines": [
+    [
+     "T-83",
+     120,
+     "yel"
+    ],
+    [
+     "BENTLEY",
+     52,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business \u00b7 ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:UMass-0.05",
+   "to": "w:Northeastern-0.05",
+   "lines": [
+    [
+     "T-58",
+     120,
+     "yel"
+    ],
+    [
+     "UMASS AMHERST",
+     52,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business \u00b7 ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Northeastern-0.05",
+   "to": "w:Babson-0.05",
+   "lines": [
+    [
+     "T-50",
+     120,
+     "yel"
+    ],
+    [
+     "NORTHEASTERN",
+     52,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business \u00b7 ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Babson-0.05",
+   "to": "w:Boston-0.05",
+   "lines": [
+    [
+     "T-39",
+     120,
+     "yel"
+    ],
+    [
+     "BABSON",
+     52,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business \u00b7 ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Boston-0.05",
+   "to": "w:Boston#2-0.05",
+   "lines": [
+    [
+     "T-33",
+     120,
+     "yel"
+    ],
+    [
+     "BOSTON UNIVERSITY",
+     52,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business \u00b7 ties share a rank"
+  },
+  {
+   "kind": "text",
+   "from": "w:Boston#2-0.05",
+   "to": "w:MIT.-0.05",
+   "lines": [
+    [
+     "T-24",
+     120,
+     "yel"
+    ],
+    [
+     "BOSTON COLLEGE",
+     52,
+     "white"
+    ]
+   ],
+   "zone": "center",
+   "opaque": true,
+   "source": "U.S. News 2027 Best Undergrad Business \u00b7 ties share a rank"
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/scratch.mp3",
+   "at": "w:them..end+0.05",
+   "gain": 0.8
+  },
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:America..end+0.05",
+   "gain": 0.7
+  }
+ ],
+ "captions": {
+  "phrases": [
+   [
+    "M &A prep .com slash play",
+    "mnaprep.com/play"
+   ]
+  ],
+  "highlight": [
+   "Harvard",
+   "MIT.",
+   "America."
+  ]
+ }
+}

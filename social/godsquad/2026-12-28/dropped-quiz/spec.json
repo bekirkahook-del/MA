@@ -1,0 +1,159 @@
+{
+ "title": "Guess: borrow $100, keep the cash. EV?",
+ "out": "out/v1-ev-borrow.mp4",
+ "voice": {
+  "file": "vo.mp3",
+  "words": "words.json",
+  "tighten": {
+   "max_gap": 0.4,
+   "keep": 0.25
+  }
+ },
+ "tail": 0.6,
+ "music": {
+  "file": "../../../vid/lib/sfx/music-sitcom-pizzicato-110bpm.mp3",
+  "gain": 0.24,
+  "skip": 2.5,
+  "floor": 0.3
+ },
+ "whoosh": "../../../vid/lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.3,
+ "credits": {
+  "voice_est": 200,
+  "new_stills_est": 0
+ },
+ "script": "Superday question. Borrow a hundred bucks, keep it as cash. Does enterprise value go up? I said up a hundred. Out loud. To a managing director. Answer: no change. Debt adds a hundred. Cash takes a hundred off. They cancel. I told the group chat. Seen by four. Nobody replied. Twelve Superday questions like that, answers included. Free: M N A prep dot com slash superday.",
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/interview-suit-facecam.jpg",
+   "at": 0,
+   "move": "push",
+   "zoom": [
+    1.6,
+    1.0,
+    0.35,
+    1.3
+   ],
+   "act": "thinking",
+   "punch": "w:cash"
+  },
+  {
+   "type": "still",
+   "img": "boards/b0.jpg",
+   "at": "w:Does-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "boards/b1.jpg",
+   "at": "w:I#1-0.05",
+   "move": "push"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/office-blank-stare-sweat.jpg",
+   "at": "w:Out-0.05",
+   "move": "punch",
+   "punch": "w:director",
+   "act": "shock"
+  },
+  {
+   "type": "still",
+   "img": "boards/b2.jpg",
+   "at": "w:Answer-0.05",
+   "move": "punch",
+   "punch": "w:change"
+  },
+  {
+   "type": "still",
+   "img": "boards/b3.jpg",
+   "at": "w:Debt-0.05",
+   "move": "punch",
+   "punch": "w:Cash#2"
+  },
+  {
+   "type": "still",
+   "img": "boards/c0.jpg",
+   "at": "w:I#2-0.05",
+   "move": "punch",
+   "punch": "w:four"
+  },
+  {
+   "type": "still",
+   "img": "../../../vid/lib/jake/office-fake-smile-twitch.jpg",
+   "at": "w:Twelve-0.05",
+   "move": "push",
+   "act": "happy"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:Does-0.05",
+   "lines": [
+    "Superday question:",
+    "Borrow $100, keep it as cash."
+   ],
+   "lint_ok": true,
+   "hide_captions": true,
+   "note": "Jake is fictional \u00b7 AI-generated"
+  },
+  {
+   "kind": "cta",
+   "from": "w:Twelve-0.05",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com/superday",
+    "12 Superday questions \u00b7 free"
+   ],
+   "line_at": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "file": "../../../vid/lib/sfx/rimshot.mp3",
+   "at": "w:director.end+0.05",
+   "gain": 0.8
+  },
+  {
+   "file": "../../../vid/lib/sfx/ooh.mp3",
+   "at": "w:change.end+0.05",
+   "gain": 0.7
+  },
+  {
+   "file": "../../../vid/lib/sfx/buzz.mp3",
+   "at": "w:replied.end+0.05",
+   "gain": 0.6
+  }
+ ],
+ "captions": {
+  "phrases": [
+   [
+    "super day",
+    "Superday"
+   ],
+   [
+    "M N A prep dot com slash superday",
+    "mnaprep.com/superday"
+   ],
+   [
+    "a hundred bucks",
+    "$100"
+   ]
+  ],
+  "highlight": [
+   "director.",
+   "change.",
+   "cancel.",
+   "replied.",
+   "Free:"
+  ]
+ }
+}

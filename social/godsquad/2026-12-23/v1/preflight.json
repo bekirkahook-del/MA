@@ -1,0 +1,44 @@
+{
+ "draft": false,
+ "score_max": 95,
+ "fails": [
+  {
+   "item": "C1",
+   "msg": "caption covers 12% of his face for 1.6s in shot 7 (panic-closeup-phone.jpg, 13.1s)",
+   "fix": "use a still with the face higher or smaller (vstudio stills), or shorten the card"
+  },
+  {
+   "item": "C1",
+   "msg": "text card \"Jake is fictional · AI-gener\" and text card \"CLOSING IN 2 WEEKS\" overlap 133px for 1.6s",
+   "fix": "different zones, or end one before the other starts"
+  }
+ ],
+ "warns": [
+  {
+   "item": "B2",
+   "msg": "hook text renders at 66px (aim for 80+)",
+   "fix": "shorter lines, or \"sizes\""
+  },
+  {
+   "item": "C3",
+   "msg": "panic-closeup-phone.jpg: off-model face (flagged Dec 13): use only when the shot is all phone glow",
+   "fix": ""
+  },
+  {
+   "item": "F1",
+   "msg": "hook card \"my roommate applied before i knew it was open how\" is not what the voice says",
+   "fix": "same words on screen and in the voice (Dec 14)"
+  }
+ ],
+ "auto": [
+  "hook card at 0.00s moved to y=1030-1311 (ended at y=1581)",
+  "shot 0 (jaw-drop-phone-dorm.jpg) face kept clear: frame [1.14, 0.999], open zoom [1.58, 1.0, 0.523, 1.3]",
+  "shot 1 (frozen-finger-raised.jpg) face kept clear: frame [1.16, 0.995]",
+  "shot 11 (cheer-dorm-fistpump.jpg) face kept clear: frame [1.06, 0.998]",
+  "shot 12 (cheer-dorm-fistpump.jpg) face kept clear: frame [1.08, 0.932]"
+ ],
+ "length": 25.8,
+ "words": 70,
+ "voice_credits_est": null,
+ "secs": 0.5
+}

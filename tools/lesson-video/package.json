@@ -1,0 +1,8 @@
+{
+  "name": "mna-lesson-video",
+  "private": true,
+  "type": "module",
+  "description": "Makes the Learn mini-lesson videos on your own computer. Free: no paid voice or video service.",
+  "scripts": { "build": "node build.mjs", "check": "node build.mjs --sheet" },
+  "dependencies": { "@fontsource/inter": "^5.2.8", "@napi-rs/canvas": "^0.1.80", "kokoro-js": "1.2.1" }
+}

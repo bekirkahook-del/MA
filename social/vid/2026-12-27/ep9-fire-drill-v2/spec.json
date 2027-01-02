@@ -1,0 +1,379 @@
+{
+ "series": true,
+ "title": "Ep 9: Fire drill (director's cut, nature doc)",
+ "out": "out/ep9-fire-drill-v2.mp4",
+ "fps": 24,
+ "grade": "film",
+ "voice": {
+  "file": "vo/vo.mp3",
+  "words": "vo/words.json",
+  "tighten": {}
+ },
+ "tail": 1.9,
+ "max_tail": 2.0,
+ "music": {
+  "file": "../../2026-12-08/nyc/music.mp3",
+  "gain": 0.2
+ },
+ "whoosh": "../../lib/sfx/whoosh.mp3",
+ "whoosh_gain": 0.12,
+ "cut_punch": 0,
+ "clip_push": 0.025,
+ "credits": {
+  "voice": 148,
+  "stills_new": 0,
+  "stills_derived": 3,
+  "talk_shots": 2
+ },
+ "captions": {
+  "replace": {
+   "Be": "Be",
+   "un-Uber": "un-Uber"
+  },
+  "highlight": [
+   "free.",
+   "mating",
+   "un-Uber",
+   "supportive.",
+   "celebrates.",
+   "off.",
+   "printer.",
+   "glasses."
+  ],
+  "phrases": [
+   [
+    "Eleven forty p.m.",
+    "11:40 PM."
+   ],
+   [
+    "M D.",
+    "MD."
+   ],
+   [
+    "Twelve oh one.",
+    "12:01."
+   ],
+   [
+    "Be Real:",
+    "BeReal:"
+   ]
+  ]
+ },
+ "sfx": [
+  {
+   "file": "../../lib/sfx/buzz.mp3",
+   "at": 0.15,
+   "gain": 0.35
+  },
+  {
+   "file": "../../lib/sfx/buzz.mp3",
+   "at": "w:call-0.25",
+   "gain": 0.4
+  },
+  {
+   "file": "../../lib/sfx/scratch.mp3",
+   "at": "w:me?+0.45",
+   "gain": 0.18
+  },
+  {
+   "file": "../../lib/sfx/buzz.mp3",
+   "at": "w:Twelve-0.3",
+   "gain": 0.3
+  },
+  {
+   "file": "../../lib/sfx/ooh.mp3",
+   "at": "w:glasses.",
+   "gain": 0.12
+  }
+ ],
+ "shots": [
+  {
+   "type": "still",
+   "img": "../../lib/jake/cab-nye-champagne-phone.jpg",
+   "at": 0,
+   "zoom": [
+    1.55,
+    1.3,
+    0.43,
+    2.6
+   ],
+   "act": {
+    "mood": "happy",
+    "beats": [
+     {
+      "t": 0.45,
+      "kind": "look",
+      "gaze": [
+       0.25,
+       0.2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "still",
+   "img": "../../lib/jake/office-nye-pencils-down.jpg",
+   "at": "w:The-0.1",
+   "zoom": [
+    1.0,
+    1.1,
+    0.37,
+    1.6
+   ],
+   "act": {
+    "mood": "happy"
+   },
+   "cap_zone": "mid"
+  },
+  {
+   "type": "still",
+   "img": "../../lib/jake/cab-nye-champagne-phone.jpg",
+   "at": "w:Eleven-0.1",
+   "zoom": [
+    1.0,
+    1.24,
+    0.44,
+    4.9
+   ],
+   "act": {
+    "mood": "shock",
+    "hit": 2.95
+   },
+   "punch": "w:Then..."
+  },
+  {
+   "type": "talk",
+   "img": "../../lib/jake/cab-nye-champagne-phone.jpg",
+   "at": "w:Sir...-0.15",
+   "zoom": [
+    1.4,
+    1.46,
+    0.43,
+    1.9
+   ],
+   "latentsync": 0,
+   "body": 0
+  },
+  {
+   "type": "still",
+   "img": "../../lib/jake/cab-rearview-driver-judge.jpg",
+   "at": "w:me?+0.4",
+   "zoom": [
+    1.0,
+    1.2,
+    0.45,
+    5.4
+   ],
+   "act": {
+    "mood": "deadpan",
+    "size": 1.2
+   },
+   "punch": "w:supportive."
+  },
+  {
+   "type": "still",
+   "img": "../../lib/jake/office-nye-fireworks-chloe-c.jpg",
+   "at": "w:Midnight.-0.1",
+   "zoom": [
+    1.0,
+    1.1,
+    0.42,
+    3.0
+   ],
+   "act": {
+    "mood": "deadpan"
+   },
+   "punch": "w:celebrates."
+  },
+  {
+   "type": "talk",
+   "img": "../../lib/jake/office-nye-fireworks-chloe-c.jpg",
+   "at": "w:Happy-0.12",
+   "zoom": [
+    1.35,
+    1.42,
+    0.45,
+    2.8
+   ],
+   "speaker": [
+    0.55,
+    0.38,
+    0.81,
+    0.53
+   ],
+   "latentsync": 0,
+   "body": 0
+  },
+  {
+   "type": "still",
+   "img": "../../lib/jake/office-nye-fireworks-chloe-c.jpg",
+   "at": "w:Twelve-0.1",
+   "zoom": [
+    1.12,
+    1.2,
+    0.44,
+    2.0
+   ],
+   "act": {
+    "mood": "smug",
+    "size": 0.8
+   }
+  },
+  {
+   "type": "still",
+   "img": "stills/bereal-printer-1201.jpg",
+   "at": "w:His-0.1",
+   "zoom": [
+    1.0,
+    1.05,
+    0.0,
+    2.8
+   ],
+   "act": false,
+   "move": "still"
+  },
+  {
+   "type": "still",
+   "img": "stills/maya-nye-two-glasses-lift.jpg",
+   "at": "w:Maya's...-0.1",
+   "zoom": [
+    1.28,
+    1.36,
+    1.0,
+    4.5
+   ],
+   "act": false
+  }
+ ],
+ "cards": [
+  {
+   "kind": "notif",
+   "from": 0.15,
+   "to": "w:The-0.1",
+   "app": "Messages",
+   "who": "MD, 11:40 PM",
+   "msg": "u up?",
+   "zone": "top",
+   "y": 40
+  },
+  {
+   "kind": "hook",
+   "from": 0,
+   "to": "w:The-0.1",
+   "lines": [
+    "POV: your MD texts \"u up?\" on NYE",
+    "Guess what he wants."
+   ],
+   "zone": "lower",
+   "note": "Jake is fictional \u00b7 AI-generated",
+   "lint_ok": true
+  },
+  {
+   "kind": "notif",
+   "from": "w:The-0.1",
+   "to": "w:Eleven-0.1",
+   "app": "Mail",
+   "who": "Tyler (associate), 9:02 PM",
+   "msg": "Signing slipped to Jan. Pencils down. Go.",
+   "zone": "top",
+   "y": 90
+  },
+  {
+   "kind": "doc",
+   "from": "w:The-0.1",
+   "to": "w:Eleven-0.1",
+   "name": "EP. 9: FIRE DRILL",
+   "latin": "Analysta interruptus",
+   "place": "Native habitat: the bullpen, Dec 31",
+   "zone": "lower"
+  },
+  {
+   "kind": "notif",
+   "from": "w:call-0.25",
+   "to": "w:Sir...-0.15",
+   "app": "Messages",
+   "who": "MD, 11:41 PM",
+   "msg": "u up? need back-pocket pages by 7 AM",
+   "zone": "top",
+   "y": 90
+  },
+  {
+   "kind": "chat",
+   "from": "w:chat-0.1",
+   "to": "w:Midnight.-0.1",
+   "title": "the boys",
+   "msgs": [
+    [
+     "Jake",
+     "turning the cab around. work"
+    ],
+    [
+     "Ryan",
+     "it's literally NYE"
+    ],
+    [
+     "Marcus",
+     "bro is SO cooked"
+    ]
+   ],
+   "step": 0.7,
+   "zone": "top",
+   "y": 20,
+   "size": 42
+  },
+  {
+   "kind": "text",
+   "from": "w:Midnight.-0.1",
+   "to": "w:Happy-0.12",
+   "lines": [
+    [
+     "PIZZA COUNT: 7",
+     80,
+     "yel"
+    ],
+    [
+     "back-pocket pages: printing",
+     40,
+     "white"
+    ]
+   ],
+   "zone": "top"
+  },
+  {
+   "kind": "notif",
+   "from": "w:Twelve-0.3",
+   "to": "w:His-0.1",
+   "app": "BeReal.",
+   "who": "Time to BeReal.",
+   "msg": "2 min left to capture a BeReal.",
+   "icon": [
+    12,
+    12,
+    12
+   ],
+   "zone": "top",
+   "y": 120
+  },
+  {
+   "kind": "notif",
+   "from": "w:Maya's...-0.1",
+   "to": "w:glasses.+0.25",
+   "app": "Messages",
+   "who": "Maya, 12:01 AM",
+   "msg": "sent a photo",
+   "zone": "top",
+   "y": 40
+  },
+  {
+   "kind": "cta",
+   "from": "w:glasses.+0.25",
+   "to": "end",
+   "lines": [
+    "Comment \"PREP\" for the course",
+    "mnaprep.com",
+    "Next episode: Signing \u00b7 AI-animated"
+   ]
+  }
+ ]
+}

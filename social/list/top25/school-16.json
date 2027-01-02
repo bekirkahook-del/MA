@@ -1,0 +1,55 @@
+{
+ "key": "school-16",
+ "format": "list",
+ "layout": "school",
+ "hook": "TOP 25 BUSINESS SCHOOLS",
+ "school": {
+  "rank": 16,
+  "logo": "babson.edu",
+  "name": "Babson"
+ },
+ "axes": [
+  "Teaching money per student",
+  "Pay, year 5",
+  "Average SAT",
+  "Graduation rate",
+  "Students per professor",
+  "Price after aid",
+  "Acceptance rate",
+  "Pay, year 1"
+ ],
+ "of": 25,
+ "formulas": "4 million",
+ "schools": 458,
+ "rows": [
+  {
+   "rank": 16,
+   "logo": "babson.edu",
+   "name": "Babson",
+   "avg": "18.1",
+   "cells": [
+    "$16K",
+    "$122K",
+    "1,457",
+    "92%",
+    "15",
+    "$34K",
+    "17%",
+    "$76K"
+   ],
+   "place": [
+    24,
+    17,
+    16,
+    8,
+    19,
+    16,
+    14,
+    21
+   ]
+  }
+ ],
+ "source": "U.S. Department of Education, College Scorecard data files (majors Oct 15, 2026; schools Nov 2, 2026): https://collegescorecard.ed.gov/data/ Method: social/rankings/millions.py",
+ "sourceLine": "Closer to the edge = better place among our top 25. Undergrad. Pay: business majors with federal aid, year 1 and 5 after college. Price: in-state for public schools. Data: U.S. Dept. of Education.",
+ "caption": "No. 16: Babson. Best stat: graduation rate, 8th of our 25. Weakest: teaching money per student, 24th. Who had them here? No. 15 is next.\n\n#babson #businessschool #college #finance"
+}

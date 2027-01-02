@@ -10,13 +10,20 @@ Per candidate (all standard, open models, CPU):
   text    CLIP zero-shot "has written words/letters" on 4 tiles, max prob (FLUX loves fake signage)
   jake    best face match to Jake's reference faces (jake_face.py); videos: the MIN over 3 frames, so
           a take where his face drifts loses
+  same    (--still) is it the SAME face as in the shot's own still? Every face is cropped alike and made equally soft
+          first, so size and blur do not count. Dec 25, 2026: `jake` gave a stranger 0.746 and true Jake 0.700 at
+          544x960, and the still itself only 0.769; `same` reads strangers 0.85-0.87, true Jake 0.90-0.97.
+  keeps   (--still) and does that face last to the end? A turned head is fine, a swapped one is not (see same_face)
   dupes   other faces that also look like Jake (ghost/duplicate)
-  warp    (videos) flicker/morph error from vjudge
+  warp    (videos) flicker/morph error from vjudge; own = how much things really move (read warp next to it)
   eyes    (videos) worst share of green/blue iris pixels over sampled frames (eyefix.offcolor); Jake's are amber
   blob    (videos) biggest featureless object that swallows detail mid-take (Dec 10, s13 copier: a sheet of paper
           grew to a quarter of the frame and parked over the copier; warp read 3.2 and passed). Share of the frame
           that was textured in frame 0 and is now flat AND a different colour. Clean shots 0.00-0.05, that one 0.107.
-score = aes + 12*clip - 3*text + 6*(jake-0.8) - 2*dupes - 0.3*warp - 20*max(0, blob-0.05)   (prints JSON, best first)
+score = aes + 12*clip - 3*text + 6*(jake-0.8) - 2*dupes - 0.3*max(0, warp-own) - 20*max(0, blob-0.05)   (JSON, best first)
+        with --still, 6*(same-0.89) takes the place of 6*(jake-0.8). Only warp ABOVE the real motion costs points:
+        over 25 library shots clean movement leaves about as much warp as there is motion, so a flat fee on warp
+        always picked the take that moved least.
 """
 import argparse, glob, json, os, sys
 import numpy as np
@@ -27,9 +34,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 
-def frames(path, n=3):
+def frames(path, n=3, use=0):
+    """n frames spread over the clip, and all of them. `use`: read only the first `use` frames (the part the cut keeps)."""
     cap = cv2.VideoCapture(path); fr = []
-    while True:
+    while not use or len(fr) < use:
         ok, f = cap.read()
         if not ok:
             break
@@ -54,6 +62,52 @@ def blob(allf, W=135, H=240):
         if n > 1:
             best = max(best, st[1:, cv2.CC_STAT_AREA].max() / lost.size)
     return round(float(best), 3)
+
+
+def soft_faces(rgb, fa, k=0.9, small=96):
+    """Every face with its hair and ears, biggest first, squeezed to `small` px and back up: all end up equally soft.
+    Crop 0.9 measured Dec 25 on whole takes: strangers 0.84-0.85, Jake 0.89-0.93 (0.6 let them overlap)."""
+    out = []
+    for f in sorted(fa.get(cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), flag_do_landmark_2d_106=False, direction='large-small'),
+                    key=lambda f: f.bbox[0] - f.bbox[2]):
+        x0, y0, x1, y1 = f.bbox
+        cx, cy, r = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) * k
+        c = rgb[int(max(0, cy - r)):int(cy + r), int(max(0, cx - r)):int(cx + r)]
+        if min(c.shape[:2]) >= 24:
+            out.append(cv2.resize(cv2.resize(c, (small, small), interpolation=cv2.INTER_AREA), (224, 224),
+                                  interpolation=cv2.INTER_CUBIC))
+    return out
+
+
+def same_face(allf, still, fa, emb):
+    """Does the still's main face stay itself? -> (same, keeps), 0-1 each; None when the still or the take has no face.
+
+    same   likeness to the still in frames 3-9. A few-step model that turns someone into a stranger does it at once,
+           before the pose has changed; later a mere turn of the head scores like a stranger (Dec 26: a clean two-person
+           take fell from 0.98 to 0.78 as Jake turned to profile). Strangers 0.85-0.87, true takes 0.90-0.97.
+    keeps  worst later frame against the closest face seen so far in the take. A turn builds up in steps and stays high
+           (0.91+); a swap halfway is a jump.
+    In every frame the closest face counts, so a second person in the shot is no problem."""
+    ref = soft_faces(still, fa)[:1]
+    if not ref:
+        return None
+    seen = [np.asarray(emb(ref))[0]]
+
+    def near(i, known):
+        faces = soft_faces(allf[i], fa)
+        if not faces:
+            return None, None
+        e = np.asarray(emb(faces)); like = (e @ np.stack(known).T).max(1); j = int(like.argmax())
+        return float(like[j]), e[j]
+    early = [x for x in (near(i, seen[:1])[0] for i in range(3, min(10, len(allf)), 2)) if x is not None]
+    if not early:
+        return None
+    keeps = 1.0
+    for i in range(4, len(allf), 4):
+        like, e = near(i, seen)
+        if like is not None:
+            keeps = min(keeps, like); seen.append(e)
+    return round(float(np.mean(early)), 3), round(keeps, 3)
 
 
 def wardrobe_drift(ims, fa, emb, ref, JF):
@@ -84,6 +138,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('files', nargs='+'); ap.add_argument('--prompt', required=True)
     ap.add_argument('--video', action='store_true')
+    ap.add_argument('--use', type=int, default=0, help='takes: judge only the first N frames, the part the cut keeps')
+    ap.add_argument('--still', default='', help="the shot's still: adds `same`")
     a = ap.parse_args()
     torch.set_num_threads(os.cpu_count() or 4)
     import pyiqa
@@ -105,7 +161,7 @@ def main():
         import vjudge as vj
     rows = []
     for f in a.files:
-        ims = frames(f)[0] if a.video else [np.asarray(Image.open(f).convert('RGB'))]
+        ims, allf = frames(f, use=a.use) if a.video else ([np.asarray(Image.open(f).convert('RGB'))], [])
         A, Cl, T, J, D = [], [], [], [], []
         for im in ims:
             x = torch.from_numpy(im).permute(2, 0, 1)[None].float() / 255
@@ -128,8 +184,12 @@ def main():
         r = dict(file=os.path.basename(f), aes=round(np.mean(A), 3), clip=round(np.mean(Cl), 3), text=round(max(T), 2),
                  jake=round(min(J), 3), dupes=int(max(D)))
         if a.video:
-            fr, allf = frames(f)
-            r['warp'] = vj.motion(allf[:33], 24)['warp_err']
+            mo = vj.motion(allf, 24)
+            r['warp'], r['own'] = mo['warp_err'], mo['own']
+            if a.still:
+                same = same_face(allf, np.asarray(Image.open(a.still).convert('RGB')), fa, emb)
+                if same is not None:
+                    r['same'], r['keeps'] = same
             r['drift'] = wardrobe_drift(ims, fa, emb, ref, JF)
             r['blob'] = blob(allf)
             import eyefix as EF                        # Dec 10 "lagged eyes??": blue/green iris drift = reject the take
@@ -137,8 +197,9 @@ def main():
             ev = [x for x in ev if x is not None]
             # drift vs the take's own pinned ends (= the still's irises), not an absolute: a still's own tint is fine
             r['eyes'] = round(max(ev) - min(ev[0], ev[-1]), 3) if len(ev) >= 2 else 0.0
-        r['score'] = round(r['aes'] + 12 * r['clip'] - 3 * r['text'] + 6 * (r['jake'] - 0.8) - 2 * r['dupes']
-                           - 0.3 * r.get('warp', 0) - 0.15 * max(0, r.get('drift', 0) - 6)
+        who = 6 * (r['same'] - 0.89) if 'same' in r else 6 * (r['jake'] - 0.8)
+        r['score'] = round(r['aes'] + 12 * r['clip'] - 3 * r['text'] + who - 2 * r['dupes']
+                           - 0.3 * max(0, r.get('warp', 0) - r.get('own', 0)) - 0.15 * max(0, r.get('drift', 0) - 6)
                            - 20 * max(0, r.get('blob', 0) - 0.05), 3)
         rows.append(r)
         print(json.dumps(r), flush=True)

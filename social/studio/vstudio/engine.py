@@ -1,5 +1,6 @@
 """The build engine: spec -> timeline -> shots (parallel, cached) -> composite -> mix -> QA -> report."""
 import hashlib, json, math, os, re, shutil, subprocess, sys, time
+import multiprocessing
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 import numpy as np
 from PIL import Image
@@ -72,7 +73,7 @@ def merge_phrases(words, phrases):
     return out
 
 
-def chunk_captions(words, cfg, total):
+def chunk_captions(words, cfg, total, cuts=()):
     rep = {_norm(k): v for k, v in cfg.get('replace', {}).items()}
     ws = merge_phrases(words, cfg.get('phrases', []))
     def _rep(w):
@@ -112,6 +113,9 @@ def chunk_captions(words, cfg, total):
         s = c[0][1]
         e = chunks[k + 1][0][1] if k + 1 < len(chunks) else total
         e = min(e, c[-1][2] + 0.9)
+        # words that are over before a cut leave with it: the tail used to flash for 3 frames on the next shot, or
+        # sit there on a face it was never placed for (Ep 10 judge, Dec 27)
+        e = next((t for t in cuts if s + 0.5 <= t < e and c[-1][2] <= t + 0.08), e)
         out.append((s, e, txt, hl))
     return out
 
@@ -126,6 +130,16 @@ def _hash(obj, files=()):
             else:
                 h.update(f'{f}|{os.path.getmtime(f)}|{os.path.getsize(f)}'.encode())
     return h.hexdigest()[:14]
+
+
+def clip_len(p):
+    """Seconds of video in p (0 if unknown)."""
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p],
+                       capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 0.0
 
 
 def nframes(p):
@@ -192,11 +206,13 @@ def render_shot(job):
             # our word-accurate engine: visemes from the script timing, learned from the character's own footage
             ws = [[w, round(s_ - job['t0'], 3), round(e_ - job['t0'], 3)] for w, s_, e_ in job['words']
                   if e_ > job['t0'] and s_ < job['t0'] + dur]
+            ws = voice.real_ends(ws, sl)
             wj = os.path.join(wd, 'words.json'); json.dump(ws, open(wj, 'w'))
             lib = job.get('lib') or os.path.join(STUDIO, 'talk', 'train', 'jake-b1.visemes.npz')
             cmd = [py, os.path.join(STUDIO, 'talk', 'lips.py'), 'render', '--img', job['img'], '--audio', sl,
                    '--words', wj, '--lib', lib, '--out', os.path.join(wd, 'talk.mp4'),
-                   ] + sum(([f'--{k}', str(job[k])] for k in ('lip', 'pose', 'brow') if k in job), [])
+                   ] + sum(([f'--{k}', str(job[k])] for k in ('lip', 'pose', 'brow') if k in job), []) \
+                  + (['--face', ','.join(str(v) for v in job['speaker'])] if job.get('speaker') else [])
             # (no overrides by default: lips.py's own calm defaults apply; a spec may set lip/pose/brow per shot)
         else:   # plain JoyVASA
             cmd = [py, 'inference.py', '-r', job['img'], '-a', sl, '-o', wd, '--animation_mode', 'human',
@@ -250,7 +266,19 @@ def render_shot(job):
         ss = job.get('start', 0)
         loop = ['-stream_loop', '-1'] if job.get('loop') else []   # default: hold the last frame, never restart
         # film grade (montage.py, LAION aesthetic 5.72 -> 5.82): contrast curve, +8% saturation, soft vignette
-        g = {'film': ['-vf', 'curves=preset=medium_contrast,eq=saturation=1.08,vignette=PI/6']}.get(job.get('grade'), [])
+        vf = {'film': 'curves=preset=medium_contrast,eq=saturation=1.08,vignette=PI/6'}.get(job.get('grade'), '')
+        # KUBRICK Dec 23 (Ep 6, ratchet frozen 7.3%): a clip shorter than its slot used to hold its last frame
+        # (a 3.6 s library take in a 4.3 s slot froze 1 s). Up to 35% short, play it slower instead, with real
+        # in-between frames (minterpolate in _fix_frames). `"fit": false` keeps the old hold.
+        if not loop and job.get('fit', True):
+            avail = clip_len(job['src']) - float(ss)
+            if 0 < avail < dur + 0.04 and avail >= dur * 0.65:
+                f = (dur + 0.1) / avail
+                vf = ','.join(x for x in (f'setpts={f:.4f}*PTS', vf) if x)
+                job['interp'] = True
+        g = ['-vf', vf] if vf else []
+        if job.get('interp') and 'setpts' in vf:
+            g += ['-fps_mode', 'passthrough']   # keep the stretched timestamps; no duplicated frames before minterpolate
         subprocess.run(['ffmpeg', '-v', 'error', '-y', *loop, '-ss', str(ss), '-i', job['src'],
                         '-an', '-t', f'{dur + 0.2:.3f}', *g, '-c:v', 'libx264', '-crf', '14', tmp], check=True)
     elif typ == 'color':
@@ -312,6 +340,8 @@ def cta_line_at(lines, words, s_, e_):
         lo = at[-1] + .2 if at else 0.0
         hit = next((max(0.0, a) for w, a in said if w in keys and a >= lo - .05), None)
         t_ = 0.0 if k == 0 else hit if hit is not None else at[-1] + gfx.CTA_STEP
+        if k:   # APOLLO Dec 23: "mnaprep" is spoken last, so its line waited ~3 s and the box sat half-empty (critic C4
+            t_ = min(t_, at[-1] + gfx.CTA_STEP)   # Dec 22 + 23). A line lands at most one step after the line before it.
         at.append(round(min(t_, max(0.0, e_ - s_ - .4)), 3))
     return at
 
@@ -390,7 +420,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
             raise ValueError(f"shot {k} ({s.get('type')} at {s.get('at')}) is only {n} frames: check anchors")
         if s.get('punch') is not None:
             s['punch_rel'] = clock(s['punch']) - sec[k]
-    caps = chunk_captions(words, spec.get('captions', {}), total)
+    caps = chunk_captions(words, spec.get('captions', {}), total, sec[1:-1])
     cap_pref = spec.get('captions', {}).get('zone', 'lower')
     lint(spec, words)
     cards = resolve_cards(spec, clock, words, shots, starts)
@@ -404,9 +434,14 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
         job.update(id=k, n=n, t0=sec[k], t1=sec[k + 1], vo=vo, fps=FPS, grade=spec.get('grade'))
         if s.get('type') == 'talk':
             job['words'] = words
+            rec = layout.info(s)           # whose mouth moves: the known Jake face of this still, never "the biggest face"
+            if rec:
+                job['speaker'] = list(rec['box'])
             job.setdefault('engine', 'lips')   # in the cache key, so switching engines re-renders
-            job['talk_cmd_rev'] = 2   # bump when the talk command line changes (v2: no forced lip/pose overrides)
+            job['talk_cmd_rev'] = 3   # bump when the talk command line changes (v2: no forced lip/pose overrides, v3: real word ends)
             job['engine_rev'] = hashlib.sha1(open(os.path.join(STUDIO, 'talk', 'lips.py'), 'rb').read() + open(os.path.join(HERE, 'body.py'), 'rb').read() + open(os.path.join(STUDIO, 'talk', 'latentsync_cpu.py'), 'rb').read()).hexdigest()[:8]
+        if s.get('type') == 'clip':
+            job['clip_rev'] = 3    # v2: a clip up to 35% short of its slot is slowed, not frozen on its last frame
         if s.get('type') == 'color':
             job['color_rev'] = 2   # v2: drifting gradient (cache key, so old flat fills re-render)
         if s.get('type') == 'still':
@@ -421,7 +456,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
         files = [s.get('img'), s.get('src')] + (files_act if job.get('act') else []) + ([os.path.join(s['set'], f) for f in sorted(os.listdir(s['set']))]
                                                if s.get('type') == 'puppet' else [])
         # composite-only keys and the absolute start time stay out of the key: moving a shot must not re-render it
-        skip = {'id', 'vo', 'zoom', 'cam_push', 'enter', 'punch'} | (set() if s['type'] in ('puppet', 'talk') else {'t0', 't1'})
+        skip = {'id', 'vo', 'zoom', 'cam_push', 'enter', 'punch', 'cap_zone'} | (set() if s['type'] in ('puppet', 'talk') else {'t0', 't1'})
         key = _hash({k_: v for k_, v in job.items() if k_ not in skip},
                     files + ([vo] if s['type'] in ('puppet', 'talk') else []))
         job['out'] = os.path.join(cache, 'shots', f"{s['type']}-{key}.mp4")
@@ -474,7 +509,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
             if not grp:
                 continue
             grp.sort(key=lambda j: -j['n'])
-            with ProcessPoolExecutor(max_workers=min(nw, len(grp)), max_tasks_per_child=1) as ex:
+            with workers(min(nw, len(grp)), max_tasks_per_child=1) as ex:
                 for sid, secs in ex.map(render_shot, grp):
                     times[sid] = secs
                     log(f'  shot {sid} rendered in {secs}s')
@@ -491,6 +526,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
     heard = heard.result(); side.shutdown()
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', silent, '-i', mix, '-c:v', 'copy', '-c:a', 'aac',
                     '-b:a', '256k', '-shortest', '-movflags', '+faststart', out], check=True)
+    ai_tag(out, log)
     T['audio+mux'] = round(time.time() - t3, 1)
 
     # QA
@@ -499,7 +535,7 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
         lost = heard['voice_misses'] + heard['mix_misses_left']
         report['every word is heard right'] = {'pass': not lost, 'value': [f'{a} -> {b or "(nothing)"} @{t}s' for a, b, t, _ in lost][:4]}
         report['_all_pass'] = report['_all_pass'] and not lost
-    wrong = text_check(out, caps, cards, FPS, total, spec.get('captions', {}).get('zone', 'lower'))
+    wrong = text_check(out, caps, cards, FPS, total, [(j['t0'], j['t1'], cap_zone(j, spec)) for j in plan])
     report['right text on screen'] = {'pass': not wrong, 'value': [f'"{t}" @{at}s ({share:.0%} off)' for at, t, share in wrong][:6]}
     report['_all_pass'] = report['_all_pass'] and not wrong
     T['total'] = round(time.time() - t0, 1)
@@ -517,7 +553,19 @@ def build(spec_path, jobs=2, plan_only=False, log=print):
     return rep
 
 
-COMP_REV = 1     # bump when the compositor draws something differently
+def workers(n, **kw):
+    """Helper processes, always started fresh. The default on Linux copies this program as it is, threads and all, and the
+    word check (Whisper) runs beside the render: a copy made at the wrong moment holds a lock nobody will ever open
+    (Dec 27, Ep 10: 14 min at 0% CPU after the last shot)."""
+    return ProcessPoolExecutor(max_workers=n, mp_context=multiprocessing.get_context('spawn'), **kw)
+
+
+def cap_zone(shot, spec):
+    """The caption height a shot wants: its own "cap_zone", else the spec's captions.zone."""
+    return shot.get('cap_zone') or spec.get('captions', {}).get('zone', 'lower')
+
+
+COMP_REV = 2     # bump when the compositor draws something differently
 
 
 def _act_rev():
@@ -527,7 +575,8 @@ def _act_rev():
 
 
 def _gfx_rev():
-    return hashlib.sha1(b''.join(open(os.path.join(HERE, f), 'rb').read() for f in ('gfx.py',))).hexdigest()[:10] + f'-{COMP_REV}'
+    return hashlib.sha1(b''.join(open(os.path.join(HERE, f), 'rb').read() for f in ('gfx.py',))).hexdigest()[:10] + f'-{COMP_REV}-' + \
+        hashlib.sha1(json.dumps(POP, sort_keys=True).encode()).hexdigest()[:6]   # a POP change redraws cached segments (Ep 11)
 
 
 def composite(plan, caps, cards, spec, out, cache):
@@ -543,14 +592,14 @@ def composite(plan, caps, cards, spec, out, cache):
         cs = [(round(s - j['t0'], 3), round(e - j['t0'], 3), k, p) for s, e, k, p in cards if near(s, e)]
         cp = [(round(s - j['t0'], 3), round(e - j['t0'], 3), t, h) for s, e, t, h in caps if near(s, e)]
         g = {'src': os.path.basename(j['out']), 'n': j['n'], 'fps': FPS, 'cards': cs, 'caps': cp, 'type': j['type'],
-             'zoom': j.get('zoom'), 'cam_push': j.get('cam_push'), 'enter': j.get('enter'), 'first': j['id'] == 0,
-             'cut_punch': spec.get('cut_punch', 0.06), 'pref': spec.get('captions', {}).get('zone', 'lower'), 'rev': rev}
+             'zoom': j.get('zoom'), 'cam_push': j.get('cam_push', spec.get('clip_push') if j['type'] == 'clip' else None), 'enter': j.get('enter'), 'first': j['id'] == 0,
+             'cut_punch': spec.get('cut_punch', 0.06), 'pref': cap_zone(j, spec), 'rev': rev}
         g['key'] = _hash(g)
         g['in'], g['out'] = j['out'], os.path.join(d, g['key'] + '.mp4')
         jobs.append(g)
     todo = sorted({g['out']: g for g in jobs if not os.path.exists(g['out'])}.values(), key=lambda g: -g['n'])
     if todo:
-        with ProcessPoolExecutor(max_workers=min(CPUS, len(todo))) as ex:
+        with workers(min(CPUS, len(todo))) as ex:
             list(ex.map(draw_segment, todo))
     lst = os.path.join(cache, 'segs.txt')
     with open(lst, 'w') as f:
@@ -620,6 +669,8 @@ def camera(g, k):
     if g.get('zoom'):
         add(*layout.zoom_state(g['zoom'], k / fps))
     # living camera on talking shots: slow push + tiny breathing drift (a locked-off frame reads as fake)
+    # spec "clip_push" (KUBRICK, Dec 22): living camera on every clip shot too; LTX/library takes hold still for
+    # 0.2-0.3 s at their ends, which ratchet counted as frozen (Ep 5 first cut 2.9% vs Ep 4's 0.7%)
     push = g['cam_push'] if g.get('cam_push') is not None else (0.03 if g['type'] == 'talk' else 0)
     if push:
         e = k / max(1, g['n'] - 1); e = e * e * (3 - 2 * e)
@@ -675,6 +726,12 @@ def face_shift(shots, starts, t, card_top=1040, margin=140, cap=300):
 CAP_PREF = 'lower'   # spec captions.zone: 'top' keeps captions in one place when lower-third cards come and go
 
 
+POP = {'doc': 0.5, 'notif': 0.3}   # seconds a card animates in (0.25 for the rest). Dec 27: the title card was cached at 0.25 s of its 0.5 s,
+                     # so its text stayed at 70% strength and its yellow line at 70% length in every episode.
+                     # Dec 28 (Ep 11): a notif slides for 0.28 s; cached at 0.25 it sat 3 px low at 89% opacity for its whole
+                     # life, and whichever worker drew it first decided the frame (QA "24% off" on a right card)
+
+
 def overlay_at(sec, caps, cards):
     """Cards + captions for one frame: (x0, y0, x1, y1, premultiplied rgb, inverse alpha) or None when nothing is up.
     Layers are cached once their pop-in is over (most frames are static)."""
@@ -682,8 +739,10 @@ def overlay_at(sec, caps, cards):
     for k, (s, e, kind, params) in enumerate(cards):
         if s <= sec < e:
             age = sec - s
-            state = round(age * 30) if age < 0.25 else int(age / 0.4) % 3 if kind == 'suspense' else (
-                gfx.cta_state(age, params.get('line_at')) if kind == 'cta' else 'static')
+            state = round(age * 30) if age < POP.get(kind, 0.25) else int(age / 0.4) % 3 if kind == 'suspense' else (
+                gfx.cta_state(age, params.get('line_at')) if kind == 'cta' else
+                # Ep 10: a group chat types its bubbles in one by one; caching it as 'static' froze the first bubble
+                round(age * 12) if kind == 'chat' and age < len(params.get('msgs') or ()) * params.get('step', .75) + .3 else 'static')
             active.append(('card', k, state, age))
             if not params.get('caps_free'):   # APOLLO Dec 16: a chip that ends above the caption band (y 1250) leaves captions in place
                 busy.add(params['zone'])
@@ -692,7 +751,7 @@ def overlay_at(sec, caps, cards):
             hide |= bool(params.get('hide_captions', kind == 'hook')) or kind == 'cta'   # hook card = the spoken words, so captions under it doubled the text (critic C1 Dec 16 + Dec 21); default hidden
     zone = None
     if not hide:
-        order = ('top', 'lower') if CAP_PREF == 'top' else ('lower', 'top')
+        order = layout.cap_order(CAP_PREF)
         zone = next((z for z in order if z not in busy and not (z == 'top' and 'center' in busy)), None)
         if zone:
             for k, (s, e, txt, hl) in enumerate(caps):
@@ -726,17 +785,29 @@ def overlay_at(sec, caps, cards):
     return res
 
 
+def settled_frame(s, e, caps, cards, fps):
+    """The frame to check an item at: its middle, moved later while a card is still popping in (first 0.25 s) or a
+    caption still growing (first 0.1 s). Dec 25: the middle of a caption fell 0.16 s into a card's pop-in, where the
+    built frame and the redrawn one differ by a frame of animation, and a right video failed as "33% off"."""
+    busy = [(c[0], c[0] + POP.get(c[2], 0.25)) for c in cards] + [(c[0], c[0] + 0.1) for c in caps]
+    n = int((s + e) / 2 * fps)
+    while any(a <= n / fps < b for a, b in busy) and (n + 1) / fps < e - 0.05:
+        n += 1
+    return n
+
+
 def text_check(path, caps, cards, fps, total, pref='lower'):
     """Does the finished video show the right words? At the middle of every caption and card, compare the solid text
     pixels of the real frame with what belongs there. Returns [(second, text, share wrong in the worst strip)].
     Why: Dec 21, a build drew "North Carolina" over "Michigan" and all 12 other checks passed."""
-    global CAP_PREF
-    CAP_PREF = pref          # the renderers run in their own processes, so this one has to be told too
+    import cv2
+    global CAP_PREF          # the renderers run in their own processes, so this one has to be told too
+    pref_at = lambda t: pref if isinstance(pref, str) else next((z for a, b, z in pref if a <= t + 1e-6 < b), 'lower')
     want = {}
     for s, e, txt, *_ in caps:
-        want.setdefault(int((s + e) / 2 * fps), txt)
+        want.setdefault(settled_frame(s, e, caps, cards, fps), txt)
     for s, e, kind, p in cards:
-        want.setdefault(int((s + min(e, total)) / 2 * fps), f'{kind} card')
+        want.setdefault(settled_frame(s, min(e, total), caps, cards, fps), f'{kind} card')
     last = int(total * fps) - 1
     want = {n: t for n, t in want.items() if 0 <= n <= last}
     _OV.clear()
@@ -746,16 +817,21 @@ def text_check(path, caps, cards, fps, total, pref='lower'):
     bad = []
     for i, n in enumerate(sorted(want)):
         fr = np.frombuffer(raw[i * W * H * 3:(i + 1) * W * H * 3], np.uint8)
+        CAP_PREF = pref_at(n / fps)
         ov = overlay_at(n / fps, caps, cards)
         if ov is None or fr.size < W * H * 3:
             continue
         x0, y0, x1, y1, rgb, inv = ov
         solid = inv[..., 0] <= 2
+        # 1 px off every edge: video stores color at half size, so the rim of a yellow letter on navy is always a mix.
+        # A strip that caught only the top rims of "DEV, ROOMMATE" read 18% wrong on a perfect card (Ep 10, Dec 27)
+        pic, k3 = np.clip(rgb, 0, 255).astype(np.uint8), np.ones((3, 3), np.uint8)
+        solid &= cv2.subtract(cv2.dilate(pic, k3), cv2.erode(pic, k3)).max(axis=2) < 60
         off = (np.abs(fr.reshape(H, W, 3)[y0:y1, x0:x1].astype(np.int16) - rgb).max(axis=2) > 70) & solid
         # strip by strip: over the whole picture a big card hides a wrong caption (its panel is always right)
         worst = max((off[y:y + 50].sum() / solid[y:y + 50].sum() for y in range(0, y1 - y0, 50)
                      if solid[y:y + 50].sum() >= 400), default=0)
-        if worst > .15:
+        if worst > .04:      # was .15 with the rims in: a right card now reads 0.00, "BEN" for "DEV" 0.07
             bad.append((round(n / fps, 2), want[n], round(float(worst), 2)))
     return bad
 
@@ -852,6 +928,31 @@ def mix_audio(spec, vo, D, cut_times, clock, out, dips=()):
     return got
 
 
+
+AI_SOURCE = 'http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia'
+
+
+def ai_tag(path, log=print):
+    """Write the IPTC "made by AI" marker (XMP DigitalSourceType = trainedAlgorithmicMedia) into the mp4.
+
+    Why (Bekir, Dec 31: "fix the facebook AI label"): Metricool has no AI field for Facebook. facebookData.isAiGenerated
+    is dropped (Dec 29 and Dec 31 FB reels came back isAiGenerated false), so the only way to carry the label to
+    Facebook is inside the file. Meta reads the IPTC/C2PA markers to show "AI info". Needs exiftool
+    (apt-get install libimage-exiftool-perl); without it the build warns and still passes."""
+    if not shutil.which('exiftool'):
+        log('  AI tag skipped: apt-get install -y libimage-exiftool-perl')
+        return False
+    r = subprocess.run(['exiftool', '-q', '-overwrite_original', f'-XMP-iptcExt:DigitalSourceType={AI_SOURCE}',
+                        '-XMP-dc:Description=AI-generated content (M&A Prep)', path], capture_output=True, text=True)
+    return r.returncode == 0 and ai_tagged(path)
+
+
+def ai_tagged(path):
+    if not shutil.which('exiftool'):
+        return None
+    r = subprocess.run(['exiftool', '-s3', '-XMP-iptcExt:DigitalSourceType', path], capture_output=True, text=True)
+    return r.stdout.strip() == AI_SOURCE
+
 def lufs(path):
     r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'ebur128', '-f', 'null', '-'],
                        stderr=subprocess.PIPE, text=True)
@@ -865,7 +966,8 @@ def clear_mix(spec, vo, D, cut_times, clock, out, words, cache, log=print):
     Why: "elite" heard as "the lead" (Dec 21), "Biggest movers" as "David Hovers" (Dec 11) and a missing "One tab."
     (Dec 16) each cost 5 points (D1) and a held video or a new voice take. The voice files are clean: the same words
     transcribe right without the bed. The whoosh and music on top hid them, so the fix is free."""
-    dips, first = [], None
+    # spec "dips": [[start, end, gain]] = quiet spots you already know you need (a soft consonant under the beat)
+    dips, first = [tuple(d) for d in spec.get('dips', [])], None
     clean = voice.hear(vo, words, cache)
     for rnd in range(4):
         got = mix_audio(spec, vo, D, cut_times, clock, out, dips)
@@ -873,7 +975,11 @@ def clear_mix(spec, vo, D, cut_times, clock, out, words, cache, log=print):
             log('  hearing check skipped: pip install faster-whisper')
             return {'lufs': got, 'checked': False}
         key = lambda m: (m[0], m[2])
-        miss = [m for m in voice.hear(out, words, cache) if key(m) not in {key(c) for c in clean}]
+        # words "heard" after the voice has ended are made up from the music ("Thanks.", "Good work." over Ep 10's end
+        # card, Dec 27). Nobody speaks there: the voice file on its own is checked in full, right to its end.
+        done = max(w[2] for w in words) if words else 0
+        miss = [m for m in voice.hear(out, words, cache) if key(m) not in {key(c) for c in clean}
+                and not (not m[0] and m[2] >= done - .02)]
         first = miss if first is None else first
         if not miss or rnd == 3:
             break

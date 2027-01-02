@@ -1,0 +1,112 @@
+{
+ "key": "list-harvard",
+ "format": "list",
+ "layout": "table",
+ "hook": "FINANCE JOBS HARDER TO GET THAN HARVARD",
+ "hookSize": 84,
+ "title": "<em>Harder</em> To Get Into Than Harvard",
+ "titleSize": 64,
+ "subtitle": "Lowest published acceptance rates in finance",
+ "cols": [
+  "Program",
+  "Applied",
+  "Got in",
+  "Rate"
+ ],
+ "bigCol": 2,
+ "cellSize": 29,
+ "rows": [
+  {
+   "rank": 1,
+   "logo": "blackstone.com",
+   "name": "Blackstone",
+   "sub": "2025 full-time analysts",
+   "cells": [
+    "57,000",
+    "138",
+    "0.2%"
+   ]
+  },
+  {
+   "rank": 2,
+   "logo": "citadel.com",
+   "name": "Citadel",
+   "sub": "2026 interns, both Citadel firms",
+   "cells": [
+    "115,900+",
+    "350+",
+    "0.36%"
+   ]
+  },
+  {
+   "rank": 3,
+   "logo": "bamfunds.com",
+   "name": "Balyasny",
+   "sub": "2025 interns",
+   "cells": [
+    "16,000",
+    "80",
+    "0.5%"
+   ]
+  },
+  {
+   "rank": 4,
+   "logo": "revolut.com",
+   "name": "Revolut",
+   "sub": "2025 Rev-celerator program",
+   "cells": [
+    "–",
+    "–",
+    "0.5%"
+   ]
+  },
+  {
+   "rank": 5,
+   "logo": "goldmansachs.com",
+   "name": "Goldman Sachs",
+   "sub": "2025 interns",
+   "cells": [
+    "360,000+",
+    "2,600",
+    "0.7%"
+   ]
+  },
+  {
+   "rank": 6,
+   "logo": "bankofamerica.com",
+   "name": "Bank of America",
+   "sub": "2026 interns",
+   "cells": [
+    "240,000",
+    "under 2,000",
+    "0.8%"
+   ]
+  },
+  {
+   "rank": 7,
+   "logo": "jpmorganchase.com",
+   "name": "JPMorgan",
+   "sub": "2024 interns",
+   "cells": [
+    "493,000",
+    "4,000",
+    "0.8%"
+   ]
+  },
+  {
+   "rank": "vs",
+   "logo": "harvard.edu",
+   "name": "Harvard",
+   "sub": "Class of 2030",
+   "cells": [
+    "55,104",
+    "–",
+    "3.7%"
+   ],
+   "hot": true
+  }
+ ],
+ "source": "Blackstone: https://finance.yahoo.com/news/harder-ever-entry-level-role-180301522.html | Citadel: https://fortune.com/2026/06/11/115k-young-people-applied-citadel-internships-350-made-cut-acceptance-rate-0-36/ | Balyasny: https://www.efinancialcareers.com/news/balyasny-internship | Revolut (rate only): https://www.efinancialcareers.com/news/internship-acceptance-rates-banking-finance | Goldman: https://fortune.com/2026/06/08/exclusive-goldman-sachs-intern-acceptance-rate-falls-below-1-for-third-straight-year/ | Bank of America (Business Insider, read through a summary, original not opened): https://letsdatascience.com/news/bank-of-america-narrows-internship-acceptance-to-under-1-717c665a | JPMorgan: https://www.efinancialcareers.com/news/jpmorgan-goldman-sachs-acceptance-rate | Harvard: https://www.thecrimson.com/article/2026/10/27/harvard-admissions-data-2026/",
+ "sourceLine": "Fortune, Business Insider, eFinancialCareers, Harvard Crimson. Years differ, see each row. Harvard rate is about 3.7%. – = not published.",
+ "caption": "Seven finance programs that take a smaller share of applicants than Harvard. Which one are you applying to?\n\n#internship #finance #harvard #investmentbanking"
+}

@@ -1,0 +1,26 @@
+{
+ "ep": 16,
+ "slug": "live-deal",
+ "hook_card": "POV: your mom calls on a Wednesday.",
+ "narration": "She never calls on a Wednesday. He runs, the markup still in his hand. The E R. The model is still open. Maya drove two hours off a night shift, still in scrubs. When the nest is threatened, the young return. Some faster than others.",
+ "lines": [
+  {
+   "who": "grandma",
+   "voice_id": "5u41aNhyCU6hXOcjPPv0",
+   "text": "Doctor, do you know anything about printers?"
+  },
+  {
+   "who": "jake",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "Nothing! It's nothing. Hi, doctor."
+  },
+  {
+   "who": "maya",
+   "voice_id": "WQfV3AbwBvtoJeK7QJz3",
+   "text": "Hey. I've got her."
+  }
+ ],
+ "narrator_voice_id": "CJlEMfhTiz6ruIfdcWB8",
+ "caption_question": "what's the worst moment work ever interrupted?",
+ "status": "pre-written + pre-voiced Dec 27 by HERMES (Bekir ask). KUBRICK: shot list, stills, build, ratchet as usual; rewrite freely if a better joke lands (then record again)."
+}

@@ -1,0 +1,38 @@
+{
+ "still_pick": {
+  "direct": "../../lib/jake/street-snow-run-flowers.jpg",
+  "crop": null,
+  "text_left": [],
+  "fixed": false
+ },
+ "takes": [
+  {
+   "file": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep6/social/vid/2026-12-25/ep7-bathroom-turn/shots/s04/take-7.raw.mp4",
+   "aes": 6.332,
+   "clip": 0.347,
+   "text": 0.03,
+   "jake": 0.786,
+   "dupes": 0,
+   "warp": 3.02,
+   "drift": 72.2,
+   "blob": 0.007,
+   "eyes": 0.037,
+   "score": -0.514,
+   "pass": true
+  }
+ ],
+ "take_pick": {
+  "file": "/tmp/claude-0/s/004212169283/scratchpad/ma-ep6/social/vid/2026-12-25/ep7-bathroom-turn/shots/s04/take-7.raw.mp4",
+  "aes": 6.332,
+  "clip": 0.347,
+  "text": 0.03,
+  "jake": 0.786,
+  "dupes": 0,
+  "warp": 3.02,
+  "drift": 72.2,
+  "blob": 0.007,
+  "eyes": 0.037,
+  "score": -0.514,
+  "pass": true
+ }
+}

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T16:53:41Z",
+  "updated": "2027-01-01T16:53:34Z",
   "TICKER_DATE": "Nov 20",
   "TICKER": [
     [
@@ -109,44 +109,53 @@
     ]
   ],
   "RECAP": {
-    "d": "Dec 18",
-    "t": "Dec 18 close: S&P 500 7,301.33, up 1.46%; Dow 49,574.63, up 1.23% (600.84 points); Nasdaq Composite 24,888.18, up 1.92%; Russell 2000 2,687.17, up 0.72%. The VIX fell 14.67% to 17.39; the 10-year yield was down about 1 bp at 4.98%. All 11 sectors rose. Micron fell 6.22% and Nike 6.65% after earnings (Closing Look, The Fed Up Report, StockTitan)."
+    "d": "Dec 30",
+    "t": "Dec 30 close: S&P 500 7,331.44, down 0.8%; Dow 49,962.51, down 1%; Nasdaq Composite 24,729.82, down 0.8%; Russell 2000 2,645.17, down 1.5%. Volume, the VIX and yields were not reported in the source read (AP index table via ABC News). The Dec 31 close was not found this run."
   },
   "CAL": [
     [
-      "Mon Dec 21",
-      "S&P 500 and Nasdaq-100 index changes take effect",
-      "Index changes take effect before the open on Monday, Dec 21 (Anthropic joins the Nasdaq-100 per Closing Look).",
+      "Fri Jan 1",
+      "New Year's Day: markets closed",
+      "Friday, January 1 is a global market holiday for New Year's Day.",
       [
-        "Stock Market Today, Dec 18, 2026 (StockTitan)",
-        "https://www.stocktitan.net/articles/stock-market-today-live-december-18-2026"
+        "Newsquawk weekly calendar, Dec 28-Jan 1",
+        "https://www.newsquawk.com/headlines/weekly-economic-calendar-28th---1st-january-2027"
       ]
     ],
     [
-      "Wed Dec 23",
-      "PCE inflation + final Q3 GDP",
-      "US PCE (Nov) is due Wednesday: Oxford Economics expects headline +0.1% and core +0.2% on the month, core 3.3% year over year (Reuters poll). Final Q3 GDP, durable goods and new home sales also land.",
+      "Tue Jan 5",
+      "ISM Manufacturing and JOLTS",
+      "December ISM Manufacturing and November JOLTS job openings (prior 7.74M) are both due at 10:00am ET. No consensus was published on the source page.",
       [
-        "Week in Focus, Dec 21-24 (Newsquawk)",
-        "https://www.newsquawk.com/headlines/week-in-focus--21st-24th-december-2026-highlights-include-us-pce-chinese-lpr-tokyo-cpi-minutes-from-rba-and-boc"
+        "Earnings Whispers economic calendar, week of Jan 4",
+        "https://www.earningswhispers.com/economic-calendar/20270104"
       ]
     ],
     [
-      "Thu Dec 24",
-      "Christmas Eve: US markets close early",
-      "US and UK markets close early on Christmas Eve; the Santa Claus rally window (through Jan 5) starts that day.",
+      "Thu Jan 7",
+      "ISM Services and jobless claims",
+      "December ISM Services (10:00am ET) and weekly jobless claims (prior initial 188K) are due. No consensus was published.",
       [
-        "Wall St Week Ahead (Kitco/Reuters, Dec 18)",
-        "https://www.kitco.com/news/off-the-wire/2026-12-18/wall-st-week-ahead-inflation-data-headlines-holiday-shortened-week"
+        "Earnings Whispers economic calendar, week of Jan 4",
+        "https://www.earningswhispers.com/economic-calendar/20270104"
       ]
     ],
     [
-      "Fri Dec 25",
-      "Christmas Day: US markets closed",
-      "US markets are closed for Christmas.",
+      "Fri Jan 8",
+      "December jobs report",
+      "The Bureau of Labor Statistics releases December payrolls on Friday, January 8, 2027 at 8:30am ET. No consensus forecast was published yet. The Fed's next rate decision is Wednesday, January 27 at 2:00pm ET (Regards of Wall Street).",
       [
-        "Thrive in Markets calendar, week of Dec 21",
-        "https://thriveinmarkets.com/calendar/2026-12-21/"
+        "December Jobs Report 2026 (Regards of Wall Street)",
+        "https://www.regardsofwallstreet.com/news/december-jobs-report-2026-january-8-date-forecast"
+      ]
+    ],
+    [
+      "Wed Jan 27",
+      "Fed rate decision",
+      "The Fed's next rate decision is Wednesday, January 27 at 2:00pm ET (Regards of Wall Street).",
+      [
+        "December Jobs Report 2026 (Regards of Wall Street)",
+        "https://www.regardsofwallstreet.com/news/december-jobs-report-2026-january-8-date-forecast"
       ]
     ]
   ],
@@ -177,304 +186,416 @@
       "https://www.atlas-stocks.com/calendar/earnings/next-week"
     ]
   ],
-  "NEWS_DATE": "Dec 21, 2026",
+  "NEWS_DATE": "Jan 1, 2027",
   "NEWS": [
     {
       "k": "Markets",
+      "d": "Dec 30",
+      "h": "S&P 500 falls 0.8% to 7,331.44 and Dow drops 1% as small caps slide 1.5% on the second-to-last session of 2026",
+      "w": "The S&P 500 fell 61.96 points to 7,331.44, the Dow fell 493.43 (1%) to 49,962.51, the Nasdaq Composite fell 206.51 (0.8%) to 24,729.82 and the Russell 2000 fell 41.16 (1.5%) to 2,645.17 (AP index table via ABC News, a single source; no cause was stated on the page).",
+      "m": "Small caps falling harder than large caps shows risk appetite thinning, which matters when policy rates are rising because smaller firms rely more on floating-rate debt.",
+      "a": "Interview point: the Russell 2000 fell 1.5% while the S&P 500 fell 0.8%. What does that gap say about how rate expectations hit smaller companies?",
+      "s": [
+        [
+          "How major US stock indexes fared Wednesday 12/30/2026 (AP via ABC News)",
+          "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-wednesday-12302026-139269383"
+        ]
+      ]
+    },
+    {
+      "k": "Economy",
+      "d": "Dec 30",
+      "h": "Fed's December hike to 4.00-4.25% was unanimous; dot plot implies two more 25bp hikes in 2027 and markets priced about 85% odds of a January hike",
+      "w": "Newsquawk's primer for the Dec 30 FOMC minutes says the Fed raised rates 25bp to 4.00-4.25% in a unanimous vote. The median 2027 dot is 4.625%, implying two more 25bp hikes; of 18 participants, 9 see 50bp of hikes in 2027, 8 see 75bp and one sees 50bp of cuts. Markets priced about an 85% chance of a January hike, and Governor Waller had argued for 50bp (Newsquawk primer, a single source; the minutes' contents were not read this run). ABC affiliate (AP) on the minutes: all 12 voting members backed the December hike, almost all participants saw further increases as likely appropriate in 2027, and prices were up about 3.8% from a year earlier.",
+      "m": "Higher policy rates lift borrowing costs for LBOs and slow leveraged deal math, while a hawkish dot plot pushes up discount rates used in valuations.",
+      "a": "Interview point: the median dot implies two more hikes in 2027. How would that change the debt financing assumptions in an LBO model?",
+      "s": [
+        [
+          "Primer: FOMC Minutes due Wednesday December 30th (Newsquawk)",
+          "https://www.newsquawk.com/headlines/primer-fomc-minutes-due-wednesday-december-30th-at-1900gmt1400est"
+        ],
+        [
+          "Fed minutes: more rate increases likely ahead in 2027 (AP via abc3340)",
+          "https://abc3340.com/news/nation-world/fed-minutes-more-rate-increases-likely-ahead-in-2027-to-tackle-stubborn-inflation"
+        ]
+      ]
+    },
+    {
+      "k": "Markets",
+      "d": "Dec 29",
+      "h": "S&P 500 falls 0.3% to 7,393.40 and Nasdaq drops 0.6% on the second-to-last trading day of 2026",
+      "w": "The S&P 500 fell 25.57 points to 7,393.40, the Dow fell 25.98 to 50,455.94, the Nasdaq Composite fell 154.30 (0.6%) to 24,936.33 and the Russell 2000 fell 5.86 to 2,686.33 (AP index table via La Nacion, a single source; no cause was stated on the page).",
+      "m": "The Nasdaq falling about six times as much as the Dow in percent shows growth and tech names leading the pullback, which matters when rates are elevated and long-duration valuations are sensitive.",
+      "a": "Interview point: the Nasdaq fell 0.6% and the Dow 0.1% on the same day. What does that gap say about which sectors drove the move?",
+      "s": [
+        [
+          "How major US stock indexes fared Tuesday 12/29/2026 (AP via La Nacion)",
+          "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-tuesday-12292026-nid29122026/"
+        ]
+      ]
+    },
+    {
+      "k": "M&A",
+      "d": "Dec 30",
+      "h": "2026 global M&A on track for $5.6 trillion with 51 deals of $10B or more; Gold Fields' sweetened ~$27B Northern Star offer rejected in December",
+      "w": "Intellizence counts 13,800+ announced deals through Dec 15 and says 2026 is on track for $5.6 trillion in announced value. It counts 51 deals of $10 billion or more worth about $1.46 trillion, and five deals made up 41% of that value. The same page reports Gold Fields' sweetened offer for Northern Star (about $27 billion) was rejected in December, a bid that did not become a signed deal (Intellizence, a single third-party tally).",
+      "m": "Megadeal concentration (five deals = 41% of $10B+ value) means league-table and fee outcomes hinge on a few mandates, and a rejected bid shows why advisers price in deal risk.",
+      "a": "Interview point: a $27B offer is rejected by the target board. Name two reasons a board might do that and what the bidder can do next.",
+      "s": [
+        [
+          "Global M&A 2026: The Deals, Trends and Shifts That Defined the Year (Intellizence)",
+          "https://www.intellizence.com/insights/merger-and-acquisition/global-m-and-a-2026-the-deals-trends-and-shifts-that-defined-the-year/"
+        ]
+      ]
+    },
+    {
+      "k": "Markets",
+      "d": "Dec 28",
+      "h": "S&P 500 slips 0.2% to 7,418.97 as chip stocks fall and the US strikes Cuba; 10-year yield at 5.04%",
+      "w": "The S&P 500 fell 11.96 points to 7,418.97, the Dow fell 57.23 to 50,481.92, the Nasdaq Composite fell 96.52 (0.4%) to 25,090.63 and the Russell 2000 fell 9.20 (0.3%) to 2,692.19 (Yahoo Finance). Vista Partners ties the drop to a US 'precision strike' on Cuba's drone and missile program and to chip weakness after Trump said he would let the Export Controls Modernization Act of 2026 become law without his signature; midday Nvidia fell more than 1%, Micron almost 3% and AMD more than 2%. The 10-year Treasury yield was 5.04%, up 0.01. Gold fell more than 1% and bitcoin dropped (Vista Partners, a single third-party summary).",
+      "m": "A 10-year yield above 5% raises the discount rate used in DCF valuations and the cost of LBO debt, which weighs on long-duration growth stocks and deal math.",
+      "a": "Interview point: if the 10-year yield rises from 4.90% to 5.04%, what happens to a DCF's enterprise value, all else equal?",
+      "s": [
+        [
+          "How major US stock indexes fared Monday 12/28/2026 (Yahoo Finance)",
+          "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html"
+        ],
+        [
+          "Daily Market Summary for December 28, 2026 (Vista Partners)",
+          "https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/"
+        ]
+      ]
+    },
+    {
+      "k": "M&A",
+      "d": "Dec 26",
+      "h": "Ares to take XPLR Infrastructure private at $11 a unit; DuPont buys Nelipak from Kohlberg for $1.625B; Renesas buys Aras from GI Partners for $2.25B",
+      "w": "Ares agreed to take XPLR Infrastructure private at $11.00 per common unit in cash, about double its last close (BuyoutDesk, Headlines Briefing). DuPont is acquiring Nelipak from Kohlberg for $1.625 billion, about 15x Nelipak's 2026 forecast adjusted EBITDA, and Renesas is buying Aras from GI Partners for $2.25 billion in cash, ending GI's stake that began in 2021 (Headlines Briefing). The briefing also lists a $2.1 billion continuation fund for Actus Nutrition led by Ares, and Reverence Capital closing Fund IV at its $4 billion hard cap versus a $2.75 billion target.",
+      "m": "Sponsor exits to strategic buyers at about 15x EBITDA show corporates still paying full prices for carve-outs and niche manufacturers, while continuation funds give PE firms another exit route.",
+      "a": "Interview point: why might a sponsor sell to a strategic buyer instead of IPOing or selling to another PE firm?",
+      "s": [
+        [
+          "Public & Private Markets: Saturday, December 26, 2026 (Headlines Briefing)",
+          "https://headlinesbriefing.substack.com/p/public-and-private-markets-saturday-dce"
+        ],
+        [
+          "Private equity deals, December 2026 (BuyoutDesk)",
+          "https://www.buyoutdesk.com/archive/2026-12"
+        ],
+        [
+          "DuPont to buy medical packager Nelipak for $1.63B in cash (Dealroom)",
+          "https://dealroom.co/news/183743-dupont-to-buy-medical-packager-nelipak-for-1-63b-in-cash/"
+        ]
+      ]
+    },
+    {
+      "k": "Markets",
+      "d": "Dec 24",
+      "h": "S&P 500 rises 0.7% to 7,430.93 in Christmas Eve half-day as US-China extend trade truce to July 10, 2027",
+      "w": "The S&P 500 gained 52.49 points to 7,430.93, its highest close in six weeks, the Dow rose 432.69 points to 50,539.15 and the Nasdaq Composite added 158.19 to 25,187.15; all 11 sectors rose, led by communication services (+1.2%) (Kalkine, AP via La Nacion). Kalkine ties the gains to the US and China agreeing to extend their trade truce by six months, through July 10, 2027. Volume was light, about 10.42 billion shares versus an 18.6 billion 20-day average, and the Philadelphia Semiconductor index fell 4.4% over the holiday-shortened week.",
+      "m": "Thin holiday volume means moves can be exaggerated, but a trade-truce extension removes a tariff risk that analysts price into cyclical and chip valuations.",
+      "a": "Interview point: how does a six-month trade truce change how you set a company's revenue assumptions?",
+      "s": [
+        [
+          "How major US stock indexes fared Thursday 12/24/2026 (AP via La Nacion)",
+          "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-thursday-12242026-nid24122026/"
+        ],
+        [
+          "Why did the S&P 500 rise 0.71% to 7,430.93 in the Christmas Eve half-day session (Kalkine)",
+          "https://kalkine.com/news/general-news/why-did-the-sp-500-rise-071-to-743093-in-the-christmas-eve-half-day-session"
+        ]
+      ]
+    },
+    {
+      "k": "Markets",
+      "d": "Dec 23",
+      "h": "S&P 500 gains 0.82% to 7,378 and Nasdaq rises 1.14% as chip stocks rebound; Trump warns chip export bill could spark trade war",
+      "w": "The S&P 500 closed at 7,378.44, the Dow rose 0.65% to 50,106.46 and the Nasdaq Composite gained 1.14% to 25,028.96; ten of 11 sectors rose, led by technology (Eurasia Business News). The Philadelphia Semiconductor Index added 1.74% to 9,831.26 after Tuesday's 4.57% drop. President Trump told the Wall Street Journal the chip export bill could 'likely cause a large-scale trade war'; he has not said whether he will sign it and the deadline is January 1. Oil fell more than 3% after Trump said no military action against Iran was planned for now; February Brent settled at $90.65.",
+      "m": "Chip stocks bounced because the bill's fate is now uncertain, a reminder that policy headlines move valuations as much as earnings do.",
+      "a": "Interview point: how would you value a chipmaker whose largest export market could be restricted by law?",
+      "s": [
+        [
+          "Stock Market Today, Dec 23, 2026 (Eurasia Business News)",
+          "https://eurasiabusinessnews.com/2026/12/24/stock-market-today-december-23-2026-wall-street-edges-higher-as-trump-casts-doubt-on-chip-bill/"
+        ],
+        [
+          "Core Inflation Hit a Three-Year High. Stocks Rallied Anyway. (Global Signal)",
+          "https://globalsignalorg.substack.com/p/core-inflation-hit-a-three-year-high"
+        ]
+      ]
+    },
+    {
+      "k": "Economy",
+      "d": "Dec 23",
+      "h": "Core PCE inflation hits 3.4%, a three-year high; headline PCE 3.8% as traders lean toward a January Fed hike",
+      "w": "November core PCE prices rose 0.2% on the month and 3.4% on the year; overall PCE rose 0.1% on the month and 3.8% on the year (StockTitan). The Bloomberg survey had expected core at 3.3% and overall at 3.7%. Before the release, futures priced about an 83% chance of a quarter-point hike in January, after the Dec 9 increase to 4.00%-4.25% (Eurasia Business News). The Fed's next decision is January 27.",
+      "m": "Inflation above forecast keeps the Fed hiking, which raises borrowing costs and lowers what buyers can pay in leveraged deals.",
+      "a": "Interview point: how do higher interest rates change an LBO's returns?",
+      "s": [
+        [
+          "November 2026 PCE inflation preview (StockTitan)",
+          "https://www.stocktitan.net/articles/november-2026-pce-inflation-preview"
+        ],
+        [
+          "Stock Market Today, Dec 23, 2026 (Eurasia Business News)",
+          "https://eurasiabusinessnews.com/2026/12/24/stock-market-today-december-23-2026-wall-street-edges-higher-as-trump-casts-doubt-on-chip-bill/"
+        ]
+      ]
+    },
+    {
+      "k": "Banks",
+      "d": "Dec 23",
+      "h": "All six big US bank stocks trail the S&P 500 in 2026: Wells Fargo down 14.1%, Bank of America down 13.5%, JPMorgan down 2.7% vs S&P up 6.9% (as of Dec 22)",
+      "w": "As of Dec 22, Goldman Sachs is down 5.78%, Morgan Stanley 3.64% and Citigroup 3.42%, while the S&P 500 is up 6.86% (24/7 Wall St). The article says the 10-year minus 2-year yield spread narrowed from 0.74% on Feb 9 to 0.17% on Dec 22, which squeezes banks that borrow short and lend long, and notes the Fed raised rates to 4.00%-4.25% in December. Profits still grew at all six banks.",
+      "m": "A flatter yield curve cuts the spread banks earn, so higher rates do not automatically help bank earnings; investors also weigh funding costs and credit risk.",
+      "a": "Interview point: why can a rate hike hurt a bank when it flattens the yield curve?",
+      "s": [
+        [
+          "All 6 Big Bank Stocks Are Losing in a Winning Year for the S&P 500 (24/7 Wall St)",
+          "https://247wallst.com/investing/2026/12/23/all-6-big-bank-stocks-are-losing-in-a-winning-year-for-the-sp-500/"
+        ]
+      ]
+    },
+    {
+      "k": "Markets",
+      "d": "Dec 22",
+      "h": "S&P 500 falls 0.42% to 7,318 and Nasdaq drops 1.08% as chip stocks sink on China export bill; Nvidia loses 4.6%",
+      "w": "The S&P 500 closed at 7,318.07, ending a four-day winning streak; the Dow slipped 0.04% to 49,781.23 and the Nasdaq Composite fell 1.08% to 24,745.98 (StockTitan, PreMarket Daily). Congress passed a bill tightening limits on AI chip sales to China and adding controls on chipmaking equipment; the House vote was 331-0 and President Trump had not committed to signing it. Nvidia fell about 4.6% to $134.93 and S&P Global Ratings cut its credit rating to AA-, the Philadelphia Semiconductor Index lost 5.8% and Cadence fell 13.86% (PreMarket Daily, Motley Fool). The VIX was 17.35 and the 10-year yield 5.02%.",
+      "m": "Export controls cut the revenue chipmakers can earn from a big market, so analysts lower their forecasts and the stocks reprice quickly.",
+      "a": "Interview point: how does a regulatory change flow into a company's revenue forecast and its DCF value?",
+      "s": [
+        [
+          "Stock Market Today, Dec 22, 2026 (StockTitan)",
+          "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026"
+        ],
+        [
+          "Premarket, Dec 23, 2026 (PreMarket Daily)",
+          "https://premarketdaily.com/2026/12/23/will-trump-sign-the-chip-bill-weighing-on-nvidia-as-pce-inflation-looms/"
+        ],
+        [
+          "Stock Market Today, Dec. 22 (Motley Fool)",
+          "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-ai-stocks-tumble-as-congress-passes-sweeping-china-chip-restrictions/"
+        ]
+      ]
+    },
+    {
+      "k": "Economy",
+      "d": "Dec 22",
+      "h": "Conference Board consumer confidence falls 10.2 points to 92.2 in December",
+      "w": "The Conference Board's consumer confidence index dropped 10.2 points to 92.2 in December (StockTitan). November PCE inflation is due Wednesday: a Reuters poll expects core at 3.3% year over year and headline roughly flat on the month, the first PCE reading since the Fed raised rates a quarter point on Dec 9 to 4%-4.25% (investingLive).",
+      "m": "Weaker consumer confidence can signal slower spending, while hot inflation keeps the Fed hiking, the tension markets are weighing right now.",
+      "a": "Interview point: explain why a central bank might keep hiking while consumer sentiment weakens.",
+      "s": [
+        [
+          "Stock Market Today, Dec 22, 2026 (StockTitan)",
+          "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026"
+        ],
+        [
+          "US PCE preview (investingLive)",
+          "https://investinglive.com/news/us-pce-preview-core-inflation-near-a-peak-or-still-climbing-as-fed-hike-path-is-tested/"
+        ]
+      ]
+    },
+    {
+      "k": "Markets",
       "d": "Dec 21",
-      "h": "Holiday-shortened week: PCE inflation Wednesday, early close Dec 24, markets shut Dec 25",
-      "w": "The Fed's preferred inflation gauge, PCE, is due Wednesday Dec 23 with the final Q3 GDP; a Reuters poll expects core PCE up 3.3% over 12 months through November, and Oxford Economics expects +0.2% on the month (Kitco/Reuters, Newsquawk). US markets close early Thursday Dec 24 and are shut Friday Dec 25. The Fed raised rates a quarter point this month, its second hike of 2026, and LSEG data shows markets pricing about two more hikes in 2027 (Kitco/Reuters).",
-      "m": "A hot PCE print would push rate-hike bets higher, which lifts bond yields and raises the discount rate used to value companies.",
-      "a": "Interview point: explain why the Fed watches core PCE (it strips out food and energy) and how a hike changes a DCF.",
+      "h": "S&P 500 gains 0.66% to 7,349 for a fourth straight rise as megacap tech leads; 10-year yield tops 5%",
+      "w": "The S&P 500 closed at 7,349.16, its highest close since Dec 3; the Dow rose 0.45% to 49,799.83 and the Nasdaq Composite 0.52% to 25,017.28 (PreMarket Daily). Midday coverage said megacap tech drove the gains and Alphabet rose about 2.8% on its Gemini Helium AI model, with the indexes coming off their best three-day run since early 2025 (Motley Fool). The 10-year yield rose to 5.02% from 4.98% and the VIX was 17.00.",
+      "m": "Higher Treasury yields raise the discount rate used to value companies, which is why rate-sensitive tech still has to prove its earnings even in a rally.",
+      "a": "Interview point: explain why a 5% 10-year yield pressures long-duration growth stocks in a DCF.",
       "s": [
         [
-          "Wall St Week Ahead (Kitco/Reuters, Dec 18)",
-          "https://www.kitco.com/news/off-the-wire/2026-12-18/wall-st-week-ahead-inflation-data-headlines-holiday-shortened-week"
+          "PreMarket Daily, stock market close",
+          "https://premarketdaily.com/stock-market-close/"
         ],
         [
-          "Week in Focus, Dec 21-24 (Newsquawk)",
-          "https://www.newsquawk.com/headlines/week-in-focus--21st-24th-december-2026-highlights-include-us-pce-chinese-lpr-tokyo-cpi-minutes-from-rba-and-boc"
+          "Stock Market Midday, Dec. 21 (Motley Fool)",
+          "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/"
         ]
       ]
     },
     {
-      "k": "Markets",
+      "k": "M&A",
+      "d": "Dec 21",
+      "h": "Capital One agrees to buy Cars.com for $17 a share in cash, about $993M",
+      "w": "Capital One agreed to acquire Cars.com for $17.00 per share in cash, about $993 million in equity value, and Cars.com shares jumped about 32% (StockTitan). The deal is expected to close in Q1 2027 (Motley Fool).",
+      "m": "A cash bid at a large premium shows how a strategic buyer pays for a data-rich marketplace, and the target's stock jumps toward the offer price.",
+      "a": "Interview point: explain why a target trades just under the offer price until closing (deal risk and time value).",
+      "s": [
+        [
+          "Stock Market Today, Dec 21, 2026 (StockTitan)",
+          "https://www.stocktitan.net/articles/stock-market-today-live-december-21-2026"
+        ],
+        [
+          "Stock Market Midday, Dec. 21 (Motley Fool)",
+          "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/"
+        ]
+      ]
+    },
+    {
+      "k": "Banks",
       "d": "Dec 18",
-      "h": "S&P 500 rises 1.5% to 7,301 on quad-witching day; VIX drops to 17.39",
-      "w": "The S&P 500 gained 104.73 points (1.46%) to 7,301.33, the Dow added 600.84 points (1.23%) to 49,574.63, the Nasdaq Composite rose 468.00 points (1.92%) to 24,888.18 and the Russell 2000 gained 0.72% to 2,687.17. The VIX fell 14.67% to 17.39. All 11 sectors finished higher and 404 S&P 500 stocks advanced versus 97 decliners. Micron fell 6.22% after its record quarter and Nike fell 6.65% after fiscal Q2 revenue fell 11% to $11.0 billion; Nvidia rose 2.50%. The 10-year yield ended down about 1 bp at 4.98%.",
-      "m": "A third straight daily gain on broad buying and record quarterly options expiry pulls the S&P 500 closer to its Oct 6 record, while the 10-year near 5% keeps rates in focus.",
-      "a": "Interview point: explain quadruple witching and why volume and volatility spike on those days.",
+      "h": "Goldman Sachs set to finish 2026 atop the M&A league table as global deal value hits $5.61T",
+      "w": "Global M&A value is $5.61 trillion year to date, up 9% from the same period of 2025 per Mergermarket, and Goldman Sachs leads the M&A league table after the fastest climb to $1 trillion on record in June. JPMorgan leads overall by investment banking fees, and 77 deals of $10B or more made up 34% of deal value per WSJ (The Daily Upside, Dec 18).",
+      "m": "League tables rank banks by advised deal value, which drives where analysts want to work and how banks pitch themselves to clients.",
+      "a": "Interview point: know who leads M&A advisory (Goldman) versus total fees (JPMorgan).",
       "s": [
         [
-          "Closing Look, Dec 18, 2026",
-          "https://closinglook.substack.com/p/friday-december-18-2026"
-        ],
-        [
-          "The Fed Up Report closing recap, Dec 18, 2026",
-          "https://daveweisberger.substack.com/p/the-fed-up-report-closing-recap-friday-faa"
-        ],
-        [
-          "Stock Market Today, Dec 18, 2026 (StockTitan)",
-          "https://www.stocktitan.net/articles/stock-market-today-live-december-18-2026"
-        ]
-      ]
-    },
-    {
-      "k": "Economy",
-      "d": "Dec 18",
-      "h": "Bank of Japan raises rate to 1.5%, a 31-year high",
-      "w": "The Bank of Japan raised its policy rate to 1.5%, a 31-year high, and Governor Kazuo Ueda signaled more tightening if wage and inflation trends hold (Closing Look). The same page put prediction-market odds of a 25 bp Fed hike at the Jan 27 FOMC meeting at about 82-84%.",
-      "m": "Japan tightening while the Fed leans toward more hikes means global rates are rising together, which pressures valuations and LBO financing costs.",
-      "a": "Interview point: say how higher rates raise the cost of debt in a leveraged buyout.",
-      "s": [
-        [
-          "Closing Look, Dec 18, 2026",
-          "https://closinglook.substack.com/p/friday-december-18-2026"
-        ]
-      ]
-    },
-    {
-      "k": "Fed",
-      "d": "Dec 17",
-      "h": "Cleveland Fed's Hammack expects a few more hikes in 2027",
-      "w": "Cleveland Fed President Beth Hammack wrote: \"Based on what I see today, I expect the Committee will need to raise rates a few more times in 2027,\" calling bringing inflation down her top priority. Governor Michelle Bowman warned that tighter policy could drive further declines in AI-related valuations.",
-      "m": "More hikes ahead keep the cost of capital high, which slows leveraged deals and weighs on high-multiple tech valuations.",
-      "a": "Interview point: link rate hikes to discount rates and DCF values.",
-      "s": [
-        [
-          "The Street live blog, Dec 17, 2026",
-          "https://pro.thestreet.com/stock-market-today/hammack-expects-a-few-more-hikes-in-2027-as-the-hawkish-tally-grows"
-        ]
-      ]
-    },
-    {
-      "k": "Markets",
-      "d": "Dec 17",
-      "h": "S&P 500 jumps 3.2%, Nasdaq 4.1% as chips surge; Dow adds 1,057 points",
-      "w": "The S&P 500 rose 222.52 points (3.2%) to 7,196.60, the Dow gained 1,057.37 points (2.2%) to 48,973.79, the Nasdaq Composite climbed 971.68 points (4.1%) to 24,420.18 and the Russell 2000 added 2.3% to 2,667.86. Technology rose 5.71%: Nvidia +11.75%, Broadcom +7.87%, Alphabet +5.23%, Microsoft +4.00%. Every sector finished higher; consumer staples was weakest at +0.34%. The VIX fell 14.26% to 20.38. Micron rose 7.24% ahead of its report, then headlines had it lower after hours despite record quarterly results. The S&P 500 is still 7.96% below its Oct 6 record of 7,818.93.",
-      "m": "A one-day, chip-led jump recovers part of the week's losses but leaves the index below its record, and the 10-year yield near 4.97% keeps the rate backdrop tight.",
-      "a": "Interview point: explain why the Nasdaq (+4.1%) outran the Dow (+2.2%) when chips lead a rally.",
-      "s": [
-        [
-          "Stock Market Close Dec 17, 2026 (portfolio-terminal)",
-          "https://portfolio-terminal.com/markets/stock-market-close"
-        ],
-        [
-          "Stocks close sharply higher (The Company Chronicle)",
-          "https://thecompanychronicle.com/story/stocks-close-sp500-up-3-2-percent-nasdaq-4-1-percent-chips-december-17-2026"
-        ],
-        [
-          "How major US stock indexes fared Thursday 12/17/2026 (ABC News/AP)",
-          "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-thursday-12172026-139020454"
-        ]
-      ]
-    },
-    {
-      "k": "Markets",
-      "d": "Dec 16",
-      "h": "Tech rebound lifts S&P 500 1.2% as Micron and AMD surge; 10-year yield edges to 4.90%",
-      "w": "The S&P 500 rose 1.17% to 6,974.08, the Dow added 202.91 points to 47,916.42 and the Nasdaq gained 1.48% to 23,448.50, snapping a five-day Dow losing streak. Tech rose 2.99%: Micron +7.9% on an $8.5B Apple deal to make memory chips in the US, AMD +9.3%, Nvidia +3.4%. The Russell 2000 closed at 2,606.77 (+0.82%), the VIX fell to 23.77 and the 10-year yield rose about 6 bp to roughly 4.90%. November retail sales were flat, as expected. The S&P 500 is still 10.8% below its Oct 6 record of 7,818.93.",
-      "m": "One day of chip-led buying did not change the rate backdrop: yields are rising while the Fed signals more hikes.",
-      "a": "Interview point: explain why a supply deal like Apple-Micron moves a supplier's stock more than the whole index.",
-      "s": [
-        [
-          "Stock Market Close Dec 16, 2026 (portfolio-terminal)",
-          "https://portfolio-terminal.com/markets/stock-market-close/december-16-2026"
-        ],
-        [
-          "Wall Street rebounds as tech rallies (Eurasia Business News)",
-          "https://eurasiabusinessnews.com/2026/12/17/stock-market-at-close-december-16-2026-nasdaq-jumps-1-5-as-micron-apple-deal-sparks-tech-rebound/"
-        ]
-      ]
-    },
-    {
-      "k": "Markets",
-      "d": "Dec 15",
-      "h": "Dow drops 786 points for a fifth straight loss as hot wholesale inflation raises January hike odds",
-      "w": "The Dow fell 786.04 points (1.62%) to 47,713.51, the S&P 500 lost 1.30% to 6,893.46 and the Nasdaq slid 0.87% to 23,106.43; all 11 S&P sectors closed lower. Energy fell 2.4% as oil dropped to a four-month low. November producer prices dipped, but core prices rose more than expected. CME FedWatch put the odds of a January Fed hike at 82.7%. Oracle rose 9.9% on a stronger revenue forecast but could not lift other tech names, and the Dow turned negative for 2026.",
-      "m": "Core PPI hotter than forecast kept the hiking narrative alive even as headline prices fell.",
-      "a": "Interview point: distinguish headline from core inflation and say which one the Fed reacts to.",
-      "s": [
-        [
-          "Dow drops 786 points as energy shares weigh despite Oracle rally (Honolulu Star-Advertiser)",
-          "https://www.staradvertiser.com/2026/12/15/breaking-news/dow-drops-786-points-as-energy-shares-weigh-despite-oracle-rally/"
-        ],
-        [
-          "Stocks stumble again as Dow, Nasdaq turn red for 2026 (Finviz)",
-          "https://finviz.com/news/433929/stocks-stumble-again-as-dow-nasdaq-turn-red-for-2026"
-        ]
-      ]
-    },
-    {
-      "k": "M&A",
-      "d": "Dec 15",
-      "h": "AstraZeneca agrees $10.1B Rhythm deal; Advent-led group and Haveli strike PE deals",
-      "w": "AstraZeneca agreed to buy Rhythm Pharmaceuticals for $10.1B. Advent, GIM and WCAS agreed to buy Trimble's Transportation & Logistics business for $2.2B, and Haveli Investments agreed to take Tecsys private for about $620M (C$897M). Union Pacific's $85B Norfolk Southern deal remains in regulatory review after the regulator accepted 54 condition requests.",
-      "m": "Sponsors are still active in carve-outs and small take-privates even as rates rise.",
-      "a": "Interview point: explain why PE firms favor carve-outs of non-core divisions.",
-      "s": [
-        [
-          "Top M&A in the Americas, December 2026 (Acquisitions News)",
-          "https://www.acquisitionsnews.com/top-mergers-and-acquisitions/americas-december-2026"
-        ]
-      ]
-    },
-    {
-      "k": "Markets",
-      "d": "Dec 14",
-      "h": "Stocks slide 1% as AI financing doubts and Fed hike talk hit tech and banks; Oracle jumps after hours",
-      "w": "The S&P 500 fell 1.2% to 6,984.58, the Dow lost 494.33 points to 48,499.55 and the Nasdaq dropped 1.2% to 23,308.75. Communications (-1.9%) and technology (-1.8%) led declines; only utilities (+0.8%) and consumer discretionary (+0.1%) rose. Regional banks (KRE) fell for an 11th straight session. St. Louis Fed's Musalem said he sees a few more hikes. After the close Oracle reported fiscal Q2 revenue up 38% to $22.1B vs $21.32B expected, with cloud infrastructure up 146%, but free cash flow of -$24.4B and backlog down to $638B from $664B; the stock was about 4% higher after hours.",
-      "m": "The market is pricing two things at once: AI spending that must be financed, and a Fed that is still hiking (target 4.00%-4.25% since Dec 9).",
-      "a": "Interview point: explain why negative free cash flow from data-center capex makes an AI company sensitive to higher rates and credit spreads.",
-      "s": [
-        [
-          "Stock Market Today Dec 14 (etf.net)",
-          "https://etf.net/news/stocks-fall-on-ai-bank-worries-2026-12-14"
-        ],
-        [
-          "How major US stock indexes fared Monday 12/14/2026 (AP via KRMG)",
-          "https://krmg.com/2026/12/14/how-major-us-stock-indexes-fared-monday-12-14-2026/"
-        ]
-      ]
-    },
-    {
-      "k": "Markets",
-      "d": "Dec 14",
-      "h": "Week ahead: Oracle tonight, PPI Tuesday, retail sales Wednesday, ECB and BoE decisions Thursday",
-      "w": "Oracle reports after the close Dec 14. Tuesday brings US PPI for November; Wednesday brings US retail sales, flash PMIs and the Riksbank decision. Thursday has Micron and Nike earnings plus ECB, Bank of England, Norges Bank and Banxico decisions; Friday has the Bank of Japan decision and quad witching.",
-      "m": "Oracle is the first big test of whether tech earnings can steady a market that lost 3.2% in the S&P 500 last week.",
-      "a": "Interview point: explain how a rate hike abroad or at home changes a DCF discount rate and why that hits long-duration tech first.",
-      "s": [
-        [
-          "Newsquawk weekly economic releases, Dec 14-18",
-          "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-13---18th-december-2026"
-        ],
-        [
-          "Newsquawk weekly US earnings estimates, Dec 14-18",
-          "https://www.newsquawk.com/headlines/newsquawk-weekly-us-earnings-estimates-14-18th-december-2026-earnings-highlights-for-the-week-include-orcl-mu-nke"
-        ]
-      ]
-    },
-    {
-      "k": "Markets",
-      "d": "Dec 11",
-      "h": "Chips rebound, oil sinks 6%: Nasdaq +1.1%, S&P 500 +0.28%, Dow -0.31%; all three lose for the week",
-      "w": "The Nasdaq Composite rose 1.09% to 23,587.96 and the S&P 500 gained 0.28% to 7,066.17, while the Dow slipped 154.71 points to 48,993.88. The semiconductor index rose about 4.2% after a 4.7% drop Thursday (Micron +6.6%, Broadcom +8.7%). WTI crude fell about 6% to near $77, its lowest since early August, and Exxon and Chevron each fell more than 5%. Weekly losses: Dow 3.5%, S&P 500 3.2%, Nasdaq 2.5%.",
-      "m": "The S&P 500 closed about 9.6% below its Oct 6 high, roughly 29 points above the 10% correction line; the 10-year Treasury yield eased to 4.88%.",
-      "a": "Interview point: explain why a price-weighted index like the Dow can fall on an oil drop while the cap-weighted S&P 500 and Nasdaq rise on chips.",
-      "s": [
-        [
-          "Stocks close mixed (The Company Chronicle, Dec 11)",
-          "https://thecompanychronicle.com/story/stocks-close-chips-rebound-oil-slides-dow-falls-december-11-2026"
-        ],
-        [
-          "Weekly Market Summary (Vista P Global, Dec 11)",
-          "https://vistapglobal.com/weekly-market-summary-wall-street-ends-a-turbulent-week-as-the-feds-rate-hike-ai-funding-worries-and-an-oil-plunge-dominate-friday-december-11-2026-aglt-amzn-ant-eprx-gme-googl-meta/"
-        ]
-      ]
-    },
-    {
-      "k": "M&A",
-      "d": "Dec 8",
-      "h": "Samsung to buy Modexus (formerly Modine) for $14.5B in cash",
-      "w": "Samsung signed a deal to acquire Modexus Solutions (MOD) for $267.35 per share in cash, a 30.69% premium, valuing the company at about $14.5 billion or 21.83x EBITDA. Modexus makes thermal management systems for commercial HVAC and data center cooling. J.P. Morgan advises Samsung and Barclays advises Modexus; close is expected mid-2027.",
-      "m": "Another AI-infrastructure-linked deal: data center cooling is the growth segment cited.",
-      "a": "Interview point: a 21.8x EBITDA multiple is rich for an industrial; be ready to say what growth in data center cooling justifies it.",
-      "s": [
-        [
-          "InsideArbitrage (Dec 9)",
-          "https://www.insidearbitrage.com/2026/12/samsung-to-acquire-modexus-for-14-50-billion/"
-        ]
-      ]
-    },
-    {
-      "k": "M&A",
-      "d": "Dec 7",
-      "h": "Verizon to buy Fidium for about $6.5B and Array spectrum for $1.5B",
-      "w": "Verizon agreed to buy fiber provider Fidium from Searchlight Capital and BCI for about $6.5 billion, roughly 9.5x estimated 2027 EBITDA after synergies and tax effects, and to pay $1.5 billion in cash to Array Digital Infrastructure for spectrum licenses ($8 billion combined). Fidium adds about 2 million fiber passings in 13 states; close is expected in early 2028.",
-      "m": "Searchlight and BCI took the company (then Consolidated Communications) private in 2023, so this is a sponsor exit to a strategic.",
-      "a": "Interview point: walk through why a buyer cites post-synergy EBITDA multiples.",
-      "s": [
-        [
-          "StockAnalysis (Dec 7)",
-          "https://stockanalysis.com/news/verizon-buys-fidium-array-spectrum-8b/"
-        ]
-      ]
-    },
-    {
-      "k": "Markets",
-      "d": "Dec 10",
-      "h": "Stocks plunge: Dow -1,587 to 49,149, S&P 500 -2.9%, Nasdaq -3% after CPI",
-      "w": "The Dow fell 1,587 points (3.1%) to close at 49,149; the S&P 500 lost 211 points (2.9%) and the Nasdaq Composite fell about 3%. CBS cites sticky inflation after Wednesday's Fed hike, doubts that AI data-center spending will pay off, scrutiny of Nvidia (down nearly 6%), and Nscale pausing a $45 billion West Virginia data center for Anthropic on reported financing trouble. The S&P 500 ended nearly 10% below its Oct 6 record, per a Dec 11 market report.",
-      "m": "Indexes were on pace for large weekly losses; Oracle (Mon) and Micron (Thu) earnings are the next AI-trade tests.",
-      "a": "Interview point: walk through how a Fed hike plus an AI-capex scare can hit growth stocks at once (higher discount rates, lower expected cash flows).",
-      "s": [
-        [
-          "CBS News, Dec 11",
-          "https://cbsnews.com/news/stocks-dow-november-inflation-cpi-fed-rate-hikes"
-        ],
-        [
-          "Investors seek balm in tech earnings (Dec 11)",
-          "https://wabx.net/2026/12/11/investors-seek-balm-in-tech-earnings-after-rocky-week/"
-        ]
-      ]
-    },
-    {
-      "k": "Economy",
-      "d": "Dec 10",
-      "h": "November CPI 3.7% YoY; prices fell 0.1% on the month as gasoline dropped 8.6%",
-      "w": "Headline CPI rose 3.7% from a year earlier, unchanged from September, the last month with a published annual figure (no October report because of the shutdown). Prices fell 0.1% on the month after a 0.4% rise in October, with gasoline down 8.6%. Airfare is up nearly 30% year over year. Core figures were not in the pages read.",
-      "m": "Inflation is still far above the Fed's 2% target one day after the hike.",
-      "a": "Interview point: explain why headline CPI can fall month over month while year-over-year inflation stays high (base effects, energy).",
-      "s": [
-        [
-          "ABC News, Dec 10",
-          "https://abcnews.com/Business/inflation-report-land-day-after-fed-hikes-rates/story?id=138783443"
-        ],
-        [
-          "CBS News, Dec 11",
-          "https://cbsnews.com/news/stocks-dow-november-inflation-cpi-fed-rate-hikes"
+          "Goldman Sachs poised to close out 2026's M&A boom on top (The Daily Upside)",
+          "https://www.thedailyupside.com/finance/banking/goldman-sachs-poised-to-close-out-2026s-ma-boom-on-top/"
         ]
       ]
     }
   ],
   "NEWS_QUIZ": [
     [
-      "A Reuters poll expects core PCE up 3.3% year over year through November. What does 'core' leave out?",
+      "The Russell 2000 fell 1.5% on Dec 30 while the S&P 500 fell 0.8%. Why might rising policy rates hit small caps harder?",
       [
-        "Food and energy",
-        "Housing",
-        "Wages",
-        "Government spending"
+        "They rely more on floating-rate debt",
+        "They pay no interest",
+        "They hold more cash than large caps",
+        "Rates only affect banks"
       ],
       0,
-      "Core PCE excludes volatile food and energy prices, which is why the Fed watches it for the underlying inflation trend."
+      "Smaller firms often borrow at floating rates, so higher policy rates raise their interest costs faster."
     ],
     [
-      "The Fed has hiked twice in 2026 and markets price about two more hikes in 2027. What do higher rates do to a DCF valuation?",
+      "The 10-year Treasury yield was 5.04% on Dec 28. In a DCF, what does a higher discount rate do to enterprise value, all else equal?",
       [
-        "Raise the discount rate and lower the value",
-        "Raise the value automatically",
-        "Have no effect",
-        "Remove the terminal value"
+        "Lowers it",
+        "Raises it",
+        "Has no effect",
+        "Doubles terminal growth"
       ],
       0,
-      "A higher discount rate shrinks the present value of future cash flows, so valuations fall all else equal."
+      "Future cash flows are discounted more heavily, so present value falls."
     ],
     [
-      "Clearlake agreed to a strategic growth investment in golf manager Troon while TPG and Leonard Green exit. What is an 'exit' for a PE fund?",
+      "Ares is taking XPLR Infrastructure private at $11 a unit, about double its last close. What is a take-private?",
       [
-        "Selling its stake to realize returns",
-        "Raising a new fund",
-        "Taking on more debt",
-        "Buying a competitor"
+        "A buyer acquires all public shares and delists the company",
+        "A company issues new shares",
+        "A company spins off a unit",
+        "A bank lends against stock"
       ],
       0,
-      "PE funds make money when they sell portfolio stakes, so an exit is the sale that returns capital to the fund's investors."
+      "A take-private buys out public shareholders so the company is no longer listed."
     ]
   ],
-  "DEALS_DATE": "Dec 21, 2026",
+  "DEALS_DATE": "Dec 29, 2026",
   "DEALS": [
+    {
+      "id": "d79",
+      "buyer": "Renesas",
+      "target": "Aras (from GI Partners)",
+      "value": "$2.25B",
+      "usd": 2.25,
+      "date": "Reported Dec 26, 2026",
+      "terms": [
+        "$2.25 billion in cash",
+        "Seller: GI Partners, invested since 2021 (Headlines Briefing)"
+      ],
+      "what": "Renesas agreed to buy Aras from GI Partners for $2.25 billion in cash.",
+      "why": "The sale ends GI Partners' stake in Aras, which began in 2021, a hold of roughly five years.",
+      "say": "\"Renesas is buying Aras from GI Partners for $2.25 billion in cash, ending GI's stake held since 2021.\"",
+      "src": [
+        [
+          "Public & Private Markets: Saturday, December 26, 2026 (Headlines Briefing)",
+          "https://headlinesbriefing.substack.com/p/public-and-private-markets-saturday-dce"
+        ]
+      ],
+      "q": [
+        [
+          "GI Partners invested in Aras in 2021 and is now selling. What is this called for a private equity firm?",
+          [
+            "An exit",
+            "An LBO",
+            "A recapitalization",
+            "A spin-off"
+          ],
+          0,
+          "Selling a portfolio company to realize returns is an exit."
+        ]
+      ]
+    },
+    {
+      "id": "d78",
+      "buyer": "DuPont",
+      "target": "Nelipak (from Kohlberg)",
+      "value": "$1.625B",
+      "usd": 1.625,
+      "date": "Reported Dec 26, 2026",
+      "terms": [
+        "$1.625 billion in cash",
+        "About 15x Nelipak's 2026 forecast adjusted EBITDA",
+        "Seller: Kohlberg (Headlines Briefing)"
+      ],
+      "what": "DuPont agreed to buy medical packager Nelipak from private equity firm Kohlberg for $1.625 billion in cash.",
+      "why": "The price is about 15x Nelipak's 2026 forecast adjusted EBITDA, a full multiple for a sponsor-owned carve-out sold to a strategic buyer.",
+      "say": "\"DuPont is buying Nelipak from Kohlberg for $1.625 billion, about 15 times forecast 2026 adjusted EBITDA.\"",
+      "src": [
+        [
+          "Public & Private Markets: Saturday, December 26, 2026 (Headlines Briefing)",
+          "https://headlinesbriefing.substack.com/p/public-and-private-markets-saturday-dce"
+        ],
+        [
+          "DuPont to buy medical packager Nelipak for $1.63B in cash (Dealroom)",
+          "https://dealroom.co/news/183743-dupont-to-buy-medical-packager-nelipak-for-1-63b-in-cash/"
+        ]
+      ],
+      "q": [
+        [
+          "Nelipak sells for $1.625B at about 15x forecast 2026 adjusted EBITDA. About how much adjusted EBITDA is that?",
+          [
+            "About $108M",
+            "About $15M",
+            "About $24B",
+            "About $1.6B"
+          ],
+          0,
+          "$1.625B divided by 15 is roughly $108M."
+        ]
+      ]
+    },
+    {
+      "id": "d77",
+      "buyer": "Capital One Financial",
+      "target": "Cars.com",
+      "value": "About $993M",
+      "usd": 0.993,
+      "date": "Dec 21, 2026",
+      "terms": [
+        "$17.00 per share in cash",
+        "About $993 million in equity value",
+        "Expected to close in Q1 2027 (Motley Fool)"
+      ],
+      "what": "Capital One agreed to buy Cars.com for $17.00 a share in cash, about $993 million in equity value.",
+      "why": "Cars.com shares jumped about 32% on the news, moving toward the cash offer price.",
+      "say": "\"Capital One is buying Cars.com for $17 a share in cash, about $993M in equity value, expected to close in Q1 2027.\"",
+      "src": [
+        [
+          "Stock Market Today, Dec 21, 2026 (StockTitan)",
+          "https://www.stocktitan.net/articles/stock-market-today-live-december-21-2026"
+        ],
+        [
+          "Stock Market Midday, Dec. 21 (Motley Fool)",
+          "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/"
+        ]
+      ],
+      "q": [
+        [
+          "How is Capital One paying for Cars.com?",
+          [
+            "All cash, $17.00 a share",
+            "Stock only",
+            "Preferred shares",
+            "Seller financing"
+          ],
+          0,
+          "StockTitan reports a $17.00 per share cash deal."
+        ]
+      ]
+    },
     {
       "id": "d76",
       "buyer": "Clearlake Capital Group",
@@ -758,43 +879,6 @@
       ]
     },
     {
-      "id": "d68",
-      "buyer": "Hershey",
-      "target": "BUILT Brands",
-      "value": "$2.8B + up to $400M",
-      "usd": 2.8,
-      "date": "Dec 3, 2026",
-      "terms": [
-        "$2.8 billion cash",
-        "Up to $400 million contingent",
-        "About 5.6x projected sales",
-        "Houlihan Lokey advised BUILT",
-        "Expected close Q1 2027"
-      ],
-      "what": "Hershey agreed to buy protein-bar maker BUILT Brands for $2.8 billion in cash plus up to $400 million in contingent payments.",
-      "why": "BUILT is the No. 2 U.S. protein bar brand by measured retail sales and expects about $500 million of 2026 net sales, up roughly 17%.",
-      "say": "\"Hershey is paying about 5.6 times projected sales, and the net price is about $2.3 billion after expected tax benefits.\"",
-      "src": [
-        [
-          "Utah Business (Dec 3)",
-          "https://www.utahbusiness.com/industry/2026/12/03/hershey-to-buy-utahs-built-brands-in-28-billion-deal/"
-        ]
-      ],
-      "q": [
-        [
-          "Part of Hershey's price is contingent. What does that mean?",
-          [
-            "It is paid only if agreed targets are met",
-            "It is a breakup fee",
-            "It is a dividend",
-            "It is already paid"
-          ],
-          0,
-          "Contingent payments are extra price tied to future performance."
-        ]
-      ]
-    },
-    {
       "id": "d65",
       "buyer": "Balchem",
       "target": "Everwell Health (RoundTable-backed)",
@@ -827,42 +911,6 @@
           ],
           0,
           "An earnout pays more only if the target hits agreed targets."
-        ]
-      ]
-    },
-    {
-      "id": "d64",
-      "buyer": "KKR",
-      "target": "Ichibanya",
-      "value": "~$1.06B (about 169B yen)",
-      "usd": 1.06,
-      "date": "Dec 1, 2026",
-      "terms": [
-        "Tender offer at 1,250 yen per share, a 3.6% premium to Monday's 1,206 yen close",
-        "After the tender, Ichibanya buys out House Foods at 873 yen per share",
-        "Total about 169 billion yen per Bloomberg calculations",
-        "Tender expected to start around late January"
-      ],
-      "what": "KKR plans a tender offer to take Japanese curry restaurant operator Ichibanya, owner of CoCo Ichibanya, private.",
-      "why": "Bloomberg said overseas private equity firms have been buying Japanese fast-food chains as governance reforms push listed companies to go private.",
-      "say": "\"The premium is only 3.6% because the stock already jumped two weeks ago on the report that KKR was preferred bidder, and the board endorsed the offer.\"",
-      "src": [
-        [
-          "Bloomberg via Japan Times (Dec 1)",
-          "https://www.japantimes.co.jp/business/2026/12/01/companies/kkr-japan-curry-chain-ichibanya/"
-        ]
-      ],
-      "q": [
-        [
-          "KKR's offer is a 3.6% premium. Why so thin?",
-          [
-            "The shares had already run up on bidder reports",
-            "KKR is paying with debt only",
-            "House Foods blocked a higher price",
-            "Japan caps premiums"
-          ],
-          0,
-          "The share price already reflected the expected bid."
         ]
       ]
     },
@@ -904,44 +952,6 @@
           ],
           0,
           "The offer is measured against the unaffected price, and the leak lifted the stock above it."
-        ]
-      ]
-    },
-    {
-      "id": "d59",
-      "buyer": "Dan Daviau (CEO)",
-      "target": "Canaccord Genuity Group",
-      "value": "~$1.6B (cash)",
-      "usd": 1.6,
-      "date": "Nov 26, 2026",
-      "terms": [
-        "All-cash take-private reported at about $1.6 billion",
-        "About $15.27 per common share, a 26.7% premium to the Feb 13, 2026 close",
-        "Conditional on the UK wealth sale for GBP 1.17 billion to Centerbridge and Mubadala",
-        "45-day go-shop ending Dec 30, 2026",
-        "$41.6 million termination fee in specified cases",
-        "Closing expected in the first half of 2027"
-      ],
-      "what": "Canaccord Genuity agreed to be taken private by its chairperson and CEO, Dan Daviau, in an all-cash deal, alongside the sale of its UK wealth management business.",
-      "why": "The plan revives a 2023 management-led privatization that fell apart. Shareholders need two-thirds approval plus a majority of the minority, with a special meeting expected in Q1 2027.",
-      "say": "\"It's a management buyout with a go-shop, so the board is explicitly testing the market for a higher bid until Dec. 30.\"",
-      "src": [
-        [
-          "Lexpert (Nov 26)",
-          "https://www.lexpert.ca/big-deals/canaccord-genuity-to-go-private-in-16b-deal/394823"
-        ]
-      ],
-      "q": [
-        [
-          "What does a go-shop period allow?",
-          [
-            "Soliciting competing offers after signing",
-            "Raising the premium automatically",
-            "Delisting immediately",
-            "Skipping shareholder votes"
-          ],
-          0,
-          "A go-shop lets the target look for superior proposals for a fixed time."
         ]
       ]
     },

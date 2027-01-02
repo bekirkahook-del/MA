@@ -2168,11 +2168,12 @@
       "SMBC",
       "2028 Summer Analyst",
       "IB",
-      "exp",
-      "2026-12-31",
-      "Dec 2026–Jan 2027 (est.)",
-      "",
-      "Estimate from Adventis's tracker (based on last cycle)"
+      "open",
+      "2027-01-01",
+      "Open now (NYC)",
+      "2027-01-18",
+      "$60.44/hr; closes noon ET Jan 19; graduating Dec 2028 to May 2029 (SMBC campus site, checked Jan 1)",
+      "confirmed"
     ],
     [
       "TD Securities",
@@ -3858,7 +3859,7 @@
       "open",
       "2026-12-15",
       "Open now",
-      "2027-01-15",
+      "2027-01-14",
       "$27/hr plus $2,000 (firm posting, checked Jan 1)",
       "confirmed"
     ],
@@ -3902,7 +3903,7 @@
       "open",
       "2026-12-15",
       "Open now",
-      "2027-03-12",
+      "2027-03-11",
       "$21 to $27/hr (firm posting, checked Jan 1)",
       "confirmed"
     ],
@@ -3957,7 +3958,7 @@
       "open",
       "2026-12-15",
       "Open now",
-      "2027-01-08",
+      "2027-01-07",
       "Junior summer; $25 to $27/hr (firm posting, checked Jan 1)",
       "confirmed"
     ],
@@ -4586,6 +4587,138 @@
       "Open now",
       "",
       "For seniors; $90,000 and up in California (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Morgan Stanley",
+      "2028 Fixed Income Summer Analyst (NYC)",
+      "Markets",
+      "open",
+      "2027-01-01",
+      "Open now",
+      "2027-02-28",
+      "$52.89/hr; 3.0 GPA; graduating Dec 2028 or spring 2029 (Morgan Stanley campus site, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Morgan Stanley",
+      "2028 Equity Research Summer Analyst (NYC)",
+      "Other",
+      "open",
+      "2027-01-01",
+      "Open now",
+      "2027-02-28",
+      "$52.89/hr; 3.7 GPA (Morgan Stanley campus site, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Bank of America",
+      "2028 Private Bank Summer Analyst",
+      "Other",
+      "open",
+      "2027-01-01",
+      "Open now",
+      "2027-02-27",
+      "Wealth management (Bank of America campus site, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Wells Fargo",
+      "2028 CIB Chief Operating Office Summer Internship (NYC, Charlotte)",
+      "Other",
+      "open",
+      "2027-01-01",
+      "Open now",
+      "2027-02-26",
+      "$1,654 a week in New York; graduating Dec 2028 to Jun 2029 (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Fitch Ratings",
+      "2027 Full-Time Associate Analyst (NYC, Chicago), class of 2027",
+      "Other",
+      "open",
+      "2026-12-15",
+      "Open now",
+      "2027-01-28",
+      "For seniors; $75,000 in New York (Fitch careers, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "S&P Global",
+      "2027 Full-Time CREDit Program (Colorado), class of 2027",
+      "Other",
+      "open",
+      "2026-10-20",
+      "Open now",
+      "2027-04-04",
+      "For seniors; $75,000 to $81,000 (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Scotiabank",
+      "2027 IB Summer Analyst, Energy (Houston)",
+      "IB",
+      "open",
+      "2026-12-15",
+      "Open now",
+      "",
+      "Junior summer; $110,000 annualized; graduating Dec 2027 to Jul 2028 (Scotiabank careers, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "BDO Capital Advisors",
+      "2027 IB Summer Analyst (San Francisco)",
+      "IB",
+      "open",
+      "2026-11-10",
+      "Open now",
+      "",
+      "Junior summer; $40 to $45/hr (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Honeywell",
+      "2027 Future Finance Leaders Intern (Charlotte, Atlanta, Houston, Rosemont)",
+      "Other",
+      "open",
+      "2026-08-25",
+      "Open now",
+      "2027-03-30",
+      "Junior summer; $24.50/hr; US person required (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "LPL Financial",
+      "2027 Finance Summer Internship (Fort Mill, Charlotte)",
+      "Other",
+      "open",
+      "2026-08-23",
+      "Open now",
+      "",
+      "Sophomores and juniors; $25/hr; 3.0 GPA (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "NextDecade",
+      "2027 Finance & Investor Relations Intern (Houston)",
+      "Other",
+      "open",
+      "2026-10-15",
+      "Open now",
+      "",
+      "Graduating Dec 2027 to May 2028 (firm posting, checked Jan 1)",
+      "confirmed"
+    ],
+    [
+      "Huntington",
+      "2028 Corporate & Investment Banking Intern",
+      "IB",
+      "open",
+      "2027-01-01",
+      "Opened Jan 1",
+      "2027-02-04",
+      "Five cities (firm posting, checked Jan 1)",
       "confirmed"
     ]
   ]

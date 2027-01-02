@@ -119,3 +119,12 @@ assert f('Top 5 high finance prep sites, cheapest first. Which one did you actua
 assert f('He bought the dip. The dip kept going #financetok #tiktokshopfinds', 'VIDEO') == 'store post (BlueChip, not ours)'`;
   assert.equal(run(['-c', py]).status, 0);
 });
+
+test('fmt: "Part 2:" list is not the Jake series; a pay-at-every-level list is a list', () => {
+  const py = `import sys; sys.path.insert(0, 'social/godsquad'); import viral
+f = lambda c, k='PHOTO': viral.fmt({'net': 'tiktok', 't': '20270101030000', 'kind': k, 'cap': c})
+assert f('Part 2: the business schools ranked 51 to 100 in the U.S. Did yours make it?') == 'LIST photo post'
+assert f('What investment bankers make at every level, from first job to managing director.') == 'LIST photo post'
+assert f('Part 9 · a nature documentary: Fire drill', 'VIDEO') == 'jake analyst series'`;
+  assert.equal(run(['-c', py]).status, 0);
+});

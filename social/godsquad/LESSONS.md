@@ -1,5 +1,7 @@
 # God Squad lessons (newest first; HERMES writes, ZEUS reads)
 
+- 2027-01-01 HERMES ElevenLabs: 19,607 left (125,989 - 106,382), 28.7 days to the Jan 30 reset, allowance (19,607 - 15,000) / 28.7 = ~160/day. 6,617 were spent since Dec 31 with 0 in credits-ledger.md (2nd unlogged burn, see REEVALUATIONS).
+- 2027-01-01 WHY (last 3 days, TikTok): best "The best paying finance program in every state" 4,345 views (48-row state map, 4:55 PM ET Dec 30, no link, no ad label). Worst of ours "Is your school's Wall Street alumni network just one guy?" 51 views (1-image ❌/✅ ad, 2:10 PM ET Dec 31, link + ad label). The map let every viewer find their own state; the ad named no school and asked for a click.
 - 2026-12-31 HERMES ElevenLabs: 26,224 left (125,989 - 99,765, unchanged since Dec 30, so nothing new was spent), 29.7 days to the Jan 30 reset, allowance (26,224 - 15,000) / 29.7 = ~378/day. Bank voices only.
 - 2026-12-31 WHY (last 3 days, TikTok lists): best "The best business schools in the SEC, ranked" 6,340 views (15 rows, U.S. News, 7:06 PM ET Dec 29, no ad label). Worst "Top 5 high finance prep sites, cheapest first" 26 views at ~23 h (5 rows, 10:35 PM ET Dec 30, TikTok commercial-content label on). Across our 8 lists: 15+ rows = 1,244 to 53,887; 5-8 rows = 26 and 1,210.
 - 2026-12-30 HERMES ElevenLabs: new cycle, limit 125,989, used 99,765 already (left 26,224), resets Jan 30 2027; allowance (26,224 - 15,000) / 30.7 days = ~366/day. Nothing in credits-ledger.md explains the 99,765 (see REEVALUATIONS). Bank voices only.

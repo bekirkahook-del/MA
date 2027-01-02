@@ -72,3 +72,5 @@ Bekir on Instagram: "that's just M&A prep". On Facebook: "just literally post ev
 | BlueChip email | gets its own Gmail | the store sends no email |
 
 When Bekir says yes to a PROPOSED line: change it to LIVE with his words and the date, and update the source file in the same commit.
+
+- PROPOSED (HERMES, Jan 1, 2027): ElevenLabs is one account for every business. Every call gets a row in `social/studio/credits-ledger.md` with the business name (MA, BlueChip, DueBack) and credits. One allowance for all: (left - 15,000) / days to reset. Why: 106,382 used by Jan 1 vs 0 logged since Dec 30.
